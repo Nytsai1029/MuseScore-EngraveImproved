@@ -29,6 +29,7 @@
 #include "../ifontdesignconfiguration.h"
 #include "multiinstances/imultiinstancesprovider.h"
 
+#include "../ifontdesignprojectscenario.h"
 #include "../ifontdesignservice.h"
 
 namespace mu::fontdesign {
@@ -37,6 +38,7 @@ class ProjectsPageModel : public QObject, public muse::Injectable
     Q_OBJECT
 
     muse::Inject<IFontDesignService> fontDesignService = { this };
+    muse::Inject<IFontDesignProjectScenario> projectScenario = { this };
     muse::Inject<IFontDesignConfiguration> configuration = { this };
     muse::Inject<muse::IInteractive> interactive = { this };
     muse::Inject<muse::mi::IMultiInstancesProvider> multiInstancesProvider = { this };
@@ -55,6 +57,5 @@ public:
 private:
     //! 已有项目时询问 替换/新窗口/取消；新窗口 = 带 --fontdesign 参数的新应用实例
     void openFontPath(const muse::io::path_t& path);
-    bool confirmDiscardOrSave();
 };
 }
