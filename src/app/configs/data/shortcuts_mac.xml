@@ -449,6 +449,14 @@
     <seq>Ctrl+Alt+Left</seq>
     </SC>
   <SC>
+    <key>engrave-nudge-step-finer</key>
+    <seq>[</seq>
+    </SC>
+  <SC>
+    <key>engrave-nudge-step-coarser</key>
+    <seq>]</seq>
+    </SC>
+  <SC>
     <key>palette-search</key>
     <seq>Ctrl+F9</seq>
     <autorepeat>0</autorepeat>

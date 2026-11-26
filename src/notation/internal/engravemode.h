@@ -37,4 +37,29 @@ inline bool isEngraveModeOpened(const std::shared_ptr<muse::IInteractive>& inter
 
 //! NOTE The step of the nudge with the Ctrl (Cmd) key, in sp
 inline constexpr double ENGRAVE_QUICK_NUDGE_STEP = 1.0;
+
+//! NOTE The selectable nudge step chips in Engrave mode, from finest to coarsest, in sp
+inline constexpr double ENGRAVE_NUDGE_STEPS[] = { 0.01, 0.1, 1.0 };
+
+inline double stepEngraveNudge(double currentStepSp, bool coarser)
+{
+    constexpr int count = static_cast<int>(sizeof(ENGRAVE_NUDGE_STEPS) / sizeof(ENGRAVE_NUDGE_STEPS[0]));
+    constexpr double eps = 1e-6;
+
+    if (coarser) {
+        for (int i = 0; i < count; ++i) {
+            if (ENGRAVE_NUDGE_STEPS[i] > currentStepSp + eps) {
+                return ENGRAVE_NUDGE_STEPS[i];
+            }
+        }
+        return ENGRAVE_NUDGE_STEPS[count - 1];
+    }
+
+    for (int i = count - 1; i >= 0; --i) {
+        if (ENGRAVE_NUDGE_STEPS[i] < currentStepSp - eps) {
+            return ENGRAVE_NUDGE_STEPS[i];
+        }
+    }
+    return ENGRAVE_NUDGE_STEPS[0];
+}
 }

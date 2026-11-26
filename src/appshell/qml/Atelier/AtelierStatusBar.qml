@@ -40,11 +40,21 @@ Rectangle {
     //! NOTE: e.g. "Note; Pitch: F5; Duration: Half; …" (empty if nothing is selected)
     readonly property string selectionInfo: model.accessibilityInfo
 
+    property bool isEngrave: false
+
     height: AtStyle.statusBarHeight
     color: AtStyle.island
 
     NotationStatusBarModel {
         id: model
+    }
+
+    EngraveModeModel {
+        id: engraveModel
+
+        Component.onCompleted: {
+            load()
+        }
     }
 
     LayoutConsistencyModel {
@@ -91,6 +101,27 @@ Rectangle {
         anchors.verticalCenter: parent.verticalCenter
 
         spacing: 2
+
+        StyledTextLabel {
+            id: engraveStepLabel
+
+            anchors.verticalCenter: parent.verticalCenter
+            visible: root.isEngrave
+
+            //: %1 is the current Engrave nudge step in staff spaces (e.g. 0.1)
+            text: Qt.platform.os === "osx"
+                  ? qsTrc("appshell", "Nudge %1 sp · ⌘ 1 sp · ⇧ 0.25 sp").arg(Number(engraveModel.nudgeStep))
+                  : qsTrc("appshell", "Nudge %1 sp · Ctrl 1 sp · Shift 0.25 sp").arg(Number(engraveModel.nudgeStep))
+            font: AtStyle.font(11.5)
+            color: AtStyle.text3
+        }
+
+        AtDivider {
+            anchors.verticalCenter: parent.verticalCenter
+            visible: engraveStepLabel.visible
+            lineHeight: 14
+            sideMargin: 5
+        }
 
         AtToolButton {
             id: consistencyButton

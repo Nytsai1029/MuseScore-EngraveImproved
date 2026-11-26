@@ -10638,6 +10638,26 @@ followed by dashes</source>
         <source>Increase leading space before selected notes or rests quickly</source>
         <translation>大幅增大所选音符或休止符前的空距</translation>
     </message>
+    <message>
+        <location filename="../../src/notation/internal/notationuiactions.cpp" line="162"/>
+        <source>Finer nudge step</source>
+        <translation>更细的微调步长</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/internal/notationuiactions.cpp" line="163"/>
+        <source>Use the next smaller nudge step in Engrave mode</source>
+        <translation>在排版模式中切换到更小一档微调步长</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/internal/notationuiactions.cpp" line="168"/>
+        <source>Coarser nudge step</source>
+        <translation>更粗的微调步长</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/internal/notationuiactions.cpp" line="169"/>
+        <source>Use the next larger nudge step in Engrave mode</source>
+        <translation>在排版模式中切换到更大一档微调步长</translation>
+    </message>
 </context>
 <context>
     <name>appshell</name>
@@ -11150,6 +11170,17 @@ The name of the score and the number of its pages, e.g. &quot;Träumerei · 2 pa
         <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="246"/>
         <source>Space before note +</source>
         <translation>音符前空距 +</translation>
+    </message>
+    <message>
+        <location filename="../../src/appshell/qml/Atelier/AtelierStatusBar.qml" line="113"/>
+        <source>Nudge %1 sp · ⌘ 1 sp · ⇧ 0.25 sp</source>
+        <extracomment>%1 is the current Engrave nudge step in staff spaces (e.g. 0.1)</extracomment>
+        <translation>微调 %1 谱间 · ⌘ 1 谱间 · ⇧ 0.25 谱间</translation>
+    </message>
+    <message>
+        <location filename="../../src/appshell/qml/Atelier/AtelierStatusBar.qml" line="114"/>
+        <source>Nudge %1 sp · Ctrl 1 sp · Shift 0.25 sp</source>
+        <translation>微调 %1 谱间 · Ctrl 1 谱间 · Shift 0.25 谱间</translation>
     </message>
 </context>
 <context>
