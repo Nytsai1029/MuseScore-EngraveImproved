@@ -36,6 +36,7 @@
 #include "engraving/dom/segment.h"
 #include "engraving/dom/undo.h"
 
+#include "notation/internal/engravemode.h"
 #include "notation/internal/notation.h"
 #include "notation/view/engravingoptions/engravingpreviewrenderer.h"
 
@@ -142,4 +143,21 @@ TEST_F(Notation_NoteSpacingTests, NudgeLeadingSpaceChangesLeadingSpaceNotOffsetI
     interaction->undo();
     EXPECT_NEAR(rest->segment()->extraLeadingSpace().val(), 0.0, 1e-6);
     EXPECT_FALSE(score->undoStack()->canUndo());
+}
+
+TEST_F(Notation_NoteSpacingTests, StepEngraveNudgeCyclesThroughChipValues)
+{
+    // Coarser: 0.01 -> 0.1 -> 1.0 -> stays at 1.0
+    EXPECT_DOUBLE_EQ(stepEngraveNudge(0.01, true), 0.1);
+    EXPECT_DOUBLE_EQ(stepEngraveNudge(0.1, true), 1.0);
+    EXPECT_DOUBLE_EQ(stepEngraveNudge(1.0, true), 1.0);
+
+    // Finer: 1.0 -> 0.1 -> 0.01 -> stays at 0.01
+    EXPECT_DOUBLE_EQ(stepEngraveNudge(1.0, false), 0.1);
+    EXPECT_DOUBLE_EQ(stepEngraveNudge(0.1, false), 0.01);
+    EXPECT_DOUBLE_EQ(stepEngraveNudge(0.01, false), 0.01);
+
+    // Intermediate values snap to the neighbouring chip
+    EXPECT_DOUBLE_EQ(stepEngraveNudge(0.25, false), 0.1);
+    EXPECT_DOUBLE_EQ(stepEngraveNudge(0.25, true), 1.0);
 }

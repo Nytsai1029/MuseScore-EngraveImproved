@@ -188,6 +188,8 @@ Item {
         width: parent.width
         height: visible ? AtStyle.statusBarHeight : 0
 
+        isEngrave: root.isEngrave
+
         visible: root.isOpen("notationStatusBar")
     }
 

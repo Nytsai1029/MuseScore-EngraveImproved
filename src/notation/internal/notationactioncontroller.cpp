@@ -221,6 +221,8 @@ void NotationActionController::init()
     registerAction("engrave-space-right", &Controller::nudgeLeadingSpace, MoveDirection::Right, false, &Controller::isEngraveSpaceAvailable);
     registerAction("engrave-space-left-quick", &Controller::nudgeLeadingSpace, MoveDirection::Left, true, &Controller::isEngraveSpaceAvailable);
     registerAction("engrave-space-right-quick", &Controller::nudgeLeadingSpace, MoveDirection::Right, true, &Controller::isEngraveSpaceAvailable);
+    registerAction("engrave-nudge-step-finer", [this]() { stepEngraveNudgeStep(false); }, &Controller::isEngraveNudgeAvailable);
+    registerAction("engrave-nudge-step-coarser", [this]() { stepEngraveNudgeStep(true); }, &Controller::isEngraveNudgeAvailable);
     registerAction("pitch-up", &Controller::move, MoveDirection::Up, false, &Controller::isMoveAvailable);
     registerAction("pitch-down", &Controller::move, MoveDirection::Down, false, &Controller::isMoveAvailable);
     registerAction("pitch-up-octave", &Controller::move, MoveDirection::Up, true, &Controller::isMoveAvailable);
@@ -1105,6 +1107,19 @@ void NotationActionController::nudgeLeadingSpace(MoveDirection direction, bool q
     }
 
     interaction->nudgeLeadingSpace(direction, quickly ? ENGRAVE_QUICK_NUDGE_STEP : configuration()->engraveNudgeStep());
+}
+
+void NotationActionController::stepEngraveNudgeStep(bool coarser)
+{
+    if (!isEngraveNudgeAvailable()) {
+        return;
+    }
+
+    const double current = configuration()->engraveNudgeStep();
+    const double next = stepEngraveNudge(current, coarser);
+    if (!muse::RealIsEqual(current, next)) {
+        configuration()->setEngraveNudgeStep(next);
+    }
 }
 
 void NotationActionController::move(MoveDirection direction, bool quickly)

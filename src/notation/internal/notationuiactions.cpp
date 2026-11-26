@@ -156,6 +156,18 @@ const UiActionList NotationUiActions::m_actions = {
              TranslatableString("action", "Increase space before note quickly"),
              TranslatableString("action", "Increase leading space before selected notes or rests quickly")
              ),
+    UiAction("engrave-nudge-step-finer",
+             mu::context::UiCtxProjectOpened,
+             mu::context::CTX_NOTATION_FOCUSED,
+             TranslatableString("action", "Finer nudge step"),
+             TranslatableString("action", "Use the next smaller nudge step in Engrave mode")
+             ),
+    UiAction("engrave-nudge-step-coarser",
+             mu::context::UiCtxProjectOpened,
+             mu::context::CTX_NOTATION_FOCUSED,
+             TranslatableString("action", "Coarser nudge step"),
+             TranslatableString("action", "Use the next larger nudge step in Engrave mode")
+             ),
     UiAction("up-chord",
              mu::context::UiCtxProjectOpened,
              mu::context::CTX_NOTATION_LIST_SELECTION,

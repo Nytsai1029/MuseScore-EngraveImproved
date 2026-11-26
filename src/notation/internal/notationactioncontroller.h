@@ -105,6 +105,7 @@ private:
     void moveSelection(MoveSelectionType type, MoveDirection direction);
     void move(MoveDirection direction, bool quickly = false);
     void nudgeLeadingSpace(MoveDirection direction, bool quickly = false);
+    void stepEngraveNudgeStep(bool coarser);
     void moveInputNotes(bool up, PitchMode mode);
     void movePitchDiatonic(MoveDirection direction, bool);
     void moveWithinChord(MoveDirection direction);
