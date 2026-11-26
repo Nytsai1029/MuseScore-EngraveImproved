@@ -53865,4 +53865,133 @@ The score will be saved as:
         <translation>保持跨度与控制点间距的比例</translation>
     </message>
 </context>
+<context>
+    <name>notation/layoutconsistency</name>
+    <message numerus="yes">
+        <location filename="../../src/appshell/qml/Atelier/AtelierStatusBar.qml" line="107"/>
+        <source>Layout differs from the saved one (%n place(s))</source>
+        <extracomment>%n is the number of places where the layout differs from the saved one</extracomment>
+        <translation><numerusform>排版与保存时不同（%n 处）</numerusform></translation>
+    </message>
+    <message>
+        <location filename="../../src/appshell/qml/Atelier/AtelierStatusBar.qml" line="159"/>
+        <source>After opening, this score is not laid out as it was when it was saved. This is a defect of the program; the places are listed below.</source>
+        <translation>打开后，本乐谱的排版与保存时不一致。这是程序缺陷所致，差异位置列于下方。</translation>
+    </message>
+    <message>
+        <location filename="../../src/appshell/qml/Atelier/AtelierStatusBar.qml" line="164"/>
+        <source>This score was saved by another version (%1). Its layout has changed in the places listed below.</source>
+        <translation>本乐谱由其他版本（%1）保存，其排版在下方所列位置有所变化。</translation>
+    </message>
+    <message>
+        <location filename="../../src/appshell/qml/Atelier/AtelierStatusBar.qml" line="168"/>
+        <source>This score was saved by another version. Its layout has changed in the places listed below.</source>
+        <translation>本乐谱由其他版本保存，其排版在下方所列位置有所变化。</translation>
+    </message>
+    <message>
+        <location filename="../../src/appshell/qml/Atelier/AtelierStatusBar.qml" line="293"/>
+        <source>Do not show again for this score</source>
+        <translation>本乐谱不再提示</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/view/layoutconsistencymodel.cpp" line="299"/>
+        <source>Page %1, system %2</source>
+        <translation>第 %1 页，第 %2 谱行</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/view/layoutconsistencymodel.cpp" line="304"/>
+        <source>Page %1</source>
+        <translation>第 %1 页</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/view/layoutconsistencymodel.cpp" line="307"/>
+        <source>System %1</source>
+        <translation>第 %1 谱行</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/view/layoutconsistencymodel.cpp" line="326"/>
+        <source>Page %1, measure %2</source>
+        <translation>第 %1 页，第 %2 小节</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/view/layoutconsistencymodel.cpp" line="331"/>
+        <source>Measure %1</source>
+        <translation>第 %1 小节</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/view/layoutconsistencymodel.cpp" line="345"/>
+        <source>Staff space was %1 mm, is %2 mm</source>
+        <translation>谱间原为 %1 毫米，现为 %2 毫米</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/view/layoutconsistencymodel.cpp" line="348"/>
+        <source>Page count was %1, is %2</source>
+        <translation>页数原为 %1，现为 %2</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/view/layoutconsistencymodel.cpp" line="352"/>
+        <source>Measure count was %1, is %2</source>
+        <translation>小节数原为 %1，现为 %2</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/view/layoutconsistencymodel.cpp" line="357"/>
+        <source>A system begins here now</source>
+        <translation>此处现为谱行起始</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/view/layoutconsistencymodel.cpp" line="358"/>
+        <source>A system no longer begins here</source>
+        <translation>此处不再为谱行起始</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/view/layoutconsistencymodel.cpp" line="360"/>
+        <source>This system was on page %1, is on page %2</source>
+        <translation>该谱行原在第 %1 页，现位于第 %2 页</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/view/layoutconsistencymodel.cpp" line="364"/>
+        <source>System position was %1 sp, is %2 sp</source>
+        <translation>谱行位置原为 %1 谱间，现为 %2 谱间</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/view/layoutconsistencymodel.cpp" line="367"/>
+        <source>System height was %1 sp, is %2 sp</source>
+        <translation>谱行高度原为 %1 谱间，现为 %2 谱间</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/view/layoutconsistencymodel.cpp" line="372"/>
+        <source>Staff %1 is shown now</source>
+        <translation>第 %1 谱表现已显示</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/view/layoutconsistencymodel.cpp" line="375"/>
+        <source>Staff %1 is hidden now</source>
+        <translation>第 %1 谱表现已隐藏</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/view/layoutconsistencymodel.cpp" line="377"/>
+        <source>Staff %1 moved by %2 sp</source>
+        <translation>第 %1 谱表移动了 %2 谱间</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/view/layoutconsistencymodel.cpp" line="382"/>
+        <source>Measure position was %1 sp, is %2 sp</source>
+        <translation>小节位置原为 %1 谱间，现为 %2 谱间</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/view/layoutconsistencymodel.cpp" line="385"/>
+        <source>Measure width was %1 sp, is %2 sp</source>
+        <translation>小节宽度原为 %1 谱间，现为 %2 谱间</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/view/layoutconsistencymodel.cpp" line="388"/>
+        <source>Something in this measure stands or is shaped differently</source>
+        <translation>该小节中有元素的位置或形态发生了变化</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/view/layoutconsistencymodel.cpp" line="390"/>
+        <source>A slur, tie, line or bracket of this system stands or is shaped differently</source>
+        <translation>该谱行中的圆滑线、延音线、线条或连谱号的位置或形态发生了变化</translation>
+    </message>
+</context>
 </TS>
