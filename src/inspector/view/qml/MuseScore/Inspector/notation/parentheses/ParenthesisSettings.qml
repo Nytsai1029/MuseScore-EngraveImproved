@@ -43,44 +43,37 @@ Column {
         startYOffsetSection.focusOnFirst()
     }
 
-    Row {
-        width: parent.width
-        spacing: 8
+    SpinBoxPropertyView {
+        id: startYOffsetSection
 
-        SpinBoxPropertyView {
-            id: startYOffsetSection
-            width: (parent.width - parent.spacing) / 2
+        titleText: qsTrc("inspector", "Start offset Y")
+        propertyItem: root.model ? root.model.startYOffset : null
 
-            titleText: qsTrc("inspector", "Start offset Y")
-            propertyItem: root.model ? root.model.startYOffset : null
+        minValue: -99
+        maxValue: 99
+        step: 0.1
+        decimals: 2
+        measureUnitsSymbol: qsTrc("global", "sp")
 
-            minValue: -99
-            maxValue: 99
-            step: 0.1
-            decimals: 2
-            measureUnitsSymbol: qsTrc("global", "sp")
+        navigationName: "ParenthesisStartOffsetY"
+        navigationPanel: root.navigationPanel
+        navigationRowStart: root.navigationRowStart + 1
+    }
 
-            navigationName: "ParenthesisStartOffsetY"
-            navigationPanel: root.navigationPanel
-            navigationRowStart: root.navigationRowStart + 1
-        }
+    SpinBoxPropertyView {
+        id: endYOffsetSection
 
-        SpinBoxPropertyView {
-            id: endYOffsetSection
-            width: (parent.width - parent.spacing) / 2
+        titleText: qsTrc("inspector", "End offset Y")
+        propertyItem: root.model ? root.model.endYOffset : null
 
-            titleText: qsTrc("inspector", "End offset Y")
-            propertyItem: root.model ? root.model.endYOffset : null
+        minValue: -99
+        maxValue: 99
+        step: 0.1
+        decimals: 2
+        measureUnitsSymbol: qsTrc("global", "sp")
 
-            minValue: -99
-            maxValue: 99
-            step: 0.1
-            decimals: 2
-            measureUnitsSymbol: qsTrc("global", "sp")
-
-            navigationName: "ParenthesisEndOffsetY"
-            navigationPanel: root.navigationPanel
-            navigationRowStart: startYOffsetSection.navigationRowEnd + 1
-        }
+        navigationName: "ParenthesisEndOffsetY"
+        navigationPanel: root.navigationPanel
+        navigationRowStart: startYOffsetSection.navigationRowEnd + 1
     }
 }
