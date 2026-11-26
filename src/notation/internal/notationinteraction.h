@@ -153,6 +153,7 @@ public:
     void nudge(MoveDirection d, bool quickly) override;
     void nudgeAnchors(MoveDirection) override;
     void nudgeSelection(MoveDirection d, double stepSp) override;
+    void nudgeLeadingSpace(MoveDirection d, double stepSp) override;
     void moveChordRestToStaff(MoveDirection d) override;
     void moveLyrics(MoveDirection d) override;
     void swapChordRest(MoveDirection d) override;

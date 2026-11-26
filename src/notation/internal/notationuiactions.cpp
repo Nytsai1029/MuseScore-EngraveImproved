@@ -132,6 +132,30 @@ const UiActionList NotationUiActions::m_actions = {
              TranslatableString("action", "Previous measure / Shift text left quickly"),
              TranslatableString("action", "Go to previous measure / move text left quickly")
              ),
+    UiAction("engrave-space-left",
+             mu::context::UiCtxProjectOpened,
+             mu::context::CTX_NOTATION_FOCUSED,
+             TranslatableString("action", "Decrease space before note"),
+             TranslatableString("action", "Decrease leading space before selected notes or rests")
+             ),
+    UiAction("engrave-space-right",
+             mu::context::UiCtxProjectOpened,
+             mu::context::CTX_NOTATION_FOCUSED,
+             TranslatableString("action", "Increase space before note"),
+             TranslatableString("action", "Increase leading space before selected notes or rests")
+             ),
+    UiAction("engrave-space-left-quick",
+             mu::context::UiCtxProjectOpened,
+             mu::context::CTX_NOTATION_FOCUSED,
+             TranslatableString("action", "Decrease space before note quickly"),
+             TranslatableString("action", "Decrease leading space before selected notes or rests quickly")
+             ),
+    UiAction("engrave-space-right-quick",
+             mu::context::UiCtxProjectOpened,
+             mu::context::CTX_NOTATION_FOCUSED,
+             TranslatableString("action", "Increase space before note quickly"),
+             TranslatableString("action", "Increase leading space before selected notes or rests quickly")
+             ),
     UiAction("up-chord",
              mu::context::UiCtxProjectOpened,
              mu::context::CTX_NOTATION_LIST_SELECTION,

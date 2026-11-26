@@ -43,6 +43,7 @@ class EngraveModeModel : public QObject, public muse::Injectable, public muse::a
         bool isLedgerGuidesVisible READ isLedgerGuidesVisible WRITE setIsLedgerGuidesVisible NOTIFY isLedgerGuidesVisibleChanged)
 
     Q_PROPERTY(bool hasSelection READ hasSelection NOTIFY selectionStateChanged)
+    Q_PROPERTY(bool hasLeadingSpaceSelection READ hasLeadingSpaceSelection NOTIFY selectionStateChanged)
     Q_PROPERTY(bool isAutoplaceOn READ isAutoplaceOn NOTIFY selectionStateChanged)
 
     //! NOTE One or more lines (systems) are selected whole, so they can be shown as they will be printed
@@ -67,6 +68,7 @@ public:
     bool isLedgerGuidesVisible() const;
 
     bool hasSelection() const;
+    bool hasLeadingSpaceSelection() const;
     bool isAutoplaceOn() const;
     bool isWholeLineSelected() const;
 

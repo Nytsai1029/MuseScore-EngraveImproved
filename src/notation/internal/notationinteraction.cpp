@@ -4382,6 +4382,82 @@ void NotationInteraction::nudgeSelection(MoveDirection d, double stepSp)
     notifyAboutDragChanged();
 }
 
+void NotationInteraction::nudgeLeadingSpace(MoveDirection d, double stepSp)
+{
+    if ((d != MoveDirection::Left && d != MoveDirection::Right) || stepSp <= 0.0) {
+        return;
+    }
+
+    const Spatium delta(d == MoveDirection::Left ? -stepSp : stepSp);
+
+    struct Target
+    {
+        Note* note = nullptr;
+        Rest* rest = nullptr;
+    };
+
+    std::vector<Target> targets;
+    std::unordered_set<const EngravingItem*> seenLeadingItems;
+
+    for (EngravingItem* element : score()->selection().elements()) {
+        if (!element) {
+            continue;
+        }
+
+        if (element->isNote() || element->isChord()) {
+            Note* note = element->isNote() ? toNote(element) : toChord(element)->upNote();
+            if (!note) {
+                continue;
+            }
+            const EngravingItem* leadingItem = note->prevNoteDistanceLeadingItem();
+            if (!leadingItem || !seenLeadingItems.insert(leadingItem).second) {
+                continue;
+            }
+            const Spatium current = leadingItem->isChord()
+                                    ? toChord(leadingItem)->extraLeadingSpace()
+                                    : (leadingItem->isSegment() ? toSegment(leadingItem)->extraLeadingSpace()
+                                       : Spatium(0.0));
+            const Spatium clamped = note->clampedLeadingSpace(current + delta);
+            if ((delta.val() < 0.0 && clamped.val() >= current.val())
+                || muse::RealIsEqual(clamped.val(), current.val())) {
+                continue;
+            }
+            targets.push_back({ note, nullptr });
+        } else if (element->isRest()) {
+            Rest* rest = toRest(element);
+            const Segment* seg = rest->segment();
+            if (!seg || !seenLeadingItems.insert(seg).second) {
+                continue;
+            }
+            const Spatium current = seg->extraLeadingSpace();
+            const Spatium clamped = rest->clampedLeadingSpace(current + delta);
+            if ((delta.val() < 0.0 && clamped.val() >= current.val())
+                || muse::RealIsEqual(clamped.val(), current.val())) {
+                continue;
+            }
+            targets.push_back({ nullptr, rest });
+        }
+    }
+
+    if (targets.empty()) {
+        return;
+    }
+
+    startEdit(TranslatableString("undoableAction", "Change space before note"));
+
+    for (const Target& target : targets) {
+        if (target.note) {
+            target.note->nudgeLeadingSpace(delta);
+        } else if (target.rest) {
+            target.rest->nudgeLeadingSpace(delta);
+        }
+    }
+
+    apply();
+
+    notifyAboutDragChanged();
+}
+
 void NotationInteraction::doNudgeAnchors(MoveDirection d, std::optional<double> stepSp)
 {
     IF_ASSERT_FAILED(m_editData.element) {

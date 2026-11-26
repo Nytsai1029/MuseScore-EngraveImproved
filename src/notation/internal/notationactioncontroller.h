@@ -104,6 +104,7 @@ private:
     bool moveSelectionAvailable(MoveSelectionType type) const;
     void moveSelection(MoveSelectionType type, MoveDirection direction);
     void move(MoveDirection direction, bool quickly = false);
+    void nudgeLeadingSpace(MoveDirection direction, bool quickly = false);
     void moveInputNotes(bool up, PitchMode mode);
     void movePitchDiatonic(MoveDirection direction, bool);
     void moveWithinChord(MoveDirection direction);
@@ -235,6 +236,8 @@ private:
     //! NOTE The Engrave mode (a page of the Atelier skin): notes are not entered or changed there,
     //! and the arrow keys nudge what is selected
     bool isEngraveNudgeAvailable() const;
+    bool hasLeadingSpaceSelection() const;
+    bool isEngraveSpaceAvailable() const;
     bool isMoveAvailable() const;
     void updateEngraveMode();
     static bool isNoteEntryAction(const muse::actions::ActionCode& code);

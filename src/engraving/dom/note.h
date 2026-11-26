@@ -189,6 +189,8 @@ public:
     Spatium minPrevNoteDistance() const;
     // Segment or grace Chord whose LEADING_SPACE is edited for prev-note-distance.
     EngravingItem* prevNoteDistanceLeadingItem() const;
+    Spatium clampedLeadingSpace(Spatium wanted) const;
+    void nudgeLeadingSpace(Spatium delta);
 
     NoteHeadScheme headScheme() const { return m_headScheme; }
     void updateHeadGroup(const NoteHeadGroup headGroup);

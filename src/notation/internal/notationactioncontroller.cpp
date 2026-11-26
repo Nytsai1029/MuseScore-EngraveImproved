@@ -217,6 +217,10 @@ void NotationActionController::init()
     registerAction("notation-move-left", &Controller::move, MoveDirection::Left, false, &Controller::isMoveAvailable);
     registerAction("notation-move-right-quickly", &Controller::move, MoveDirection::Right, true, &Controller::measureNavigationAvailable);
     registerAction("notation-move-left-quickly", &Controller::move, MoveDirection::Left, true, &Controller::measureNavigationAvailable);
+    registerAction("engrave-space-left", &Controller::nudgeLeadingSpace, MoveDirection::Left, false, &Controller::isEngraveSpaceAvailable);
+    registerAction("engrave-space-right", &Controller::nudgeLeadingSpace, MoveDirection::Right, false, &Controller::isEngraveSpaceAvailable);
+    registerAction("engrave-space-left-quick", &Controller::nudgeLeadingSpace, MoveDirection::Left, true, &Controller::isEngraveSpaceAvailable);
+    registerAction("engrave-space-right-quick", &Controller::nudgeLeadingSpace, MoveDirection::Right, true, &Controller::isEngraveSpaceAvailable);
     registerAction("pitch-up", &Controller::move, MoveDirection::Up, false, &Controller::isMoveAvailable);
     registerAction("pitch-down", &Controller::move, MoveDirection::Down, false, &Controller::isMoveAvailable);
     registerAction("pitch-up-octave", &Controller::move, MoveDirection::Up, true, &Controller::isMoveAvailable);
@@ -1090,6 +1094,17 @@ void NotationActionController::moveSelection(MoveSelectionType type, MoveDirecti
 
     interaction->moveSelection(direction, type);
     seekSelectedElement();
+}
+
+void NotationActionController::nudgeLeadingSpace(MoveDirection direction, bool quickly)
+{
+    TRACEFUNC;
+    auto interaction = currentNotationInteraction();
+    if (!interaction || !isEngraveSpaceAvailable()) {
+        return;
+    }
+
+    interaction->nudgeLeadingSpace(direction, quickly ? ENGRAVE_QUICK_NUDGE_STEP : configuration()->engraveNudgeStep());
 }
 
 void NotationActionController::move(MoveDirection direction, bool quickly)
@@ -2426,6 +2441,27 @@ bool NotationActionController::isEngraveNudgeAvailable() const
     return interaction && !interaction->isTextEditingStarted() && !interaction->isDragStarted();
 }
 
+bool NotationActionController::hasLeadingSpaceSelection() const
+{
+    auto interaction = currentNotationInteraction();
+    if (!interaction) {
+        return false;
+    }
+
+    for (const EngravingItem* element : interaction->selection()->elements()) {
+        if (element && (element->isNote() || element->isChord() || element->isRest())) {
+            return true;
+        }
+    }
+
+    return false;
+}
+
+bool NotationActionController::isEngraveSpaceAvailable() const
+{
+    return isEngraveNudgeAvailable() && hasLeadingSpaceSelection();
+}
+
 bool NotationActionController::isMoveAvailable() const
 {
     //! NOTE In the Engrave mode, the arrow keys also move an element whose grips are being edited
@@ -2626,6 +2662,11 @@ void NotationActionController::registerMoveSelectionAction(const ActionCode& cod
                                                            MoveDirection direction, PlayMode playMode)
 {
     auto moveSelectionFunc = [this, type, direction, playMode]() {
+        if (type == MoveSelectionType::EngravingItem && isEngraveSpaceAvailable()) {
+            nudgeLeadingSpace(direction, false);
+            return;
+        }
+
         moveSelection(type, direction);
 
         if (playMode != PlayMode::NoPlay) {

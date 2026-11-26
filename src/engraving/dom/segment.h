@@ -245,6 +245,7 @@ public:
 
     Spatium extraLeadingSpace() const { return m_extraLeadingSpace; }
     void setExtraLeadingSpace(Spatium v) { m_extraLeadingSpace = v; }
+    Spatium clampedLeadingSpace(Spatium wanted, bool autoplaceEnabled) const;
 
     PropertyValue getProperty(Pid propertyId) const override;
     bool setProperty(Pid propertyId, const PropertyValue&) override;

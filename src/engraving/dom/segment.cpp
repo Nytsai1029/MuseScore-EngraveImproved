@@ -28,6 +28,7 @@
 
 #include "types/typesconv.h"
 
+#include "rendering/score/horizontalspacing.h"
 #include "rendering/score/tlayout.h"
 
 #include "accidental.h"
@@ -1124,6 +1125,21 @@ void Segment::swapElements(track_idx_t i1, track_idx_t i2)
         m_elist[i2]->setTrack(i2);
     }
     triggerLayout();
+}
+
+Spatium Segment::clampedLeadingSpace(Spatium wanted, bool autoplaceEnabled) const
+{
+    if (autoplaceEnabled) {
+        return std::max(wanted, Spatium(0.0));
+    }
+
+    const Segment* previous = prevActive();
+    const double minSegX = previous
+                           ? previous->pageX()
+                           + rendering::score::HorizontalSpacing::minHorizontalDistance(previous, this, 1.0)
+                           : measure()->pageX() + style().styleMM(Sid::barNoteDistance);
+    const Spatium floorLeadingSpace = m_extraLeadingSpace + Spatium((minSegX - pageX()) / spatium());
+    return std::max(wanted, floorLeadingSpace);
 }
 
 //---------------------------------------------------------

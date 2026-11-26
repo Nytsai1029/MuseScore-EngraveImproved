@@ -748,6 +748,44 @@ void Rest::editDrag(EditData& editData)
 }
 
 //---------------------------------------------------------
+//   clampedLeadingSpace
+//---------------------------------------------------------
+
+Spatium Rest::clampedLeadingSpace(Spatium wanted) const
+{
+    const Segment* seg = segment();
+    if (!seg) {
+        return wanted;
+    }
+
+    return seg->clampedLeadingSpace(wanted, autoplace());
+}
+
+//---------------------------------------------------------
+//   nudgeLeadingSpace
+//---------------------------------------------------------
+
+void Rest::nudgeLeadingSpace(Spatium delta)
+{
+    Segment* seg = segment();
+    if (!seg || muse::RealIsNull(delta.val())) {
+        return;
+    }
+
+    const Spatium currentExtra = seg->extraLeadingSpace();
+    const Spatium newLeadingSpace = clampedLeadingSpace(currentExtra + delta);
+    if (delta.val() < 0.0 && newLeadingSpace.val() >= currentExtra.val()) {
+        return;
+    }
+    if (muse::RealIsEqual(newLeadingSpace.val(), currentExtra.val())) {
+        return;
+    }
+
+    seg->undoChangeProperty(Pid::LEADING_SPACE, newLeadingSpace);
+    triggerLayout();
+}
+
+//---------------------------------------------------------
 //   Rest::shouldNotBeDrawn
 //    in tab staff, do not draw rests (except mmrests)
 //    if rests are off OR if dur. symbols are on
