@@ -68,6 +68,7 @@
 #include "notation/bends/bendsettingsmodel.h"
 #include "notation/tremolobars/tremolobarsettingsmodel.h"
 #include "notation/tremolos/tremolosettingsmodel.h"
+#include "notation/parentheses/parenthesissettingsmodel.h"
 #include "notation/measurerepeats/measurerepeatsettingsmodel.h"
 #include "notation/tuplets/tupletsettingsmodel.h"
 #include "notation/instrumentname/instrumentnamesettingsmodel.h"
@@ -221,6 +222,8 @@ AbstractInspectorModel* InspectorModelCreator::newInspectorModel(InspectorModelT
         return new StringTuningsSettingsModel(parent, repository);
     case InspectorModelType::TYPE_SYMBOL:
         return new SymbolSettingsModel(parent, repository);
+    case InspectorModelType::TYPE_PARENTHESIS:
+        return new ParenthesisSettingsModel(parent, repository);
     case InspectorModelType::TYPE_BREATH:
     case InspectorModelType::TYPE_ARPEGGIO:
     case InspectorModelType::TYPE_UNDEFINED:

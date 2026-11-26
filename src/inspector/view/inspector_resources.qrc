@@ -93,6 +93,7 @@
         <file>qml/MuseScore/Inspector/notation/bends/BendSettings.qml</file>
         <file>qml/MuseScore/Inspector/notation/tremolobars/TremoloBarSettings.qml</file>
         <file>qml/MuseScore/Inspector/notation/tremolos/TremoloSettings.qml</file>
+        <file>qml/MuseScore/Inspector/notation/parentheses/ParenthesisSettings.qml</file>
         <file>qml/MuseScore/Inspector/notation/measurerepeats/MeasureRepeatSettings.qml</file>
         <file>qml/MuseScore/Inspector/notation/barlines/BarlineSettings.qml</file>
         <file>qml/MuseScore/Inspector/notation/tuplets/TupletSettings.qml</file>

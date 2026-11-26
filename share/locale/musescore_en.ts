@@ -25737,6 +25737,8 @@ Fret %1 on strings %2</translation>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/measurerepeats/MeasureRepeatSettings.qml" line="57"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/mmrests/MMRestSettings.qml" line="68"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/notes/StemSettings.qml" line="106"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/parentheses/ParenthesisSettings.qml" line="61"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/parentheses/ParenthesisSettings.qml" line="79"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/stafftype/StaffTypeSettings.qml" line="69"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/EditGridSizeDialog.qml" line="90"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/EditGridSizeDialog.qml" line="131"/>
@@ -27058,6 +27060,7 @@ pickup measure</translation>
     </message>
     <message>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/accidentals/AccidentalSettings.qml" line="57"/>
+        <location filename="../../src/inspector/models/notation/parentheses/parenthesissettingsmodel.cpp" line="34"/>
         <source>Parentheses</source>
         <translation type="unfinished">Parentheses</translation>
     </message>
@@ -28067,6 +28070,11 @@ pickup measure</translation>
         <translation type="unfinished">Turning points</translation>
     </message>
     <message>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/lines/internal/OttavaStyleSettings.qml" line="114"/>
+        <source>Turning point %1 offset</source>
+        <translation type="unfinished">Turning point %1 offset</translation>
+    </message>
+    <message>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/lines/internal/PedalStyleSettings.qml" line="69"/>
         <source>Show line with rosette</source>
         <translation type="unfinished">Show line with rosette</translation>
@@ -28804,6 +28812,7 @@ pickup measure</translation>
         <translation type="unfinished">Start offset X</translation>
     </message>
     <message>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/parentheses/ParenthesisSettings.qml" line="54"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/tremolos/TremoloSettings.qml" line="103"/>
         <source>Start offset Y</source>
         <translation type="unfinished">Start offset Y</translation>
@@ -28814,6 +28823,7 @@ pickup measure</translation>
         <translation type="unfinished">End offset X</translation>
     </message>
     <message>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/parentheses/ParenthesisSettings.qml" line="72"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/tremolos/TremoloSettings.qml" line="142"/>
         <source>End offset Y</source>
         <translation type="unfinished">End offset Y</translation>
@@ -29335,32 +29345,32 @@ pickup measure</translation>
         <translation type="unfinished">Hooked 45°</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/models/notation/lines/ottavasettingsmodel.cpp" line="83"/>
+        <location filename="../../src/inspector/models/notation/lines/ottavasettingsmodel.cpp" line="92"/>
         <source>8va alta</source>
         <translation type="unfinished">8va alta</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/models/notation/lines/ottavasettingsmodel.cpp" line="84"/>
+        <location filename="../../src/inspector/models/notation/lines/ottavasettingsmodel.cpp" line="93"/>
         <source>8va bassa</source>
         <translation type="unfinished">8va bassa</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/models/notation/lines/ottavasettingsmodel.cpp" line="85"/>
+        <location filename="../../src/inspector/models/notation/lines/ottavasettingsmodel.cpp" line="94"/>
         <source>15ma alta</source>
         <translation type="unfinished">15ma alta</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/models/notation/lines/ottavasettingsmodel.cpp" line="86"/>
+        <location filename="../../src/inspector/models/notation/lines/ottavasettingsmodel.cpp" line="95"/>
         <source>15ma bassa</source>
         <translation type="unfinished">15ma bassa</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/models/notation/lines/ottavasettingsmodel.cpp" line="87"/>
+        <location filename="../../src/inspector/models/notation/lines/ottavasettingsmodel.cpp" line="96"/>
         <source>22ma alta</source>
         <translation type="unfinished">22ma alta</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/models/notation/lines/ottavasettingsmodel.cpp" line="88"/>
+        <location filename="../../src/inspector/models/notation/lines/ottavasettingsmodel.cpp" line="97"/>
         <source>22ma bassa</source>
         <translation type="unfinished">22ma bassa</translation>
     </message>
@@ -53314,7 +53324,7 @@ The score will be saved as:
         <translation type="unfinished">Create parts</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/models/abstractinspectormodel.cpp" line="413"/>
+        <location filename="../../src/inspector/models/abstractinspectormodel.cpp" line="414"/>
         <location filename="../../src/inspector/models/notation/frames/verticalframesettingsmodel.cpp" line="65"/>
         <location filename="../../src/inspector/models/notation/notes/noteheads/noteheadsettingsmodel.cpp" line="241"/>
         <location filename="../../src/inspector/models/notation/notes/stems/stemsettingsmodel.cpp" line="139"/>
@@ -53324,7 +53334,7 @@ The score will be saved as:
         <translation type="unfinished">Edit %1</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/models/abstractinspectormodel.cpp" line="446"/>
+        <location filename="../../src/inspector/models/abstractinspectormodel.cpp" line="447"/>
         <location filename="../../src/inspector/models/notation/frames/verticalframesettingsmodel.cpp" line="97"/>
         <location filename="../../src/inspector/models/notation/notes/noteheads/noteheadsettingsmodel.cpp" line="74"/>
         <location filename="../../src/inspector/models/notation/notes/stems/stemsettingsmodel.cpp" line="59"/>
@@ -53332,7 +53342,7 @@ The score will be saved as:
         <translation type="unfinished">Reset %1</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/models/abstractinspectormodel.cpp" line="529"/>
+        <location filename="../../src/inspector/models/abstractinspectormodel.cpp" line="530"/>
         <location filename="../../src/notation/view/engravingoptions/engravingoptionsmodel.cpp" line="143"/>
         <location filename="../../src/notation/view/widgets/editstyle.cpp" line="1249"/>
         <source>Edit style</source>

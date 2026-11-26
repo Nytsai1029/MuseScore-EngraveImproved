@@ -63,6 +63,7 @@ import "expressions"
 import "stringtunings"
 import "symbols"
 import "playcounttext"
+import "parentheses"
 
 Loader {
     id: root
@@ -150,6 +151,7 @@ Loader {
             case Inspector.TYPE_STRING_TUNINGS: return stringTuningsComp
             case Inspector.TYPE_SYMBOL: return symbolComp
             case Inspector.TYPE_PLAY_COUNT_TEXT: return playCountTextComp
+            case Inspector.TYPE_PARENTHESIS: return parenthesisComp
             }
 
             return null
@@ -396,5 +398,10 @@ Loader {
     Component {
         id: playCountTextComp
         PlayCountSettings {}
+    }
+
+    Component {
+        id: parenthesisComp
+        ParenthesisSettings {}
     }
 }

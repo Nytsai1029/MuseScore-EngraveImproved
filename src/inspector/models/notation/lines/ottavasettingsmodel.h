@@ -45,16 +45,26 @@ public:
     int maxTurningPointsCount() const;
 
     Q_INVOKABLE QVariantList possibleOttavaTypes() const;
+    Q_INVOKABLE PointFPropertyItem* turningPointOffset(int index) const;
+
+    void onNotationChanged(const mu::engraving::PropertyIdSet& changedPropertyIdSet,
+                           const mu::engraving::StyleIdSet& changedStyleIdSet) override;
 
 private:
+    void requestElements() override;
     void createProperties() override;
     void loadProperties() override;
     void resetProperties() override;
+
+    void loadTurningPointProperties(const mu::engraving::PropertyIdSet& propertyIdSet);
+    void loadTurningPointProperties();
 
     PropertyItem* m_ottavaType = nullptr;
     PropertyItem* m_showNumbersOnly = nullptr;
     PropertyItem* m_allowBrokenLine = nullptr;
     PropertyItem* m_turningPointsCount = nullptr;
+    QList<PointFPropertyItem*> m_turningPointOffsets;
+    QList<mu::engraving::EngravingItem*> m_segmentList;
 };
 }
 
