@@ -91,6 +91,78 @@ std::vector<const System*> mu::notation::wholeSelectedLines(const Score* score)
     return lines;
 }
 
+std::vector<const System*> mu::notation::touchedSelectedLines(const Score* score)
+{
+    if (!score) {
+        return {};
+    }
+
+    const Selection& selection = score->selection();
+    if (!selection.isRange()) {
+        return {};
+    }
+
+    const Fraction start = selection.tickStart();
+    const Fraction end = selection.tickEnd();
+    if (start < Fraction(0, 1) || end <= start) {
+        return {};
+    }
+
+    std::vector<const System*> lines;
+
+    for (const System* system : score->systems()) {
+        const Measure* first = system->firstMeasure();
+        const Measure* last = system->lastMeasure();
+
+        //! NOTE A system of a frame has no measures
+        if (!first || !last || last->endTick() <= start) {
+            continue;
+        }
+
+        if (first->tick() >= end) {
+            break;
+        }
+
+        lines.push_back(system);
+    }
+
+    return lines;
+}
+
+bool mu::notation::expandSelectionToWholeLines(Score* score)
+{
+    if (!score) {
+        return false;
+    }
+
+    if (!wholeSelectedLines(score).empty()) {
+        return true;
+    }
+
+    const std::vector<const System*> lines = touchedSelectedLines(score);
+    if (lines.empty()) {
+        return false;
+    }
+
+    Measure* firstMeasure = lines.front()->firstMeasure();
+    Measure* lastMeasure = lines.back()->lastMeasure();
+    if (!firstMeasure || !lastMeasure) {
+        return false;
+    }
+
+    const Selection& selection = score->selection();
+    const staff_idx_t staffStart = selection.staffStart();
+    const staff_idx_t staffEnd = selection.staffEnd() > staffStart
+                                 ? selection.staffEnd() - 1
+                                 : staffStart;
+
+    score->deselectAll();
+    score->select(firstMeasure, SelectType::RANGE, staffStart);
+    score->select(lastMeasure, SelectType::RANGE, staffEnd);
+
+    return !wholeSelectedLines(score).empty();
+}
+
 RectF mu::notation::linePreviewCardRect(const System* line)
 {
     if (!line) {

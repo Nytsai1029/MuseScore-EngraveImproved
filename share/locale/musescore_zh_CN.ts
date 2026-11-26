@@ -11182,6 +11182,11 @@ The name of the score and the number of its pages, e.g. &quot;Träumerei · 2 pa
         <source>Nudge %1 sp · Ctrl 1 sp · Shift 0.25 sp</source>
         <translation>微调 %1 谱间 · Ctrl 1 谱间 · Shift 0.25 谱间</translation>
     </message>
+    <message>
+        <location filename="../../src/appshell/qml/Atelier/AtelierLayoutPane.qml" line="145"/>
+        <source>Shows the selected systems as they will be printed</source>
+        <translation>以打印效果预览所选谱行</translation>
+    </message>
 </context>
 <context>
     <name>appshell/about</name>

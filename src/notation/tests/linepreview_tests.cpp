@@ -129,6 +129,66 @@ TEST_F(Notation_LinePreviewTests, Part_Of_A_System_Is_Not_Enough)
 }
 
 /**
+ * @TEST_CASE Partial_Range_Expands_To_Whole_Systems
+ * @details A range covering part of one or more systems expands to the whole systems it touches;
+ *          non-range and empty selections do not expand
+ */
+TEST_F(Notation_LinePreviewTests, Partial_Range_Expands_To_Whole_Systems)
+{
+    // [GIVEN] Three systems of two measures (1-2, 3-4, 5-6)
+    MasterScore* score = ScoreRW::readScore(LINE_PREVIEW_SCORE_PATH);
+    ASSERT_TRUE(score);
+    ASSERT_EQ(score->systems().size(), 3);
+
+    // [WHEN] Select one measure inside the second system
+    selectMeasures(score, 3, 3);
+    ASSERT_TRUE(wholeSelectedLines(score).empty());
+    ASSERT_EQ(touchedSelectedLines(score).size(), 1);
+    EXPECT_EQ(touchedSelectedLines(score).front(), score->systems().at(1));
+
+    // [THEN] Expanding covers the whole second system
+    EXPECT_TRUE(expandSelectionToWholeLines(score));
+    std::vector<const System*> lines = wholeSelectedLines(score);
+    ASSERT_EQ(lines.size(), 1);
+    EXPECT_EQ(lines.front(), score->systems().at(1));
+
+    // [WHEN] Select a partial span crossing systems 1 and 2 (measures 2..3)
+    selectMeasures(score, 2, 3);
+    ASSERT_TRUE(wholeSelectedLines(score).empty());
+
+    // [THEN] Expanding covers both systems 1 and 2 in order
+    EXPECT_TRUE(expandSelectionToWholeLines(score));
+    lines = wholeSelectedLines(score);
+    ASSERT_EQ(lines.size(), 2);
+    EXPECT_EQ(lines.at(0), score->systems().at(0));
+    EXPECT_EQ(lines.at(1), score->systems().at(1));
+
+    // [WHEN] Select the last measure only (touches the last system to end of score)
+    selectMeasures(score, 6, 6);
+    EXPECT_TRUE(expandSelectionToWholeLines(score));
+    lines = wholeSelectedLines(score);
+    ASSERT_EQ(lines.size(), 1);
+    EXPECT_EQ(lines.front(), score->systems().at(2));
+
+    // [WHEN] A single rest (not a range) is selected
+    score->deselectAll();
+    Segment* segment = measure(score, 3)->first(SegmentType::ChordRest);
+    ASSERT_TRUE(segment && segment->element(0));
+    score->select(segment->element(0), SelectType::SINGLE, 0);
+
+    // [THEN] Does not expand
+    EXPECT_TRUE(touchedSelectedLines(score).empty());
+    EXPECT_FALSE(expandSelectionToWholeLines(score));
+    EXPECT_TRUE(wholeSelectedLines(score).empty());
+
+    // [WHEN] Nothing is selected
+    score->deselectAll();
+    EXPECT_FALSE(expandSelectionToWholeLines(score));
+
+    delete score;
+}
+
+/**
  * @TEST_CASE Card_Covers_The_System_On_Its_Page
  * @details The card of a system has the whole system, with a margin, and does not go off its page
  */

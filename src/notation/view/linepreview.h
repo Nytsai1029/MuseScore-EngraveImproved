@@ -40,6 +40,12 @@ namespace mu::notation {
 //! in the range), in their order; none if the selection is not such a range
 std::vector<const engraving::System*> wholeSelectedLines(const engraving::Score* score);
 
+//! NOTE The lines which the range selection touches (in their order); none if the selection is not a range
+std::vector<const engraving::System*> touchedSelectedLines(const engraving::Score* score);
+
+//! NOTE Expands a range selection to the whole lines it touches; returns true when whole lines are selected
+bool expandSelectionToWholeLines(engraving::Score* score);
+
 //! NOTE The card of a line: the line with what is above and below it, and a margin; it stays on the page
 muse::RectF linePreviewCardRect(const engraving::System* line);
 
