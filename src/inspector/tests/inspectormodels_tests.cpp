@@ -36,6 +36,7 @@
 #include "engraving/dom/ottava.h"
 #include "engraving/dom/parenthesis.h"
 #include "engraving/dom/segment.h"
+#include "engraving/dom/slur.h"
 #include "engraving/dom/undo.h"
 
 #include "notation/internal/notation.h"
@@ -43,9 +44,11 @@
 
 #include "internal/services/elementrepositoryservice.h"
 #include "models/notation/lines/ottavasettingsmodel.h"
+#include "models/notation/lines/slurandtiesettingsmodel.h"
 #include "models/notation/parentheses/parenthesissettingsmodel.h"
 
 #include "mocks/globalcontextmock.h"
+#include "mocks/interactivemock.h"
 #include "mocks/notationconfigurationmock.h"
 
 using namespace mu;
@@ -55,6 +58,7 @@ using namespace mu::inspector;
 using namespace mu::notation;
 using namespace muse;
 
+using ::testing::_;
 using ::testing::NiceMock;
 using ::testing::Return;
 
@@ -72,6 +76,11 @@ protected:
 
         m_globalContext = std::make_shared<NiceMock<GlobalContextMock> >();
         modularity::globalIoc()->registerExport<IGlobalContext>("utests", m_globalContext);
+
+        m_interactive = std::make_shared<NiceMock<InteractiveMock> >();
+        ON_CALL(*m_interactive, buttonData(_)).WillByDefault([](IInteractive::Button b) {
+            return IInteractive::ButtonData(b, "");
+        });
     }
 
     void TearDown() override
@@ -91,6 +100,7 @@ protected:
     bool m_useRead302 = true;
     std::shared_ptr<NiceMock<NotationConfigurationMock> > m_config;
     std::shared_ptr<NiceMock<GlobalContextMock> > m_globalContext;
+    std::shared_ptr<NiceMock<InteractiveMock> > m_interactive;
 };
 
 TEST_F(Inspector_ModelsTests, ParenthesisSettingsModelLoadsEditsAndResets)
@@ -235,4 +245,175 @@ TEST_F(Inspector_ModelsTests, OttavaSettingsModelLoadsEditsAndResetsTurningPoint
     EXPECT_NEAR(seg->turningPointOffset(1).x(), 0.0, 1e-6);
     EXPECT_NEAR(seg->turningPointOffset(1).y(), 0.0, 1e-6);
     EXPECT_FALSE(tp2->isModified());
+}
+
+TEST_F(Inspector_ModelsTests, SlurSettingsModelShowsEditedShapeAndResetsInOneUndoStep)
+{
+    EngravingPreviewRenderer renderer(nullptr);
+    ASSERT_TRUE(renderer.setMusic(QStringLiteral("c''4 d''4 e''4 f''4")));
+
+    MasterScore* score = const_cast<MasterScore*>(renderer.score());
+    ASSERT_TRUE(score);
+    score->doLayout();
+
+    Measure* m = score->firstMeasure();
+    ASSERT_TRUE(m);
+    Segment* firstSeg = m->first(SegmentType::ChordRest);
+    Segment* lastSeg = m->last(SegmentType::ChordRest);
+    ASSERT_TRUE(firstSeg && lastSeg && firstSeg != lastSeg);
+
+    Slur* slur = Factory::createSlur(score->dummy());
+    slur->setTrack(0);
+    slur->setTrack2(0);
+    slur->setTick(firstSeg->tick());
+    slur->setTick2(lastSeg->tick());
+    score->addSpanner(slur);
+    score->doLayout();
+
+    ASSERT_FALSE(slur->spannerSegments().empty());
+    SlurSegment* seg = toSlurSegment(slur->spannerSegments().front());
+    ASSERT_TRUE(seg);
+
+    auto notation = bindScore(score);
+    ElementRepositoryService repo(nullptr);
+    SlurAndTieSettingsModel model(nullptr, &repo, SlurAndTieSettingsModel::ElementType::Slur);
+    model.init();
+
+    repo.updateElementList({ seg }, SelState::LIST);
+    EXPECT_FALSE(model.hasEditedShape());
+
+    // Frozen shape makes hasEditedShape true
+    const muse::String frozenVal(u"0.1,0.2;0.3,0.4;0.5,0.6;0.7,0.8;0.05");
+    seg->setProperty(Pid::SLUR_FROZEN_SHAPE, frozenVal);
+    model.onNotationChanged(PropertyIdSet { Pid::SLUR_FROZEN_SHAPE }, StyleIdSet {});
+    EXPECT_TRUE(seg->hasFrozenShape());
+    EXPECT_TRUE(model.hasEditedShape());
+
+    // Multi-bezier knot data also makes hasEditedShape true; resetShape clears both in one undo step
+    const muse::String knotVal(u"0.1,0.0,0.0,-0.5,0.1,0.0;0.1,0.0,0.0,-0.5,0.1,0.0");
+    seg->setProperty(Pid::SLUR_MULTI_BEZIER_DATA, knotVal);
+    model.onNotationChanged(PropertyIdSet { Pid::SLUR_MULTI_BEZIER_DATA }, StyleIdSet {});
+    ASSERT_FALSE(score->undoStack()->canUndo());
+
+    model.resetShape();
+    EXPECT_FALSE(seg->hasFrozenShape());
+    EXPECT_TRUE(seg->getProperty(Pid::SLUR_MULTI_BEZIER_DATA).value<muse::String>().empty());
+    EXPECT_FALSE(model.hasEditedShape());
+    EXPECT_TRUE(score->undoStack()->canUndo());
+
+    // A single undo restores both the frozen shape and the multi-bezier data
+    score->undoRedo(true, nullptr);
+    model.onNotationChanged(PropertyIdSet { Pid::SLUR_FROZEN_SHAPE, Pid::SLUR_MULTI_BEZIER_DATA }, StyleIdSet {});
+    EXPECT_TRUE(seg->hasFrozenShape());
+    EXPECT_FALSE(seg->getProperty(Pid::SLUR_MULTI_BEZIER_DATA).value<muse::String>().empty());
+    EXPECT_TRUE(model.hasEditedShape());
+    EXPECT_FALSE(score->undoStack()->canUndo());
+}
+
+TEST_F(Inspector_ModelsTests, SlurSettingsModelAsksBeforeSwitchingToFlatMiddleWithKnots)
+{
+    EngravingPreviewRenderer renderer(nullptr);
+    ASSERT_TRUE(renderer.setMusic(QStringLiteral("c''4 d''4 e''4 f''4")));
+
+    MasterScore* score = const_cast<MasterScore*>(renderer.score());
+    ASSERT_TRUE(score);
+    score->doLayout();
+
+    Measure* m = score->firstMeasure();
+    ASSERT_TRUE(m);
+    Segment* firstSeg = m->first(SegmentType::ChordRest);
+    Segment* lastSeg = m->last(SegmentType::ChordRest);
+    ASSERT_TRUE(firstSeg && lastSeg && firstSeg != lastSeg);
+
+    Slur* slur = Factory::createSlur(score->dummy());
+    slur->setTrack(0);
+    slur->setTrack2(0);
+    slur->setTick(firstSeg->tick());
+    slur->setTick2(lastSeg->tick());
+    slur->setMultiBezierEnabled(true);
+    slur->setMultiBezierKnotCount(3);
+    score->addSpanner(slur);
+    score->doLayout();
+
+    ASSERT_FALSE(slur->spannerSegments().empty());
+    SlurSegment* seg = toSlurSegment(slur->spannerSegments().front());
+    ASSERT_TRUE(seg);
+
+    const muse::String knotVal(u"0.1,0.0,0.0,-0.5,0.1,0.0;0.1,0.0,0.0,-0.4,0.1,0.0;0.1,0.0,0.0,-0.3,0.1,0.0");
+    seg->setProperty(Pid::SLUR_MULTI_BEZIER_DATA, knotVal);
+
+    auto notation = bindScore(score);
+    ElementRepositoryService repo(nullptr);
+    SlurAndTieSettingsModel model(nullptr, &repo, SlurAndTieSettingsModel::ElementType::Slur);
+    model.interactive.set(m_interactive);
+    model.init();
+
+    repo.updateElementList({ seg }, SelState::LIST);
+    ASSERT_EQ(model.slurCurveMode()->value().toInt(), int(Slur::CurveMode::Normal));
+    ASSERT_TRUE(model.multiBezierEnabled()->value().toBool());
+    ASSERT_TRUE(model.hasEditedShape());
+
+    // 1) Cancel preserves mode, multi-bezier flag, and knot data
+    std::function<void(IInteractive::Result)> resolveQuestion;
+    EXPECT_CALL(*m_interactive, question(_, _, _, _, _, _))
+    .WillOnce([&resolveQuestion](auto, auto, auto, auto, auto, auto) {
+        return muse::async::make_promise<IInteractive::Result>([&resolveQuestion](auto resolve, auto) {
+            resolveQuestion = [resolve](const IInteractive::Result& r) { (void)resolve(r); };
+            return muse::async::Promise<IInteractive::Result>::Result::unchecked();
+        }, muse::async::PromiseType::AsyncByBody);
+    });
+
+    model.slurCurveMode()->setValue(int(Slur::CurveMode::FlatMiddle));
+    ASSERT_TRUE(resolveQuestion);
+    // While the confirmation dialog is open, nothing has been mutated yet
+    EXPECT_EQ(slur->curveMode(), Slur::CurveMode::Normal);
+    EXPECT_EQ(model.slurCurveMode()->value().toInt(), int(Slur::CurveMode::Normal));
+
+    resolveQuestion(IInteractive::Result(int(IInteractive::Button::Cancel)));
+    EXPECT_EQ(slur->curveMode(), Slur::CurveMode::Normal);
+    EXPECT_TRUE(slur->multiBezierEnabled());
+    EXPECT_FALSE(seg->getProperty(Pid::SLUR_MULTI_BEZIER_DATA).value<muse::String>().empty());
+    EXPECT_EQ(model.slurCurveMode()->value().toInt(), int(Slur::CurveMode::Normal));
+    EXPECT_FALSE(score->undoStack()->canUndo());
+
+    // 2) Continue switches to FlatMiddle, disables multi-bezier, and clears knots in ONE undo step
+    resolveQuestion = nullptr;
+    EXPECT_CALL(*m_interactive, question(_, _, _, _, _, _))
+    .WillOnce([&resolveQuestion](auto, auto, auto, auto, auto, auto) {
+        return muse::async::make_promise<IInteractive::Result>([&resolveQuestion](auto resolve, auto) {
+            resolveQuestion = [resolve](const IInteractive::Result& r) { (void)resolve(r); };
+            return muse::async::Promise<IInteractive::Result>::Result::unchecked();
+        }, muse::async::PromiseType::AsyncByBody);
+    });
+
+    model.slurCurveMode()->setValue(int(Slur::CurveMode::FlatMiddle));
+    ASSERT_TRUE(resolveQuestion);
+    resolveQuestion(IInteractive::Result(int(IInteractive::Button::Continue)));
+    EXPECT_EQ(slur->curveMode(), Slur::CurveMode::FlatMiddle);
+    EXPECT_FALSE(slur->multiBezierEnabled());
+    EXPECT_TRUE(seg->getProperty(Pid::SLUR_MULTI_BEZIER_DATA).value<muse::String>().empty());
+    EXPECT_EQ(model.slurCurveMode()->value().toInt(), int(Slur::CurveMode::FlatMiddle));
+    EXPECT_TRUE(score->undoStack()->canUndo());
+
+    // Single undo restores Normal + multi-bezier enabled + original knot data
+    score->undoRedo(true, nullptr);
+    model.onNotationChanged(PropertyIdSet {
+        Pid::SLUR_CURVE_MODE,
+        Pid::SLUR_MULTI_BEZIER_ENABLED,
+        Pid::SLUR_MULTI_BEZIER_DATA
+    }, StyleIdSet {});
+    EXPECT_EQ(slur->curveMode(), Slur::CurveMode::Normal);
+    EXPECT_TRUE(slur->multiBezierEnabled());
+    EXPECT_FALSE(seg->getProperty(Pid::SLUR_MULTI_BEZIER_DATA).value<muse::String>().empty());
+    EXPECT_EQ(model.slurCurveMode()->value().toInt(), int(Slur::CurveMode::Normal));
+    EXPECT_FALSE(score->undoStack()->canUndo());
+
+    // 3) Without knot data, switching to FlatMiddle does not prompt
+    seg->setProperty(Pid::SLUR_MULTI_BEZIER_DATA, muse::String());
+    EXPECT_CALL(*m_interactive, question(_, _, _, _, _, _)).Times(0);
+
+    model.slurCurveMode()->setValue(int(Slur::CurveMode::FlatMiddle));
+    EXPECT_EQ(slur->curveMode(), Slur::CurveMode::FlatMiddle);
+    EXPECT_FALSE(slur->multiBezierEnabled());
+    EXPECT_TRUE(score->undoStack()->canUndo());
 }

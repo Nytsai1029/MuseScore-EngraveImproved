@@ -25,6 +25,7 @@
 #include "inspector/types/linetypes.h"
 #include "inspector/types/commontypes.h"
 
+#include "engraving/dom/slur.h"
 #include "engraving/types/types.h"
 
 #include "translation.h"
@@ -33,6 +34,13 @@ using namespace mu::inspector;
 using namespace mu::engraving;
 
 using IconCode = muse::ui::IconCode::Code;
+
+namespace {
+bool hasSegmentMultiBezierData(const SlurSegment* seg)
+{
+    return seg && !seg->getProperty(Pid::SLUR_MULTI_BEZIER_DATA).value<muse::String>().empty();
+}
+}
 
 SlurAndTieSettingsModel::SlurAndTieSettingsModel(QObject* parent, IElementRepositoryService* repository, ElementType elementType)
     : AbstractInspectorModel(parent, repository)
@@ -128,6 +136,11 @@ bool SlurAndTieSettingsModel::isMultiBezierOptionsAvailable() const
     return m_isMultiBezierOptionsAvailable;
 }
 
+bool SlurAndTieSettingsModel::hasEditedShape() const
+{
+    return m_hasEditedShape;
+}
+
 QVariantList SlurAndTieSettingsModel::possibleLineStyles() const
 {
     QVariantList result {
@@ -140,19 +153,71 @@ QVariantList SlurAndTieSettingsModel::possibleLineStyles() const
     return result;
 }
 
+void SlurAndTieSettingsModel::resetShape()
+{
+    const QList<SlurSegment*> segments = targetSlurSegments();
+    if (segments.isEmpty()) {
+        return;
+    }
+
+    beginCommand(muse::TranslatableString("undoableAction", "Reset slur shape"));
+
+    for (SlurSegment* seg : segments) {
+        if (seg) {
+            seg->reset();
+        }
+    }
+
+    updateNotation();
+    endCommand();
+    loadProperties();
+}
+
+void SlurAndTieSettingsModel::onNotationChanged(const PropertyIdSet& changedPropertyIdSet,
+                                                const StyleIdSet&)
+{
+    if (muse::contains(changedPropertyIdSet, Pid::SLUR_STYLE_TYPE)) {
+        loadPropertyItem(m_lineStyle);
+    }
+    if (muse::contains(changedPropertyIdSet, Pid::SLUR_DIRECTION)) {
+        loadPropertyItem(m_direction);
+    }
+    if (muse::contains(changedPropertyIdSet, Pid::TIE_PLACEMENT)) {
+        loadPropertyItem(m_tiePlacement);
+    }
+    if (muse::contains(changedPropertyIdSet, Pid::MIN_LENGTH)) {
+        loadPropertyItem(m_minLength);
+    }
+    if (muse::contains(changedPropertyIdSet, Pid::SLUR_CURVE_MODE)) {
+        loadPropertyItem(m_slurCurveMode);
+    }
+    if (muse::contains(changedPropertyIdSet, Pid::SLUR_MULTI_BEZIER_ENABLED)) {
+        loadPropertyItem(m_multiBezierEnabled);
+    }
+    if (muse::contains(changedPropertyIdSet, Pid::SLUR_MULTI_BEZIER_KNOT_COUNT)) {
+        loadPropertyItem(m_multiBezierKnotCount);
+    }
+
+    updateHasEditedShape();
+}
+
 void SlurAndTieSettingsModel::createProperties()
 {
     m_lineStyle = buildPropertyItem(mu::engraving::Pid::SLUR_STYLE_TYPE);
     m_direction = buildPropertyItem(mu::engraving::Pid::SLUR_DIRECTION);
     m_tiePlacement = buildPropertyItem(mu::engraving::Pid::TIE_PLACEMENT);
     m_minLength = buildPropertyItem(mu::engraving::Pid::MIN_LENGTH);
-    m_slurCurveMode = buildPropertyItem(mu::engraving::Pid::SLUR_CURVE_MODE);
+    m_slurCurveMode = buildPropertyItem(mu::engraving::Pid::SLUR_CURVE_MODE,
+                                        [this](const Pid pid, const QVariant& newValue) {
+        onSlurCurveModeChanged(pid, newValue);
+    });
     m_multiBezierEnabled = buildPropertyItem(mu::engraving::Pid::SLUR_MULTI_BEZIER_ENABLED);
     m_multiBezierKnotCount = buildPropertyItem(mu::engraving::Pid::SLUR_MULTI_BEZIER_KNOT_COUNT);
     updateIsTiePlacementAvailable();
     updateIsMinLengthAvailable();
     updateisLineStyleAvailable();
     updateIsMultiBezierOptionsAvailable();
+    updateHasEditedShape();
 }
 
 void SlurAndTieSettingsModel::loadProperties()
@@ -168,6 +233,7 @@ void SlurAndTieSettingsModel::loadProperties()
     updateIsMinLengthAvailable();
     updateisLineStyleAvailable();
     updateIsMultiBezierOptionsAvailable();
+    updateHasEditedShape();
 }
 
 void SlurAndTieSettingsModel::resetProperties()
@@ -243,4 +309,134 @@ void SlurAndTieSettingsModel::updateIsMultiBezierOptionsAvailable()
         m_isMultiBezierOptionsAvailable = available;
         emit isMultiBezierOptionsAvailableChanged(m_isMultiBezierOptionsAvailable);
     }
+}
+
+void SlurAndTieSettingsModel::updateHasEditedShape()
+{
+    bool edited = false;
+    for (const SlurSegment* seg : targetSlurSegments()) {
+        if (seg && (seg->hasFrozenShape() || seg->isShapeFrozen() || hasSegmentMultiBezierData(seg))) {
+            edited = true;
+            break;
+        }
+    }
+
+    if (edited != m_hasEditedShape) {
+        m_hasEditedShape = edited;
+        emit hasEditedShapeChanged(m_hasEditedShape);
+    }
+}
+
+QList<SlurSegment*> SlurAndTieSettingsModel::targetSlurSegments() const
+{
+    QList<SlurSegment*> result;
+
+    if (m_repository) {
+        for (EngravingItem* item : m_repository->takeAllElements()) {
+            if (item && item->isSlurSegment()) {
+                result << toSlurSegment(item);
+            }
+        }
+    }
+
+    if (!result.isEmpty()) {
+        return result;
+    }
+
+    for (EngravingItem* item : m_elementList) {
+        if (!item || !item->isSlur()) {
+            continue;
+        }
+        for (SpannerSegment* spSeg : toSlur(item)->spannerSegments()) {
+            if (spSeg && spSeg->isSlurSegment()) {
+                result << toSlurSegment(spSeg);
+            }
+        }
+    }
+
+    return result;
+}
+
+bool SlurAndTieSettingsModel::hasSelectedMultiBezierData() const
+{
+    for (EngravingItem* item : m_elementList) {
+        if (!item || !item->isSlur()) {
+            continue;
+        }
+        for (SpannerSegment* spSeg : toSlur(item)->spannerSegments()) {
+            if (spSeg && spSeg->isSlurSegment() && hasSegmentMultiBezierData(toSlurSegment(spSeg))) {
+                return true;
+            }
+        }
+    }
+
+    return false;
+}
+
+void SlurAndTieSettingsModel::onSlurCurveModeChanged(const Pid pid, const QVariant& newValue)
+{
+    const bool switchingToFlatMiddle = newValue.toInt()
+                                       == static_cast<int>(mu::engraving::Slur::CurveMode::FlatMiddle);
+    if (!switchingToFlatMiddle) {
+        onPropertyValueChanged(pid, newValue);
+        return;
+    }
+
+    //! NOTE FlatMiddle shares SLUR_MULTI_BEZIER_DATA with multi-segment Bezier mode and truncates
+    //! it to 2 knots on layout, so ask before discarding edited multi-segment curve points.
+    if (hasSelectedMultiBezierData() && interactive()) {
+        loadPropertyItem(m_slurCurveMode);
+
+        interactive()->question(
+            muse::trc("inspector", "Switch to flat middle?"),
+            muse::trc("inspector",
+                      "This slur has edited multi-segment curve points. Switching to flat middle will turn off "
+                      "multi-segment curves and clear those points."),
+            { muse::IInteractive::Button::Cancel, muse::IInteractive::Button::Continue },
+            muse::IInteractive::Button::Cancel)
+        .onResolve(this, [this](const muse::IInteractive::Result& res) {
+            if (res.isButton(muse::IInteractive::Button::Continue)) {
+                applyFlatMiddleCurveMode();
+            } else {
+                loadPropertyItem(m_slurCurveMode);
+            }
+        });
+        return;
+    }
+
+    applyFlatMiddleCurveMode();
+}
+
+void SlurAndTieSettingsModel::applyFlatMiddleCurveMode()
+{
+    if (m_elementList.empty()) {
+        return;
+    }
+
+    beginCommand(muse::TranslatableString("undoableAction", "Edit %1").arg(propertyUserName(Pid::SLUR_CURVE_MODE)));
+
+    for (EngravingItem* item : m_elementList) {
+        if (!item || !item->isSlur()) {
+            continue;
+        }
+
+        mu::engraving::Slur* slur = toSlur(item);
+        for (SpannerSegment* spSeg : slur->spannerSegments()) {
+            if (spSeg && spSeg->isSlurSegment() && hasSegmentMultiBezierData(toSlurSegment(spSeg))) {
+                spSeg->undoResetProperty(Pid::SLUR_MULTI_BEZIER_DATA);
+            }
+        }
+
+        if (slur->multiBezierEnabled()) {
+            slur->undoChangeProperty(Pid::SLUR_MULTI_BEZIER_ENABLED, false, PropertyFlags::NOSTYLE);
+        }
+
+        slur->undoChangeProperty(Pid::SLUR_CURVE_MODE,
+                                 static_cast<int>(mu::engraving::Slur::CurveMode::FlatMiddle),
+                                 PropertyFlags::NOSTYLE);
+    }
+
+    updateNotation();
+    endCommand();
+    loadProperties();
 }

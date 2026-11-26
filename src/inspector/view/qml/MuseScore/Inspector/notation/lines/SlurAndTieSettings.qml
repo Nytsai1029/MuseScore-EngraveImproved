@@ -20,6 +20,7 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 import QtQuick 2.15
+import QtQuick.Layouts 1.15
 
 import Muse.Ui 1.0
 import Muse.UiComponents 1.0
@@ -44,14 +45,6 @@ Column {
     objectName: "SlurAndTieSettings"
 
     spacing: 12
-
-    onIsFlatMiddleCurveChanged: {
-        if (isFlatMiddleCurve
-                && multiBezierEnabledSection.propertyItem
-                && Boolean(multiBezierEnabledSection.propertyItem.value)) {
-            multiBezierEnabledSection.propertyItem.value = false
-        }
-    }
 
     function focusOnFirst() {
         styleSection.focusOnFirst()
@@ -144,6 +137,37 @@ Column {
         navigationRowStart: multiBezierEnabledSection.navigationRowEnd + 1
     }
 
+    RowLayout {
+        id: editedShapeSection
+
+        width: parent.width
+        spacing: 8
+
+        visible: root.model ? (root.model.isMultiBezierOptionsAvailable && root.model.hasEditedShape) : false
+
+        StyledTextLabel {
+            Layout.fillWidth: true
+            horizontalAlignment: Text.AlignLeft
+            text: qsTrc("inspector", "Shape edited by hand")
+        }
+
+        FlatButton {
+            id: resetShapeButton
+
+            text: qsTrc("inspector", "Reset shape")
+
+            navigation.name: "ResetSlurShape"
+            navigation.panel: root.navigationPanel
+            navigation.row: multiBezierKnotCountSection.navigationRowEnd + 1
+
+            onClicked: {
+                if (root.model) {
+                    root.model.resetShape()
+                }
+            }
+        }
+    }
+
     FlatRadioButtonGroupPropertyView {
         id: tiePlacementSection
 
@@ -154,7 +178,7 @@ Column {
         titleText: root.isLaissezVib ? qsTrc("inspector", "Laissez vibrer placement") : qsTrc("inspector", "Tie placement")
 
         navigationPanel: root.navigationPanel
-        navigationRowStart: multiBezierKnotCountSection.navigationRowEnd + 1
+        navigationRowStart: resetShapeButton.navigation.row + 1
 
         model: [
             { text: qsTrc("inspector", "Auto"), value: SlurTieTypes.TIE_PLACEMENT_AUTO, title: qsTrc("inspector", "Auto")  },

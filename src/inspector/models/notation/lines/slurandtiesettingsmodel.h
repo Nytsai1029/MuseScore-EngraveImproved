@@ -21,7 +21,13 @@
  */
 #pragma once
 
+#include "global/iinteractive.h"
+
 #include "models/abstractinspectormodel.h"
+
+namespace mu::engraving {
+class SlurSegment;
+}
 
 namespace mu::inspector {
 class SlurAndTieSettingsModel : public AbstractInspectorModel
@@ -39,9 +45,12 @@ class SlurAndTieSettingsModel : public AbstractInspectorModel
     Q_PROPERTY(bool isMinLengthAvailable READ isMinLengthAvailable NOTIFY isMinLengthAvailableChanged)
     Q_PROPERTY(bool isLineStyleAvailable READ isLineStyleAvailable NOTIFY isLineStyleAvailableChanged)
     Q_PROPERTY(bool isMultiBezierOptionsAvailable READ isMultiBezierOptionsAvailable NOTIFY isMultiBezierOptionsAvailableChanged)
+    Q_PROPERTY(bool hasEditedShape READ hasEditedShape NOTIFY hasEditedShapeChanged)
     Q_PROPERTY(bool isLaissezVib READ isLaissezVib CONSTANT)
 
 public:
+    INJECT(muse::IInteractive, interactive)
+
     enum ElementType {
         Slur,
         Tie,
@@ -66,14 +75,20 @@ public:
     bool isMinLengthAvailable() const;
     bool isLineStyleAvailable() const;
     bool isMultiBezierOptionsAvailable() const;
+    bool hasEditedShape() const;
 
     Q_INVOKABLE QVariantList possibleLineStyles() const;
+    Q_INVOKABLE void resetShape();
+
+    void onNotationChanged(const mu::engraving::PropertyIdSet& changedPropertyIdSet,
+                           const mu::engraving::StyleIdSet& changedStyleIdSet) override;
 
 signals:
     void isTiePlacementAvailableChanged(bool available);
     void isMinLengthAvailableChanged(bool available);
     void isLineStyleAvailableChanged(bool available);
     void isMultiBezierOptionsAvailableChanged(bool available);
+    void hasEditedShapeChanged(bool edited);
 
 private:
     void createProperties() override;
@@ -84,6 +99,12 @@ private:
     void updateIsMinLengthAvailable();
     void updateisLineStyleAvailable();
     void updateIsMultiBezierOptionsAvailable();
+    void updateHasEditedShape();
+
+    QList<mu::engraving::SlurSegment*> targetSlurSegments() const;
+    bool hasSelectedMultiBezierData() const;
+    void onSlurCurveModeChanged(const mu::engraving::Pid pid, const QVariant& newValue);
+    void applyFlatMiddleCurveMode();
 
     PropertyItem* m_lineStyle = nullptr;
     PropertyItem* m_direction = nullptr;
@@ -97,6 +118,7 @@ private:
     bool m_isMinLengthAvailable = false;
     bool m_isLineStyleAvailable = false;
     bool m_isMultiBezierOptionsAvailable = false;
+    bool m_hasEditedShape = false;
 
     bool m_isLaissezVib = false;
 };
