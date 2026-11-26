@@ -24,6 +24,7 @@ set(MODULE_TEST_SRC
     ${PROJECT_SOURCE_DIR}/src/engraving/tests/utils/scorerw.cpp
     ${PROJECT_SOURCE_DIR}/src/engraving/tests/utils/scorerw.h
 
+    ${PROJECT_SOURCE_DIR}/src/framework/global/tests/mocks/interactivemock.h
     ${PROJECT_SOURCE_DIR}/src/notation/tests/mocks/globalcontextmock.h
     ${PROJECT_SOURCE_DIR}/src/notation/tests/mocks/notationconfigurationmock.h
 
@@ -42,6 +43,7 @@ set(MODULE_TEST_DATA_ROOT ${CMAKE_CURRENT_LIST_DIR})
 set(MODULE_TEST_INCLUDE
     ${PROJECT_SOURCE_DIR}/src/inspector
     ${PROJECT_SOURCE_DIR}/src/notation/tests
+    ${PROJECT_SOURCE_DIR}/src/framework/global/tests
 )
 
 include(SetupGTest)

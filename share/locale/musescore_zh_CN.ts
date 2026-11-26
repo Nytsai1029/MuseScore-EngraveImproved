@@ -28920,6 +28920,26 @@ pickup measure</source>
         <source>Turning point %1 offset</source>
         <translation>转折点 %1 偏移</translation>
     </message>
+    <message>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/lines/SlurAndTieSettings.qml" line="151"/>
+        <source>Shape edited by hand</source>
+        <translation>形状已手动调整</translation>
+    </message>
+    <message>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/lines/SlurAndTieSettings.qml" line="157"/>
+        <source>Reset shape</source>
+        <translation>重置形状</translation>
+    </message>
+    <message>
+        <location filename="../../src/inspector/models/notation/lines/slurandtiesettingsmodel.cpp" line="390"/>
+        <source>Switch to flat middle?</source>
+        <translation>切换为平连线？</translation>
+    </message>
+    <message>
+        <location filename="../../src/inspector/models/notation/lines/slurandtiesettingsmodel.cpp" line="391"/>
+        <source>This slur has edited multi-segment curve points. Switching to flat middle will turn off multi-segment curves and clear those points.</source>
+        <translation>该圆滑线包含已编辑的多段贝塞尔曲线控制点。切换为平连线将关闭多段贝塞尔曲线并清除这些控制点。</translation>
+    </message>
 </context>
 <context>
     <name>inspector </name>
@@ -40321,6 +40341,11 @@ The score will be saved as:
         <location filename="../../src/notation/internal/notationinteraction.cpp" line="4446"/>
         <source>Change space before note</source>
         <translation>更改音符前空距</translation>
+    </message>
+    <message>
+        <location filename="../../src/inspector/models/notation/lines/slurandtiesettingsmodel.cpp" line="163"/>
+        <source>Reset slur shape</source>
+        <translation>重置圆滑线形状</translation>
     </message>
 </context>
 <context>
