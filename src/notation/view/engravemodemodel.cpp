@@ -166,6 +166,12 @@ bool EngraveModeModel::isWholeLineSelected() const
     return notation && !wholeSelectedLines(notation->elements()->msScore()).empty();
 }
 
+bool EngraveModeModel::canPreviewLines() const
+{
+    INotationPtr notation = globalContext()->currentNotation();
+    return notation && !touchedSelectedLines(notation->elements()->msScore()).empty();
+}
+
 void EngraveModeModel::toggleAutoplace()
 {
     dispatcher()->dispatch("toggle-autoplace");

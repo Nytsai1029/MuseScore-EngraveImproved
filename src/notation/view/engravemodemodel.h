@@ -49,6 +49,9 @@ class EngraveModeModel : public QObject, public muse::Injectable, public muse::a
     //! NOTE One or more lines (systems) are selected whole, so they can be shown as they will be printed
     Q_PROPERTY(bool isWholeLineSelected READ isWholeLineSelected NOTIFY selectionStateChanged)
 
+    //! NOTE A range selection touches one or more lines (systems), which can be expanded and previewed
+    Q_PROPERTY(bool canPreviewLines READ canPreviewLines NOTIFY selectionStateChanged)
+
     muse::Inject<context::IGlobalContext> globalContext = { this };
     muse::Inject<INotationConfiguration> configuration = { this };
     muse::Inject<muse::actions::IActionsDispatcher> dispatcher = { this };
@@ -71,6 +74,7 @@ public:
     bool hasLeadingSpaceSelection() const;
     bool isAutoplaceOn() const;
     bool isWholeLineSelected() const;
+    bool canPreviewLines() const;
 
     Q_INVOKABLE void load();
 

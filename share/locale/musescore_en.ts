@@ -11130,22 +11130,27 @@ followed by dashes</translation>
         <translation type="unfinished">Palettes</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierLayoutPane.qml" line="83"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierLayoutPane.qml" line="84"/>
         <source>Breaks</source>
         <translation type="unfinished">Breaks</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierLayoutPane.qml" line="89"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierLayoutPane.qml" line="90"/>
         <source>Spacers and frames</source>
         <translation type="unfinished">Spacers and frames</translation>
+    </message>
+    <message>
+        <location filename="../../src/appshell/qml/Atelier/AtelierLayoutPane.qml" line="145"/>
+        <source>Shows the selected systems as they will be printed</source>
+        <translation type="unfinished">Shows the selected systems as they will be printed</translation>
     </message>
     <message>
         <source>Style</source>
         <translation type="unfinished">Style</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierLayoutPane.qml" line="111"/>
-        <location filename="../../src/appshell/qml/Atelier/AtelierLayoutPane.qml" line="128"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierLayoutPane.qml" line="112"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierLayoutPane.qml" line="129"/>
         <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="83"/>
         <location filename="../../src/appshell/qml/NotationPage/NotationPage.qml" line="330"/>
         <location filename="../../src/appshell_web/qml/NotationFrame.qml" line="65"/>
@@ -11153,12 +11158,11 @@ followed by dashes</translation>
         <translation type="unfinished">Layout</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierLayoutPane.qml" line="137"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierLayoutPane.qml" line="138"/>
         <source>Preview system</source>
         <translation type="unfinished">Preview system</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierLayoutPane.qml" line="145"/>
         <source>Shows the systems which are selected whole as they will be printed</source>
         <translation type="unfinished">Shows the systems which are selected whole as they will be printed</translation>
     </message>
@@ -18854,19 +18858,19 @@ Fret %1 on strings %2</translation>
 <context>
     <name>engraving/layoutbreaktype</name>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierLayoutPane.qml" line="84"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierLayoutPane.qml" line="85"/>
         <location filename="../../src/engraving/types/typesconv.cpp" line="2304"/>
         <source>System break</source>
         <translation type="unfinished">System break</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierLayoutPane.qml" line="85"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierLayoutPane.qml" line="86"/>
         <location filename="../../src/engraving/types/typesconv.cpp" line="2305"/>
         <source>Page break</source>
         <translation type="unfinished">Page break</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierLayoutPane.qml" line="86"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierLayoutPane.qml" line="87"/>
         <location filename="../../src/engraving/types/typesconv.cpp" line="2306"/>
         <source>Section break</source>
         <translation type="unfinished">Section break</translation>
@@ -21494,19 +21498,19 @@ Fret %1 on strings %2</translation>
 <context>
     <name>engraving/spacertype</name>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierLayoutPane.qml" line="91"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierLayoutPane.qml" line="92"/>
         <location filename="../../src/engraving/dom/spacer.cpp" line="176"/>
         <source>Staff spacer up</source>
         <translation type="unfinished">Staff spacer up</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierLayoutPane.qml" line="90"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierLayoutPane.qml" line="91"/>
         <location filename="../../src/engraving/dom/spacer.cpp" line="178"/>
         <source>Staff spacer down</source>
         <translation type="unfinished">Staff spacer down</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierLayoutPane.qml" line="92"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierLayoutPane.qml" line="93"/>
         <location filename="../../src/engraving/dom/spacer.cpp" line="180"/>
         <source>Staff spacer fixed down</source>
         <translation type="unfinished">Staff spacer fixed down</translation>
@@ -26084,7 +26088,7 @@ Fret %1 on strings %2</translation>
         <translation type="unfinished">Apply</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierLayoutPane.qml" line="97"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierLayoutPane.qml" line="98"/>
         <location filename="../../src/framework/global/internal/interactive.cpp" line="73"/>
         <source>Reset</source>
         <translation type="unfinished">Reset</translation>
@@ -29438,12 +29442,12 @@ pickup measure</translation>
         <translation type="unfinished">Wide dashed</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/models/notation/lines/slurandtiesettingsmodel.cpp" line="390"/>
+        <location filename="../../src/inspector/models/notation/lines/slurandtiesettingsmodel.cpp" line="391"/>
         <source>Switch to flat middle?</source>
         <translation type="unfinished">Switch to flat middle?</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/models/notation/lines/slurandtiesettingsmodel.cpp" line="391"/>
+        <location filename="../../src/inspector/models/notation/lines/slurandtiesettingsmodel.cpp" line="392"/>
         <source>This slur has edited multi-segment curve points. Switching to flat middle will turn off multi-segment curves and clear those points.</source>
         <translation type="unfinished">This slur has edited multi-segment curve points. Switching to flat middle will turn off multi-segment curves and clear those points.</translation>
     </message>
@@ -53346,7 +53350,7 @@ The score will be saved as:
     <message>
         <location filename="../../src/inspector/models/abstractinspectormodel.cpp" line="414"/>
         <location filename="../../src/inspector/models/notation/frames/verticalframesettingsmodel.cpp" line="65"/>
-        <location filename="../../src/inspector/models/notation/lines/slurandtiesettingsmodel.cpp" line="415"/>
+        <location filename="../../src/inspector/models/notation/lines/slurandtiesettingsmodel.cpp" line="416"/>
         <location filename="../../src/inspector/models/notation/notes/noteheads/noteheadsettingsmodel.cpp" line="241"/>
         <location filename="../../src/inspector/models/notation/notes/stems/stemsettingsmodel.cpp" line="139"/>
         <location filename="../../src/notation/view/abstractelementpopupmodel.cpp" line="208"/>

@@ -310,8 +310,17 @@ void NotationPaintView::hideLinePreviewIfNoWholeLine()
 
 void NotationPaintView::setLinePreviewShown(bool shown)
 {
-    if (shown && (!notation() || wholeSelectedLines(notation()->elements()->msScore()).empty())) {
-        shown = false;
+    if (shown) {
+        if (!notation()) {
+            shown = false;
+        } else if (engraving::Score* score = notation()->elements()->msScore();
+                   wholeSelectedLines(score).empty()) {
+            if (expandSelectionToWholeLines(score)) {
+                notation()->interaction()->selectionChanged().notify();
+            } else {
+                shown = false;
+            }
+        }
     }
 
     if (m_isLinePreviewShown == shown) {

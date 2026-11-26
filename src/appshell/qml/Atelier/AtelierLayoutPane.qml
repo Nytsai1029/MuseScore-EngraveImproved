@@ -50,7 +50,7 @@ Item {
         id: actions
 
         actionCodes: [
-            "fit-music-reflow", "measures-per-system",
+            "fit-music-reflow", "measures-per-system", "apply-japanese-spacing",
             "system-break", "page-break", "section-break", "toggle-system-lock",
             "insert-vbox", "insert-hbox", "insert-textframe",
             "reset", "reset-beammode", "reset-text-style-overrides", "reset-stretch",
@@ -79,6 +79,7 @@ Item {
     readonly property var lines: [
         { code: "fit-music-reflow" },
         { code: "measures-per-system" },
+        { code: "apply-japanese-spacing" },
 
         { section: qsTrc("appshell", "Breaks") },
         { code: "system-break", title: qsTrc("engraving/layoutbreaktype", "System break") },
@@ -137,12 +138,11 @@ Item {
             text: qsTrc("appshell", "Preview system")
             textFont: AtStyle.font(12, Font.Medium)
 
-            //! NOTE: the systems are selected whole: from the first measure of a system to the last measure
-            //! of the same system or of a later one
+            //! NOTE: any range selection expands to the whole systems it touches when previewed
             checked: Boolean(root.notationView) && root.notationView.isLinePreviewShown
-            enabled: checked || (Boolean(root.notationView) && engraveModel.isWholeLineSelected)
+            enabled: checked || (Boolean(root.notationView) && engraveModel.canPreviewLines)
 
-            toolTipTitle: qsTrc("appshell", "Shows the systems which are selected whole as they will be printed")
+            toolTipTitle: qsTrc("appshell", "Shows the selected systems as they will be printed")
 
             navigation.panel: navPanel
             navigation.name: "PreviewSystem"
