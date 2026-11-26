@@ -43,6 +43,7 @@
 #include "notation/view/engravingoptions/engravingpreviewrenderer.h"
 
 #include "internal/services/elementrepositoryservice.h"
+#include "models/inspectormodelcreator.h"
 #include "models/notation/lines/ottavasettingsmodel.h"
 #include "models/notation/lines/slurandtiesettingsmodel.h"
 #include "models/notation/parentheses/parenthesissettingsmodel.h"
@@ -125,13 +126,19 @@ TEST_F(Inspector_ModelsTests, ParenthesisSettingsModelLoadsEditsAndResets)
     note->add(paren);
     score->doLayout();
 
-    // Verify model-type discovery maps PARENTHESIS to TYPE_PARENTHESIS
+    // Verify model-type discovery and InspectorModelCreator wire PARENTHESIS -> ParenthesisSettingsModel
     const ElementKey key = AbstractInspectorModel::makeKey(paren);
     EXPECT_EQ(AbstractInspectorModel::modelTypeByElementKey(key), InspectorModelType::TYPE_PARENTHESIS);
 
     auto notation = bindScore(score);
     ElementRepositoryService repo(nullptr);
-    ParenthesisSettingsModel model(nullptr, &repo);
+    InspectorModelCreator creator;
+    std::unique_ptr<AbstractInspectorModel> created(
+        creator.newInspectorModel(InspectorModelType::TYPE_PARENTHESIS, nullptr, &repo));
+    ASSERT_TRUE(created);
+    auto* modelPtr = qobject_cast<ParenthesisSettingsModel*>(created.get());
+    ASSERT_TRUE(modelPtr);
+    ParenthesisSettingsModel& model = *modelPtr;
     model.init();
 
     repo.updateElementList({ paren }, SelState::LIST);
