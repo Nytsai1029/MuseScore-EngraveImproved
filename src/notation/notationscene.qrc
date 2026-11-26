@@ -128,6 +128,7 @@
         <file>qml/MuseScore/NotationScene/internal/EngravingOptions/EoChoice.qml</file>
         <file>qml/MuseScore/NotationScene/internal/EngravingOptions/EoColor.qml</file>
         <file>qml/MuseScore/NotationScene/internal/EngravingOptions/EoContext.qml</file>
+        <file>qml/MuseScore/NotationScene/internal/EngravingOptions/EoCurveSet.qml</file>
         <file>qml/MuseScore/NotationScene/internal/EngravingOptions/EoCustom.qml</file>
         <file>qml/MuseScore/NotationScene/internal/EngravingOptions/EoEditor.qml</file>
         <file>qml/MuseScore/NotationScene/internal/EngravingOptions/EoFilter.js</file>
@@ -165,6 +166,7 @@
         <file>qml/MuseScore/NotationScene/internal/EngravingOptions/EoToggle.qml</file>
         <file>qml/MuseScore/NotationScene/internal/EngravingOptions/editors/EoChoiceEditor.qml</file>
         <file>qml/MuseScore/NotationScene/internal/EngravingOptions/editors/EoColorEditor.qml</file>
+        <file>qml/MuseScore/NotationScene/internal/EngravingOptions/editors/EoCurveSetEditor.qml</file>
         <file>qml/MuseScore/NotationScene/internal/EngravingOptions/editors/EoFontEditor.qml</file>
         <file>qml/MuseScore/NotationScene/internal/EngravingOptions/editors/EoFontStyleEditor.qml</file>
         <file>qml/MuseScore/NotationScene/internal/EngravingOptions/editors/EoAlignEditor.qml</file>

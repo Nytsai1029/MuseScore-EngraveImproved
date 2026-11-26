@@ -77,11 +77,16 @@ function joined(texts) {
 //! and the titles of its section and of its page, so that a search for the name of a page finds all of it
 function searchedText(option, section, page) {
     var texts = [option.fullTitle, option.hint, option.sid, section.title, page.title]
-    texts = texts.concat(option.keywords, page.keywords)
+    texts = texts.concat(option.keywords, page.keywords, option.extraSids)
 
     var choices = option.choices
     for (var i = 0; Boolean(choices) && i < choices.length; ++i) {
         texts.push(choices[i].title)
+    }
+
+    var curves = option.curves
+    for (var j = 0; Boolean(curves) && j < curves.length; ++j) {
+        texts.push(curves[j].title)
     }
 
     return joined(texts)

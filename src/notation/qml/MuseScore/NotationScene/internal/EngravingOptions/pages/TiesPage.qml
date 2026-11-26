@@ -34,6 +34,48 @@ EoPage {
     group: qsTrc("notation/engravingoptions", "Notes and rests")
 
     EoSection {
+        title: qsTrc("notation/engravingoptions", "Thickness and ends")
+        music: "c''2~ c''2"
+
+        EoNumber {
+            sid: "tieEndWidth"
+            title: qsTrc("notation/editstyle/slursandties", "Line thickness at end:")
+            step: 0.01
+        }
+
+        EoNumber {
+            sid: "tieMidWidth"
+            title: qsTrc("notation/editstyle/slursandties", "Line thickness middle:")
+            hint: qsTrc("notation/engravingoptions",
+                        "Short ties are thinner than this: see ‘Slurs and ties shorter than this are thinner’ on the " +
+                        "Slurs page.")
+            step: 0.01
+        }
+
+        EoNumber {
+            sid: "tieDottedWidth"
+            music: "\\tieDotted c''2~ c''2"
+            title: qsTrc("notation/engravingoptions", "Thickness of dotted and dashed ties")
+            step: 0.01
+        }
+
+        EoChoice {
+            sid: "tieEndStyle"
+            music: "c''2~ c''2"
+            musicStyle: ({ tieEndWidth: 0.14 })
+            title: qsTrc("notation/engravingoptions", "End style")
+            hint: qsTrc("notation/engravingoptions",
+                        "‘Flat-cut’: solid tie ends are cut square to the curve. ‘Rounded’: each end is closed with " +
+                        "a half-circle cap.")
+            presentation: "segmented"
+            choices: [
+                { value: 0, title: qsTrc("notation/engravingoptions", "Flat-cut") },
+                { value: 1, title: qsTrc("notation/engravingoptions", "Rounded") }
+            ]
+        }
+    }
+
+    EoSection {
         title: qsTrc("notation/engravingoptions", "Placement")
 
         EoChoice {
@@ -90,118 +132,18 @@ EoPage {
     }
 
     EoSection {
-        title: qsTrc("notation/engravingoptions", "Thickness")
-        music: "c''2~ c''2"
-
-        EoNumber {
-            sid: "tieEndWidth"
-            title: qsTrc("notation/editstyle/slursandties", "Line thickness at end:")
-            step: 0.01
-        }
-
-        EoNumber {
-            sid: "tieMidWidth"
-            title: qsTrc("notation/editstyle/slursandties", "Line thickness middle:")
-            hint: qsTrc("notation/engravingoptions",
-                        "Short ties are thinner than this: see ‘Slurs and ties shorter than this are thinner’ on the " +
-                        "Slurs page.")
-            step: 0.01
-        }
-
-        EoNumber {
-            sid: "tieDottedWidth"
-            music: "\\tieDotted c''2~ c''2"
-            title: qsTrc("notation/engravingoptions", "Thickness of dotted and dashed ties")
-            step: 0.01
-        }
-    }
-
-    EoSection {
-        title: qsTrc("notation/engravingoptions", "Length and height")
-        music: "c''2~ c''2 | c'4 \\laissezVibrer"
-
-        EoNumber {
-            sid: "minTieLength"
-            music: "<c'' e'' g''>16~ <c'' e'' g''>16 r8 r2"
-            title: qsTrc("notation/engravingoptions", "Minimum tie length")
-            hint: qsTrc("notation/engravingoptions",
-                        "Tied notes are spaced far enough apart for the tie between them to be at least this long.")
-            step: 0.1
-        }
-
-        EoNumber {
-            sid: "minHangingTieLength"
-            title: qsTrc("notation/editstyle/slursandties", "Minimum hanging tie length:")
-            hint: qsTrc("notation/engravingoptions",
-                        "The same for a tie which is cut off at one end: the half of a tie before or after a system " +
-                        "break, and ties into or out of a repeat or volta.")
-            step: 0.1
-        }
-
-        EoNumber {
-            sid: "tieMinShoulderHeight"
-            title: qsTrc("notation/editstyle/slursandties", "Minimum tie height:")
-            hint: qsTrc("notation/engravingoptions",
-                        "Height of the shortest ties. Tie heights are measured at the control points of the curve; " +
-                        "the arc itself rises three quarters as high.")
-        }
-
-        EoNumber {
-            sid: "tieMaxShoulderHeight"
-            title: qsTrc("notation/editstyle/slursandties", "Maximum tie height:")
-            hint: qsTrc("notation/engravingoptions", "However long a tie is, it does not arch higher than this.")
-        }
-
-        EoNumber {
-            sid: "tieShoulderHeightFactor"
-            music: "c''2~ c''2"
-            title: qsTrc("notation/engravingoptions", "Height gained with length")
-            hint: qsTrc("notation/engravingoptions",
-                        "Longer ties arch higher: a tie 4 sp longer than the ‘Tie length with the minimum height’ is " +
-                        "higher than the minimum by twice this value (in sp), one 9 sp longer by three times, up to " +
-                        "the maximum height.")
-            max: 2
-        }
-
-        EoNumber {
-            sid: "tieShoulderHeightReferenceLength"
-            music: "a''2~ a''2"
-            title: qsTrc("notation/engravingoptions", "Tie length with the minimum height")
-            hint: qsTrc("notation/engravingoptions",
-                        "A tie of this length gets the ‘Minimum tie height’; from there the height grows with the " +
-                        "length.")
-            max: 5
-            step: 0.1
-            decimals: 1
-        }
-
-        EoNumber {
-            sid: "tieShoulderWidth"
-            music: "c''2~ c''2"
-            title: qsTrc("notation/engravingoptions", "Shoulder width")
-            hint: qsTrc("notation/engravingoptions",
-                        "How square the tie is: with a larger value the ends rise more steeply and the middle is " +
-                        "flatter; with a smaller value the tie is more pointed. It is the distance between the two " +
-                        "control points of the curve, as a fraction of the tie’s length.")
-            max: 1
-        }
-
-        EoNumber {
-            sid: "tieStackedClearance"
-            music: "<c'' d'' e'' f''>2~ <c'' d'' e'' f''>2"
-            title: qsTrc("notation/engravingoptions", "Gap between stacked ties")
-            hint: qsTrc("notation/engravingoptions",
-                        "The least white space between two neighbouring ties of a chord which curve the same way; " +
-                        "ties which would be closer have their arcs pushed apart.")
-            max: 1
-            step: 0.025
-            decimals: 3
-        }
-    }
-
-    EoSection {
-        title: qsTrc("notation/engravingoptions", "End points")
-        music: situation.value === "chord" ? "<c'' e'' g''>2~ <c'' e'' g''>2" : "a'2~ a'2 | e''2~ e''2"
+        title: qsTrc("notation/engravingoptions", "Connection and end points")
+        music: situation.value === "inner"
+               ? (stemDir.value === "up" ? "\\stemUp <c' e' g'>2~ <c' e' g'>2"
+                  : stemDir.value === "down" ? "\\stemDown <c' e' g'>2~ <c' e' g'>2"
+                  : "<c'' e'' g''>2~ <c'' e'' g''>2")
+               : situation.value === "second"
+               ? (stemDir.value === "up" ? "\\stemUp <c' d' g'>2~ <c' d' g'>2"
+                  : stemDir.value === "down" ? "\\stemDown <c' d' g'>2~ <c' d' g'>2"
+                  : "<c'' d'' g''>2~ <c'' d'' g''>2")
+               : (stemDir.value === "up" ? "\\stemUp a'2~ a'2"
+                  : stemDir.value === "down" ? "\\stemDown e''2~ e''2"
+                  : "a'2~ a'2 | e''2~ e''2")
 
         EoContext {
             id: situation
@@ -209,8 +151,21 @@ EoPage {
             title: qsTrc("notation/engravingoptions", "Show the option on")
             value: "single"
             choices: [
-                { value: "single", title: qsTrc("notation/engravingoptions", "Single notes") },
-                { value: "chord", title: qsTrc("notation/engravingoptions", "Chords") }
+                { value: "single", title: qsTrc("notation/engravingoptions", "Single note / outer note of a chord") },
+                { value: "inner", title: qsTrc("notation/engravingoptions", "Inner note of a chord") },
+                { value: "second", title: qsTrc("notation/engravingoptions", "Inner second") }
+            ]
+        }
+
+        EoContext {
+            id: stemDir
+
+            title: qsTrc("notation/engravingoptions", "Stem direction")
+            value: "auto"
+            choices: [
+                { value: "auto", title: qsTrc("notation/engravingoptions", "Auto") },
+                { value: "up", title: qsTrc("notation/engravingoptions", "Up") },
+                { value: "down", title: qsTrc("notation/engravingoptions", "Down") }
             ]
         }
 
@@ -323,8 +278,196 @@ EoPage {
     }
 
     EoSection {
-        title: qsTrc("notation/engravingoptions", "Ties and staff lines")
-        music: "a'8~ a'8 c''8~ c''8"
+        title: qsTrc("notation/engravingoptions", "Curve shape")
+        showsControlPoints: true
+        music: curveSpan.value === "short" ? "c''8~ c''8 r4"
+               : curveSpan.value === "medium" ? "c''2~ c''2"
+               : "c''1~ | c''1"
+
+        EoContext {
+            id: curveSpan
+
+            title: qsTrc("notation/engravingoptions", "Reference length")
+            value: "medium"
+            choices: [
+                { value: "short", title: qsTrc("notation/engravingoptions", "Short") },
+                { value: "medium", title: qsTrc("notation/engravingoptions", "Medium") },
+                { value: "long", title: qsTrc("notation/engravingoptions", "Long") }
+            ]
+        }
+
+        EoToggle {
+            sid: "tieCurveByReferenceSpans"
+            music: "c''16~ c''16 c''4~ c''4 c''2~ c''2"
+            title: qsTrc("notation/engravingoptions", "Define tie curve by reference spans")
+            hint: qsTrc("notation/engravingoptions",
+                        "On: tie height and control-point distance are interpolated from the three reference spans " +
+                        "below. Off: they follow the formula.")
+        }
+
+        EoCurveSet {
+            title: qsTrc("notation/engravingoptions", "Reference spans")
+            hint: qsTrc("notation/engravingoptions",
+                        "Each curve is defined by its span, control-point height and distance between the two " +
+                        "control points; other tie lengths interpolate smoothly between them.")
+            curvesEnabled: Boolean(page.value("tieCurveByReferenceSpans"))
+            previewContext: curveSpan
+            curves: [
+                {
+                    title: qsTrc("notation/engravingoptions", "Short"),
+                    spanSid: "tieShortSpan",
+                    heightSid: "tieShortHeight",
+                    distanceSid: "tieShortControlDistance"
+                },
+                {
+                    title: qsTrc("notation/engravingoptions", "Medium"),
+                    spanSid: "tieMediumSpan",
+                    heightSid: "tieMediumHeight",
+                    distanceSid: "tieMediumControlDistance"
+                },
+                {
+                    title: qsTrc("notation/engravingoptions", "Long"),
+                    spanSid: "tieLongSpan",
+                    heightSid: "tieLongHeight",
+                    distanceSid: "tieLongControlDistance"
+                }
+            ]
+        }
+
+        EoNumber {
+            sid: "tieShoulderHeightFactor"
+            music: "c''2~ c''2"
+            enabled: !Boolean(page.value("tieCurveByReferenceSpans"))
+            title: qsTrc("notation/engravingoptions", "Height gained with length")
+            hint: qsTrc("notation/engravingoptions",
+                        "Longer ties arch higher: a tie 4 sp longer than the ‘Tie length with the minimum height’ is " +
+                        "higher than the minimum by twice this value (in sp), one 9 sp longer by three times, up to " +
+                        "the maximum height.")
+            max: 2
+        }
+
+        EoNumber {
+            sid: "tieShoulderHeightReferenceLength"
+            music: "a''2~ a''2"
+            enabled: !Boolean(page.value("tieCurveByReferenceSpans"))
+            title: qsTrc("notation/engravingoptions", "Tie length with the minimum height")
+            hint: qsTrc("notation/engravingoptions",
+                        "A tie of this length gets the ‘Minimum tie height’; from there the height grows with the " +
+                        "length.")
+            max: 5
+            step: 0.1
+            decimals: 1
+        }
+
+        EoNumber {
+            sid: "tieShoulderWidth"
+            music: "c''2~ c''2"
+            enabled: !Boolean(page.value("tieCurveByReferenceSpans"))
+            title: qsTrc("notation/engravingoptions", "Shoulder width")
+            hint: qsTrc("notation/engravingoptions",
+                        "How square the tie is: with a larger value the ends rise more steeply and the middle is " +
+                        "flatter; with a smaller value the tie is more pointed. It is the distance between the two " +
+                        "control points of the curve, as a fraction of the tie’s length.")
+            max: 1
+        }
+    }
+
+    EoSection {
+        title: qsTrc("notation/engravingoptions", "Gaps at signatures")
+        music: "\\time 4/4 c''1~ | \\key 2 c''1"
+
+        EoToggle {
+            sid: "tieGapAtKeySig"
+            music: "\\time 4/4 c''1~ | \\key 2 c''1"
+            title: qsTrc("notation/engravingoptions", "Leave a gap at key signatures")
+            hint: qsTrc("notation/engravingoptions",
+                        "Masks a tie where it crosses a key signature so the accidentals stay legible.")
+        }
+
+        EoNumber {
+            sid: "tieGapAtKeySigPadding"
+            music: "\\time 4/4 c''1~ | \\key 2 c''1"
+            musicStyle: ({ tieGapAtKeySig: true })
+            enabled: Boolean(page.value("tieGapAtKeySig"))
+            title: qsTrc("notation/engravingoptions", "Gap width around key signature")
+            hint: qsTrc("notation/engravingoptions",
+                        "Extra clear space kept on each side of the key signature when leaving a gap.")
+            min: 0
+            max: 1
+            step: 0.01
+            decimals: 2
+        }
+
+        EoToggle {
+            sid: "tieGapAtTimeSig"
+            music: "\\time 4/4 b'1~ | \\time 3/4 b'2 r4"
+            title: qsTrc("notation/engravingoptions", "Leave a gap at time signatures")
+            hint: qsTrc("notation/engravingoptions",
+                        "Masks a tie where it crosses a time signature so the figures stay legible.")
+        }
+
+        EoNumber {
+            sid: "tieGapAtTimeSigPadding"
+            music: "\\time 4/4 b'1~ | \\time 3/4 b'2 r4"
+            musicStyle: ({ tieGapAtTimeSig: true })
+            enabled: Boolean(page.value("tieGapAtTimeSig"))
+            title: qsTrc("notation/engravingoptions", "Gap width around time signature")
+            hint: qsTrc("notation/engravingoptions",
+                        "Extra clear space kept on each side of the time signature when leaving a gap.")
+            min: 0
+            max: 1
+            step: 0.01
+            decimals: 2
+        }
+    }
+
+    EoSection {
+        title: qsTrc("notation/engravingoptions", "Length and limits")
+        music: "c''2~ c''2 | c'4 \\laissezVibrer"
+
+        EoNumber {
+            sid: "minTieLength"
+            music: "<c'' e'' g''>16~ <c'' e'' g''>16 r8 r2"
+            title: qsTrc("notation/engravingoptions", "Minimum tie length")
+            hint: qsTrc("notation/engravingoptions",
+                        "Tied notes are spaced far enough apart for the tie between them to be at least this long.")
+            step: 0.1
+        }
+
+        EoNumber {
+            sid: "minHangingTieLength"
+            title: qsTrc("notation/editstyle/slursandties", "Minimum hanging tie length:")
+            hint: qsTrc("notation/engravingoptions",
+                        "The same for a tie which is cut off at one end: the half of a tie before or after a system " +
+                        "break, and ties into or out of a repeat or volta.")
+            step: 0.1
+        }
+
+        EoNumber {
+            sid: "tieMinShoulderHeight"
+            title: qsTrc("notation/editstyle/slursandties", "Minimum tie height:")
+            hint: qsTrc("notation/engravingoptions",
+                        "Height of the shortest ties. Tie heights are measured at the control points of the curve; " +
+                        "the arc itself rises three quarters as high.")
+        }
+
+        EoNumber {
+            sid: "tieMaxShoulderHeight"
+            title: qsTrc("notation/editstyle/slursandties", "Maximum tie height:")
+            hint: qsTrc("notation/engravingoptions", "However long a tie is, it does not arch higher than this.")
+        }
+
+        EoNumber {
+            sid: "tieStackedClearance"
+            music: "<c'' d'' e'' f''>2~ <c'' d'' e'' f''>2"
+            title: qsTrc("notation/engravingoptions", "Gap between stacked ties")
+            hint: qsTrc("notation/engravingoptions",
+                        "The least white space between two neighbouring ties of a chord which curve the same way; " +
+                        "ties which would be closer have their arcs pushed apart.")
+            max: 1
+            step: 0.025
+            decimals: 3
+        }
 
         EoNumber {
             sid: "tieEndpointStaffLineMargin"

@@ -58,6 +58,8 @@ Loader {
             return option.presentation === "tiles" || option.presentation === "list"
         case "text":
             return option.multiline
+        case "curveSet":
+            return true
         }
         return false
     }
@@ -76,6 +78,7 @@ Loader {
         case "font": return fontComp
         case "align": return alignComp
         case "fontStyle": return fontStyleComp
+        case "curveSet": return curveSetComp
         case "choice":
             switch (option.presentation) {
             case "tiles": return root.compact ? choiceComp : tilesComp
@@ -221,6 +224,20 @@ Loader {
     Component {
         id: tilesComp
         EoTilesEditor {
+            option: root.option
+            optionsModel: root.optionsModel
+            session: root.session
+            navigationPanel: root.navigationPanel
+            navigationRow: root.navigationRow
+            navigationColumn: root.navigationColumn
+            compact: root.compact
+            musicInfo: root.musicInfo
+            musicStyle: root.musicStyle
+        }
+    }
+    Component {
+        id: curveSetComp
+        EoCurveSetEditor {
             option: root.option
             optionsModel: root.optionsModel
             session: root.session

@@ -53690,5 +53690,179 @@ The score will be saved as:
         <source>Reset text style</source>
         <translation>重置文本样式</translation>
     </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="64"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="66"/>
+        <source>End style</source>
+        <translation>末端样式</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="65"/>
+        <source>‘Flat-cut’: solid slur ends are cut square to the curve. ‘Rounded’: each end is closed with a half-circle cap.</source>
+        <translation>“平切端”：实心圆滑线两端垂直于曲线平切。“圆滑端”：两端以半圆封口。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="70"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="72"/>
+        <source>Flat-cut</source>
+        <translation>平切端</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="71"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="73"/>
+        <source>Rounded</source>
+        <translation>圆滑端</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="281"/>
+        <source>Curve shape</source>
+        <translation>曲线形态</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="290"/>
+        <source>Reference length</source>
+        <translation>基准跨度</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="293"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="317"/>
+        <source>Short</source>
+        <translation>短基准</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="294"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="323"/>
+        <source>Medium</source>
+        <translation>中基准</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="295"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="329"/>
+        <source>Long</source>
+        <translation>长基准</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="302"/>
+        <source>Define tie curve by reference spans</source>
+        <translation>按三基准跨度定义延音线曲线</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="303"/>
+        <source>On: tie height and control-point distance are interpolated from the three reference spans below. Off: they follow the formula.</source>
+        <translation>开启：根据下方短、中、长三组基准跨度插值计算延音线的控制点高度与控制点间距。关闭：按默认公式计算。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="309"/>
+        <source>Reference spans</source>
+        <translation>基准跨度曲线</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="310"/>
+        <source>Each curve is defined by its span, control-point height and distance between the two control points; other tie lengths interpolate smoothly between them.</source>
+        <translation>每条基准曲线由跨度、控制点高度与控制点间距确定；其他长度的延音线在三组基准之间线性插值。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="376"/>
+        <source>Gaps at signatures</source>
+        <translation>调号与拍号留白</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="382"/>
+        <source>Leave a gap at key signatures</source>
+        <translation>为调号留白</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="383"/>
+        <source>Masks a tie where it crosses a key signature so the accidentals stay legible.</source>
+        <translation>延音线穿过调号时在调号周围遮挡留白，避免压住调号变音记号。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="392"/>
+        <source>Gap width around key signature</source>
+        <translation>调号周围留白宽度</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="393"/>
+        <source>Extra clear space kept on each side of the key signature when leaving a gap.</source>
+        <translation>为调号留白时，在调号四周额外留出的空白宽度。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="404"/>
+        <source>Leave a gap at time signatures</source>
+        <translation>为拍号留白</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="405"/>
+        <source>Masks a tie where it crosses a time signature so the figures stay legible.</source>
+        <translation>延音线穿过拍号时在拍号周围遮挡留白，避免压住拍号数字。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="414"/>
+        <source>Gap width around time signature</source>
+        <translation>拍号周围留白宽度</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="415"/>
+        <source>Extra clear space kept on each side of the time signature when leaving a gap.</source>
+        <translation>为拍号留白时，在拍号四周额外留出的空白宽度。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="425"/>
+        <source>Length and limits</source>
+        <translation>长度与限制</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="37"/>
+        <source>Thickness and ends</source>
+        <translation>粗细与末端</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="67"/>
+        <source>‘Flat-cut’: solid tie ends are cut square to the curve. ‘Rounded’: each end is closed with a half-circle cap.</source>
+        <translation>“平切端”：实心延音线两端垂直于曲线平切。“圆滑端”：两端以半圆封口。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="135"/>
+        <source>Connection and end points</source>
+        <translation>连接与端点</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="154"/>
+        <source>Single note / outer note of a chord</source>
+        <translation>单音 / 和弦外侧音</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="155"/>
+        <source>Inner note of a chord</source>
+        <translation>和弦内层音</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="156"/>
+        <source>Inner second</source>
+        <translation>内层二度音</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/editors/EoCurveSetEditor.qml" line="331"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/editors/EoCurveSetEditor.qml" line="350"/>
+        <source>Span</source>
+        <translation>跨度</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/editors/EoCurveSetEditor.qml" line="368"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/editors/EoCurveSetEditor.qml" line="387"/>
+        <source>Control-point height</source>
+        <translation>控制点高度</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/editors/EoCurveSetEditor.qml" line="398"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/editors/EoCurveSetEditor.qml" line="417"/>
+        <source>Control-point distance</source>
+        <translation>控制点间距</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/editors/EoCurveSetEditor.qml" line="459"/>
+        <source>Keep the proportion of span and control-point distance</source>
+        <translation>保持跨度与控制点间距的比例</translation>
+    </message>
 </context>
 </TS>

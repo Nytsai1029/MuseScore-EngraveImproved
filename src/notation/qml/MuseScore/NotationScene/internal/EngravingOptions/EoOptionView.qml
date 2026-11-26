@@ -225,7 +225,7 @@ FocusScope {
                         navigation.panel: root.navigationPanel
                         navigation.row: root.navigationRow
                         navigation.column: 100
-                        navigation.name: "Reset_" + root.option.sid
+                        navigation.name: "Reset_" + (Boolean(root.option.sid) ? root.option.sid : root.option.kind)
                         navigation.accessible.name: toolTipTitle + ": " + root.plainTitle
 
                         onClicked: {

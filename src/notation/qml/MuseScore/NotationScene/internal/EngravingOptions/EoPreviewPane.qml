@@ -53,8 +53,8 @@ Item {
     readonly property var musicInfo: EoMusic.musicInfoOf(option, section, page)
     readonly property string music: musicInfo.music
     readonly property var musicStyle: EoMusic.musicStyleOf(option, section, page)
-    readonly property var styleItem: Boolean(option) ? optionsModel.item(option.sid) : null
-    readonly property string valueKind: Boolean(option) ? optionsModel.valueKind(option.sid) : ""
+    readonly property var styleItem: Boolean(option) && Boolean(option.sid) ? optionsModel.item(option.sid) : null
+    readonly property string valueKind: Boolean(option) && Boolean(option.sid) ? optionsModel.valueKind(option.sid) : ""
 
     //! NOTE: a switch, a distance, an offset or a number changes the picture in a way which can be seen
     readonly property bool isShownByEffect: ["spatium", "real", "int", "bool", "point"].indexOf(valueKind) >= 0
@@ -147,6 +147,8 @@ Item {
                 //! NOTE: a point (an offset, of which an option may edit x and y or one axis) is washed, not dragged
                 isDraggable: Boolean(root.option) && root.option.kind === "number" && !root.option.axis
                 showsHandles: root.dialogState.showsHandles
+                showsControlPoints: (Boolean(root.option) && Boolean(root.option.showsControlPoints))
+                                    || (Boolean(root.section) && Boolean(root.section.showsControlPoints))
                 showingProbed: compareButton.held
 
                 dragMinimum: Boolean(root.option) && root.option.min !== undefined

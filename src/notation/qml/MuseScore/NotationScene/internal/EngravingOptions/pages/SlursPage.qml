@@ -57,6 +57,21 @@ EoPage {
             step: 0.01
         }
 
+        EoChoice {
+            sid: "slurEndStyle"
+            music: "c''4( d'' e'' f'')"
+            musicStyle: ({ slurEndWidth: 0.14 })
+            title: qsTrc("notation/engravingoptions", "End style")
+            hint: qsTrc("notation/engravingoptions",
+                        "‘Flat-cut’: solid slur ends are cut square to the curve. ‘Rounded’: each end is closed with " +
+                        "a half-circle cap.")
+            presentation: "segmented"
+            choices: [
+                { value: 0, title: qsTrc("notation/engravingoptions", "Flat-cut") },
+                { value: 1, title: qsTrc("notation/engravingoptions", "Rounded") }
+            ]
+        }
+
         EoNumber {
             sid: "slurTieShortLengthLimit"
             music: "c''16~ c''16 c''2~ c''2"
