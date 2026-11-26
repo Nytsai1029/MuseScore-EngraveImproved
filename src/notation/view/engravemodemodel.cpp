@@ -123,6 +123,22 @@ bool EngraveModeModel::hasSelection() const
     return notation && !notation->interaction()->selection()->isNone();
 }
 
+bool EngraveModeModel::hasLeadingSpaceSelection() const
+{
+    INotationPtr notation = globalContext()->currentNotation();
+    if (!notation) {
+        return false;
+    }
+
+    for (const EngravingItem* element : notation->interaction()->selection()->elements()) {
+        if (element && (element->isNote() || element->isChord() || element->isRest())) {
+            return true;
+        }
+    }
+
+    return false;
+}
+
 bool EngraveModeModel::isAutoplaceOn() const
 {
     INotationPtr notation = globalContext()->currentNotation();

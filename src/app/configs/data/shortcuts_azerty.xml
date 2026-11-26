@@ -460,6 +460,14 @@
     <seq>Alt+Left</seq>
     </SC>
   <SC>
+    <key>engrave-space-right-quick</key>
+    <seq>Ctrl+Alt+Right</seq>
+    </SC>
+  <SC>
+    <key>engrave-space-left-quick</key>
+    <seq>Ctrl+Alt+Left</seq>
+    </SC>
+  <SC>
     <key>palette-search</key>
     <seq>Ctrl+F9</seq>
     <autorepeat>0</autorepeat>

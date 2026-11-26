@@ -3031,6 +3031,54 @@ void Note::normalizeLeftDragDelta(Segment* seg, EditData& ed, NoteEditData* ned)
 }
 
 //---------------------------------------------------------
+//   clampedLeadingSpace
+//---------------------------------------------------------
+
+Spatium Note::clampedLeadingSpace(Spatium wanted) const
+{
+    const EngravingItem* leadingItem = prevNoteDistanceLeadingItem();
+    if (!leadingItem) {
+        return wanted;
+    }
+
+    if (autoplace()) {
+        return std::max(wanted, Spatium(0.0));
+    }
+
+    if (leadingItem->isSegment()) {
+        return toSegment(leadingItem)->clampedLeadingSpace(wanted, false);
+    }
+
+    const Spatium currentExtra = extraLeadingOf(leadingItem);
+    const Spatium floorLeadingSpace = currentExtra + (minPrevNoteDistance() - prevNoteDistance());
+    return std::max(wanted, floorLeadingSpace);
+}
+
+//---------------------------------------------------------
+//   nudgeLeadingSpace
+//---------------------------------------------------------
+
+void Note::nudgeLeadingSpace(Spatium delta)
+{
+    EngravingItem* leadingItem = prevNoteDistanceLeadingItem();
+    if (!leadingItem || muse::RealIsNull(delta.val())) {
+        return;
+    }
+
+    const Spatium currentExtra = extraLeadingOf(leadingItem);
+    const Spatium newLeadingSpace = clampedLeadingSpace(currentExtra + delta);
+    if (delta.val() < 0.0 && newLeadingSpace.val() >= currentExtra.val()) {
+        return;
+    }
+    if (muse::RealIsEqual(newLeadingSpace.val(), currentExtra.val())) {
+        return;
+    }
+
+    leadingItem->undoChangeProperty(Pid::LEADING_SPACE, newLeadingSpace);
+    triggerLayout();
+}
+
+//---------------------------------------------------------
 //   horizontalDrag
 //---------------------------------------------------------
 
@@ -3051,41 +3099,12 @@ void Note::horizontalDrag(EditData& ed)
     }
 
     const Spatium deltaSp = Spatium(ned->delta.x() / spatium());
-    Spatium newLeadingSpace = currentExtra + deltaSp;
+    const Spatium wanted = currentExtra + deltaSp;
+    const Spatium newLeadingSpace = clampedLeadingSpace(wanted);
 
-    if (autoPlacementEnabled) {
-        if (newLeadingSpace < Spatium(0)) {
-            return;
-        }
-    } else if (leadingItem->isSegment()) {
-        Segment* seg = toSegment(leadingItem);
-        // Auto-place off: allow pulling the note closer than the natural spacing, but not past
-        // the reachable limit — the spacing engine's collision minimum from the previous
-        // segment (which already ignores ledger lines). Clamp the leading-space *value* against
-        // the note's actual rendered position (not the mouse), so once the note has reached
-        // that limit the value stops decreasing instead of running away ("backward
-        // accumulation") and leaking into the gap after it.
-        Segment* previous = seg->prevActive();
-        const double minSegX = previous
-                               ? previous->pageX() + HorizontalSpacing::minHorizontalDistance(previous, seg, 1.0)
-                               : seg->measure()->pageX() + style().styleMM(Sid::barNoteDistance);
-        const Spatium floorLeadingSpace = currentExtra + Spatium((minSegX - seg->pageX()) / spatium());
-        if (newLeadingSpace < floorLeadingSpace) {
-            newLeadingSpace = floorLeadingSpace;
-        }
-        // Dragging left but the floor absorbed the whole move: leave the value untouched.
-        if (ned->delta.x() < 0 && newLeadingSpace.val() >= currentExtra.val()) {
-            return;
-        }
-    } else {
-        const Spatium minDist = minPrevNoteDistance();
-        const Spatium newDist = prevNoteDistance() + deltaSp;
-        if (newDist < minDist) {
-            newLeadingSpace = currentExtra + (minDist - prevNoteDistance());
-        }
-        if (ned->delta.x() < 0 && newLeadingSpace.val() >= currentExtra.val()) {
-            return;
-        }
+    // Dragging left but the floor absorbed the whole move: leave the value untouched.
+    if (ned->delta.x() < 0 && newLeadingSpace.val() >= currentExtra.val()) {
+        return;
     }
 
     leadingItem->undoChangeProperty(Pid::LEADING_SPACE, newLeadingSpace);

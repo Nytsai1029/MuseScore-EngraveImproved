@@ -1086,3 +1086,133 @@ TEST_F(Engraving_NoteTests, dotAutoplaceRoundTrip)
     delete chord;
     delete score;
 }
+
+//---------------------------------------------------------
+///   nudgeLeadingSpaceAutoplaceAndDragConsistency
+///   clampedLeadingSpace + nudgeLeadingSpace honour autoplace ON (floor 0) and OFF (spacing engine floor),
+///   handle grace notes and rests, and match horizontalDrag behaviour
+//---------------------------------------------------------
+
+TEST_F(Engraving_NoteTests, nudgeLeadingSpaceAutoplaceAndDragConsistency)
+{
+    MasterScore* score = ScoreRW::readScore(NOTE_DATA_DIR + u"grace-before-barline.mscx");
+    ASSERT_TRUE(score);
+    score->doLayout();
+
+    Measure* m1 = score->firstMeasure();
+    ASSERT_TRUE(m1);
+
+    // m1 has TimeSig -> quarter Chord -> quarter Rest -> half Rest
+    Chord* firstChord = chordAtMeasureStart(m1);
+    ASSERT_TRUE(firstChord);
+
+    Rest* firstRest = nullptr;
+    for (Segment* s = m1->first(SegmentType::ChordRest); s; s = s->next(SegmentType::ChordRest)) {
+        if (EngravingItem* e = s->element(0); e && e->isRest()) {
+            firstRest = toRest(e);
+            break;
+        }
+    }
+    ASSERT_TRUE(firstRest);
+
+    Note* note = firstChord->notes().front();
+    Segment* seg = firstChord->segment();
+    ASSERT_TRUE(note && seg);
+    ASSERT_TRUE(note->autoplace());
+
+    // 1. Nudge up increases LEADING_SPACE and moves segment right
+    const double xBefore = seg->pageX();
+    note->nudgeLeadingSpace(Spatium(0.5));
+    score->doLayout();
+    EXPECT_NEAR(seg->extraLeadingSpace().val(), 0.5, 1e-6);
+    EXPECT_GT(seg->pageX(), xBefore);
+
+    // 2. Nudge down past 0 with autoplace ON clamps at 0.0
+    note->nudgeLeadingSpace(Spatium(-1.0));
+    score->doLayout();
+    EXPECT_NEAR(seg->extraLeadingSpace().val(), 0.0, 1e-6);
+
+    // 3. Another left nudge at the floor leaves value at 0.0
+    note->nudgeLeadingSpace(Spatium(-0.5));
+    score->doLayout();
+    EXPECT_NEAR(seg->extraLeadingSpace().val(), 0.0, 1e-6);
+
+    // 4. Autoplace OFF allows negative leading space down to the spacing engine's floor, and stops there
+    note->setAutoplace(false);
+    const Spatium floorSp = note->clampedLeadingSpace(Spatium(-20.0));
+    EXPECT_LE(floorSp.val(), 0.0);
+
+    note->nudgeLeadingSpace(Spatium(-20.0));
+    score->doLayout();
+    EXPECT_NEAR(seg->extraLeadingSpace().val(), floorSp.val(), 1e-6);
+
+    // Further left nudge does not push past the floor ("no backward accumulation")
+    const double floorAfterFirst = seg->extraLeadingSpace().val();
+    note->nudgeLeadingSpace(Spatium(-1.0));
+    score->doLayout();
+    EXPECT_NEAR(seg->extraLeadingSpace().val(), floorAfterFirst, 1e-6);
+
+    // Reset leading space before checking horizontalDrag consistency
+    seg->setExtraLeadingSpace(Spatium(0.0));
+    score->doLayout();
+
+    // 5. horizontalDrag (via EngravingItem::drag) uses the same clampedLeadingSpace rule
+    {
+        EngravingItem* item = note;
+        EditData ed;
+        ed.modifiers = NoModifier;
+        ed.startMove = seg->pagePos();
+        item->startDrag(ed);
+        ed.delta = PointF(-20.0 * note->spatium(), 0.0);
+        ed.moveDelta = ed.delta;
+        ed.pos = seg->pagePos() + ed.delta;
+        const Spatium expected = note->clampedLeadingSpace(Spatium(-20.0));
+        item->drag(ed);
+        EXPECT_NEAR(seg->extraLeadingSpace().val(), expected.val(), 1e-5);
+        item->endDrag(ed);
+    }
+
+    // 6. Grace notes: nudging second grace note changes its own chord's LEADING_SPACE (not principal segment)
+    Measure* m2 = m1->nextMeasure();
+    ASSERT_TRUE(m2);
+    Chord* principal = chordAtMeasureStart(m2);
+    ASSERT_TRUE(principal);
+    ASSERT_TRUE(score->setGraceNote(principal, 74, NoteType::ACCIACCATURA, Constants::DIVISION / 2));
+    ASSERT_TRUE(score->setGraceNote(principal, 76, NoteType::ACCIACCATURA, Constants::DIVISION / 2));
+    score->doLayout();
+
+    GraceNotesGroup& gnb = principal->graceNotesBefore();
+    ASSERT_EQ(gnb.size(), 2u);
+    Chord* secondGrace = gnb.at(1);
+    Note* secondGraceNote = secondGrace->notes().front();
+    ASSERT_TRUE(secondGraceNote);
+
+    secondGraceNote->nudgeLeadingSpace(Spatium(0.4));
+    score->doLayout();
+    EXPECT_NEAR(secondGrace->extraLeadingSpace().val(), 0.4, 1e-6);
+    EXPECT_DOUBLE_EQ(principal->segment()->extraLeadingSpace().val(), 0.0);
+
+    secondGraceNote->nudgeLeadingSpace(Spatium(-1.0));
+    score->doLayout();
+    EXPECT_NEAR(secondGrace->extraLeadingSpace().val(), 0.0, 1e-6);
+
+    // 7. Rest: nudge up and clamp to floor (autoplace ON & OFF)
+    Segment* rs = firstRest->segment();
+    ASSERT_TRUE(rs);
+    firstRest->nudgeLeadingSpace(Spatium(0.6));
+    score->doLayout();
+    EXPECT_NEAR(rs->extraLeadingSpace().val(), 0.6, 1e-6);
+
+    firstRest->nudgeLeadingSpace(Spatium(-2.0));
+    score->doLayout();
+    EXPECT_NEAR(rs->extraLeadingSpace().val(), 0.0, 1e-6);
+
+    firstRest->setAutoplace(false);
+    const Spatium restFloor = firstRest->clampedLeadingSpace(Spatium(-20.0));
+    EXPECT_LT(restFloor.val(), 0.0);
+    firstRest->nudgeLeadingSpace(Spatium(-20.0));
+    score->doLayout();
+    EXPECT_NEAR(rs->extraLeadingSpace().val(), restFloor.val(), 1e-6);
+
+    delete score;
+}

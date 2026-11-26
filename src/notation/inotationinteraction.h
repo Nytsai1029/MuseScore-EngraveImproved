@@ -145,6 +145,10 @@ public:
     //! NOTE Moves everything that is selected by the given step (in sp), as one undoable change.
     //! If the grips of an element are being edited, the current grip is moved instead
     virtual void nudgeSelection(MoveDirection d, double stepSp) = 0;
+
+    //! NOTE Adjusts the leading space (Pid::LEADING_SPACE) before the selected notes and rests
+    //! by the given step (in sp), clamped to the spacing floor, as one undoable change
+    virtual void nudgeLeadingSpace(MoveDirection d, double stepSp) = 0;
     virtual void moveChordRestToStaff(MoveDirection d) = 0;
     virtual void swapChordRest(MoveDirection d) = 0;
     virtual void toggleSnapToPrevious() = 0;

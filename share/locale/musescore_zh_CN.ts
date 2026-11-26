@@ -10598,6 +10598,46 @@ followed by dashes</source>
         <source>Open the classic style dialog</source>
         <translation>打开经典样式对话框</translation>
     </message>
+    <message>
+        <location filename="../../src/notation/internal/notationuiactions.cpp" line="138"/>
+        <source>Decrease space before note</source>
+        <translation>减小音符前空距</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/internal/notationuiactions.cpp" line="139"/>
+        <source>Decrease leading space before selected notes or rests</source>
+        <translation>减小所选音符或休止符前的空距</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/internal/notationuiactions.cpp" line="144"/>
+        <source>Increase space before note</source>
+        <translation>增大音符前空距</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/internal/notationuiactions.cpp" line="145"/>
+        <source>Increase leading space before selected notes or rests</source>
+        <translation>增大所选音符或休止符前的空距</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/internal/notationuiactions.cpp" line="150"/>
+        <source>Decrease space before note quickly</source>
+        <translation>大幅减小音符前空距</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/internal/notationuiactions.cpp" line="151"/>
+        <source>Decrease leading space before selected notes or rests quickly</source>
+        <translation>大幅减小所选音符或休止符前的空距</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/internal/notationuiactions.cpp" line="156"/>
+        <source>Increase space before note quickly</source>
+        <translation>大幅增大音符前空距</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/internal/notationuiactions.cpp" line="157"/>
+        <source>Increase leading space before selected notes or rests quickly</source>
+        <translation>大幅增大所选音符或休止符前的空距</translation>
+    </message>
 </context>
 <context>
     <name>appshell</name>
@@ -11100,6 +11140,16 @@ The name of the score and the number of its pages, e.g. &quot;Träumerei · 2 pa
         <location filename="../../src/appshell/qml/Atelier/AtelierLayoutPane.qml" line="103"/>
         <source>Style</source>
         <translation>样式</translation>
+    </message>
+    <message>
+        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="228"/>
+        <source>Space before note −</source>
+        <translation>音符前空距 −</translation>
+    </message>
+    <message>
+        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="246"/>
+        <source>Space before note +</source>
+        <translation>音符前空距 +</translation>
     </message>
 </context>
 <context>
@@ -40230,6 +40280,11 @@ The score will be saved as:
         <location filename="../../src/notation/view/widgets/japanesespacingdialog.cpp" line="103"/>
         <source>Apply Japanese spacing</source>
         <translation>应用日式间距</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="4446"/>
+        <source>Change space before note</source>
+        <translation>更改音符前空距</translation>
     </message>
 </context>
 <context>

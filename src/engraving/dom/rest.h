@@ -129,6 +129,9 @@ public:
     String screenReaderInfo() const override;
     void editDrag(EditData& editData) override;
 
+    Spatium clampedLeadingSpace(Spatium wanted) const;
+    void nudgeLeadingSpace(Spatium delta);
+
     bool shouldNotBeDrawn() const;
 
     RestVerticalClearance& verticalClearance() { return m_verticalClearance; }

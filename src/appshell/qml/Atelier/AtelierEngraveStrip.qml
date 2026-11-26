@@ -60,6 +60,7 @@ Rectangle {
 
         actionCodes: [
             "notation-move-left", "pitch-up", "pitch-down", "notation-move-right",
+            "engrave-space-left", "engrave-space-right",
             "flip", "reset", "stretch-", "stretch+", "toggle-autoplace",
             "show-invisible", "show-unprintable", "show-frames", "show-pageborders", "show-alignment-guides"
         ]
@@ -212,6 +213,49 @@ Rectangle {
             }
         }
 
+        // ----- leading space before note / rest -----
+
+        Item {
+            width: 6
+            height: 1
+        }
+
+        AtStripButton {
+            buttonWidth: 28
+            shape: "space-less"
+            enabled: engraveModel.hasLeadingSpaceSelection
+
+            toolTipTitle: qsTrc("appshell", "Space before note −")
+            keyHint: Qt.platform.os === "osx" ? "⌥←" : "Alt+←"
+            keyHintsVisible: root.keyHintsVisible
+
+            navigation.panel: root.navigationPanel
+            navigation.name: "SpaceBeforeNoteLess"
+            navigation.order: 5
+
+            onClicked: {
+                actions.trigger("engrave-space-left")
+            }
+        }
+
+        AtStripButton {
+            buttonWidth: 28
+            shape: "space-more"
+            enabled: engraveModel.hasLeadingSpaceSelection
+
+            toolTipTitle: qsTrc("appshell", "Space before note +")
+            keyHint: Qt.platform.os === "osx" ? "⌥→" : "Alt+→"
+            keyHintsVisible: root.keyHintsVisible
+
+            navigation.panel: root.navigationPanel
+            navigation.name: "SpaceBeforeNoteMore"
+            navigation.order: 6
+
+            onClicked: {
+                actions.trigger("engrave-space-right")
+            }
+        }
+
         // ----- the step of the nudge -----
 
         Item {
@@ -255,7 +299,7 @@ Rectangle {
 
                     navigation.panel: root.navigationPanel
                     navigation.name: "NudgeStep" + modelData.title
-                    navigation.order: 5 + index
+                    navigation.order: 7 + index
                     navigation.accessible.name: toolTipTitle
 
                     onClicked: {
