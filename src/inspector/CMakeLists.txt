@@ -202,6 +202,8 @@ set(MODULE_SRC
     ${CMAKE_CURRENT_LIST_DIR}/models/notation/tremolobars/tremolobarsettingsmodel.h
     ${CMAKE_CURRENT_LIST_DIR}/models/notation/tremolos/tremolosettingsmodel.cpp
     ${CMAKE_CURRENT_LIST_DIR}/models/notation/tremolos/tremolosettingsmodel.h
+    ${CMAKE_CURRENT_LIST_DIR}/models/notation/parentheses/parenthesissettingsmodel.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/models/notation/parentheses/parenthesissettingsmodel.h
     ${CMAKE_CURRENT_LIST_DIR}/models/notation/notes/notesettingsproxymodel.cpp
     ${CMAKE_CURRENT_LIST_DIR}/models/notation/notes/notesettingsproxymodel.h
     ${CMAKE_CURRENT_LIST_DIR}/models/notation/notes/beams/beamsettingsmodel.cpp
@@ -250,5 +252,9 @@ set(MODULE_LINK
     engraving
     Qt::Quick
     )
+
+if (MUSE_ENABLE_UNIT_TESTS)
+    add_subdirectory(tests)
+endif()
 
 setup_module()

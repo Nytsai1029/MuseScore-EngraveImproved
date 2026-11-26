@@ -96,13 +96,43 @@ FocusableItem {
             navigationRowStart: allowBrokenLineCheckBox.navigation.row + 1
         }
 
+        Repeater {
+            id: turningPointOffsetsRepeater
+
+            model: turningPointsCountSection.visible
+                   && Boolean(root.model)
+                   && Boolean(root.model.turningPointsCount)
+                   && !Boolean(root.model.turningPointsCount.isUndefined)
+                   ? Math.max(0, Math.min(root.model.maxTurningPointsCount,
+                                          Number(root.model.turningPointsCount.value)))
+                   : 0
+
+            delegate: OffsetSection {
+                required property int index
+
+                width: contentColumn.width
+                titleText: qsTrc("inspector", "Turning point %1 offset").arg(index + 1)
+                propertyItem: root.model ? root.model.turningPointOffset(index) : null
+
+                horizontalOffsetControl.step: 0.1
+                verticalOffsetControl.step: 0.1
+                horizontalOffsetControl.navigation.name: "TurningPoint" + (index + 1) + "OffsetHorizontal"
+                verticalOffsetControl.navigation.name: "TurningPoint" + (index + 1) + "OffsetVertical"
+
+                navigationName: "TurningPoint" + (index + 1) + "Offset"
+                navigationPanel: root.navigationPanel
+                navigationRowStart: turningPointsCountSection.navigationRowEnd + 1 + index * 3
+            }
+        }
+
         SeparatorLine { anchors.margins: -12 }
 
         LineWithHooksCommonStyleSettings {
             model: root.model
 
             navigationPanel: root.navigationPanel
-            navigationRowStart: turningPointsCountSection.navigationRowEnd + 1
+            navigationRowStart: turningPointsCountSection.navigationRowEnd
+                                + 1 + turningPointOffsetsRepeater.count * 3
         }
     }
 }

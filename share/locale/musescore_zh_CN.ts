@@ -28915,6 +28915,11 @@ pickup measure</source>
         <source>Alignment guides</source>
         <translation>对齐参考线</translation>
     </message>
+    <message>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/lines/internal/OttavaStyleSettings.qml" line="114"/>
+        <source>Turning point %1 offset</source>
+        <translation>转折点 %1 偏移</translation>
+    </message>
 </context>
 <context>
     <name>inspector </name>

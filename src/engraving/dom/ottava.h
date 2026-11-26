@@ -113,6 +113,7 @@ public:
     int turningPointsCount() const;
     PointF turningPointOffset(int pointIndex) const;
     void setTurningPointOffset(int pointIndex, const PointF& offset);
+    static Pid turningPointOffsetPid(int pointIndex);
 
     void applyBrokenLineToPoints();
 
@@ -125,7 +126,6 @@ private:
         VERTICAL
     };
 
-    static Pid turningPointOffsetPid(int pointIndex);
     bool mainLineRange(int& startPointIndex, int& endPointIndex) const;
     PointF turningPointBasePosition(int pointIndex) const;
     bool isTurningPointGrip(Grip grip) const;
