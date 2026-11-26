@@ -25,6 +25,7 @@ import Muse.Ui 1.0
 import Muse.UiComponents 1.0
 import MuseScore.AppShell 1.0
 import MuseScore.Atelier 1.0
+import MuseScore.NotationScene 1.0
 
 //! NOTE: what is selected on the left; concert pitch, the view mode and the zoom on the right
 Rectangle {
@@ -44,6 +45,14 @@ Rectangle {
 
     NotationStatusBarModel {
         id: model
+    }
+
+    LayoutConsistencyModel {
+        id: consistencyModel
+
+        Component.onCompleted: {
+            load()
+        }
     }
 
     NavigationPanel {
@@ -82,6 +91,236 @@ Rectangle {
         anchors.verticalCenter: parent.verticalCenter
 
         spacing: 2
+
+        AtToolButton {
+            id: consistencyButton
+
+            anchors.verticalCenter: parent.verticalCenter
+            height: 22
+            radius: 6
+
+            visible: consistencyModel.hasDifferences && !consistencyModel.isDismissed
+            enabled: visible
+
+            shape: "warning"
+            shapeColor: AtStyle.guide
+            //: %n is the number of places where the layout differs from the saved one
+            text: qsTrc("notation/layoutconsistency", "Layout differs from the saved one (%n place(s))", "",
+                        consistencyModel.differenceCount)
+            textFont: AtStyle.font(11.5)
+
+            checked: consistencyPopup.isOpened
+            checkedStyle: "soft"
+
+            navigation.name: "LayoutConsistency"
+            navigation.panel: navPanel
+            navigation.order: 0
+            navigation.enabled: visible
+
+            onVisibleChanged: {
+                if (!visible && consistencyPopup.isOpened) {
+                    consistencyPopup.close()
+                }
+            }
+
+            onClicked: {
+                consistencyPopup.toggleOpened()
+            }
+
+            StyledPopupView {
+                id: consistencyPopup
+
+                objectName: "LayoutConsistencyPopup"
+                placementPolicies: PopupView.PreferAbove
+                margins: 12
+                contentWidth: 356
+                contentHeight: popupContent.implicitHeight
+                navigationSection.name: "LayoutConsistencyPopup"
+
+                Column {
+                    id: popupContent
+
+                    width: 356
+                    spacing: 10
+
+                    NavigationPanel {
+                        id: popupNavPanel
+
+                        name: "LayoutConsistencyList"
+                        section: consistencyPopup.navigationSection
+                        order: 1
+                        direction: NavigationPanel.Vertical
+                        enabled: consistencyPopup.isOpened
+                    }
+
+                    StyledTextLabel {
+                        width: parent.width
+                        horizontalAlignment: Text.AlignLeft
+                        wrapMode: Text.WordWrap
+
+                        text: {
+                            if (consistencyModel.isSameProgram) {
+                                return qsTrc("notation/layoutconsistency",
+                                             "After opening, this score is not laid out as it was when it was "
+                                             + "saved. This is a defect of the program; the places are listed below.")
+                            }
+                            if (Boolean(consistencyModel.savedProgram)) {
+                                return qsTrc("notation/layoutconsistency",
+                                             "This score was saved by another version (%1). Its layout has changed "
+                                             + "in the places listed below.").arg(consistencyModel.savedProgram)
+                            }
+                            return qsTrc("notation/layoutconsistency",
+                                         "This score was saved by another version. Its layout has changed in the "
+                                         + "places listed below.")
+                        }
+                        font: AtStyle.font(12)
+                        color: AtStyle.text
+                    }
+
+                    Rectangle {
+                        width: parent.width
+                        height: 1
+                        color: AtStyle.stroke
+                    }
+
+                    StyledListView {
+                        id: diffList
+
+                        width: parent.width
+                        height: Math.min(contentHeight, 322)
+                        topMargin: 2
+                        bottomMargin: 2
+                        clip: true
+                        spacing: 2
+
+                        model: consistencyModel.differences
+
+                        delegate: Rectangle {
+                            id: diffRow
+
+                            required property var modelData
+                            required property int index
+
+                            readonly property bool locatable: Boolean(modelData.canLocate)
+
+                            x: 2
+                            width: diffList.width - 4
+                            height: rowColumn.implicitHeight + 10
+                            radius: 6
+                            color: locatable && rowMouse.pressed ? AtStyle.pressed
+                                   : (locatable && rowMouse.containsMouse ? AtStyle.hover : "transparent")
+
+                            NavigationControl {
+                                id: rowNav
+
+                                name: "LayoutDiff_" + diffRow.index
+                                panel: popupNavPanel
+                                row: diffRow.index
+                                enabled: diffRow.locatable && consistencyPopup.isOpened
+                                accessible.role: MUAccessible.Button
+                                accessible.name: Boolean(diffRow.modelData.title)
+                                                 ? diffRow.modelData.title + ": " + diffRow.modelData.detail
+                                                 : diffRow.modelData.detail
+
+                                onTriggered: {
+                                    consistencyModel.locate(diffRow.index)
+                                    consistencyPopup.close()
+                                }
+                            }
+
+                            NavigationFocusBorder {
+                                navigationCtrl: rowNav
+                            }
+
+                            Column {
+                                id: rowColumn
+
+                                anchors.left: parent.left
+                                anchors.right: parent.right
+                                anchors.leftMargin: 8
+                                anchors.rightMargin: 8
+                                anchors.verticalCenter: parent.verticalCenter
+                                spacing: 2
+
+                                StyledTextLabel {
+                                    width: parent.width
+                                    horizontalAlignment: Text.AlignLeft
+                                    wrapMode: Text.WordWrap
+                                    visible: Boolean(diffRow.modelData.title)
+
+                                    text: diffRow.modelData.title
+                                    font: AtStyle.font(11.5, Font.Medium)
+                                    color: AtStyle.text
+                                }
+
+                                StyledTextLabel {
+                                    width: parent.width
+                                    horizontalAlignment: Text.AlignLeft
+                                    wrapMode: Text.WordWrap
+
+                                    text: diffRow.modelData.detail
+                                    font: AtStyle.font(11.5)
+                                    color: AtStyle.text2
+                                }
+                            }
+
+                            MouseArea {
+                                id: rowMouse
+
+                                anchors.fill: parent
+                                hoverEnabled: diffRow.locatable
+                                enabled: diffRow.locatable
+                                cursorShape: diffRow.locatable ? Qt.PointingHandCursor : Qt.ArrowCursor
+
+                                onClicked: {
+                                    consistencyModel.locate(diffRow.index)
+                                    consistencyPopup.close()
+                                }
+                            }
+                        }
+                    }
+
+                    Rectangle {
+                        width: parent.width
+                        height: 1
+                        color: AtStyle.stroke
+                    }
+
+                    Item {
+                        width: parent.width
+                        height: dismissButton.height
+
+                        AtToolButton {
+                            id: dismissButton
+
+                            anchors.right: parent.right
+                            height: 24
+                            radius: 6
+
+                            text: qsTrc("notation/layoutconsistency", "Do not show again for this score")
+                            textFont: AtStyle.font(11.5)
+                            contentColor: AtStyle.text2
+
+                            navigation.name: "DismissLayoutConsistency"
+                            navigation.panel: popupNavPanel
+                            navigation.row: 1000
+
+                            onClicked: {
+                                consistencyPopup.close()
+                                consistencyModel.dismiss()
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        AtDivider {
+            anchors.verticalCenter: parent.verticalCenter
+            visible: consistencyButton.visible
+            lineHeight: 14
+            sideMargin: 5
+        }
 
         AtToolButton {
             anchors.verticalCenter: parent.verticalCenter

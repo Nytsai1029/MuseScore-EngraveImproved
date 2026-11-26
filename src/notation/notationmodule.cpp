@@ -58,6 +58,7 @@
 
 #include "view/editgridsizedialogmodel.h"
 #include "view/engravemodemodel.h"
+#include "view/layoutconsistencymodel.h"
 #include "view/engravingoptions/engravingoptionsmodel.h"
 #include "view/engravingoptions/engravingoptionsnavigation.h"
 #include "view/engravingoptions/engravingoptionsstate.h"
@@ -227,6 +228,7 @@ void NotationModule::registerUiTypes()
     qmlRegisterType<NotesInChordSelectionFilterModel>("MuseScore.NotationScene", 1, 0, "NotesInChordSelectionFilterModel");
     qmlRegisterType<EditGridSizeDialogModel>("MuseScore.NotationScene", 1, 0, "EditGridSizeDialogModel");
     qmlRegisterType<EngraveModeModel>("MuseScore.NotationScene", 1, 0, "EngraveModeModel");
+    qmlRegisterType<LayoutConsistencyModel>("MuseScore.NotationScene", 1, 0, "LayoutConsistencyModel");
     qmlRegisterType<EngravingOptionsModel>("MuseScore.NotationScene", 1, 0, "EngravingOptionsModel");
     qmlRegisterType<EngravingOptionsNavigation>("MuseScore.NotationScene", 1, 0, "EngravingOptionsNavigation");
     qmlRegisterType<EngravingOptionsState>("MuseScore.NotationScene", 1, 0, "EngravingOptionsDialogState");

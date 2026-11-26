@@ -31319,7 +31319,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
     <message>
         <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="490"/>
         <location filename="../../src/appshell/qml/Atelier/AtelierPreviewStatusBar.qml" line="165"/>
-        <location filename="../../src/appshell/qml/Atelier/AtelierStatusBar.qml" line="155"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierStatusBar.qml" line="389"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="231"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/ZoomControl.qml" line="58"/>
         <source>Zoom out</source>
@@ -31327,14 +31327,14 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
     </message>
     <message>
         <location filename="../../src/appshell/qml/Atelier/AtelierPreviewStatusBar.qml" line="63"/>
-        <location filename="../../src/appshell/qml/Atelier/AtelierStatusBar.qml" line="179"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierStatusBar.qml" line="413"/>
         <source>Zoom</source>
         <translation type="unfinished">Zoom</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="520"/>
         <location filename="../../src/appshell/qml/Atelier/AtelierPreviewStatusBar.qml" line="193"/>
-        <location filename="../../src/appshell/qml/Atelier/AtelierStatusBar.qml" line="207"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierStatusBar.qml" line="441"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="259"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/ZoomControl.qml" line="78"/>
         <source>Zoom in</source>
@@ -46838,7 +46838,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Control-point distance</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/editors/EoCurveSetEditor.qml" line="459"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/editors/EoCurveSetEditor.qml" line="462"/>
         <source>Keep the proportion of span and control-point distance</source>
         <translation type="unfinished">Keep the proportion of span and control-point distance</translation>
     </message>
@@ -46913,6 +46913,138 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <location filename="../../src/notation/view/widgets/japanesespacingdialog.cpp" line="66"/>
         <source>Enable density-adaptive spacing ratio</source>
         <translation type="unfinished">Enable density-adaptive spacing ratio</translation>
+    </message>
+</context>
+<context>
+    <name>notation/layoutconsistency</name>
+    <message numerus="yes">
+        <location filename="../../src/appshell/qml/Atelier/AtelierStatusBar.qml" line="108"/>
+        <source>Layout differs from the saved one (%n place(s))</source>
+        <extracomment>%n is the number of places where the layout differs from the saved one</extracomment>
+        <translation type="unfinished">
+            <numerusform>Layout differs from the saved one (%n place(s))</numerusform>
+            <numerusform>Layout differs from the saved one (%n place(s))</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../../src/appshell/qml/Atelier/AtelierStatusBar.qml" line="161"/>
+        <source>After opening, this score is not laid out as it was when it was saved. This is a defect of the program; the places are listed below.</source>
+        <translation type="unfinished">After opening, this score is not laid out as it was when it was saved. This is a defect of the program; the places are listed below.</translation>
+    </message>
+    <message>
+        <location filename="../../src/appshell/qml/Atelier/AtelierStatusBar.qml" line="166"/>
+        <source>This score was saved by another version (%1). Its layout has changed in the places listed below.</source>
+        <translation type="unfinished">This score was saved by another version (%1). Its layout has changed in the places listed below.</translation>
+    </message>
+    <message>
+        <location filename="../../src/appshell/qml/Atelier/AtelierStatusBar.qml" line="170"/>
+        <source>This score was saved by another version. Its layout has changed in the places listed below.</source>
+        <translation type="unfinished">This score was saved by another version. Its layout has changed in the places listed below.</translation>
+    </message>
+    <message>
+        <location filename="../../src/appshell/qml/Atelier/AtelierStatusBar.qml" line="295"/>
+        <source>Do not show again for this score</source>
+        <translation type="unfinished">Do not show again for this score</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/view/layoutconsistencymodel.cpp" line="299"/>
+        <source>Page %1, system %2</source>
+        <translation type="unfinished">Page %1, system %2</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/view/layoutconsistencymodel.cpp" line="304"/>
+        <source>Page %1</source>
+        <translation type="unfinished">Page %1</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/view/layoutconsistencymodel.cpp" line="307"/>
+        <source>System %1</source>
+        <translation type="unfinished">System %1</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/view/layoutconsistencymodel.cpp" line="326"/>
+        <source>Page %1, measure %2</source>
+        <translation type="unfinished">Page %1, measure %2</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/view/layoutconsistencymodel.cpp" line="331"/>
+        <source>Measure %1</source>
+        <translation type="unfinished">Measure %1</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/view/layoutconsistencymodel.cpp" line="345"/>
+        <source>Staff space was %1 mm, is %2 mm</source>
+        <translation type="unfinished">Staff space was %1 mm, is %2 mm</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/view/layoutconsistencymodel.cpp" line="348"/>
+        <source>Page count was %1, is %2</source>
+        <translation type="unfinished">Page count was %1, is %2</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/view/layoutconsistencymodel.cpp" line="352"/>
+        <source>Measure count was %1, is %2</source>
+        <translation type="unfinished">Measure count was %1, is %2</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/view/layoutconsistencymodel.cpp" line="357"/>
+        <source>A system begins here now</source>
+        <translation type="unfinished">A system begins here now</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/view/layoutconsistencymodel.cpp" line="358"/>
+        <source>A system no longer begins here</source>
+        <translation type="unfinished">A system no longer begins here</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/view/layoutconsistencymodel.cpp" line="360"/>
+        <source>This system was on page %1, is on page %2</source>
+        <translation type="unfinished">This system was on page %1, is on page %2</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/view/layoutconsistencymodel.cpp" line="364"/>
+        <source>System position was %1 sp, is %2 sp</source>
+        <translation type="unfinished">System position was %1 sp, is %2 sp</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/view/layoutconsistencymodel.cpp" line="367"/>
+        <source>System height was %1 sp, is %2 sp</source>
+        <translation type="unfinished">System height was %1 sp, is %2 sp</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/view/layoutconsistencymodel.cpp" line="372"/>
+        <source>Staff %1 is shown now</source>
+        <translation type="unfinished">Staff %1 is shown now</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/view/layoutconsistencymodel.cpp" line="375"/>
+        <source>Staff %1 is hidden now</source>
+        <translation type="unfinished">Staff %1 is hidden now</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/view/layoutconsistencymodel.cpp" line="377"/>
+        <source>Staff %1 moved by %2 sp</source>
+        <translation type="unfinished">Staff %1 moved by %2 sp</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/view/layoutconsistencymodel.cpp" line="382"/>
+        <source>Measure position was %1 sp, is %2 sp</source>
+        <translation type="unfinished">Measure position was %1 sp, is %2 sp</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/view/layoutconsistencymodel.cpp" line="385"/>
+        <source>Measure width was %1 sp, is %2 sp</source>
+        <translation type="unfinished">Measure width was %1 sp, is %2 sp</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/view/layoutconsistencymodel.cpp" line="388"/>
+        <source>Something in this measure stands or is shaped differently</source>
+        <translation type="unfinished">Something in this measure stands or is shaped differently</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/view/layoutconsistencymodel.cpp" line="390"/>
+        <source>A slur, tie, line or bracket of this system stands or is shaped differently</source>
+        <translation type="unfinished">A slur, tie, line or bracket of this system stands or is shaped differently</translation>
     </message>
 </context>
 <context>

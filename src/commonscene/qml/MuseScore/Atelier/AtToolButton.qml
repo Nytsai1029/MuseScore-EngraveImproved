@@ -42,6 +42,7 @@ FlatButton {
 
     //! NOTE: the name of a line icon (see AtIcon), which is shown instead of the icon of the icon font
     property string shape: ""
+    property color shapeColor: effectiveContentColor
 
     width: implicitWidth
     height: 28
@@ -107,7 +108,7 @@ FlatButton {
         AtIcon {
             anchors.verticalCenter: parent.verticalCenter
             name: root.shape
-            color: root.effectiveContentColor
+            color: root.shapeColor
             visible: !isEmpty
         }
 

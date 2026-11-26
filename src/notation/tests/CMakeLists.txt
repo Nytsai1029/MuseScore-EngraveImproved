@@ -42,6 +42,7 @@ set(MODULE_TEST_SRC
     ${CMAKE_CURRENT_LIST_DIR}/engravingoptionspages_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/engravingpreview_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/engravingpreview_contactsheets.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/layoutconsistencymodel_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/ledgerguides_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/linepreview_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/notationruler_tests.cpp
