@@ -160,11 +160,12 @@ struct SourceBlock {
     }
 
     //! Every text which can be the value of the expression: the expression itself, or the branches of a
-    //! conditional; each is string literals, joined with `+` if there are several (a long text is written so)
+    //! conditional (including parenthesised nested branches); each is string literals, joined with `+` if there are
+    //! several
     static QStringList literalsOf(const QString& expression)
     {
         static const QRegularExpression BRANCH(
-            "(?:^|[?:])\\s*(\"(?:[^\"\\\\]|\\\\.)*\"(?:\\s*\\+\\s*\"(?:[^\"\\\\]|\\\\.)*\")*)");
+            "(?:^|[?:(])\\s*(\"(?:[^\"\\\\]|\\\\.)*\"(?:\\s*\\+\\s*\"(?:[^\"\\\\]|\\\\.)*\")*)");
 
         QStringList result;
         QRegularExpressionMatchIterator it = BRANCH.globalMatch(expression);
@@ -239,25 +240,102 @@ inline QMap<QString, QString> contextsOf(const SourceBlock& parent)
     return contexts;
 }
 
-//! The music an expression gives with the contexts' first values: a plain literal, or the branch of a
-//! `name.value === "x" ? "a" : "b"` which the value of the context `name` picks
+//! The music an expression gives with the given context values: a plain literal, or recursively resolved
+//! nested `name.value === "x" ? a : b` conditionals (with optional outer parentheses)
 inline QString musicResolved(const QString& expression, const QMap<QString, QString>& contexts)
 {
-    const QString literal = SourceBlock::unquoted(expression);
+    QString trimmed = expression.trimmed();
+    while (trimmed.startsWith('(') && trimmed.endsWith(')')) {
+        int depth = 0;
+        bool wrapsAll = true;
+        bool inStr = false;
+        for (int i = 0; i < trimmed.size(); ++i) {
+            const QChar ch = trimmed.at(i);
+            if (inStr) {
+                if (ch == '\\' && i + 1 < trimmed.size()) {
+                    ++i;
+                } else if (ch == '"') {
+                    inStr = false;
+                }
+                continue;
+            }
+            if (ch == '"') {
+                inStr = true;
+            } else if (ch == '(') {
+                ++depth;
+            } else if (ch == ')') {
+                --depth;
+                if (depth == 0 && i + 1 < trimmed.size()) {
+                    wrapsAll = false;
+                    break;
+                }
+            }
+        }
+        if (!wrapsAll) {
+            break;
+        }
+        trimmed = trimmed.mid(1, trimmed.size() - 2).trimmed();
+    }
+
+    const QString literal = SourceBlock::unquoted(trimmed);
     if (!literal.isEmpty()) {
         return literal;
     }
 
-    static const QRegularExpression TERNARY(
-        "^\\s*(\\w+)\\.value\\s*===\\s*\"([^\"]*)\"\\s*\\?\\s*"
-        "(\"(?:[^\"\\\\]|\\\\.)*\")\\s*:\\s*(\"(?:[^\"\\\\]|\\\\.)*\")\\s*$");
-    const QRegularExpressionMatch match = TERNARY.match(expression);
-    if (!match.hasMatch()) {
+    // Split top-level `cond ? thenExpr : elseExpr` respecting quotes, parentheses, and nested ternaries.
+    int qPos = -1;
+    int colonPos = -1;
+    int parenDepth = 0;
+    int ternaryDepth = 0;
+    bool inStr = false;
+    for (int i = 0; i < trimmed.size(); ++i) {
+        const QChar ch = trimmed.at(i);
+        if (inStr) {
+            if (ch == '\\' && i + 1 < trimmed.size()) {
+                ++i;
+            } else if (ch == '"') {
+                inStr = false;
+            }
+            continue;
+        }
+        if (ch == '"') {
+            inStr = true;
+        } else if (ch == '(') {
+            ++parenDepth;
+        } else if (ch == ')') {
+            --parenDepth;
+        } else if (parenDepth == 0) {
+            if (ch == '?') {
+                if (qPos < 0) {
+                    qPos = i;
+                } else {
+                    ++ternaryDepth;
+                }
+            } else if (ch == ':' && qPos >= 0) {
+                if (ternaryDepth == 0) {
+                    colonPos = i;
+                    break;
+                }
+                --ternaryDepth;
+            }
+        }
+    }
+
+    if (qPos < 0 || colonPos < 0) {
         return QString();
     }
 
-    return SourceBlock::unquoted(contexts.value(match.captured(1)) == match.captured(2) ? match.captured(3)
-                                 : match.captured(4));
+    static const QRegularExpression COND("^\\s*(\\w+)\\.value\\s*===\\s*\"([^\"]*)\"\\s*$");
+    const QRegularExpressionMatch condMatch = COND.match(trimmed.left(qPos));
+    if (!condMatch.hasMatch()) {
+        return QString();
+    }
+
+    const bool condTrue = contexts.value(condMatch.captured(1)) == condMatch.captured(2);
+    const QString branch = condTrue
+                           ? trimmed.mid(qPos + 1, colonPos - qPos - 1)
+                           : trimmed.mid(colonPos + 1);
+    return musicResolved(branch, contexts);
 }
 
 //! The music of an option, as the preview lays it out

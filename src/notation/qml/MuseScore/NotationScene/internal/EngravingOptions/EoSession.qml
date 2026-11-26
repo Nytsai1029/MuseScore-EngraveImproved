@@ -45,7 +45,9 @@ QtObject {
 
     //! NOTE: an option which is not a style value (a picture, a paragraph) cannot be edited, so it is not taken
     function activate(option, section, page) {
-        if (!Boolean(option) || !Boolean(option.sid) || option === root.activeOption) {
+        var hasSids = Boolean(option)
+                      && (Boolean(option.sid) || (Boolean(option.extraSids) && option.extraSids.length > 0))
+        if (!hasSids || option === root.activeOption) {
             return
         }
 

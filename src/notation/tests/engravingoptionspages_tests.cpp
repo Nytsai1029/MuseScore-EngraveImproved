@@ -93,11 +93,11 @@ QStringList extraSidsOf(const QString& text)
     return result;
 }
 
-//! The style values which the options of a page edit: their `sid`, their `extraSids`, and the `lockSid` of a scale
-//! (EoScale makes it one of its extraSids)
+//! The style values which the options of a page edit: their `sid`, their `extraSids`, the `lockSid` of a scale,
+//! and the `spanSid`/`heightSid`/`distanceSid` of an EoCurveSet
 QStringList sidsOptionsClaim(const QString& text)
 {
-    static const QRegularExpression SID(R"re(\b(?:sid|lockSid):\s*"([^"]+)")re");
+    static const QRegularExpression SID(R"re(\b(?:sid|lockSid|spanSid|heightSid|distanceSid):\s*"([^"]+)")re");
     return allMatches(text, SID) + extraSidsOf(text);
 }
 

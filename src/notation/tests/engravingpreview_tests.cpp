@@ -1017,6 +1017,69 @@ TEST_F(Notation_EngravingPreviewTests, previewShowsWhatTheOptionDoes)
             for (const auto& entry : optionsOf(section)) {
                 const SourceBlock& option = *entry.first;
                 const SourceBlock* grid = entry.second;
+
+                // EoCurveSet defines multiple reference-span curves (each with span/height/distance sids);
+                // check every sid against the matching context choice of the section with reference spans enabled.
+                if (option.type == "EoCurveSet") {
+                    const std::optional<QString> curvesExpr = option.property("curves");
+                    const std::optional<QString> sectionMusic = section.property("music");
+                    if (!curvesExpr || !sectionMusic) {
+                        continue;
+                    }
+                    const QString previewCtxId = option.property("previewContext").value_or(QString()).trimmed();
+                    QStringList ctxValues;
+                    for (const SourceBlock& child : section.children) {
+                        if (child.type == "EoContext"
+                            && child.property("id").value_or(QString()).trimmed() == previewCtxId) {
+                            for (const QString& rawVal : child.choiceValues()) {
+                                const QString unq = SourceBlock::unquoted(rawVal);
+                                ctxValues << (unq.isEmpty() ? rawVal : unq);
+                            }
+                        }
+                    }
+
+                    static const QRegularExpression CURVE_ENTRY(
+                        R"re(spanSid:\s*"([^"]+)"[^}]*heightSid:\s*"([^"]+)"[^}]*distanceSid:\s*"([^"]+)")re");
+                    QRegularExpressionMatchIterator it = CURVE_ENTRY.globalMatch(*curvesExpr);
+                    int curveIndex = 0;
+                    while (it.hasNext()) {
+                        const QRegularExpressionMatch match = it.next();
+                        QMap<QString, QString> ctxMap = contextsOf(section);
+                        if (!previewCtxId.isEmpty() && curveIndex < ctxValues.size()) {
+                            ctxMap[previewCtxId] = ctxValues[curveIndex];
+                        }
+                        const QString curveMusic = musicResolved(*sectionMusic, ctxMap);
+                        ++curveIndex;
+                        if (curveMusic.isEmpty()) {
+                            continue;
+                        }
+
+                        std::vector<EngravingPreviewRenderer::Override> curveOverrides
+                            = musicStyleOf(option, grid, section, page);
+                        curveOverrides.push_back({ Sid::tieCurveByReferenceSpans, PropertyValue(true) });
+
+                        for (int cap = 1; cap <= 3; ++cap) {
+                            const QString curveSid = match.captured(cap);
+                            if (!only.isEmpty() && curveSid != only) {
+                                continue;
+                            }
+                            const StyleId cid = MStyle::styleIdx(muse::String::fromQString(curveSid));
+                            const std::optional<PropertyValue> cprobe
+                                = EngravingPreviewRenderer::probeOf(style, curveOverrides, cid, 30.0);
+                            if (!cprobe) {
+                                continue;
+                            }
+                            auto crenderer = laidOut(curveMusic, style, curveOverrides, 0.0, false);
+                            ASSERT_NE(crenderer, nullptr) << name << ": " << curveSid.toStdString();
+                            ++checked;
+                            EXPECT_FALSE(crenderer->effectOf(style, curveOverrides, cid, *cprobe, 0.0).isEmpty())
+                                << name << ": the music of " << curveSid.toStdString()
+                                << " does not show it: " << curveMusic.toStdString();
+                        }
+                    }
+                    continue;
+                }
+
                 const QString sid = option.sid();
                 const auto [music, systemWidth, showsPage] = musicInfoOf(option, grid, section, page);
                 if (sid.isEmpty() || music.isEmpty() || (!only.isEmpty() && sid != only)) {

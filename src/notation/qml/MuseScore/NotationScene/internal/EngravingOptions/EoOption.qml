@@ -56,6 +56,9 @@ QtObject {
     //! page); no one: the music alone
     property string previewScope: ""
 
+    //! NOTE: draw Bezier control polygons and control points on slurs and ties in the preview
+    property bool showsControlPoints: false
+
     property bool enabled: true
     property bool visible: true
 

@@ -1,0 +1,518 @@
+/*
+ * SPDX-License-Identifier: GPL-3.0-only
+ * MuseScore-CLA-applies
+ *
+ * MuseScore
+ * Music Composition & Notation
+ *
+ * Copyright (C) 2026 MuseScore Limited and others
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 3 as
+ * published by the Free Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
+import QtQuick 2.15
+
+import Muse.Ui 1.0
+import Muse.UiComponents 1.0
+import MuseScore.NotationScene 1.0
+import MuseScore.Atelier 1.0
+
+import ".."
+import "../EoMusic.js" as EoMusic
+
+//! NOTE: editor for EoCurveSet: side-by-side tie diagrams sharing one scale, their span / height / control-distance
+//! fields (dimmed with formula values while reference spans are off), a session-only proportion-lock switch, and a
+//! real preview with control points shown underneath
+Column {
+    id: root
+
+    required property var option
+    required property var optionsModel
+
+    property var session: null
+
+    property NavigationPanel navigationPanel: null
+    property int navigationRow: 0
+    property int navigationColumn: 1
+    property bool compact: false
+
+    property var musicInfo: null
+    property var musicStyle: ({})
+
+    readonly property var curves: Boolean(option) && Boolean(option.curves) ? option.curves : []
+    readonly property bool curvesEnabled: Boolean(option) && Boolean(option.curvesEnabled)
+    readonly property int columnSpacing: 12
+    readonly property real diagramHeight: 76
+    readonly property real columnWidth: curves.length > 0
+                                        ? Math.max(100, (width - (curves.length - 1) * columnSpacing) / curves.length)
+                                        : width
+
+    //! NOTE: reads a numeric style value, re-evaluated whenever any style value changes
+    function styleNumber(sid, fallback) {
+        var rev = optionsModel.revision
+        var item = optionsModel.item(sid)
+        return Boolean(item) && item.value !== undefined ? Number(item.value) : fallback
+    }
+
+    function formulaHeight(spanSp) {
+        var minH = styleNumber("tieMinShoulderHeight", 0.3)
+        var maxH = Math.max(minH, styleNumber("tieMaxShoulderHeight", 2.0))
+        var factor = styleNumber("tieShoulderHeightFactor", 0.3)
+        var refLen = styleNumber("tieShoulderHeightReferenceLength", 1.0)
+        var h = minH + factor * Math.sqrt(Math.abs(spanSp - refLen))
+        return Math.max(minH, Math.min(maxH, h))
+    }
+
+    function formulaDistance(spanSp) {
+        var widthRatio = styleNumber("tieShoulderWidth", 0.6)
+        return Math.max(0.0, Math.min(spanSp, spanSp * widthRatio))
+    }
+
+    function curveValues(curve) {
+        var span = Math.max(0.1, styleNumber(curve.spanSid, 2.0))
+        if (!curvesEnabled) {
+            return {
+                span: span,
+                height: formulaHeight(span),
+                distance: formulaDistance(span)
+            }
+        }
+
+        var minH = styleNumber("tieMinShoulderHeight", 0.3)
+        var maxH = Math.max(minH, styleNumber("tieMaxShoulderHeight", 2.0))
+        var h = Math.max(minH, Math.min(maxH, styleNumber(curve.heightSid, 0.6)))
+        var d = Math.max(0.0, Math.min(span, styleNumber(curve.distanceSid, 1.2)))
+        return { span: span, height: h, distance: d }
+    }
+
+    //! NOTE: shared staff-space scale so short, medium and long diagrams are directly comparable
+    readonly property real sharedPixelsPerSp: {
+        optionsModel.revision
+        var maxSpan = 2.0
+        var maxHeight = 0.8
+        for (var i = 0; i < curves.length; ++i) {
+            var m = curveValues(curves[i])
+            maxSpan = Math.max(maxSpan, m.span)
+            maxHeight = Math.max(maxHeight, m.height)
+        }
+        var availW = Math.max(40, columnWidth - 24)
+        var availH = Math.max(30, diagramHeight - 24)
+        return Math.min(availW / maxSpan, availH / (maxHeight + 0.35))
+    }
+
+    //! NOTE: matches SlurTieLayout::computeMidThickness so the diagram reflects real tie thickness
+    function midThicknessSp(spanSp) {
+        var endW = styleNumber("tieEndWidth", 0.05)
+        var midW = styleNumber("tieMidWidth", 0.21)
+        var minLen = styleNumber("minTieLength", 1.0)
+        var shortLimit = styleNumber("slurTieShortLengthLimit", 4.0)
+        var shortMidW = styleNumber("slurTieShortMidWidth", 0.15)
+        var normalT = Math.max(0.0, midW - endW)
+        var minT = Math.max(0.0, shortMidW - endW)
+        if (spanSp > shortLimit || minLen >= shortLimit) {
+            return normalT
+        }
+        var t = (spanSp - minLen) / (shortLimit - minLen)
+        return Math.max(0.0, Math.min(normalT, minT + t * (normalT - minT)))
+    }
+
+    function endNormal(fx, fy, tx, ty) {
+        var dx = tx - fx
+        var dy = ty - fy
+        var len = Math.hypot(dx, dy)
+        if (len < 1e-6) {
+            return { x: 0, y: -1 }
+        }
+        var nx = dy / len
+        var ny = -dx / len
+        if (ny > 0) {
+            nx = -nx
+            ny = -ny
+        }
+        return { x: nx, y: ny }
+    }
+
+    function appendRoundCap(ctx, fx, fy, tx, ty, ox, oy) {
+        var cx = 0.5 * (fx + tx)
+        var cy = 0.5 * (fy + ty)
+        var rx = fx - cx
+        var ry = fy - cy
+        var radius = Math.hypot(rx, ry)
+        if (radius < 1e-6) {
+            ctx.lineTo(tx, ty)
+            return
+        }
+        var rux = rx / radius
+        var ruy = ry / radius
+        var proj = ox * rux + oy * ruy
+        var outX = ox - rux * proj
+        var outY = oy - ruy * proj
+        var outLen = Math.hypot(outX, outY)
+        if (outLen < 1e-6) {
+            ctx.lineTo(tx, ty)
+            return
+        }
+        var k = 0.5522847498
+        var vx = (outX / outLen) * radius
+        var vy = (outY / outLen) * radius
+        var ax = cx + vx
+        var ay = cy + vy
+        ctx.bezierCurveTo(fx + vx * k, fy + vy * k, ax + rx * k, ay + ry * k, ax, ay)
+        ctx.bezierCurveTo(ax - rx * k, ay - ry * k, tx + vx * k, ty + vy * k, tx, ty)
+    }
+
+    spacing: 12
+
+    // ----- side-by-side reference curve diagrams and fields -----
+
+    Row {
+        id: curveColumns
+
+        width: parent.width
+        spacing: root.columnSpacing
+
+        enabled: root.curvesEnabled
+        opacity: root.curvesEnabled ? 1.0 : ui.theme.itemOpacityDisabled
+
+        Repeater {
+            model: root.curves
+
+            delegate: Column {
+                id: curveColumn
+
+                readonly property var curve: modelData
+                readonly property int curveIndex: index
+                readonly property var values: {
+                    root.optionsModel.revision
+                    root.curvesEnabled
+                    return root.curveValues(curve)
+                }
+
+                width: root.columnWidth
+                spacing: 6
+
+                StyledTextLabel {
+                    width: parent.width
+                    horizontalAlignment: Text.AlignHCenter
+
+                    text: curveColumn.curve.title
+                    font: AtStyle.font(12, Font.Medium)
+                    color: AtStyle.text
+                }
+
+                Rectangle {
+                    width: parent.width
+                    height: root.diagramHeight
+
+                    radius: 6
+                    color: "#FFFFFF"
+                    border.width: 1
+                    border.color: AtStyle.stroke
+
+                    Canvas {
+                        id: diagram
+
+                        anchors.fill: parent
+                        anchors.margins: 1
+                        antialiasing: true
+
+                        readonly property real rev: root.optionsModel.revision
+                        readonly property real scalePx: root.sharedPixelsPerSp
+                        readonly property bool activeCurves: root.curvesEnabled
+                        readonly property color accent: AtStyle.accent
+
+                        onRevChanged: requestPaint()
+                        onScalePxChanged: requestPaint()
+                        onActiveCurvesChanged: requestPaint()
+                        onAccentChanged: requestPaint()
+                        onWidthChanged: requestPaint()
+                        onHeightChanged: requestPaint()
+
+                        onPaint: {
+                            var ctx = getContext("2d")
+                            ctx.clearRect(0, 0, width, height)
+
+                            var v = root.curveValues(curveColumn.curve)
+                            var px = root.sharedPixelsPerSp
+                            if (px <= 0 || width <= 4 || height <= 4) {
+                                return
+                            }
+
+                            var spanPx = v.span * px
+                            var heightPx = v.height * px
+                            var distPx = v.distance * px
+
+                            var cx = width * 0.5
+                            var baseY = height - 13
+                            var p0x = cx - spanPx * 0.5
+                            var p0y = baseY
+                            var p3x = cx + spanPx * 0.5
+                            var p3y = baseY
+                            var p1x = cx - distPx * 0.5
+                            var p1y = baseY - heightPx
+                            var p2x = cx + distPx * 0.5
+                            var p2y = baseY - heightPx
+
+                            var endHalfW = Math.max(0.35, 0.5 * root.styleNumber("tieEndWidth", 0.05) * px)
+                            var midThick = root.midThicknessSp(v.span) * px
+                            var widened = midThick + endHalfW
+                            var isRound = Math.round(root.styleNumber("tieEndStyle", 0)) === 1
+
+                            var nStart = root.endNormal(p0x, p0y, p1x, p1y)
+                            var nEnd = root.endNormal(p2x, p2y, p3x, p3y)
+                            var sOffX = nStart.x * endHalfW
+                            var sOffY = nStart.y * endHalfW
+                            var eOffX = nEnd.x * endHalfW
+                            var eOffY = nEnd.y * endHalfW
+
+                            // Filled tie outline (matches buildSolidLensPath)
+                            ctx.save()
+                            ctx.fillStyle = "#141418"
+                            ctx.beginPath()
+                            ctx.moveTo(p0x + sOffX, p0y + sOffY)
+                            ctx.bezierCurveTo(p1x, p1y - widened, p2x, p2y - widened, p3x + eOffX, p3y + eOffY)
+                            if (isRound) {
+                                root.appendRoundCap(ctx, p3x + eOffX, p3y + eOffY,
+                                                    p3x - eOffX, p3y - eOffY, p3x - p2x, p3y - p2y)
+                            } else {
+                                ctx.lineTo(p3x - eOffX, p3y - eOffY)
+                            }
+                            ctx.bezierCurveTo(p2x, p2y + widened, p1x, p1y + widened, p0x - sOffX, p0y - sOffY)
+                            if (isRound) {
+                                root.appendRoundCap(ctx, p0x - sOffX, p0y - sOffY,
+                                                    p0x + sOffX, p0y + sOffY, p0x - p1x, p0y - p1y)
+                            }
+                            ctx.closePath()
+                            ctx.fill()
+
+                            // Dashed chord baseline
+                            ctx.strokeStyle = "#C8C8CE"
+                            ctx.lineWidth = 1.0
+                            ctx.setLineDash([3, 3])
+                            ctx.beginPath()
+                            ctx.moveTo(p0x, p0y)
+                            ctx.lineTo(p3x, p3y)
+                            ctx.stroke()
+
+                            // Dashed control polygon + accent squares (matching PreviewOverlay::paintControlPolygons)
+                            ctx.strokeStyle = "#8A8A8F"
+                            ctx.setLineDash([4, 3])
+                            ctx.beginPath()
+                            ctx.moveTo(p0x, p0y)
+                            ctx.lineTo(p1x, p1y)
+                            ctx.lineTo(p2x, p2y)
+                            ctx.lineTo(p3x, p3y)
+                            ctx.stroke()
+
+                            ctx.setLineDash([])
+                            ctx.fillStyle = AtStyle.accent
+                            var pts = [[p0x, p0y], [p1x, p1y], [p2x, p2y], [p3x, p3y]]
+                            for (var k = 0; k < pts.length; ++k) {
+                                ctx.fillRect(pts[k][0] - 2.0, pts[k][1] - 2.0, 4.0, 4.0)
+                            }
+                            ctx.restore()
+                        }
+                    }
+                }
+
+                // Span field
+                StyledTextLabel {
+                    width: parent.width
+                    horizontalAlignment: Text.AlignLeft
+                    text: qsTrc("notation/engravingoptions", "Span")
+                    font: AtStyle.font(11.5)
+                    color: AtStyle.text2
+                }
+
+                IncrementalPropertyControl {
+                    width: parent.width
+                    currentValue: curveColumn.values.span
+                    minValue: 0.5
+                    maxValue: 30
+                    step: 0.1
+                    decimals: 2
+                    measureUnitsSymbol: qsTrc("global", "sp")
+
+                    navigation.panel: root.navigationPanel
+                    navigation.row: root.navigationRow + 1
+                    navigation.column: root.navigationColumn + curveColumn.curveIndex
+                    navigation.name: "Value_" + curveColumn.curve.spanSid
+                    navigation.accessible.name: curveColumn.curve.title + " — "
+                                                + qsTrc("notation/engravingoptions", "Span")
+
+                    onValueEdited: function(newValue) {
+                        var spanItem = root.optionsModel.item(curveColumn.curve.spanSid)
+                        var oldSpan = Number(spanItem.value)
+                        spanItem.value = newValue
+                        if (root.option.keepProportion && oldSpan > 1e-6) {
+                            var distItem = root.optionsModel.item(curveColumn.curve.distanceSid)
+                            var scaled = Number(distItem.value) * (newValue / oldSpan)
+                            distItem.value = Math.max(0.0, Math.min(newValue, Math.round(scaled * 100) / 100))
+                        }
+                    }
+                }
+
+                // Height field
+                StyledTextLabel {
+                    width: parent.width
+                    horizontalAlignment: Text.AlignLeft
+                    text: qsTrc("notation/engravingoptions", "Control-point height")
+                    font: AtStyle.font(11.5)
+                    color: AtStyle.text2
+                }
+
+                IncrementalPropertyControl {
+                    width: parent.width
+                    currentValue: curveColumn.values.height
+                    minValue: 0.05
+                    maxValue: 5
+                    step: 0.05
+                    decimals: 2
+                    measureUnitsSymbol: qsTrc("global", "sp")
+
+                    navigation.panel: root.navigationPanel
+                    navigation.row: root.navigationRow + 2
+                    navigation.column: root.navigationColumn + curveColumn.curveIndex
+                    navigation.name: "Value_" + curveColumn.curve.heightSid
+                    navigation.accessible.name: curveColumn.curve.title + " — "
+                                                + qsTrc("notation/engravingoptions", "Control-point height")
+
+                    onValueEdited: function(newValue) {
+                        root.optionsModel.item(curveColumn.curve.heightSid).value = newValue
+                    }
+                }
+
+                // Control-point distance field
+                StyledTextLabel {
+                    width: parent.width
+                    horizontalAlignment: Text.AlignLeft
+                    text: qsTrc("notation/engravingoptions", "Control-point distance")
+                    font: AtStyle.font(11.5)
+                    color: AtStyle.text2
+                }
+
+                IncrementalPropertyControl {
+                    width: parent.width
+                    currentValue: curveColumn.values.distance
+                    minValue: 0
+                    maxValue: 30
+                    step: 0.1
+                    decimals: 2
+                    measureUnitsSymbol: qsTrc("global", "sp")
+
+                    navigation.panel: root.navigationPanel
+                    navigation.row: root.navigationRow + 3
+                    navigation.column: root.navigationColumn + curveColumn.curveIndex
+                    navigation.name: "Value_" + curveColumn.curve.distanceSid
+                    navigation.accessible.name: curveColumn.curve.title + " — "
+                                                + qsTrc("notation/engravingoptions", "Control-point distance")
+
+                    onValueEdited: function(newValue) {
+                        root.optionsModel.item(curveColumn.curve.distanceSid).value = newValue
+                    }
+                }
+            }
+        }
+    }
+
+    // ----- session-only proportion switch -----
+
+    Row {
+        width: parent.width
+        spacing: 8
+
+        enabled: root.curvesEnabled
+        opacity: root.curvesEnabled ? 1.0 : ui.theme.itemOpacityDisabled
+
+        AtSwitch {
+            id: proportionSwitch
+
+            anchors.verticalCenter: parent.verticalCenter
+
+            checked: Boolean(root.option) && root.option.keepProportion
+
+            navigation.panel: root.navigationPanel
+            navigation.row: root.navigationRow + 4
+            navigation.column: root.navigationColumn
+            navigation.name: "KeepCurveProportion"
+            navigation.accessible.name: proportionLabel.text
+
+            onToggled: {
+                root.option.keepProportion = !root.option.keepProportion
+            }
+        }
+
+        StyledTextLabel {
+            id: proportionLabel
+
+            width: Math.max(0, parent.width - proportionSwitch.width - parent.spacing)
+            anchors.verticalCenter: parent.verticalCenter
+            horizontalAlignment: Text.AlignLeft
+            wrapMode: Text.WordWrap
+
+            text: qsTrc("notation/engravingoptions", "Keep the proportion of span and control-point distance")
+            font: AtStyle.font(12)
+            color: AtStyle.text2
+        }
+    }
+
+    // ----- real preview with control points shown -----
+
+    Column {
+        width: parent.width
+        spacing: 8
+
+        visible: Boolean(root.musicInfo) && Boolean(root.musicInfo.music)
+
+        AtSegmented {
+            visible: Boolean(root.option) && Boolean(root.option.previewContext)
+                     && root.option.previewContext.choices.length > 0
+
+            model: Boolean(root.option) && Boolean(root.option.previewContext)
+                   ? root.option.previewContext.choices : []
+            currentValue: Boolean(root.option) && Boolean(root.option.previewContext)
+                          ? root.option.previewContext.value : null
+            segmentWidth: EoMusic.segmentWidthFor(model)
+
+            navigationPanel: root.navigationPanel
+            navigationRow: root.navigationRow + 5
+            navigationOrderStart: root.navigationColumn
+            navigationNamePrefix: "CurvePreviewSpan"
+
+            onActivated: function(value) {
+                if (Boolean(root.option) && Boolean(root.option.previewContext)) {
+                    root.option.previewContext.value = value
+                }
+            }
+        }
+
+        EoPreviewCard {
+            id: livePreview
+
+            width: parent.width
+            height: Math.max(124, Math.min(180, implicitHeight))
+
+            music: Boolean(root.musicInfo) ? root.musicInfo.music : ""
+            systemWidth: Boolean(root.musicInfo) ? root.musicInfo.systemWidth : 0
+            overrides: root.musicStyle
+            showsControlPoints: true
+            zoom: {
+                var innerW = width - 2 * padding
+                var natW = naturalSize.width
+                if (innerW <= 0 || natW <= 0) {
+                    return 1.2
+                }
+                return Math.max(0.9, Math.min(2.0, innerW / natW))
+            }
+        }
+    }
+}
