@@ -103,10 +103,6 @@ static bool shouldIgnoreHorizontalSpacingItem(const EngravingItem* item)
     if (!item) {
         return false;
     }
-    // Upstream counts ledger lines and everything below in: see MasterScore::officialCompat
-    if (item->isLedgerLine()) {
-        return !item->score()->officialCompat();
-    }
     // With autoplace off, displaced grace noteheads (seconds) must not inflate packing.
     if (item->autoplace() || item->score()->officialCompat()) {
         return false;
@@ -119,6 +115,25 @@ static bool shouldIgnoreHorizontalSpacingItem(const EngravingItem* item)
         return parent && parent->isNote() && toNote(parent)->isGrace();
     }
     return false;
+}
+
+static bool shouldIgnoreLedgerLinePair(const EngravingItem* item1, const EngravingItem* item2)
+{
+    // Upstream counts ledger lines in all horizontal spacing (see MasterScore::officialCompat).
+    // The fork ignores them between segments (relying on ledgerLineAutoCut), but a note's own
+    // parentheses still need to pad against its chord's ledger lines (Sid::parenthesisLedgerLinePadding).
+    const bool hasLedgerLine = (item1 && item1->isLedgerLine() && !item1->score()->officialCompat())
+                               || (item2 && item2->isLedgerLine() && !item2->score()->officialCompat());
+    if (!hasLedgerLine) {
+        return false;
+    }
+
+    if (item1 && item2 && (item1->isParenthesis() != item2->isParenthesis())
+        && ParenthesisLayout::isInternalParenPadding(item1, item2)) {
+        return false;
+    }
+
+    return true;
 }
 
 static double hungGraceLeftmostExtraMM(const Segment* seg)
@@ -1835,7 +1850,7 @@ double HorizontalSpacing::minHorizontalDistance(const Shape& f, const Shape& s, 
             }
 
             const EngravingItem* item1 = r1.item();
-            if (shouldIgnoreHorizontalSpacingItem(item1)) {
+            if (shouldIgnoreHorizontalSpacingItem(item1) || shouldIgnoreLedgerLinePair(item1, item2)) {
                 continue;
             }
 

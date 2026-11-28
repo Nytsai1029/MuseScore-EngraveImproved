@@ -39,6 +39,7 @@ public:
 
     static double computeParenthesisPadding(const EngravingItem* item1, const EngravingItem* item2);
     static double computeInternalParenthesisPadding(const EngravingItem* item1, const EngravingItem* item2);
+    static bool isInternalParenPadding(const EngravingItem* item1, const EngravingItem* item2);
 
     static void createPathAndShape(Parenthesis* item, Parenthesis::LayoutData* ldata);
 private:
@@ -53,7 +54,6 @@ private:
 
     static Shape getParentShape(const EngravingItem* parent);
 
-    static bool isInternalParenPadding(const EngravingItem* item1, const EngravingItem* item2);
     static double computeExternalParenthesisPadding(const EngravingItem* item1, const EngravingItem* item2);
 };
 }
