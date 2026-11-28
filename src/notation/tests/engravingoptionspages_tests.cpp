@@ -22,6 +22,7 @@
 
 #include <gtest/gtest.h>
 
+#include <cmath>
 #include <functional>
 #include <map>
 #include <set>
@@ -30,6 +31,7 @@
 #include <QDirIterator>
 #include <QFile>
 #include <QFileInfo>
+#include <QJSEngine>
 #include <QRegularExpression>
 #include <QString>
 #include <QStringList>
@@ -453,8 +455,10 @@ TEST_F(Notation_EngravingOptionsPagesTests, everyNumberDefaultFitsItsRange)
             const double minVal = block.property("min").value_or(QString("0")).toDouble();
             const double maxVal = block.property("max").value_or(QString("99.99")).toDouble();
             const double stepVal = block.property("step").value_or(QString("0.05")).toDouble();
+            const int decimals = block.property("decimals").value_or(QString("2")).toInt();
             EXPECT_LT(minVal, maxVal) << file.toStdString() << ": " << sid.toStdString();
             EXPECT_GT(stepVal, 0.0) << file.toStdString() << ": " << sid.toStdString();
+            EXPECT_GE(decimals, 0) << file.toStdString() << ": " << sid.toStdString();
 
             const bool isPercent = block.property("percent").value_or(QString()) == "true";
             const double scale = isPercent ? 100.0 : block.property("unitScale").value_or(QString("1.0")).toDouble();
@@ -471,13 +475,79 @@ TEST_F(Notation_EngravingOptionsPagesTests, everyNumberDefaultFitsItsRange)
             }
 
             const double shown = stored * scale;
+            const double precision = std::pow(10.0, decimals);
             ++checked;
             EXPECT_GE(shown, minVal - 1e-6) << file.toStdString() << ": " << sid.toStdString()
                                             << " default " << shown << " < min " << minVal;
             EXPECT_LE(shown, maxVal + 1e-6) << file.toStdString() << ": " << sid.toStdString()
                                             << " default " << shown << " > max " << maxVal;
+            EXPECT_NEAR(std::round(shown * precision) / precision, shown, 1e-6)
+                << file.toStdString() << ": " << sid.toStdString()
+                << " default " << shown << " is truncated by decimals=" << decimals;
+            EXPECT_NEAR(std::round(stepVal * precision) / precision, stepVal, 1e-6)
+                << file.toStdString() << ": " << sid.toStdString()
+                << " step " << stepVal << " is finer than decimals=" << decimals;
         });
     }
 
     EXPECT_GT(checked, 400u);
+}
+
+/**
+ * @TEST_CASE eoFilterCollectsGridSidsAndSearchesGridHint
+ * @details EoFilter.optionSids / sectionSids / pageSids descend into EoGrid cells (ignoring EoGap),
+ *          and searchedText includes the enclosing grid's hint
+ */
+TEST_F(Notation_EngravingOptionsPagesTests, eoFilterCollectsGridSidsAndSearchesGridHint)
+{
+    QString source = readText(OPTIONS_DIR + "/EoFilter.js");
+    ASSERT_FALSE(source.isEmpty());
+    source.replace(".pragma library", "");
+
+    QJSEngine engine;
+    const QJSValue loadResult = engine.evaluate(source, "EoFilter.js");
+    ASSERT_FALSE(loadResult.isError()) << loadResult.toString().toStdString();
+
+    const QJSValue result = engine.evaluate(R"js(
+        (function() {
+            var grid = {
+                kind: "grid",
+                visible: true,
+                hint: "Horizontal offsets for headers",
+                keywords: ["matrix"],
+                cells: [
+                    { kind: "text", sid: "oddHeaderL", extraSids: [], visible: true, fullTitle: "Odd, Left",
+                      hint: "", keywords: [] },
+                    { kind: "gap", visible: true },
+                    { kind: "text", sid: "evenHeaderR", extraSids: ["evenHeaderC"], visible: true,
+                      fullTitle: "Even, Right", hint: "", keywords: [] }
+                ]
+            };
+            grid.cells[0].grid = grid;
+            grid.cells[2].grid = grid;
+
+            var page = {
+                title: "Header and footer",
+                keywords: [],
+                sections: [{
+                    title: "Headers",
+                    visible: true,
+                    options: [
+                        { kind: "toggle", sid: "showHeader", extraSids: [], visible: true, fullTitle: "Show header",
+                          hint: "", keywords: [] },
+                        grid
+                    ]
+                }]
+            };
+
+            var sids = pageSids(page);
+            var hintMatch = isOptionShown(grid, page.sections[0], page, ["horizontal", "matrix"], false, null);
+            return { sids: sids, hintMatch: hintMatch };
+        })()
+    )js");
+    ASSERT_FALSE(result.isError()) << result.toString().toStdString();
+
+    const QStringList sids = result.property("sids").toVariant().toStringList();
+    EXPECT_EQ(sids, QStringList({ "showHeader", "oddHeaderL", "evenHeaderR", "evenHeaderC" }));
+    EXPECT_TRUE(result.property("hintMatch").toBool());
 }

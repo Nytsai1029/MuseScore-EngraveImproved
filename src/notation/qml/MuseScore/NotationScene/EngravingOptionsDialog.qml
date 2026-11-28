@@ -84,7 +84,11 @@ StyledDialogView {
     readonly property var pageSids: {
         var result = []
         for (var i = 0; i < pages.length; ++i) {
-            result.push(EoFilter.pageSids(pages[i]))
+            if (pages[i].code === "text-styles") {
+                result.push(eoModel.textStyleSids())
+            } else {
+                result.push(EoFilter.pageSids(pages[i]))
+            }
         }
         return result
     }
@@ -100,12 +104,21 @@ StyledDialogView {
         return result
     }
 
+    //! NOTE: changed options across the filterable section-based pages (matches "Changed only")
     readonly property int modifiedCount: {
         var count = 0
         for (var i = 0; i < pageModifiedCounts.length; ++i) {
-            count += pageModifiedCounts[i]
+            if (pages[i].sections.length > 0) {
+                count += pageModifiedCounts[i]
+            }
         }
         return count
+    }
+
+    //! NOTE: changed values that "Reset all to default" actually resets (includes text styles and all-values edits)
+    readonly property int resettableModifiedCount: {
+        eoModel.revision
+        return eoModel.isLoaded ? eoModel.resettableModifiedCount() : 0
     }
 
     //! NOTE: how many options of each page the search finds; all of them are found when nothing is searched
@@ -576,7 +589,7 @@ StyledDialogView {
         anchors.bottom: parent.bottom
 
         optionsModel: eoModel
-        modifiedCount: root.modifiedCount
+        modifiedCount: root.resettableModifiedCount
         navigationPanel: buttonsNavPanel
 
         onAcceptClicked: {

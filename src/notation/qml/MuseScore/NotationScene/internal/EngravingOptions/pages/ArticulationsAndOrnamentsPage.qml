@@ -426,12 +426,14 @@ EoPage {
             sid: "keyboardHandBracketShortSide"
             title: qsTrc("inspector", "Short side")
             hint: qsTrc("notation/engravingoptions", "Length of the horizontal stroke of the bracket.")
+            decimals: 3
         }
 
         EoNumber {
             sid: "keyboardHandBracketLongSide"
             title: qsTrc("inspector", "Long side")
             hint: qsTrc("notation/engravingoptions", "Length of the vertical stroke of the bracket.")
+            decimals: 3
         }
 
         EoNumber {

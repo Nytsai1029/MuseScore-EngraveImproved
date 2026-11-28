@@ -250,6 +250,7 @@ Item {
     }
 
     onCurrentIndexChanged: {
+        valuesFlickable.contentY = 0
         Qt.callLater(root.showCurrentStyle)
     }
 
@@ -357,7 +358,7 @@ Item {
                     StyledTextLabel {
                         anchors.left: parent.left
                         anchors.leftMargin: 10
-                        anchors.right: parent.right
+                        anchors.right: modifiedDot.visible ? modifiedDot.left : parent.right
                         anchors.rightMargin: 8
                         anchors.verticalCenter: parent.verticalCenter
 
@@ -365,6 +366,21 @@ Item {
                         text: modelData.name
                         font: AtStyle.font(13, styleLine.isCurrent ? Font.DemiBold : Font.Normal)
                         color: styleLine.isCurrent ? AtStyle.text : AtStyle.text2
+                    }
+
+                    Rectangle {
+                        id: modifiedDot
+
+                        anchors.right: parent.right
+                        anchors.rightMargin: 10
+                        anchors.verticalCenter: parent.verticalCenter
+
+                        width: 6
+                        height: 6
+                        radius: 3
+
+                        visible: modelData.modifiedCount > 0
+                        color: AtStyle.accent
                     }
 
                     navigation.panel: styleNavPanel
@@ -395,6 +411,8 @@ Item {
     // ----- the values of the chosen style -----
 
     StyledFlickable {
+        id: valuesFlickable
+
         anchors.left: divider.right
         anchors.right: parent.right
         anchors.top: parent.top

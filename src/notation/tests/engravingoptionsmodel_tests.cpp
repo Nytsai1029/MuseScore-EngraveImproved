@@ -610,3 +610,51 @@ TEST_F(Notation_EngravingOptionsModelTests, styleChangeRefreshesItems)
 
     holder.destroy();
 }
+
+/**
+ * @TEST_CASE textStyleSidsAndResettableModifiedCount
+ * @details textStyleSids covers every editable text style; textStyles reports per-style modifiedCount;
+ *          resettableModifiedCount ignores values kept by resetAllValues (such as concertPitch) and counts
+ *          changes anywhere in the style including text styles
+ */
+TEST_F(Notation_EngravingOptionsModelTests, textStyleSidsAndResettableModifiedCount)
+{
+    ModelInEngine holder;
+    EngravingOptionsModel* model = holder.get();
+
+    const QStringList textSids = model->textStyleSids();
+    EXPECT_GT(textSids.size(), 100);
+    EXPECT_TRUE(textSids.contains("titleFontSize"));
+    EXPECT_TRUE(textSids.contains("user1Name"));
+    EXPECT_FALSE(textSids.contains("dummyMusicalSymbolsScale"));
+
+    EXPECT_EQ(model->resettableModifiedCount(), 0);
+
+    model->load();
+    ASSERT_TRUE(model->isLoaded());
+    EXPECT_EQ(model->resettableModifiedCount(), 0);
+
+    // [WHEN] Only a value kept by resetAllValues changes (concertPitch)
+    m_values[Sid::concertPitch] = !DefaultStyle::defaultStyle().styleB(Sid::concertPitch);
+    EXPECT_EQ(model->resettableModifiedCount(), 0);
+
+    // [WHEN] A text style property changes
+    m_values[Sid::titleFontSize] = DefaultStyle::defaultStyle().styleD(Sid::titleFontSize) + 2.0;
+    EXPECT_EQ(model->resettableModifiedCount(), 1);
+    EXPECT_EQ(model->modifiedCount(textSids), 1);
+
+    int titleModified = -1;
+    int subtitleModified = -1;
+    for (const QVariant& entry : model->textStyles()) {
+        const QVariantMap map = entry.toMap();
+        if (map.value("code").toString() == "title") {
+            titleModified = map.value("modifiedCount").toInt();
+        } else if (map.value("code").toString() == "subtitle") {
+            subtitleModified = map.value("modifiedCount").toInt();
+        }
+    }
+    EXPECT_EQ(titleModified, 1);
+    EXPECT_EQ(subtitleModified, 0);
+
+    holder.destroy();
+}

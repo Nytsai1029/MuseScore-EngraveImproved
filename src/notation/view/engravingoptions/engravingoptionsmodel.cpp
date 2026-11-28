@@ -21,6 +21,8 @@
  */
 #include "engravingoptionsmodel.h"
 
+#include <set>
+
 #include <QHash>
 #include <QQmlEngine>
 
@@ -80,6 +82,28 @@ static std::vector<StyleId> styleIdsByNames(const QStringList& names)
     }
 
     return ids;
+}
+
+//! NOTE Values kept by resetAllValues() (page layout, staff size, and notation-altering switches)
+static const StyleIdSet& resetAllKeptValues()
+{
+    static const StyleIdSet KEPT_VALUES {
+        StyleId::pageWidth,
+        StyleId::pageHeight,
+        StyleId::pagePrintableWidth,
+        StyleId::pageEvenTopMargin,
+        StyleId::pageEvenBottomMargin,
+        StyleId::pageEvenLeftMargin,
+        StyleId::pageOddTopMargin,
+        StyleId::pageOddBottomMargin,
+        StyleId::pageOddLeftMargin,
+        StyleId::pageTwosided,
+        StyleId::spatium,
+        StyleId::concertPitch,
+        StyleId::createMultiMeasureRests
+    };
+
+    return KEPT_VALUES;
 }
 
 EngravingOptionsModel::EngravingOptionsModel(QObject* parent)
@@ -369,6 +393,29 @@ int EngravingOptionsModel::modifiedCount(const QStringList& names) const
     return count;
 }
 
+int EngravingOptionsModel::resettableModifiedCount() const
+{
+    if (!isLoaded()) {
+        return 0;
+    }
+
+    const INotationStylePtr notationStyle = style();
+    const StyleIdSet& kept = resetAllKeptValues();
+    int count = 0;
+
+    for (int i = static_cast<int>(StyleId::NOSTYLE) + 1; i < static_cast<int>(StyleId::STYLES); ++i) {
+        const StyleId id = static_cast<StyleId>(i);
+        if (kept.count(id)) {
+            continue;
+        }
+        if (notationStyle->styleValue(id) != notationStyle->defaultStyleValue(id)) {
+            ++count;
+        }
+    }
+
+    return count;
+}
+
 QVariantList EngravingOptionsModel::textStyles() const
 {
     QVariantList result;
@@ -379,6 +426,8 @@ QVariantList EngravingOptionsModel::textStyles() const
         return result;
     }
 
+    const INotationStylePtr notationStyle = isLoaded() ? style() : nullptr;
+
     for (size_t i = 0; i < types.size(); ++i) {
         const TextStyleType type = types.at(i);
         const int userIndex = static_cast<int>(type) - static_cast<int>(TextStyleType::USER1);
@@ -386,18 +435,70 @@ QVariantList EngravingOptionsModel::textStyles() const
         const QString nameSid = isUser ? QString("user%1Name").arg(userIndex + 1) : QString();
 
         //! NOTE A user style is called by the name the score gives it, if any (as Score::getTextStyleUserName)
-        QString name = isLoaded() && isUser ? style()->styleValue(styleIdByName(nameSid)).value<String>().toQString()
+        QString name = notationStyle && isUser ? notationStyle->styleValue(styleIdByName(nameSid)).value<String>().toQString()
                        : QString();
         if (name.isEmpty()) {
             name = TConv::userName(type).qTranslated();
+        }
+
+        int styleModified = 0;
+        if (notationStyle) {
+            if (isUser) {
+                const StyleId nameId = styleIdByName(nameSid);
+                if (nameId != StyleId::NOSTYLE
+                    && notationStyle->styleValue(nameId) != notationStyle->defaultStyleValue(nameId)) {
+                    ++styleModified;
+                }
+            }
+            if (const engraving::TextStyle* textStyle = engraving::textStyle(type)) {
+                for (const engraving::TextStyleProperty& property : *textStyle) {
+                    if (property.sid == Sid::dummyMusicalSymbolsScale) {
+                        continue;
+                    }
+                    if (notationStyle->styleValue(property.sid) != notationStyle->defaultStyleValue(property.sid)) {
+                        ++styleModified;
+                    }
+                }
+            }
+            if (type == TextStyleType::TUPLET
+                && notationStyle->styleValue(Sid::tupletUseSymbols) != notationStyle->defaultStyleValue(Sid::tupletUseSymbols)) {
+                ++styleModified;
+            }
         }
 
         result << QVariantMap {
             { "type", static_cast<int>(type) },
             { "code", codes.at(static_cast<qsizetype>(i)) },
             { "name", name },
-            { "nameSid", nameSid }
+            { "nameSid", nameSid },
+            { "modifiedCount", styleModified }
         };
+    }
+
+    return result;
+}
+
+QStringList EngravingOptionsModel::textStyleSids() const
+{
+    QStringList result;
+    std::set<StyleId> seen;
+
+    const auto addId = [&](StyleId id) {
+        if (id != StyleId::NOSTYLE && id != Sid::dummyMusicalSymbolsScale && seen.insert(id).second) {
+            result << QString::fromLatin1(MStyle::valueName(id));
+        }
+    };
+
+    for (const TextStyleType type : editableTextStyles()) {
+        if (type >= TextStyleType::USER1 && type <= TextStyleType::USER12) {
+            const int userIndex = static_cast<int>(type) - static_cast<int>(TextStyleType::USER1);
+            addId(styleIdByName(QString("user%1Name").arg(userIndex + 1)));
+        }
+        if (const engraving::TextStyle* textStyle = engraving::textStyle(type)) {
+            for (const engraving::TextStyleProperty& property : *textStyle) {
+                addId(property.sid);
+            }
+        }
     }
 
     return result;
@@ -501,23 +602,7 @@ void EngravingOptionsModel::resetAllValues()
         return;
     }
 
-    static const StyleIdSet KEPT_VALUES {
-        StyleId::pageWidth,
-        StyleId::pageHeight,
-        StyleId::pagePrintableWidth,
-        StyleId::pageEvenTopMargin,
-        StyleId::pageEvenBottomMargin,
-        StyleId::pageEvenLeftMargin,
-        StyleId::pageOddTopMargin,
-        StyleId::pageOddBottomMargin,
-        StyleId::pageOddLeftMargin,
-        StyleId::pageTwosided,
-        StyleId::spatium,
-        StyleId::concertPitch,
-        StyleId::createMultiMeasureRests
-    };
-
-    style()->resetAllStyleValues(KEPT_VALUES);
+    style()->resetAllStyleValues(resetAllKeptValues());
 }
 
 void EngravingOptionsModel::applyToAllParts()
