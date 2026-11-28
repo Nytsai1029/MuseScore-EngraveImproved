@@ -955,6 +955,41 @@ TEST_F(Engraving_NoteTests, parenthesisOutlineIncludesEndWidth)
     delete score;
 }
 
+TEST_F(Engraving_NoteTests, parenthesisPadsAgainstLedgerLines)
+{
+    MasterScore* score = ScoreRW::readScore(NOTE_DATA_DIR + u"grace-before-barline.mscx");
+    ASSERT_TRUE(score);
+
+    Chord* chord = chordAtMeasureStart(score->firstMeasure());
+    ASSERT_TRUE(chord);
+    Note* note = chord->upNote();
+    ASSERT_TRUE(note);
+
+    // Move the note two ledger lines above the treble staff (C6) and add parentheses
+    note->setPitch(84);
+    note->setTpcFromPitch();
+    note->setParenthesesMode(ParenthesesMode::BOTH);
+    score->style().set(Sid::parenthesisLedgerLinePadding, Spatium(0.1));
+    score->doLayout();
+
+    ASSERT_FALSE(chord->ledgerLines().empty());
+    ASSERT_TRUE(note->leftParen());
+    ASSERT_TRUE(note->rightParen());
+
+    const double leftXBefore = note->leftParen()->pos().x();
+    const double rightXBefore = note->rightParen()->pos().x();
+
+    const double deltaSp = 0.4;
+    score->style().set(Sid::parenthesisLedgerLinePadding, Spatium(0.1 + deltaSp));
+    score->doLayout();
+
+    const double expectedShift = deltaSp * note->spatium();
+    EXPECT_NEAR(leftXBefore - note->leftParen()->pos().x(), expectedShift, 1e-2);
+    EXPECT_NEAR(note->rightParen()->pos().x() - rightXBefore, expectedShift, 1e-2);
+
+    delete score;
+}
+
 //---------------------------------------------------------
 ///   crossStaffDottedChordMovedUp
 ///   Moving a dotted chord up into a staff whose own chord at that tick has a note on a line

@@ -887,9 +887,6 @@ const std::set<QString>& optionsWhoseMusicCannotShowItYet()
         // which is full to within a step of it: none of 228 pages tried (7 to 10 systems, music top margin in steps
         // of 0.25 sp) was
         "minSystemDistance",
-        // a note's parentheses are spaced against its ledger lines (ParenthesisLayout::getParentShape adds them),
-        // but the parenthesis does not move however large this is: an engine finding, not fixed yet
-        "parenthesisLedgerLinePadding",
         // the number of dashes changes only where a gap passes a multiple of this (16 sp): a probe of a quarter of a
         // staff space shows it only on a gap within a quarter of 16 or 32 sp, which any change of the spacing would
         // move; dragging it in the pane over the long gap of its music shows it
