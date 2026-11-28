@@ -60,7 +60,7 @@ EoPage {
 
         EoNumber {
             sid: "arpeggioAccidentalDistanceMin"
-            music: "<cis' eis' gis'>2 \\arpeggio"
+            music: "<cis' e' g' c''>2 \\arpeggioUp"
             title: qsTrc("notation/engravingoptions", "Distance from arrowhead or hook to accidental")
             hint: qsTrc("notation/engravingoptions",
                         "Used instead of ‘Distance to accidental’ when the outermost accidental is level with the " +
@@ -80,7 +80,7 @@ EoPage {
 
         EoNumber {
             sid: "arpeggioLineWidth"
-            music: "c''4 <f' a' c''>4 \\arpeggio"
+            music: "c''4 <f' a' c''>4 \\arpeggioBracket"
             title: qsTrc("EditStyleBase", "Line thickness:")
             hint: qsTrc("notation/engravingoptions",
                         "For bracket arpeggios and straight arpeggios with an arrow; the wavy line is a shape of the " +

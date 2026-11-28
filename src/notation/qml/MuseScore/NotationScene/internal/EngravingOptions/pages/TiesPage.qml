@@ -435,6 +435,8 @@ EoPage {
 
         EoNumber {
             sid: "minHangingTieLength"
+            music: "c''16~ \\break c''16 r8 r2"
+            systemWidth: 14
             title: qsTrc("notation/editstyle/slursandties", "Minimum hanging tie length:")
             hint: qsTrc("notation/engravingoptions",
                         "The same for a tie which is cut off at one end: the half of a tie before or after a system " +
@@ -578,7 +580,7 @@ EoPage {
 
         EoNumber {
             sid: "laissezVibParenthesisPadding"
-            music: "<c'' e''?>2 \\laissezVibrer"
+            music: "\\parenthesize <c'' e'' g''>2 \\laissezVibrer"
             title: qsTrc("notation/engravingoptions", "Gap to parenthesis")
             hint: qsTrc("notation/engravingoptions",
                         "On a note in parentheses the laissez vibrer tie starts this far above or below the " +

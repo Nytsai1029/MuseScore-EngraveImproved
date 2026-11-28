@@ -778,8 +778,6 @@ const std::set<QString>& optionsWhoseMusicCannotShowItYet()
     static const std::set<QString> OPTIONS {
         "accidentalColumnAlignThreshold",
         "accidentalDisplacementSplitThreshold",
-        "accidentalDistance",
-        "accidentalFlushToLedgerLineInset",
         "accidentalLargeGroupLimit",
         "accidentalNaturalKerningOfFourth",
         "accidentalNaturalSixthsShareColumn",
@@ -788,7 +786,6 @@ const std::set<QString>& optionsWhoseMusicCannotShowItYet()
         "accidentalSmallGroupLimit",
         "arpeggioAccidentalDistanceMin",
         "arpeggioHiddenInStdIfTab",     // needs a standard staff linked to a tablature staff
-        "arpeggioLineWidth",
         // the custom-positioning deficit pass (beamtremololayout.cpp:1031) needs
         // useDefaultBeamSlantRules=false + beamCustomPositioningRules=true AND a group where an end
         // stem's deficit exceeds the allowance; every group tried had zero deficit
@@ -806,23 +803,13 @@ const std::set<QString>& optionsWhoseMusicCannotShowItYet()
         "beamInnerStemShorteningLargeSlant",
         "beamInnerStemShorteningMediumSlant",
         "bracketedAccidentalBraceYOffset",
-        "combineVoice",
         "dotFlagVerticalClearance",
-        "flagStemCutoutDown",
-        "flagStemCutoutUp",
         "flagStemMaxHeight",
         "fullMeasureRestMinHorizontalClearance",
-        "laissezVibParenthesisPadding",
-        "minHangingTieLength",
         "minMMRestWidth",
-        "mmRestNumberMaskHBar",
         "restChordMinClearanceWholeHalf",
         "slurArcClearanceMin",
-        "slurCollisionBalanceConstrained",
-        "slurCollisionBalanceFree",
         "slurCollisionMaxStep",
-        "slurHangingEndHeight",
-        "slurItemClearance",
         "slurShoulderLengthLong",
         "slurShoulderLengthMedium",
         "slurShoulderLengthShort",
@@ -835,16 +822,12 @@ const std::set<QString>& optionsWhoseMusicCannotShowItYet()
         "slurTieShortLengthLimit",
         "stemMinInnerLengthNoBeam",
         "stemMinStaffOverlapFourBeamsWide",
-        "stemSlashMultiFlagAngleFactor",
         "tieArcStaffLineShortLength",
         // adjustTieForStaffLines (slurtielayout.cpp:3000-3017) treats a tie as small only on an inner note of a
         // chord with outside placement whose arc needs a staff-line correction, and the tie must also be 0.7 to
         // 0.95 sp high for the probe to matter: none of 233 ties tried (inner ties of five chords, spacing in steps
         // of 0.04, minimum tie height 0.5 to 1.0 sp) met both
         "tieSmallMaxHeight",
-        "tremoloTwoNoteMinStemGap",
-        "tupletBracketMinArmLengthRatio",
-        "tupletExtendToEndOfDurationPadding",
         "tupletMaxSlope",
         "tupletNumberRhythmicCenterStemShift",
         // the measure number and the measure number range are moved by their minimum distance only where the

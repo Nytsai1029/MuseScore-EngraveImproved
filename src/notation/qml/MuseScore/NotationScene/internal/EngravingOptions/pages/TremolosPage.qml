@@ -188,6 +188,7 @@ EoPage {
         EoNumber {
             sid: "tremoloTwoNoteMinStemGap"
             music: "\\tremolo 16 { c''8 d''8 }"
+            musicStyle: ({ tremoloTwoNoteMinStrokeLength: 2.5 })
             title: qsTrc("notation/engravingoptions", "Smallest gap between strokes and stems")
             hint: qsTrc("notation/engravingoptions",
                         "The narrowing never takes the gap below this, even if the strokes then become shorter than " +

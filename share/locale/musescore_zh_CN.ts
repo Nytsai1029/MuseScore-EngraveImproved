@@ -54000,6 +54000,36 @@ The score will be saved as:
         <source>Keep the proportion of span and control-point distance</source>
         <translation>保持跨度与控制点间距的比例</translation>
     </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="330"/>
+        <source>H-bar thickness</source>
+        <translation>横条粗细</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="331"/>
+        <source>Thickness of the thick horizontal bar of a multimeasure rest.</source>
+        <translation>多小节休止符中水平横条的粗细。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="342"/>
+        <source>End-stroke thickness</source>
+        <translation>竖端粗细</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="343"/>
+        <source>Thickness of the two short vertical strokes at the ends of the H-bar.</source>
+        <translation>横条两端竖直短线的粗细。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="353"/>
+        <source>End-stroke height</source>
+        <translation>竖端高度</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="354"/>
+        <source>Height of the two short vertical strokes at the ends of the H-bar (2 sp spans from the second to the fourth staff line).</source>
+        <translation>横条两端竖直短线的高度（2 谱间即从第二线到第四线）。</translation>
+    </message>
 </context>
 <context>
     <name>notation/layoutconsistency</name>

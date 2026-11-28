@@ -46,7 +46,7 @@ EoPage {
 
         EoNumber {
             sid: "accidentalDistance"
-            music: "<cis' d'>4 <ees' f'>4 cis''4 <gis' a'>4"
+            music: "<cis' dis'>4 <ees' fes'>4"
             title: qsTrc("EditStyleBase", "Accidental to accidental distance:")
             hint: qsTrc("notation/engravingoptions",
                         "Horizontal gap between accidentals which stand in neighbouring columns of a chord.")
@@ -123,6 +123,7 @@ EoPage {
         EoNumber {
             sid: "accidentalFlushToLedgerLineInset"
             music: "ais''4"
+            musicStyle: ({ accidentalFlushToLedgerLine: true })
             title: qsTrc("notation/engravingoptions", "Overlap of a flush accidental with the ledger line")
             hint: qsTrc("notation/engravingoptions",
                         "How far the accidental reaches into the end of the ledger line, so that the two join " +
