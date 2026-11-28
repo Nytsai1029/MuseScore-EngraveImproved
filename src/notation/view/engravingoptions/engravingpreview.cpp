@@ -127,6 +127,7 @@ void EngravingPreview::setMusic(const QString& music)
         return;
     }
 
+    cancelDrag();
     m_music = music;
     m_isMusicLoaded = false;
     emit musicChanged();
@@ -238,6 +239,7 @@ void EngravingPreview::setActiveSid(const QString& sid)
         return;
     }
 
+    cancelDrag();
     m_activeSid = sid;
     m_activeStyleId = MStyle::styleIdx(String::fromQString(sid));
     emit activeSidChanged();
@@ -273,6 +275,9 @@ void EngravingPreview::setIsDraggable(bool draggable)
         return;
     }
 
+    if (!draggable) {
+        cancelDrag();
+    }
     m_isDraggable = draggable;
     emit isDraggableChanged();
 
@@ -290,6 +295,9 @@ void EngravingPreview::setShowsHandles(bool shows)
         return;
     }
 
+    if (!shows) {
+        cancelDrag();
+    }
     m_showsHandles = shows;
     emit showsHandlesChanged();
 
@@ -434,6 +442,22 @@ void EngravingPreview::setDragStep(double step)
     emit dragRangeChanged();
 }
 
+double EngravingPreview::clampPixelsPerUnit(double naturalPixelsPerUnit, double pixelsPerStaffSpace, double step)
+{
+    const double safeStep = step > 0.0 ? step : 0.01;
+    const double safePixels = pixelsPerStaffSpace > 0.0 ? pixelsPerStaffSpace : BASE_STAFF_SPACE;
+
+    //! NOTE Keep physical 1:1 tracking for ordinary distances, while preventing tiny effects (ratios, thin lines)
+    //! from jumping wildly and quantized layout jumps from feeling sluggish
+    const double minPixelsPerUnit = safeStep >= 0.25 ? (6.0 / safeStep) : std::max(8.0, 0.4 / safeStep);
+    const double maxPixelsPerUnit = safeStep >= 0.25
+                                    ? (28.0 / safeStep)
+                                    : std::max(minPixelsPerUnit,
+                                               std::min(28.0 / safeStep, std::max(80.0, 4.0 * safePixels)));
+
+    return std::clamp(naturalPixelsPerUnit, minPixelsPerUnit, maxPixelsPerUnit);
+}
+
 void EngravingPreview::componentComplete()
 {
     QQuickPaintedItem::componentComplete();
@@ -516,8 +540,8 @@ void EngravingPreview::enqueue()
 std::vector<EngravingPreviewRenderer::Override> EngravingPreview::currentOverrides() const
 {
     QVariantMap values = m_overrides;
-    if (isDragging()) {
-        values.insert(m_activeSid, m_dragValue);
+    if (isDragging() && !m_dragActiveSid.isEmpty()) {
+        values.insert(m_dragActiveSid, m_dragValue);
     }
 
     std::vector<EngravingPreviewRenderer::Override> overrides;
@@ -536,7 +560,8 @@ std::vector<EngravingPreviewRenderer::Override> EngravingPreview::currentOverrid
 
 void EngravingPreview::layoutMusic(const MStyle& style)
 {
-    m_renderer->layout(style, currentOverrides(), m_systemWidth, m_activeStyleId);
+    const StyleId keptId = isDragging() ? m_dragStyleId : m_activeStyleId;
+    m_renderer->layout(style, currentOverrides(), m_systemWidth, keptId);
 }
 
 //! NOTE Lays the music out, and finds what `activeSid` does to it. The layout is left as the real values have it
@@ -584,9 +609,11 @@ void EngravingPreview::render()
         return;
     }
 
+    const bool dragging = isDragging();
     const bool wasValid = isValid();
     const bool hadEffect = hasEffect();
     const bool hadHandle = hasHandle();
+    const muse::RectF oldChangeBox = m_changeBox;
     const QSizeF oldContentSize = m_contentSize;
     const QSizeF oldNaturalSize = m_naturalSize;
     const QSizeF oldNaturalPageSize = m_naturalPageSize;
@@ -596,15 +623,14 @@ void EngravingPreview::render()
         m_needsLayout = false;
 
         m_image = QImage();
-        m_probedImage = QImage();
-        m_probedGhost = {};
-        m_extraBounds = QMarginsF();
-        m_contentSize = QSizeF();
-        m_naturalSize = QSizeF();
-        m_naturalPageSize = QSizeF();
-        m_pages.clear();
-        //! NOTE A drag goes on with the effect found when the handle was pressed (see updateEffect)
-        if (!isDragging()) {
+        if (!dragging) {
+            m_probedImage = QImage();
+            m_probedGhost = {};
+            m_extraBounds = QMarginsF();
+            m_contentSize = QSizeF();
+            m_naturalSize = QSizeF();
+            m_naturalPageSize = QSizeF();
+            m_pages.clear();
             m_effect = {};
             m_activeProbe.reset();
             m_changeBox = muse::RectF();
@@ -633,13 +659,16 @@ void EngravingPreview::render()
                     updateEffect(style);
                 }
 
-                const muse::SizeF natural = m_renderer->sizeInStaffSpaces();
-                m_naturalSize = QSizeF(natural.width() * BASE_STAFF_SPACE, natural.height() * BASE_STAFF_SPACE);
+                //! NOTE Keep natural/page sizes frozen during a drag so the pane does not re-zoom or jump
+                if (!dragging) {
+                    const muse::SizeF natural = m_renderer->sizeInStaffSpaces();
+                    m_naturalSize = QSizeF(natural.width() * BASE_STAFF_SPACE, natural.height() * BASE_STAFF_SPACE);
 
-                m_pages = m_renderer->pagesInStaffSpaces();
-                if (!m_pages.empty()) {
-                    m_naturalPageSize = QSizeF(m_pages.front().width() * BASE_STAFF_SPACE,
-                                               m_pages.front().height() * BASE_STAFF_SPACE);
+                    m_pages = m_renderer->pagesInStaffSpaces();
+                    if (!m_pages.empty()) {
+                        m_naturalPageSize = QSizeF(m_pages.front().width() * BASE_STAFF_SPACE,
+                                                   m_pages.front().height() * BASE_STAFF_SPACE);
+                    }
                 }
             }
         }
@@ -648,6 +677,11 @@ void EngravingPreview::render()
     if (m_needsPaint) {
         m_needsPaint = false;
         paintPicture();
+    }
+
+    if (dragging) {
+        update();
+        return;
     }
 
     setImplicitSize(m_contentSize.width(), m_contentSize.height());
@@ -668,7 +702,7 @@ void EngravingPreview::render()
         emit errorChanged();
     }
 
-    if (hasEffect() != hadEffect || hasHandle() != hadHandle) {
+    if (hasEffect() != hadEffect || hasHandle() != hadHandle || m_changeBox != oldChangeBox) {
         emit effectChanged();
     }
 
@@ -678,22 +712,28 @@ void EngravingPreview::render()
 void EngravingPreview::paintPicture()
 {
     m_image = QImage();
-    m_probedImage = QImage();
-    m_probedGhost = {};
-    m_extraBounds = QMarginsF();
-    m_contentSize = QSizeF();
     m_curves.clear();
+
+    const bool dragging = isDragging();
+    if (!dragging) {
+        m_probedImage = QImage();
+        m_probedGhost = {};
+        m_extraBounds = QMarginsF();
+        m_contentSize = QSizeF();
+    }
 
     if (!m_renderer || !m_renderer->isLoaded() || !m_error.isEmpty()) {
         return;
     }
 
     //! NOTE The picture is always made at the size it is shown, never scaled
-    const double pixels = BASE_STAFF_SPACE * m_zoom;
+    const double pixels = dragging ? m_dragPixelsPerSp : BASE_STAFF_SPACE * m_zoom;
     const qreal pixelRatio = window() ? window()->effectiveDevicePixelRatio() : 1.0;
     m_image = m_renderer->picture(pixels, pixelRatio);
     const QSizeF imageSize = m_image.deviceIndependentSize();
-    m_contentSize = imageSize;
+    if (!dragging) {
+        m_contentSize = imageSize;
+    }
 
     if (m_showsControlPoints) {
         for (const EngravingPreviewRenderer::Item& item : m_renderer->items()) {
@@ -703,7 +743,7 @@ void EngravingPreview::paintPicture()
         }
     }
 
-    if (!isDragging() && !m_activeSid.isEmpty() && m_activeStyleId != StyleId::NOSTYLE
+    if (!dragging && !m_activeSid.isEmpty() && m_activeStyleId != StyleId::NOSTYLE
         && hasEffect() && m_activeProbe.has_value() && (m_showsHandles || m_showingProbed)) {
         const INotationPtr notation = globalContext()->currentNotation();
         if (notation) {
@@ -754,12 +794,22 @@ void EngravingPreview::paintPicture()
 //! NOTE The picture, always made at the size it is shown, is in the middle of the item
 double EngravingPreview::pixelsPerStaffSpace() const
 {
-    return BASE_STAFF_SPACE * m_zoom;
+    return isDragging() ? m_dragPixelsPerSp : BASE_STAFF_SPACE * m_zoom;
 }
 
 QRectF EngravingPreview::pictureRect() const
 {
     const QSizeF imageSize = m_image.deviceIndependentSize();
+    if (isDragging()) {
+        if (!m_showsPage && m_renderer && m_renderer->isLoaded()) {
+            const muse::PointF originNow = m_renderer->pictureOriginInStaffSpaces();
+            const QPointF delta((originNow.x() - m_dragOriginSp.x()) * m_dragPixelsPerSp,
+                                (originNow.y() - m_dragOriginSp.y()) * m_dragPixelsPerSp);
+            return QRectF(m_dragPictureTopLeft + delta, imageSize);
+        }
+        return QRectF(m_dragPictureTopLeft, imageSize);
+    }
+
     const QPointF combinedTopLeft((width() - m_contentSize.width()) / 2.0, (height() - m_contentSize.height()) / 2.0);
     return QRectF(combinedTopLeft + QPointF(m_extraBounds.left(), m_extraBounds.top()), imageSize);
 }
@@ -776,12 +826,29 @@ bool EngravingPreview::isHandleShown() const
 
 void EngravingPreview::placeHandle()
 {
-    if (!m_effect.hasHandle) {
+    if (!m_effect.hasHandle || isDragging()) {
         return;
     }
 
-    m_handle.place(toItem(m_effect.anchor), QPointF(m_effect.direction.x(), m_effect.direction.y()),
-                   m_effect.staffSpacesPerUnit * pixelsPerStaffSpace());
+    const double pixels = pixelsPerStaffSpace();
+    const double natural = m_effect.staffSpacesPerUnit * pixels;
+    const double pixelsPerUnit = clampPixelsPerUnit(natural, pixels, m_dragStep);
+    m_handle.place(toItem(m_effect.anchor), QPointF(m_effect.direction.x(), m_effect.direction.y()), pixelsPerUnit);
+}
+
+void EngravingPreview::updateHoverState(const QPointF& pos)
+{
+    const bool over = isHandleShown() && m_handle.isOver(pos);
+    if (over) {
+        setCursor(std::abs(m_handle.direction().x()) > 0.5 ? Qt::SizeHorCursor : Qt::SizeVerCursor);
+    } else {
+        unsetCursor();
+    }
+
+    if (m_isHandleHovered != over) {
+        m_isHandleHovered = over;
+        update();
+    }
 }
 
 PreviewOverlay EngravingPreview::overlay()
@@ -791,7 +858,7 @@ PreviewOverlay EngravingPreview::overlay()
 
     const double pixels = pixelsPerStaffSpace();
 
-    if (m_showsHandles && !m_activeSid.isEmpty()) {
+    if (m_showsHandles && !isDragging() && !m_activeSid.isEmpty()) {
         for (const muse::RectF& box : m_effect.changed) {
             const QRectF rect(toItem(box.topLeft()), QSizeF(box.width() * pixels, box.height() * pixels));
             result.washes.push_back(PreviewOverlay::washRectFor(rect, pixels));
@@ -799,14 +866,16 @@ PreviewOverlay EngravingPreview::overlay()
     }
 
     if (isHandleShown()) {
-        placeHandle();
+        if (!isDragging()) {
+            placeHandle();
+        }
 
         QPointF at = m_handle.position();
         if (isDragging()) {
-            //! NOTE The handle is where the dragged value takes the anchor
-            at += m_handle.direction() * (m_draggedNumber - m_pressedNumber) * m_effect.staffSpacesPerUnit * pixels;
+            //! NOTE Keep the handle tracking the pointer 1:1 along the drag axis using the locked sensitivity
+            at += m_handle.direction() * (m_draggedNumber - m_pressedNumber) * m_handle.pixelsPerUnit();
         }
-        result.handle = PreviewOverlay::Handle { at, m_handle.direction() };
+        result.handle = PreviewOverlay::Handle { at, m_handle.direction(), m_isHandleHovered, isDragging() };
     }
 
     for (const std::vector<muse::PointF>& curve : m_curves) {
@@ -867,6 +936,10 @@ void EngravingPreview::paint(QPainter* painter)
 double EngravingPreview::currentNumberOf(StyleId id) const
 {
     const INotationPtr notation = globalContext()->currentNotation();
+    if (!notation || !notation->elements() || !notation->elements()->msScore()) {
+        return 0.0;
+    }
+
     PropertyValue value = notation->elements()->msScore()->style().styleV(id);
     for (const EngravingPreviewRenderer::Override& override : currentOverrides()) {
         if (override.id == id) {
@@ -894,9 +967,25 @@ void EngravingPreview::setDragValue(const QVariant& value)
     invalidateLayout();
 }
 
+void EngravingPreview::cancelDrag()
+{
+    if (!isDragging()) {
+        return;
+    }
+
+    m_handle.cancel();
+    finishDrag();
+}
+
 void EngravingPreview::finishDrag()
 {
+    setKeepMouseGrab(false);
+    m_dragActiveSid.clear();
+    m_dragStyleId = StyleId::NOSTYLE;
     m_dragValue = QVariant();
+    m_isHandleHovered = false;
+    unsetCursor();
+
     emit isDraggingChanged();
     emit dragValueChanged();
 
@@ -905,18 +994,25 @@ void EngravingPreview::finishDrag()
 
 void EngravingPreview::hoverMoveEvent(QHoverEvent* event)
 {
-    placeHandle();
-
-    if (isHandleShown() && m_handle.isOver(event->position())) {
-        setCursor(std::abs(m_handle.direction().x()) > 0.5 ? Qt::SizeHorCursor : Qt::SizeVerCursor);
-    } else {
-        unsetCursor();
+    if (isDragging()) {
+        return;
     }
+
+    placeHandle();
+    updateHoverState(event->position());
 }
 
 void EngravingPreview::hoverLeaveEvent(QHoverEvent*)
 {
+    if (isDragging()) {
+        return;
+    }
+
     unsetCursor();
+    if (m_isHandleHovered) {
+        m_isHandleHovered = false;
+        update();
+    }
 }
 
 void EngravingPreview::mousePressEvent(QMouseEvent* event)
@@ -930,18 +1026,34 @@ void EngravingPreview::mousePressEvent(QMouseEvent* event)
     placeHandle();
     m_handle.setRange(m_dragMinimum, m_dragMaximum, m_dragStep);
 
+    //! NOTE Snapshot the pre-drag picture geometry BEFORE m_handle.press() turns isDragging() on
+    const QPointF preDragTopLeft = pictureRect().topLeft();
+    const muse::PointF preDragOriginSp = m_renderer ? m_renderer->pictureOriginInStaffSpaces() : muse::PointF();
+    const double preDragPixelsPerSp = BASE_STAFF_SPACE * m_zoom;
     const double current = currentNumberOf(id);
     if (!m_handle.press(event->position(), current)) {
         event->ignore();
         return;
     }
 
+    //! NOTE Lock the drag frame and keep the mouse grab so an enclosing Flickable cannot steal the drag
+    setKeepMouseGrab(true);
+    m_dragPictureTopLeft = preDragTopLeft;
+    m_dragOriginSp = preDragOriginSp;
+    m_dragPixelsPerSp = preDragPixelsPerSp;
+    m_dragActiveSid = m_activeSid;
+    m_dragStyleId = id;
+    m_isHandleHovered = true;
+
     forceActiveFocus();
     m_pressedNumber = current;
     m_draggedNumber = current;
     m_dragValue = valueOf(id, current);
+    setCursor(std::abs(m_handle.direction().x()) > 0.5 ? Qt::SizeHorCursor : Qt::SizeVerCursor);
+
     emit isDraggingChanged();
     emit dragValueChanged();
+    update();
 }
 
 void EngravingPreview::mouseMoveEvent(QMouseEvent* event)
@@ -949,7 +1061,7 @@ void EngravingPreview::mouseMoveEvent(QMouseEvent* event)
     const std::optional<double> value = m_handle.move(event->position());
     if (value) {
         m_draggedNumber = *value;
-        setDragValue(valueOf(m_activeStyleId, *value));
+        setDragValue(valueOf(m_dragStyleId, *value));
     }
 }
 
@@ -959,19 +1071,29 @@ void EngravingPreview::mouseReleaseEvent(QMouseEvent* event)
         return;
     }
 
-    const std::optional<double> value = m_handle.release(event->position(), boundingRect());
-    if (value) {
-        emit valueDropped(valueOf(m_activeStyleId, *value));
-    }
+    const StyleId draggedStyleId = m_dragStyleId;
+    const double pressedNumber = m_pressedNumber;
+    const std::optional<double> value = m_handle.release(event->position());
+    const bool changed = value && std::abs(*value - pressedNumber) > 1e-9;
+    const QVariant dropped = changed ? valueOf(draggedStyleId, *value) : QVariant();
 
     finishDrag();
+    updateHoverState(event->position());
+
+    if (changed) {
+        emit valueDropped(dropped);
+    }
+}
+
+void EngravingPreview::mouseUngrabEvent()
+{
+    cancelDrag();
 }
 
 void EngravingPreview::keyPressEvent(QKeyEvent* event)
 {
     if (event->key() == Qt::Key_Escape && isDragging()) {
-        m_handle.cancel();
-        finishDrag();
+        cancelDrag();
         return;
     }
 

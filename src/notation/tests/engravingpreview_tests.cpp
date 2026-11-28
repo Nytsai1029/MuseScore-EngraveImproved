@@ -1487,3 +1487,41 @@ TEST_F(Notation_EngravingPreviewTests, effectReportsAfterChangedForFlippedAndAdd
         EXPECT_FALSE(effect.afterChanged.empty());
     }
 }
+
+/**
+ * @TEST_CASE pictureOriginShiftKeepsUnmovedItemsAnchored
+ * @details When a style change raises the top edge of the cropped picture, shifting by the origin delta
+ *          keeps unmoved staff lines at the exact same screen coordinates
+ */
+TEST_F(Notation_EngravingPreviewTests, pictureOriginShiftKeepsUnmovedItemsAnchored)
+{
+    const MStyle style = baseStyle();
+    //! NOTE High notes so the tie above them sits above the treble clef and moves the cropped top edge
+    auto renderer = laidOut("a''2~ a''2", style);
+    ASSERT_TRUE(renderer);
+
+    const auto staffTop = [](const EngravingPreviewRenderer& r) -> double {
+        for (const EngravingPreviewRenderer::Item& item : r.items()) {
+            if (item.type == ElementType::STAFF_LINES) {
+                return item.box.top();
+            }
+        }
+        return -1.0;
+    };
+
+    const muse::PointF originBefore = renderer->pictureOriginInStaffSpaces();
+    const double staffTopBefore = staffTop(*renderer);
+    ASSERT_GE(staffTopBefore, 0.0);
+
+    // Raise the tie significantly so the cropped picture top edge moves up on the page
+    renderer->layout(style, { { Sid::tieMinShoulderHeight, PropertyValue(Spatium(2.2)) },
+                              { Sid::tieMaxShoulderHeight, PropertyValue(Spatium(3.0)) } });
+
+    const muse::PointF originAfter = renderer->pictureOriginInStaffSpaces();
+    const double staffTopAfter = staffTop(*renderer);
+    EXPECT_LT(originAfter.y(), originBefore.y() - 0.5);
+
+    // Applying the origin delta brings the unmoved staff back to the exact pre-drag Y position
+    const double anchoredStaffTop = (originAfter.y() - originBefore.y()) + staffTopAfter;
+    EXPECT_NEAR(anchoredStaffTop, staffTopBefore, 0.01);
+}

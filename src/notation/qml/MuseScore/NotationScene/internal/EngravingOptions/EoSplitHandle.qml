@@ -39,6 +39,8 @@ Item {
     //! NOTE: the column is on the right of the handle (the preview pane): dragging left makes it wider
     property bool inverted: false
 
+    readonly property bool isDragging: dragArea.pressed
+
     //! NOTE: the width the column takes where the pointer is
     signal moved(real width)
 
@@ -97,7 +99,7 @@ Item {
         }
 
         onDoubleClicked: function(mouse) {
-            root.moved(root.defaultValue)
+            root.moved(Math.max(root.minimum, Math.min(root.maximum, root.defaultValue)))
             root.dropped()
         }
     }

@@ -58,10 +58,15 @@ StyledDialogView {
     //! a stored width which does not fit the window is clamped where it is used
     property int sidebarWidth: dialogState.sidebarWidth
     property int previewWidth: dialogState.previewWidth
-    readonly property real sidebarWidthShown:
-        Math.max(200, Math.min(root.width - previewWidthShown - 420, sidebarWidth))
-    readonly property real previewWidthShown:
-        Math.max(300, Math.min(root.width - sidebarWidth - 420, previewWidth))
+    readonly property bool hasPreviewPane: eoModel.isLoaded && (root.isFiltered || root.currentPage.hasPreview)
+    readonly property real sidebarWidthShown: {
+        const maxSidebar = Math.min(360, root.width - (hasPreviewPane ? 300 : 0) - 420)
+        return Math.max(200, Math.min(Math.max(200, maxSidebar), sidebarWidth))
+    }
+    readonly property real previewWidthShown: {
+        const maxPreview = Math.min(760, root.width - sidebarWidthShown - 420)
+        return Math.max(300, Math.min(Math.max(300, maxPreview), previewWidth))
+    }
 
     property int currentPageIndex: 0
     readonly property var currentPage: pages[currentPageIndex]
@@ -300,10 +305,11 @@ StyledDialogView {
         anchors.top: parent.top
         anchors.bottom: footer.top
         x: sidebar.width - width / 2
+        z: 10
 
-        value: root.sidebarWidth
+        value: root.sidebarWidthShown
         minimum: 200
-        maximum: Math.min(360, root.width - previewWidthShown - 420)
+        maximum: Math.max(200, Math.min(360, root.width - (root.hasPreviewPane ? 300 : 0) - 420))
         defaultValue: dialogState.defaultSidebarWidth
 
         onMoved: function(width) {
@@ -424,7 +430,8 @@ StyledDialogView {
 
             width: root.previewWidthShown
 
-            visible: eoModel.isLoaded && (root.isFiltered || root.currentPage.hasPreview)
+            visible: root.hasPreviewPane
+            isResizing: previewSplitHandle.isDragging
 
             session: eoSession
             optionsModel: eoModel
@@ -445,30 +452,6 @@ StyledDialogView {
             visible: active
 
             sourceComponent: Boolean(root.currentPage.view) ? customPageComp : sectionsPageComp
-        }
-
-        //! NOTE: the width of the preview pane is dragged like the sidebar's;
-        //! the options always keep 420 px of room
-        EoSplitHandle {
-            anchors.top: parent.top
-            anchors.bottom: parent.bottom
-            x: previewPane.x - width / 2
-
-            inverted: true
-
-            value: root.previewWidth
-            minimum: 300
-            maximum: Math.min(760, root.width - sidebarWidthShown - 420)
-            defaultValue: dialogState.defaultPreviewWidth
-
-            visible: previewPane.visible
-
-            onMoved: function(width) {
-                root.previewWidth = Math.round(width)
-            }
-            onDropped: {
-                dialogState.previewWidth = root.previewWidth
-            }
         }
 
         Loader {
@@ -492,6 +475,33 @@ StyledDialogView {
                 modifiedOnly: root.modifiedOnly
 
                 navigationPanel: pageNavPanel
+            }
+        }
+
+        //! NOTE: the width of the preview pane is dragged like the sidebar's;
+        //! the options always keep 420 px of room
+        EoSplitHandle {
+            id: previewSplitHandle
+
+            anchors.top: parent.top
+            anchors.bottom: parent.bottom
+            x: previewPane.x - width / 2
+            z: 10
+
+            inverted: true
+
+            value: root.previewWidthShown
+            minimum: 300
+            maximum: Math.max(300, Math.min(760, root.width - root.sidebarWidthShown - 420))
+            defaultValue: dialogState.defaultPreviewWidth
+
+            visible: previewPane.visible
+
+            onMoved: function(width) {
+                root.previewWidth = Math.round(width)
+            }
+            onDropped: {
+                dialogState.previewWidth = root.previewWidth
             }
         }
 

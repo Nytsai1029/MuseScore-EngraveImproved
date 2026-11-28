@@ -214,14 +214,24 @@ void PreviewOverlay::paintHandle(QPainter* painter) const
     const QPointF across(-along.y(), along.x());
 
     const QPointF tip = at + along * HANDLE_LINE;
-    QPen line(accent, 1.5);
+    QPen line(accent, handle->isDragging ? 2.0 : 1.5);
     line.setCapStyle(Qt::RoundCap);
     painter->setPen(line);
     painter->drawLine(at, tip);
     painter->drawLine(tip, tip - along * ARROW_HEAD + across * ARROW_HEAD * 0.6);
     painter->drawLine(tip, tip - along * ARROW_HEAD - across * ARROW_HEAD * 0.6);
 
+    if (handle->isHovered || handle->isDragging) {
+        QColor halo = accent;
+        halo.setAlphaF(handle->isDragging ? 0.30 : 0.20);
+        painter->setPen(Qt::NoPen);
+        painter->setBrush(halo);
+        const double haloRadius = HANDLE_RADIUS + (handle->isDragging ? 4.5 : 3.5);
+        painter->drawEllipse(at, haloRadius, haloRadius);
+    }
+
+    const double radius = handle->isDragging ? HANDLE_RADIUS + 0.5 : HANDLE_RADIUS;
     painter->setPen(QPen(Qt::white, HANDLE_RING));
     painter->setBrush(accent);
-    painter->drawEllipse(at, HANDLE_RADIUS, HANDLE_RADIUS);
+    painter->drawEllipse(at, radius, radius);
 }

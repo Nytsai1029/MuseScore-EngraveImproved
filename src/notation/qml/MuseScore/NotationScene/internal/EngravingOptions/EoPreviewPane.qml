@@ -59,11 +59,23 @@ Item {
     //! NOTE: a switch, a distance, an offset or a number changes the picture in a way which can be seen
     readonly property bool isShownByEffect: ["spatium", "real", "int", "bool", "point"].indexOf(valueKind) >= 0
 
+    //! NOTE: true while the preview pane's split handle is being dragged, so zoom stays steady until release
+    property bool isResizing: false
+
     //! NOTE: the zoom of the picture is the scale of the user times the fit of the picture to the paper
     //! (so that 100 % always fills the room inside it). Music is not made smaller than readable nor larger than
     //! sensible; of pages, one fits the width of the paper whatever its size (the others are scrolled to)
     property real userScale: 1.0
-    readonly property real fit: {
+    property real frozenFit: 1.0
+    readonly property bool isFitFrozen: card.isDragging || root.isResizing
+
+    onIsFitFrozenChanged: {
+        if (isFitFrozen) {
+            frozenFit = liveFit
+        }
+    }
+
+    readonly property real liveFit: {
         const innerWidth = card.width - 2 * card.padding
         const naturalWidth = musicInfo.showsPage ? card.naturalPageSize.width : card.naturalSize.width
         if (innerWidth <= 0.0 || naturalWidth <= 0.0) {
@@ -74,6 +86,7 @@ Item {
         }
         return Math.max(0.8, Math.min(2.6, innerWidth / naturalWidth))
     }
+    readonly property real fit: isFitFrozen ? frozenFit : liveFit
     readonly property real zoom: userScale * fit
 
     readonly property int sideMargin: 20
@@ -145,7 +158,8 @@ Item {
                 activeSid: Boolean(root.option) ? root.option.sid : ""
                 probeValue: EoMusic.probeValueOf(root.option, root.styleItem)
                 //! NOTE: a point (an offset, of which an option may edit x and y or one axis) is washed, not dragged
-                isDraggable: Boolean(root.option) && root.option.kind === "number" && !root.option.axis
+                isDraggable: Boolean(root.option) && root.option.enabled && root.option.kind === "number"
+                             && !root.option.axis
                 showsHandles: root.dialogState.showsHandles
                 showsControlPoints: (Boolean(root.option) && Boolean(root.option.showsControlPoints))
                                     || (Boolean(root.section) && Boolean(root.section.showsControlPoints))
@@ -158,9 +172,27 @@ Item {
                 dragStep: Boolean(root.option) && root.option.step !== undefined
                           ? root.option.step * root.unitsPerShownUnit : 0.01
 
+                dragReadoutText: {
+                    if (!isDragging || !Boolean(root.option) || dragValue === null || dragValue === undefined) {
+                        return ""
+                    }
+                    const shown = EoMusic.toShown(root.option, dragValue)
+                    const decimals = root.option.decimals !== undefined ? root.option.decimals : 2
+                    const formatted = Number(shown).toFixed(decimals)
+                    if (root.option.percent) {
+                        return formatted + " %"
+                    }
+                    if (Boolean(root.option.unit) && root.option.unit !== "auto") {
+                        return formatted + " " + root.option.unit
+                    }
+                    return root.optionsModel.isInStaffSpaces(root.option.sid)
+                           ? formatted + " " + qsTrc("global", "sp")
+                           : formatted
+                }
+
                 onIsDraggingChanged: {
                     root.session.dragValue = isDragging ? dragValue : null
-                    root.session.dragSid = isDragging ? root.option.sid : ""
+                    root.session.dragSid = isDragging ? (Boolean(root.option) ? root.option.sid : "") : ""
                 }
 
                 onDragValueChanged: {
@@ -170,7 +202,9 @@ Item {
                 }
 
                 onValueDropped: function(value) {
-                    root.styleItem.value = value
+                    if (Boolean(root.styleItem)) {
+                        root.styleItem.value = value
+                    }
                 }
             }
 

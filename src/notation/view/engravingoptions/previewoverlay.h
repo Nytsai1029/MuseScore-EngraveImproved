@@ -43,6 +43,8 @@ public:
     struct Handle {
         QPointF position;
         QPointF direction;      // a unit vector
+        bool isHovered = false;
+        bool isDragging = false;
     };
 
     //! NOTE The ink that a probe adds or moves into new positions, tinted in the accent color and placed in

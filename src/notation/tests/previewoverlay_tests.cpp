@@ -24,6 +24,7 @@
 #include <QImage>
 #include <QPainter>
 
+#include "notation/view/engravingoptions/engravingpreview.h"
 #include "notation/view/engravingoptions/previewhandle.h"
 #include "notation/view/engravingoptions/previewoverlay.h"
 
@@ -60,8 +61,9 @@ TEST(Notation_PreviewHandleTests, handleIsDraggedAlongItsDirection)
     handle.place(QPointF(50, 40), QPointF(1, 0), 20.0);
     handle.setRange(0.0, 5.0, 0.25);
 
-    // [THEN] Away from the handle nothing is pressed
+    // [THEN] Over the dot or along the arrow shaft hits the handle; far away does not
     EXPECT_TRUE(handle.isOver(QPointF(53, 43)));
+    EXPECT_TRUE(handle.isOver(QPointF(66, 40)));
     EXPECT_FALSE(handle.isOver(QPointF(80, 40)));
     EXPECT_FALSE(handle.press(QPointF(80, 40), 1.0));
     EXPECT_FALSE(handle.isDragging());
@@ -98,31 +100,55 @@ TEST(Notation_PreviewHandleTests, handleOfAVerticalValueMovesWithItsDirection)
 }
 
 /**
- * @TEST_CASE releaseKeepsTheValueOnlyInsideTheItem
- * @details A release outside of the item, and a cancel, give nothing
+ * @TEST_CASE releaseKeepsClampedValueAndCancelDiscards
+ * @details Releasing keeps the clamped, stepped value even if the pointer leaves the preview card;
+ *          cancel (Esc or mouse ungrab) discards the drag
  */
-TEST(Notation_PreviewHandleTests, releaseKeepsTheValueOnlyInsideTheItem)
+TEST(Notation_PreviewHandleTests, releaseKeepsClampedValueAndCancelDiscards)
 {
-    const QRectF bounds(0, 0, 200, 100);
-
     PreviewHandle handle;
     handle.place(QPointF(50, 40), QPointF(1, 0), 20.0);
     handle.setRange(0.0, 5.0, 0.25);
 
     ASSERT_TRUE(handle.press(QPointF(50, 40), 1.0));
-    const std::optional<double> kept = handle.release(QPointF(90, 40), bounds);
+    const std::optional<double> kept = handle.release(QPointF(90, 40));
     ASSERT_TRUE(kept);
     EXPECT_DOUBLE_EQ(*kept, 3.0);
     EXPECT_FALSE(handle.isDragging());
 
+    // Dragging beyond the card bounds still commits the clamped value on release
     ASSERT_TRUE(handle.press(QPointF(50, 40), 1.0));
-    EXPECT_FALSE(handle.release(QPointF(250, 40), bounds).has_value());
+    const std::optional<double> outside = handle.release(QPointF(250, 40));
+    ASSERT_TRUE(outside);
+    EXPECT_DOUBLE_EQ(*outside, 5.0);
     EXPECT_FALSE(handle.isDragging());
 
     ASSERT_TRUE(handle.press(QPointF(50, 40), 1.0));
     handle.cancel();
     EXPECT_FALSE(handle.isDragging());
     EXPECT_FALSE(handle.move(QPointF(90, 40)).has_value());
+}
+
+/**
+ * @TEST_CASE dragSensitivityKeepsNaturalOneToOneAndClampsOutliers
+ * @details Ordinary 1:1 spatium drags stay 1:1 while tiny ratios are damped and quantized jumps are sped up
+ */
+TEST(Notation_PreviewHandleTests, dragSensitivityKeepsNaturalOneToOneAndClampsOutliers)
+{
+    // Ordinary 0.05 sp option moving 1 sp per unit at 18 px/sp keeps exact 1:1 tracking
+    EXPECT_DOUBLE_EQ(EngravingPreview::clampPixelsPerUnit(18.0, 18.0, 0.05), 18.0);
+
+    // Fine 0.01 sp thickness with tiny natural effect is damped to avoid wild jumps
+    EXPECT_GE(EngravingPreview::clampPixelsPerUnit(3.6, 18.0, 0.01), 40.0);
+
+    // Ratio option (step 0.5) with tiny natural effect gets at least 6 px per step
+    EXPECT_DOUBLE_EQ(EngravingPreview::clampPixelsPerUnit(0.05, 18.0, 0.5), 12.0);
+
+    // Quantized jump on an integer option (step 1) is capped at 28 px per step
+    EXPECT_DOUBLE_EQ(EngravingPreview::clampPixelsPerUnit(168.0, 14.0, 1.0), 28.0);
+
+    // Large collision jump on a continuous option is capped so dragging stays responsive
+    EXPECT_LE(EngravingPreview::clampPixelsPerUnit(288.0, 18.0, 0.05), 80.0);
 }
 
 /**

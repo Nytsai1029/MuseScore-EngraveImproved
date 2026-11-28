@@ -42,8 +42,9 @@ public:
 
     const QPointF& position() const { return m_position; }
     const QPointF& direction() const { return m_direction; }
+    double pixelsPerUnit() const { return m_pixelsPerUnit; }
 
-    //! Whether a pointer at `point` is over the handle
+    //! Whether a pointer at `point` is over the handle (its dot or its arrow)
     bool isOver(const QPointF& point) const;
 
     //! The pointer is pressed over the handle, which is where the value `current` is
@@ -52,8 +53,8 @@ public:
     //! The value under the pointer, while the handle is dragged
     std::optional<double> move(const QPointF& point) const;
 
-    //! The pointer is released: the value to keep, or nothing if it is released outside of `bounds`
-    std::optional<double> release(const QPointF& point, const QRectF& bounds);
+    //! The pointer is released: the clamped, stepped value to keep
+    std::optional<double> release(const QPointF& point);
 
     void cancel();
     bool isDragging() const { return m_isDragging; }

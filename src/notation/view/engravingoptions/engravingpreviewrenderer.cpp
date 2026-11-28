@@ -312,6 +312,15 @@ muse::SizeF EngravingPreviewRenderer::sizeInStaffSpaces() const
     return pictureRect().size() / m_score->style().spatium();
 }
 
+muse::PointF EngravingPreviewRenderer::pictureOriginInStaffSpaces() const
+{
+    if (!isLoaded() || m_score->pages().empty()) {
+        return muse::PointF();
+    }
+
+    return pictureRect().topLeft() / m_score->style().spatium();
+}
+
 std::vector<muse::RectF> EngravingPreviewRenderer::pagesInStaffSpaces() const
 {
     std::vector<muse::RectF> result;

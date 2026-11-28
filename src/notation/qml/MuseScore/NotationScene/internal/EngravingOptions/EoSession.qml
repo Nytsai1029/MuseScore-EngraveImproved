@@ -43,8 +43,13 @@ QtObject {
         root.pageRequested(pageCode, subPageCode)
     }
 
-    //! NOTE: an option which is not a style value (a picture, a paragraph) cannot be edited, so it is not taken
+    //! NOTE: an option which is not a style value (a picture, a paragraph) cannot be edited, so it is not taken;
+    //! while a preview handle is being dragged, hovering another option must not switch the target mid-drag
     function activate(option, section, page) {
+        if (Boolean(root.dragSid)) {
+            return
+        }
+
         var hasSids = Boolean(option)
                       && (Boolean(option.sid) || (Boolean(option.extraSids) && option.extraSids.length > 0))
         if (!hasSids || option === root.activeOption) {

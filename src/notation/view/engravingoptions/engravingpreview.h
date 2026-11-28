@@ -179,6 +179,10 @@ public:
     double dragStep() const;
     void setDragStep(double step);
 
+    //! NOTE Public for tests: clamps physical 1:1 drag sensitivity so tiny effects do not jump wildly
+    //! and quantized layout jumps do not feel sluggish
+    static double clampPixelsPerUnit(double naturalPixelsPerUnit, double pixelsPerStaffSpace, double step);
+
     void paint(QPainter* painter) override;
 
 signals:
@@ -215,6 +219,7 @@ protected:
     void mousePressEvent(QMouseEvent* event) override;
     void mouseMoveEvent(QMouseEvent* event) override;
     void mouseReleaseEvent(QMouseEvent* event) override;
+    void mouseUngrabEvent() override;
     void keyPressEvent(QKeyEvent* event) override;
 
 private:
@@ -242,8 +247,10 @@ private:
 
     bool isHandleShown() const;
     void placeHandle();
+    void updateHoverState(const QPointF& pos);
     PreviewOverlay overlay();
 
+    void cancelDrag();
     void finishDrag();
     void setDragValue(const QVariant& value);
     QVariant valueOf(StyleId id, double number) const;
@@ -281,9 +288,15 @@ private:
     std::vector<std::vector<muse::PointF> > m_curves;
 
     PreviewHandle m_handle;
+    bool m_isHandleHovered = false;
     QVariant m_dragValue;
     double m_pressedNumber = 0.0;   // the value when the drag began, in engine units
     double m_draggedNumber = 0.0;   // the value under the pointer, in engine units
+    QPointF m_dragPictureTopLeft;   // pictureRect().topLeft() locked when the drag began
+    muse::PointF m_dragOriginSp;    // renderer pictureOriginInStaffSpaces() locked when the drag began
+    double m_dragPixelsPerSp = 7.0; // pixelsPerStaffSpace() locked when the drag began
+    QString m_dragActiveSid;
+    StyleId m_dragStyleId = StyleId::NOSTYLE;
 
     QImage m_image;
     QImage m_probedImage;
