@@ -551,3 +551,40 @@ TEST_F(Notation_EngravingOptionsPagesTests, eoFilterCollectsGridSidsAndSearchesG
     EXPECT_EQ(sids, QStringList({ "showHeader", "oddHeaderL", "evenHeaderR", "evenHeaderC" }));
     EXPECT_TRUE(result.property("hintMatch").toBool());
 }
+
+/**
+ * @TEST_CASE everyStandaloneOptionHasATitle
+ * @details Every option directly inside a section (outside EoGrid cells, which derive titles from row/column headers)
+ *          that edits a style value has a non-empty title
+ */
+TEST_F(Notation_EngravingOptionsPagesTests, everyStandaloneOptionHasATitle)
+{
+    size_t checked = 0;
+
+    for (const QString& file : pageFiles()) {
+        const SourceBlock page = readPageSource(OPTIONS_DIR + "/pages/" + file);
+
+        for (const SourceBlock& section : page.children) {
+            if (section.type != "EoSection") {
+                continue;
+            }
+            for (const SourceBlock& option : section.children) {
+                if (option.type == "EoGrid" || option.type == "EoContext"
+                    || option.type == "EoNote" || option.type == "EoLink"
+                    || option.type == "EoCustom") {
+                    continue;
+                }
+                if (option.sid().isEmpty() && option.type != "EoCurveSet") {
+                    continue;
+                }
+                ++checked;
+                EXPECT_TRUE(option.property("title").has_value()
+                            && !option.property("title")->trimmed().isEmpty())
+                    << file.toStdString() << ": " << option.type.toStdString()
+                    << " (" << option.sid().toStdString() << ") has no title";
+            }
+        }
+    }
+
+    EXPECT_GT(checked, 400u);
+}

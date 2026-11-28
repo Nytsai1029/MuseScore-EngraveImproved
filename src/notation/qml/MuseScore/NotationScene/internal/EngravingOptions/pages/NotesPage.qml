@@ -155,7 +155,7 @@ EoPage {
 
         EoNumber {
             sid: "dotFlagVerticalClearance"
-            music: "\\stemUp g'8. r16 r4 r2"
+            music: "\\stemUp f'16. r16 r8"
             title: qsTrc("notation/engravingoptions", "Clearance between a flag and the dot below it")
             hint: qsTrc("notation/engravingoptions",
                         "On a stem-up note with a flag, the dots stay beside the notehead only if the flag ends at " +
@@ -170,7 +170,7 @@ EoPage {
 
         EoToggle {
             sid: "combineVoice"
-            music: "<< { c''2 d''2 } \\\\ { c''2 d''2 } >>"
+            music: "<< { \\stemUp c''4 d''4 } \\\\ { \\stemUp b'4 c''4 } >>"
             title: qsTrc("EditStyleBase", "Combine voices that share the same stem direction")
             hint: qsTrc("notation/engravingoptions",
                         "Voices which sound together with their stems in the same direction are set like one chord: " +
@@ -346,6 +346,7 @@ EoPage {
         EoNumber {
             sid: "stemSlashMultiFlagAngleFactor"
             music: "\\acciaccatura c''16 e''4"
+            musicStyle: ({ musicalSymbolFont: "Bravura" })
             title: qsTrc("notation/engravingoptions", "Slash angle with two or more curved flags")
             hint: qsTrc("notation/engravingoptions",
                         "As a multiple of ‘Grace note slash angle’, so that the slash crosses the taller double " +

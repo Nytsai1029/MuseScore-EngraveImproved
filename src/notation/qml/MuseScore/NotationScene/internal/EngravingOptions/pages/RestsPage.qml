@@ -73,7 +73,7 @@ EoPage {
 
         EoNumber {
             sid: "restChordMinClearanceWholeHalf"
-            music: "<< { r2 r2 } \\\\ { c'''2 c'''2 } >>"
+            music: "<< { r2 r2 } \\\\ { e''2 e''2 } >>"
             title: qsTrc("notation/engravingoptions", "Whole and half rests to notes of another voice")
             hint: qsTrc("notation/engravingoptions",
                         "The same gap for whole and half rests, which move away by whole staff spaces because they " +
@@ -205,8 +205,9 @@ EoPage {
 
         EoNumber {
             sid: "minMMRestWidth"
-            music: "R1 | R1 | R1 | R1 | c''1"
-            musicStyle: ({ createMultiMeasureRests: true })
+            music: "R1 | R1 | R1 | R1 | c''4 d''4 e''4 f''4"
+            musicStyle: ({ createMultiMeasureRests: true, measureSpacing: 0.5 })
+            systemWidth: 16
             title: qsTrc("EditStyleBase", "Minimum width:")
             hint: qsTrc("notation/engravingoptions",
                         "A measure with a multimeasure rest is never narrower than this, however tightly the system " +
@@ -282,7 +283,7 @@ EoPage {
         EoToggle {
             sid: "mmRestNumberMaskHBar"
             music: "R1 | R1 | R1 | R1 | c''1"
-            musicStyle: ({ createMultiMeasureRests: true })
+            musicStyle: ({ createMultiMeasureRests: true, mmRestNumberPos: 2 })
             title: qsTrc("EditStyleBase", "Break H-bar if number overlaps")
             hint: qsTrc("notation/engravingoptions",
                         "When the number is placed so low that it stands on the H-bar, the bar is interrupted around " +
@@ -326,6 +327,9 @@ EoPage {
             sid: "mmRestHBarThickness"
             music: "R1 | R1 | R1 | R1 | c''1"
             musicStyle: ({ createMultiMeasureRests: true })
+            title: qsTrc("notation/engravingoptions", "H-bar thickness")
+            hint: qsTrc("notation/engravingoptions",
+                        "Thickness of the thick horizontal bar of a multimeasure rest.")
             max: 4
             step: 0.1
             enabled: Boolean(page.value("createMultiMeasureRests"))
@@ -335,6 +339,9 @@ EoPage {
             sid: "mmRestHBarVStrokeThickness"
             music: "R1 | R1 | R1 | R1 | c''1"
             musicStyle: ({ createMultiMeasureRests: true })
+            title: qsTrc("notation/engravingoptions", "End-stroke thickness")
+            hint: qsTrc("notation/engravingoptions",
+                        "Thickness of the two short vertical strokes at the ends of the H-bar.")
             max: 4
             enabled: Boolean(page.value("createMultiMeasureRests"))
         }
@@ -343,6 +350,10 @@ EoPage {
             sid: "mmRestHBarVStrokeHeight"
             music: "R1 | R1 | R1 | R1 | c''1"
             musicStyle: ({ createMultiMeasureRests: true })
+            title: qsTrc("notation/engravingoptions", "End-stroke height")
+            hint: qsTrc("notation/engravingoptions",
+                        "Height of the two short vertical strokes at the ends of the H-bar (2 sp spans from the " +
+                        "second to the fourth staff line).")
             max: 10
             step: 0.5
             enabled: Boolean(page.value("createMultiMeasureRests"))
@@ -385,7 +396,7 @@ EoPage {
             max: 99
             step: 1
             decimals: 0
-            enabled: Boolean(page.value("oldStyleMultiMeasureRests"))
+            enabled: Boolean(page.value("createMultiMeasureRests")) && Boolean(page.value("oldStyleMultiMeasureRests"))
         }
 
         EoNumber {
@@ -397,7 +408,7 @@ EoPage {
                         "The gap between neighbouring rest symbols of an old-style multimeasure rest.")
             max: 4
             step: 0.01
-            enabled: Boolean(page.value("oldStyleMultiMeasureRests"))
+            enabled: Boolean(page.value("createMultiMeasureRests")) && Boolean(page.value("oldStyleMultiMeasureRests"))
         }
     }
 }

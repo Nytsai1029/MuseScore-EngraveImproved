@@ -86,8 +86,8 @@ EoPage {
 
         EoNumber {
             sid: "tupletNumberRhythmicCenterStemShift"
-            music: "\\stemUp \\tuplet 5/4 { c''8 d''16 e''8 f''16 g''8 }"
-            musicStyle: ({ tupletNumberRythmicCenter: true })
+            music: "\\stemUp \\tuplet 3/2 { c''4 d''8 e''8 f''4 }"
+            musicStyle: ({ tupletNumberRythmicCenter: true, tupletDirection: 1 })
             title: qsTrc("notation/engravingoptions", "Number at the rhythmic centre: shift towards the stem")
             hint: qsTrc("notation/engravingoptions",
                         "When the rhythmic centre falls on a note and the number is on the stem side, the number " +
@@ -154,8 +154,8 @@ EoPage {
 
         EoNumber {
             sid: "tupletBracketMinArmLengthRatio"
-            music: "\\tuplet 3/2 { c''16 d''16 e''16 }"
-            musicStyle: ({ tupletNumberType: 1, tupletBracketType: 1 })
+            music: "\\tuplet 3/2 { c''64 d''64 e''64 }"
+            musicStyle: ({ tupletNumberType: 1, tupletBracketType: 1, tupletBracketHookHeight: 1.5 })
             title: qsTrc("notation/engravingoptions", "Shortest bracket stroke beside the number")
             hint: qsTrc("notation/engravingoptions",
                         "The horizontal stroke on each side of the number is at least this long, as a multiple of " +
@@ -196,6 +196,7 @@ EoPage {
         EoNumber {
             sid: "tupletExtendToEndOfDurationPadding"
             music: "\\tuplet 3/2 { c''4 d''2 } \\tuplet 3/2 { c''4 d''2 }"
+            musicStyle: ({ tupletExtendToEndOfDuration: true })
             title: qsTrc("notation/engravingoptions", "Extended bracket: gap before the next note or sign")
             hint: qsTrc("notation/engravingoptions",
                         "The right end of an extended bracket stops at least this far before the following note, " +
@@ -219,12 +220,12 @@ EoPage {
         EoNumber {
             sid: "tupletMaxSlope"
             music: "\\tuplet 3/2 { c'4 c''4 c'''4 }"
+            systemWidth: 10
             title: qsTrc("EditStyleBase", "Maximum slope:")
             hint: qsTrc("notation/engravingoptions",
                         "The steepest a bracket may be, as rise over length: 0.5 lets it climb one staff space for " +
                         "every two it runs. Steeper brackets are flattened by moving one end away from the notes.")
             max: 1
-            unit: qsTrc("global", "sp")
         }
 
         EoNumber {

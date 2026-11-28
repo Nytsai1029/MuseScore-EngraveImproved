@@ -309,7 +309,8 @@ EoPage {
 
             EoNumber {
                 sid: "stemMinInnerLengthNoBeam"
-                music: "\\stemUp \\tremolo 16 { c'''2 d'''2 }"
+                music: "\\stemUp \\tremolo 16 { c''2 d''2 }"
+                musicStyle: ({ stemLength: 1.5 })
                 min: 0.5
                 max: 6
                 step: 0.25
@@ -444,7 +445,7 @@ EoPage {
 
         EoNumber {
             sid: "flagStemCutoutUp"
-            music: "\\stemUp c''64 r r r"
+            music: "\\stemUp c'8:32 \\noBeam"
             title: qsTrc("notation/engravingoptions", "Flag height the stem need not cover, stem up")
             hint: qsTrc("notation/engravingoptions",
                         "Taken off the height of a curved flag when working out how much stem the flag needs, " +
@@ -456,7 +457,7 @@ EoPage {
 
         EoNumber {
             sid: "flagStemCutoutDown"
-            music: "\\stemDown c''64 r r r"
+            music: "\\stemDown c''8:32 \\noBeam"
             title: qsTrc("notation/engravingoptions", "Flag height the stem need not cover, stem down")
             hint: qsTrc("notation/engravingoptions",
                         "The same for down-stem notes, whose flags are shaped differently.")
@@ -466,7 +467,8 @@ EoPage {
 
         EoNumber {
             sid: "flagStemMaxHeight"
-            music: "\\stemUp c''32 r r r"
+            music: "\\stemUp c''128 r128 r16 r8"
+            musicStyle: ({ musicalSymbolFont: "Bravura" })
             title: qsTrc("notation/engravingoptions", "Largest flag height the stem makes room for")
             hint: qsTrc("notation/engravingoptions",
                         "A flag taller than this counts as this tall when the stem is made long enough for it, so " +

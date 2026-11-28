@@ -74,7 +74,8 @@ EoPage {
 
         EoNumber {
             sid: "slurTieShortLengthLimit"
-            music: "c''16~ c''16 c''2~ c''2"
+            music: "c''16~ c''16"
+            musicStyle: ({ slurTieShortMidWidth: 0.05 })
             title: qsTrc("notation/engravingoptions", "Slurs and ties shorter than this are thinner")
             hint: qsTrc("notation/engravingoptions",
                         "Below this length the middle of a slur or tie becomes gradually thinner, down to the " +
@@ -495,7 +496,7 @@ EoPage {
 
         EoNumber {
             sid: "slurItemClearance"
-            music: "\\stemUp c''4( g''4 c''4)"
+            music: "\\stemDown c''4( \\stemUp d''4 \\stemDown c''4)"
             title: qsTrc("notation/engravingoptions", "Clearance from other items")
             hint: qsTrc("notation/engravingoptions",
                         "The least vertical distance between a slur and anything else it passes over: stems, beams, " +
@@ -518,7 +519,8 @@ EoPage {
 
         EoNumber {
             sid: "slurArcClearanceMin"
-            music: "c''4( g'''4 c''4)"
+            music: "c''16( g'''16 c''16)"
+            musicStyle: ({ slurArcClearanceLengthRatio: 0.0 })
             title: qsTrc("notation/engravingoptions", "Extra clearance in the middle: at least")
             hint: qsTrc("notation/engravingoptions", "Short slurs get this much extra room under their middle.")
             max: 2
@@ -552,7 +554,8 @@ EoPage {
 
             EoNumber {
                 sid: "slurCollisionBalanceConstrained"
-                music: "c''4( \\fermata d''4 g'''4 d''4 c''4)"
+                music: "c'4( b''4 \\break d'4) c'4"
+                systemWidth: 26
                 max: 1
             }
 
@@ -564,7 +567,8 @@ EoPage {
 
             EoNumber {
                 sid: "slurCollisionBalanceFree"
-                music: "\\stemUp c''4-.( g''4 c''4)"
+                music: "c'4( b''4 \\break d'4) c'4"
+                systemWidth: 26
                 max: 1
             }
         }
@@ -596,6 +600,7 @@ EoPage {
         EoNumber {
             sid: "slurCollisionMaxStep"
             music: "c''1( | g'''1 | c''1)"
+            musicStyle: ({ slurCollisionLongSlurLength: 2, slurCollisionStep: 0.4 })
             title: qsTrc("notation/engravingoptions", "Largest avoidance step")
             hint: qsTrc("notation/engravingoptions", "The upper limit of the enlarged step of long slurs.")
             min: 0.1
@@ -690,6 +695,7 @@ EoPage {
 
         EoNumber {
             sid: "slurHangingEndHeight"
+            musicStyle: ({ angleHangingSlursAwayFromStaff: true })
             title: qsTrc("notation/engravingoptions", "Open end: rise when angled away from the staff")
             hint: qsTrc("notation/engravingoptions",
                         "With ‘Slurs cut off at a break angle away from the staff’ on, the open end lies at least " +
