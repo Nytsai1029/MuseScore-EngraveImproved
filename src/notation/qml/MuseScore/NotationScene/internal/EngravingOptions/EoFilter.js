@@ -35,6 +35,16 @@ function words(text) {
 function optionSids(option) {
     var result = []
 
+    if (option.kind === "grid") {
+        var cells = option.cells
+        for (var c = 0; Boolean(cells) && c < cells.length; ++c) {
+            if (cells[c].kind !== "gap") {
+                result = result.concat(optionSids(cells[c]))
+            }
+        }
+        return result
+    }
+
     if (Boolean(option.sid)) {
         result.push(option.sid)
     }
@@ -78,6 +88,11 @@ function joined(texts) {
 function searchedText(option, section, page) {
     var texts = [option.fullTitle, option.hint, option.sid, section.title, page.title]
     texts = texts.concat(option.keywords, page.keywords, option.extraSids)
+
+    if (Boolean(option.grid)) {
+        texts.push(option.grid.hint)
+        texts = texts.concat(option.grid.keywords)
+    }
 
     var choices = option.choices
     for (var i = 0; Boolean(choices) && i < choices.length; ++i) {

@@ -106,11 +106,15 @@ public:
 
     //! NOTE The text styles which can be edited, in the order of the style dialog's list, as
     //! { type (TextStyleType), code (the code by which it is asked for from outside, see textStyleSubPageCodes),
-    //! name (a user style: the name it has in this score), nameSid (a user style: the value of its name) }
+    //! name (a user style: the name it has in this score), nameSid (a user style: the value of its name),
+    //! modifiedCount (how many values of this style differ from their defaults) }
     Q_INVOKABLE QVariantList textStyles() const;
 
     //! NOTE The values of a text style, as { property (fontFace, fontSize, … see TextStylePropertyType), sid }
     Q_INVOKABLE QVariantList textStyleProperties(int textStyleType) const;
+
+    //! NOTE All style value names edited on the Text styles page (for page-level modified count and reset)
+    Q_INVOKABLE QStringList textStyleSids() const;
 
     //! NOTE The names of all the style values, in the order of the style
     Q_INVOKABLE QStringList names() const;
@@ -122,6 +126,9 @@ public:
 
     //! NOTE How many of these values differ from their defaults
     Q_INVOKABLE int modifiedCount(const QStringList& names) const;
+
+    //! NOTE How many style values that resetAllValues() resets currently differ from their defaults
+    Q_INVOKABLE int resettableModifiedCount() const;
 
     Q_INVOKABLE void resetValues(const QStringList& names);
 
