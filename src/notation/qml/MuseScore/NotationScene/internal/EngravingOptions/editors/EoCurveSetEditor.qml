@@ -381,6 +381,13 @@ Column {
                     navigation.name: "Value_" + curveColumn.curve.spanSid
                     navigation.accessible.name: curveColumn.curve.title + " — "
                                                 + qsTrc("notation/engravingoptions", "Span")
+                    navigation.onActiveChanged: {
+                        if (navigation.active) {
+                            root.activateField(curveColumn.curveIndex, curveColumn.curve.title,
+                                               qsTrc("notation/engravingoptions", "Span"),
+                                               curveColumn.curve.spanSid, minValue, maxValue, step, decimals)
+                        }
+                    }
 
                     onActiveFocusChanged: {
                         if (activeFocus) {
@@ -441,6 +448,13 @@ Column {
                     navigation.name: "Value_" + curveColumn.curve.heightSid
                     navigation.accessible.name: curveColumn.curve.title + " — "
                                                 + qsTrc("notation/engravingoptions", "Control-point height")
+                    navigation.onActiveChanged: {
+                        if (navigation.active) {
+                            root.activateField(curveColumn.curveIndex, curveColumn.curve.title,
+                                               qsTrc("notation/engravingoptions", "Control-point height"),
+                                               curveColumn.curve.heightSid, minValue, maxValue, step, decimals)
+                        }
+                    }
 
                     onActiveFocusChanged: {
                         if (activeFocus) {
@@ -492,6 +506,13 @@ Column {
                     navigation.name: "Value_" + curveColumn.curve.distanceSid
                     navigation.accessible.name: curveColumn.curve.title + " — "
                                                 + qsTrc("notation/engravingoptions", "Control-point distance")
+                    navigation.onActiveChanged: {
+                        if (navigation.active) {
+                            root.activateField(curveColumn.curveIndex, curveColumn.curve.title,
+                                               qsTrc("notation/engravingoptions", "Control-point distance"),
+                                               curveColumn.curve.distanceSid, minValue, maxValue, step, decimals)
+                        }
+                    }
 
                     onActiveFocusChanged: {
                         if (activeFocus) {

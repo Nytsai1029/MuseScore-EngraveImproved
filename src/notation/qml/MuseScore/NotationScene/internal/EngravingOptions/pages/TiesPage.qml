@@ -116,7 +116,7 @@ EoPage {
             sid: "tieDotsPlacement"
             title: qsTrc("notation", "Placement of inner ties with respect to augmentation dots:")
             presentation: "tiles"
-            music: "<b' c''>4.~ <b' c''>4."
+            music: "<a' c'' e''>4.~ <a' c'' e''>4."
             hint: qsTrc("notation/engravingoptions",
                         "For ties which start beside a dotted notehead. ‘Auto’: the tie starts after a dot only when " +
                         "the dot is at its height. ‘Always before dots’: it starts at the notehead. ‘Always after " +
@@ -189,7 +189,7 @@ EoPage {
 
         EoNumber {
             sid: "tieOutsideInsetChord"
-            music: "<c'' e'' g''>2~ <c'' e'' g''>2"
+            music: "<c' g' c''>1~ <c' g' c''>1"
             musicStyle: ({ tiePlacementChord: 2 })
             title: qsTrc("notation/engravingoptions", "Outside tie: inward shift past another chord note")
             hint: qsTrc("notation/engravingoptions",
@@ -221,6 +221,7 @@ EoPage {
 
         EoNumber {
             sid: "tieAdjacentTieInset"
+            music: "c''4~ c''4~ c''4"
             title: qsTrc("notation/engravingoptions", "Extra shift where two ties meet on a note")
             hint: qsTrc("notation/engravingoptions",
                         "When a note is tied on both sides and both ties curve the same way, each of the two tie " +
@@ -451,6 +452,8 @@ EoPage {
 
         EoNumber {
             sid: "tieMaxShoulderHeight"
+            music: "c''1~ | c''1"
+            musicStyle: ({ tieShoulderHeightFactor: 1.5 })
             title: qsTrc("notation/editstyle/slursandties", "Maximum tie height:")
             hint: qsTrc("notation/engravingoptions", "However long a tie is, it does not arch higher than this.")
         }
