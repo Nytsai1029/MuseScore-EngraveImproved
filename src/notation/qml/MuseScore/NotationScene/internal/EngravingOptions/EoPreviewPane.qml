@@ -53,8 +53,14 @@ Item {
     readonly property var musicInfo: EoMusic.musicInfoOf(option, section, page)
     readonly property string music: musicInfo.music
     readonly property var musicStyle: EoMusic.musicStyleOf(option, section, page)
-    readonly property var styleItem: Boolean(option) && Boolean(option.sid) ? optionsModel.item(option.sid) : null
-    readonly property string valueKind: Boolean(option) && Boolean(option.sid) ? optionsModel.valueKind(option.sid) : ""
+    readonly property bool isCurveField: Boolean(option) && option.kind === "curveSet"
+                                         && Boolean(option.curvesEnabled) && Boolean(option.activeFieldSid)
+    readonly property string effectiveSid: Boolean(option)
+                                           ? (Boolean(option.sid) ? option.sid
+                                              : (isCurveField ? option.activeFieldSid : ""))
+                                           : ""
+    readonly property var styleItem: Boolean(effectiveSid) ? optionsModel.item(effectiveSid) : null
+    readonly property string valueKind: Boolean(effectiveSid) ? optionsModel.valueKind(effectiveSid) : ""
 
     //! NOTE: a switch, a distance, an offset or a number changes the picture in a way which can be seen
     readonly property bool isShownByEffect: ["spatium", "real", "int", "bool", "point"].indexOf(valueKind) >= 0
@@ -91,9 +97,10 @@ Item {
 
     readonly property int sideMargin: 20
 
-    //! NOTE: the contexts of the section of the option, which are chosen here
+    //! NOTE: the contexts of the section are shown only when the active option's music actually comes from the
+    //! section, so static option-specific previews never display dead context buttons
     readonly property var contexts: {
-        if (!Boolean(section)) {
+        if (!Boolean(section) || !musicInfo.fromSection) {
             return []
         }
 
@@ -112,6 +119,10 @@ Item {
     }
 
     onOptionChanged: {
+        compareButton.keyToggled = false
+    }
+
+    onEffectiveSidChanged: {
         compareButton.keyToggled = false
     }
 
@@ -155,44 +166,53 @@ Item {
                 overrides: root.musicStyle
                 zoom: root.zoom
 
-                activeSid: Boolean(root.option) ? root.option.sid : ""
+                activeSid: root.effectiveSid
                 probeValue: EoMusic.probeValueOf(root.option, root.styleItem)
                 //! NOTE: a point (an offset, of which an option may edit x and y or one axis) is washed, not dragged
-                isDraggable: Boolean(root.option) && root.option.enabled && root.option.kind === "number"
-                             && !root.option.axis
+                isDraggable: (Boolean(root.option) && root.option.enabled && root.option.kind === "number"
+                              && !root.option.axis)
+                             || root.isCurveField
                 showsHandles: root.dialogState.showsHandles
                 showsControlPoints: (Boolean(root.option) && Boolean(root.option.showsControlPoints))
                                     || (Boolean(root.section) && Boolean(root.section.showsControlPoints))
                 showingProbed: compareButton.held
 
-                dragMinimum: Boolean(root.option) && root.option.min !== undefined
-                             ? root.option.min * root.unitsPerShownUnit : -1e9
-                dragMaximum: Boolean(root.option) && root.option.max !== undefined
-                             ? root.option.max * root.unitsPerShownUnit : 1e9
-                dragStep: Boolean(root.option) && root.option.step !== undefined
-                          ? root.option.step * root.unitsPerShownUnit : 0.01
+                dragMinimum: root.isCurveField
+                             ? root.option.activeFieldMin
+                             : (Boolean(root.option) && root.option.min !== undefined
+                                ? root.option.min * root.unitsPerShownUnit : -1e9)
+                dragMaximum: root.isCurveField
+                             ? root.option.activeFieldMax
+                             : (Boolean(root.option) && root.option.max !== undefined
+                                ? root.option.max * root.unitsPerShownUnit : 1e9)
+                dragStep: root.isCurveField
+                          ? root.option.activeFieldStep
+                          : (Boolean(root.option) && root.option.step !== undefined
+                             ? root.option.step * root.unitsPerShownUnit : 0.01)
 
                 dragReadoutText: {
                     if (!isDragging || !Boolean(root.option) || dragValue === null || dragValue === undefined) {
                         return ""
                     }
-                    const shown = EoMusic.toShown(root.option, dragValue)
-                    const decimals = root.option.decimals !== undefined ? root.option.decimals : 2
+                    const shown = root.isCurveField ? Number(dragValue) : EoMusic.toShown(root.option, dragValue)
+                    const decimals = root.isCurveField
+                                     ? root.option.activeFieldDecimals
+                                     : (root.option.decimals !== undefined ? root.option.decimals : 2)
                     const formatted = Number(shown).toFixed(decimals)
-                    if (root.option.percent) {
+                    if (!root.isCurveField && root.option.percent) {
                         return formatted + " %"
                     }
-                    if (Boolean(root.option.unit) && root.option.unit !== "auto") {
+                    if (!root.isCurveField && Boolean(root.option.unit) && root.option.unit !== "auto") {
                         return formatted + " " + root.option.unit
                     }
-                    return root.optionsModel.isInStaffSpaces(root.option.sid)
+                    return root.optionsModel.isInStaffSpaces(root.effectiveSid)
                            ? formatted + " " + qsTrc("global", "sp")
                            : formatted
                 }
 
                 onIsDraggingChanged: {
                     root.session.dragValue = isDragging ? dragValue : null
-                    root.session.dragSid = isDragging ? (Boolean(root.option) ? root.option.sid : "") : ""
+                    root.session.dragSid = isDragging ? root.effectiveSid : ""
                 }
 
                 onDragValueChanged: {
@@ -220,6 +240,7 @@ Item {
                     anchors.left: parent.left
                     anchors.verticalCenter: parent.verticalCenter
 
+                    visible: Boolean(card.activeSid) && card.hasEffect
                     spacing: 8
 
                     AtSwitch {
@@ -427,7 +448,9 @@ Item {
                     horizontalAlignment: Text.AlignLeft
                     wrapMode: Text.WordWrap
 
-                    text: Boolean(root.option) ? EoTitles.plain(root.option.fullTitle) : ""
+                    text: root.isCurveField && Boolean(root.option.activeFieldTitle)
+                          ? root.option.activeFieldTitle
+                          : (Boolean(root.option) ? EoTitles.plain(root.option.fullTitle) : "")
                     font: AtStyle.font(13, Font.Medium)
                 }
 
@@ -447,7 +470,7 @@ Item {
                     horizontalAlignment: Text.AlignLeft
                     wrapMode: Text.WordWrap
 
-                    visible: card.visible && root.isShownByEffect && !card.hasEffect
+                    visible: card.visible && card.isValid && root.isShownByEffect && !card.hasEffect
                     text: qsTrc("notation/engravingoptions", "This music does not show the option.")
                     font: AtStyle.font(12)
                     color: AtStyle.text3

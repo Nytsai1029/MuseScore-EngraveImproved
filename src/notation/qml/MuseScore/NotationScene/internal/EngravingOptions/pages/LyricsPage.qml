@@ -202,7 +202,7 @@ EoPage {
             hint: qsTrc("notation/engravingoptions",
                         "Height of the dash above the baseline of the text: 50 % puts it at half the height of a " +
                         "small letter x.")
-            max: 2
+            max: 200
             step: 5
             decimals: 0
             percent: true

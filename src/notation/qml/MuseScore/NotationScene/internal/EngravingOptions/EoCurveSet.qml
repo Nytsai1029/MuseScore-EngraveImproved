@@ -38,6 +38,22 @@ EoOption {
     //! NOTE: session state (not a style value): while on, editing a span scales that curve's control-point distance
     property bool keepProportion: false
 
+    //! NOTE: the curve field currently hovered or focused inside EoCurveSetEditor, so EoPreviewPane can
+    //! highlight and drag that specific reference-span value live
+    property string activeFieldSid: ""
+    property string activeFieldTitle: ""
+    property real activeFieldMin: 0
+    property real activeFieldMax: 30
+    property real activeFieldStep: 0.05
+    property int activeFieldDecimals: 2
+
+    onCurvesEnabledChanged: {
+        if (!curvesEnabled) {
+            activeFieldSid = ""
+            activeFieldTitle = ""
+        }
+    }
+
     extraSids: {
         var result = []
         for (var i = 0; i < curves.length; ++i) {

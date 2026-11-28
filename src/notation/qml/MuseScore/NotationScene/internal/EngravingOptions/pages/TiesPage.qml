@@ -336,7 +336,6 @@ EoPage {
 
         EoNumber {
             sid: "tieShoulderHeightFactor"
-            music: "c''2~ c''2"
             enabled: !Boolean(page.value("tieCurveByReferenceSpans"))
             title: qsTrc("notation/engravingoptions", "Height gained with length")
             hint: qsTrc("notation/engravingoptions",
@@ -361,7 +360,6 @@ EoPage {
 
         EoNumber {
             sid: "tieShoulderWidth"
-            music: "c''2~ c''2"
             enabled: !Boolean(page.value("tieCurveByReferenceSpans"))
             title: qsTrc("notation/engravingoptions", "Shoulder width")
             hint: qsTrc("notation/engravingoptions",
