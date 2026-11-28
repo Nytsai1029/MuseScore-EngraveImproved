@@ -84,6 +84,7 @@ private:
     };
 
     void onCurrentNotationChanged();
+    void onReportChanged();
     void refreshFromCurrentNotation();
     void clearState();
 

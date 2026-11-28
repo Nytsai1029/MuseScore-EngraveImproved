@@ -143,6 +143,7 @@ Item {
             enabled: checked || (Boolean(root.notationView) && engraveModel.canPreviewLines)
 
             toolTipTitle: qsTrc("appshell", "Shows the selected systems as they will be printed")
+            toolTipDescription: enabled ? "" : qsTrc("appshell", "Select one or more measures first")
 
             navigation.panel: navPanel
             navigation.name: "PreviewSystem"

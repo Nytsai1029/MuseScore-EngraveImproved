@@ -262,6 +262,13 @@ TEST_F(Notation_LayoutConsistencyModelTests, ShowsOnlyDifferencesOfCurrentScoreA
     model->updateFromReport(report, master);
     EXPECT_TRUE(model->isDismissed());
 
+    // A fresh layout fingerprint report on the master score clears the earlier dismissal
+    ON_CALL(*m_elements, msScore()).WillByDefault(Return(master));
+    model->load();
+    EXPECT_TRUE(model->isDismissed());
+    master->layoutFingerprintReportChanged().notify();
+    EXPECT_FALSE(model->isDismissed());
+
     delete master;
 }
 
