@@ -58,14 +58,16 @@ void EngraveModeModel::load()
 
 void EngraveModeModel::onCurrentNotationChanged()
 {
+    m_notationReceiver.disconnectAll();
+
     INotationPtr notation = globalContext()->currentNotation();
     if (notation) {
-        notation->interaction()->selectionChanged().onNotify(this, [this]() {
+        notation->interaction()->selectionChanged().onNotify(&m_notationReceiver, [this]() {
             emit selectionStateChanged();
         });
 
         //! NOTE The automatic placement of what is selected changes without a change of the selection
-        notation->undoStack()->stackChanged().onNotify(this, [this]() {
+        notation->undoStack()->stackChanged().onNotify(&m_notationReceiver, [this]() {
             emit selectionStateChanged();
         });
     }
@@ -126,7 +128,7 @@ bool EngraveModeModel::hasSelection() const
 bool EngraveModeModel::hasLeadingSpaceSelection() const
 {
     INotationPtr notation = globalContext()->currentNotation();
-    if (!notation) {
+    if (!notation || notation->interaction()->isTextEditingStarted()) {
         return false;
     }
 

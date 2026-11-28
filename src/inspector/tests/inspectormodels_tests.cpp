@@ -315,6 +315,19 @@ TEST_F(Inspector_ModelsTests, SlurSettingsModelShowsEditedShapeAndResetsInOneUnd
     EXPECT_FALSE(seg->getProperty(Pid::SLUR_MULTI_BEZIER_DATA).value<muse::String>().empty());
     EXPECT_TRUE(model.hasEditedShape());
     EXPECT_FALSE(score->undoStack()->canUndo());
+
+    // Manual grip offset (e.g. with autoplace off and no frozen shape) also triggers hasEditedShape and resets cleanly
+    seg->setProperty(Pid::SLUR_FROZEN_SHAPE, muse::String());
+    seg->setProperty(Pid::SLUR_MULTI_BEZIER_DATA, muse::String());
+    seg->setAutoplace(false);
+    seg->setProperty(Pid::SLUR_UOFF2, PointF(0.25 * seg->spatium(), -0.5 * seg->spatium()));
+    model.onNotationChanged(PropertyIdSet { Pid::SLUR_UOFF2 }, StyleIdSet {});
+    EXPECT_FALSE(seg->hasFrozenShape());
+    EXPECT_TRUE(model.hasEditedShape());
+
+    model.resetShape();
+    EXPECT_TRUE(seg->ups(Grip::BEZIER1).off.isNull());
+    EXPECT_FALSE(model.hasEditedShape());
 }
 
 TEST_F(Inspector_ModelsTests, SlurSettingsModelAsksBeforeSwitchingToFlatMiddleWithKnots)

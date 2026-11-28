@@ -311,6 +311,20 @@ Rectangle {
                         }
                     }
 
+                    StyledTextLabel {
+                        width: parent.width
+                        horizontalAlignment: Text.AlignLeft
+                        wrapMode: Text.WordWrap
+                        visible: consistencyModel.differenceCount > consistencyModel.differences.length
+
+                        //: %1 is the number of displayed places, %2 is the total number of differences
+                        text: qsTrc("notation/layoutconsistency", "Showing the first %1 of %2 places.")
+                              .arg(consistencyModel.differences.length)
+                              .arg(consistencyModel.differenceCount)
+                        font: AtStyle.font(11.5)
+                        color: AtStyle.text3
+                    }
+
                     Rectangle {
                         width: parent.width
                         height: 1

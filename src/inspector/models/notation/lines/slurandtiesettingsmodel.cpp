@@ -40,6 +40,21 @@ bool hasSegmentMultiBezierData(const SlurSegment* seg)
 {
     return seg && !seg->getProperty(Pid::SLUR_MULTI_BEZIER_DATA).value<muse::String>().empty();
 }
+
+bool hasSegmentGripOffsets(const SlurSegment* seg)
+{
+    if (!seg) {
+        return false;
+    }
+
+    for (Grip grip : { Grip::START, Grip::BEZIER1, Grip::BEZIER2, Grip::END }) {
+        if (!seg->ups(grip).off.isNull()) {
+            return true;
+        }
+    }
+
+    return false;
+}
 }
 
 SlurAndTieSettingsModel::SlurAndTieSettingsModel(QObject* parent, IElementRepositoryService* repository, ElementType elementType)
@@ -315,7 +330,8 @@ void SlurAndTieSettingsModel::updateHasEditedShape()
 {
     bool edited = false;
     for (const SlurSegment* seg : targetSlurSegments()) {
-        if (seg && (seg->hasFrozenShape() || seg->isShapeFrozen() || hasSegmentMultiBezierData(seg))) {
+        if (seg && (seg->hasFrozenShape() || seg->isShapeFrozen() || hasSegmentMultiBezierData(seg)
+                    || hasSegmentGripOffsets(seg))) {
             edited = true;
             break;
         }

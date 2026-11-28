@@ -120,8 +120,29 @@ void LayoutConsistencyModel::onCurrentNotationChanged()
 
     if (masterScore) {
         masterScore->layoutFingerprintReportChanged().onNotify(&m_reportReceiver, [this]() {
-            refreshFromCurrentNotation();
+            onReportChanged();
         });
+    }
+
+    refreshFromCurrentNotation();
+}
+
+void LayoutConsistencyModel::onReportChanged()
+{
+    INotationPtr notation = globalContext() ? globalContext()->currentNotation() : nullptr;
+    Score* score = notation && notation->elements() ? notation->elements()->msScore() : nullptr;
+    MasterScore* masterScore = score ? score->masterScore() : nullptr;
+
+    //! NOTE A fresh fingerprint report (e.g. score reloaded) supersedes any earlier session dismissal
+    if (masterScore) {
+        m_dismissedScores.erase(masterScore);
+        for (Excerpt* excerpt : masterScore->excerpts()) {
+            if (excerpt && excerpt->excerptScore()) {
+                m_dismissedScores.erase(excerpt->excerptScore());
+            }
+        }
+    } else if (score) {
+        m_dismissedScores.erase(score);
     }
 
     refreshFromCurrentNotation();

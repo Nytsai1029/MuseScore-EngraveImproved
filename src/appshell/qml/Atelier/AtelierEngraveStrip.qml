@@ -121,6 +121,7 @@ Rectangle {
             enabled: Boolean(chipCell.item) && chipCell.item.enabled
 
             toolTipTitle: Boolean(chipCell.item) ? AtStyle.plainTitle(chipCell.item.title) : ""
+            toolTipShortcut: Boolean(chipCell.item) ? AtStyle.keyHint(chipCell.item.shortcuts) : ""
 
             navigation.panel: root.navigationPanel
             navigation.name: chipCell.code
@@ -296,6 +297,7 @@ Rectangle {
 
                     //: %1 is a distance in staff spaces, e.g. 0.1
                     toolTipTitle: qsTrc("appshell", "Step %1 sp").arg(modelData.title)
+                    toolTipDescription: qsTrc("appshell", "Press [ or ] to switch step")
 
                     navigation.panel: root.navigationPanel
                     navigation.name: "NudgeStep" + modelData.title
@@ -407,12 +409,27 @@ Rectangle {
                     engraveModel.toggleAutoplace()
                 }
             }
+        }
+
+        AtDivider {
+            y: 5
+            lineHeight: 22
+            sideMargin: 9
+        }
+
+        // ----- canvas grid -----
+
+        Row {
+            height: 32
+            spacing: 4
 
             AtChip {
                 anchors.verticalCenter: parent.verticalCenter
 
                 text: qsTrc("inspector", "Snap to grid")
                 checked: engraveModel.isSnappedToGrid
+
+                toolTipTitle: qsTrc("appshell", "Snap dragged elements to the canvas grid")
 
                 navigation.panel: root.navigationPanel
                 navigation.name: "SnapToGrid"

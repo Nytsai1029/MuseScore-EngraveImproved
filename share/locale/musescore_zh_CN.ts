@@ -11187,6 +11187,21 @@ The name of the score and the number of its pages, e.g. &quot;Träumerei · 2 pa
         <source>Shows the selected systems as they will be printed</source>
         <translation>以打印效果预览所选谱行</translation>
     </message>
+    <message>
+        <location filename="../../src/appshell/qml/Atelier/AtelierLayoutPane.qml" line="146"/>
+        <source>Select one or more measures first</source>
+        <translation>请先选中一个小节或多个小节</translation>
+    </message>
+    <message>
+        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="300"/>
+        <source>Press [ or ] to switch step</source>
+        <translation>按 [ 或 ] 切换步长</translation>
+    </message>
+    <message>
+        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="432"/>
+        <source>Snap dragged elements to the canvas grid</source>
+        <translation>拖动元素时对齐到画布网格</translation>
+    </message>
 </context>
 <context>
     <name>appshell/about</name>
@@ -54113,6 +54128,12 @@ The score will be saved as:
         <location filename="../../src/notation/view/layoutconsistencymodel.cpp" line="390"/>
         <source>A slur, tie, line or bracket of this system stands or is shaped differently</source>
         <translation>该谱行中的圆滑线、延音线、线条或连谱号的位置或形态发生了变化</translation>
+    </message>
+    <message>
+        <location filename="../../src/appshell/qml/Atelier/AtelierStatusBar.qml" line="321"/>
+        <source>Showing the first %1 of %2 places.</source>
+        <extracomment>%1 is the number of displayed places, %2 is the total number of differences</extracomment>
+        <translation>仅显示前 %1 处（共 %2 处）。</translation>
     </message>
 </context>
 </TS>

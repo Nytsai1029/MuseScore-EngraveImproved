@@ -94,5 +94,7 @@ signals:
 
 private:
     void onCurrentNotationChanged();
+
+    muse::async::Asyncable m_notationReceiver;
 };
 }
