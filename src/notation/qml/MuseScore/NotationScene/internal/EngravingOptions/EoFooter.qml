@@ -36,6 +36,13 @@ Rectangle {
     signal acceptClicked()
     signal cancelClicked()
 
+    onModifiedCountChanged: {
+        if (root.modifiedCount === 0) {
+            resetAllButton.isArmed = false
+            disarmTimer.stop()
+        }
+    }
+
     height: 56
     color: AtStyle.island
 

@@ -34,9 +34,12 @@
 #include <QString>
 #include <QStringList>
 
+#include "engraving/compat/scoreaccess.h"
+#include "engraving/dom/masterscore.h"
 #include "engraving/style/style.h"
 
 #include "notation/view/engravingoptions/previewmusic.h"
+#include "notation/view/styledialog/styleuivalue.h"
 #include "notation/view/styledialog/textstylepagecodes.h"
 
 #include "engravingoptionspagesource.h"
@@ -418,4 +421,63 @@ TEST_F(Notation_EngravingOptionsPagesTests, everyGridIsARectangle)
     }
 
     EXPECT_GT(grids, 0u);
+}
+
+/**
+ * @TEST_CASE everyNumberDefaultFitsItsRange
+ * @details Every EoNumber's default style value (converted into its shown units via percent/unitScale)
+ *          fits within its [min, max] range and has a positive step
+ */
+TEST_F(Notation_EngravingOptionsPagesTests, everyNumberDefaultFitsItsRange)
+{
+    std::unique_ptr<MasterScore> score(compat::ScoreAccess::createMasterScoreWithBaseStyle(nullptr));
+    const MStyle& style = score->style();
+
+    size_t checked = 0;
+    for (const QString& file : pageFiles()) {
+        const SourceBlock page = readPageSource(OPTIONS_DIR + "/pages/" + file);
+
+        forEachBlock(page, [&](const SourceBlock& block) {
+            if (block.type != "EoNumber") {
+                return;
+            }
+
+            const QString sid = block.sid();
+            if (sid.isEmpty()) {
+                return;
+            }
+
+            const StyleId id = MStyle::styleIdx(muse::String::fromQString(sid));
+            ASSERT_NE(id, StyleId::NOSTYLE) << file.toStdString() << ": " << sid.toStdString();
+
+            const double minVal = block.property("min").value_or(QString("0")).toDouble();
+            const double maxVal = block.property("max").value_or(QString("99.99")).toDouble();
+            const double stepVal = block.property("step").value_or(QString("0.05")).toDouble();
+            EXPECT_LT(minVal, maxVal) << file.toStdString() << ": " << sid.toStdString();
+            EXPECT_GT(stepVal, 0.0) << file.toStdString() << ": " << sid.toStdString();
+
+            const bool isPercent = block.property("percent").value_or(QString()) == "true";
+            const double scale = isPercent ? 100.0 : block.property("unitScale").value_or(QString("1.0")).toDouble();
+            const QString axis = SourceBlock::unquoted(block.property("axis").value_or(QString()));
+
+            const QVariant uiVal = styleValueToUi(id, style.styleV(id));
+            double stored = 0.0;
+            if (axis == "x") {
+                stored = uiVal.toPointF().x();
+            } else if (axis == "y") {
+                stored = uiVal.toPointF().y();
+            } else {
+                stored = uiVal.toDouble();
+            }
+
+            const double shown = stored * scale;
+            ++checked;
+            EXPECT_GE(shown, minVal - 1e-6) << file.toStdString() << ": " << sid.toStdString()
+                                            << " default " << shown << " < min " << minVal;
+            EXPECT_LE(shown, maxVal + 1e-6) << file.toStdString() << ": " << sid.toStdString()
+                                            << " default " << shown << " > max " << maxVal;
+        });
+    }
+
+    EXPECT_GT(checked, 400u);
 }

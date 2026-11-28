@@ -51,6 +51,7 @@ Rectangle {
 
     readonly property alias naturalSize: preview.naturalSize
     readonly property alias naturalPageSize: preview.naturalPageSize
+    readonly property alias isValid: preview.isValid
     readonly property alias hasEffect: preview.hasEffect
     readonly property alias hasHandle: preview.hasHandle
     readonly property alias isDragging: preview.isDragging

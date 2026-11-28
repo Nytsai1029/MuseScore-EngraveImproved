@@ -56,16 +56,43 @@ Column {
                                         ? Math.max(100, (width - (curves.length - 1) * columnSpacing) / curves.length)
                                         : width
 
-    //! NOTE: reads a numeric style value, re-evaluated whenever any style value changes
+    //! NOTE: reads a numeric style value, using the live preview drag value while that sid is dragged
     function styleNumber(sid, fallback) {
+        if (Boolean(root.session) && root.session.dragSid === sid && root.session.dragValue !== null) {
+            return Number(root.session.dragValue)
+        }
         var rev = optionsModel.revision
         var item = optionsModel.item(sid)
         return Boolean(item) && item.value !== undefined ? Number(item.value) : fallback
     }
 
+    readonly property real minShoulderHeight: styleNumber("tieMinShoulderHeight", 0.3)
+    readonly property real maxShoulderHeight: Math.max(minShoulderHeight, styleNumber("tieMaxShoulderHeight", 2.0))
+
+    function activateField(curveIndex, curveTitle, fieldLabel, sid, minVal, maxVal, stepVal, decimalsVal) {
+        if (!root.curvesEnabled || !Boolean(root.option)) {
+            return
+        }
+        if (Boolean(root.session) && Boolean(root.session.dragSid)) {
+            return
+        }
+
+        root.option.activeFieldSid = sid
+        root.option.activeFieldTitle = curveTitle + " — " + fieldLabel
+        root.option.activeFieldMin = minVal
+        root.option.activeFieldMax = maxVal
+        root.option.activeFieldStep = stepVal
+        root.option.activeFieldDecimals = decimalsVal
+
+        if (Boolean(root.option.previewContext) && curveIndex >= 0
+            && curveIndex < root.option.previewContext.choices.length) {
+            root.option.previewContext.value = root.option.previewContext.choices[curveIndex].value
+        }
+    }
+
     function formulaHeight(spanSp) {
-        var minH = styleNumber("tieMinShoulderHeight", 0.3)
-        var maxH = Math.max(minH, styleNumber("tieMaxShoulderHeight", 2.0))
+        var minH = root.minShoulderHeight
+        var maxH = root.maxShoulderHeight
         var factor = styleNumber("tieShoulderHeightFactor", 0.3)
         var refLen = styleNumber("tieShoulderHeightReferenceLength", 1.0)
         var h = minH + factor * Math.sqrt(Math.abs(spanSp - refLen))
@@ -87,8 +114,8 @@ Column {
             }
         }
 
-        var minH = styleNumber("tieMinShoulderHeight", 0.3)
-        var maxH = Math.max(minH, styleNumber("tieMaxShoulderHeight", 2.0))
+        var minH = root.minShoulderHeight
+        var maxH = root.maxShoulderHeight
         var h = Math.max(minH, Math.min(maxH, styleNumber(curve.heightSid, 0.6)))
         var d = Math.max(0.0, Math.min(span, styleNumber(curve.distanceSid, 1.2)))
         return { span: span, height: h, distance: d }
@@ -97,6 +124,7 @@ Column {
     //! NOTE: shared staff-space scale so short, medium and long diagrams are directly comparable
     readonly property real sharedPixelsPerSp: {
         optionsModel.revision
+        Boolean(root.session) && root.session.dragValue
         var maxSpan = 2.0
         var maxHeight = 0.8
         for (var i = 0; i < curves.length; ++i) {
@@ -194,6 +222,7 @@ Column {
                 readonly property var values: {
                     root.optionsModel.revision
                     root.curvesEnabled
+                    Boolean(root.session) && root.session.dragValue
                     return root.curveValues(curve)
                 }
 
@@ -226,11 +255,13 @@ Column {
                         antialiasing: true
 
                         readonly property real rev: root.optionsModel.revision
+                        readonly property var liveDrag: Boolean(root.session) ? root.session.dragValue : null
                         readonly property real scalePx: root.sharedPixelsPerSp
                         readonly property bool activeCurves: root.curvesEnabled
                         readonly property color accent: AtStyle.accent
 
                         onRevChanged: requestPaint()
+                        onLiveDragChanged: requestPaint()
                         onScalePxChanged: requestPaint()
                         onActiveCurvesChanged: requestPaint()
                         onAccentChanged: requestPaint()
@@ -334,6 +365,8 @@ Column {
                 }
 
                 IncrementalPropertyControl {
+                    id: spanControl
+
                     width: parent.width
                     currentValue: curveColumn.values.span
                     minValue: 0.5
@@ -349,14 +382,35 @@ Column {
                     navigation.accessible.name: curveColumn.curve.title + " — "
                                                 + qsTrc("notation/engravingoptions", "Span")
 
+                    onActiveFocusChanged: {
+                        if (activeFocus) {
+                            root.activateField(curveColumn.curveIndex, curveColumn.curve.title,
+                                               qsTrc("notation/engravingoptions", "Span"),
+                                               curveColumn.curve.spanSid, minValue, maxValue, step, decimals)
+                        }
+                    }
+
+                    HoverHandler {
+                        onHoveredChanged: {
+                            if (hovered) {
+                                root.activateField(curveColumn.curveIndex, curveColumn.curve.title,
+                                                   qsTrc("notation/engravingoptions", "Span"),
+                                                   curveColumn.curve.spanSid, spanControl.minValue,
+                                                   spanControl.maxValue, spanControl.step, spanControl.decimals)
+                            }
+                        }
+                    }
+
                     onValueEdited: function(newValue) {
                         var spanItem = root.optionsModel.item(curveColumn.curve.spanSid)
                         var oldSpan = Number(spanItem.value)
                         spanItem.value = newValue
+                        var distItem = root.optionsModel.item(curveColumn.curve.distanceSid)
                         if (root.option.keepProportion && oldSpan > 1e-6) {
-                            var distItem = root.optionsModel.item(curveColumn.curve.distanceSid)
                             var scaled = Number(distItem.value) * (newValue / oldSpan)
                             distItem.value = Math.max(0.0, Math.min(newValue, Math.round(scaled * 100) / 100))
+                        } else if (Number(distItem.value) > newValue) {
+                            distItem.value = newValue
                         }
                     }
                 }
@@ -371,10 +425,12 @@ Column {
                 }
 
                 IncrementalPropertyControl {
+                    id: heightControl
+
                     width: parent.width
                     currentValue: curveColumn.values.height
-                    minValue: 0.05
-                    maxValue: 5
+                    minValue: root.minShoulderHeight
+                    maxValue: root.maxShoulderHeight
                     step: 0.05
                     decimals: 2
                     measureUnitsSymbol: qsTrc("global", "sp")
@@ -385,6 +441,25 @@ Column {
                     navigation.name: "Value_" + curveColumn.curve.heightSid
                     navigation.accessible.name: curveColumn.curve.title + " — "
                                                 + qsTrc("notation/engravingoptions", "Control-point height")
+
+                    onActiveFocusChanged: {
+                        if (activeFocus) {
+                            root.activateField(curveColumn.curveIndex, curveColumn.curve.title,
+                                               qsTrc("notation/engravingoptions", "Control-point height"),
+                                               curveColumn.curve.heightSid, minValue, maxValue, step, decimals)
+                        }
+                    }
+
+                    HoverHandler {
+                        onHoveredChanged: {
+                            if (hovered) {
+                                root.activateField(curveColumn.curveIndex, curveColumn.curve.title,
+                                                   qsTrc("notation/engravingoptions", "Control-point height"),
+                                                   curveColumn.curve.heightSid, heightControl.minValue,
+                                                   heightControl.maxValue, heightControl.step, heightControl.decimals)
+                            }
+                        }
+                    }
 
                     onValueEdited: function(newValue) {
                         root.optionsModel.item(curveColumn.curve.heightSid).value = newValue
@@ -401,10 +476,12 @@ Column {
                 }
 
                 IncrementalPropertyControl {
+                    id: distanceControl
+
                     width: parent.width
                     currentValue: curveColumn.values.distance
                     minValue: 0
-                    maxValue: 30
+                    maxValue: curveColumn.values.span
                     step: 0.1
                     decimals: 2
                     measureUnitsSymbol: qsTrc("global", "sp")
@@ -415,6 +492,26 @@ Column {
                     navigation.name: "Value_" + curveColumn.curve.distanceSid
                     navigation.accessible.name: curveColumn.curve.title + " — "
                                                 + qsTrc("notation/engravingoptions", "Control-point distance")
+
+                    onActiveFocusChanged: {
+                        if (activeFocus) {
+                            root.activateField(curveColumn.curveIndex, curveColumn.curve.title,
+                                               qsTrc("notation/engravingoptions", "Control-point distance"),
+                                               curveColumn.curve.distanceSid, minValue, maxValue, step, decimals)
+                        }
+                    }
+
+                    HoverHandler {
+                        onHoveredChanged: {
+                            if (hovered) {
+                                root.activateField(curveColumn.curveIndex, curveColumn.curve.title,
+                                                   qsTrc("notation/engravingoptions", "Control-point distance"),
+                                                   curveColumn.curve.distanceSid, distanceControl.minValue,
+                                                   distanceControl.maxValue, distanceControl.step,
+                                                   distanceControl.decimals)
+                            }
+                        }
+                    }
 
                     onValueEdited: function(newValue) {
                         root.optionsModel.item(curveColumn.curve.distanceSid).value = newValue

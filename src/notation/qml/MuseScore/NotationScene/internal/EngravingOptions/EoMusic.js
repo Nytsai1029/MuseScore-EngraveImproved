@@ -35,21 +35,27 @@ function musicInfoOf(option, section, page) {
 
     for (const object of objects) {
         if (Boolean(object) && Boolean(object.music)) {
-            return { music: object.music, systemWidth: object.systemWidth || 0, showsPage: showsPage }
+            return {
+                music: object.music,
+                systemWidth: object.systemWidth || 0,
+                showsPage: showsPage,
+                fromSection: object === section
+            }
         }
     }
 
-    return { music: "", systemWidth: 0, showsPage: false }
+    return { music: "", systemWidth: 0, showsPage: false, fromSection: false }
 }
 
 
 
 //! NOTE: the style values which the picture of an option sets: those of the page, then of the section,
-//! then of the option
+//! then of the grid (if the option is a cell of one), then of the option
 function musicStyleOf(option, section, page) {
     var result = {}
+    var grid = Boolean(option) ? option.grid : null
 
-    var sources = [page, section, option]
+    var sources = [page, section, grid, option]
     for (var i = 0; i < sources.length; ++i) {
         var style = Boolean(sources[i]) ? sources[i].musicStyle : null
         for (var name in style) {
@@ -120,18 +126,46 @@ function probeValueOf(option, styleItem) {
     return option.choices[(index + 1) % option.choices.length].value
 }
 
-//! NOTE: the first option of a page which is a style value: { option, section }, or null
+//! NOTE: the first option of a page which is a style value (including cells inside a leading EoGrid):
+//! prefers an enabled option, falling back to the first visible one
 function firstOption(page) {
+    var fallback = null
+
     for (var i = 0; i < page.sections.length; ++i) {
         var section = page.sections[i]
+        if (!section.visible) {
+            continue
+        }
 
         for (var k = 0; k < section.options.length; ++k) {
             var option = section.options[k]
-            if (Boolean(option.sid) && option.visible && section.visible) {
-                return { option: option, section: section }
+            if (!option.visible) {
+                continue
+            }
+
+            if (option.kind === "grid") {
+                for (var c = 0; c < option.cells.length; ++c) {
+                    var cell = option.cells[c]
+                    if (cell.kind === "gap" || !cell.visible || !Boolean(cell.sid)) {
+                        continue
+                    }
+                    if (cell.enabled) {
+                        return { option: cell, section: section }
+                    }
+                    if (!fallback) {
+                        fallback = { option: cell, section: section }
+                    }
+                }
+            } else if (Boolean(option.sid)) {
+                if (option.enabled) {
+                    return { option: option, section: section }
+                }
+                if (!fallback) {
+                    fallback = { option: option, section: section }
+                }
             }
         }
     }
 
-    return null
+    return fallback
 }
