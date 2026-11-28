@@ -56,7 +56,10 @@ Rectangle {
     readonly property alias isDragging: preview.isDragging
     readonly property alias dragValue: preview.dragValue
 
-    //! NOTE: the handle was let go inside of the picture
+    //! NOTE: optional live readout shown in the corner while the preview handle is dragged
+    property string dragReadoutText: ""
+
+    //! NOTE: the handle was let go after dragging
     signal valueDropped(var value)
 
     //! NOTE: the room around the picture
@@ -80,7 +83,7 @@ Rectangle {
         anchors.fill: parent
 
         boundsBehavior: Flickable.StopAtBounds
-        interactive: contentWidth > width || contentHeight > height
+        interactive: !preview.isDragging && (contentWidth > width || contentHeight > height)
         clip: true
 
         contentWidth: preview.width + 2 * root.padding
@@ -124,6 +127,28 @@ Rectangle {
             onValueDropped: function(value) {
                 root.valueDropped(value)
             }
+        }
+    }
+
+    Rectangle {
+        anchors.top: parent.top
+        anchors.right: parent.right
+        anchors.margins: 8
+        z: 2
+
+        visible: preview.isDragging && Boolean(root.dragReadoutText)
+        width: dragReadoutLabel.implicitWidth + 16
+        height: dragReadoutLabel.implicitHeight + 8
+        radius: 6
+        color: AtStyle.accent
+
+        StyledTextLabel {
+            id: dragReadoutLabel
+
+            anchors.centerIn: parent
+            text: root.dragReadoutText
+            font: AtStyle.font(11.5, Font.DemiBold)
+            color: "#FFFFFF"
         }
     }
 

@@ -112,6 +112,10 @@ public:
     //! pages if it shows the pages). In staff spaces, so it does not depend on the staff size of the style
     muse::SizeF sizeInStaffSpaces() const;
 
+    //! NOTE The top-left corner of the picture in score page coordinates (staff spaces), used to anchor the staff
+    //! steady while a handle is dragged and the cropped bounds grow or shrink
+    muse::PointF pictureOriginInStaffSpaces() const;
+
     //! NOTE Where the pages are in the picture, in staff spaces, if it shows the pages; else nothing
     std::vector<muse::RectF> pagesInStaffSpaces() const;
 
