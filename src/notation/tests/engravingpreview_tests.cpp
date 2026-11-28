@@ -836,11 +836,7 @@ const std::set<QString>& optionsWhoseMusicCannotShowItYet()
         "stemMinInnerLengthNoBeam",
         "stemMinStaffOverlapFourBeamsWide",
         "stemSlashMultiFlagAngleFactor",
-        "tieAdjacentTieInset",
         "tieArcStaffLineShortLength",
-        "tieDotsPlacement",
-        "tieMaxShoulderHeight",
-        "tieOutsideInsetChord",
         // adjustTieForStaffLines (slurtielayout.cpp:3000-3017) treats a tie as small only on an inner note of a
         // chord with outside placement whose arc needs a staff-line correction, and the tie must also be 0.7 to
         // 0.95 sp high for the probe to matter: none of 233 ties tried (inner ties of five chords, spacing in steps
