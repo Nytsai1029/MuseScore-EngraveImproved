@@ -98,7 +98,7 @@ IncrementalPropertyControl {
     navigation.panel: root.navigationPanel
     navigation.row: root.navigationRow
     navigation.column: root.navigationColumn
-    navigation.name: "Value_" + root.option.sid
+    navigation.name: "Value_" + root.option.sid + (Boolean(root.option.axis) ? ("_" + root.option.axis) : "")
     navigation.accessible.name: root.plainTitle
 
     onValueEdited: function(newValue) {

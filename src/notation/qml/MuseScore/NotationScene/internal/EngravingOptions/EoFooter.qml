@@ -71,7 +71,8 @@ Rectangle {
                 text: isArmed ? qsTrc("notation/engravingoptions", "Click again to reset all options")
                               : qsTrc("notation/engravingoptions", "Reset all to defaults")
                 toolTipTitle: qsTrc("notation/engravingoptions",
-                                    "Sets all the options to their defaults, except the page size and margins and the staff size")
+                                    "Sets all the options to their defaults, except the page size and margins, " +
+                                    "staff size, concert pitch and multimeasure rests")
 
                 navigation.panel: root.navigationPanel
                 navigation.column: 1

@@ -51,6 +51,21 @@ Loader {
         id: textComp
 
         EoTextField {
+            id: field
+
+            property string pendingText: ""
+            property bool hasPending: false
+
+            function commitPending() {
+                debounce.stop()
+                if (hasPending && Boolean(root.styleItem)) {
+                    hasPending = false
+                    if (String(root.styleItem.value) !== pendingText) {
+                        root.styleItem.value = pendingText
+                    }
+                }
+            }
+
             width: root.compact ? parent.width : 260
 
             currentText: root.styleItem.value
@@ -62,9 +77,31 @@ Loader {
             navigation.name: "Value_" + root.option.sid
             navigation.accessible.name: EoTitles.plain(root.option.fullTitle)
 
-            onTextEditingFinished: function(newTextValue) {
-                root.styleItem.value = newTextValue
+            Timer {
+                id: debounce
+                interval: 150
+                onTriggered: field.commitPending()
             }
+
+            onTextEdited: function(newTextValue) {
+                pendingText = String(newTextValue)
+                hasPending = true
+                debounce.restart()
+            }
+
+            onTextCleared: {
+                pendingText = ""
+                hasPending = true
+                commitPending()
+            }
+
+            onTextEditingFinished: function(newTextValue) {
+                pendingText = String(newTextValue)
+                hasPending = true
+                commitPending()
+            }
+
+            Component.onDestruction: commitPending()
         }
     }
 
@@ -72,8 +109,24 @@ Loader {
         id: textAreaComp
 
         TextInputArea {
-            width: root.compact ? parent.width : implicitWidth
+            id: area
+
+            property string pendingText: ""
+            property bool hasPending: false
+
+            function commitPending() {
+                areaDebounce.stop()
+                if (hasPending && Boolean(root.styleItem)) {
+                    hasPending = false
+                    if (String(root.styleItem.value) !== pendingText) {
+                        root.styleItem.value = pendingText
+                    }
+                }
+            }
+
+            width: parent.width
             height: root.compact ? 48 : 64
+            textSidePadding: root.compact ? 6 : 10
 
             currentText: root.styleItem.value
             hint: root.option.placeholder
@@ -84,9 +137,27 @@ Loader {
             navigation.name: "Value_" + root.option.sid
             navigation.accessible.name: EoTitles.plain(root.option.fullTitle)
 
-            onTextEditingFinished: function(newTextValue) {
-                root.styleItem.value = newTextValue
+            Timer {
+                id: areaDebounce
+                interval: 150
+                onTriggered: area.commitPending()
             }
+
+            onTextChanged: function(newTextValue) {
+                if (String(newTextValue) !== String(root.styleItem.value)) {
+                    pendingText = String(newTextValue)
+                    hasPending = true
+                    areaDebounce.restart()
+                }
+            }
+
+            onTextEditingFinished: function(newTextValue) {
+                pendingText = String(newTextValue)
+                hasPending = true
+                commitPending()
+            }
+
+            Component.onDestruction: commitPending()
         }
     }
 }

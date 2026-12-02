@@ -72,7 +72,8 @@ Row {
                 step: root.option.step
                 decimals: root.option.decimals
 
-                measureUnitsSymbol: root.option.unit === "auto" ? qsTrc("global", "sp") : root.option.unit
+                measureUnitsSymbol: root.compact ? ""
+                                                 : (root.option.unit === "auto" ? qsTrc("global", "sp") : root.option.unit)
 
                 navigation.panel: root.navigationPanel
                 navigation.row: root.navigationRow

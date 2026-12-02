@@ -158,7 +158,7 @@ Column {
 
                     height: 24
 
-                    visible: sectionItem.modifiedCount > 0
+                    visible: !root.isFiltered && sectionItem.modifiedCount > 0
 
                     shape: "reset"
                     text: qsTrc("notation/engravingoptions", "Reset section")

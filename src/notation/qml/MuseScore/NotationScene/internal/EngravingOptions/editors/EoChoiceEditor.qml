@@ -47,8 +47,13 @@ Loader {
     property bool compact: false
 
     readonly property var styleItem: Boolean(option.sid) ? optionsModel.item(option.sid) : null
+    readonly property int estimatedSegmentWidth: Boolean(option.choices) ? EoMusic.segmentWidthFor(option.choices) : 64
+    readonly property bool useDropdown: option.presentation === "dropdown" || compact
+                                        || !Boolean(option.choices)
+                                        || option.choices.length > 3
+                                        || option.choices.length * estimatedSegmentWidth > 340
 
-    sourceComponent: option.presentation === "dropdown" || compact ? dropdownComp : segmentedComp
+    sourceComponent: useDropdown ? dropdownComp : segmentedComp
 
     Component {
         id: segmentedComp
@@ -57,7 +62,7 @@ Loader {
             model: root.option.choices
             currentValue: root.styleItem.value
 
-            segmentWidth: EoMusic.segmentWidthFor(root.option.choices)
+            segmentWidth: root.estimatedSegmentWidth
 
             navigationPanel: root.navigationPanel
             navigationRow: root.navigationRow

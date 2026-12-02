@@ -59,6 +59,9 @@ QtObject {
     //! NOTE: draw Bezier control polygons and control points on slurs and ties in the preview
     property bool showsControlPoints: false
 
+    //! NOTE: true for playback-only options that have no visual engraving effect on the score
+    property bool playbackOnly: false
+
     property bool enabled: true
     property bool visible: true
 

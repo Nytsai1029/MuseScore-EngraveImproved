@@ -113,17 +113,85 @@ Item {
     //! is dragged in the units of the style
     readonly property real unitsPerShownUnit: EoMusic.unitsPerShownUnit(option)
 
+    //! NOTE: formats a style value (in UI units) into a concise human-readable label for preview/default comparison
+    function formatOptionValue(val) {
+        if (!Boolean(root.option) || val === undefined || val === null) {
+            return ""
+        }
+
+        if (root.option.kind === "toggle") {
+            return Boolean(val) ? qsTrc("notation/engravingoptions", "On")
+                                : qsTrc("notation/engravingoptions", "Off")
+        }
+
+        if (root.option.kind === "choice" && Boolean(root.option.choices)) {
+            for (var i = 0; i < root.option.choices.length; ++i) {
+                if (root.option.choices[i].value === val) {
+                    return String(root.option.choices[i].title)
+                }
+            }
+            return ""
+        }
+
+        if (root.option.kind === "number" || root.isCurveField) {
+            var scalar = val
+            if (!root.isCurveField && root.option.axis === "x" && val.x !== undefined) {
+                scalar = val.x
+            } else if (!root.isCurveField && root.option.axis === "y" && val.y !== undefined) {
+                scalar = val.y
+            }
+            const shown = root.isCurveField ? Number(scalar) : EoMusic.toShown(root.option, scalar)
+            if (isNaN(shown)) {
+                return ""
+            }
+            const decimals = root.isCurveField
+                             ? root.option.activeFieldDecimals
+                             : (root.option.decimals !== undefined ? root.option.decimals : 2)
+            const formatted = Number(shown).toFixed(decimals)
+            if (!root.isCurveField && root.option.percent) {
+                return formatted + " %"
+            }
+            if (!root.isCurveField && Boolean(root.option.unit) && root.option.unit !== "auto") {
+                return formatted + " " + root.option.unit
+            }
+            return root.optionsModel.isInStaffSpaces(root.effectiveSid)
+                   ? formatted + " " + qsTrc("global", "sp")
+                   : formatted
+        }
+
+        if (root.option.kind === "offset" && val.x !== undefined && val.y !== undefined) {
+            const dec = root.option.decimals !== undefined ? root.option.decimals : 2
+            const u = (!Boolean(root.option.unit) || root.option.unit === "auto")
+                      ? qsTrc("global", "sp") : root.option.unit
+            return Number(val.x).toFixed(dec) + ", " + Number(val.y).toFixed(dec) + (Boolean(u) ? (" " + u) : "")
+        }
+
+        if (root.option.kind === "scale" && val.width !== undefined && val.height !== undefined) {
+            const dec = root.option.decimals !== undefined ? root.option.decimals : 2
+            return Number(val.width).toFixed(dec) + "×" + Number(val.height).toFixed(dec)
+        }
+
+        return ""
+    }
+
+    readonly property string probeValueLabel: formatOptionValue(card.activeProbeValue)
+    readonly property bool canCompareDefault: card.visible && Boolean(root.styleItem) && !root.styleItem.isDefault
+    readonly property string defaultValueLabel: canCompareDefault ? formatOptionValue(root.styleItem.defaultValue) : ""
+
     onPageChanged: {
         userScale = 1.0
         compareButton.keyToggled = false
+        defaultCompareButton.keyToggled = false
     }
 
     onOptionChanged: {
         compareButton.keyToggled = false
+        defaultCompareButton.keyToggled = false
     }
 
     onEffectiveSidChanged: {
         compareButton.keyToggled = false
+        defaultCompareButton.keyToggled = false
     }
 
     Rectangle {
@@ -156,9 +224,9 @@ Item {
                 id: card
 
                 width: parent.width
-                height: Math.max(190, implicitHeight)
+                height: Math.min(Math.max(190, implicitHeight), Math.max(240, Math.round(root.height * 0.56)))
 
-                visible: Boolean(root.music)
+                visible: Boolean(root.music) && !(Boolean(root.option) && Boolean(root.option.playbackOnly))
 
                 music: root.music
                 systemWidth: root.musicInfo.systemWidth
@@ -167,15 +235,15 @@ Item {
                 zoom: root.zoom
 
                 activeSid: root.effectiveSid
+                activeAxis: Boolean(root.option) && Boolean(root.option.axis) ? root.option.axis : ""
                 probeValue: EoMusic.probeValueOf(root.option, root.styleItem)
-                //! NOTE: a point (an offset, of which an option may edit x and y or one axis) is washed, not dragged
-                isDraggable: (Boolean(root.option) && root.option.enabled && root.option.kind === "number"
-                              && !root.option.axis)
+                isDraggable: (Boolean(root.option) && root.option.enabled && root.option.kind === "number")
                              || root.isCurveField
                 showsHandles: root.dialogState.showsHandles
                 showsControlPoints: (Boolean(root.option) && Boolean(root.option.showsControlPoints))
                                     || (Boolean(root.section) && Boolean(root.section.showsControlPoints))
                 showingProbed: compareButton.held
+                showingDefault: defaultCompareButton.held
 
                 dragMinimum: root.isCurveField
                              ? root.option.activeFieldMin
@@ -190,25 +258,21 @@ Item {
                           : (Boolean(root.option) && root.option.step !== undefined
                              ? root.option.step * root.unitsPerShownUnit : 0.01)
 
-                dragReadoutText: {
-                    if (!isDragging || !Boolean(root.option) || dragValue === null || dragValue === undefined) {
-                        return ""
+                dragReadoutText: isDragging ? root.formatOptionValue(dragValue) : ""
+                comparePillText: {
+                    if (defaultCompareButton.held) {
+                        return Boolean(root.defaultValueLabel)
+                               ? qsTrc("notation/engravingoptions", "Default: %1").arg(root.defaultValueLabel)
+                               : qsTrc("notation/engravingoptions", "Default")
                     }
-                    const shown = root.isCurveField ? Number(dragValue) : EoMusic.toShown(root.option, dragValue)
-                    const decimals = root.isCurveField
-                                     ? root.option.activeFieldDecimals
-                                     : (root.option.decimals !== undefined ? root.option.decimals : 2)
-                    const formatted = Number(shown).toFixed(decimals)
-                    if (!root.isCurveField && root.option.percent) {
-                        return formatted + " %"
+                    if (compareButton.held) {
+                        return Boolean(root.probeValueLabel)
+                               ? qsTrc("notation/engravingoptions", "Preview: %1").arg(root.probeValueLabel)
+                               : qsTrc("notation/engravingoptions", "Preview")
                     }
-                    if (!root.isCurveField && Boolean(root.option.unit) && root.option.unit !== "auto") {
-                        return formatted + " " + root.option.unit
-                    }
-                    return root.optionsModel.isInStaffSpaces(root.effectiveSid)
-                           ? formatted + " " + qsTrc("global", "sp")
-                           : formatted
+                    return ""
                 }
+                comparePillAccent: !defaultCompareButton.held
 
                 onIsDraggingChanged: {
                     root.session.dragValue = isDragging ? dragValue : null
@@ -222,13 +286,51 @@ Item {
                 }
 
                 onValueDropped: function(value) {
-                    if (Boolean(root.styleItem)) {
+                    if (root.isCurveField && Boolean(root.option.applyFieldValue)) {
+                        root.option.applyFieldValue(root.effectiveSid, value, root.optionsModel)
+                    } else if (Boolean(root.styleItem)) {
                         root.styleItem.value = value
                     }
                 }
+
+                onWheelZoomRequested: function(stepDelta) {
+                    root.userScale = Math.max(0.5, Math.min(3.0, Math.round((root.userScale + stepDelta) * 100) / 100))
+                }
             }
 
-            // ----- handles and zoom -----
+            // ----- non-visual / playback-only notice -----
+
+            Rectangle {
+                width: parent.width
+                height: noPreviewLabel.implicitHeight + 32
+
+                visible: !card.visible && Boolean(root.option)
+                radius: 8
+                color: AtStyle.cell
+                border.width: 1
+                border.color: AtStyle.stroke
+
+                StyledTextLabel {
+                    id: noPreviewLabel
+
+                    anchors.left: parent.left
+                    anchors.right: parent.right
+                    anchors.verticalCenter: parent.verticalCenter
+                    anchors.margins: 16
+
+                    horizontalAlignment: Text.AlignLeft
+                    wrapMode: Text.WordWrap
+
+                    text: Boolean(root.option) && Boolean(root.option.playbackOnly)
+                          ? qsTrc("notation/engravingoptions",
+                                  "Playback option — affects audio playback only and does not change score engraving.")
+                          : qsTrc("notation/engravingoptions", "No live preview is available for this option.")
+                    font: AtStyle.font(12)
+                    color: AtStyle.text2
+                }
+            }
+
+            // ----- guides / handles and zoom -----
 
             Item {
                 width: parent.width
@@ -264,7 +366,9 @@ Item {
 
                         anchors.verticalCenter: parent.verticalCenter
 
-                        text: qsTrc("notation/engravingoptions", "Show handles")
+                        text: card.hasHandle
+                              ? qsTrc("notation/engravingoptions", "Show guides & handle")
+                              : qsTrc("notation/engravingoptions", "Show change guides")
                         font: AtStyle.font(12)
                         color: AtStyle.text2
                     }
@@ -295,13 +399,23 @@ Item {
                         }
                     }
 
-                    StyledTextLabel {
-                        anchors.verticalCenter: parent.verticalCenter
-                        width: 44
+                    AtToolButton {
+                        height: 24
+                        width: 52
 
                         text: Math.round(root.userScale * 100) + " %"
-                        font: AtStyle.font(11.5)
-                        color: AtStyle.text2
+                        textFont: AtStyle.font(11.5)
+                        contentColor: AtStyle.text2
+                        toolTipTitle: qsTrc("notation/engravingoptions", "Reset zoom")
+
+                        navigation.panel: root.navigationPanel
+                        navigation.row: 90000000
+                        navigation.column: 3
+                        navigation.name: "PreviewZoomReset"
+
+                        onClicked: {
+                            root.userScale = 1.0
+                        }
                     }
 
                     AtToolButton {
@@ -309,57 +423,115 @@ Item {
                         height: 24
 
                         shape: "plus"
-                        enabled: root.userScale < 2.0
+                        enabled: root.userScale < 3.0
 
                         toolTipTitle: qsTrc("notation", "Zoom in")
 
                         navigation.panel: root.navigationPanel
                         navigation.row: 90000000
-                        navigation.column: 3
+                        navigation.column: 4
                         navigation.name: "PreviewZoomIn"
 
                         onClicked: {
-                            root.userScale = Math.min(2.0, root.userScale + 0.25)
+                            root.userScale = Math.min(3.0, root.userScale + 0.25)
                         }
                     }
                 }
             }
 
-            // ----- before / after comparison -----
+            StyledTextLabel {
+                width: parent.width
+                horizontalAlignment: Text.AlignLeft
+                wrapMode: Text.WordWrap
 
-            AtOutlineButton {
-                id: compareButton
+                visible: card.visible && card.hasHandle && root.dialogState.showsHandles
+                text: qsTrc("notation/engravingoptions", "Drag the blue handle on the preview to adjust.")
+                font: AtStyle.font(11.5)
+                color: AtStyle.text3
+            }
 
-                property bool keyToggled: false
-                readonly property bool held: (mouseArea.pressed || keyToggled) && enabled
+            // ----- before / after and default comparison -----
 
-                height: 26
-                visible: card.visible && card.hasEffect
-                enabled: visible && !card.isDragging
-                checked: held
-                isClickOnKeyNavTriggered: false
+            Flow {
+                width: parent.width
+                spacing: 8
+                visible: (card.visible && card.hasEffect) || root.canCompareDefault
 
-                text: qsTrc("notation/engravingoptions", "Hold to preview change")
-                textFont: AtStyle.font(12, Font.Medium)
+                AtOutlineButton {
+                    id: compareButton
 
-                navigation.panel: root.navigationPanel
-                navigation.row: 90000050
-                navigation.column: 1
-                navigation.name: "PreviewCompare"
+                    property bool keyToggled: false
+                    readonly property bool held: (mouseArea.pressed || keyToggled) && enabled
 
-                navigation.onTriggered: {
-                    keyToggled = !keyToggled
-                }
+                    height: 26
+                    visible: card.visible && card.hasEffect
+                    enabled: visible && !card.isDragging
+                    checked: held
+                    isClickOnKeyNavTriggered: false
 
-                navigation.onActiveChanged: {
-                    if (!navigation.active) {
-                        keyToggled = false
+                    text: Boolean(root.probeValueLabel)
+                          ? qsTrc("notation/engravingoptions", "Hold to preview: %1").arg(root.probeValueLabel)
+                          : qsTrc("notation/engravingoptions", "Hold to preview change")
+                    textFont: AtStyle.font(12, Font.Medium)
+
+                    navigation.panel: root.navigationPanel
+                    navigation.row: 90000050
+                    navigation.column: 1
+                    navigation.name: "PreviewCompare"
+
+                    navigation.onTriggered: {
+                        keyToggled = !keyToggled
+                    }
+
+                    navigation.onActiveChanged: {
+                        if (!navigation.active) {
+                            keyToggled = false
+                        }
+                    }
+
+                    onVisibleChanged: {
+                        if (!visible) {
+                            keyToggled = false
+                        }
                     }
                 }
 
-                onVisibleChanged: {
-                    if (!visible) {
-                        keyToggled = false
+                AtOutlineButton {
+                    id: defaultCompareButton
+
+                    property bool keyToggled: false
+                    readonly property bool held: (mouseArea.pressed || keyToggled) && enabled
+
+                    height: 26
+                    visible: root.canCompareDefault
+                    enabled: visible && !card.isDragging
+                    checked: held
+                    isClickOnKeyNavTriggered: false
+
+                    text: Boolean(root.defaultValueLabel)
+                          ? qsTrc("notation/engravingoptions", "Hold for default: %1").arg(root.defaultValueLabel)
+                          : qsTrc("notation/engravingoptions", "Hold to compare default")
+                    textFont: AtStyle.font(12, Font.Medium)
+
+                    navigation.panel: root.navigationPanel
+                    navigation.row: 90000050
+                    navigation.column: 2
+                    navigation.name: "PreviewCompareDefault"
+
+                    navigation.onTriggered: {
+                        keyToggled = !keyToggled
+                    }
+
+                    navigation.onActiveChanged: {
+                        if (!navigation.active) {
+                            keyToggled = false
+                        }
+                    }
+
+                    onVisibleChanged: {
+                        if (!visible) {
+                            keyToggled = false
+                        }
                     }
                 }
             }

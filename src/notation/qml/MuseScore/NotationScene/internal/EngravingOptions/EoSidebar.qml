@@ -42,6 +42,10 @@ Rectangle {
 
     readonly property string searchText: searchField.searchText
 
+    function clearSearch() {
+        searchField.searchText = ""
+    }
+
     signal pageActivated(int pageIndex)
     signal sectionActivated(int sectionIndex)
     signal modifiedOnlyToggled()

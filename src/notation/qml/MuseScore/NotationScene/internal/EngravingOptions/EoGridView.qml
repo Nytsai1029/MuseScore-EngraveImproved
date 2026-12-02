@@ -67,14 +67,16 @@ FocusScope {
     //! NOTE: the smallest width a control asks for in a cell of its kind
     function minWidthOf(cell) {
         switch (cell.kind) {
-        case "number": return grid.compact ? 56 : 76
-        case "offset": return 150
+        case "number": return grid.compact ? 56 : 86
+        case "offset": return 176
         case "scale": return 124
         case "toggle": return 44
         case "choice": return 110
         case "text": return 120
         case "color": return 56
         case "font": return 140
+        case "align": return 190
+        case "fontStyle": return 132
         }
         return 80
     }
@@ -415,9 +417,14 @@ FocusScope {
                                     }
 
                                     HoverHandler {
+                                        id: cellHover
                                         enabled: cellItem.hasCell && cellItem.isShown
-                                        onHoveredChanged: {
-                                            if (hovered) {
+                                    }
+
+                                    PointHandler {
+                                        enabled: cellItem.hasCell && cellItem.isShown
+                                        onActiveChanged: {
+                                            if (active) {
                                                 cellItem.activateCell()
                                             }
                                         }
@@ -431,8 +438,11 @@ FocusScope {
                                         anchors.bottomMargin: 1
 
                                         radius: 5
-                                        color: AtStyle.cell
-                                        visible: cellItem.isActive
+                                        color: cellItem.isActive ? AtStyle.cell
+                                                                 : (cellHover.hovered ? AtStyle.hover : "transparent")
+                                        border.width: cellItem.isActive ? 1.5 : 0
+                                        border.color: AtStyle.accent
+                                        visible: cellItem.isActive || cellHover.hovered
                                     }
 
                                     EoEditor {
@@ -448,7 +458,7 @@ FocusScope {
                                         navigationPanel: root.navigationPanel
                                         navigationRow: cellItem.cellNavRow
                                         navigationColumn: 1 + 10 * cellItem.cellColumn
-                                        compact: true
+                                        compact: root.grid.compact || cellItem.cell.kind !== "number"
 
                                         musicInfo: cellItem.hasCell ? EoMusic.musicInfoOf(cellItem.cell, root.section,
                                                                                           root.page) : null
