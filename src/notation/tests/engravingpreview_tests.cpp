@@ -37,11 +37,13 @@
 #include "engraving/dom/masterscore.h"
 #include "engraving/dom/mscore.h"
 #include "engraving/style/style.h"
+#include "engraving/style/textstyle.h"
 #include "engraving/types/types.h"
 
 #include "notation/view/engravingoptions/engravingpreviewrenderer.h"
 
 #include "view/styledialog/styleuivalue.h"
+#include "view/styledialog/textstylepagecodes.h"
 
 #include "engravingoptionspagesource.h"
 
@@ -800,14 +802,6 @@ const std::set<QString>& optionsWhoseMusicCannotShowItYet()
         // 0.95 sp high for the probe to matter: none of 233 ties tried (inner ties of five chords, spacing in steps
         // of 0.04, minimum tie height 0.5 to 1.0 sp) met both
         "tieSmallMaxHeight",
-        // playback only: which notes a glissando plays (Glissando::pitchSteps, spannersmetaparser.cpp)
-        "glissandoStyle",
-        "glissandoStyleHarp",
-        // playback only: how a chord symbol is played (Harmony::realizedHarmony, realizedharmony.cpp); nothing in the
-        // layout reads them
-        "harmonyVoiceLiteral",
-        "harmonyVoicing",
-        "harmonyDuration",
     };
 
     return OPTIONS;
@@ -992,8 +986,9 @@ TEST_F(Notation_EngravingPreviewTests, previewShowsWhatTheOptionDoes)
                 }
 
                 const QString sid = option.sid();
+                const bool isPlaybackOnly = option.property("playbackOnly").value_or(QString()).trimmed() == "true";
                 const auto [music, systemWidth, showsPage] = musicInfoOf(option, grid, section, page);
-                if (sid.isEmpty() || music.isEmpty() || (!only.isEmpty() && sid != only)) {
+                if (sid.isEmpty() || isPlaybackOnly || music.isEmpty() || (!only.isEmpty() && sid != only)) {
                     continue;
                 }
 
@@ -1500,4 +1495,70 @@ TEST_F(Notation_EngravingPreviewTests, curveControlPointChangeGetsHandle)
     EXPECT_FALSE(effect.isEmpty());
     EXPECT_TRUE(effect.hasHandle);
     EXPECT_DOUBLE_EQ(std::abs(effect.direction.x()), 1.0);
+}
+
+/**
+ * @TEST_CASE everyTextStylePreviewRespondsToItsStyle
+ * @details Every editable text style (all 69) has preview music in TextStylesPage.qml whose rendered picture
+ *          changes when that text style's font size is modified
+ */
+TEST_F(Notation_EngravingPreviewTests, everyTextStylePreviewRespondsToItsStyle)
+{
+    const MStyle style = baseStyle();
+    const QString path = QString::fromUtf8(ENGRAVING_OPTIONS_QML_DIR) + "/pages/TextStylesPage.qml";
+    const SourceBlock page = readPageSource(path);
+    ASSERT_EQ(page.type, QString("EoPage"));
+
+    const QStringList& codes = textStyleSubPageCodes();
+    const std::vector<TextStyleType>& types = editableTextStyles();
+    ASSERT_EQ(static_cast<size_t>(codes.size()), types.size());
+
+    std::map<QString, TextStyleType> codeToType;
+    for (size_t i = 0; i < types.size(); ++i) {
+        codeToType[codes.at(static_cast<qsizetype>(i))] = types[i];
+    }
+
+    size_t checked = 0;
+    for (const SourceBlock& block : page.children) {
+        if (block.type != "EoTextStyleMusic") {
+            continue;
+        }
+        const QString code = SourceBlock::unquoted(block.property("styleCode").value_or(QString()));
+        const auto it = codeToType.find(code);
+        ASSERT_NE(it, codeToType.end()) << code.toStdString();
+
+        const TextStyle* ts = textStyle(it->second);
+        ASSERT_NE(ts, nullptr) << code.toStdString();
+        Sid fontSizeSid = Sid::NOSTYLE;
+        Sid symbolsScaleSid = Sid::NOSTYLE;
+        for (const TextStyleProperty& prop : *ts) {
+            if (prop.type == TextStylePropertyType::FontSize) {
+                fontSizeSid = prop.sid;
+            } else if (prop.type == TextStylePropertyType::MusicalSymbolsScale
+                       && prop.sid != Sid::dummyMusicalSymbolsScale) {
+                symbolsScaleSid = prop.sid;
+            }
+        }
+        ASSERT_NE(fontSizeSid, Sid::NOSTYLE) << code.toStdString();
+
+        const auto [music, systemWidth, showsPage] = musicInfoOf(block, nullptr, page, page);
+        const std::vector<EngravingPreviewRenderer::Override> overrides = musicStyleOf(block, nullptr, page, page);
+
+        auto renderer = laidOut(music, style, overrides, systemWidth, showsPage);
+        ASSERT_NE(renderer, nullptr) << code.toStdString() << ": " << music.toStdString();
+
+        const double currentSize = EngravingPreviewRenderer::valueOf(style, overrides, fontSizeSid).toReal();
+        bool responds = !renderer->effectOf(style, overrides, fontSizeSid,
+                                            PropertyValue(currentSize + 4.0), systemWidth).isEmpty();
+        if (!responds && symbolsScaleSid != Sid::NOSTYLE) {
+            // SMuFL-symbol text styles (ottava, pedal, harp-pedal-diagram) scale via musicalSymbolsScale
+            const double currentScale = EngravingPreviewRenderer::valueOf(style, overrides, symbolsScaleSid).toReal();
+            responds = !renderer->effectOf(style, overrides, symbolsScaleSid,
+                                           PropertyValue(currentScale + 0.5), systemWidth).isEmpty();
+        }
+        EXPECT_TRUE(responds) << code.toStdString() << " preview does not respond to size/scale change";
+        ++checked;
+    }
+
+    EXPECT_EQ(checked, types.size());
 }

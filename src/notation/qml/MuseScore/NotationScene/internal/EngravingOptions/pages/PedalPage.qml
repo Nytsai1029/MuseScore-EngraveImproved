@@ -71,6 +71,7 @@ EoPage {
 
             EoOffset {
                 sid: "pedalPosBelow"
+                musicStyle: ({ pedalPlacement: 1 })
                 hint: qsTrc("notation/engravingoptions",
                             "Horizontal shift and depth of a pedal line placed below, measured from the bottom staff " +
                             "line (positive is down); notes and signs in the way still push it further out.")
@@ -129,6 +130,7 @@ EoPage {
 
         EoNumber {
             sid: "pedalEndInset"
+            music: "c'4 \\startPedal \\hooks none 90 e'4 g'4 \\stopPedal c''4"
             title: qsTrc("notation/engravingoptions", "Gap between the line’s end and the next note")
             hint: qsTrc("notation/engravingoptions",
                         "How far a pedal line, or its release sign, stops before the note or barline at which it " +
@@ -149,10 +151,13 @@ EoPage {
 
         EoNumber {
             sid: "pedalHookHeight"
+            music: "c'4 \\startPedal \\hooks 90 90 e'4 g'4 \\stopPedal c''4"
             title: qsTrc("notation/engravingoptions", "Hook height")
             hint: qsTrc("notation/engravingoptions",
                         "Length of the hooks at the start and the end of a pedal line; they point towards the staff, " +
                         "a negative value turns them away.")
+            min: -99
+            step: 0.1
         }
 
         EoNumber {
@@ -162,6 +167,11 @@ EoPage {
             hint: qsTrc("notation/engravingoptions",
                         "Least vertical gap between a pedal line and the notes or other signs which lie between it " +
                         "and the staff.")
+        }
+
+        EoLink {
+            title: qsTrc("notation/engravingoptions", "Edit pedal text style")
+            target: "pedal"
         }
     }
 

@@ -63,6 +63,7 @@ EoPage {
 
             EoOffset {
                 sid: "tempoPosAbove"
+                musicStyle: ({ tempoPlacement: 0 })
                 hint: qsTrc("notation/engravingoptions",
                             "Horizontal shift and height of a tempo marking placed above, measured from the top " +
                             "staff line (negative is up); notes and signs in the way still push it further out.")
@@ -80,6 +81,7 @@ EoPage {
         EoNumber {
             sid: "tempoMinDistance"
             music: "a''4 \\tempo \"Allegro\" c'''4 e'''4 c'''4"
+            musicStyle: ({ tempoPlacement: 0 })
             title: qsTrc("notation/engravingoptions", "Minimum distance from notes and signs")
             hint: qsTrc("notation/engravingoptions",
                         "Least vertical gap between a tempo marking and the notes or other signs which lie between " +
@@ -99,19 +101,6 @@ EoPage {
             max: 3
         }
 
-        EoNumber {
-            sid: "tempoTimeSigAboveStavesDistance"
-            music: "\\time 4/4 c''4 \\tempo \"Allegro\" e''4 g''4 e''4"
-            musicStyle: ({ timeSigPlacement: 1 })
-            title: qsTrc("notation/engravingoptions", "Gap to a time signature above the staves")
-            hint: qsTrc("notation/engravingoptions",
-                        "Where time signatures are placed above the staves, a tempo marking at the start of the " +
-                        "measure begins this far to the right of the time signature. Only with ‘Align with the time " +
-                        "signature’ on.")
-            max: 5
-            step: 0.1
-        }
-
         EoToggle {
             sid: "tempoAlignWithTimeSig"
             music: "\\time 4/4 c''4 \\tempo \"Allegro\" e''4 g''4 e''4"
@@ -119,6 +108,25 @@ EoPage {
             hint: qsTrc("notation/engravingoptions",
                         "A tempo marking on the first beat of a measure which begins with a time signature starts at " +
                         "the left edge of the time signature; off, it starts at the first note.")
+        }
+
+        EoNumber {
+            sid: "tempoTimeSigAboveStavesDistance"
+            music: "\\time 4/4 c''4 \\tempo \"Allegro\" e''4 g''4 e''4"
+            musicStyle: ({ timeSigPlacement: 1, tempoAlignWithTimeSig: true })
+            title: qsTrc("notation/engravingoptions", "Gap to a time signature above the staves")
+            hint: qsTrc("notation/engravingoptions",
+                        "Where time signatures are placed above the staves, a tempo marking at the start of the " +
+                        "measure begins this far to the right of the time signature. Only with ‘Align with the time " +
+                        "signature’ on.")
+            max: 5
+            step: 0.1
+            enabled: Boolean(page.value("tempoAlignWithTimeSig"))
+        }
+
+        EoLink {
+            title: qsTrc("notation/engravingoptions", "Edit tempo text style")
+            target: "tempo"
         }
     }
 
@@ -163,6 +171,7 @@ EoPage {
         EoNumber {
             sid: "tempoChangeMinDistance"
             music: "a''4 \\startTempoChange rit c'''4 e'''4 c'''4 \\stopTempoChange | c''1"
+            musicStyle: ({ tempoChangePlacement: 0 })
             title: qsTrc("notation/engravingoptions", "Minimum distance from notes and signs")
             hint: qsTrc("notation/engravingoptions",
                         "Least vertical gap between a rit. or accel. line and the notes or other signs which lie " +
@@ -188,17 +197,19 @@ EoPage {
 
         EoNumber {
             sid: "tempoChangeDashLineLen"
+            musicStyle: ({ tempoChangeLineStyle: 1 })
             title: qsTrc("notation/engravingoptions", "Dash length")
             hint: qsTrc("notation/engravingoptions",
                         "Length of each dash as a multiple of the line thickness. Only with the line style ‘Dashed’.")
             min: 0.1
             max: 100
             step: 0.1
-            visible: page.value("tempoChangeLineStyle") === 1
+            enabled: page.value("tempoChangeLineStyle") === 1
         }
 
         EoNumber {
             sid: "tempoChangeDashGapLen"
+            musicStyle: ({ tempoChangeLineStyle: 1 })
             title: qsTrc("notation/engravingoptions", "Gap length")
             hint: qsTrc("notation/engravingoptions",
                         "Gap between two dashes as a multiple of the line thickness; it is evened out slightly so " +
@@ -206,7 +217,12 @@ EoPage {
             min: 0.1
             max: 100
             step: 0.1
-            visible: page.value("tempoChangeLineStyle") === 1
+            enabled: page.value("tempoChangeLineStyle") === 1
+        }
+
+        EoLink {
+            title: qsTrc("notation/engravingoptions", "Edit gradual tempo change text style")
+            target: "tempo-change"
         }
     }
 }

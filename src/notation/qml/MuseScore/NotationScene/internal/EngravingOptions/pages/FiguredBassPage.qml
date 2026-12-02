@@ -93,7 +93,7 @@ EoPage {
                         "font.")
             min: 1
             max: 500
-            step: 10
+            step: 5
             decimals: 0
             percent: true
         }

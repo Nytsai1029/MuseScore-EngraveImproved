@@ -41693,7 +41693,7 @@ The score will be saved as:
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BendPage.qml" line="180"/>
         <source>Slight bend: width</source>
-        <translation>轻微弯音：宽度</translation>
+        <translation>轻微推弦：宽度</translation>
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BendPage.qml" line="181"/>
@@ -41703,7 +41703,7 @@ The score will be saved as:
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BendPage.qml" line="189"/>
         <source>Slight bend: height</source>
-        <translation>轻微弯音：高度</translation>
+        <translation>轻微推弦：高度</translation>
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BendPage.qml" line="190"/>
@@ -54424,6 +54424,126 @@ The score will be saved as:
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/DynamicsHairpinsPage.qml" line="420"/>
         <source>Edit hairpin text style</source>
         <translation>编辑渐强渐弱文本样式</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/editors/EoAlignEditor.qml" line="57"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoAllValuesView.qml" line="475"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/OttavaPage.qml" line="168"/>
+        <source>Middle</source>
+        <comment>vertical alignment</comment>
+        <translation>中部</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ChordSymbolsPage.qml" line="428"/>
+        <source>Edit alternate chord symbol text style</source>
+        <translation>编辑可选和弦符号文本样式</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ChordSymbolsPage.qml" line="549"/>
+        <source>Edit Roman numeral text style</source>
+        <translation>编辑罗马数字分析文本样式</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ChordSymbolsPage.qml" line="554"/>
+        <source>Edit Nashville number text style</source>
+        <translation>编辑纳什维尔数字文本样式</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/HammerOnsPullOffsAndTappingPage.qml" line="198"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/HammerOnsPullOffsAndTappingPage.qml" line="211"/>
+        <source>Dot</source>
+        <comment>tapping symbol</comment>
+        <translation>圆点</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BendPage.qml" line="72"/>
+        <source>Edit bend text style</source>
+        <translation>编辑推弦文本样式</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/GlissandoNoteLinePage.qml" line="171"/>
+        <source>Glissando playback</source>
+        <translation>滑音回放</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/GlissandoNoteLinePage.qml" line="172"/>
+        <source>How glissandos sound in playback; nothing changes on the page.</source>
+        <translation>滑音在回放时的发声方式，不影响乐谱版面。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/LetRingAndPalmMutePage.qml" line="280"/>
+        <source>Edit let ring text style</source>
+        <translation>编辑持续延音文本样式</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/LetRingAndPalmMutePage.qml" line="285"/>
+        <source>Edit palm mute text style</source>
+        <translation>编辑手掌闷音文本样式</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/OttavaPage.qml" line="184"/>
+        <source>Edit ottava text style</source>
+        <translation>编辑八度号文本样式</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/PedalPage.qml" line="173"/>
+        <source>Edit pedal text style</source>
+        <translation>编辑踏板线文本样式</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TextLinePage.qml" line="142"/>
+        <source>Edit text line text style</source>
+        <translation>编辑文本线条文本样式</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StaffTextPage.qml" line="95"/>
+        <source>Edit staff text style</source>
+        <translation>编辑谱表文本样式</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StaffTextPage.qml" line="192"/>
+        <source>Edit system text style</source>
+        <translation>编辑谱行组文本样式</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StaffTextPage.qml" line="227"/>
+        <source>Edit instrument change text style</source>
+        <translation>编辑乐器更换文本样式</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StaffTextPage.qml" line="285"/>
+        <source>Edit harp pedal diagram text style</source>
+        <translation>编辑竖琴踏板图文本样式</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StaffTextPage.qml" line="290"/>
+        <source>Edit harp pedal text diagram style</source>
+        <translation>编辑竖琴踏板文字图样式</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RehearsalMarksPage.qml" line="119"/>
+        <source>Edit rehearsal mark text style</source>
+        <translation>编辑排练号文本样式</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TempoTextPage.qml" line="128"/>
+        <source>Edit tempo text style</source>
+        <translation>编辑速度文本样式</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TempoTextPage.qml" line="224"/>
+        <source>Edit gradual tempo change text style</source>
+        <translation>编辑速度渐变线文本样式</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TablaturePage.qml" line="72"/>
+        <source>Edit tablature fret number text style</source>
+        <translation>编辑指法谱品格号文本样式</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TablaturePage.qml" line="343"/>
+        <source>Edit string tunings text style</source>
+        <translation>编辑定弦文本样式</translation>
     </message>
 </context>
 <context>

@@ -54,7 +54,7 @@ Row {
             ],
             [
                 { title: qsTrc("notation/engravingoptions", "Top"), value: "top" },
-                { title: qsTrc("notation/engravingoptions", "Middle"), value: "center" },
+                { title: qsTrc("notation/engravingoptions", "Middle", "vertical alignment"), value: "center" },
                 { title: qsTrc("notation/engravingoptions", "Bottom"), value: "bottom" },
                 { title: qsTrc("notation/engravingoptions", "Baseline"), value: "baseline" }
             ]

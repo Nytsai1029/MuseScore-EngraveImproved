@@ -48,6 +48,7 @@ EoPage {
 
         EoNumber {
             sid: "lineAngledHookWidthRatio"
+            music: "e'4 \\startTextLine \"sul pont.\" \\hooks none 45 f'4 g'4 a'4 | g'4 f'4 \\stopTextLine e'2"
             title: qsTrc("notation/engravingoptions", "Width of an angled hook")
             hint: qsTrc("notation/engravingoptions",
                         "As a multiple of the hook’s height: 1 gives a true 45° hook, smaller values a steeper one.")

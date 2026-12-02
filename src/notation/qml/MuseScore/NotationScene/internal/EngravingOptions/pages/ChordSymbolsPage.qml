@@ -90,6 +90,7 @@ EoPage {
             hint: qsTrc("notation/engravingoptions",
                         "How note names are written. Standard: B♭ and B. German: B♭ and H. Full German: B and H, " +
                         "with Fis, Es and the like. Solfeggio: Do Re Mi. French: Do Ré Mi.")
+            presentation: "dropdown"
             choices: [
                 { value: 0, title: qsTrc("notation/engravingoptions", "Standard") },
                 { value: 1, title: qsTrc("notation/engravingoptions", "German") },
@@ -109,6 +110,7 @@ EoPage {
 
         EoToggle {
             sid: "lowerCaseMinorChords"
+            musicStyle: ({ automaticCapitalization: true })
             title: qsTrc("notation/engravingoptions", "Lowercase minor chords")
             hint: qsTrc("notation/engravingoptions",
                         "The root of minor, diminished and half-diminished chords is written in lower case (c for C " +
@@ -118,6 +120,7 @@ EoPage {
 
         EoToggle {
             sid: "lowerCaseBassNotes"
+            musicStyle: ({ automaticCapitalization: true })
             title: qsTrc("notation/editstyle/chordsymbols", "Lowercase bass notes")
             hint: qsTrc("notation/engravingoptions",
                         "The bass note after the slash is written in lower case (C/e). Only with ‘Automatically " +
@@ -127,7 +130,7 @@ EoPage {
 
         EoToggle {
             sid: "allCapsNoteNames"
-            musicStyle: ({ chordSymbolSpelling: 3 })
+            musicStyle: ({ automaticCapitalization: true, chordSymbolSpelling: 3 })
             title: qsTrc("notation/editstyle/chordsymbols", "All caps note names")
             hint: qsTrc("notation/engravingoptions",
                         "Note names of more than one letter are written entirely in capitals (DO, FIS instead of Do, " +
@@ -236,6 +239,7 @@ EoPage {
 
         EoChoice {
             sid: "chordBassNoteStagger"
+            musicStyle: ({ chordStyle: 0 })
             title: qsTrc("notation/engravingoptions", "Bass note of slash chords")
             hint: qsTrc("notation/engravingoptions",
                         "Whether the bass note after the slash stays on the line of the chord symbol (A7/G) or is " +
@@ -340,15 +344,18 @@ EoPage {
         EoToggle {
             sid: "chordAlignmentExcludeModifiers"
             music: "c''2 \\chordSymbol \"C7sus4\" g'2 \\chordSymbol \"G\""
+            musicStyle: ({ chordSymPosition: 2 })
             title: qsTrc("notation/editstyle/chordsymbols", "Exclude modifiers from horizontal alignment")
             hint: qsTrc("notation/engravingoptions",
                         "Only the part of the chord symbol before its first modifier is centred or right-aligned; " +
                         "the modifiers hang out to the right.")
+            enabled: page.value("chordSymPosition") !== 0 || page.value("chordAlignmentToFretboard") !== 0
         }
 
         EoNumber {
             sid: "minHarmonyDistance"
             music: "e'''4 \\chordSymbol \"C7\" c'''4 a''4 c'''4"
+            musicStyle: ({ harmonyPlacement: 0 })
             title: qsTrc("notation/engravingoptions", "Minimum distance from notes and signs")
             hint: qsTrc("notation/engravingoptions",
                         "Least vertical gap between a chord symbol and the notes or other signs which lie between it " +
@@ -416,15 +423,20 @@ EoPage {
             hint: qsTrc("notation/engravingoptions",
                         "The same offset for chord symbols which use the text style ‘Chord symbol (alternate)’.")
         }
+
+        EoLink {
+            title: qsTrc("notation/engravingoptions", "Edit alternate chord symbol text style")
+            target: "chord-symbols-alternate"
+        }
     }
 
     EoSection {
         title: qsTrc("notation/engravingoptions", "Playback")
-        music: "c''2 \\chordSymbol \"C7\" g'2 \\chordSymbol \"G7\""
         hint: qsTrc("notation/engravingoptions", "How chord symbols sound in playback; nothing changes on the page.")
 
         EoChoice {
             sid: "harmonyVoiceLiteral"
+            playbackOnly: true
             title: qsTrc("notation", "Interpretation:")
             hint: qsTrc("notation/engravingoptions",
                         "‘Literal’ plays exactly the notes the chord symbol names; ‘Jazz’ voices it as a jazz player " +
@@ -437,6 +449,8 @@ EoPage {
 
         EoChoice {
             sid: "harmonyVoicing"
+            playbackOnly: true
+            presentation: "dropdown"
             title: qsTrc("notation", "Voicing:")
             hint: qsTrc("notation/engravingoptions", "How the notes of the chord are spread when it is played.")
             choices: [
@@ -452,6 +466,8 @@ EoPage {
 
         EoChoice {
             sid: "harmonyDuration"
+            playbackOnly: true
+            presentation: "list"
             title: qsTrc("notation", "Duration:")
             hint: qsTrc("notation/engravingoptions", "How long the chord sounds when it is played.")
             choices: [
@@ -498,6 +514,7 @@ EoPage {
 
         EoOffset {
             sid: "romanNumeralPosBelow"
+            musicStyle: ({ romanNumeralPlacement: 1 })
             title: qsTrc("notation/engravingoptions", "Roman numerals: offset below the staff")
             hint: qsTrc("notation/engravingoptions",
                         "Horizontal shift and depth of a Roman numeral placed below, measured from the bottom staff " +
@@ -526,6 +543,16 @@ EoPage {
                         "Horizontal shift and depth of a Nashville number placed below, measured from the bottom " +
                         "staff line (positive is down); notes and signs in the way still push it further out. The " +
                         "offset above the staff is the ‘Offset’ of the text style ‘Nashville number’.")
+        }
+
+        EoLink {
+            title: qsTrc("notation/engravingoptions", "Edit Roman numeral text style")
+            target: "roman-numeral-analysis"
+        }
+
+        EoLink {
+            title: qsTrc("notation/engravingoptions", "Edit Nashville number text style")
+            target: "nashville-number"
         }
     }
 }
