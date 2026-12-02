@@ -41,7 +41,9 @@ EoPage {
             music: "fis'4"
             title: qsTrc("EditStyleBase", "Accidental to note distance:")
             hint: qsTrc("notation/engravingoptions", "Gap between an accidental and the notehead to its right.")
+            min: -10
             step: 0.01
+            decimals: 3
         }
 
         EoNumber {
@@ -50,7 +52,9 @@ EoPage {
             title: qsTrc("EditStyleBase", "Accidental to accidental distance:")
             hint: qsTrc("notation/engravingoptions",
                         "Horizontal gap between accidentals which stand in neighbouring columns of a chord.")
+            min: -10
             step: 0.01
+            decimals: 3
         }
 
         EoNumber {
@@ -67,6 +71,7 @@ EoPage {
         EoNumber {
             sid: "accidentalSharpVerticalClearance"
             music: "<fis' eis''>4"
+            musicStyle: ({ musicalSymbolFont: "Bravura" })
             title: qsTrc("notation/engravingoptions", "Vertical clearance between sharps")
             hint: qsTrc("notation/engravingoptions",
                         "The same for two sharps, which may sit closer above one another than other accidentals.")
@@ -131,11 +136,13 @@ EoPage {
             min: -0.5
             max: 0.5
             step: 0.01
+            enabled: Boolean(page.value("accidentalFlushToLedgerLine"))
         }
 
         EoNumber {
             sid: "accidentalLedgerLinePadding"
             music: "fis'''4"
+            musicStyle: ({ accidentalFlushToLedgerLine: false })
             title: qsTrc("notation/engravingoptions", "Smallest gap from a sharp or natural to a ledger line")
             hint: qsTrc("notation/engravingoptions",
                         "A sharp or natural never comes closer than this to the end of a ledger line which passes " +
@@ -145,6 +152,7 @@ EoPage {
             min: -0.5
             max: 1
             step: 0.01
+            enabled: !Boolean(page.value("accidentalFlushToLedgerLine"))
         }
 
         EoNumber {
@@ -217,7 +225,7 @@ EoPage {
 
         EoNumber {
             sid: "accidentalSmallGroupLimit"
-            music: "<cis' eis' gis' bis'>4"
+            music: "<eis' gis' dis'' fis''>4"
             title: qsTrc("notation/engravingoptions", "Largest stack placed in zigzag order")
             hint: qsTrc("notation/engravingoptions",
                         "Stacks of up to this many accidentals are placed in the classical order: top, bottom, " +
@@ -230,7 +238,7 @@ EoPage {
 
         EoNumber {
             sid: "accidentalLargeGroupLimit"
-            music: "<cis' eis' gis' bis' dis'' fis'' ais''>4"
+            music: "<bis eis' gis' bis' dis'' fis'' ais''>4"
             title: qsTrc("notation/engravingoptions", "Largest stack before the compact order")
             hint: qsTrc("notation/engravingoptions",
                         "Stacks of more accidentals than this are packed compactly, each column taking as many " +
@@ -242,7 +250,8 @@ EoPage {
 
         EoNumber {
             sid: "accidentalDisplacementSplitThreshold"
-            music: "<< { <cis'' eis''>4 r r r } \\\\ { <dis'' fis''>4 r r r } >>"
+            music: "<dis'' fis'' ais'' cis'''>4"
+            musicStyle: ({ ledgerLineLength: 0.65 })
             title: qsTrc("notation/engravingoptions", "Difference in position which splits a stack")
             hint: qsTrc("notation/engravingoptions",
                         "When some accidentals of a chord can come closer to the notes than the others by more than " +
@@ -253,7 +262,12 @@ EoPage {
 
         EoNumber {
             sid: "accidentalColumnAlignThreshold"
-            music: "<ees' des'' ees''>4"
+            music: "<fis' cis'''>4"
+            musicStyle: ({
+                ledgerLineLength: 0.85,
+                accidentalStackSplitInterval: 8,
+                accidentalDisplacementSplitThreshold: 2.0
+            })
             title: qsTrc("notation/engravingoptions", "Tolerance for aligning a column")
             hint: qsTrc("notation/engravingoptions",
                         "Accidentals of the same kind which stand in the same column are set exactly above one " +
@@ -264,13 +278,15 @@ EoPage {
 
         EoNumber {
             sid: "accidentalOffsetOctaveAlignMaxDistance"
-            music: "<fis' ais' fis''>4"
+            music: "\\stemDown <cis' d' e'! cis''>4"
+            musicStyle: ({ alignOffsetOctaveAccidentals: true })
             title: qsTrc("notation/engravingoptions", "Largest difference for aligning offset octaves")
             hint: qsTrc("notation/engravingoptions",
                         "With ‘Align accidentals on offset octaves’ on, two accidentals an octave apart are lined up " +
                         "only when their horizontal positions differ by less than this.")
             max: 6
             step: 0.1
+            enabled: Boolean(page.value("alignOffsetOctaveAccidentals"))
         }
     }
 
@@ -291,6 +307,7 @@ EoPage {
         EoNumber {
             sid: "accidentalFlatKerningOfFourth"
             music: "<ees' aes'>4"
+            musicStyle: ({ accidentalKernFourths: true })
             title: qsTrc("notation/engravingoptions", "Gap of a flat tucked under a flat")
             hint: qsTrc("notation/engravingoptions",
                         "Horizontal gap between the lower flat and the flat a fourth above it; a negative value " +
@@ -298,11 +315,13 @@ EoPage {
             min: -1
             max: 1
             step: 0.01
+            enabled: Boolean(page.value("accidentalKernFourths"))
         }
 
         EoNumber {
             sid: "accidentalNaturalKerningOfFourth"
             music: "<ees' a'!>4"
+            musicStyle: ({ accidentalKernFourths: true })
             title: qsTrc("notation/engravingoptions", "Gap of a flat tucked under a natural")
             hint: qsTrc("notation/engravingoptions",
                         "Horizontal gap between the flat and the natural a fourth above it; a negative value makes " +
@@ -310,11 +329,13 @@ EoPage {
             min: -1
             max: 1
             step: 0.01
+            enabled: Boolean(page.value("accidentalKernFourths"))
         }
 
         EoToggle {
             sid: "accidentalNaturalSixthsShareColumn"
             music: "<e'! c''!>4"
+            musicStyle: ({ accidentalVerticalClearance: 0.5 })
             title: qsTrc("notation/engravingoptions", "Naturals a sixth apart share a column")
             hint: qsTrc("notation/engravingoptions",
                         "Two naturals a sixth apart stand in the same column and interlock, although their outlines " +
@@ -357,6 +378,7 @@ EoPage {
         EoNumber {
             sid: "bracketedAccidentalPadding"
             music: "cis''?4 bes'?4"
+            musicStyle: ({ bracketedAccidentalUseSmuflSym: false })
             title: qsTrc("notation/editstyle/accidentals", "Padding inside parentheses:")
             hint: qsTrc("notation/engravingoptions",
                         "Gap between an accidental and each of its parentheses, square brackets or braces. No effect " +

@@ -44870,7 +44870,7 @@ The score will be saved as:
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="37"/>
         <source>Strokes</source>
-        <translation>符干斜线</translation>
+        <translation>震音线</translation>
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="42"/>
@@ -45028,7 +45028,7 @@ The score will be saved as:
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="583"/>
         <source>Stems of beamed notes</source>
-        <translation>连杠音符的符干</translation>
+        <translation>符杠音符的符干</translation>
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="587"/>
@@ -47549,7 +47549,7 @@ The score will be saved as:
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="85"/>
         <source>Draw inner stems to nearest beam (“French” style)</source>
-        <translation>符干只连到外侧符杠（法式）</translation>
+        <translation>内侧符干只连到最近的符杠（法式）</translation>
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="37"/>
@@ -54223,6 +54223,50 @@ The score will be saved as:
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoVariablesTable.qml" line="122"/>
         <source>&lt;b&gt;Metadata tags and current values&lt;/b&gt; (configured in &lt;b&gt;File &gt; Project properties…&lt;/b&gt;)</source>
         <translation>&lt;b&gt;元数据标签及当前值&lt;/b&gt;（在&lt;b&gt;文件 &gt; 项目属性…&lt;/b&gt;中配置）</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="192"/>
+        <source>Maximum slant (sp)</source>
+        <translation>最大斜率（谱间）</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="420"/>
+        <source>Slant by interval (sp)</source>
+        <translation>按音程设定斜率（谱间）</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="251"/>
+        <source>Number</source>
+        <comment>multimeasure rest number</comment>
+        <translation>数字</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="421"/>
+        <source>Added to the shortest stem of a note with four or more beams whose notehead lies inside the staff (rounded to quarter spaces).</source>
+        <translation>叠加到符头位于谱表内且带有四条及以上符杠的音符的最短符干长度上（按四分之一谱间取整）。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="443"/>
+        <source>Straight</source>
+        <comment>flag style</comment>
+        <translation>直符尾</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="477"/>
+        <source>A flag taller than this counts as this tall when the stem is made long enough for it, so that music fonts with very long flags do not give overlong stems (most visible on short flagged notes with tremolo strokes).</source>
+        <translation>高于此值的符尾在为符尾加长符干时按此高度计，避免符尾很长的乐谱字体产生过长的符干（在带震音线的短时值符尾音符上最明显）。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="117"/>
+        <source>Edit tuplet text style</source>
+        <translation>编辑连音文本样式</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="123"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="135"/>
+        <source>Bracket</source>
+        <comment>tuplet bracket</comment>
+        <translation>连音括号</translation>
     </message>
 </context>
 <context>

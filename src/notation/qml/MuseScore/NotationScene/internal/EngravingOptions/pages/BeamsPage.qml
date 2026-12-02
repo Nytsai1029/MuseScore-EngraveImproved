@@ -39,6 +39,7 @@ EoPage {
 
         EoChoice {
             sid: "useWideBeams"
+            music: "c'64[ e'64 g'64 e'64]"
             title: qsTrc("notation", "Beam distance")
             hint: qsTrc("notation/engravingoptions",
                         "Distance from one beam to the next in a group with several beams, measured between the same " +
@@ -77,7 +78,7 @@ EoPage {
 
         EoChoice {
             sid: "frenchStyleBeams"
-            music: "c'32[ e'32 g'32 b'32 g'32 e'32]"
+            music: "c'64[ e'64 g'64 e'64]"
             title: qsTrc("notation", "Beam style")
             presentation: "tiles"
             choices: [
@@ -113,36 +114,43 @@ EoPage {
 
         EoToggle {
             sid: "useDefaultBeamSlantRules"
+            musicStyle: ({ beamNoSlope: false })
             title: qsTrc("notation", "Apply default beam slant rules")
             hint: qsTrc("notation/engravingoptions",
                         "On: the slant follows the built-in rules of ‘Slant: default rules’, which also keep the " +
                         "beam clear of the staff lines. Off: the slant is taken from the tables of ‘Slant: custom " +
                         "rules’.")
+            enabled: !Boolean(page.value("beamNoSlope"))
         }
 
         EoToggle {
             sid: "beamFlattenConcave"
             music: "\\stemUp d'8[ a'8 f'8]"
+            musicStyle: ({ beamNoSlope: false })
             title: qsTrc("notation/engravingoptions", "Flatten concave beam groups")
             hint: qsTrc("notation/engravingoptions",
                         "A group in which a note between the ends lies nearer the beam than both end notes gets a " +
                         "horizontal beam; when off, such a beam slants by its end notes.")
+            enabled: !Boolean(page.value("beamNoSlope"))
         }
 
         EoToggle {
             sid: "beamTwoPitchSlantRule"
             music: "\\stemUp g'8[ e'8 e'8 e'8] e'8[ g'8 g'8 g'8] e'8[ g'8 e'8 g'8]"
+            musicStyle: ({ beamNoSlope: false })
             title: qsTrc("notation/engravingoptions", "Groups on two pitches follow their own slant rule")
             hint: qsTrc("notation/engravingoptions",
                         "Groups of three or more notes which use only two pitches: if a single note at one end " +
                         "differs from all the others, the beam slants when that note is the one nearer the beam and " +
                         "stays horizontal when it is the farther one; two pitches in equal numbers slant the beam. " +
                         "When off, such groups follow the general rules.")
+            enabled: !Boolean(page.value("beamNoSlope"))
         }
 
         EoNumber {
             sid: "beamCrossStaffLevelNotesSlant"
-            music: "\\\staves 2 \\\beamMove -1 c''8[ \\\crossStaff down e'8 f'8 a''8]"
+            music: "\\staves 2 \\beamMove -1 c''8[ \\crossStaff down e'8 f'8 a''8]"
+            musicStyle: ({ beamNoSlope: false })
             title: qsTrc("notation/engravingoptions", "Slant of a cross-staff beam over level notes")
             hint: qsTrc("notation/engravingoptions",
                         "For a cross-staff beam which lies above or below both staves: when the notes on the staff " +
@@ -152,6 +160,8 @@ EoPage {
             step: 0.25
             decimals: 2
             unitScale: 0.25
+            unit: qsTrc("global", "sp")
+            enabled: !Boolean(page.value("beamNoSlope"))
         }
     }
 
@@ -161,6 +171,7 @@ EoPage {
                     "Used while ‘Apply default beam slant rules’ is on. A slant is the difference in height between " +
                     "the two ends of the beam.")
         music: "\\stemDown c'''32[ a''']"
+        musicStyle: ({ beamNoSlope: false, useDefaultBeamSlantRules: true })
 
         EoGrid {
             title: qsTrc("notation/engravingoptions", "Maximum slant by interval and by beam length")
@@ -180,7 +191,7 @@ EoPage {
                 qsTrc("notation/engravingoptions", "Octave and more")
             ]
             columnTitles: [
-                qsTrc("notation/engravingoptions", "Maximum slant (quarter spaces)"),
+                qsTrc("notation/engravingoptions", "Maximum slant (sp)"),
                 qsTrc("notation/engravingoptions", "Also the most for beams shorter than")
             ]
 
@@ -191,6 +202,8 @@ EoPage {
                 step: 0.25
                 decimals: 2
                 unitScale: 0.25
+                unit: qsTrc("global", "sp")
+                enabled: !Boolean(page.value("beamNoSlope")) && Boolean(page.value("useDefaultBeamSlantRules"))
             }
 
             EoNumber {
@@ -198,6 +211,7 @@ EoPage {
                 music: "\\stemDown c'16[ d' e']"
                 max: 40
                 step: 0.5
+                enabled: !Boolean(page.value("beamNoSlope")) && Boolean(page.value("useDefaultBeamSlantRules"))
             }
 
             EoNumber {
@@ -207,6 +221,8 @@ EoPage {
                 step: 0.25
                 decimals: 2
                 unitScale: 0.25
+                unit: qsTrc("global", "sp")
+                enabled: !Boolean(page.value("beamNoSlope")) && Boolean(page.value("useDefaultBeamSlantRules"))
             }
 
             EoNumber {
@@ -215,6 +231,7 @@ EoPage {
                 musicStyle: ({ measureSpacing: 2.05 })
                 max: 40
                 step: 0.5
+                enabled: !Boolean(page.value("beamNoSlope")) && Boolean(page.value("useDefaultBeamSlantRules"))
             }
 
             EoNumber {
@@ -224,6 +241,8 @@ EoPage {
                 step: 0.25
                 decimals: 2
                 unitScale: 0.25
+                unit: qsTrc("global", "sp")
+                enabled: !Boolean(page.value("beamNoSlope")) && Boolean(page.value("useDefaultBeamSlantRules"))
             }
 
             EoNumber {
@@ -232,6 +251,7 @@ EoPage {
                 musicStyle: ({ measureSpacing: 1.35 })
                 max: 40
                 step: 0.5
+                enabled: !Boolean(page.value("beamNoSlope")) && Boolean(page.value("useDefaultBeamSlantRules"))
             }
 
             EoNumber {
@@ -241,6 +261,8 @@ EoPage {
                 step: 0.25
                 decimals: 2
                 unitScale: 0.25
+                unit: qsTrc("global", "sp")
+                enabled: !Boolean(page.value("beamNoSlope")) && Boolean(page.value("useDefaultBeamSlantRules"))
             }
 
             EoNumber {
@@ -249,6 +271,7 @@ EoPage {
                 musicStyle: ({ measureSpacing: 1.36 })
                 max: 40
                 step: 0.5
+                enabled: !Boolean(page.value("beamNoSlope")) && Boolean(page.value("useDefaultBeamSlantRules"))
             }
 
             EoNumber {
@@ -258,6 +281,8 @@ EoPage {
                 step: 0.25
                 decimals: 2
                 unitScale: 0.25
+                unit: qsTrc("global", "sp")
+                enabled: !Boolean(page.value("beamNoSlope")) && Boolean(page.value("useDefaultBeamSlantRules"))
             }
 
             EoNumber {
@@ -266,6 +291,7 @@ EoPage {
                 musicStyle: ({ measureSpacing: 1.37 })
                 max: 40
                 step: 0.5
+                enabled: !Boolean(page.value("beamNoSlope")) && Boolean(page.value("useDefaultBeamSlantRules"))
             }
 
             EoNumber {
@@ -275,6 +301,8 @@ EoPage {
                 step: 0.25
                 decimals: 2
                 unitScale: 0.25
+                unit: qsTrc("global", "sp")
+                enabled: !Boolean(page.value("beamNoSlope")) && Boolean(page.value("useDefaultBeamSlantRules"))
             }
 
             EoNumber {
@@ -283,6 +311,7 @@ EoPage {
                 musicStyle: ({ measureSpacing: 1.21 })
                 max: 40
                 step: 0.5
+                enabled: !Boolean(page.value("beamNoSlope")) && Boolean(page.value("useDefaultBeamSlantRules"))
             }
 
             EoNumber {
@@ -293,6 +322,8 @@ EoPage {
                 step: 0.25
                 decimals: 2
                 unitScale: 0.25
+                unit: qsTrc("global", "sp")
+                enabled: !Boolean(page.value("beamNoSlope")) && Boolean(page.value("useDefaultBeamSlantRules"))
             }
 
             EoGap {
@@ -310,6 +341,8 @@ EoPage {
             step: 0.25
             decimals: 2
             unitScale: 0.25
+            unit: qsTrc("global", "sp")
+            enabled: !Boolean(page.value("beamNoSlope")) && Boolean(page.value("useDefaultBeamSlantRules"))
         }
 
         EoNumber {
@@ -324,6 +357,8 @@ EoPage {
             step: 0.25
             decimals: 2
             unitScale: 0.25
+            unit: qsTrc("global", "sp")
+            enabled: !Boolean(page.value("beamNoSlope")) && Boolean(page.value("useDefaultBeamSlantRules"))
         }
 
         EoNumber {
@@ -337,11 +372,14 @@ EoPage {
             step: 0.25
             decimals: 2
             unitScale: 0.25
+            unit: qsTrc("global", "sp")
+            enabled: !Boolean(page.value("beamNoSlope")) && Boolean(page.value("useDefaultBeamSlantRules"))
         }
 
         EoNumber {
             sid: "beamEighthSpaceSlant"
             music: "\\stemDown c'''32[ a''']"
+            musicStyle: ({ useWideBeams: false })
             title: qsTrc("notation/engravingoptions", "Slight slant of level three-beam groups")
             hint: qsTrc("notation/engravingoptions",
                         "A group with three beams which the staff lines force to lie level although its end notes " +
@@ -350,11 +388,14 @@ EoPage {
             max: 0.5
             step: 0.0125
             decimals: 4
+            enabled: !Boolean(page.value("beamNoSlope")) && Boolean(page.value("useDefaultBeamSlantRules"))
+                     && !Boolean(page.value("useWideBeams"))
         }
 
         EoNumber {
             sid: "beamEighthSpaceSlantExtraDistance"
             music: "\\stemDown c'''32[ a''']"
+            musicStyle: ({ useWideBeams: false })
             title: qsTrc("notation/engravingoptions", "Extra beam distance in such a group")
             hint: qsTrc("notation/engravingoptions",
                         "Added to the distance between the three beams of a group which gets the slight slant above, " +
@@ -362,6 +403,8 @@ EoPage {
             max: 0.25
             step: 0.0125
             decimals: 4
+            enabled: !Boolean(page.value("beamNoSlope")) && Boolean(page.value("useDefaultBeamSlantRules"))
+                     && !Boolean(page.value("useWideBeams"))
         }
     }
 
@@ -370,7 +413,7 @@ EoPage {
         hint: qsTrc("notation/engravingoptions",
                     "Used while ‘Apply default beam slant rules’ is off. A slant is the difference in height between " +
                     "the two ends of the beam.")
-        musicStyle: ({ useDefaultBeamSlantRules: false })
+        musicStyle: ({ beamNoSlope: false, useDefaultBeamSlantRules: false })
 
         EoToggle {
             sid: "beamCustomPositioningRules"
@@ -382,10 +425,11 @@ EoPage {
                         "normal (see the last four values of this section). Off: the beam keeps the slant of the " +
                         "table and is only moved away from the notes until its ends touch a staff line and its stems " +
                         "are long enough.")
+            enabled: !Boolean(page.value("beamNoSlope")) && !Boolean(page.value("useDefaultBeamSlantRules"))
         }
 
         EoGrid {
-            title: qsTrc("notation/engravingoptions", "Slant by interval (quarter spaces)")
+            title: qsTrc("notation/engravingoptions", "Slant by interval (sp)")
             hint: qsTrc("notation/engravingoptions",
                         "The slant a beam takes for the interval between its first and last notes; beams of only two " +
                         "notes have a column of their own. A group whose inner notes call for a horizontal beam " +
@@ -415,6 +459,8 @@ EoPage {
                 step: 0.25
                 decimals: 2
                 unitScale: 0.25
+                unit: qsTrc("global", "sp")
+                enabled: !Boolean(page.value("beamNoSlope")) && !Boolean(page.value("useDefaultBeamSlantRules"))
             }
 
             EoNumber {
@@ -424,6 +470,8 @@ EoPage {
                 step: 0.25
                 decimals: 2
                 unitScale: 0.25
+                unit: qsTrc("global", "sp")
+                enabled: !Boolean(page.value("beamNoSlope")) && !Boolean(page.value("useDefaultBeamSlantRules"))
             }
 
             EoNumber {
@@ -433,6 +481,8 @@ EoPage {
                 step: 0.25
                 decimals: 2
                 unitScale: 0.25
+                unit: qsTrc("global", "sp")
+                enabled: !Boolean(page.value("beamNoSlope")) && !Boolean(page.value("useDefaultBeamSlantRules"))
             }
 
             EoNumber {
@@ -442,6 +492,8 @@ EoPage {
                 step: 0.25
                 decimals: 2
                 unitScale: 0.25
+                unit: qsTrc("global", "sp")
+                enabled: !Boolean(page.value("beamNoSlope")) && !Boolean(page.value("useDefaultBeamSlantRules"))
             }
 
             EoNumber {
@@ -451,6 +503,8 @@ EoPage {
                 step: 0.25
                 decimals: 2
                 unitScale: 0.25
+                unit: qsTrc("global", "sp")
+                enabled: !Boolean(page.value("beamNoSlope")) && !Boolean(page.value("useDefaultBeamSlantRules"))
             }
 
             EoNumber {
@@ -461,6 +515,8 @@ EoPage {
                 step: 0.25
                 decimals: 2
                 unitScale: 0.25
+                unit: qsTrc("global", "sp")
+                enabled: !Boolean(page.value("beamNoSlope")) && !Boolean(page.value("useDefaultBeamSlantRules"))
             }
 
             EoNumber {
@@ -470,6 +526,8 @@ EoPage {
                 step: 0.25
                 decimals: 2
                 unitScale: 0.25
+                unit: qsTrc("global", "sp")
+                enabled: !Boolean(page.value("beamNoSlope")) && !Boolean(page.value("useDefaultBeamSlantRules"))
             }
 
             EoNumber {
@@ -480,6 +538,8 @@ EoPage {
                 step: 0.25
                 decimals: 2
                 unitScale: 0.25
+                unit: qsTrc("global", "sp")
+                enabled: !Boolean(page.value("beamNoSlope")) && !Boolean(page.value("useDefaultBeamSlantRules"))
             }
 
             EoNumber {
@@ -489,6 +549,8 @@ EoPage {
                 step: 0.25
                 decimals: 2
                 unitScale: 0.25
+                unit: qsTrc("global", "sp")
+                enabled: !Boolean(page.value("beamNoSlope")) && !Boolean(page.value("useDefaultBeamSlantRules"))
             }
 
             EoNumber {
@@ -499,6 +561,8 @@ EoPage {
                 step: 0.25
                 decimals: 2
                 unitScale: 0.25
+                unit: qsTrc("global", "sp")
+                enabled: !Boolean(page.value("beamNoSlope")) && !Boolean(page.value("useDefaultBeamSlantRules"))
             }
 
             EoNumber {
@@ -508,6 +572,8 @@ EoPage {
                 step: 0.25
                 decimals: 2
                 unitScale: 0.25
+                unit: qsTrc("global", "sp")
+                enabled: !Boolean(page.value("beamNoSlope")) && !Boolean(page.value("useDefaultBeamSlantRules"))
             }
 
             EoNumber {
@@ -517,6 +583,8 @@ EoPage {
                 step: 0.25
                 decimals: 2
                 unitScale: 0.25
+                unit: qsTrc("global", "sp")
+                enabled: !Boolean(page.value("beamNoSlope")) && !Boolean(page.value("useDefaultBeamSlantRules"))
             }
 
             EoNumber {
@@ -526,6 +594,8 @@ EoPage {
                 step: 0.25
                 decimals: 2
                 unitScale: 0.25
+                unit: qsTrc("global", "sp")
+                enabled: !Boolean(page.value("beamNoSlope")) && !Boolean(page.value("useDefaultBeamSlantRules"))
             }
 
             EoNumber {
@@ -535,6 +605,8 @@ EoPage {
                 step: 0.25
                 decimals: 2
                 unitScale: 0.25
+                unit: qsTrc("global", "sp")
+                enabled: !Boolean(page.value("beamNoSlope")) && !Boolean(page.value("useDefaultBeamSlantRules"))
             }
 
             EoNumber {
@@ -544,6 +616,8 @@ EoPage {
                 step: 0.25
                 decimals: 2
                 unitScale: 0.25
+                unit: qsTrc("global", "sp")
+                enabled: !Boolean(page.value("beamNoSlope")) && !Boolean(page.value("useDefaultBeamSlantRules"))
             }
 
             EoNumber {
@@ -553,6 +627,8 @@ EoPage {
                 step: 0.25
                 decimals: 2
                 unitScale: 0.25
+                unit: qsTrc("global", "sp")
+                enabled: !Boolean(page.value("beamNoSlope")) && !Boolean(page.value("useDefaultBeamSlantRules"))
             }
 
             EoNumber {
@@ -562,6 +638,8 @@ EoPage {
                 step: 0.25
                 decimals: 2
                 unitScale: 0.25
+                unit: qsTrc("global", "sp")
+                enabled: !Boolean(page.value("beamNoSlope")) && !Boolean(page.value("useDefaultBeamSlantRules"))
             }
 
             EoNumber {
@@ -571,6 +649,8 @@ EoPage {
                 step: 0.25
                 decimals: 2
                 unitScale: 0.25
+                unit: qsTrc("global", "sp")
+                enabled: !Boolean(page.value("beamNoSlope")) && !Boolean(page.value("useDefaultBeamSlantRules"))
             }
 
             EoNumber {
@@ -580,6 +660,8 @@ EoPage {
                 step: 0.25
                 decimals: 2
                 unitScale: 0.25
+                unit: qsTrc("global", "sp")
+                enabled: !Boolean(page.value("beamNoSlope")) && !Boolean(page.value("useDefaultBeamSlantRules"))
             }
 
             EoNumber {
@@ -589,15 +671,9 @@ EoPage {
                 step: 0.25
                 decimals: 2
                 unitScale: 0.25
+                unit: qsTrc("global", "sp")
+                enabled: !Boolean(page.value("beamNoSlope")) && !Boolean(page.value("useDefaultBeamSlantRules"))
             }
-        }
-
-        EoNote {
-            title: qsTrc("notation",
-                         "These options determine the ideal slant of the beam in terms of the vertical distance " +
-                         "between the tips of the stems of the first and last notes within the beam, based on the " +
-                         "interval between the first and last notes within the beam, provided the contour of the " +
-                         "other notes within the beam is such that the beam should be slanted.")
         }
 
         EoNumber {
@@ -612,12 +688,19 @@ EoPage {
             step: 0.25
             decimals: 2
             unitScale: 0.25
+            unit: qsTrc("global", "sp")
+            enabled: !Boolean(page.value("beamNoSlope")) && !Boolean(page.value("useDefaultBeamSlantRules"))
         }
 
         EoNumber {
             sid: "beamCustomEndStemMaxShortening"
-            music: "\\stemUp e'8[ g'8 b'8]"
-            musicStyle: ({ useDefaultBeamSlantRules: false })
+            music: "\\stemUp f'8[ e'32]"
+            musicStyle: ({
+                beamNoSlope: false,
+                useDefaultBeamSlantRules: false,
+                beamCustomPositioningRules: true,
+                beamCustomTwoNoteMaxSlantSecondInterval: 2
+            })
             title: qsTrc("notation/engravingoptions", "Largest stem shortening at beam ends")
             hint: qsTrc("notation/engravingoptions",
                         "The stems at the two ends of a beam may be this much shorter than their normal length, " +
@@ -627,12 +710,20 @@ EoPage {
             max: 2
             step: 0.125
             decimals: 3
+            enabled: !Boolean(page.value("beamNoSlope")) && !Boolean(page.value("useDefaultBeamSlantRules"))
+                     && Boolean(page.value("beamCustomPositioningRules"))
         }
 
         EoNumber {
             sid: "beamCustomLedgerGroupMaxShortening"
-            music: "\\stemDown a'''8[ c''''8 e''''8 g''''8]"
-            musicStyle: ({ useDefaultBeamSlantRules: false })
+            music: "\\stemDown a'''64[ c'''8]"
+            musicStyle: ({
+                beamNoSlope: false,
+                useDefaultBeamSlantRules: false,
+                beamCustomPositioningRules: true,
+                beamCustomLedgerGroupSlant: 0,
+                stemMinStaffOverlapFourBeams: 3.5
+            })
             title: qsTrc("notation/engravingoptions", "Largest stem shortening in ledger-line groups")
             hint: qsTrc("notation/engravingoptions",
                         "In a group whose notes all lie on ledger lines, a stem may be this much shorter than its " +
@@ -640,12 +731,14 @@ EoPage {
                         "Only with ‘Apply positioning rules for staff lines, ledger lines and stem length’ on.")
             max: 3
             step: 0.25
+            enabled: !Boolean(page.value("beamNoSlope")) && !Boolean(page.value("useDefaultBeamSlantRules"))
+                     && Boolean(page.value("beamCustomPositioningRules"))
         }
 
         EoNumber {
             sid: "beamCustomLedgerGroupSlant"
             music: "\\stemDown a'''8[ c''''8]"
-            musicStyle: ({ useDefaultBeamSlantRules: false })
+            musicStyle: ({ beamNoSlope: false, useDefaultBeamSlantRules: false, beamCustomPositioningRules: true })
             title: qsTrc("notation/engravingoptions", "Slant of ledger-line groups")
             hint: qsTrc("notation/engravingoptions",
                         "Slant of every beam whose notes all lie on ledger lines and are not level, whatever their " +
@@ -655,27 +748,34 @@ EoPage {
             step: 0.25
             decimals: 2
             unitScale: 0.25
+            unit: qsTrc("global", "sp")
+            enabled: !Boolean(page.value("beamNoSlope")) && !Boolean(page.value("useDefaultBeamSlantRules"))
+                     && Boolean(page.value("beamCustomPositioningRules"))
         }
 
         EoNumber {
             sid: "beamCustomLedgerGroupSnapShortening"
-            music: "\\stemUp f,8[ a,8]"
-            musicStyle: ({ useDefaultBeamSlantRules: false })
+            music: "\\stemUp c'8[ c'8]"
+            musicStyle: ({ beamNoSlope: false, useDefaultBeamSlantRules: false, beamCustomPositioningRules: true })
             title: qsTrc("notation/engravingoptions", "Stem shortening allowed to seat a ledger-line group")
             hint: qsTrc("notation/engravingoptions",
                         "In a ledger-line group the edge of the beam which faces the staff is set on a line; to get " +
                         "there the stem at the end nearer the notes may be shortened by at most this much, otherwise " +
                         "the beam moves the other way and the stem gets longer. Only with ‘Apply positioning rules " +
                         "for staff lines, ledger lines and stem length’ on.")
-            max: 1
+            max: 0.25
             step: 0.25
             decimals: 2
             unitScale: 0.25
+            unit: qsTrc("global", "sp")
+            enabled: !Boolean(page.value("beamNoSlope")) && !Boolean(page.value("useDefaultBeamSlantRules"))
+                     && Boolean(page.value("beamCustomPositioningRules"))
         }
     }
 
     EoSection {
         title: qsTrc("notation/engravingoptions", "Stems of beamed notes")
+        musicStyle: ({ beamNoSlope: false, useDefaultBeamSlantRules: true })
 
         EoGrid {
             title: qsTrc("notation/engravingoptions", "Shortest stem under a beam")
@@ -705,6 +805,8 @@ EoPage {
                 min: 1
                 max: 12
                 step: 0.25
+                enabled: Boolean(page.value("useDefaultBeamSlantRules"))
+                         || !Boolean(page.value("beamCustomPositioningRules"))
             }
 
             EoNumber {
@@ -713,6 +815,8 @@ EoPage {
                 min: 1
                 max: 12
                 step: 0.25
+                enabled: Boolean(page.value("useDefaultBeamSlantRules"))
+                         || !Boolean(page.value("beamCustomPositioningRules"))
             }
 
             EoNumber {
@@ -721,6 +825,8 @@ EoPage {
                 min: 1
                 max: 12
                 step: 0.25
+                enabled: Boolean(page.value("useDefaultBeamSlantRules"))
+                         || !Boolean(page.value("beamCustomPositioningRules"))
             }
 
             EoNumber {
@@ -729,6 +835,8 @@ EoPage {
                 min: 1
                 max: 12
                 step: 0.25
+                enabled: Boolean(page.value("useDefaultBeamSlantRules"))
+                         || !Boolean(page.value("beamCustomPositioningRules"))
             }
 
             EoNumber {
@@ -737,6 +845,8 @@ EoPage {
                 min: 1
                 max: 12
                 step: 0.25
+                enabled: Boolean(page.value("useDefaultBeamSlantRules"))
+                         || !Boolean(page.value("beamCustomPositioningRules"))
             }
 
             EoNumber {
@@ -745,6 +855,8 @@ EoPage {
                 min: 1
                 max: 12
                 step: 0.25
+                enabled: Boolean(page.value("useDefaultBeamSlantRules"))
+                         || !Boolean(page.value("beamCustomPositioningRules"))
             }
 
             EoNumber {
@@ -753,6 +865,8 @@ EoPage {
                 min: 1
                 max: 12
                 step: 0.25
+                enabled: Boolean(page.value("useDefaultBeamSlantRules"))
+                         || !Boolean(page.value("beamCustomPositioningRules"))
             }
 
             EoNumber {
@@ -761,6 +875,8 @@ EoPage {
                 min: 1
                 max: 12
                 step: 0.25
+                enabled: Boolean(page.value("useDefaultBeamSlantRules"))
+                         || !Boolean(page.value("beamCustomPositioningRules"))
             }
         }
 
@@ -784,18 +900,39 @@ EoPage {
                 sid: "beamInnerStemShorteningSmallSlant"
                 music: "\\stemUp c'8[ e'8 f'8 f'8]"
                 max: 2
+                enabled: !Boolean(page.value("beamNoSlope"))
+                         && (Boolean(page.value("useDefaultBeamSlantRules"))
+                             || !Boolean(page.value("beamCustomPositioningRules")))
             }
 
             EoNumber {
                 sid: "beamInnerStemShorteningMediumSlant"
-                music: "\\stemUp c'8[ a'8 f'8 g'8]"
+                music: "\\stemUp c'8[ a'8 b'8 b'8]"
+                musicStyle: ({
+                    beamNoSlope: false,
+                    useDefaultBeamSlantRules: true,
+                    beamDefaultMaxSlantSeventhInterval: 6,
+                    measureSpacing: 1.5
+                })
                 max: 2
+                enabled: !Boolean(page.value("beamNoSlope"))
+                         && (Boolean(page.value("useDefaultBeamSlantRules"))
+                             || !Boolean(page.value("beamCustomPositioningRules")))
             }
 
             EoNumber {
                 sid: "beamInnerStemShorteningLargeSlant"
-                music: "\\stemUp c'16[ d'16 e'16 g'16 c''16 e''16]"
+                music: "\\stemUp c'8[ b'8 c''8 c''8]"
+                musicStyle: ({
+                    beamNoSlope: false,
+                    useDefaultBeamSlantRules: true,
+                    beamDefaultMaxSlantOctave: 8,
+                    measureSpacing: 1.8
+                })
                 max: 2
+                enabled: !Boolean(page.value("beamNoSlope"))
+                         && (Boolean(page.value("useDefaultBeamSlantRules"))
+                             || !Boolean(page.value("beamCustomPositioningRules")))
             }
         }
     }
