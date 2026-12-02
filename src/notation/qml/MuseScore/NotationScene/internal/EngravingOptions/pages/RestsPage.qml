@@ -73,7 +73,8 @@ EoPage {
 
         EoNumber {
             sid: "restChordMinClearanceWholeHalf"
-            music: "<< { r2 r2 } \\\\ { e''2 e''2 } >>"
+            music: "<< { r2 r2 } \\\\ { \\small b'2 r2 } >>"
+            musicStyle: ({ smallNoteMag: 0.6 })
             title: qsTrc("notation/engravingoptions", "Whole and half rests to notes of another voice")
             hint: qsTrc("notation/engravingoptions",
                         "The same gap for whole and half rests, which move away by whole staff spaces because they " +
@@ -93,7 +94,8 @@ EoPage {
 
         EoNumber {
             sid: "fullMeasureRestMinHorizontalClearance"
-            music: "<< { R1 } \\\\ { c'4 e'4 c'''4 e'4 } >>"
+            music: "<< { R1 } \\\\ { c'''4 c'4 c'4 c'4 } >>"
+            musicStyle: ({ spacingQuarterNoteSpace: 2.4 })
             title: qsTrc("notation/engravingoptions", "Full-measure rest: horizontal distance within which notes count")
             hint: qsTrc("notation/engravingoptions",
                         "Only notes of the other voices which are nearer to the rest than this, measured sideways, " +
@@ -159,12 +161,13 @@ EoPage {
         EoToggle {
             sid: "singleMeasureMMRestShowNumber"
             music: "R1 | c''1"
-            musicStyle: ({ createMultiMeasureRests: true, minEmptyMeasures: 1 })
+            musicStyle: ({ createMultiMeasureRests: true, minEmptyMeasures: 1, singleMeasureMMRestUseNormalRest: true })
             title: qsTrc("notation/engravingoptions", "Show number ‘1’")
             hint: qsTrc("notation/engravingoptions",
                         "Prints a 1 above the whole rest of a single empty measure. An H-bar always has its number.")
-            enabled: Boolean(page.value("createMultiMeasureRests"))
-                     && Boolean(page.value("singleMeasureMMRestUseNormalRest"))
+            enabled: Boolean(page.value("createMultiMeasureRests")) && page.value("minEmptyMeasures") === 1
+                     && (Boolean(page.value("singleMeasureMMRestUseNormalRest"))
+                         || Boolean(page.value("oldStyleMultiMeasureRests")))
         }
     }
 
@@ -205,29 +208,14 @@ EoPage {
 
         EoNumber {
             sid: "minMMRestWidth"
-            music: "R1 | R1 | R1 | R1 | c''4 d''4 e''4 f''4"
-            musicStyle: ({ createMultiMeasureRests: true, measureSpacing: 0.5 })
-            systemWidth: 16
+            music: "\\time 1/4 R4 | R4 | c''4"
+            musicStyle: ({ createMultiMeasureRests: true, spacingQuarterNoteSpace: 0.5, minMeasureWidth: 2.0 })
             title: qsTrc("EditStyleBase", "Minimum width:")
             hint: qsTrc("notation/engravingoptions",
                         "A measure with a multimeasure rest is never narrower than this, however tightly the system " +
                         "is spaced.")
             min: 2
             step: 1.0
-            enabled: Boolean(page.value("createMultiMeasureRests"))
-        }
-
-        EoNumber {
-            sid: "mmRestMaxWidthIncrease"
-            music: "R1 | R1 | R1 | R1 | R1 | R1 | R1 | R1 | R1 | R1 | R1 | R1"
-            musicStyle: ({ createMultiMeasureRests: true })
-            title: qsTrc("notation/engravingoptions", "Number of further measures which widen the rest")
-            hint: qsTrc("notation/engravingoptions",
-                        "Every measure beyond the ‘Longest rest at the basic width’ widens the rest by one beat (one " +
-                        "quarter note when the basic width is fixed); after this many it grows no more.")
-            max: 99
-            step: 1
-            decimals: 0
             enabled: Boolean(page.value("createMultiMeasureRests"))
         }
 
@@ -245,16 +233,30 @@ EoPage {
             decimals: 0
             enabled: Boolean(page.value("createMultiMeasureRests"))
         }
+
+        EoNumber {
+            sid: "mmRestMaxWidthIncrease"
+            music: "R1 | R1 | R1 | R1 | R1 | R1 | R1 | R1 | R1 | R1 | R1 | R1"
+            musicStyle: ({ createMultiMeasureRests: true })
+            title: qsTrc("notation/engravingoptions", "Number of further measures which widen the rest")
+            hint: qsTrc("notation/engravingoptions",
+                        "Every measure beyond the ‘Longest rest at the basic width’ widens the rest by one beat (one " +
+                        "quarter note when the basic width is fixed); after this many it grows no more.")
+            max: 99
+            step: 1
+            decimals: 0
+            enabled: Boolean(page.value("createMultiMeasureRests"))
+        }
     }
 
     EoSection {
-        title: qsTrc("notation/engravingoptions", "Number")
-        music: "R1 | R1 | R1 | R1 | c''1"
+        title: qsTrc("notation/engravingoptions", "Number", "multimeasure rest number")
+        music: "R1 | R1 | R1 | R1"
         musicStyle: ({ createMultiMeasureRests: true })
 
         EoNumber {
             sid: "mmRestNumberPos"
-            music: "R1 | R1 | R1 | R1 | c''1"
+            music: "R1 | R1 | R1 | R1"
             musicStyle: ({ createMultiMeasureRests: true })
             title: qsTrc("EditStyleBase", "Vertical position:")
             hint: qsTrc("notation/engravingoptions",
@@ -267,7 +269,7 @@ EoPage {
 
         EoNumber {
             sid: "mmRestNumberPosOneLineStaff"
-            music: "\\lines 1 R1 | R1 | R1 | R1 | f''1"
+            music: "\\lines 1 R1 | R1 | R1 | R1"
             musicStyle: ({ createMultiMeasureRests: true })
             title: qsTrc("notation/engravingoptions", "Lowest position on one-line staves")
             hint: qsTrc("notation/engravingoptions",
@@ -282,7 +284,7 @@ EoPage {
 
         EoToggle {
             sid: "mmRestNumberMaskHBar"
-            music: "R1 | R1 | R1 | R1 | c''1"
+            music: "R1 | R1 | R1 | R1"
             musicStyle: ({ createMultiMeasureRests: true, mmRestNumberPos: 2 })
             title: qsTrc("EditStyleBase", "Break H-bar if number overlaps")
             hint: qsTrc("notation/engravingoptions",
@@ -293,7 +295,7 @@ EoPage {
 
         EoNumber {
             sid: "mmRestNumberMaskHBarPadding"
-            music: "R1 | R1 | R1 | R1 | c''1"
+            music: "R1 | R1 | R1 | R1"
             musicStyle: ({ createMultiMeasureRests: true, mmRestNumberMaskHBar: true, mmRestNumberPos: 2 })
             title: qsTrc("notation/engravingoptions", "Space beside the number in a broken H-bar")
             hint: qsTrc("notation/engravingoptions",
@@ -307,7 +309,7 @@ EoPage {
 
         EoToggle {
             sid: "mmRestBetweenStaves"
-            music: "\\staves 2 R1 | R1 | R1 | c''1"
+            music: "\\staves 2 R1 | R1 | R1"
             musicStyle: ({ createMultiMeasureRests: true })
             title: qsTrc("EditStyleBase", "Center between staves on multi-staff instruments")
             hint: qsTrc("notation/engravingoptions",
@@ -320,12 +322,12 @@ EoPage {
     EoSection {
         title: qsTrc("notation/engravingoptions", "H-bar")
         hint: qsTrc("notation/engravingoptions", "The thick horizontal bar with a short vertical stroke at each end.")
-        music: "R1 | R1 | R1 | R1 | c''1"
+        music: "R1 | R1 | R1 | R1"
         musicStyle: ({ createMultiMeasureRests: true })
 
         EoNumber {
             sid: "mmRestHBarThickness"
-            music: "R1 | R1 | R1 | R1 | c''1"
+            music: "R1 | R1 | R1 | R1"
             musicStyle: ({ createMultiMeasureRests: true })
             title: qsTrc("notation/engravingoptions", "H-bar thickness")
             hint: qsTrc("notation/engravingoptions",
@@ -337,7 +339,7 @@ EoPage {
 
         EoNumber {
             sid: "mmRestHBarVStrokeThickness"
-            music: "R1 | R1 | R1 | R1 | c''1"
+            music: "R1 | R1 | R1 | R1"
             musicStyle: ({ createMultiMeasureRests: true })
             title: qsTrc("notation/engravingoptions", "End-stroke thickness")
             hint: qsTrc("notation/engravingoptions",
@@ -348,8 +350,8 @@ EoPage {
 
         EoNumber {
             sid: "mmRestHBarVStrokeHeight"
-            music: "R1 | R1 | R1 | R1 | c''1"
-            musicStyle: ({ createMultiMeasureRests: true })
+            music: "R1 | R1 | R1 | R1"
+            musicStyle: ({ createMultiMeasureRests: true, mmRestHBarVStrokeThickness: 0.35 })
             title: qsTrc("notation/engravingoptions", "End-stroke height")
             hint: qsTrc("notation/engravingoptions",
                         "Height of the two short vertical strokes at the ends of the H-bar (2 sp spans from the " +
@@ -361,7 +363,7 @@ EoPage {
 
         EoNumber {
             sid: "multiMeasureRestMargin"
-            music: "R1 | R1 | R1 | R1 | c''1"
+            music: "R1 | R1 | R1 | R1"
             musicStyle: ({ createMultiMeasureRests: true })
             title: qsTrc("EditStyleBase", "Margin within barlines:")
             hint: qsTrc("notation/engravingoptions",

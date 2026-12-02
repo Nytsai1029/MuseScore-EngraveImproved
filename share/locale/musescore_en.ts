@@ -2873,7 +2873,7 @@ space unit</extracomment>
         <translation type="unfinished">Reset &apos;Minimum note distance&apos; value</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="292"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="297"/>
         <location filename="../../src/notation/view/widgets/editstyle.ui" line="2820"/>
         <source>Grace note to main note:</source>
         <translation type="unfinished">Grace note to main note:</translation>
@@ -2884,7 +2884,7 @@ space unit</extracomment>
         <translation type="unfinished">Reset &apos;Grace note to main note&apos; value</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="301"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="306"/>
         <location filename="../../src/notation/view/widgets/editstyle.ui" line="2856"/>
         <source>Grace note to grace note:</source>
         <translation type="unfinished">Grace note to grace note:</translation>
@@ -2939,7 +2939,7 @@ space unit</extracomment>
         <translation type="unfinished">Reset &apos;Right margin after courtesy signatures&apos; value</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="401"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="406"/>
         <location filename="../../src/notation/view/widgets/editstyle.ui" line="3050"/>
         <source>Ambitus padding:</source>
         <translation type="unfinished">Ambitus padding:</translation>
@@ -3305,7 +3305,6 @@ space unit</extracomment>
         <translation type="unfinished">Horizontal offset:</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="132"/>
         <source>Bracket thickness:</source>
         <translation type="unfinished">Bracket thickness:</translation>
     </message>
@@ -3477,13 +3476,13 @@ space unit</extracomment>
         <translation type="unfinished">Left (start) repeat signs</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="438"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="437"/>
         <location filename="../../src/notation/view/widgets/editstyle.ui" line="5349"/>
         <source>Flag style</source>
         <translation type="unfinished">Flag style</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="120"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="124"/>
         <location filename="../../src/notation/view/widgets/editstyle.ui" line="5379"/>
         <source>Dot size:</source>
         <translation type="unfinished">Dot size:</translation>
@@ -3500,13 +3499,13 @@ space unit</extracomment>
         <translation type="unfinished">Ledger line length:</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="69"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="58"/>
         <location filename="../../src/notation/view/widgets/editstyle.ui" line="5504"/>
         <source>Shorten ledger lines that would touch their neighbours</source>
         <translation type="unfinished">Shorten ledger lines that would touch their neighbours</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="132"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="136"/>
         <location filename="../../src/notation/view/widgets/editstyle.ui" line="5549"/>
         <source>Note to dot distance:</source>
         <translation type="unfinished">Note to dot distance:</translation>
@@ -3518,31 +3517,31 @@ space unit</extracomment>
         <translation type="unfinished">Stem thickness:</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="140"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="144"/>
         <location filename="../../src/notation/view/widgets/editstyle.ui" line="5569"/>
         <source>Dot to dot distance:</source>
         <translation type="unfinished">Dot to dot distance:</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="50"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="52"/>
         <location filename="../../src/notation/view/widgets/editstyle.ui" line="5579"/>
         <source>Accidental to accidental distance:</source>
         <translation type="unfinished">Accidental to accidental distance:</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="86"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="87"/>
         <location filename="../../src/notation/view/widgets/editstyle.ui" line="5611"/>
         <source>Shorten stems</source>
         <translation type="unfinished">Shorten stems</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="96"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="99"/>
         <location filename="../../src/notation/view/widgets/editstyle.ui" line="5620"/>
         <source>Shortest stem:</source>
         <translation type="unfinished">Shortest stem:</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="108"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="112"/>
         <location filename="../../src/notation/view/widgets/editstyle.ui" line="5643"/>
         <source>Shortening starts beyond the staff by (half spaces):</source>
         <translation type="unfinished">Shortening starts beyond the staff by (half spaces):</translation>
@@ -3554,19 +3553,19 @@ space unit</extracomment>
         <translation type="unfinished">Accidental to note distance:</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="309"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="314"/>
         <location filename="../../src/notation/view/widgets/editstyle.ui" line="5679"/>
         <source>Grace note slash distance from stem tip:</source>
         <translation type="unfinished">Grace note slash distance from stem tip:</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="318"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="323"/>
         <location filename="../../src/notation/view/widgets/editstyle.ui" line="5705"/>
         <source>Grace note slash angle:</source>
         <translation type="unfinished">Grace note slash angle:</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="330"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="335"/>
         <location filename="../../src/notation/view/widgets/editstyle.ui" line="5737"/>
         <source>Grace note slash thickness:</source>
         <translation type="unfinished">Grace note slash thickness:</translation>
@@ -3593,7 +3592,7 @@ space unit</extracomment>
         <translation type="unfinished">Alignment in chords</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="174"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="179"/>
         <location filename="../../src/notation/view/widgets/editstyle.ui" line="5843"/>
         <source>Combine voices that share the same stem direction</source>
         <translation type="unfinished">Combine voices that share the same stem direction</translation>
@@ -3633,7 +3632,7 @@ space unit</extracomment>
         <translation type="unfinished">Multimeasure rests</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="132"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="134"/>
         <location filename="../../src/notation/view/widgets/editstyle.ui" line="5961"/>
         <source>Minimum number of empty measures:</source>
         <translation type="unfinished">Minimum number of empty measures:</translation>
@@ -3650,7 +3649,7 @@ space unit</extracomment>
         <translation type="unfinished">Proportional to time signature</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="211"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="213"/>
         <location filename="../../src/notation/view/widgets/editstyle.ui" line="6019"/>
         <source>Minimum width:</source>
         <translation type="unfinished">Minimum width:</translation>
@@ -3676,7 +3675,7 @@ space unit</extracomment>
         <translation type="unfinished">measure(s)</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="146"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="148"/>
         <location filename="../../src/notation/view/widgets/editstyle.ui" line="6102"/>
         <location filename="../../src/notation/view/widgets/editstyle.ui" line="6105"/>
         <source>On single empty measure</source>
@@ -3704,21 +3703,21 @@ space unit</extracomment>
         <translation type="unfinished">Reset &apos;Vertical position of number&apos; value</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="312"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="314"/>
         <location filename="../../src/notation/view/widgets/editstyle.ui" line="6180"/>
         <source>Center between staves on multi-staff instruments</source>
         <translation type="unfinished">Center between staves on multi-staff instruments</translation>
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FiguredBassPage.qml" line="78"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="259"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="261"/>
         <location filename="../../src/notation/view/widgets/editstyle.ui" line="6193"/>
         <location filename="../../src/notation/view/widgets/editstyle.ui" line="12726"/>
         <source>Vertical position:</source>
         <translation type="unfinished">Vertical position:</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="287"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="289"/>
         <location filename="../../src/notation/view/widgets/editstyle.ui" line="6219"/>
         <source>Break H-bar if number overlaps</source>
         <translation type="unfinished">Break H-bar if number overlaps</translation>
@@ -3735,13 +3734,13 @@ space unit</extracomment>
         <translation type="unfinished">Old-style multimeasure rests</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="394"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="396"/>
         <location filename="../../src/notation/view/widgets/editstyle.ui" line="6283"/>
         <source>Maximum number of measures:</source>
         <translation type="unfinished">Maximum number of measures:</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="406"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="408"/>
         <location filename="../../src/notation/view/widgets/editstyle.ui" line="6326"/>
         <source>Spacing of symbols:</source>
         <translation type="unfinished">Spacing of symbols:</translation>
@@ -3768,7 +3767,7 @@ space unit</extracomment>
         <translation type="unfinished">Reset &apos;Margin within barlines&apos; value</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="366"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="368"/>
         <location filename="../../src/notation/view/widgets/editstyle.ui" line="6429"/>
         <source>Margin within barlines:</source>
         <translation type="unfinished">Margin within barlines:</translation>
@@ -3804,13 +3803,13 @@ space unit</extracomment>
         <translation type="unfinished">Reset &apos;Maximum slope&apos; value</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="224"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="248"/>
         <location filename="../../src/notation/view/widgets/editstyle.ui" line="6650"/>
         <source>Maximum slope:</source>
         <translation type="unfinished">Maximum slope:</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="234"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="259"/>
         <location filename="../../src/notation/view/widgets/editstyle.ui" line="6679"/>
         <source>Vertical distance from stem:</source>
         <translation type="unfinished">Vertical distance from stem:</translation>
@@ -3826,13 +3825,13 @@ space unit</extracomment>
         <translation type="unfinished">Reset &apos;Vertical distance from notehead&apos; value</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="246"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="271"/>
         <location filename="../../src/notation/view/widgets/editstyle.ui" line="6749"/>
         <source>Vertical distance from notehead:</source>
         <translation type="unfinished">Vertical distance from notehead:</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="257"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="282"/>
         <location filename="../../src/notation/view/widgets/editstyle.ui" line="6794"/>
         <source>Avoid staves</source>
         <translation type="unfinished">Avoid staves</translation>
@@ -3902,12 +3901,14 @@ space unit</extracomment>
         <translation type="unfinished">Brackets</translation>
     </message>
     <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="152"/>
         <location filename="../../src/notation/view/widgets/editstyle.ui" line="6970"/>
         <source>Bracket hook height:</source>
         <comment>Tuplet bracket</comment>
         <translation type="unfinished">Bracket hook height:</translation>
     </message>
     <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="129"/>
         <location filename="../../src/notation/view/widgets/editstyle.ui" line="6993"/>
         <source>Bracket type:</source>
         <comment>Bracket type for tuplets</comment>
@@ -3926,6 +3927,7 @@ space unit</extracomment>
         <translation type="unfinished">Reset &apos;Bracket type&apos; value</translation>
     </message>
     <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="143"/>
         <location filename="../../src/notation/view/widgets/editstyle.ui" line="7041"/>
         <source>Bracket thickness:</source>
         <comment>Tuplet bracket</comment>
@@ -3948,12 +3950,10 @@ space unit</extracomment>
         <translation type="unfinished">None</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="119"/>
         <source>Bracket type:</source>
         <translation type="unfinished">Bracket type:</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="139"/>
         <source>Bracket hook height:</source>
         <translation type="unfinished">Bracket hook height:</translation>
     </message>
@@ -3963,7 +3963,7 @@ space unit</extracomment>
         <translation type="unfinished">Extend bracket to end of duration</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="210"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="233"/>
         <location filename="../../src/notation/view/widgets/editstyle.ui" line="7118"/>
         <source>Fixed slant (follow beam/stems)</source>
         <translation type="unfinished">Fixed slant (follow beam/stems)</translation>
@@ -5285,7 +5285,7 @@ followed by dashes</translation>
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="248"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="66"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="67"/>
         <location filename="../../src/notation/view/widgets/editstyle.ui" line="14080"/>
         <source>Use musical symbols font for tuplet numbers</source>
         <translation type="unfinished">Use musical symbols font for tuplet numbers</translation>
@@ -25815,21 +25815,56 @@ Fret %1 on strings %2</translation>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="234"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BarlinesPage.qml" line="185"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BarlinesPage.qml" line="197"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="163"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="205"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="224"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="244"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="264"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="284"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="304"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="325"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="344"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="360"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="375"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="462"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="473"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="484"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="495"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="506"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="518"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="529"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="541"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="552"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="564"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="575"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="586"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="597"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="608"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="619"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="630"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="641"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="652"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="663"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="674"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="691"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="751"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="770"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FiguredBassPage.qml" line="85"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/LyricsPage.qml" line="121"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/LyricsPage.qml" line="133"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RepeatsPage.qml" line="48"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="55"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="101"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="162"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="174"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="186"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="198"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="210"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="222"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="234"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="246"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="258"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="104"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="168"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="180"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="192"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="204"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="216"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="228"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="240"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="252"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="264"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="427"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SystemPage.qml" line="228"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SystemPage.qml" line="239"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SystemPage.qml" line="265"/>
@@ -30425,25 +30460,25 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EditStyle/AccidentalsPage.qml" line="215"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="197"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="205"/>
         <source>Keep accidentals close to offset notes</source>
         <translation type="unfinished">Keep accidentals close to offset notes</translation>
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EditStyle/AccidentalsPage.qml" line="223"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="168"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="176"/>
         <source>Pair accidentals on seconds</source>
         <translation type="unfinished">Pair accidentals on seconds</translation>
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EditStyle/AccidentalsPage.qml" line="231"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="177"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="185"/>
         <source>Align accidentals an octave apart across subchords</source>
         <translation type="unfinished">Align accidentals an octave apart across subchords</translation>
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EditStyle/AccidentalsPage.qml" line="239"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="187"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="195"/>
         <source>Align accidentals on offset octaves</source>
         <translation type="unfinished">Align accidentals on offset octaves</translation>
     </message>
@@ -30454,7 +30489,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EditStyle/BeamsPage.qml" line="86"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="42"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="43"/>
         <source>Beam distance</source>
         <translation type="unfinished">Beam distance</translation>
     </message>
@@ -30470,7 +30505,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EditStyle/BeamsPage.qml" line="128"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="57"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="58"/>
         <source>Beam thickness</source>
         <translation type="unfinished">Beam thickness</translation>
     </message>
@@ -30481,19 +30516,19 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EditStyle/BeamsPage.qml" line="169"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="108"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="109"/>
         <source>Flatten all beams</source>
         <translation type="unfinished">Flatten all beams</translation>
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EditStyle/BeamsPage.qml" line="178"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="95"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="96"/>
         <source>Snap manually adjusted beams to quarter spaces</source>
         <translation type="unfinished">Snap manually adjusted beams to quarter spaces</translation>
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EditStyle/BeamsPage.qml" line="190"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="81"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="82"/>
         <source>Beam style</source>
         <translation type="unfinished">Beam style</translation>
     </message>
@@ -30509,7 +30544,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EditStyle/BeamsPage.qml" line="234"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="116"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="118"/>
         <source>Apply default beam slant rules</source>
         <translation type="unfinished">Apply default beam slant rules</translation>
     </message>
@@ -30580,7 +30615,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EditStyle/BeamsPage.qml" line="285"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="378"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="421"/>
         <source>Apply positioning rules for staff lines, ledger lines and stem length</source>
         <translation type="unfinished">Apply positioning rules for staff lines, ledger lines and stem length</translation>
     </message>
@@ -30596,7 +30631,6 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EditStyle/BeamsPage.qml" line="327"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="596"/>
         <source>These options determine the ideal slant of the beam in terms of the vertical distance between the tips of the stems of the first and last notes within the beam, based on the interval between the first and last notes within the beam, provided the contour of the other notes within the beam is such that the beam should be slanted.</source>
         <translation type="unfinished">These options determine the ideal slant of the beam in terms of the vertical distance between the tips of the stems of the first and last notes within the beam, based on the interval between the first and last notes within the beam, provided the contour of the other notes within the beam is such that the beam should be slanted.</translation>
     </message>
@@ -32519,7 +32553,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Bracket</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="126"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="136"/>
         <location filename="../../src/notation/view/widgets/editstyle.cpp" line="721"/>
         <location filename="../../src/notation/view/widgets/editstyle.cpp" line="1312"/>
         <source>None</source>
@@ -32708,7 +32742,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EditStyle/AccidentalsPage.qml" line="82"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="117"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="122"/>
         <source>Keep rightmost accidental flush with ledger lines</source>
         <translation type="unfinished">Keep rightmost accidental flush with ledger lines</translation>
     </message>
@@ -32719,25 +32753,25 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EditStyle/AccidentalsPage.qml" line="97"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="331"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="352"/>
         <source>Show cautionary accidentals</source>
         <translation type="unfinished">Show cautionary accidentals</translation>
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EditStyle/AccidentalsPage.qml" line="103"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="341"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="362"/>
         <source>Put cautionary accidentals in parentheses</source>
         <translation type="unfinished">Put cautionary accidentals in parentheses</translation>
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EditStyle/AccidentalsPage.qml" line="108"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="360"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="382"/>
         <source>Padding inside parentheses:</source>
         <translation type="unfinished">Padding inside parentheses:</translation>
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EditStyle/AccidentalsPage.qml" line="122"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="350"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="371"/>
         <source>Use SMuFL symbols with built-in parentheses</source>
         <translation type="unfinished">Use SMuFL symbols with built-in parentheses</translation>
     </message>
@@ -33584,7 +33618,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
     <name>notation/editstyle/tupletCentering</name>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EditStyle/TupletCenteringSelector.qml" line="44"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="75"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="78"/>
         <source>Number alignment</source>
         <translation type="unfinished">Number alignment</translation>
     </message>
@@ -34022,227 +34056,227 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Gap between an accidental and the notehead to its right.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="51"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="53"/>
         <source>Horizontal gap between accidentals which stand in neighbouring columns of a chord.</source>
         <translation type="unfinished">Horizontal gap between accidentals which stand in neighbouring columns of a chord.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="60"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="64"/>
         <source>Two accidentals may stand in the same column when they are at least this far apart vertically; with less room one of them moves to the next column.</source>
         <translation type="unfinished">Two accidentals may stand in the same column when they are at least this far apart vertically; with less room one of them moves to the next column.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="71"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="76"/>
         <source>The same for two sharps, which may sit closer above one another than other accidentals.</source>
         <translation type="unfinished">The same for two sharps, which may sit closer above one another than other accidentals.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="81"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="86"/>
         <source>An accidental may slide past a notehead, stem or ledger line of the chord, instead of stopping to the left of it, when it is at least this far above or below it.</source>
         <translation type="unfinished">An accidental may slide past a notehead, stem or ledger line of the chord, instead of stopping to the left of it, when it is at least this far above or below it.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="92"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="97"/>
         <source>Extra horizontal space between a natural and a stem, or a natural or flat close above or below it, so that their upright strokes do not seem to run together.</source>
         <translation type="unfinished">Extra horizontal space between a natural and a stem, or a natural or flat close above or below it, so that their upright strokes do not seem to run together.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="103"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="108"/>
         <source>A flat may come this close to a notehead which lies lower than its own note, instead of keeping ‘Accidental to note distance’.</source>
         <translation type="unfinished">A flat may come this close to a notehead which lies lower than its own note, instead of keeping ‘Accidental to note distance’.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="112"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="117"/>
         <source>Accidentals and ledger lines</source>
         <translation type="unfinished">Accidentals and ledger lines</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="118"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="123"/>
         <source>The accidental of a note on a ledger line is set right against the end of the ledger line, with no gap; when off, it keeps the distances below.</source>
         <translation type="unfinished">The accidental of a note on a ledger line is set right against the end of the ledger line, with no gap; when off, it keeps the distances below.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="127"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="132"/>
         <source>Overlap of a flush accidental with the ledger line</source>
         <translation type="unfinished">Overlap of a flush accidental with the ledger line</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="128"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="133"/>
         <source>How far the accidental reaches into the end of the ledger line, so that the two join without a hairline gap. Only with ‘Keep rightmost accidental flush with ledger lines’ on.</source>
         <translation type="unfinished">How far the accidental reaches into the end of the ledger line, so that the two join without a hairline gap. Only with ‘Keep rightmost accidental flush with ledger lines’ on.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="139"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="146"/>
         <source>Smallest gap from a sharp or natural to a ledger line</source>
         <translation type="unfinished">Smallest gap from a sharp or natural to a ledger line</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="140"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="147"/>
         <source>A sharp or natural never comes closer than this to the end of a ledger line which passes anywhere between its top and bottom, even where its outline would leave room; flats may reach over ledger lines. Not used while ‘Keep rightmost accidental flush with ledger lines’ is on.</source>
         <translation type="unfinished">A sharp or natural never comes closer than this to the end of a ledger line which passes anywhere between its top and bottom, even where its outline would leave room; flats may reach over ledger lines. Not used while ‘Keep rightmost accidental flush with ledger lines’ is on.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="153"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="161"/>
         <source>Gap between an accidental and a ledger line</source>
         <translation type="unfinished">Gap between an accidental and a ledger line</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="154"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="162"/>
         <source>Horizontal gap between an accidental and the end of a ledger line beside it. A flat keeps no gap from a ledger line below its own note, which its bowl may touch.</source>
         <translation type="unfinished">Horizontal gap between an accidental and the end of a ledger line beside it. A flat keeps no gap from a ledger line below its own note, which its bowl may touch.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="163"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="171"/>
         <source>Stacking in chords</source>
         <translation type="unfinished">Stacking in chords</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="169"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="177"/>
         <source>The accidentals of two notes a second apart are placed one directly after the other, in neighbouring columns, instead of being separated by the usual stacking order.</source>
         <translation type="unfinished">The accidentals of two notes a second apart are placed one directly after the other, in neighbouring columns, instead of being separated by the usual stacking order.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="178"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="186"/>
         <source>In a wide chord the accidentals are stacked in separate groups (see ‘Interval that starts a new stack’). With this on, groups which contain the same accidental an octave apart are stacked together, so that the two stand in one column.</source>
         <translation type="unfinished">In a wide chord the accidentals are stacked in separate groups (see ‘Interval that starts a new stack’). With this on, groups which contain the same accidental an octave apart are stacked together, so that the two stand in one column.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="188"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="196"/>
         <source>Two accidentals of the same kind an octave apart are lined up in one column even when they would stand at different distances from the chord, for instance because one of the notes is displaced by a second.</source>
         <translation type="unfinished">Two accidentals of the same kind an octave apart are lined up in one column even when they would stand at different distances from the chord, for instance because one of the notes is displaced by a second.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="198"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="206"/>
         <source>In a chord with noteheads on both sides of the stem, the accidentals are placed one column of noteheads after the other, beginning with the noteheads on the right, so that each accidental stays as near as possible to its own notehead.</source>
         <translation type="unfinished">In a chord with noteheads on both sides of the stem, the accidentals are placed one column of noteheads after the other, beginning with the noteheads on the right, so that each accidental stays as near as possible to its own notehead.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="208"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="216"/>
         <source>When two vertically neighbouring accidentals of a chord are at least this many staff positions apart (6 = a seventh), the lower one starts a new stack close to the notes instead of continuing the columns above.</source>
         <translation type="unfinished">When two vertically neighbouring accidentals of a chord are at least this many staff positions apart (6 = a seventh), the lower one starts a new stack close to the notes instead of continuing the columns above.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="221"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="229"/>
         <source>Largest stack placed in zigzag order</source>
         <translation type="unfinished">Largest stack placed in zigzag order</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="222"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="230"/>
         <source>Stacks of up to this many accidentals are placed in the classical order: top, bottom, second from the top, and so on. Two neighbouring stacks which together are no larger than this are treated as one.</source>
         <translation type="unfinished">Stacks of up to this many accidentals are placed in the classical order: top, bottom, second from the top, and so on. Two neighbouring stacks which together are no larger than this are treated as one.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="234"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="242"/>
         <source>Largest stack before the compact order</source>
         <translation type="unfinished">Largest stack before the compact order</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="235"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="243"/>
         <source>Stacks of more accidentals than this are packed compactly, each column taking as many accidentals as fit. Stacks between the two limits use whichever order needs fewer columns.</source>
         <translation type="unfinished">Stacks of more accidentals than this are packed compactly, each column taking as many accidentals as fit. Stacks between the two limits use whichever order needs fewer columns.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="246"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="255"/>
         <source>Difference in position which splits a stack</source>
         <translation type="unfinished">Difference in position which splits a stack</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="247"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="256"/>
         <source>When some accidentals of a chord can come closer to the notes than the others by more than this (past a ledger line, or beside a notehead displaced by a second), they are placed first as a stack of their own and the others follow to their left.</source>
         <translation type="unfinished">When some accidentals of a chord can come closer to the notes than the others by more than this (past a ledger line, or beside a notehead displaced by a second), they are placed first as a stack of their own and the others follow to their left.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="257"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="271"/>
         <source>Tolerance for aligning a column</source>
         <translation type="unfinished">Tolerance for aligning a column</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="258"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="272"/>
         <source>Accidentals of the same kind which stand in the same column are set exactly above one another when their horizontal positions differ by less than this; with a larger difference each keeps its own position.</source>
         <translation type="unfinished">Accidentals of the same kind which stand in the same column are set exactly above one another when their horizontal positions differ by less than this; with a larger difference each keeps its own position.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="268"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="283"/>
         <source>Largest difference for aligning offset octaves</source>
         <translation type="unfinished">Largest difference for aligning offset octaves</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="269"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="284"/>
         <source>With ‘Align accidentals on offset octaves’ on, two accidentals an octave apart are lined up only when their horizontal positions differ by less than this.</source>
         <translation type="unfinished">With ‘Align accidentals on offset octaves’ on, two accidentals an octave apart are lined up only when their horizontal positions differ by less than this.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="278"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="294"/>
         <source>Kerning</source>
         <translation type="unfinished">Kerning</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="279"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="295"/>
         <source>How accidentals may tuck under one another to save a column.</source>
         <translation type="unfinished">How accidentals may tuck under one another to save a column.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="286"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="302"/>
         <source>A flat is tucked partly under the flat or natural a fourth above it instead of standing clear to its left.</source>
         <translation type="unfinished">A flat is tucked partly under the flat or natural a fourth above it instead of standing clear to its left.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="294"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="311"/>
         <source>Gap of a flat tucked under a flat</source>
         <translation type="unfinished">Gap of a flat tucked under a flat</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="295"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="312"/>
         <source>Horizontal gap between the lower flat and the flat a fourth above it; a negative value makes them overlap. Only with ‘Tuck flats a fourth apart’ on.</source>
         <translation type="unfinished">Horizontal gap between the lower flat and the flat a fourth above it; a negative value makes them overlap. Only with ‘Tuck flats a fourth apart’ on.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="306"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="325"/>
         <source>Gap of a flat tucked under a natural</source>
         <translation type="unfinished">Gap of a flat tucked under a natural</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="307"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="326"/>
         <source>Horizontal gap between the flat and the natural a fourth above it; a negative value makes them overlap. Only with ‘Tuck flats a fourth apart’ on.</source>
         <translation type="unfinished">Horizontal gap between the flat and the natural a fourth above it; a negative value makes them overlap. Only with ‘Tuck flats a fourth apart’ on.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="319"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="340"/>
         <source>Two naturals a sixth apart stand in the same column and interlock, although their outlines are closer than ‘Vertical clearance between accidentals’.</source>
         <translation type="unfinished">Two naturals a sixth apart stand in the same column and interlock, although their outlines are closer than ‘Vertical clearance between accidentals’.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="326"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="347"/>
         <source>Cautionary accidentals and parentheses</source>
         <translation type="unfinished">Cautionary accidentals and parentheses</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="332"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="353"/>
         <source>A note which was altered in the previous measure gets a reminder accidental the first time it comes back in the next measure; not after a key change or a section break.</source>
         <translation type="unfinished">A note which was altered in the previous measure gets a reminder accidental the first time it comes back in the next measure; not after a key change or a section break.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="342"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="363"/>
         <source>Only with ‘Show cautionary accidentals’ on.</source>
         <translation type="unfinished">Only with ‘Show cautionary accidentals’ on.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="351"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="372"/>
         <source>A flat, natural, sharp or double accidental in parentheses is drawn with the music font’s ready-made symbol, in which the parentheses hug the accidental; when off, separate parentheses are set around it with ‘Padding inside parentheses’.</source>
         <translation type="unfinished">A flat, natural, sharp or double accidental in parentheses is drawn with the music font’s ready-made symbol, in which the parentheses hug the accidental; when off, separate parentheses are set around it with ‘Padding inside parentheses’.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="361"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="383"/>
         <source>Gap between an accidental and each of its parentheses, square brackets or braces. No effect on an accidental drawn with a ready-made parenthesised symbol.</source>
         <translation type="unfinished">Gap between an accidental and each of its parentheses, square brackets or braces. No effect on an accidental drawn with a ready-made parenthesised symbol.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="373"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="395"/>
         <source>Downward shift of braces around an accidental</source>
         <translation type="unfinished">Downward shift of braces around an accidental</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="374"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="396"/>
         <source>Braces around an accidental are set this much lower than the accidental; parentheses and square brackets are not affected.</source>
         <translation type="unfinished">Braces around an accidental are set this much lower than the accidental; parentheses and square brackets are not affected.</translation>
     </message>
@@ -34251,7 +34285,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Accidentals: clearances and padding</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="59"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="63"/>
         <source>Vertical clearance between accidentals</source>
         <translation type="unfinished">Vertical clearance between accidentals</translation>
     </message>
@@ -34260,7 +34294,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Minimum vertical gap between two accidentals for them to share a column; with less room one of them moves to the next column.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="70"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="75"/>
         <source>Vertical clearance between sharps</source>
         <translation type="unfinished">Vertical clearance between sharps</translation>
     </message>
@@ -34269,7 +34303,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Minimum vertical gap between two sharps for them to share a column; sharps may sit closer together than other accidentals.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="80"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="85"/>
         <source>Vertical clearance from noteheads and stems</source>
         <translation type="unfinished">Vertical clearance from noteheads and stems</translation>
     </message>
@@ -34278,7 +34312,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Vertical gap an accidental must keep from a notehead, stem or ledger line before it may slide past it instead of stopping beside it.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="91"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="96"/>
         <source>Extra padding for naturals</source>
         <translation type="unfinished">Extra padding for naturals</translation>
     </message>
@@ -34303,7 +34337,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">With ‘flush to ledger line’ enabled, how far the accidental reaches into the end of the ledger line so that the two join without a visible gap.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="102"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="107"/>
         <source>Flat to lower notehead</source>
         <translation type="unfinished">Flat to lower notehead</translation>
     </message>
@@ -34324,7 +34358,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Accidentals: kerning</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="285"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="301"/>
         <source>Tuck flats a fourth apart</source>
         <translation type="unfinished">Tuck flats a fourth apart</translation>
     </message>
@@ -34349,7 +34383,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Horizontal gap between a flat and the natural a fourth above it when the flat is tucked beneath; a negative value makes them overlap.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="318"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="339"/>
         <source>Naturals a sixth apart share a column</source>
         <translation type="unfinished">Naturals a sixth apart share a column</translation>
     </message>
@@ -34362,7 +34396,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Accidentals: stacking order and alignment</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="207"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="215"/>
         <source>Interval that starts a new stack</source>
         <translation type="unfinished">Interval that starts a new stack</translation>
     </message>
@@ -34583,8 +34617,6 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Brackets and braces</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="113"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="125"/>
         <source>Bracket</source>
         <translation type="unfinished">Bracket</translation>
     </message>
@@ -36751,7 +36783,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Snap custom beam positions to the grid</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="103"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="104"/>
         <source>Beam slant</source>
         <translation type="unfinished">Beam slant</translation>
     </message>
@@ -36760,48 +36792,48 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Slant by the default rules</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="159"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="169"/>
         <source>Slant: default rules</source>
         <translation type="unfinished">Slant: default rules</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="174"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="395"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="185"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="439"/>
         <source>2nd</source>
         <translation type="unfinished">2nd</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="175"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="396"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="186"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="440"/>
         <source>3rd</source>
         <translation type="unfinished">3rd</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="176"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="397"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="187"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="441"/>
         <source>4th</source>
         <translation type="unfinished">4th</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="177"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="398"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="188"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="442"/>
         <source>5th</source>
         <translation type="unfinished">5th</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="178"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="399"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="189"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="443"/>
         <source>6th</source>
         <translation type="unfinished">6th</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="179"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="400"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="190"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="444"/>
         <source>7th</source>
         <translation type="unfinished">7th</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="180"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="191"/>
         <source>Octave and more</source>
         <translation type="unfinished">Octave and more</translation>
     </message>
@@ -36818,7 +36850,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Default slant rules: a beam narrower than this, measured between its first and last stems, slants no more than the maximum slant of a seventh, whatever its interval.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="305"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="336"/>
         <source>Slant when the end note is repeated</source>
         <translation type="unfinished">Slant when the end note is repeated</translation>
     </message>
@@ -36827,7 +36859,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Default slant rules: slant of a beam whose end note nearest the beam is repeated by the note next to it (the beam would otherwise be flat). Value in quarter spaces (1 = ¼ sp).</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="318"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="351"/>
         <source>Slant of beams extended to the middle of the staff</source>
         <translation type="unfinished">Slant of beams extended to the middle of the staff</translation>
     </message>
@@ -36860,7 +36892,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Default slant rules: amount added to the distance between the beams of a three-beam group that receives the eighth-space slant.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="369"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="412"/>
         <source>Slant: custom rules</source>
         <translation type="unfinished">Slant: custom rules</translation>
     </message>
@@ -36869,37 +36901,37 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Stems positioned by the custom rules</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="401"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="445"/>
         <source>8th</source>
         <translation type="unfinished">8th</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="402"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="446"/>
         <source>9th</source>
         <translation type="unfinished">9th</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="403"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="447"/>
         <source>10th</source>
         <translation type="unfinished">10th</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="404"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="448"/>
         <source>Greater than 10th</source>
         <translation type="unfinished">Greater than 10th</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="407"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="451"/>
         <source>Two notes</source>
         <translation type="unfinished">Two notes</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="408"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="452"/>
         <source>More than two notes</source>
         <translation type="unfinished">More than two notes</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="678"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="777"/>
         <source>Stems of beamed notes</source>
         <translation type="unfinished">Stems of beamed notes</translation>
     </message>
@@ -36908,315 +36940,323 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Minimum stem length</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="43"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="44"/>
         <source>Distance from one beam to the next in a group with several beams, measured between the same edges: ¾ sp (regular) or 1 sp (wide).</source>
         <translation type="unfinished">Distance from one beam to the next in a group with several beams, measured between the same edges: ¾ sp (regular) or 1 sp (wide).</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="48"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="49"/>
         <source>Regular</source>
         <translation type="unfinished">Regular</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="49"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="50"/>
         <source>Wide</source>
         <translation type="unfinished">Wide</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="63"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="64"/>
         <source>Length of beamlets</source>
         <translation type="unfinished">Length of beamlets</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="64"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="65"/>
         <source>Length of the short stub of beam on a single note, as on the sixteenth after a dotted eighth.</source>
         <translation type="unfinished">Length of the short stub of beam on a single note, as on the sixteenth after a dotted eighth.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="72"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="73"/>
         <source>Gap after a beamlet</source>
         <translation type="unfinished">Gap after a beamlet</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="73"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="74"/>
         <source>Smallest horizontal gap between the free end of a beamlet which points to the right and the note or sign that follows. The same gap is kept after the strokes of a single-note tremolo.</source>
         <translation type="unfinished">Smallest horizontal gap between the free end of a beamlet which points to the right and the note or sign that follows. The same gap is kept after the strokes of a single-note tremolo.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="84"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="85"/>
         <source>Draw inner stems through beams</source>
         <translation type="unfinished">Draw inner stems through beams</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="85"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="86"/>
         <source>Draw inner stems to nearest beam (“French” style)</source>
         <translation type="unfinished">Draw inner stems to nearest beam (“French” style)</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="96"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="97"/>
         <source>A beam which was moved by hand has each of its ends rounded to the nearest quarter of a staff space.</source>
         <translation type="unfinished">A beam which was moved by hand has each of its ends rounded to the nearest quarter of a staff space.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="109"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="110"/>
         <source>Every beam is drawn horizontal, whatever its notes. A single beam can still be changed in its own properties.</source>
         <translation type="unfinished">Every beam is drawn horizontal, whatever its notes. A single beam can still be changed in its own properties.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="117"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="119"/>
         <source>On: the slant follows the built-in rules of ‘Slant: default rules’, which also keep the beam clear of the staff lines. Off: the slant is taken from the tables of ‘Slant: custom rules’.</source>
         <translation type="unfinished">On: the slant follows the built-in rules of ‘Slant: default rules’, which also keep the beam clear of the staff lines. Off: the slant is taken from the tables of ‘Slant: custom rules’.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="127"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="131"/>
         <source>A group in which a note between the ends lies nearer the beam than both end notes gets a horizontal beam; when off, such a beam slants by its end notes.</source>
         <translation type="unfinished">A group in which a note between the ends lies nearer the beam than both end notes gets a horizontal beam; when off, such a beam slants by its end notes.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="135"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="141"/>
         <source>Groups on two pitches follow their own slant rule</source>
         <translation type="unfinished">Groups on two pitches follow their own slant rule</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="136"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="142"/>
         <source>Groups of three or more notes which use only two pitches: if a single note at one end differs from all the others, the beam slants when that note is the one nearer the beam and stays horizontal when it is the farther one; two pitches in equal numbers slant the beam. When off, such groups follow the general rules.</source>
         <translation type="unfinished">Groups of three or more notes which use only two pitches: if a single note at one end differs from all the others, the beam slants when that note is the one nearer the beam and stays horizontal when it is the farther one; two pitches in equal numbers slant the beam. When off, such groups follow the general rules.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="146"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="154"/>
         <source>Slant of a cross-staff beam over level notes</source>
         <translation type="unfinished">Slant of a cross-staff beam over level notes</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="147"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="155"/>
         <source>For a cross-staff beam which lies above or below both staves: when the notes on the staff next to the beam are level but the group begins and ends on different staves, the beam gets this slant towards the other staff.</source>
         <translation type="unfinished">For a cross-staff beam which lies above or below both staves: when the notes on the staff next to the beam are level but the group begins and ends on different staves, the beam gets this slant towards the other staff.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="160"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="170"/>
         <source>Used while ‘Apply default beam slant rules’ is on. A slant is the difference in height between the two ends of the beam.</source>
         <translation type="unfinished">Used while ‘Apply default beam slant rules’ is on. A slant is the difference in height between the two ends of the beam.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="166"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="177"/>
         <source>Maximum slant by interval and by beam length</source>
         <translation type="unfinished">Maximum slant by interval and by beam length</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="167"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="178"/>
         <source>A beam slants by the smaller of two limits: the maximum slant for the interval between its first and last notes, and the maximum slant of the first row whose length it stays under; so a short beam cannot slant much, whatever its interval. Lengths are measured from the first to the last stem.</source>
         <translation type="unfinished">A beam slants by the smaller of two limits: the maximum slant for the interval between its first and last notes, and the maximum slant of the first row whose length it stays under; so a short beam cannot slant much, whatever its interval. Lengths are measured from the first to the last stem.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="172"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="393"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="183"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="437"/>
         <source>Interval between first and last note</source>
         <translation type="unfinished">Interval between first and last note</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="183"/>
         <source>Maximum slant (quarter spaces)</source>
         <translation type="unfinished">Maximum slant (quarter spaces)</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="184"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="195"/>
         <source>Also the most for beams shorter than</source>
         <translation type="unfinished">Also the most for beams shorter than</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="306"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="337"/>
         <source>When the end note nearest the beam is repeated by the note next to it, the beam would be horizontal; it gets this small slant instead.</source>
         <translation type="unfinished">When the end note nearest the beam is repeated by the note next to it, the beam would be horizontal; it gets this small slant instead.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="319"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="352"/>
         <source>Notes far outside the staff have their stems lengthened to the middle of the staff, which would leave the beam lying level on one line; when the end notes differ it gets this slant instead.</source>
         <translation type="unfinished">Notes far outside the staff have their stems lengthened to the middle of the staff, which would leave the beam lying level on one line; when the end notes differ it gets this slant instead.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="332"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="367"/>
         <source>Smaller slant of beams extended to the middle of the staff</source>
         <translation type="unfinished">Smaller slant of beams extended to the middle of the staff</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="333"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="368"/>
         <source>Used instead of the value above when the end notes are a second apart, when the rules allow only a quarter-space slant, or when the group has two beams.</source>
         <translation type="unfinished">Used instead of the value above when the end notes are a second apart, when the rules allow only a quarter-space slant, or when the group has two beams.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="345"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="383"/>
         <source>Slight slant of level three-beam groups</source>
         <translation type="unfinished">Slight slant of level three-beam groups</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="346"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="384"/>
         <source>A group with three beams which the staff lines force to lie level although its end notes differ has one end moved by this much, too little to cut wedges against the staff lines; 0 keeps it level. Not with the wide beam distance.</source>
         <translation type="unfinished">A group with three beams which the staff lines force to lie level although its end notes differ has one end moved by this much, too little to cut wedges against the staff lines; 0 keeps it level. Not with the wide beam distance.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="358"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="399"/>
         <source>Extra beam distance in such a group</source>
         <translation type="unfinished">Extra beam distance in such a group</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="359"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="400"/>
         <source>Added to the distance between the three beams of a group which gets the slight slant above, so that the slanted beams still meet the staff lines cleanly.</source>
         <translation type="unfinished">Added to the distance between the three beams of a group which gets the slight slant above, so that the slanted beams still meet the staff lines cleanly.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="370"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="413"/>
         <source>Used while ‘Apply default beam slant rules’ is off. A slant is the difference in height between the two ends of the beam.</source>
         <translation type="unfinished">Used while ‘Apply default beam slant rules’ is off. A slant is the difference in height between the two ends of the beam.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="379"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="422"/>
         <source>On: a beam inside the staff is moved so that neither end floats in the middle of a space, a group entirely on ledger lines gets a slant of its own, and no stem is left shorter than normal (see the last four values of this section). Off: the beam keeps the slant of the table and is only moved away from the notes until its ends touch a staff line and its stems are long enough.</source>
         <translation type="unfinished">On: a beam inside the staff is moved so that neither end floats in the middle of a space, a group entirely on ledger lines gets a slant of its own, and no stem is left shorter than normal (see the last four values of this section). Off: the beam keeps the slant of the table and is only moved away from the notes until its ends touch a staff line and its stems are long enough.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="388"/>
         <source>Slant by interval (quarter spaces)</source>
         <translation type="unfinished">Slant by interval (quarter spaces)</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="389"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="194"/>
+        <source>Maximum slant (sp)</source>
+        <translation type="unfinished">Maximum slant (sp)</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="432"/>
+        <source>Slant by interval (sp)</source>
+        <translation type="unfinished">Slant by interval (sp)</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="433"/>
         <source>The slant a beam takes for the interval between its first and last notes; beams of only two notes have a column of their own. A group whose inner notes call for a horizontal beam stays horizontal.</source>
         <translation type="unfinished">The slant a beam takes for the interval between its first and last notes; beams of only two notes have a column of their own. A group whose inner notes call for a horizontal beam stays horizontal.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="608"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="684"/>
         <source>When the end note nearest the beam is repeated by the note next to it, the beam takes this slant instead of the slant of the table.</source>
         <translation type="unfinished">When the end note nearest the beam is repeated by the note next to it, the beam takes this slant instead of the slant of the table.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="622"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="705"/>
         <source>The stems at the two ends of a beam may be this much shorter than their normal length, while the stems between them keep their full length; if the slant asks for more, it is reduced or the beam is moved away from the notes. Only with ‘Apply positioning rules for staff lines, ledger lines and stem length’ on.</source>
         <translation type="unfinished">The stems at the two ends of a beam may be this much shorter than their normal length, while the stems between them keep their full length; if the slant asks for more, it is reduced or the beam is moved away from the notes. Only with ‘Apply positioning rules for staff lines, ledger lines and stem length’ on.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="637"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="728"/>
         <source>In a group whose notes all lie on ledger lines, a stem may be this much shorter than its normal length; beyond that the whole beam is moved towards the staff by whole staff spaces. Only with ‘Apply positioning rules for staff lines, ledger lines and stem length’ on.</source>
         <translation type="unfinished">In a group whose notes all lie on ledger lines, a stem may be this much shorter than its normal length; beyond that the whole beam is moved towards the staff by whole staff spaces. Only with ‘Apply positioning rules for staff lines, ledger lines and stem length’ on.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="650"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="743"/>
         <source>Slant of every beam whose notes all lie on ledger lines and are not level, whatever their interval; 0 keeps such beams horizontal. Only with ‘Apply positioning rules for staff lines, ledger lines and stem length’ on.</source>
         <translation type="unfinished">Slant of every beam whose notes all lie on ledger lines and are not level, whatever their interval; 0 keeps such beams horizontal. Only with ‘Apply positioning rules for staff lines, ledger lines and stem length’ on.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="664"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="760"/>
         <source>Stem shortening allowed to seat a ledger-line group</source>
         <translation type="unfinished">Stem shortening allowed to seat a ledger-line group</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="665"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="761"/>
         <source>In a ledger-line group the edge of the beam which faces the staff is set on a line; to get there the stem at the end nearer the notes may be shortened by at most this much, otherwise the beam moves the other way and the stem gets longer. Only with ‘Apply positioning rules for staff lines, ledger lines and stem length’ on.</source>
         <translation type="unfinished">In a ledger-line group the edge of the beam which faces the staff is set on a line; to get there the stem at the end nearer the notes may be shortened by at most this much, otherwise the beam moves the other way and the stem gets longer. Only with ‘Apply positioning rules for staff lines, ledger lines and stem length’ on.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="681"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="781"/>
         <source>Shortest stem under a beam</source>
         <translation type="unfinished">Shortest stem under a beam</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="682"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="782"/>
         <source>However the beam is slanted, it is moved away from the notes until every stem between its ends is at least this long (from the notehead to the stem tip, rounded to quarter spaces), and the default rules do not shorten the end stems below it. Not used where ‘Apply positioning rules for staff lines, ledger lines and stem length’ places the beam.</source>
         <translation type="unfinished">However the beam is slanted, it is moved away from the notes until every stem between its ends is at least this long (from the notehead to the stem tip, rounded to quarter spaces), and the default rules do not shorten the end stems below it. Not used where ‘Apply positioning rules for staff lines, ledger lines and stem length’ places the beam.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="687"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="299"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="347"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="787"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="305"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="343"/>
         <source>Number of beams</source>
         <translation type="unfinished">Number of beams</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="689"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="789"/>
         <source>1 beam</source>
         <translation type="unfinished">1 beam</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="690"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="790"/>
         <source>2 beams</source>
         <translation type="unfinished">2 beams</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="691"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="791"/>
         <source>3 beams</source>
         <translation type="unfinished">3 beams</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="692"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="792"/>
         <source>4 beams</source>
         <translation type="unfinished">4 beams</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="693"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="793"/>
         <source>5 beams</source>
         <translation type="unfinished">5 beams</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="694"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="794"/>
         <source>6 beams</source>
         <translation type="unfinished">6 beams</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="695"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="795"/>
         <source>7 beams</source>
         <translation type="unfinished">7 beams</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="696"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="796"/>
         <source>8 beams</source>
         <translation type="unfinished">8 beams</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="699"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="799"/>
         <source>Shortest stem</source>
         <translation type="unfinished">Shortest stem</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="768"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="884"/>
         <source>Stems under a slanted beam</source>
         <translation type="unfinished">Stems under a slanted beam</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="769"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="885"/>
         <source>A slanted beam may cut this much off the normal stem length of the notes between its ends; if it would cut more, the whole beam is moved away from the notes. Not used where ‘Apply positioning rules for staff lines, ledger lines and stem length’ places the beam.</source>
         <translation type="unfinished">A slanted beam may cut this much off the normal stem length of the notes between its ends; if it would cut more, the whole beam is moved away from the notes. Not used where ‘Apply positioning rules for staff lines, ledger lines and stem length’ places the beam.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="773"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="889"/>
         <source>Slant of the beam</source>
         <translation type="unfinished">Slant of the beam</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="775"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="891"/>
         <source>Small slant (up to ¾ sp)</source>
         <translation type="unfinished">Small slant (up to ¾ sp)</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="776"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="892"/>
         <source>Medium slant (1 to 1½ sp)</source>
         <translation type="unfinished">Medium slant (1 to 1½ sp)</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="777"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="893"/>
         <source>Large slant (more than 1½ sp)</source>
         <translation type="unfinished">Large slant (more than 1½ sp)</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="780"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="896"/>
         <source>Stems between the ends may be shortened by</source>
         <translation type="unfinished">Stems between the ends may be shortened by</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="810"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="947"/>
         <source>Smallest vertical gap between a beam and a rest inside its group; a rest which would come closer is moved away from the beam by whole staff spaces.</source>
         <translation type="unfinished">Smallest vertical gap between a beam and a rest inside its group; a rest which would come closer is moved away from the beam by whole staff spaces.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="820"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="957"/>
         <source>The same for 32nd rests and shorter, which are taller and may come closer to the beam.</source>
         <translation type="unfinished">The same for 32nd rests and shorter, which are taller and may come closer to the beam.</translation>
     </message>
@@ -37245,7 +37285,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Beam slant: contour rules</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="126"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="130"/>
         <source>Flatten concave beam groups</source>
         <translation type="unfinished">Flatten concave beam groups</translation>
     </message>
@@ -37274,7 +37314,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Beam positioning: custom rules</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="607"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="683"/>
         <source>Slant when the end note is repeated (custom rules)</source>
         <translation type="unfinished">Slant when the end note is repeated (custom rules)</translation>
     </message>
@@ -37283,7 +37323,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Custom slant rules: slant of a beam whose end note nearest the beam is repeated by the note next to it. Value in quarter spaces (1 = ¼ sp).</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="621"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="704"/>
         <source>Largest stem shortening at beam ends</source>
         <translation type="unfinished">Largest stem shortening at beam ends</translation>
     </message>
@@ -37292,7 +37332,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Custom positioning rules: how far the stems at the two ends of a beam (and of inner chords level with the end note nearest the beam) may fall short of their default length before the slant is reduced or the beam is moved away from the notes.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="636"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="727"/>
         <source>Largest stem shortening in ledger-line groups</source>
         <translation type="unfinished">Largest stem shortening in ledger-line groups</translation>
     </message>
@@ -37301,7 +37341,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Custom positioning rules, groups whose notes are all on ledger lines: how far a stem may fall short of its default length before the whole beam is moved towards the staff, a full space at a time.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="649"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="742"/>
         <source>Slant of ledger-line groups</source>
         <translation type="unfinished">Slant of ledger-line groups</translation>
     </message>
@@ -37410,12 +37450,12 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">How far a slanted beam (slant more than 1½ sp) may cut into the default stem length of the chords between its ends before it is moved away from the notes.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="804"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="941"/>
         <source>Rests under beams</source>
         <translation type="unfinished">Rests under beams</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="809"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="946"/>
         <source>Rest to beam clearance</source>
         <translation type="unfinished">Rest to beam clearance</translation>
     </message>
@@ -37424,7 +37464,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Smallest vertical gap between a beam and a rest inside the beamed group; a rest that comes closer is moved away from the beam by whole staff spaces.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="819"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="956"/>
         <source>Rest to beam clearance, 32nd rests and shorter</source>
         <translation type="unfinished">Rest to beam clearance, 32nd rests and shorter</translation>
     </message>
@@ -38875,27 +38915,27 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Minimum horizontal gap between a left- or right-aligned measure number and a barline that runs through its position.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="114"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="118"/>
         <source>Augmentation dots</source>
         <translation type="unfinished">Augmentation dots</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="121"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="125"/>
         <source>Relative to the size of the note the dot belongs to.</source>
         <translation type="unfinished">Relative to the size of the note the dot belongs to.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="133"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="137"/>
         <source>Gap between the notehead, or a rest, and its first dot.</source>
         <translation type="unfinished">Gap between the notehead, or a rest, and its first dot.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="141"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="145"/>
         <source>Measured from the left edge of one dot to the left edge of the next, so it includes the width of a dot.</source>
         <translation type="unfinished">Measured from the left edge of one dot to the left edge of the next, so it includes the width of a dot.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="150"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="154"/>
         <source>Dots of voices 2 and 4 below the line</source>
         <translation type="unfinished">Dots of voices 2 and 4 below the line</translation>
     </message>
@@ -38927,247 +38967,247 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">How far a ledger line sticks out on each side of the notehead.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="59"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="68"/>
         <source>Standard gap between neighbouring ledger lines</source>
         <translation type="unfinished">Standard gap between neighbouring ledger lines</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="60"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="69"/>
         <source>The gap which ‘Gap between shortened ledger lines’ is a fraction of. Notes are spaced without regard to their ledger lines, so this value alone does not move them apart.</source>
         <translation type="unfinished">The gap which ‘Gap between shortened ledger lines’ is a fraction of. Notes are spaced without regard to their ledger lines, so this value alone does not move them apart.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="70"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="59"/>
         <source>In tightly spaced music the ledger lines of neighbouring notes are shortened on the sides which face each other; only the part that sticks out past the notehead is taken away.</source>
         <translation type="unfinished">In tightly spaced music the ledger lines of neighbouring notes are shortened on the sides which face each other; only the part that sticks out past the notehead is taken away.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="79"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="80"/>
         <source>Gap between shortened ledger lines</source>
         <translation type="unfinished">Gap between shortened ledger lines</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="80"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="81"/>
         <source>As a fraction of ‘Standard gap between neighbouring ledger lines’: 0.5 leaves half of that gap between two shortened lines. Only with ‘Shorten ledger lines that would touch their neighbours’ on.</source>
         <translation type="unfinished">As a fraction of ‘Standard gap between neighbouring ledger lines’: 0.5 leaves half of that gap between two shortened lines. Only with ‘Shorten ledger lines that would touch their neighbours’ on.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="91"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="93"/>
         <source>Smallest gap between shortened ledger lines</source>
         <translation type="unfinished">Smallest gap between shortened ledger lines</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="92"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="94"/>
         <source>The gap between shortened ledger lines is never smaller than this, whatever the fraction above gives; 0 leaves it to the fraction alone.</source>
         <translation type="unfinished">The gap between shortened ledger lines is never smaller than this, whatever the fraction above gives; 0 leaves it to the fraction alone.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="103"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="106"/>
         <source>Smallest extension left on a shortened ledger line</source>
         <translation type="unfinished">Smallest extension left on a shortened ledger line</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="104"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="107"/>
         <source>A shortened ledger line still sticks out past the notehead by at least this much, even if the lines then come closer than the gap; 0 lets a line be cut back to the width of the notehead.</source>
         <translation type="unfinished">A shortened ledger line still sticks out past the notehead by at least this much, even if the lines then come closer than the gap; 0 lets a line be cut back to the width of the notehead.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="151"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="155"/>
         <source>For a note on a staff line, the dots of voices 2 and 4 go into the space below the line; when off, the dots of all voices go into the space above.</source>
         <translation type="unfinished">For a note on a staff line, the dots of voices 2 and 4 go into the space below the line; when off, the dots of all voices go into the space above.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="159"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="164"/>
         <source>Clearance between a flag and the dot below it</source>
         <translation type="unfinished">Clearance between a flag and the dot below it</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="160"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="165"/>
         <source>On a stem-up note with a flag, the dots stay beside the notehead only if the flag ends at least this far above the top dot; otherwise they move to the right of the flag.</source>
         <translation type="unfinished">On a stem-up note with a flag, the dots stay beside the notehead only if the flag ends at least this far above the top dot; otherwise they move to the right of the flag.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="169"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="174"/>
         <source>Voices sharing a staff</source>
         <translation type="unfinished">Voices sharing a staff</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="175"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="180"/>
         <source>Voices which sound together with their stems in the same direction are set like one chord: a second between them is written on both sides of the stem and their dots line up in one column. When off, each voice is placed on its own.</source>
         <translation type="unfinished">Voices which sound together with their stems in the same direction are set like one chord: a second between them is written on both sides of the stem and their dots line up in one column. When off, each voice is placed on its own.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="184"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="189"/>
         <source>Dotted and undotted unisons share one notehead</source>
         <translation type="unfinished">Dotted and undotted unisons share one notehead</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="185"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="190"/>
         <source>Two voices on the same pitch with the same kind of notehead share it even when they have a different number of dots; when off, they are set side by side.</source>
         <translation type="unfinished">Two voices on the same pitch with the same kind of notehead share it even when they have a different number of dots; when off, they are set side by side.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="193"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="198"/>
         <source>Gap between voices set side by side</source>
         <translation type="unfinished">Gap between voices set side by side</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="194"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="199"/>
         <source>Space between the two columns of noteheads when the voices cannot overlap: a unison which cannot share a notehead, or interlocking voices with a second between them.</source>
         <translation type="unfinished">Space between the two columns of noteheads when the voices cannot overlap: a unison which cannot share a notehead, or interlocking voices with a second between them.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="205"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="210"/>
         <source>Gap when the up-stem voice is set to the right</source>
         <translation type="unfinished">Gap when the up-stem voice is set to the right</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="206"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="211"/>
         <source>Used when only the up-stem voice is dotted in a unison or second, or when its noteheads must stay clear of a flag of the down-stem voice: the up-stem voice then stands to the right, this far from the other noteheads.</source>
         <translation type="unfinished">Used when only the up-stem voice is dotted in a unison or second, or when its noteheads must stay clear of a flag of the down-stem voice: the up-stem voice then stands to the right, this far from the other noteheads.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="218"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="223"/>
         <source>Overlap of the noteheads in a crossed second</source>
         <translation type="unfinished">Overlap of the noteheads in a crossed second</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="219"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="224"/>
         <source>When the down-stem voice lies a second above the up-stem voice, the up-stem notehead stands to the right and is pushed into the other notehead by this much; 0 sets them edge to edge.</source>
         <translation type="unfinished">When the down-stem voice lies a second above the up-stem voice, the up-stem notehead stands to the right and is pushed into the other notehead by this much; 0 sets them edge to edge.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="230"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="235"/>
         <source>Gap in a crossed second with dots</source>
         <translation type="unfinished">Gap in a crossed second with dots</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="231"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="236"/>
         <source>When the down-stem voice lies a second above the up-stem voice and only it is dotted, it is set to the right, this far from the other notehead.</source>
         <translation type="unfinished">When the down-stem voice lies a second above the up-stem voice and only it is dotted, it is set to the right, this far from the other notehead.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="242"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="247"/>
         <source>Gap beside a flagged down-stem voice</source>
         <translation type="unfinished">Gap beside a flagged down-stem voice</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="243"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="248"/>
         <source>When the voices overlap and only the down-stem voice has a flag, that voice is set to the right, with its stem this far from the noteheads of the up-stem voice, so that the flag does not run into them.</source>
         <translation type="unfinished">When the voices overlap and only the down-stem voice has a flag, that voice is set to the right, with its stem this far from the noteheads of the up-stem voice, so that the flag does not run into them.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="254"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="259"/>
         <source>Stem to noteheads of the other voice</source>
         <translation type="unfinished">Stem to noteheads of the other voice</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="255"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="260"/>
         <source>When the voices interlock without a unison or a second, the up-stem voice is moved right until every stem is this far from the noteheads of the other voice.</source>
         <translation type="unfinished">When the voices interlock without a unison or a second, the up-stem voice is moved right until every stem is this far from the noteheads of the other voice.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="265"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="270"/>
         <source>Stem or flag to ledger lines of the other voice</source>
         <translation type="unfinished">Stem or flag to ledger lines of the other voice</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="266"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="271"/>
         <source>Outside the staff, where the stem of one voice passes the ledger lines of the other, the voices are moved apart until the stem or flag is this far from the end of those ledger lines.</source>
         <translation type="unfinished">Outside the staff, where the stem of one voice passes the ledger lines of the other, the voices are moved apart until the stem or flag is this far from the end of those ledger lines.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="276"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="281"/>
         <source>Grace notes</source>
         <translation type="unfinished">Grace notes</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="282"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="287"/>
         <source>Grace note stems always up</source>
         <translation type="unfinished">Grace note stems always up</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="283"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="288"/>
         <source>In a single voice, grace notes have their stems up whatever their pitch; when off, their stems follow the staff position like those of normal notes. With several voices the stem direction follows the voice in both cases.</source>
         <translation type="unfinished">In a single voice, grace notes have their stems up whatever their pitch; when off, their stems follow the staff position like those of normal notes. With several voices the stem direction follows the voice in both cases.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="293"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="298"/>
         <source>Smallest gap between a grace note and the normal note or rest next to it.</source>
         <translation type="unfinished">Smallest gap between a grace note and the normal note or rest next to it.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="302"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="307"/>
         <source>Smallest gap between two successive grace notes.</source>
         <translation type="unfinished">Smallest gap between two successive grace notes.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="310"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="315"/>
         <source>How far from the end of the stem the slash starts, on a grace note with a curved flag.</source>
         <translation type="unfinished">How far from the end of the stem the slash starts, on a grace note with a curved flag.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="319"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="324"/>
         <source>Measured from the horizontal: a larger angle makes the slash steeper.</source>
         <translation type="unfinished">Measured from the horizontal: a larger angle makes the slash steeper.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="338"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="343"/>
         <source>Slash distance from stem tip without a curved flag</source>
         <translation type="unfinished">Slash distance from stem tip without a curved flag</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="339"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="344"/>
         <source>As a multiple of ‘Grace note slash distance from stem tip’: on beamed grace notes, on stems without a flag and with straight flags the slash sits nearer the end of the stem.</source>
         <translation type="unfinished">As a multiple of ‘Grace note slash distance from stem tip’: on beamed grace notes, on stems without a flag and with straight flags the slash sits nearer the end of the stem.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="350"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="355"/>
         <source>Slash angle with two or more curved flags</source>
         <translation type="unfinished">Slash angle with two or more curved flags</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="351"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="356"/>
         <source>As a multiple of ‘Grace note slash angle’, so that the slash crosses the taller double flags of Bravura, Finale Maestro and Gonville; other music fonts are not affected.</source>
         <translation type="unfinished">As a multiple of ‘Grace note slash angle’, so that the slash crosses the taller double flags of Bravura, Finale Maestro and Gonville; other music fonts are not affected.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="363"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="368"/>
         <source>Length of the slash drawn through the first stem and the beam of a group of beamed grace notes.</source>
         <translation type="unfinished">Length of the slash drawn through the first stem and the beam of a group of beamed grace notes.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="373"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="378"/>
         <source>Slash lengthening when the beam slants away</source>
         <translation type="unfinished">Slash lengthening when the beam slants away</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="374"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="379"/>
         <source>On beamed grace notes the slash is made this many times longer when the beam slants away from it (a rising beam with stems up, a falling beam with stems down), so that it still crosses the beam.</source>
         <translation type="unfinished">On beamed grace notes the slash is made this many times longer when the beam slants away from it (a rising beam with stems up, a falling beam with stems down), so that it still crosses the beam.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="386"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="391"/>
         <source>Slash start to the left of the stem</source>
         <translation type="unfinished">Slash start to the left of the stem</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="387"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="392"/>
         <source>As a fraction of the notehead width: how far to the left of the stem the slash begins. On a grace note with neither flag nor beam it ends equally far to the right.</source>
         <translation type="unfinished">As a fraction of the notehead width: how far to the left of the stem the slash begins. On a grace note with neither flag nor beam it ends equally far to the right.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="412"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="417"/>
         <source>The line which joins the two noteheads stops this far from the centre of each of them.</source>
         <translation type="unfinished">The line which joins the two noteheads stops this far from the centre of each of them.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="420"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="425"/>
         <source>Lower accidental tucked under the upper one</source>
         <translation type="unfinished">Lower accidental tucked under the upper one</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="421"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="426"/>
         <source>When the two accidentals of an ambitus would collide, a lower flat or natural moves left by this fraction of its own width only and tucks under the upper accidental; 1 sets it fully to the left.</source>
         <translation type="unfinished">When the two accidentals of an ambitus would collide, a lower flat or natural moves left by this fraction of its own width only and tucks under the upper accidental; 1 sets it fully to the left.</translation>
     </message>
@@ -39236,17 +39276,17 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Gap between the stem or flag of one voice and the ledger lines of the other voice when offset voices lie outside the staff.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="396"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="401"/>
         <source>Ambitus</source>
         <translation type="unfinished">Ambitus</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="402"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="407"/>
         <source>Smallest gap between an ambitus and whatever stands on either side of it: clef, key signature, time signature or the first note.</source>
         <translation type="unfinished">Smallest gap between an ambitus and whatever stands on either side of it: clef, key signature, time signature or the first note.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="411"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="416"/>
         <source>Line to notehead distance</source>
         <translation type="unfinished">Line to notehead distance</translation>
     </message>
@@ -40208,249 +40248,254 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">The smallest vertical gap between a rest and the notes which another voice has at the same moment; a rest which would be nearer moves further away. For all rests except whole and half rests.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="78"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="79"/>
         <source>The same gap for whole and half rests, which move away by whole staff spaces because they hang from or sit on a line.</source>
         <translation type="unfinished">The same gap for whole and half rests, which move away by whole staff spaces because they hang from or sit on a line.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="88"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="89"/>
         <source>The smallest vertical gap between the rests which two voices have at the same moment; when they are nearer, both move apart.</source>
         <translation type="unfinished">The smallest vertical gap between the rests which two voices have at the same moment; when they are nearer, both move apart.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="97"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="99"/>
         <source>Full-measure rest: horizontal distance within which notes count</source>
         <translation type="unfinished">Full-measure rest: horizontal distance within which notes count</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="98"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="100"/>
         <source>Only notes of the other voices which are nearer to the rest than this, measured sideways, can push it up or down.</source>
         <translation type="unfinished">Only notes of the other voices which are nearer to the rest than this, measured sideways, can push it up or down.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="108"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="110"/>
         <source>Full-measure rest: vertical gap to notes of other voices</source>
         <translation type="unfinished">Full-measure rest: vertical gap to notes of other voices</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="109"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="111"/>
         <source>The rest moves up (voice 1) or down (other voices) by whole staff spaces until it is at least this far from those notes.</source>
         <translation type="unfinished">The rest moves up (voice 1) or down (other voices) by whole staff spaces until it is at least this far from those notes.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="117"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="119"/>
         <source>Multimeasure rests</source>
         <translation type="unfinished">Multimeasure rests</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="122"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="124"/>
         <source>Create multimeasure rests</source>
         <translation type="unfinished">Create multimeasure rests</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="123"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="125"/>
         <source>Empty measures which follow each other are printed as one rest with the number of measures above it.</source>
         <translation type="unfinished">Empty measures which follow each other are printed as one rest with the number of measures above it.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="133"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="135"/>
         <source>Fewer empty measures in a row than this are left as single measures.</source>
         <translation type="unfinished">Fewer empty measures in a row than this are left as single measures.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="147"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="149"/>
         <source>What a multimeasure rest of one measure looks like. Only matters when ‘Minimum number of empty measures’ is 1.</source>
         <translation type="unfinished">What a multimeasure rest of one measure looks like. Only matters when ‘Minimum number of empty measures’ is 1.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="152"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="154"/>
         <source>Use normal rest</source>
         <translation type="unfinished">Use normal rest</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="153"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="155"/>
         <source>Use H-bar</source>
         <translation type="unfinished">Use H-bar</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="164"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="166"/>
         <source>Prints a 1 above the whole rest of a single empty measure. An H-bar always has its number.</source>
         <translation type="unfinished">Prints a 1 above the whole rest of a single empty measure. An H-bar always has its number.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="172"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="175"/>
         <source>Width of multimeasure rests</source>
         <translation type="unfinished">Width of multimeasure rests</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="179"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="182"/>
         <source>Basic width</source>
         <translation type="unfinished">Basic width</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="180"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="183"/>
         <source>Whether a multimeasure rest takes the room of one measure of the time signature (wider in 4/4 than in 2/4) or the same room in every time signature.</source>
         <translation type="unfinished">Whether a multimeasure rest takes the room of one measure of the time signature (wider in 4/4 than in 2/4) or the same room in every time signature.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="184"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="187"/>
         <source>Proportional to time signature</source>
         <translation type="unfinished">Proportional to time signature</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="185"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="188"/>
         <source>The same in every time signature</source>
         <translation type="unfinished">The same in every time signature</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="194"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="197"/>
         <source>Fixed basic width, in quarter notes</source>
         <translation type="unfinished">Fixed basic width, in quarter notes</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="195"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="198"/>
         <source>The rest takes the room of a note of this many quarter notes: 2 the room of a half note, 4 that of a whole note. Only with ‘Basic width’ set to ‘The same in every time signature’.</source>
         <translation type="unfinished">The rest takes the room of a note of this many quarter notes: 2 the room of a half note, 4 that of a whole note. Only with ‘Basic width’ set to ‘The same in every time signature’.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="212"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="214"/>
         <source>A measure with a multimeasure rest is never narrower than this, however tightly the system is spaced.</source>
         <translation type="unfinished">A measure with a multimeasure rest is never narrower than this, however tightly the system is spaced.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="224"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="241"/>
         <source>Number of further measures which widen the rest</source>
         <translation type="unfinished">Number of further measures which widen the rest</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="225"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="242"/>
         <source>Every measure beyond the ‘Longest rest at the basic width’ widens the rest by one beat (one quarter note when the basic width is fixed); after this many it grows no more.</source>
         <translation type="unfinished">Every measure beyond the ‘Longest rest at the basic width’ widens the rest by one beat (one quarter note when the basic width is fixed); after this many it grows no more.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="238"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="253"/>
+        <source>Number</source>
+        <comment>multimeasure rest number</comment>
+        <translation type="unfinished">Number</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="226"/>
         <source>Longest rest at the basic width</source>
         <translation type="unfinished">Longest rest at the basic width</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="239"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="227"/>
         <source>A multimeasure rest of up to this many measures has the basic width; longer rests are wider.</source>
         <translation type="unfinished">A multimeasure rest of up to this many measures has the basic width; longer rests are wider.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="251"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="37"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="58"/>
         <source>Number</source>
         <translation type="unfinished">Number</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="260"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="262"/>
         <source>Measured from the top staff line to the lower edge of the number; negative values are above the line.</source>
         <translation type="unfinished">Measured from the top staff line to the lower edge of the number; negative values are above the line.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="272"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="274"/>
         <source>Lowest position on one-line staves</source>
         <translation type="unfinished">Lowest position on one-line staves</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="273"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="275"/>
         <source>On a staff of one line the number is never lower than this, whatever ‘Vertical position’ says; negative values are above the line.</source>
         <translation type="unfinished">On a staff of one line the number is never lower than this, whatever ‘Vertical position’ says; negative values are above the line.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="288"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="290"/>
         <source>When the number is placed so low that it stands on the H-bar, the bar is interrupted around it.</source>
         <translation type="unfinished">When the number is placed so low that it stands on the H-bar, the bar is interrupted around it.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="298"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="300"/>
         <source>Space beside the number in a broken H-bar</source>
         <translation type="unfinished">Space beside the number in a broken H-bar</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="299"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="301"/>
         <source>The bar is interrupted for the width of the number plus this much, half of it on each side. Only with ‘Break H-bar if number overlaps’ on.</source>
         <translation type="unfinished">The bar is interrupted for the width of the number plus this much, half of it on each side. Only with ‘Break H-bar if number overlaps’ on.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="313"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="315"/>
         <source>On a piano or another instrument with several staves the number is printed once, halfway between two staves, instead of above each staff.</source>
         <translation type="unfinished">On a piano or another instrument with several staves the number is printed once, halfway between two staves, instead of above each staff.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="321"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="323"/>
         <source>H-bar</source>
         <translation type="unfinished">H-bar</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="322"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="324"/>
         <source>The thick horizontal bar with a short vertical stroke at each end.</source>
         <translation type="unfinished">The thick horizontal bar with a short vertical stroke at each end.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="330"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="332"/>
         <source>H-bar thickness</source>
         <translation type="unfinished">H-bar thickness</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="331"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="333"/>
         <source>Thickness of the thick horizontal bar of a multimeasure rest.</source>
         <translation type="unfinished">Thickness of the thick horizontal bar of a multimeasure rest.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="342"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="344"/>
         <source>End-stroke thickness</source>
         <translation type="unfinished">End-stroke thickness</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="343"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="345"/>
         <source>Thickness of the two short vertical strokes at the ends of the H-bar.</source>
         <translation type="unfinished">Thickness of the two short vertical strokes at the ends of the H-bar.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="353"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="355"/>
         <source>End-stroke height</source>
         <translation type="unfinished">End-stroke height</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="354"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="356"/>
         <source>Height of the two short vertical strokes at the ends of the H-bar (2 sp spans from the second to the fourth staff line).</source>
         <translation type="unfinished">Height of the two short vertical strokes at the ends of the H-bar (2 sp spans from the second to the fourth staff line).</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="367"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="369"/>
         <source>The space left free between each end of the H-bar and the barline (or the clef, key or time signature) next to it; a larger value makes the bar shorter.</source>
         <translation type="unfinished">The space left free between each end of the H-bar and the barline (or the clef, key or time signature) next to it; a larger value makes the bar shorter.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="376"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="378"/>
         <source>Old-style multimeasure rests</source>
         <translation type="unfinished">Old-style multimeasure rests</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="383"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="385"/>
         <source>Use old-style multimeasure rests</source>
         <translation type="unfinished">Use old-style multimeasure rests</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="384"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="386"/>
         <source>Short multimeasure rests are drawn with whole, double whole and longa rest symbols under the number, instead of the H-bar.</source>
         <translation type="unfinished">Short multimeasure rests are drawn with whole, double whole and longa rest symbols under the number, instead of the H-bar.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="395"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="397"/>
         <source>Rests of more measures than this are drawn with the H-bar.</source>
         <translation type="unfinished">Rests of more measures than this are drawn with the H-bar.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="407"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="409"/>
         <source>The gap between neighbouring rest symbols of an old-style multimeasure rest.</source>
         <translation type="unfinished">The gap between neighbouring rest symbols of an old-style multimeasure rest.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="163"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="165"/>
         <source>Show number ‘1’</source>
         <translation type="unfinished">Show number ‘1’</translation>
     </message>
@@ -40472,7 +40517,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Minimum vertical gap between a rest and the notes of another voice at the same position; applies to all rests except whole and half rests.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="77"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="78"/>
         <source>Whole and half rests to notes of another voice</source>
         <translation type="unfinished">Whole and half rests to notes of another voice</translation>
     </message>
@@ -40481,7 +40526,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Minimum vertical gap between a whole or half rest and the notes of another voice at the same position.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="87"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="88"/>
         <source>Rest to rest of another voice</source>
         <translation type="unfinished">Rest to rest of another voice</translation>
     </message>
@@ -43316,230 +43361,243 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">On: stems whose tip stands out beyond the staff are shortened by the built-in rules, governed by the next four values. Off: the stem length is taken from the table ‘Custom stem length by notehead position’ instead.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="87"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="88"/>
         <source>A stem whose tip would stand out beyond the staff (an up-stem on a high note, a down-stem on a low note) is shortened, the more the further it reaches out. Only with ‘Apply default stem shortening rules’ on.</source>
         <translation type="unfinished">A stem whose tip would stand out beyond the staff (an up-stem on a high note, a down-stem on a low note) is shortened, the more the further it reaches out. Only with ‘Apply default stem shortening rules’ on.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="97"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="100"/>
         <source>The shortening never makes a stem shorter than this. Only with ‘Shorten stems’ on.</source>
         <translation type="unfinished">The shortening never makes a stem shorter than this. Only with ‘Shorten stems’ on.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="109"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="113"/>
         <source>How far the stem tip must stand out beyond the outer staff line before the stem is shortened: 1 is half a staff space, 2 a whole one. Only with ‘Shorten stems’ on.</source>
         <translation type="unfinished">How far the stem tip must stand out beyond the outer staff line before the stem is shortened: 1 is half a staff space, 2 a whole one. Only with ‘Shorten stems’ on.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="123"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="127"/>
         <source>Takes the place of ‘Shortest stem’ when ‘Beam distance’ on the Beams page is ‘Wide’.</source>
         <translation type="unfinished">Takes the place of ‘Shortest stem’ when ‘Beam distance’ on the Beams page is ‘Wide’.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="131"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="137"/>
         <source>Custom stem length by notehead position</source>
         <translation type="unfinished">Custom stem length by notehead position</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="132"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="138"/>
         <source>Used when ‘Apply default stem shortening rules’ is off. Positions are shown for stems pointing up on a five-line staff; stems pointing down mirror them. On other staves they are counted from the staff line nearest the stem tip. Noteheads beyond the opposite staff line keep the default rules. Flagged notes always use the standard stem length. Stems still lengthen for beams and flags that would otherwise collide.</source>
         <translation type="unfinished">Used when ‘Apply default stem shortening rules’ is off. Positions are shown for stems pointing up on a five-line staff; stems pointing down mirror them. On other staves they are counted from the staff line nearest the stem tip. Noteheads beyond the opposite staff line keep the default rules. Flagged notes always use the standard stem length. Stems still lengthen for beams and flags that would otherwise collide.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="138"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="393"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="144"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="390"/>
         <source>Notehead position</source>
         <translation type="unfinished">Notehead position</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="140"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="146"/>
         <source>Top line and above</source>
         <translation type="unfinished">Top line and above</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="141"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="147"/>
         <source>4th space</source>
         <translation type="unfinished">4th space</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="142"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="148"/>
         <source>4th line</source>
         <translation type="unfinished">4th line</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="143"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="149"/>
         <source>3rd space</source>
         <translation type="unfinished">3rd space</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="144"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="150"/>
         <source>Middle line</source>
         <translation type="unfinished">Middle line</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="145"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="151"/>
         <source>2nd space</source>
         <translation type="unfinished">2nd space</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="146"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="152"/>
         <source>2nd line</source>
         <translation type="unfinished">2nd line</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="147"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="153"/>
         <source>1st space</source>
         <translation type="unfinished">1st space</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="148"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="154"/>
         <source>Bottom line</source>
         <translation type="unfinished">Bottom line</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="151"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="157"/>
         <source>Stem length</source>
         <translation type="unfinished">Stem length</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="265"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="271"/>
         <source>Stem length with flags and beams</source>
         <translation type="unfinished">Stem length with flags and beams</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="266"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="272"/>
         <source>Stem lengths are worked out in quarter staff spaces: the values of this section are rounded to 0.25 sp.</source>
         <translation type="unfinished">Stem lengths are worked out in quarter staff spaces: the values of this section are rounded to 0.25 sp.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="274"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="280"/>
         <source>Added to the standard stem length of notes under three beams. With four or more beams the stem grows by one beam distance for every beam beyond three instead.</source>
         <translation type="unfinished">Added to the standard stem length of notes under three beams. With four or more beams the stem grows by one beam distance for every beam beyond three instead.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="284"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="290"/>
         <source>Shortening of beamed stems ending in mid-space</source>
         <translation type="unfinished">Shortening of beamed stems ending in mid-space</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="285"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="291"/>
         <source>A stem with one or two beams whose tip would fall in the middle of a staff space is shortened by this much; with 0.25 sp the beam then lies centred on a staff line. 0 switches it off.</source>
         <translation type="unfinished">A stem with one or two beams whose tip would fall in the middle of a staff space is shortened by this much; with 0.25 sp the beam then lies centred on a staff line. 0 switches it off.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="294"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="300"/>
         <source>Free stem under the beams</source>
         <translation type="unfinished">Free stem under the beams</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="295"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="301"/>
         <source>A note in a beamed group, or in a two-note tremolo, keeps at least this much stem between its notehead and the nearest beam before the beam is positioned; the height of the beams comes on top.</source>
         <translation type="unfinished">A note in a beamed group, or in a two-note tremolo, keeps at least this much stem between its notehead and the nearest beam before the beam is positioned; the height of the beams comes on top.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="301"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="420"/>
+        <source>Added to the shortest stem of a note with four or more beams whose notehead lies inside the staff (rounded to quarter spaces).</source>
+        <translation type="unfinished">Added to the shortest stem of a note with four or more beams whose notehead lies inside the staff (rounded to quarter spaces).</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="441"/>
+        <source>Straight</source>
+        <comment>flag style</comment>
+        <translation type="unfinished">Straight</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="476"/>
+        <source>A flag taller than this counts as this tall when the stem is made long enough for it, so that music fonts with very long flags do not give overlong stems (most visible on short flagged notes with tremolo strokes).</source>
+        <translation type="unfinished">A flag taller than this counts as this tall when the stem is made long enough for it, so that music fonts with very long flags do not give overlong stems (most visible on short flagged notes with tremolo strokes).</translation>
+    </message>
+    <message>
         <source>No beam</source>
         <translation type="unfinished">No beam</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="302"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="307"/>
         <source>One beam</source>
         <translation type="unfinished">One beam</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="303"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="308"/>
         <source>Two beams</source>
         <translation type="unfinished">Two beams</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="304"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="309"/>
         <source>Three or more beams</source>
         <translation type="unfinished">Three or more beams</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="307"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="312"/>
         <source>Shortest stem between notehead and beam</source>
         <translation type="unfinished">Shortest stem between notehead and beam</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="342"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="338"/>
         <source>Notes far outside the staff</source>
         <translation type="unfinished">Notes far outside the staff</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="343"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="339"/>
         <source>The stem of a note on ledger lines is lengthened until its tip is this far inside the staff, measured from the staff line nearest the notehead; 2 sp is the middle line of a five-line staff. Unbeamed and flagged notes, and small notes, use the first row.</source>
         <translation type="unfinished">The stem of a note on ledger lines is lengthened until its tip is this far inside the staff, measured from the staff line nearest the notehead; 2 sp is the middle line of a five-line staff. Unbeamed and flagged notes, and small notes, use the first row.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="349"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="345"/>
         <source>Up to two beams</source>
         <translation type="unfinished">Up to two beams</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="350"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="346"/>
         <source>Three beams</source>
         <translation type="unfinished">Three beams</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="351"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="347"/>
         <source>Four beams</source>
         <translation type="unfinished">Four beams</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="352"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="348"/>
         <source>Four beams (wide beam distance)</source>
         <translation type="unfinished">Four beams (wide beam distance)</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="355"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="351"/>
         <source>Stem reaches into the staff by</source>
         <translation type="unfinished">Stem reaches into the staff by</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="389"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="386"/>
         <source>Four beams just outside the staff</source>
         <translation type="unfinished">Four beams just outside the staff</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="390"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="387"/>
         <source>For a note with four beams which sits just outside the staff with its stem pointing towards the staff: on the first ledger line, or one or two steps beyond it.</source>
         <translation type="unfinished">For a note with four beams which sits just outside the staff with its stem pointing towards the staff: on the first ledger line, or one or two steps beyond it.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="395"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="392"/>
         <source>First ledger line</source>
         <translation type="unfinished">First ledger line</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="396"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="393"/>
         <source>Beyond the first ledger line</source>
         <translation type="unfinished">Beyond the first ledger line</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="399"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="396"/>
         <source>Shortest stem with four beams</source>
         <translation type="unfinished">Shortest stem with four beams</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="422"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="419"/>
         <source>Extra stem length for four or more beams inside the staff</source>
         <translation type="unfinished">Extra stem length for four or more beams inside the staff</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="423"/>
         <source>Added to the shortest stem of a note with four or more beams whose notehead lies inside the staff, in quarter staff spaces: 1 makes those stems 0.25 sp longer.</source>
         <translation type="unfinished">Added to the shortest stem of a note with four or more beams whose notehead lies inside the staff, in quarter staff spaces: 1 makes those stems 0.25 sp longer.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="441"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="89"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="440"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="177"/>
         <source>Traditional</source>
         <translation type="unfinished">Traditional</translation>
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/GlissandoNoteLinePage.qml" line="44"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="442"/>
         <source>Straight</source>
         <translation type="unfinished">Straight</translation>
     </message>
@@ -43554,27 +43612,26 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Taken off the height of a curved flag when working out how much stem the flag needs, because its tip curls away from the stem; a larger value allows a shorter stem. It shows on flagged notes with tremolo strokes: ordinary stems are longer than their flags need anyway.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="461"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="463"/>
         <source>Flag height the stem need not cover, stem down</source>
         <translation type="unfinished">Flag height the stem need not cover, stem down</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="462"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="464"/>
         <source>The same for down-stem notes, whose flags are shaped differently.</source>
         <translation type="unfinished">The same for down-stem notes, whose flags are shaped differently.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="472"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="475"/>
         <source>Largest flag height the stem makes room for</source>
         <translation type="unfinished">Largest flag height the stem makes room for</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="473"/>
         <source>A flag taller than this counts as this tall when the stem is made long enough for it, so that music fonts with very long flags do not give overlong stems.</source>
         <translation type="unfinished">A flag taller than this counts as this tall when the stem is made long enough for it, so that music fonts with very long flags do not give overlong stems.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="122"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="126"/>
         <source>Shortest stem with wide beam distance</source>
         <translation type="unfinished">Shortest stem with wide beam distance</translation>
     </message>
@@ -43583,7 +43640,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Lower limit for stems shortened outside the staff when the wide beam distance is on (replaces ‘Shortest stem’ in that case).</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="273"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="279"/>
         <source>Extra stem length for three beams</source>
         <translation type="unfinished">Extra stem length for three beams</translation>
     </message>
@@ -43678,7 +43735,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Stem direction of a note on the middle staff line, and of chords and beamed groups whose notes balance around it: down when off, up when on.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="433"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="432"/>
         <source>Flags</source>
         <translation type="unfinished">Flags</translation>
     </message>
@@ -43727,7 +43784,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Factor applied to the stem slash angle on grace notes with two or more curved flags, to follow their heavier flags (Bravura, Finale Maestro and Gonville only).</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="362"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="367"/>
         <source>Slash length on beamed grace notes</source>
         <translation type="unfinished">Slash length on beamed grace notes</translation>
     </message>
@@ -44397,73 +44454,73 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Gap between the end of the stem and the stroke nearest to it. On flagged and beamed notes the room for the flag or the beams comes on top.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="82"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="167"/>
         <source>Strokes between two half notes</source>
         <translation type="unfinished">Strokes between two half notes</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="83"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="168"/>
         <source>‘Default’: all strokes stop short of both stems. ‘Traditional’: all strokes join the two stems like beams. ‘Traditional alternative’: only the outer stroke joins the stems, the others stop short of them. Not used on tablature staves.</source>
         <translation type="unfinished">‘Default’: all strokes stop short of both stems. ‘Traditional’: all strokes join the two stems like beams. ‘Traditional alternative’: only the outer stroke joins the stems, the others stop short of them. Not used on tablature staves.</translation>
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="266"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="88"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="176"/>
         <source>Default</source>
         <translation type="unfinished">Default</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="90"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="178"/>
         <source>Traditional alternative</source>
         <translation type="unfinished">Traditional alternative</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="104"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="89"/>
         <source>On a note with a straight flag the strokes are set this much further from the stem end than ‘Distance from stem end’, to leave room for the flag.</source>
         <translation type="unfinished">On a note with a straight flag the strokes are set this much further from the stem end than ‘Distance from stem end’, to leave room for the flag.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="113"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="101"/>
         <source>The same on an up-stem note with a curved flag.</source>
         <translation type="unfinished">The same on an up-stem note with a curved flag.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="120"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="111"/>
         <source>The same on a down-stem note with a curved flag, whose flag is shaped differently.</source>
         <translation type="unfinished">The same on a down-stem note with a curved flag, whose flag is shaped differently.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="130"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="122"/>
         <source>Added once more when the note has two or more straight flags (sixteenth notes and shorter).</source>
         <translation type="unfinished">Added once more when the note has two or more straight flags (sixteenth notes and shorter).</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="139"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="133"/>
         <source>Added once more when the note has two or more curved flags (sixteenth notes and shorter).</source>
         <translation type="unfinished">Added once more when the note has two or more curved flags (sixteenth notes and shorter).</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="148"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="143"/>
         <source>A buzz roll (the Z on the stem) on an up-stem note is set this much further from the stem end.</source>
         <translation type="unfinished">A buzz roll (the Z on the stem) on an up-stem note is set this much further from the stem end.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="157"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="153"/>
         <source>How much each stroke rises from its left end to its right end, as a multiple of the stroke thickness: 1 lifts the right end by one thickness, 0 draws level strokes.</source>
         <translation type="unfinished">How much each stroke rises from its left end to its right end, as a multiple of the stroke thickness: 1 lifts the right end by one thickness, 0 draws level strokes.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="172"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="187"/>
         <source>Horizontal gap between each of the two stems and the ends of the strokes, where the strokes do not join the stems (in the traditional alternate style: for the inner strokes).</source>
         <translation type="unfinished">Horizontal gap between each of the two stems and the ends of the strokes, where the strokes do not join the stems (in the traditional alternate style: for the inner strokes).</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="182"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="199"/>
         <source>When the two notes stand so close that the strokes would be shorter than this, the gap to the stems is narrowed to keep them this long.</source>
         <translation type="unfinished">When the two notes stand so close that the strokes would be shorter than this, the gap to the stems is narrowed to keep them this long.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="193"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="211"/>
         <source>The narrowing never takes the gap below this, even if the strokes then become shorter than ‘Shortest stroke before the gap is reduced’.</source>
         <translation type="unfinished">The narrowing never takes the gap below this, even if the strokes then become shorter than ‘Shortest stroke before the gap is reduced’.</translation>
     </message>
@@ -44488,12 +44545,12 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Gap between a tremolo and what is outside it</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="96"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="81"/>
         <source>Single-note tremolos</source>
         <translation type="unfinished">Single-note tremolos</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="103"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="88"/>
         <source>Extra distance from stem end, straight flag</source>
         <translation type="unfinished">Extra distance from stem end, straight flag</translation>
     </message>
@@ -44502,7 +44559,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Single-note tremolo on a note with straight flags: distance added between the stem end and the tremolo to leave room for the flag.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="112"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="100"/>
         <source>Extra distance from stem end, curved flag, stem up</source>
         <translation type="unfinished">Extra distance from stem end, curved flag, stem up</translation>
     </message>
@@ -44511,7 +44568,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Single-note tremolo on an up-stem note with a curved flag: distance added between the stem end and the tremolo to leave room for the flag.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="119"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="110"/>
         <source>Extra distance from stem end, curved flag, stem down</source>
         <translation type="unfinished">Extra distance from stem end, curved flag, stem down</translation>
     </message>
@@ -44520,7 +44577,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">The same for a down-stem note with a curved flag.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="129"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="121"/>
         <source>Further distance for two or more straight flags</source>
         <translation type="unfinished">Further distance for two or more straight flags</translation>
     </message>
@@ -44529,7 +44586,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Single-note tremolo on a note with two or more straight flags: distance added on top of the straight-flag distance.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="138"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="132"/>
         <source>Further distance for two or more curved flags</source>
         <translation type="unfinished">Further distance for two or more curved flags</translation>
     </message>
@@ -44538,7 +44595,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Single-note tremolo on a note with two or more curved flags: distance added on top of the curved-flag distance.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="147"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="142"/>
         <source>Buzz roll extra distance from stem end, stem up</source>
         <translation type="unfinished">Buzz roll extra distance from stem end, stem up</translation>
     </message>
@@ -44547,7 +44604,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Distance added between the stem end and a buzz roll on an up-stem note.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="156"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="152"/>
         <source>Slant of single-note tremolo strokes</source>
         <translation type="unfinished">Slant of single-note tremolo strokes</translation>
     </message>
@@ -44556,12 +44613,12 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">How much each stroke of a single-note tremolo rises from its left to its right end, as a multiple of the stroke thickness (0 = level strokes).</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="165"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="161"/>
         <source>Two-note tremolos</source>
         <translation type="unfinished">Two-note tremolos</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="171"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="186"/>
         <source>Gap between strokes and stems</source>
         <translation type="unfinished">Gap between strokes and stems</translation>
     </message>
@@ -44570,7 +44627,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Two-note tremolo in the default style (and the inner strokes of the traditional alternate style): horizontal gap between each stem and the ends of the strokes.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="181"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="198"/>
         <source>Shortest stroke before the gap is reduced</source>
         <translation type="unfinished">Shortest stroke before the gap is reduced</translation>
     </message>
@@ -44579,7 +44636,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Two-note tremolo between closely spaced notes: if the strokes would become shorter than this, the gap to the stems is reduced to lengthen them.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="192"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="210"/>
         <source>Smallest gap between strokes and stems</source>
         <translation type="unfinished">Smallest gap between strokes and stems</translation>
     </message>
@@ -44715,32 +44772,32 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Ratio</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="67"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="68"/>
         <source>The digits are the tuplet numerals of the music font instead of the text font of the tuplet text style.</source>
         <translation type="unfinished">The digits are the tuplet numerals of the music font instead of the text font of the tuplet text style.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="76"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="79"/>
         <source>‘Graphical center’ puts the number in the middle of the bracket; ‘Rhythmic center’ puts it over the middle unit of the tuplet (the second eighth of an eighth-note triplet), which is somewhere else when the notes are of unequal length.</source>
         <translation type="unfinished">‘Graphical center’ puts the number in the middle of the bracket; ‘Rhythmic center’ puts it over the middle unit of the tuplet (the second eighth of an eighth-note triplet), which is somewhere else when the notes are of unequal length.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="82"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="85"/>
         <source>Graphical center</source>
         <translation type="unfinished">Graphical center</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="83"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="86"/>
         <source>Rhythmic center</source>
         <translation type="unfinished">Rhythmic center</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="91"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="95"/>
         <source>Number at the rhythmic centre: shift towards the stem</source>
         <translation type="unfinished">Number at the rhythmic centre: shift towards the stem</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="92"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="96"/>
         <source>When the rhythmic centre falls on a note and the number is on the stem side, the number moves this far from the middle of the notehead towards the stem, as a fraction of the notehead width (0.5 = exactly over the stem). Only with ‘Number alignment’ set to ‘Rhythmic center’.</source>
         <translation type="unfinished">When the rhythmic centre falls on a note and the number is on the stem side, the number moves this far from the middle of the notehead towards the stem, as a fraction of the notehead width (0.5 = exactly over the stem). Only with ‘Number alignment’ set to ‘Rhythmic center’.</translation>
     </message>
@@ -44796,7 +44853,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TextLinePage.qml" line="237"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TrillPage.qml" line="103"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TrillPage.qml" line="157"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="103"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="108"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/VoltasPage.qml" line="109"/>
         <source>Minimum distance from notes and signs</source>
         <translation type="unfinished">Minimum distance from notes and signs</translation>
@@ -44807,138 +44864,150 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Least vertical gap between a fermata and the note, articulations or other signs which lie between it and the staff.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="104"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="109"/>
         <source>Least vertical gap between a tuplet’s number or bracket and whatever lies on its side: notes, stems, beams, articulations, slurs and, with ‘Avoid staves’ on, the staff lines. ‘Vertical distance from stem’ and ‘Vertical distance from notehead’ cannot bring the bracket closer than this.</source>
         <translation type="unfinished">Least vertical gap between a tuplet’s number or bracket and whatever lies on its side: notes, stems, beams, articulations, slurs and, with ‘Avoid staves’ on, the staff lines. ‘Vertical distance from stem’ and ‘Vertical distance from notehead’ cannot bring the bracket closer than this.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="120"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="117"/>
+        <source>Edit tuplet text style</source>
+        <translation type="unfinished">Edit tuplet text style</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="123"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="135"/>
+        <source>Bracket</source>
+        <comment>tuplet bracket</comment>
+        <translation type="unfinished">Bracket</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="130"/>
         <source>‘Automatic’ leaves the bracket out where a beam already shows which notes belong to the tuplet.</source>
         <translation type="unfinished">‘Automatic’ leaves the bracket out where a beam already shows which notes belong to the tuplet.</translation>
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ChordSymbolsPage.qml" line="443"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="124"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="134"/>
         <source>Automatic</source>
         <translation type="unfinished">Automatic</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="140"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="153"/>
         <source>Length of the short vertical strokes at the two ends of the bracket. A number without a bracket stands this much further from the notes as well.</source>
         <translation type="unfinished">Length of the short vertical strokes at the two ends of the bracket. A number without a bracket stands this much further from the notes as well.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="149"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="163"/>
         <source>Gap between bracket and number</source>
         <translation type="unfinished">Gap between bracket and number</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="150"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="164"/>
         <source>The clear space on each side of the number where the bracket is interrupted.</source>
         <translation type="unfinished">The clear space on each side of the number where the bracket is interrupted.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="159"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="174"/>
         <source>Shortest bracket stroke beside the number</source>
         <translation type="unfinished">Shortest bracket stroke beside the number</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="160"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="175"/>
         <source>The horizontal stroke on each side of the number is at least this long, as a multiple of the ‘Bracket hook height’; a bracket over very close notes is widened to make room for it.</source>
         <translation type="unfinished">The horizontal stroke on each side of the number is at least this long, as a multiple of the ‘Bracket hook height’; a bracket over very close notes is widened to make room for it.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="171"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="187"/>
         <source>A beamed tuplet whose number is on the notehead side gets a bracket; turn off to print the number alone there too, as on the beam side. Only with ‘Bracket type’ set to ‘Automatic’.</source>
         <translation type="unfinished">A beamed tuplet whose number is on the notehead side gets a bracket; turn off to print the number alone there too, as on the beam side. Only with ‘Bracket type’ set to ‘Automatic’.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="179"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="197"/>
         <source>No bracket when the secondary beams mark off the tuplet</source>
         <translation type="unfinished">No bracket when the secondary beams mark off the tuplet</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="180"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="198"/>
         <source>A tuplet inside a longer beam gets no bracket when a break in the secondary beams, or neighbouring notes with fewer beams, already shows where it begins and ends; turn off to bracket every tuplet which does not fill its whole beam. Only with ‘Bracket type’ set to ‘Automatic’.</source>
         <translation type="unfinished">A tuplet inside a longer beam gets no bracket when a break in the secondary beams, or neighbouring notes with fewer beams, already shows where it begins and ends; turn off to bracket every tuplet which does not fill its whole beam. Only with ‘Bracket type’ set to ‘Automatic’.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="190"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="210"/>
         <source>Extend bracket to end of duration</source>
         <translation type="unfinished">Extend bracket to end of duration</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="191"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="211"/>
         <source>When the last note of a tuplet is a long one, the bracket runs on to the right over the time that note lasts instead of stopping at the note.</source>
         <translation type="unfinished">When the last note of a tuplet is a long one, the bracket runs on to the right over the time that note lasts instead of stopping at the note.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="200"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="221"/>
         <source>Extended bracket: gap before the next note or sign</source>
         <translation type="unfinished">Extended bracket: gap before the next note or sign</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="201"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="222"/>
         <source>The right end of an extended bracket stops at least this far before the following note, clef, barline or tuplet bracket. Only with ‘Extend bracket to end of duration’ on.</source>
         <translation type="unfinished">The right end of an extended bracket stops at least this far before the following note, clef, barline or tuplet bracket. Only with ‘Extend bracket to end of duration’ on.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="211"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="234"/>
         <source>The bracket runs parallel to the beam, or to the line through the tips of the first and last stems, however steep that is; ‘Maximum slope’ is then not applied.</source>
         <translation type="unfinished">The bracket runs parallel to the beam, or to the line through the tips of the first and last stems, however steep that is; ‘Maximum slope’ is then not applied.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="218"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="242"/>
         <source>Vertical distance from the notes</source>
         <translation type="unfinished">Vertical distance from the notes</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="225"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="249"/>
         <source>The steepest a bracket may be, as rise over length: 0.5 lets it climb one staff space for every two it runs. Steeper brackets are flattened by moving one end away from the notes.</source>
         <translation type="unfinished">The steepest a bracket may be, as rise over length: 0.5 lets it climb one staff space for every two it runs. Steeper brackets are flattened by moving one end away from the notes.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="235"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="260"/>
         <source>Gap between the ends of the bracket hooks and the stem tips, where the tuplet is on the stem side; also the gap to the staff when ‘Avoid staves’ has moved the bracket out.</source>
         <translation type="unfinished">Gap between the ends of the bracket hooks and the stem tips, where the tuplet is on the stem side; also the gap to the staff when ‘Avoid staves’ has moved the bracket out.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="247"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="272"/>
         <source>Gap between the ends of the bracket hooks and the noteheads, where the tuplet is on the notehead side.</source>
         <translation type="unfinished">Gap between the ends of the bracket hooks and the noteheads, where the tuplet is on the notehead side.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="258"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="283"/>
         <source>A bracket which would lie inside the staff is moved out, to just above the top line or below the bottom line.</source>
         <translation type="unfinished">A bracket which would lie inside the staff is moved out, to just above the top line or below the bottom line.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="265"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="290"/>
         <source>Horizontal distance from the notes</source>
         <translation type="unfinished">Horizontal distance from the notes</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="269"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="294"/>
         <source>How far the bracket reaches beyond the first and the last note: measured from the stem where the bracket is on the stem side, from the outer edge of the notehead where it is on the notehead side. Negative values pull the end inwards.</source>
         <translation type="unfinished">How far the bracket reaches beyond the first and the last note: measured from the stem where the bracket is on the stem side, from the outer edge of the notehead where it is on the notehead side. Negative values pull the end inwards.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="274"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="299"/>
         <source>Before the first note</source>
         <translation type="unfinished">Before the first note</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="275"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="300"/>
         <source>After the last note</source>
         <translation type="unfinished">After the last note</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="278"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="303"/>
         <source>From the stem</source>
         <translation type="unfinished">From the stem</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="279"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="304"/>
         <source>From the notehead</source>
         <translation type="unfinished">From the notehead</translation>
     </message>
@@ -44955,7 +45024,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Shortest horizontal bracket stroke kept on each side of the number, as a multiple of the hook height; a bracket that is too narrow is widened.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="170"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="186"/>
         <source>Bracket beamed tuplets on the notehead side</source>
         <translation type="unfinished">Bracket beamed tuplets on the notehead side</translation>
     </message>

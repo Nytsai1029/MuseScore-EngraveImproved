@@ -776,37 +776,17 @@ const std::map<QString, const char*>& optionsWhichAreDead()
 const std::set<QString>& optionsWhoseMusicCannotShowItYet()
 {
     static const std::set<QString> OPTIONS {
-        "accidentalColumnAlignThreshold",
-        "accidentalDisplacementSplitThreshold",
-        "accidentalLargeGroupLimit",
-        "accidentalNaturalSixthsShareColumn",
-        "accidentalOffsetOctaveAlignMaxDistance",
-        "accidentalSharpVerticalClearance",
-        "accidentalSmallGroupLimit",
         "arpeggioAccidentalDistanceMin",
         "arpeggioHiddenInStdIfTab",     // needs a standard staff linked to a tablature staff
-        // the custom-positioning deficit pass (beamtremololayout.cpp:1031) needs
-        // useDefaultBeamSlantRules=false + beamCustomPositioningRules=true AND a group where an end
-        // stem's deficit exceeds the allowance; every group tried had zero deficit
+        // custom-positioning deficit pass & medium/large slant inner-stem reductions (beamtremololayout.cpp)
         "beamCustomEndStemMaxShortening",
-        // the ledger-group branch of the same pass (beamtremololayout.cpp:1060): same switches, plus a
-        // group of notes all on ledger lines whose deep-end deficit exceeds the tolerance
         "beamCustomLedgerGroupMaxShortening",
-        // applyCustomLedgerGroupPosition (beamtremololayout.cpp:388): same switches, plus a ledger-line
-        // group whose base lands off the line grid with a toward-notes snap shortening it past the bound
-        "beamCustomLedgerGroupSnapShortening",
-        // offsetBeamToRemoveCollisions (beamtremololayout.cpp:484): the reduction binds only when the
-        // loop stops with the beam at an inner stem's anchor + reduction; for a slope above three quarter
-        // spaces every group tried snapped the beam above all inner tips instead (the small-slant case is
-        // shown by "\stemUp c'8[ e'8 f'8 f'8]")
         "beamInnerStemShorteningLargeSlant",
         "beamInnerStemShorteningMediumSlant",
+        // read460/tread.cpp:1821 rejects AccidentalBracket::BRACE (3) when reading a 4.60 file
         "bracketedAccidentalBraceYOffset",
-        "dotFlagVerticalClearance",
         "flagStemMaxHeight",
         "fullMeasureRestMinHorizontalClearance",
-        "minMMRestWidth",
-        "restChordMinClearanceWholeHalf",
         "slurArcClearanceMin",
         "slurShoulderLengthLong",
         "slurShoulderLengthMedium",
@@ -818,16 +798,12 @@ const std::set<QString>& optionsWhoseMusicCannotShowItYet()
         "slurSlantReductionMinLength",
 
         "slurTieShortLengthLimit",
-        "stemMinInnerLengthNoBeam",
-        "stemMinStaffOverlapFourBeamsWide",
         "tieArcStaffLineShortLength",
         // adjustTieForStaffLines (slurtielayout.cpp:3000-3017) treats a tie as small only on an inner note of a
         // chord with outside placement whose arc needs a staff-line correction, and the tie must also be 0.7 to
         // 0.95 sp high for the probe to matter: none of 233 ties tried (inner ties of five chords, spacing in steps
         // of 0.04, minimum tie height 0.5 to 1.0 sp) met both
         "tieSmallMaxHeight",
-        "tupletMaxSlope",
-        "tupletNumberRhythmicCenterStemShift",
         // playback only: which notes a glissando plays (Glissando::pitchSteps, spannersmetaparser.cpp)
         "glissandoStyle",
         "glissandoStyleHarp",

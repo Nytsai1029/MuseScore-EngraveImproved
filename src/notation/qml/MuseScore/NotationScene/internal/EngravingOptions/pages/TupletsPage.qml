@@ -63,15 +63,18 @@ EoPage {
 
         EoToggle {
             sid: "tupletUseSymbols"
+            musicStyle: ({ tupletNumberType: 0 })
             title: qsTrc("EditStyleBase", "Use musical symbols font for tuplet numbers")
             hint: qsTrc("notation/engravingoptions",
                         "The digits are the tuplet numerals of the music font instead of the text font of the tuplet " +
                         "text style.")
+            enabled: page.value("tupletNumberType") !== 2
         }
 
         EoChoice {
             sid: "tupletNumberRythmicCenter"
             music: "\\tuplet 5/4 { c''16 d''8 e''8 }"
+            musicStyle: ({ tupletNumberType: 0 })
             title: qsTrc("notation/editstyle/tupletCentering", "Number alignment")
             hint: qsTrc("notation/engravingoptions",
                         "‘Graphical center’ puts the number in the middle of the bracket; ‘Rhythmic center’ puts it " +
@@ -82,12 +85,13 @@ EoPage {
                 { value: false, title: qsTrc("notation/engravingoptions", "Graphical center") },
                 { value: true, title: qsTrc("notation/engravingoptions", "Rhythmic center") }
             ]
+            enabled: page.value("tupletNumberType") !== 2
         }
 
         EoNumber {
             sid: "tupletNumberRhythmicCenterStemShift"
-            music: "\\stemUp \\tuplet 3/2 { c''4 d''8 e''8 f''4 }"
-            musicStyle: ({ tupletNumberRythmicCenter: true, tupletDirection: 1 })
+            music: "\\stemUp \\tuplet 3/2 { c''4 d''4 e''8[ f''8] }"
+            musicStyle: ({ tupletNumberType: 0, tupletNumberRythmicCenter: true, tupletDirection: 1 })
             title: qsTrc("notation/engravingoptions", "Number at the rhythmic centre: shift towards the stem")
             hint: qsTrc("notation/engravingoptions",
                         "When the rhythmic centre falls on a note and the number is on the stem side, the number " +
@@ -96,6 +100,7 @@ EoPage {
                         "center’.")
             min: -1
             max: 1
+            enabled: page.value("tupletNumberType") !== 2 && Boolean(page.value("tupletNumberRythmicCenter"))
         }
 
         EoNumber {
@@ -107,36 +112,44 @@ EoPage {
                         "‘Vertical distance from stem’ and ‘Vertical distance from notehead’ cannot bring the " +
                         "bracket closer than this.")
         }
+
+        EoLink {
+            title: qsTrc("notation/engravingoptions", "Edit tuplet text style")
+            target: "tuplet"
+        }
     }
 
     EoSection {
-        title: qsTrc("notation/engravingoptions", "Bracket")
+        title: qsTrc("notation/engravingoptions", "Bracket", "tuplet bracket")
         music: "\\tuplet 3/2 { c''4 d'' e'' }"
 
         EoChoice {
             sid: "tupletBracketType"
             music: "\\tuplet 3/2 { c''8[ d'' e''] }"
-            title: qsTrc("EditStyleBase", "Bracket type:")
+            title: qsTrc("EditStyleBase", "Bracket type:", "Bracket type for tuplets")
             hint: qsTrc("notation/engravingoptions",
                         "‘Automatic’ leaves the bracket out where a beam already shows which notes belong to the " +
                         "tuplet.")
             choices: [
                 { value: 0, title: qsTrc("notation/engravingoptions", "Automatic") },
-                { value: 1, title: qsTrc("notation/engravingoptions", "Bracket") },
+                { value: 1, title: qsTrc("notation/engravingoptions", "Bracket", "tuplet bracket") },
                 { value: 2, title: qsTrc("notation/editstyle", "None", "no tuplet bracket type") }
             ]
         }
 
         EoNumber {
             sid: "tupletBracketWidth"
-            title: qsTrc("EditStyleBase", "Bracket thickness:")
+            musicStyle: ({ tupletBracketType: 1 })
+            title: qsTrc("EditStyleBase", "Bracket thickness:", "Tuplet bracket")
             min: 0.05
             max: 1
+            enabled: page.value("tupletBracketType") !== 2
         }
 
         EoNumber {
             sid: "tupletBracketHookHeight"
-            title: qsTrc("EditStyleBase", "Bracket hook height:")
+            musicStyle: ({ tupletBracketType: 1 })
+            title: qsTrc("EditStyleBase", "Bracket hook height:", "Tuplet bracket")
             hint: qsTrc("notation/engravingoptions",
                         "Length of the short vertical strokes at the two ends of the bracket. A number without a " +
                         "bracket stands this much further from the notes as well.")
@@ -146,10 +159,12 @@ EoPage {
 
         EoNumber {
             sid: "tupletBracketNumberGap"
+            musicStyle: ({ tupletBracketType: 1, tupletNumberType: 0, tupletBracketWidth: 0.25 })
             title: qsTrc("notation/engravingoptions", "Gap between bracket and number")
             hint: qsTrc("notation/engravingoptions",
                         "The clear space on each side of the number where the bracket is interrupted.")
             max: 2
+            enabled: page.value("tupletBracketType") !== 2 && page.value("tupletNumberType") !== 2
         }
 
         EoNumber {
@@ -161,56 +176,65 @@ EoPage {
                         "The horizontal stroke on each side of the number is at least this long, as a multiple of " +
                         "the ‘Bracket hook height’; a bracket over very close notes is widened to make room for it.")
             max: 3
+            enabled: page.value("tupletBracketType") !== 2
         }
 
         EoToggle {
             sid: "tupletBracketOnNoteheadSide"
             music: "\\stemUp \\tuplet 3/2 { c''8[ d''8 e''8] }"
-            musicStyle: ({ tupletDirection: 2 })
+            musicStyle: ({ tupletBracketType: 0, tupletDirection: 2 })
             title: qsTrc("notation/engravingoptions", "Bracket beamed tuplets on the notehead side")
             hint: qsTrc("notation/engravingoptions",
                         "A beamed tuplet whose number is on the notehead side gets a bracket; turn off to print the " +
                         "number alone there too, as on the beam side. Only with ‘Bracket type’ set to ‘Automatic’.")
+            enabled: page.value("tupletBracketType") === 0
         }
 
         EoToggle {
             sid: "tupletBracketOmitOnBeamSubgroup"
             music: "c''8[ d''8 \\tuplet 3/2 { e''16 f''16 g''16] }"
+            musicStyle: ({ tupletBracketType: 0 })
             title: qsTrc("notation/engravingoptions", "No bracket when the secondary beams mark off the tuplet")
             hint: qsTrc("notation/engravingoptions",
                         "A tuplet inside a longer beam gets no bracket when a break in the secondary beams, or " +
                         "neighbouring notes with fewer beams, already shows where it begins and ends; turn off to " +
                         "bracket every tuplet which does not fill its whole beam. Only with ‘Bracket type’ set to " +
                         "‘Automatic’.")
+            enabled: page.value("tupletBracketType") === 0
         }
 
         EoToggle {
             sid: "tupletExtendToEndOfDuration"
             music: "\\tuplet 3/2 { c''4 d''2 } \\tuplet 3/2 { c''4 d''2 }"
+            musicStyle: ({ tupletBracketType: 1 })
             title: qsTrc("notation/engravingoptions", "Extend bracket to end of duration")
             hint: qsTrc("notation/engravingoptions",
                         "When the last note of a tuplet is a long one, the bracket runs on to the right over the " +
                         "time that note lasts instead of stopping at the note.")
+            enabled: page.value("tupletBracketType") !== 2
         }
 
         EoNumber {
             sid: "tupletExtendToEndOfDurationPadding"
             music: "\\tuplet 3/2 { c''4 d''2 } \\tuplet 3/2 { c''4 d''2 }"
-            musicStyle: ({ tupletExtendToEndOfDuration: true })
+            musicStyle: ({ tupletBracketType: 1, tupletExtendToEndOfDuration: true })
             title: qsTrc("notation/engravingoptions", "Extended bracket: gap before the next note or sign")
             hint: qsTrc("notation/engravingoptions",
                         "The right end of an extended bracket stops at least this far before the following note, " +
                         "clef, barline or tuplet bracket. Only with ‘Extend bracket to end of duration’ on.")
             max: 3
+            enabled: page.value("tupletBracketType") !== 2 && Boolean(page.value("tupletExtendToEndOfDuration"))
         }
 
         EoToggle {
             sid: "tupletBracketFixedSlant"
             music: "\\tuplet 3/2 { c'4 g' e'' }"
+            musicStyle: ({ tupletBracketType: 1 })
             title: qsTrc("EditStyleBase", "Fixed slant (follow beam/stems)")
             hint: qsTrc("notation/engravingoptions",
                         "The bracket runs parallel to the beam, or to the line through the tips of the first and " +
                         "last stems, however steep that is; ‘Maximum slope’ is then not applied.")
+            enabled: page.value("tupletBracketType") !== 2
         }
     }
 
@@ -219,18 +243,19 @@ EoPage {
 
         EoNumber {
             sid: "tupletMaxSlope"
-            music: "\\tuplet 3/2 { c'4 c''4 c'''4 }"
-            systemWidth: 10
+            music: "\\stemUp \\tuplet 3/2 { f'16 \\noBeam d''16 \\noBeam b''16 \\noBeam }"
+            musicStyle: ({ tupletBracketType: 1, tupletBracketFixedSlant: false })
             title: qsTrc("EditStyleBase", "Maximum slope:")
             hint: qsTrc("notation/engravingoptions",
                         "The steepest a bracket may be, as rise over length: 0.5 lets it climb one staff space for " +
                         "every two it runs. Steeper brackets are flattened by moving one end away from the notes.")
             max: 1
+            enabled: page.value("tupletBracketType") !== 2 && !Boolean(page.value("tupletBracketFixedSlant"))
         }
 
         EoNumber {
             sid: "tupletVStemDistance"
-            music: "\\tuplet 3/2 { c''8 d'' e'' }"
+            music: "\\tuplet 3/2 { c''4 d''4 e''4 }"
             title: qsTrc("EditStyleBase", "Vertical distance from stem:")
             hint: qsTrc("notation/engravingoptions",
                         "Gap between the ends of the bracket hooks and the stem tips, where the tuplet is on the " +

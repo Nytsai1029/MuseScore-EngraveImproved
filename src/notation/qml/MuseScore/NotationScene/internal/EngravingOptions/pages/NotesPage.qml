@@ -52,6 +52,15 @@ EoPage {
             step: 0.1
         }
 
+        EoToggle {
+            sid: "ledgerLineAutoCut"
+            music: "a''16 b'' c''' d''' e''' f''' g''' a'''"
+            title: qsTrc("EditStyleBase", "Shorten ledger lines that would touch their neighbours")
+            hint: qsTrc("notation/engravingoptions",
+                        "In tightly spaced music the ledger lines of neighbouring notes are shortened on the sides " +
+                        "which face each other; only the part that sticks out past the notehead is taken away.")
+        }
+
         EoNumber {
             sid: "ledgerLineLedgerLineDistance"
             music: "a''16 b'' c''' d''' e''' f''' g''' a'''"
@@ -61,15 +70,7 @@ EoPage {
                         "The gap which ‘Gap between shortened ledger lines’ is a fraction of. Notes are spaced " +
                         "without regard to their ledger lines, so this value alone does not move them apart.")
             max: 2
-        }
-
-        EoToggle {
-            sid: "ledgerLineAutoCut"
-            music: "a''16 b'' c''' d''' e''' f''' g''' a'''"
-            title: qsTrc("EditStyleBase", "Shorten ledger lines that would touch their neighbours")
-            hint: qsTrc("notation/engravingoptions",
-                        "In tightly spaced music the ledger lines of neighbouring notes are shortened on the sides " +
-                        "which face each other; only the part that sticks out past the notehead is taken away.")
+            enabled: Boolean(page.value("ledgerLineAutoCut"))
         }
 
         EoNumber {
@@ -82,6 +83,7 @@ EoPage {
                         "gap between two shortened lines. Only with ‘Shorten ledger lines that would touch their " +
                         "neighbours’ on.")
             max: 2
+            enabled: Boolean(page.value("ledgerLineAutoCut"))
         }
 
         EoNumber {
@@ -94,6 +96,7 @@ EoPage {
                         "above gives; 0 leaves it to the fraction alone.")
             max: 2
             step: 0.05
+            enabled: Boolean(page.value("ledgerLineAutoCut"))
         }
 
         EoNumber {
@@ -107,6 +110,7 @@ EoPage {
                         "notehead.")
             max: 1
             step: 0.01
+            enabled: Boolean(page.value("ledgerLineAutoCut"))
         }
     }
 
@@ -121,7 +125,7 @@ EoPage {
             hint: qsTrc("notation/engravingoptions", "Relative to the size of the note the dot belongs to.")
             min: 50
             max: 200
-            step: 10
+            step: 1
             decimals: 0
             percent: true
         }
@@ -155,7 +159,8 @@ EoPage {
 
         EoNumber {
             sid: "dotFlagVerticalClearance"
-            music: "\\stemUp f'16. r16 r8"
+            music: "\\stemUp f'8."
+            musicStyle: ({ stemLength: 3.75 })
             title: qsTrc("notation/engravingoptions", "Clearance between a flag and the dot below it")
             hint: qsTrc("notation/engravingoptions",
                         "On a stem-up note with a flag, the dots stay beside the notehead only if the flag ends at " +
@@ -189,7 +194,7 @@ EoPage {
 
         EoNumber {
             sid: "voiceOffsetNoteheadGap"
-            music: "<< { c''2 r2 } \\\\ { c''4 r4 r2 } >>"
+            music: "<< { c''2 } \\\\ { c''4 r4 } >>"
             title: qsTrc("notation/engravingoptions", "Gap between voices set side by side")
             hint: qsTrc("notation/engravingoptions",
                         "Space between the two columns of noteheads when the voices cannot overlap: a unison which " +
@@ -201,7 +206,7 @@ EoPage {
 
         EoNumber {
             sid: "voiceOffsetReducedNoteheadGap"
-            music: "<< { d''4. r8 r2 } \\\\ { c''4 r4 r2 } >>"
+            music: "<< { d''4. r8 } \\\\ { c''4 r4 } >>"
             title: qsTrc("notation/engravingoptions", "Gap when the up-stem voice is set to the right")
             hint: qsTrc("notation/engravingoptions",
                         "Used when only the up-stem voice is dotted in a unison or second, or when its noteheads " +
@@ -214,7 +219,7 @@ EoPage {
 
         EoNumber {
             sid: "voiceOffsetCrossedSecondOverlap"
-            music: "<< { c''4 r4 r2 } \\\\ { d''4 r4 r2 } >>"
+            music: "<< { c''4 } \\\\ { d''4 } >>"
             title: qsTrc("notation/engravingoptions", "Overlap of the noteheads in a crossed second")
             hint: qsTrc("notation/engravingoptions",
                         "When the down-stem voice lies a second above the up-stem voice, the up-stem notehead stands " +
@@ -226,7 +231,7 @@ EoPage {
 
         EoNumber {
             sid: "voiceOffsetCrossedSecondDottedGap"
-            music: "<< { c''4 r4 r2 } \\\\ { d''4. r8 r2 } >>"
+            music: "<< { c''4 r4 } \\\\ { d''4. r8 } >>"
             title: qsTrc("notation/engravingoptions", "Gap in a crossed second with dots")
             hint: qsTrc("notation/engravingoptions",
                         "When the down-stem voice lies a second above the up-stem voice and only it is dotted, it is " +
@@ -238,7 +243,7 @@ EoPage {
 
         EoNumber {
             sid: "voiceOffsetFlagClearance"
-            music: "<< { c''4 r4 r2 } \\\\ { e''8 r8 r4 r2 } >>"
+            music: "<< { c''4 } \\\\ { e''8 r8 } >>"
             title: qsTrc("notation/engravingoptions", "Gap beside a flagged down-stem voice")
             hint: qsTrc("notation/engravingoptions",
                         "When the voices overlap and only the down-stem voice has a flag, that voice is set to the " +
@@ -250,7 +255,7 @@ EoPage {
 
         EoNumber {
             sid: "voiceOffsetStemNoteheadPadding"
-            music: "<< { c''4 r4 r2 } \\\\ { e''4 r4 r2 } >>"
+            music: "<< { c''4 } \\\\ { e''4 } >>"
             title: qsTrc("notation/engravingoptions", "Stem to noteheads of the other voice")
             hint: qsTrc("notation/engravingoptions",
                         "When the voices interlock without a unison or a second, the up-stem voice is moved right " +
@@ -261,7 +266,7 @@ EoPage {
 
         EoNumber {
             sid: "voiceOffsetLedgerLineGap"
-            music: "<< { a4 r4 r2 } \\\\ { c'4 r4 r2 } >>"
+            music: "<< { a4 } \\\\ { c'4 } >>"
             title: qsTrc("notation/engravingoptions", "Stem or flag to ledger lines of the other voice")
             hint: qsTrc("notation/engravingoptions",
                         "Outside the staff, where the stem of one voice passes the ledger lines of the other, the " +
@@ -407,7 +412,7 @@ EoPage {
 
         EoNumber {
             sid: "ambitusLineOffset"
-            music: "\\ambitus c'4 e''4"
+            music: "\\ambitus c'4 c''4"
             title: qsTrc("notation/engravingoptions", "Line to notehead distance")
             hint: qsTrc("notation/engravingoptions",
                         "The line which joins the two noteheads stops this far from the centre of each of them.")

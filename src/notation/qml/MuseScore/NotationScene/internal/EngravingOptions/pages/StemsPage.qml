@@ -39,7 +39,7 @@ EoPage {
             sid: "stemWidth"
             music: "c'4"
             title: qsTrc("EditStyleBase", "Stem thickness:")
-            step: 0.1
+            step: 0.01
         }
 
         EoNumber {
@@ -67,7 +67,7 @@ EoPage {
 
     EoSection {
         title: qsTrc("notation/engravingoptions", "Stem shortening outside the staff")
-        music: "\\stemDown c,4"
+        music: "\\stemUp f''4"
 
         EoToggle {
             sid: "useDefaultStemShorteningRules"
@@ -82,29 +82,33 @@ EoPage {
 
         EoToggle {
             sid: "shortenStem"
-            music: "\\stemDown c,4"
+            music: "\\stemUp f''4 a''4"
+            musicStyle: ({ useDefaultStemShorteningRules: true })
             title: qsTrc("EditStyleBase", "Shorten stems")
             hint: qsTrc("notation/engravingoptions",
                         "A stem whose tip would stand out beyond the staff (an up-stem on a high note, a down-stem " +
                         "on a low note) is shortened, the more the further it reaches out. Only with ‘Apply default " +
                         "stem shortening rules’ on.")
+            enabled: Boolean(page.value("useDefaultStemShorteningRules"))
         }
 
         EoNumber {
             sid: "shortestStem"
-            music: "\\stemDown c,4"
+            music: "\\stemUp a''4"
+            musicStyle: ({ useDefaultStemShorteningRules: true, shortenStem: true })
             title: qsTrc("EditStyleBase", "Shortest stem:")
             hint: qsTrc("notation/engravingoptions",
                         "The shortening never makes a stem shorter than this. Only with ‘Shorten stems’ on.")
             min: 1
             step: 0.25
             unit: qsTrc("global", "sp")
-            enabled: Boolean(page.value("shortenStem"))
+            enabled: Boolean(page.value("useDefaultStemShorteningRules")) && Boolean(page.value("shortenStem"))
         }
 
         EoNumber {
             sid: "shortStemStartLocation"
             music: "\\stemUp g'4 a'4 b'4 c''4"
+            musicStyle: ({ useDefaultStemShorteningRules: true, shortenStem: true })
             title: qsTrc("EditStyleBase", "Shortening starts beyond the staff by (half spaces):")
             hint: qsTrc("notation/engravingoptions",
                         "How far the stem tip must stand out beyond the outer staff line before the stem is " +
@@ -112,19 +116,21 @@ EoPage {
             max: 8
             step: 1
             decimals: 0
-            enabled: Boolean(page.value("shortenStem"))
+            enabled: Boolean(page.value("useDefaultStemShorteningRules")) && Boolean(page.value("shortenStem"))
         }
 
         EoNumber {
             sid: "shortestStemWideBeams"
-            music: "\\stemUp a''4 r4 r2"
-            musicStyle: ({ useWideBeams: true })
+            music: "\\stemUp a''4"
+            musicStyle: ({ useDefaultStemShorteningRules: true, shortenStem: true, useWideBeams: true })
             title: qsTrc("notation/engravingoptions", "Shortest stem with wide beam distance")
             hint: qsTrc("notation/engravingoptions",
                         "Takes the place of ‘Shortest stem’ when ‘Beam distance’ on the Beams page is ‘Wide’.")
             min: 1
             max: 6
             step: 0.25
+            enabled: Boolean(page.value("useDefaultStemShorteningRules")) && Boolean(page.value("shortenStem"))
+                     && Boolean(page.value("useWideBeams"))
         }
 
         EoGrid {
@@ -298,7 +304,6 @@ EoPage {
                         "comes on top.")
             cornerTitle: qsTrc("notation/engravingoptions", "Number of beams")
             rowTitles: [
-                qsTrc("notation/engravingoptions", "No beam"),
                 qsTrc("notation/engravingoptions", "One beam"),
                 qsTrc("notation/engravingoptions", "Two beams"),
                 qsTrc("notation/engravingoptions", "Three or more beams")
@@ -306,15 +311,6 @@ EoPage {
             columnTitles: [
                 qsTrc("notation/engravingoptions", "Shortest stem between notehead and beam")
             ]
-
-            EoNumber {
-                sid: "stemMinInnerLengthNoBeam"
-                music: "\\stemUp \\tremolo 16 { c''2 d''2 }"
-                musicStyle: ({ stemLength: 1.5 })
-                min: 0.5
-                max: 6
-                step: 0.25
-            }
 
             EoNumber {
                 sid: "stemMinInnerLengthOneBeam"
@@ -357,7 +353,7 @@ EoPage {
 
             EoNumber {
                 sid: "stemMinStaffOverlap"
-                music: "\\stemDown c''''4 r4 r2"
+                music: "\\stemDown e'''8[ e'''8]"
                 max: 6
                 step: 0.25
             }
@@ -378,10 +374,11 @@ EoPage {
 
             EoNumber {
                 sid: "stemMinStaffOverlapFourBeamsWide"
-                music: "\\stemDown c''''64[ d'''' c'''' d'''']"
+                music: "\\stemDown c'''64[ d''' c''' d''']"
                 musicStyle: ({ useWideBeams: true })
-                max: 6
+                max: 4
                 step: 0.25
+                enabled: Boolean(page.value("useWideBeams"))
             }
         }
 
@@ -422,10 +419,12 @@ EoPage {
             title: qsTrc("notation/engravingoptions", "Extra stem length for four or more beams inside the staff")
             hint: qsTrc("notation/engravingoptions",
                         "Added to the shortest stem of a note with four or more beams whose notehead lies inside the " +
-                        "staff, in quarter staff spaces: 1 makes those stems 0.25 sp longer.")
-            max: 4
-            step: 1
-            decimals: 0
+                        "staff (rounded to quarter spaces).")
+            max: 1
+            step: 0.25
+            decimals: 2
+            unitScale: 0.25
+            unit: qsTrc("global", "sp")
         }
     }
 
@@ -439,13 +438,14 @@ EoPage {
             presentation: "tiles"
             choices: [
                 { value: false, title: qsTrc("notation/engravingoptions", "Traditional") },
-                { value: true, title: qsTrc("notation/engravingoptions", "Straight") }
+                { value: true, title: qsTrc("notation/engravingoptions", "Straight", "flag style") }
             ]
         }
 
         EoNumber {
             sid: "flagStemCutoutUp"
             music: "\\stemUp c'8:32 \\noBeam"
+            musicStyle: ({ useStraightNoteFlags: false })
             title: qsTrc("notation/engravingoptions", "Flag height the stem need not cover, stem up")
             hint: qsTrc("notation/engravingoptions",
                         "Taken off the height of a curved flag when working out how much stem the flag needs, " +
@@ -453,26 +453,30 @@ EoPage {
                         "flagged notes with tremolo strokes: ordinary stems are longer than their flags need anyway.")
             max: 3
             step: 0.25
+            enabled: !Boolean(page.value("useStraightNoteFlags"))
         }
 
         EoNumber {
             sid: "flagStemCutoutDown"
             music: "\\stemDown c''8:32 \\noBeam"
+            musicStyle: ({ useStraightNoteFlags: false })
             title: qsTrc("notation/engravingoptions", "Flag height the stem need not cover, stem down")
             hint: qsTrc("notation/engravingoptions",
                         "The same for down-stem notes, whose flags are shaped differently.")
             max: 3
             step: 0.25
+            enabled: !Boolean(page.value("useStraightNoteFlags"))
         }
 
         EoNumber {
             sid: "flagStemMaxHeight"
-            music: "\\stemUp c''128 r128 r16 r8"
-            musicStyle: ({ musicalSymbolFont: "Bravura" })
+            music: "\\stemUp c'16:32 \\noBeam"
+            musicStyle: ({ musicalSymbolFont: "Bravura", useStraightNoteFlags: false })
             title: qsTrc("notation/engravingoptions", "Largest flag height the stem makes room for")
             hint: qsTrc("notation/engravingoptions",
                         "A flag taller than this counts as this tall when the stem is made long enough for it, so " +
-                        "that music fonts with very long flags do not give overlong stems.")
+                        "that music fonts with very long flags do not give overlong stems (most visible on short " +
+                        "flagged notes with tremolo strokes).")
             min: 1
             max: 8
             step: 0.25
