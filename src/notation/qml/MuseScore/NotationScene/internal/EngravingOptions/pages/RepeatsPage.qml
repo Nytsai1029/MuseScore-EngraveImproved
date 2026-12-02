@@ -51,9 +51,11 @@ EoPage {
         EoToggle {
             sid: "oneMeasureRepeatShow1"
             music: "c''4 c''4 c''4 c''4 | \\measureRepeat 1"
+            musicStyle: ({ mrNumberSeries: false })
             title: qsTrc("notation/engravingoptions", "Show ‘1’ on 1-measure repeats")
             hint: qsTrc("notation/engravingoptions",
                         "Not used while ‘Number consecutive measure repeats’ is on, which prints its own numbers.")
+            enabled: !Boolean(page.value("mrNumberSeries"))
         }
 
         EoToggle {
@@ -82,7 +84,7 @@ EoPage {
             hint: qsTrc("notation/engravingoptions",
                         "With 4, the count appears on the 4th, 8th, 12th measure of the row; with 1, on every repeat " +
                         "sign. Only with ‘Number consecutive measure repeats’ on.")
-            min: 0
+            min: 1
             max: 99
             step: 1
             decimals: 0
@@ -99,7 +101,7 @@ EoPage {
             enabled: Boolean(page.value("mrNumberSeries"))
         }
 
-        EoNumber {
+        EoChoice {
             sid: "mrNumberSeriesFirstNumber"
             music: "c''4 | \\measureRepeat 1 \\measureRepeat 1 \\measureRepeat 1 \\measureRepeat 1 \\measureRepeat 1"
             musicStyle: ({ mrNumberSeries: true })
@@ -108,10 +110,10 @@ EoPage {
                         "Whether the measure which is written out counts as number 1, so that the first repeat sign " +
                         "is number 2, or only the repeat signs are counted. Only with ‘Number consecutive measure " +
                         "repeats’ on.")
-            min: 1
-            max: 2
-            step: 1
-            decimals: 0
+            choices: [
+                { value: 1, title: "1" },
+                { value: 2, title: "2" }
+            ]
             enabled: Boolean(page.value("mrNumberSeries"))
         }
 
@@ -167,6 +169,7 @@ EoPage {
         EoToggle {
             sid: "repeatPlayCountShowSingleRepeats"
             music: "\\bar \".|:\" c''2 c''2 \\bar \":|.\" c''2 c''2"
+            musicStyle: ({ repeatPlayCountShow: true })
             title: qsTrc("notation/editstyle/repeatplaycount", "Show for single repeats (e.g. “x2”)")
             hint: qsTrc("notation/engravingoptions",
                         "Also marks an ordinary repeat, which is played twice. Only with ‘Automatically show text at " +
@@ -176,6 +179,7 @@ EoPage {
 
         EoChoice {
             sid: "repeatPlayCountPreset"
+            musicStyle: ({ repeatPlayCountShow: true })
             title: qsTrc("notation", "Preset")
             hint: qsTrc("notation/engravingoptions",
                         "The wording of the automatic text, shown here for a passage played three times.")
@@ -190,6 +194,7 @@ EoPage {
 
         EoChoice {
             sid: "repeatPlayCountPlacement"
+            musicStyle: ({ repeatPlayCountShow: true })
             title: qsTrc("EditStyleBase", "Position:")
             hint: qsTrc("notation/engravingoptions",
                         "Side of the staff on which the play count texts of repeat barlines (‘3x’) are placed, " +
@@ -198,15 +203,19 @@ EoPage {
                 { value: 0, title: qsTrc("notation/engravingoptions", "Above") },
                 { value: 1, title: qsTrc("notation/engravingoptions", "Below") }
             ]
+            enabled: Boolean(page.value("repeatPlayCountShow"))
         }
 
         EoNumber {
             sid: "repeatPlayCountMinDistance"
+            music: "\\bar \".|:\" c''2 a'''2 \\bar \":|.\" \\playCount 3 c''2 c''2"
+            musicStyle: ({ repeatPlayCountShow: true, repeatPlayCountPreset: 2 })
             title: qsTrc("notation/engravingoptions", "Minimum distance from notes and signs")
             hint: qsTrc("notation/engravingoptions",
                         "Least vertical gap between a play count text and the notes or other signs which lie between " +
                         "it and the staff.")
             step: 0.1
+            enabled: Boolean(page.value("repeatPlayCountShow"))
         }
 
         EoLink {
@@ -221,6 +230,8 @@ EoPage {
 
         EoNumber {
             sid: "repeatTextBarlinePadding"
+            music: "\\instruments 2 \\spanBarlines \\systemObjects 2 c''4 | c''4 \\jump \"D.C.\""
+            musicStyle: ({ enableVerticalSpread: false, staffDistance: 3.5, minVerticalDistance: 0.5 })
             title: qsTrc("notation/engravingoptions", "Distance from the barline on lower staves")
             hint: qsTrc("notation/engravingoptions",
                         "A jump or marker which is shown on a staff below the top one keeps this distance from the " +
@@ -255,6 +266,7 @@ EoPage {
 
         EoNumber {
             sid: "repeatMinDistance"
+            music: "\\segno a'''2 a'''2 | a'''2 \\jump \"D.S.\""
             title: qsTrc("notation/engravingoptions", "Minimum distance from notes and signs")
             hint: qsTrc("notation/engravingoptions",
                         "Least vertical gap between a jump or marker and the notes or other signs which lie between " +

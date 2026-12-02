@@ -776,8 +776,6 @@ const std::map<QString, const char*>& optionsWhichAreDead()
 const std::set<QString>& optionsWhoseMusicCannotShowItYet()
 {
     static const std::set<QString> OPTIONS {
-        "arpeggioAccidentalDistanceMin",
-        "arpeggioHiddenInStdIfTab",     // needs a standard staff linked to a tablature staff
         // custom-positioning deficit pass & medium/large slant inner-stem reductions (beamtremololayout.cpp)
         "beamCustomEndStemMaxShortening",
         "beamCustomLedgerGroupMaxShortening",
@@ -787,18 +785,16 @@ const std::set<QString>& optionsWhoseMusicCannotShowItYet()
         "bracketedAccidentalBraceYOffset",
         "flagStemMaxHeight",
         "fullMeasureRestMinHorizontalClearance",
-        "slurArcClearanceMin",
+        // narrow 0.25-sp length-threshold boundaries (slurtielayout.cpp:3141, 3523)
         "slurShoulderLengthLong",
         "slurShoulderLengthMedium",
         "slurShoulderLengthShort",
+        "tieArcStaffLineShortLength",
         // avoidCollisions (slurtielayout.cpp:1621, 1639) applies the slant reduction only to a slur with a
         // collision in its middle third and none in its left third, rising more than the reduction angle, and
         // longer than this; the probe moves the limit by 0.25 sp, so the slur must also be 8 to 8.25 sp long:
         // none of 660 slurs tried (four to six notes, spacing in steps of 0.01) met all of it at once
         "slurSlantReductionMinLength",
-
-        "slurTieShortLengthLimit",
-        "tieArcStaffLineShortLength",
         // adjustTieForStaffLines (slurtielayout.cpp:3000-3017) treats a tie as small only on an inner note of a
         // chord with outside placement whose arc needs a staff-line correction, and the tie must also be 0.7 to
         // 0.95 sp high for the probe to matter: none of 233 ties tried (inner ties of five chords, spacing in steps
@@ -812,12 +808,6 @@ const std::set<QString>& optionsWhoseMusicCannotShowItYet()
         "harmonyVoiceLiteral",
         "harmonyVoicing",
         "harmonyDuration",
-        // a jump or marker shown on a staff below the top one (a staff chosen to show system markings): the music
-        // has no such staves
-        "repeatTextBarlinePadding",
-        // the text of a play count keeps clear of the notes under it, but no music tried (high notes up to the end
-        // repeat barline, spacing 0.8 to 1.2) moved it by this
-        "repeatPlayCountMinDistance",
         // the number of dashes changes only where a gap passes a multiple of this (16 sp): a probe of a quarter of a
         // staff space shows it only on a gap within a quarter of 16 or 32 sp, which any change of the spacing would
         // move; dragging it in the pane over the long gap of its music shows it

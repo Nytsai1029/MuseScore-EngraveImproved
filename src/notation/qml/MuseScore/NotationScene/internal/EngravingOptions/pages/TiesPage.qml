@@ -61,8 +61,8 @@ EoPage {
 
         EoChoice {
             sid: "tieEndStyle"
-            music: "c''2~ c''2"
-            musicStyle: ({ tieEndWidth: 0.14 })
+            music: "c''4~ c''4"
+            musicStyle: ({ tieEndWidth: 0.35, tieMidWidth: 0.35 })
             title: qsTrc("notation/engravingoptions", "End style")
             hint: qsTrc("notation/engravingoptions",
                         "‘Flat-cut’: solid tie ends are cut square to the curve. ‘Rounded’: each end is closed with " +
@@ -310,7 +310,7 @@ EoPage {
             title: qsTrc("notation/engravingoptions", "Reference spans")
             hint: qsTrc("notation/engravingoptions",
                         "Each curve is defined by its span, control-point height and distance between the two " +
-                        "control points; other tie lengths interpolate smoothly between them.")
+                        "control points; other tie lengths interpolate linearly between them.")
             curvesEnabled: Boolean(page.value("tieCurveByReferenceSpans"))
             previewContext: curveSpan
             curves: [
@@ -373,11 +373,11 @@ EoPage {
 
     EoSection {
         title: qsTrc("notation/engravingoptions", "Gaps at signatures")
-        music: "\\time 4/4 c''1~ | \\key 2 c''1"
+        music: "c''2~ | \\key 2 c''2"
 
         EoToggle {
             sid: "tieGapAtKeySig"
-            music: "\\time 4/4 c''1~ | \\key 2 c''1"
+            music: "c''2~ | \\key 2 c''2"
             title: qsTrc("notation/engravingoptions", "Leave a gap at key signatures")
             hint: qsTrc("notation/engravingoptions",
                         "Masks a tie where it crosses a key signature so the accidentals stay legible.")
@@ -385,7 +385,7 @@ EoPage {
 
         EoNumber {
             sid: "tieGapAtKeySigPadding"
-            music: "\\time 4/4 c''1~ | \\key 2 c''1"
+            music: "c''2~ | \\key 2 c''2"
             musicStyle: ({ tieGapAtKeySig: true })
             enabled: Boolean(page.value("tieGapAtKeySig"))
             title: qsTrc("notation/engravingoptions", "Gap width around key signature")
@@ -399,7 +399,7 @@ EoPage {
 
         EoToggle {
             sid: "tieGapAtTimeSig"
-            music: "\\time 4/4 b'1~ | \\time 3/4 b'2 r4"
+            music: "b'2~ | \\time 3/4 b'2 r4"
             title: qsTrc("notation/engravingoptions", "Leave a gap at time signatures")
             hint: qsTrc("notation/engravingoptions",
                         "Masks a tie where it crosses a time signature so the figures stay legible.")
@@ -407,7 +407,7 @@ EoPage {
 
         EoNumber {
             sid: "tieGapAtTimeSigPadding"
-            music: "\\time 4/4 b'1~ | \\time 3/4 b'2 r4"
+            music: "b'2~ | \\time 3/4 b'2 r4"
             musicStyle: ({ tieGapAtTimeSig: true })
             enabled: Boolean(page.value("tieGapAtTimeSig"))
             title: qsTrc("notation/engravingoptions", "Gap width around time signature")
@@ -455,7 +455,7 @@ EoPage {
         EoNumber {
             sid: "tieMaxShoulderHeight"
             music: "c''1~ | c''1"
-            musicStyle: ({ tieShoulderHeightFactor: 1.5 })
+            musicStyle: ({ tieCurveByReferenceSpans: false, tieShoulderHeightFactor: 1.5 })
             title: qsTrc("notation/editstyle/slursandties", "Maximum tie height:")
             hint: qsTrc("notation/engravingoptions", "However long a tie is, it does not arch higher than this.")
         }
@@ -509,7 +509,12 @@ EoPage {
 
         EoNumber {
             sid: "tieArcStaffLineShortLength"
-            music: "a'8~ a'8 c''8~ c''8"
+            music: "b'4~ b'4"
+            musicStyle: ({
+                spacingQuarterNoteSpace: 4.0,
+                tieArcStaffLineMargin: 0.35,
+                tieArcStaffLineMarginShort: 0.05
+            })
             title: qsTrc("notation/engravingoptions", "Length below which a tie counts as short")
             hint: qsTrc("notation/engravingoptions",
                         "Ties shorter than this use ‘Arc distance from staff lines (short ties)’.")
@@ -559,16 +564,6 @@ EoPage {
         title: qsTrc("notation/engravingoptions", "Laissez vibrer")
         music: "c''2 \\laissezVibrer"
 
-        EoNumber {
-            sid: "minLaissezVibLength"
-            music: "c''2 \\laissezVibrer"
-            title: qsTrc("notation/engravingoptions", "Minimum length")
-            hint: qsTrc("notation/engravingoptions",
-                        "A laissez vibrer tie is drawn this long; in a chord all of them end at the same point, so " +
-                        "some are longer.")
-            step: 0.1
-        }
-
         EoToggle {
             sid: "laissezVibUseSmuflSym"
             music: "c''2 \\laissezVibrer"
@@ -576,6 +571,18 @@ EoPage {
             hint: qsTrc("notation/engravingoptions",
                         "The laissez vibrer tie is the ready-made sign of the music font, with a fixed length and " +
                         "shape, instead of a drawn tie.")
+        }
+
+        EoNumber {
+            sid: "minLaissezVibLength"
+            music: "c''2 \\laissezVibrer"
+            musicStyle: ({ laissezVibUseSmuflSym: false })
+            title: qsTrc("notation/engravingoptions", "Minimum length")
+            hint: qsTrc("notation/engravingoptions",
+                        "A laissez vibrer tie is drawn this long; in a chord all of them end at the same point, so " +
+                        "some are longer.")
+            step: 0.1
+            enabled: !Boolean(page.value("laissezVibUseSmuflSym"))
         }
 
         EoNumber {

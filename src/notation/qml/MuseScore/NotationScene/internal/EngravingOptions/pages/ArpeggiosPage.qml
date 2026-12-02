@@ -43,7 +43,7 @@ EoPage {
             title: qsTrc("EditStyleBase", "Distance to note:")
             hint: qsTrc("notation/engravingoptions",
                         "Gap between the arpeggio and the noteheads to its right, for a chord without accidentals.")
-            max: 99999
+            max: 10
             step: 0.2
         }
 
@@ -60,7 +60,7 @@ EoPage {
 
         EoNumber {
             sid: "arpeggioAccidentalDistanceMin"
-            music: "<cis' e' g' c''>2 \\arpeggioUp"
+            music: "<c' e' g' cis''>2 \\arpeggioUp"
             title: qsTrc("notation/engravingoptions", "Distance from arrowhead or hook to accidental")
             hint: qsTrc("notation/engravingoptions",
                         "Used instead of ‘Distance to accidental’ when the outermost accidental is level with the " +
@@ -85,7 +85,7 @@ EoPage {
             hint: qsTrc("notation/engravingoptions",
                         "For bracket arpeggios and straight arpeggios with an arrow; the wavy line is a shape of the " +
                         "music font.")
-            max: 99999
+            max: 2
             step: 0.01
         }
 
@@ -95,13 +95,14 @@ EoPage {
             title: qsTrc("EditStyleBase", "Hook length:")
             hint: qsTrc("notation/engravingoptions",
                         "Length of the two short horizontal strokes at the ends of a bracket arpeggio.")
-            max: 99999
+            max: 5
             step: 0.1
         }
 
         EoToggle {
             sid: "arpeggioHiddenInStdIfTab"
-            music: "\\tab <c' e' g'>4 \\arpeggio r2."
+            music: "\\linkedTab <c' e' g'>4 \\arpeggio r2."
+            musicStyle: ({ enableVerticalSpread: false, akkoladeDistance: 5.0 })
             title: qsTrc("EditStyleBase", "Do not show arpeggios in standard notation when displayed in tablature")
             hint: qsTrc("notation/engravingoptions",
                         "On a staff which is linked to a visible tablature staff the arpeggio is printed in the " +

@@ -43420,7 +43420,7 @@ The score will be saved as:
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="525"/>
         <source>Height</source>
-        <translation>弧高</translation>
+        <translation>高度</translation>
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="526"/>
@@ -48917,7 +48917,7 @@ The score will be saved as:
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BarlinesPage.qml" line="178"/>
         <source>How far barlines reach above the line of a one-line staff; negative numbers are above the line (−2 = 2 sp above it).</source>
-        <translation>单线谱表上小节线向谱线上方伸出的长度，向上为负（−2 即谱线上方 2 sp）。</translation>
+        <translation>单线谱表上小节线向谱线上方伸出的长度，向上为负（−2 即谱线上方 2 谱间）。</translation>
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BarlinesPage.qml" line="191"/>
@@ -48927,7 +48927,7 @@ The score will be saved as:
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BarlinesPage.qml" line="192"/>
         <source>How far barlines reach below the line of a one-line staff (2 = 2 sp below it).</source>
-        <translation>单线谱表上小节线向谱线下方伸出的长度（2 即谱线下方 2 sp）。</translation>
+        <translation>单线谱表上小节线向谱线下方伸出的长度（2 即谱线下方 2 谱间）。</translation>
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BarlinesPage.qml" line="203"/>
@@ -49390,7 +49390,7 @@ The score will be saved as:
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ClefsKeyAndTimeSignaturesPage.qml" line="224"/>
         <source>Distance before a natural which follows sharps or flats</source>
-        <translation>升号或降号之后的还原号之前的间距</translation>
+        <translation>紧接在升号或降号后的还原号前距</translation>
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ClefsKeyAndTimeSignaturesPage.qml" line="225"/>
@@ -54267,6 +54267,88 @@ The score will be saved as:
         <source>Bracket</source>
         <comment>tuplet bracket</comment>
         <translation>连音括号</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ClefsKeyAndTimeSignaturesPage.qml" line="71"/>
+        <source>Clef change at an end repeat</source>
+        <translation>终止反复处的谱号变更</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ClefsKeyAndTimeSignaturesPage.qml" line="427"/>
+        <source>Above the staves: alignment at barlines</source>
+        <translation>谱表上方：与小节线的对齐</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ClefsKeyAndTimeSignaturesPage.qml" line="442"/>
+        <source>Across the staves: vertical alignment</source>
+        <translation>跨谱表：垂直对齐</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ClefsKeyAndTimeSignaturesPage.qml" line="510"/>
+        <source>Cancel after</source>
+        <translation>线后还原</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ClefsKeyAndTimeSignaturesPage.qml" line="511"/>
+        <source>In parens</source>
+        <translation>提示加括号</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ClefsKeyAndTimeSignaturesPage.qml" line="512"/>
+        <source>Cancel in parens</source>
+        <translation>还原加括号</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ClefsKeyAndTimeSignaturesPage.qml" line="513"/>
+        <source>Before barline only</source>
+        <translation>仅在小节线前</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ClefsKeyAndTimeSignaturesPage.qml" line="526"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ClefsKeyAndTimeSignaturesPage.qml" line="569"/>
+        <source>After such a courtesy, the clef, key or time signature which holds for the music going on is restated after the barline. Only with ‘Show’ on.</source>
+        <translation>出现此类提示后，后续乐段实际生效的谱号、调号或拍号会在小节线后重申。仅在开启“显示”时生效。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BarlinesPage.qml" line="50"/>
+        <source>Final and repeat barlines</source>
+        <translation>终止与反复小节线</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="739"/>
+        <source>Height</source>
+        <comment>slur height</comment>
+        <translation>弧高</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="311"/>
+        <source>Each curve is defined by its span, control-point height and distance between the two control points; other tie lengths interpolate linearly between them.</source>
+        <translation>每条参考曲线由跨度、控制点高度与两控制点间距定义；其余长度的延音线在它们之间线性插值。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/VoltasPage.qml" line="117"/>
+        <source>Edit volta text style</source>
+        <translation>编辑反复跳房子文本样式</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/VoltasPage.qml" line="128"/>
+        <source>Start at the beginning of a system</source>
+        <translation>谱行组行首起点</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/VoltasPage.qml" line="129"/>
+        <source>Whether a volta which begins or continues at the start of a system starts over the key signature or just before the first note, after the key signature.</source>
+        <translation>位于谱行组行首（起始或续接）的反复跳房子是从调号上方开始，还是在调号之后、首音符之前开始。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/VoltasPage.qml" line="141"/>
+        <source>End hook at an end repeat</source>
+        <translation>终止反复处的末端折钩</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/VoltasPage.qml" line="142"/>
+        <source>Whether the hook of a volta which ends at an end repeat barline aligns to the left or the right edge of the thick barline.</source>
+        <translation>终止反复小节线处的反复跳房子折钩对齐至粗小节线的左侧还是右侧。</translation>
     </message>
 </context>
 <context>

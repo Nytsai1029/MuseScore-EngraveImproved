@@ -68,7 +68,7 @@ EoPage {
         EoChoice {
             sid: "placeClefsBeforeRepeats"
             music: "c''1 \\bar \":|.\" \\clef bass c1"
-            title: qsTrc("notation/editstyle/timesignatures", "Place clefs before repeats")
+            title: qsTrc("notation/engravingoptions", "Clef change at an end repeat")
             hint: qsTrc("notation/engravingoptions",
                         "Where a change of clef falls on an end repeat barline: whether the new clef stands before " +
                         "that barline or after it.")
@@ -115,8 +115,9 @@ EoPage {
 
         EoChoice {
             sid: "keySigCourtesyBarlineMode"
-            music: "c''1 \\break \\key 3 a'1"
-            systemWidth: 18
+            music: "c''4 | \\key 1 g'4 \\break \\key 3 a'2"
+            systemWidth: 24
+            musicStyle: ({ genCourtesyKeysig: true })
             title: qsTrc("EditStyleBase", "Use double barlines before key signatures")
             hint: qsTrc("notation/engravingoptions",
                         "Whether the barline in front of a change of key becomes a double barline.")
@@ -249,8 +250,9 @@ EoPage {
 
         EoChoice {
             sid: "timeSigCourtesyBarlineMode"
-            music: "\\time 4/4 c''1 \\break \\time 3/4 c''2."
-            systemWidth: 16
+            music: "\\time 2/4 c''2 | \\time 3/4 c''2. \\break \\time 2/4 c''2"
+            systemWidth: 32
+            musicStyle: ({ genCourtesyTimesig: true })
             title: qsTrc("EditStyleBase", "Use double barlines before time signatures")
             hint: qsTrc("notation/engravingoptions",
                         "Whether the barline in front of a change of time signature becomes a double barline.")
@@ -270,6 +272,8 @@ EoPage {
                         "Above or across the staves, one large time signature serves a whole group of staves; the " +
                         "staves at which it appears are chosen in the Layout panel.")
             presentation: "tiles"
+            tileWidth: 180
+            tileHeight: 124
             choices: [
                 { value: 0, title: qsTrc("notation/engravingoptions", "On all staves") },
                 { value: 1, title: qsTrc("notation/engravingoptions", "Above the staves") },
@@ -421,7 +425,7 @@ EoPage {
             sid: "timeSigCenterOnBarline"
             music: "\\time 4/4 c''1 | \\time 3/4 c''2."
             musicStyle: ({ timeSigPlacement: 1 })
-            title: qsTrc("notation/engravingoptions", "Above the staves: centre on the barline")
+            title: qsTrc("notation/engravingoptions", "Above the staves: alignment at barlines")
             hint: qsTrc("notation/engravingoptions",
                         "Where a time signature above the staves stands at a barline: centred on the barline, or " +
                         "starting just after it.")
@@ -436,7 +440,7 @@ EoPage {
             sid: "timeSigCenterAcrossStaveGroup"
             music: "\\instruments 2 \\group bracket \\time 3/4 c''2."
             musicStyle: ({ timeSigPlacement: 2 })
-            title: qsTrc("notation/engravingoptions", "Across the staves: centre on the group of staves")
+            title: qsTrc("notation/engravingoptions", "Across the staves: vertical alignment")
             hint: qsTrc("notation/engravingoptions",
                         "A time signature across the staves either hangs down from the top line of the uppermost " +
                         "staff of its group, or is centred on the whole group.")
@@ -491,6 +495,7 @@ EoPage {
     EoSection {
         title: qsTrc("notation/engravingoptions", "Courtesies at repeats and jumps")
         music: "\\key 2 a'2 | \\key 0 c''2 \\bar \":|.\" c''2"
+        musicStyle: ({ genCourtesyKeysig: true })
         hint: qsTrc("notation/engravingoptions",
                     "What is shown where the music goes back or jumps to a passage whose clef, key or time signature " +
                     "is different. A clef, key or time signature gets these courtesies only while its own ‘Show " +
@@ -502,11 +507,11 @@ EoPage {
                 qsTrc("notation/engravingoptions", "At all other jumps")
             ]
             columnTitles: [
-                qsTrc("notation/engravingoptions", "Show a courtesy"),
-                qsTrc("notation/engravingoptions", "Cancel the courtesy after the barline"),
-                qsTrc("notation/engravingoptions", "Courtesy in parentheses"),
-                qsTrc("notation/engravingoptions", "Cancellation in parentheses"),
-                qsTrc("notation/engravingoptions", "Only show changes before the barline")
+                qsTrc("notation/engravingoptions", "Show"),
+                qsTrc("notation/engravingoptions", "Cancel after"),
+                qsTrc("notation/engravingoptions", "In parens"),
+                qsTrc("notation/engravingoptions", "Cancel in parens"),
+                qsTrc("notation/engravingoptions", "Before barline only")
             ]
 
             EoToggle {
@@ -518,20 +523,23 @@ EoPage {
 
             EoToggle {
                 sid: "showCourtesiesAfterCancellingRepeats"
+                musicStyle: ({ showCourtesiesRepeats: true })
                 hint: qsTrc("notation/engravingoptions",
                             "After such a courtesy, the clef, key or time signature which holds for the music going " +
-                            "on is restated after the barline. Only with ‘Show a courtesy’ on.")
+                            "on is restated after the barline. Only with ‘Show’ on.")
                 enabled: Boolean(page.value("showCourtesiesRepeats"))
             }
 
             EoToggle {
                 sid: "useParensRepeatCourtesies"
+                musicStyle: ({ showCourtesiesRepeats: true })
                 hint: qsTrc("notation/engravingoptions", "The courtesy before the barline is enclosed in parentheses.")
                 enabled: Boolean(page.value("showCourtesiesRepeats"))
             }
 
             EoToggle {
                 sid: "useParensRepeatCourtesiesAfterCancelling"
+                musicStyle: ({ showCourtesiesRepeats: true, showCourtesiesAfterCancellingRepeats: true })
                 hint: qsTrc("notation/engravingoptions",
                             "The signature restated after the barline is enclosed in parentheses.")
                 enabled: Boolean(page.value("showCourtesiesRepeats"))
@@ -558,15 +566,17 @@ EoPage {
             EoToggle {
                 sid: "showCourtesiesAfterCancellingOtherJumps"
                 music: "\\key 2 a'2 | \\key 0 c''2 \\jump \"D.C.\" | c''2"
+                musicStyle: ({ showCourtesiesOtherJumps: true })
                 hint: qsTrc("notation/engravingoptions",
                             "After such a courtesy, the clef, key or time signature which holds for the music going " +
-                            "on is restated after the barline. Only with ‘Show a courtesy’ on.")
+                            "on is restated after the barline. Only with ‘Show’ on.")
                 enabled: Boolean(page.value("showCourtesiesOtherJumps"))
             }
 
             EoToggle {
                 sid: "useParensOtherJumpCourtesies"
                 music: "\\key 2 a'2 | \\key 0 c''2 \\jump \"D.C.\" | c''2"
+                musicStyle: ({ showCourtesiesOtherJumps: true })
                 hint: qsTrc("notation/engravingoptions", "The courtesy before the barline is enclosed in parentheses.")
                 enabled: Boolean(page.value("showCourtesiesOtherJumps"))
             }
@@ -574,6 +584,7 @@ EoPage {
             EoToggle {
                 sid: "useParensOtherJumpCourtesiesAfterCancelling"
                 music: "\\key 2 a'2 | \\key 0 c''2 \\jump \"D.C.\" | c''2"
+                musicStyle: ({ showCourtesiesOtherJumps: true, showCourtesiesAfterCancellingOtherJumps: true })
                 hint: qsTrc("notation/engravingoptions",
                             "The signature restated after the barline is enclosed in parentheses.")
                 enabled: Boolean(page.value("showCourtesiesOtherJumps"))
