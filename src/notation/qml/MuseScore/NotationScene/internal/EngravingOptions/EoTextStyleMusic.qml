@@ -28,4 +28,5 @@ QtObject {
     property string music: ""
     property var musicStyle: ({})
     property real systemWidth: 0
+    property string previewScope: ""
 }

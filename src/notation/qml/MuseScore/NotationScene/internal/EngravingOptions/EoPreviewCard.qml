@@ -95,6 +95,8 @@ Rectangle {
         function scrollToChange() {
             const box = preview.changeBox
             if (box.width <= 0 && box.height <= 0) {
+                contentX = 0
+                contentY = 0
                 return
             }
 
@@ -120,6 +122,11 @@ Rectangle {
             height: Math.max(flick.height - 2 * root.padding, contentSize.height)
 
             accentColor: AtStyle.accent
+
+            onMusicChanged: {
+                flick.contentX = 0
+                flick.contentY = 0
+            }
 
             onChangeBoxChanged: {
                 flick.scrollToChange()

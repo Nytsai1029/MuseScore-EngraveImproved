@@ -39,11 +39,81 @@ EoPage {
         EoTextStyleMusic {
             styleCode: "title"
             music: "\\title \"Sonata\" c''1"
+            systemWidth: 22
+            musicStyle: ({ verticalFrameAutoSizeMinHeight: 3.5, frameSystemDistance: 2.0 })
+        },
+        EoTextStyleMusic {
+            styleCode: "instrument-name-long"
+            music: "\\name \"Violin I\" \"Vln. I\" c''1"
+            musicStyle: ({ hideInstrumentNameIfOneInstrument: false, firstSystemInstNameVisibility: 0 })
+        },
+        EoTextStyleMusic {
+            styleCode: "instrument-name-short"
+            music: "\\name \"Violin I\" \"Vln. I\" c''1"
+            musicStyle: ({ hideInstrumentNameIfOneInstrument: false, firstSystemInstNameVisibility: 1 })
+        },
+        EoTextStyleMusic {
+            styleCode: "instrument-change"
+            music: "c''4 \\instrumentChange \"To flute\" e''4 g''4 e''4"
+        },
+        EoTextStyleMusic {
+            styleCode: "header"
+            previewScope: "page"
+            music: "c''1"
+            musicStyle: ({
+                pageWidth: 4.5,
+                pageHeight: 3.0,
+                pagePrintableWidth: 3.7,
+                pageEvenLeftMargin: 0.4,
+                pageOddLeftMargin: 0.4,
+                pageEvenTopMargin: 0.35,
+                pageOddTopMargin: 0.35,
+                pageEvenBottomMargin: 0.35,
+                pageOddBottomMargin: 0.35,
+                showMeasureNumber: false,
+                showHeader: true,
+                headerFirstPage: true,
+                oddHeaderL: "",
+                oddHeaderC: "Sonata in C",
+                oddHeaderR: "$p"
+            })
+        },
+        EoTextStyleMusic {
+            styleCode: "footer"
+            previewScope: "page"
+            music: "c''1"
+            musicStyle: ({
+                pageWidth: 4.5,
+                pageHeight: 3.0,
+                pagePrintableWidth: 3.7,
+                pageEvenLeftMargin: 0.4,
+                pageOddLeftMargin: 0.4,
+                pageEvenTopMargin: 0.35,
+                pageOddTopMargin: 0.35,
+                pageEvenBottomMargin: 0.35,
+                pageOddBottomMargin: 0.35,
+                showMeasureNumber: false,
+                showFooter: true,
+                footerFirstPage: true,
+                oddFooterL: "",
+                oddFooterC: "MuseScore Studio",
+                oddFooterR: ""
+            })
         },
         EoTextStyleMusic {
             styleCode: "measure-number"
             music: "c''2 c''2 | c''1 | c''1"
             musicStyle: ({ showMeasureNumber: true, measureNumberSystem: false, measureNumberInterval: 1 })
+        },
+        EoTextStyleMusic {
+            styleCode: "measure-number-alternate"
+            music: "c''2 c''2 | c''1 | c''1"
+            musicStyle: ({
+                showMeasureNumber: true,
+                measureNumberSystem: false,
+                measureNumberInterval: 1,
+                measureNumberTextStyle: 16
+            })
         },
         EoTextStyleMusic {
             styleCode: "multimeasure-rest-range"
@@ -172,6 +242,10 @@ EoPage {
         EoTextStyleMusic {
             styleCode: "glissando"
             music: "c'2 \\glissando c''2"
+        },
+        EoTextStyleMusic {
+            styleCode: "note-line"
+            music: "c'2 \\noteLine g''2"
         },
         EoTextStyleMusic {
             styleCode: "pedal"

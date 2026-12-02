@@ -626,13 +626,24 @@ TEST_F(Notation_EngravingOptionsModelTests, textStyleSidsAndResettableModifiedCo
     EXPECT_GT(textSids.size(), 100);
     EXPECT_TRUE(textSids.contains("titleFontSize"));
     EXPECT_TRUE(textSids.contains("user1Name"));
+    EXPECT_TRUE(textSids.contains("tupletUseSymbols"));
     EXPECT_FALSE(textSids.contains("dummyMusicalSymbolsScale"));
+    EXPECT_FALSE(textSids.contains("pageWidth"));
 
     EXPECT_EQ(model->resettableModifiedCount(), 0);
 
     model->load();
     ASSERT_TRUE(model->isLoaded());
     EXPECT_EQ(model->resettableModifiedCount(), 0);
+
+    // [WHEN] Only pageWidth changes (e.g. A4 score): uninitialized TextStyle array slots (Sid(0) == pageWidth)
+    // must not mark any text style as modified
+    m_values[Sid::pageWidth] = 8.268;
+    EXPECT_EQ(model->modifiedCount(textSids), 0);
+    for (const QVariant& entry : model->textStyles()) {
+        const QVariantMap map = entry.toMap();
+        EXPECT_EQ(map.value("modifiedCount").toInt(), 0) << map.value("code").toString().toStdString();
+    }
 
     // [WHEN] Only a value kept by resetAllValues changes (concertPitch)
     m_values[Sid::concertPitch] = !DefaultStyle::defaultStyle().styleB(Sid::concertPitch);
