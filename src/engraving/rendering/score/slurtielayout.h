@@ -69,6 +69,7 @@ public:
     static void adjustOverlappingSlurs(const std::list<SpannerSegment*>& spannerSegments);
 
     static void layoutLaissezVibChord(Chord* chord, LayoutContext& ctx);
+    static double computeAdjustmentStep(const MStyle& style, int upSign, double spatium, double slurLength);
 private:
 
     static void slurPos(Slur* item, SlurTiePos* sp, LayoutContext& ctx);
@@ -95,7 +96,6 @@ private:
     static void computeAdjustmentBalance(SlurSegment* slurSeg, const ChordRest* startCR, const ChordRest* endCR, double& leftBalance,
                                          double& rightBalance);
     static bool hasArticulationAbove(SlurSegment* slurSeg, const ChordRest* chordRest);
-    static double computeAdjustmentStep(const MStyle& style, int upSign, double spatium, double slurLength);
     static bool stemSideForBeam(Slur* slur, bool start);
     static bool stemSideStartForBeam(Slur* slur) { return stemSideForBeam(slur, true); }
     static bool stemSideEndForBeam(Slur* slur) { return stemSideForBeam(slur, false); }

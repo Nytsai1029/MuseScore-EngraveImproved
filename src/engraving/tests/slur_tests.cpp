@@ -374,3 +374,26 @@ TEST_F(Engraving_SlurTests, slurGripAlignmentGuidesUseDragPoint)
     EXPECT_NEAR(dragGuides.at(0).y1(), dragOrigin.y(), POINT_TOLERANCE);
     EXPECT_NEAR(dragGuides.at(1).x1(), dragOrigin.x(), POINT_TOLERANCE);
 }
+
+TEST_F(Engraving_SlurTests, computeAdjustmentStepClampsBothDirections)
+{
+    MasterScore* score = compat::ScoreAccess::createMasterScore(nullptr);
+    ASSERT_NE(score, nullptr);
+    MStyle& style = score->style();
+    style.set(Sid::slurCollisionStep, Spatium(0.4));
+    style.set(Sid::slurCollisionLongSlurLength, Spatium(4.0));
+    style.set(Sid::slurCollisionMaxStep, Spatium(1.0));
+
+    const double sp = 20.0;
+    // Below threshold: unscaled step in both directions
+    EXPECT_NEAR(SlurTieLayout::computeAdjustmentStep(style, +1, sp, 3.0), 0.4 * sp, POINT_TOLERANCE);
+    EXPECT_NEAR(SlurTieLayout::computeAdjustmentStep(style, -1, sp, 3.0), -0.4 * sp, POINT_TOLERANCE);
+
+    // Above threshold, below cap: scaled step
+    EXPECT_NEAR(SlurTieLayout::computeAdjustmentStep(style, +1, sp, 8.0), 0.8 * sp, POINT_TOLERANCE);
+    EXPECT_NEAR(SlurTieLayout::computeAdjustmentStep(style, -1, sp, 8.0), -0.8 * sp, POINT_TOLERANCE);
+
+    // Far above threshold: clamped to +/- maxStep in both directions
+    EXPECT_NEAR(SlurTieLayout::computeAdjustmentStep(style, +1, sp, 40.0), 1.0 * sp, POINT_TOLERANCE);
+    EXPECT_NEAR(SlurTieLayout::computeAdjustmentStep(style, -1, sp, 40.0), -1.0 * sp, POINT_TOLERANCE);
+}

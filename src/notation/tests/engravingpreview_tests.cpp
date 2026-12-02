@@ -808,7 +808,6 @@ const std::set<QString>& optionsWhoseMusicCannotShowItYet()
         "minMMRestWidth",
         "restChordMinClearanceWholeHalf",
         "slurArcClearanceMin",
-        "slurCollisionMaxStep",
         "slurShoulderLengthLong",
         "slurShoulderLengthMedium",
         "slurShoulderLengthShort",
