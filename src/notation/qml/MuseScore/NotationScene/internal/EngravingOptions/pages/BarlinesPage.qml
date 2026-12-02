@@ -32,7 +32,7 @@ EoPage {
     legacyCodes: ["barlines"]
     title: qsTrc("EditStyleBase", "Barlines")
     group: qsTrc("notation/engravingoptions", "Signs")
-    music: "c''2 \\bar \"||\" c''2 \\bar \":|.\" c''2 \\bar \"|.\""
+    music: "c''4 | c''4 \\bar \"||\" c''4 \\bar \":|.\" c''4 \\bar \"|.\""
 
     EoSection {
         title: qsTrc("notation/engravingoptions", "Barlines")
@@ -47,7 +47,7 @@ EoPage {
         EoGrid {
             rowTitles: [
                 qsTrc("notation/engravingoptions", "Double barline"),
-                qsTrc("notation/engravingoptions", "Thick line of final and repeat barlines")
+                qsTrc("notation/engravingoptions", "Final and repeat barlines")
             ]
             columnTitles: [
                 qsTrc("notation/engravingoptions", "Thickness"),
@@ -149,6 +149,7 @@ EoPage {
 
         EoToggle {
             sid: "doubleBarlineBeforeKeySig"
+            music: "c''2 \\bar \".|:\" \\key 2 c''2"
             musicStyle: ({ barlineBeforeSigChange: true })
             title: qsTrc("notation/editstyle/barlines", "Use double barline before key signatures")
             hint: qsTrc("notation/engravingoptions",
@@ -159,6 +160,7 @@ EoPage {
 
         EoToggle {
             sid: "doubleBarlineBeforeTimeSig"
+            music: "c''2 \\bar \".|:\" \\time 3/4 c''2."
             musicStyle: ({ barlineBeforeSigChange: true })
             title: qsTrc("notation/editstyle/barlines", "Use double barline before time signatures")
             hint: qsTrc("notation/engravingoptions",
@@ -201,7 +203,7 @@ EoPage {
 
     EoSection {
         title: qsTrc("notation/engravingoptions", "Barlines which cross text")
-        music: "\\staves 2 \\spanBarlines \\staff 2 g2 g2^\"espressivo\" | g2 g2"
+        music: "\\staves 2 \\spanBarlines \\staff 2 g2^\"espressivo\" \\bar \"||\" g2"
 
         EoToggle {
             sid: "maskBarlinesForText"
@@ -214,7 +216,7 @@ EoPage {
 
         EoNumber {
             sid: "maskBarlinesCollisionPadding"
-            music: "\\staves 2 \\spanBarlines \\staff 2 g2 g2^\"dolce\" | g2 g2"
+            music: "\\staves 2 \\spanBarlines \\staff 2 g2 g2^\"dolce\" \\bar \"||\" g2"
             musicStyle: ({ maskBarlinesForText: true, measureSpacing: 1.4 })
             title: qsTrc("notation/engravingoptions", "Distance at which a barline is broken")
             hint: qsTrc("notation/engravingoptions",

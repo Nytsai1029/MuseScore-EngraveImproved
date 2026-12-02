@@ -112,6 +112,11 @@ EoPage {
                         "the staff.")
             step: 0.1
         }
+
+        EoLink {
+            title: qsTrc("notation/engravingoptions", "Edit volta text style")
+            target: "volta"
+        }
     }
 
     EoSection {
@@ -119,12 +124,11 @@ EoPage {
 
         EoChoice {
             sid: "voltaAlignStartBeforeKeySig"
-            music: "\\key 3 \\volta \"1.\" 1 c''1 | c''1"
-            title: qsTrc("notation/engravingoptions",
-                         "At the start of a system, start the volta over the key signature")
+            music: "\\key 3 \\volta \"1.\" 1 a'1 | a'1"
+            title: qsTrc("notation/engravingoptions", "Start at the beginning of a system")
             hint: qsTrc("notation/engravingoptions",
-                        "Off, a volta which begins or continues at the start of a system starts just before the " +
-                        "first note, after the key signature.")
+                        "Whether a volta which begins or continues at the start of a system starts over the key " +
+                        "signature or just before the first note, after the key signature.")
             choices: [
                 { value: false, title: qsTrc("notation/editstyle/voltas", "After key signature") },
                 { value: true, title: qsTrc("notation/editstyle/voltas", "On key signature") }
@@ -133,11 +137,11 @@ EoPage {
 
         EoChoice {
             sid: "voltaAlignEndLeftOfBarline"
-            title: qsTrc("notation/engravingoptions",
-                         "After an end repeat, start the hook at the left of the thick barline")
+            music: "c''2 | \\volta \"1.\" 1 c''2 \\bar \":|.\" \\volta \"2.\" 1 c''2"
+            title: qsTrc("notation/engravingoptions", "End hook at an end repeat")
             hint: qsTrc("notation/engravingoptions",
-                        "Off, the hook of a volta which follows an end repeat barline stands at the right edge of " +
-                        "that barline.")
+                        "Whether the hook of a volta which ends at an end repeat barline aligns to the left or the " +
+                        "right edge of the thick barline.")
             choices: [
                 { value: false, title: qsTrc("notation/editstyle/voltas", "To right side of barlines") },
                 { value: true, title: qsTrc("notation/editstyle/voltas", "To left side of barlines") }
