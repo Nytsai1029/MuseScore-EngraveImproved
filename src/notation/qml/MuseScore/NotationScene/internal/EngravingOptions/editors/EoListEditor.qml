@@ -52,7 +52,7 @@ Column {
             width: parent.width
 
             text: modelData.title
-            checked: modelData.value === root.styleItem.value
+            checked: Boolean(root.styleItem) && modelData.value === root.styleItem.value
 
             navigation.panel: root.navigationPanel
             navigation.row: root.navigationRow + model.index
@@ -60,7 +60,9 @@ Column {
             navigation.name: "Value_" + root.option.sid + "_" + model.index
 
             onToggled: {
-                root.styleItem.value = modelData.value
+                if (root.styleItem) {
+                    root.styleItem.value = modelData.value
+                }
             }
         }
     }

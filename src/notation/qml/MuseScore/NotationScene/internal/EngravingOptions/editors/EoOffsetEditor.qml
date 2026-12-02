@@ -60,12 +60,15 @@ Row {
                 text: axis.toUpperCase()
                 font: AtStyle.font(11.5, Font.Medium)
                 color: AtStyle.text3
+                opacity: root.enabled ? 1.0 : 0.55
             }
 
             IncrementalPropertyControl {
                 width: root.compact ? Math.min(96, (root.width - 32) / 2) : 96
 
-                currentValue: axis === "x" ? root.styleItem.value.x : root.styleItem.value.y
+                currentValue: Boolean(root.styleItem)
+                              ? (axis === "x" ? root.styleItem.value.x : root.styleItem.value.y)
+                              : 0
 
                 minValue: root.option.min
                 maxValue: root.option.max
@@ -82,6 +85,9 @@ Row {
                 navigation.accessible.name: EoTitles.plain(root.option.fullTitle) + " " + axis.toUpperCase()
 
                 onValueEdited: function(newValue) {
+                    if (!root.styleItem) {
+                        return
+                    }
                     var value = root.styleItem.value
                     root.styleItem.value = axis === "x" ? Qt.point(newValue, value.y)
                                            : Qt.point(value.x, newValue)

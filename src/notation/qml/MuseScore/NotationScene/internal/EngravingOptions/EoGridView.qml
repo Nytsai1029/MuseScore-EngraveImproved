@@ -125,7 +125,7 @@ FocusScope {
     height: implicitHeight
 
     enabled: option.enabled
-    opacity: enabled ? 1.0 : ui.theme.itemOpacityDisabled
+    opacity: enabled ? 1.0 : 0.55
 
     //! NOTE: the height of a row of the table: the tallest editor of its cells, plus the air around it
     function rowHeightOf(row) {

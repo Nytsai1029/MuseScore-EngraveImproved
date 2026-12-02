@@ -986,9 +986,10 @@ TEST_F(Notation_EngravingPreviewTests, previewShowsWhatTheOptionDoes)
                 }
 
                 const QString sid = option.sid();
-                const bool isPlaybackOnly = option.property("playbackOnly").value_or(QString()).trimmed() == "true";
+                const bool isNonVisual = option.property("playbackOnly").value_or(QString()).trimmed() == "true"
+                                         || option.property("noPreviewReason").has_value();
                 const auto [music, systemWidth, showsPage] = musicInfoOf(option, grid, section, page);
-                if (sid.isEmpty() || isPlaybackOnly || music.isEmpty() || (!only.isEmpty() && sid != only)) {
+                if (sid.isEmpty() || isNonVisual || music.isEmpty() || (!only.isEmpty() && sid != only)) {
                     continue;
                 }
 

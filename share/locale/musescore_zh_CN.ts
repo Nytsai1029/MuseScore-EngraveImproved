@@ -15988,7 +15988,7 @@ Fret %1 on strings %2</source>
     <message>
         <location filename="../../src/engraving/types/typesconv.cpp" line="1734"/>
         <source>Harp pedal text diagram</source>
-        <translation>竖琴踏板图</translation>
+        <translation>竖琴踏板文字图</translation>
     </message>
     <message>
         <location filename="../../src/engraving/types/typesconv.cpp" line="1737"/>
@@ -44050,7 +44050,7 @@ The score will be saved as:
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="765"/>
         <source>Minimum horizontal gap between a fall, doit, plop or scoop and the items before and after it.</source>
-        <translation>坠音、上倚音、舀音等和弦线性记号与其前后记号之间的最小水平间隙。</translation>
+        <translation>坠音、上滑音、轻落音或舀音等和弦线性记号与其前后记号之间的最小水平间隙。</translation>
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="772"/>
@@ -44060,7 +44060,7 @@ The score will be saved as:
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="773"/>
         <source>Minimum horizontal gap between a fall, doit, plop or scoop and a barline, in either order.</source>
-        <translation>坠音、上倚音、舀音等和弦线性记号与小节线之间的最小水平间隙（不分先后）。</translation>
+        <translation>坠音、上滑音、轻落音或舀音等和弦线性记号与小节线之间的最小水平间隙（不分先后）。</translation>
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="780"/>
@@ -49964,7 +49964,7 @@ The score will be saved as:
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ArticulationsAndOrnamentsPage.qml" line="360"/>
         <source>Least horizontal gap which note spacing keeps between a fall, doit, plop or scoop and the items before and after it.</source>
-        <translation>排列音符间距时，坠音、上倚音、轻落音或舀音与前后相邻记号之间保留的最小水平间隙。</translation>
+        <translation>排列音符间距时，坠音、上滑音、轻落音或舀音与前后相邻记号之间保留的最小水平间隙。</translation>
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ArticulationsAndOrnamentsPage.qml" line="370"/>
@@ -49974,7 +49974,7 @@ The score will be saved as:
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ArticulationsAndOrnamentsPage.qml" line="371"/>
         <source>Least horizontal gap between a fall, doit, plop or scoop and a barline.</source>
-        <translation>坠音、上倚音、轻落音或舀音与小节线之间的最小水平间隙。</translation>
+        <translation>坠音、上滑音、轻落音或舀音与小节线之间的最小水平间隙。</translation>
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ArticulationsAndOrnamentsPage.qml" line="384"/>
@@ -53564,7 +53564,7 @@ The score will be saved as:
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TablaturePage.qml" line="109"/>
         <source>A tied note which carries an articulation, a fall or doit, a vibrato or tremolo bar, or which starts a glissando, gets its fret number in parentheses wherever it stands.</source>
-        <translation>被延音线连接的音符若带有运音法记号、坠音或上倚音、揉颤音线或摇把颤音，或是滑音的起点，则无论位于何处都显示带圆括号的品格号。</translation>
+        <translation>被延音线连接的音符若带有运音法记号、坠音或上滑音、揉颤音线或摇把颤音，或是滑音的起点，则无论位于何处都显示带圆括号的品格号。</translation>
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TablaturePage.qml" line="117"/>
@@ -54544,6 +54544,11 @@ The score will be saved as:
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TablaturePage.qml" line="343"/>
         <source>Edit string tunings text style</source>
         <translation>编辑定弦文本样式</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TablaturePage.qml" line="66"/>
+        <source>Editing option — only affects fret assignment when transposing music, not current score engraving.</source>
+        <translation>编辑选项——仅在执行移调操作时影响品位分配，不改变当前乐谱版面。</translation>
     </message>
 </context>
 <context>
