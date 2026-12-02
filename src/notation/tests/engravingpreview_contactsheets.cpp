@@ -131,7 +131,8 @@ std::optional<PropertyValue> probeOf(const SourceBlock& option, const MStyle& st
     if (option.type == "EoChoice") {
         const QVariantList values = choiceValuesOf(option);
         if (values.size() < 2) {
-            return EngravingPreviewRenderer::probeOf(style, overrides, id, dragMaximumOf(option));
+            return EngravingPreviewRenderer::probeOf(style, overrides, id, dragMaximumOf(option),
+                                                     dragMinimumOf(option), dragStepOf(option), axisOf(option));
         }
 
         const QVariant current = styleValueToUi(id, EngravingPreviewRenderer::valueOf(style, overrides, id));
@@ -151,7 +152,8 @@ std::optional<PropertyValue> probeOf(const SourceBlock& option, const MStyle& st
         return styleValueFromUi(id, current.toString() + "Text");
     }
 
-    return EngravingPreviewRenderer::probeOf(style, overrides, id, dragMaximumOf(option));
+    return EngravingPreviewRenderer::probeOf(style, overrides, id, dragMaximumOf(option),
+                                             dragMinimumOf(option), dragStepOf(option), axisOf(option));
 }
 
 //! One option on a sheet: its picture, marked as the pane marks it

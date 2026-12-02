@@ -86,6 +86,9 @@ class EngravingPreview : public QQuickPaintedItem, public muse::Injectable, publ
     //! NOTE The name of the option which is being edited; empty: a plain picture
     Q_PROPERTY(QString activeSid READ activeSid WRITE setActiveSid NOTIFY activeSidChanged)
 
+    //! NOTE For a single-axis control on a P_TYPE::POINT style value: "x" or "y"; empty otherwise
+    Q_PROPERTY(QString activeAxis READ activeAxis WRITE setActiveAxis NOTIFY activeAxisChanged)
+
     //! NOTE The value the option is shown with, in the form the interface has it (of a choice: the next
     //! choice). Not valid: an automatic probe is used
     Q_PROPERTY(QVariant probeValue READ probeValue WRITE setProbeValue NOTIFY probeValueChanged)
@@ -99,11 +102,15 @@ class EngravingPreview : public QQuickPaintedItem, public muse::Injectable, publ
                NOTIFY showsControlPointsChanged)
     //! NOTE While true, shows the probed ("after") picture aligned to the same staff position for comparison
     Q_PROPERTY(bool showingProbed READ showingProbed WRITE setShowingProbed NOTIFY showingProbedChanged)
+    //! NOTE While true, shows the picture rendered with the active option reset to its default value
+    Q_PROPERTY(bool showingDefault READ showingDefault WRITE setShowingDefault NOTIFY showingDefaultChanged)
     Q_PROPERTY(QColor accentColor READ accentColor WRITE setAccentColor NOTIFY accentColorChanged)
 
-    //! NOTE Whether the music shows the option `activeSid`, and whether there is a handle to change it with
+    //! NOTE Whether the music shows the option `activeSid`, whether there is a handle to change it with,
+    //! and the probed target value in UI units
     Q_PROPERTY(bool hasEffect READ hasEffect NOTIFY effectChanged)
     Q_PROPERTY(bool hasHandle READ hasHandle NOTIFY effectChanged)
+    Q_PROPERTY(QVariant activeProbeValue READ activeProbeValue NOTIFY effectChanged)
 
     //! NOTE Where the change is, in the item's pixels: the pane scrolls its picture there when it is wider
     //! than what is shown
@@ -147,6 +154,9 @@ public:
     QString activeSid() const;
     void setActiveSid(const QString& sid);
 
+    QString activeAxis() const;
+    void setActiveAxis(const QString& axis);
+
     QVariant probeValue() const;
     void setProbeValue(const QVariant& value);
 
@@ -162,11 +172,15 @@ public:
     bool showingProbed() const;
     void setShowingProbed(bool showing);
 
+    bool showingDefault() const;
+    void setShowingDefault(bool showing);
+
     QColor accentColor() const;
     void setAccentColor(const QColor& color);
 
     bool hasEffect() const;
     bool hasHandle() const;
+    QVariant activeProbeValue() const;
     QRectF changeBox() const;
 
     bool isDragging() const;
@@ -196,11 +210,13 @@ signals:
     void isValidChanged();
     void errorChanged();
     void activeSidChanged();
+    void activeAxisChanged();
     void probeValueChanged();
     void isDraggableChanged();
     void showsHandlesChanged();
     void showsControlPointsChanged();
     void showingProbedChanged();
+    void showingDefaultChanged();
     void accentColorChanged();
     void effectChanged();
     void isDraggingChanged();
@@ -253,8 +269,9 @@ private:
     void cancelDrag();
     void finishDrag();
     void setDragValue(const QVariant& value);
-    QVariant valueOf(StyleId id, double number) const;
-    double currentNumberOf(StyleId id) const;
+    QVariant valueOf(StyleId id, double number, const QString& axis) const;
+    double currentNumberOf(StyleId id, const QString& axis) const;
+    QPointF currentPointOf(StyleId id) const;
 
     QString m_music;
     QVariantMap m_overrides;
@@ -263,12 +280,14 @@ private:
     double m_zoom = 1.0;
 
     QString m_activeSid;
+    QString m_activeAxis;
     StyleId m_activeStyleId = StyleId::NOSTYLE;
     QVariant m_probeValue;
     bool m_isDraggable = true;
     bool m_showsHandles = true;
     bool m_showsControlPoints = false;
     bool m_showingProbed = false;
+    bool m_showingDefault = false;
     QColor m_accentColor = QColor(0x4A, 0x7D, 0xD9);
 
     double m_dragMinimum = -1e9;
@@ -296,11 +315,15 @@ private:
     muse::PointF m_dragOriginSp;    // renderer pictureOriginInStaffSpaces() locked when the drag began
     double m_dragPixelsPerSp = 7.0; // pixelsPerStaffSpace() locked when the drag began
     QString m_dragActiveSid;
+    QString m_dragActiveAxis;
     StyleId m_dragStyleId = StyleId::NOSTYLE;
 
     QImage m_image;
     QImage m_probedImage;
+    QImage m_defaultImage;
+    muse::PointF m_defaultFrameShift;
     PreviewOverlay::Ghost m_probedGhost;
+    PreviewOverlay::Ghost m_removedGhost;
     //! NOTE Room outside `m_image` needed so a flipped or extended probed ghost/preview is not clipped
     QMarginsF m_extraBounds;
     QSizeF m_naturalSize;

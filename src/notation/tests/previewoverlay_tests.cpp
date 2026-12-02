@@ -323,3 +323,41 @@ TEST(Notation_PreviewOverlayTests, probedGhostRespectsDevicePixelRatio)
     ASSERT_TRUE(ghost.image.rect().contains(gx, gy));
     EXPECT_GT(ghost.image.pixelColor(gx, gy).alpha(), 90);
 }
+
+/**
+ * @TEST_CASE removedGhostMarksDisappearingInkOnly
+ * @details Pixels present in `before` that vanish in `after` (toggling off or barline masking) are tinted
+ *          inside beforeRegions, while surviving pixels remain transparent
+ */
+TEST(Notation_PreviewOverlayTests, removedGhostMarksDisappearingInkOnly)
+{
+    QImage before(100, 60, QImage::Format_ARGB32_Premultiplied);
+    before.fill(Qt::transparent);
+    {
+        QPainter p(&before);
+        p.fillRect(10, 20, 20, 20, Qt::black);  // survives
+        p.fillRect(50, 20, 14, 14, Qt::black);  // disappears
+    }
+
+    QImage after(100, 60, QImage::Format_ARGB32_Premultiplied);
+    after.fill(Qt::transparent);
+    {
+        QPainter p(&after);
+        p.fillRect(10, 20, 20, 20, Qt::black);  // survives
+    }
+
+    const QColor coral(0xD9, 0x53, 0x4F);
+    const std::vector<QRectF> beforeRegions = { QRectF(10, 20, 20, 20), QRectF(50, 20, 14, 14) };
+    const PreviewOverlay::Ghost ghost = PreviewOverlay::removedGhost(before, after, QPointF(0, 0),
+                                                                     beforeRegions, 10.0, coral);
+    ASSERT_FALSE(ghost.isNull());
+
+    const auto at = [&ghost](int x, int y) {
+        return ghost.image.pixelColor(x - static_cast<int>(std::lround(ghost.offset.x())),
+                                      y - static_cast<int>(std::lround(ghost.offset.y())));
+    };
+    EXPECT_EQ(at(20, 30).alpha(), 0);
+    const QColor removed = at(56, 26);
+    EXPECT_GT(removed.alpha(), 90);
+    EXPECT_GT(removed.red(), removed.blue());
+}

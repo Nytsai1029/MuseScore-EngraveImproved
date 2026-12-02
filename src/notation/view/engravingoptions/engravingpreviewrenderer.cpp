@@ -32,14 +32,17 @@
 #include "io/buffer.h"
 
 #include "engraving/compat/scoreaccess.h"
+#include "engraving/dom/chord.h"
 #include "engraving/dom/chordlist.h"
 #include "engraving/dom/masterscore.h"
 #include "engraving/dom/mscore.h"
+#include "engraving/dom/note.h"
 #include "engraving/dom/page.h"
 #include "engraving/dom/slurtie.h"
 #include "engraving/dom/staff.h"
 #include "engraving/dom/stafftype.h"
 #include "engraving/dom/system.h"
+#include "engraving/dom/tie.h"
 #include "engraving/dom/timesig.h"
 #include "engraving/iengravingfontsprovider.h"
 #include "engraving/infrastructure/localfileinfoprovider.h"
@@ -91,11 +94,34 @@ static muse::ByteArray inXmlContainer(const muse::ByteArray& mscx)
 }
 
 namespace {
-//! Whether the engine draws the item (TDraw): a time signature which a staff carries only for the large one above or
-//! across the staves, or which its staff type does not show, is laid out but not drawn, and so are its parentheses
+//! Whether the engine draws the item (TDraw): excludes time signatures carried only for across/above display,
+//! hidden tablature fret numbers, and second chords/ties suppressed by cross-measure values
 bool isDrawn(const EngravingItem* item)
 {
     const EngravingItem* parent = item->parentItem();
+    if (item->isChord() && toChord(item)->crossMeasure() == CrossMeasure::SECOND) {
+        return false;
+    }
+    if (parent && parent->isChord() && toChord(parent)->crossMeasure() == CrossMeasure::SECOND) {
+        return false;
+    }
+    if (item->isNote()) {
+        const Note* note = toNote(item);
+        if (note->chord() && note->chord()->crossMeasure() == CrossMeasure::SECOND) {
+            return false;
+        }
+        if (note->shouldHideFret() || note->displayFret() == Note::DisplayFretOption::Hide) {
+            return false;
+        }
+    }
+    if (item->isTieSegment()) {
+        const Tie* tie = toTieSegment(item)->tie();
+        if (tie && tie->endNote() && tie->endNote()->chord()
+            && tie->endNote()->chord()->crossMeasure() == CrossMeasure::SECOND) {
+            return false;
+        }
+    }
+
     const EngravingItem* owner = item->isParenthesis() && parent && parent->isTimeSig() ? parent : item;
     if (!owner->isTimeSig()) {
         return true;
@@ -597,7 +623,27 @@ std::optional<EdgeShift> largestEdgeShift(const EngravingPreviewRenderer::Item& 
         return std::abs(x.shift) < std::abs(y.shift);
     });
 
-    return differ(largest->shift, 0.0) ? std::optional<EdgeShift>(*largest) : std::nullopt;
+    if (differ(largest->shift, 0.0)) {
+        return *largest;
+    }
+
+    //! NOTE A Bezier curve whose inner control points move horizontally keeps the same bounding box edges;
+    //! anchor the drag handle on the control point which moved most along its dominant axis
+    if (was.curve.size() == is.curve.size() && !was.curve.empty()) {
+        std::optional<EdgeShift> bestCurve;
+        for (size_t k = 0; k < was.curve.size(); ++k) {
+            const double dx = is.curve[k].x() - was.curve[k].x();
+            const double dy = is.curve[k].y() - was.curve[k].y();
+            const bool horizontal = std::abs(dx) >= std::abs(dy);
+            const double shift = horizontal ? dx : dy;
+            if (differ(shift, 0.0) && (!bestCurve || std::abs(shift) > std::abs(bestCurve->shift))) {
+                bestCurve = EdgeShift { shift, was.curve[k], horizontal ? muse::PointF(1.0, 0.0) : muse::PointF(0.0, 1.0) };
+            }
+        }
+        return bestCurve;
+    }
+
+    return std::nullopt;
 }
 
 //! Records what is different between the two layouts of an item, and keeps the edge which moved most
@@ -807,6 +853,8 @@ EngravingPreviewRenderer::MarkedChanges EngravingPreviewRenderer::markedChanges(
             result.boxes.push_back(item.box);
             if (isAfter) {
                 result.afterBoxes.push_back(item.box);
+            } else {
+                result.removedBoxes.push_back(item.box);
             }
         }
     }
@@ -873,16 +921,44 @@ EngravingPreviewRenderer::Effect EngravingPreviewRenderer::effectOf(const MStyle
     for (const muse::RectF& box : marked.afterBoxes) {
         effect.afterChanged.push_back(box);
     }
+    for (const muse::RectF& box : marked.removedBoxes) {
+        effect.removed.push_back(box);
+    }
     for (const std::pair<Item, Item>& pair : marked.pairs) {
         noteChange(pair.first, pair.second, effect, largest);
     }
 
     //! NOTE A value which only the painting uses (a line of dashes, a thickness, a page header/footer) moves no box:
-    //! it is the picture which differs
-    if (effect.changed.empty()) {
-        for (const muse::RectF& box : differingParts(pictureBefore, pictureAfter)) {
-            effect.changed.push_back(box);
-            effect.afterChanged.push_back(box);
+    //! it is the picture which differs. On whole-page previews, header/footer options also paint ephemeral texts
+    //! outside Page::scanElements(), so check differing top/bottom margin pixels even when content shifted
+    const bool isHeaderFooter = m_showsPage && (id == Sid::showHeader || id == Sid::headerFirstPage
+                                                || id == Sid::headerOddEven || id == Sid::oddHeaderL
+                                                || id == Sid::oddHeaderC || id == Sid::oddHeaderR
+                                                || id == Sid::evenHeaderL || id == Sid::evenHeaderC
+                                                || id == Sid::evenHeaderR || id == Sid::showFooter
+                                                || id == Sid::footerFirstPage || id == Sid::footerOddEven
+                                                || id == Sid::oddFooterL || id == Sid::oddFooterC
+                                                || id == Sid::oddFooterR || id == Sid::evenFooterL
+                                                || id == Sid::evenFooterC || id == Sid::evenFooterR);
+    if (effect.changed.empty() || isHeaderFooter) {
+        const std::vector<muse::RectF> diffBoxes = differingParts(pictureBefore, pictureAfter);
+        if (effect.changed.empty()) {
+            for (const muse::RectF& box : diffBoxes) {
+                effect.changed.push_back(box);
+                effect.afterChanged.push_back(box);
+            }
+        } else {
+            //! NOTE Keep header/footer pixel clusters that do not overlap already-marked page items
+            for (const muse::RectF& box : diffBoxes) {
+                const bool overlapsExisting = std::any_of(effect.changed.begin(), effect.changed.end(),
+                                                          [&box](const muse::RectF& existing) {
+                    return existing.intersects(box);
+                });
+                if (!overlapsExisting) {
+                    effect.changed.push_back(box);
+                    effect.afterChanged.push_back(box);
+                }
+            }
         }
     }
 
@@ -908,33 +984,68 @@ static constexpr double PROBE_PART_OF_A_NUMBER = 0.5;
 
 std::optional<PropertyValue> EngravingPreviewRenderer::probeOf(const MStyle& style,
                                                                const std::vector<Override>& overrides,
-                                                               StyleId id, double maximum)
+                                                               StyleId id, double maximum, double minimum,
+                                                               double step, const QString& axis)
 {
     const PropertyValue current = valueOf(style, overrides, id);
+    const double lo = std::min(minimum, maximum);
+    const double hi = std::max(minimum, maximum);
 
-    const auto step = [maximum](double value, double amount) {
-        return value + amount <= maximum ? value + amount : value - amount;
+    const auto stepBounded = [lo, hi, step](double value, double amount) {
+        const double upRoom = hi - value;
+        const double downRoom = value - lo;
+        if (amount <= upRoom + 1e-9) {
+            return value + amount;
+        }
+        if (amount <= downRoom + 1e-9) {
+            return value - amount;
+        }
+        if (upRoom >= downRoom && upRoom > 1e-6) {
+            return value + std::min(upRoom, std::max(upRoom * 0.5, step > 0.0 ? step : 0.0));
+        }
+        if (downRoom > 1e-6) {
+            return value - std::min(downRoom, std::max(downRoom * 0.5, step > 0.0 ? step : 0.0));
+        }
+        return value;
     };
 
     switch (MStyle::valueType(id)) {
     case P_TYPE::BOOL:
         return PropertyValue(!current.toBool());
-    case P_TYPE::INT:
-        return PropertyValue(static_cast<int>(step(current.toInt(), 1.0)));
+    case P_TYPE::INT: {
+        const double delta = step >= 1.0 ? std::round(step) : 1.0;
+        return PropertyValue(static_cast<int>(std::lround(stepBounded(current.toInt(), delta))));
+    }
     case P_TYPE::REAL: {
         const double value = current.toReal();
-        return PropertyValue(step(value, std::max(PROBE_AMOUNT, std::abs(value) * PROBE_PART_OF_A_NUMBER)));
+        const double amount = std::max(PROBE_AMOUNT, std::abs(value) * PROBE_PART_OF_A_NUMBER);
+        return PropertyValue(stepBounded(value, amount));
     }
-    case P_TYPE::SPATIUM:
-        return PropertyValue(Spatium(step(current.value<Spatium>().val(), PROBE_AMOUNT)));
+    case P_TYPE::SPATIUM: {
+        const double value = current.value<Spatium>().val();
+        const double amount = step >= 1.0 ? std::max(step, std::abs(value) * 0.25) : PROBE_AMOUNT;
+        return PropertyValue(Spatium(stepBounded(value, amount)));
+    }
     case P_TYPE::POINT: {
         const muse::PointF point = current.value<muse::PointF>();
-        const double y = point.y() < 0.0 ? point.y() - PROBE_AMOUNT : step(point.y(), PROBE_AMOUNT);
-        return PropertyValue(muse::PointF(step(point.x(), PROBE_AMOUNT), y));
+        const auto stepY = [&stepBounded, lo](double y) {
+            if (y < 0.0 && y - PROBE_AMOUNT >= lo - 1e-9) {
+                return y - PROBE_AMOUNT;
+            }
+            return stepBounded(y, PROBE_AMOUNT);
+        };
+        if (axis == QLatin1String("x")) {
+            return PropertyValue(muse::PointF(stepBounded(point.x(), PROBE_AMOUNT), point.y()));
+        }
+        if (axis == QLatin1String("y")) {
+            return PropertyValue(muse::PointF(point.x(), stepY(point.y())));
+        }
+        return PropertyValue(muse::PointF(stepBounded(point.x(), PROBE_AMOUNT), stepY(point.y())));
     }
     case P_TYPE::SCALE: {
         const ScaleF scale = current.value<ScaleF>();
-        return PropertyValue(ScaleF(step(scale.width(), PROBE_AMOUNT), step(scale.height(), PROBE_AMOUNT)));
+        return PropertyValue(ScaleF(stepBounded(scale.width(), PROBE_AMOUNT),
+                                    stepBounded(scale.height(), PROBE_AMOUNT)));
     }
     case P_TYPE::TEXT_STYLE: {
         const std::vector<TextStyleType>& styles = allTextStyles();

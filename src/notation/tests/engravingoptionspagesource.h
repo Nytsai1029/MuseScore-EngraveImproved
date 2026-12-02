@@ -53,7 +53,8 @@ struct SourceBlock {
             QString expression = match.captured(1);
             for (int j = i + 1; j < ownLines.size(); ++j) {
                 const QString next = ownLines.at(j).trimmed();
-                if (balanced(expression) && !expression.endsWith('+') && !next.startsWith('+')) {
+                if (balanced(expression) && !expression.endsWith('+') && !next.startsWith('+')
+                    && !next.startsWith('?') && !next.startsWith(':')) {
                     break;
                 }
                 expression += ' ' + next;
@@ -418,5 +419,47 @@ inline double dragMaximumOf(const SourceBlock& option)
     const bool percent = option.property("percent").value_or(QString()) == "true";
     const double unitScale = option.property("unitScale").value_or(QStringLiteral("1")).toDouble();
     return max->toDouble() * (percent ? 0.01 : 1.0 / unitScale);
+}
+
+inline double dragMinimumOf(const SourceBlock& option)
+{
+    const std::optional<QString> min = option.property("min");
+    if (!min) {
+        return option.type == "EoNumber" ? 0.0 : -1e9;
+    }
+
+    bool ok = false;
+    const double raw = min->toDouble(&ok);
+    if (!ok) {
+        return -1e9;
+    }
+
+    const bool percent = option.property("percent").value_or(QString()) == "true";
+    const double unitScale = option.property("unitScale").value_or(QStringLiteral("1")).toDouble();
+    return raw * (percent ? 0.01 : 1.0 / unitScale);
+}
+
+inline double dragStepOf(const SourceBlock& option)
+{
+    const std::optional<QString> step = option.property("step");
+    if (!step) {
+        return 0.0;
+    }
+
+    bool ok = false;
+    const double raw = step->toDouble(&ok);
+    if (!ok || raw <= 0.0) {
+        return 0.0;
+    }
+
+    const bool percent = option.property("percent").value_or(QString()) == "true";
+    const double unitScale = option.property("unitScale").value_or(QStringLiteral("1")).toDouble();
+    return raw * (percent ? 0.01 : 1.0 / unitScale);
+}
+
+inline QString axisOf(const SourceBlock& option)
+{
+    const std::optional<QString> axis = option.property("axis");
+    return axis ? SourceBlock::unquoted(*axis) : QString();
 }
 }
