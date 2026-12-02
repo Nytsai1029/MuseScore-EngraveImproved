@@ -2824,7 +2824,7 @@ private:
             m_xml.writeEndElement();
         }
 
-        if (staff == 0) {
+        if (staff == 0 || m_piece.systemObjectStaves.count(staff)) {
             writeMarkersAndJump(measure);
         }
 
@@ -2852,6 +2852,18 @@ private:
             m_xml.writeStartElement("voice");
             writeVoltas(index, staff, true);
             writeSignaturesOfOtherStaves(measure, staff);
+            if (m_piece.systemObjectStaves.count(staff) && !measure.voices.empty()) {
+                for (const Event& event : measure.voices.front()) {
+                    if (event.staff != 0 || event.place.position != Fraction()) {
+                        continue;
+                    }
+                    for (const auto& [element, value] : event.texts) {
+                        if (element == "RehearsalMark" || element == "Tempo" || element == "SystemText") {
+                            writeTextElement(element, value);
+                        }
+                    }
+                }
+            }
             //! NOTE The sign of a measure repeat is in its only measure, or the last of its first half
             if (measure.repeatGroup > 0 && measure.repeatIndex == std::max(1, measure.repeatGroup / 2)) {
                 m_xml.writeStartElement("MeasureRepeat");
@@ -3693,8 +3705,17 @@ private:
             m_xml.writeEndElement();
         }
 
-        number("pitch", pitch.midi);
-        number("tpc", pitch.tpc);
+        const auto tr = m_piece.transpositions.find(event.staff);
+        if (tr != m_piece.transpositions.end()) {
+            const int dia = tr->second.first;
+            const int chr = tr->second.second;
+            number("pitch", pitch.midi + chr);
+            number("tpc", pitch.tpc + chr * 7 - dia * 12);
+            number("tpc2", pitch.tpc);
+        } else {
+            number("pitch", pitch.midi);
+            number("tpc", pitch.tpc);
+        }
         if (fretting) {
             number("fret", fretting->second);
             number("string", fretting->first);

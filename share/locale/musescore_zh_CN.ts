@@ -47931,7 +47931,7 @@ The score will be saved as:
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SizesPage.qml" line="37"/>
         <source>Small and grace sizes</source>
-        <translation>小谱表、小音符与装饰音的大小</translation>
+        <translation>小谱表、小音符与倚音的大小</translation>
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SizesPage.qml" line="43"/>
@@ -47951,7 +47951,7 @@ The score will be saved as:
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SizesPage.qml" line="85"/>
         <source>The size of grace notes as a percentage of normal notes; a grace note which is also marked as small is reduced by both.</source>
-        <translation>装饰音相对普通音符的大小；同时标为“小音符”的装饰音会按两者叠加缩小。</translation>
+        <translation>倚音相对普通音符的大小；同时标为“小音符”的倚音会按两者叠加缩小。</translation>
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SizesPage.qml" line="99"/>
@@ -48011,7 +48011,7 @@ The score will be saved as:
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/MeasureNumberPage.qml" line="101"/>
         <source>On all staves</source>
-        <translation>各谱表上</translation>
+        <translation>在所有谱表上</translation>
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/MeasureNumberPage.qml" line="111"/>
@@ -54124,6 +54124,105 @@ The score will be saved as:
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="354"/>
         <source>Height of the two short vertical strokes at the ends of the H-bar (2 sp spans from the second to the fourth staff line).</source>
         <translation>横条两端竖直短线的高度（2 谱间即从第二线到第四线）。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SystemPage.qml" line="42"/>
+        <source>Bracket</source>
+        <comment>system bracket</comment>
+        <translation>直连谱号</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SystemPage.qml" line="195"/>
+        <source>Divider</source>
+        <comment>system divider</comment>
+        <translation>分行号</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/MeasureNumberPage.qml" line="122"/>
+        <source>Edit measure number text style</source>
+        <translation>编辑小节号文本样式</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/MeasureNumberPage.qml" line="127"/>
+        <source>Edit alternate measure number text style</source>
+        <translation>编辑备选小节号文本样式</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/MeasureNumberPage.qml" line="443"/>
+        <source>Edit measure number range text style</source>
+        <translation>编辑小节号范围文本样式</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/HeaderAndFooterPage.qml" line="88"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/HeaderAndFooterPage.qml" line="180"/>
+        <source>All pages</source>
+        <translation>所有页面</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/HeaderAndFooterPage.qml" line="142"/>
+        <source>Edit header text style</source>
+        <translation>编辑页眉文本样式</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/HeaderAndFooterPage.qml" line="234"/>
+        <source>Edit footer text style</source>
+        <translation>编辑页脚文本样式</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ScorePage.qml" line="54"/>
+        <source>MuseScore Studio will change the style to suit the font better.</source>
+        <translation>MuseScore Studio 将更改样式以更好地适应字体。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ScorePage.qml" line="282"/>
+        <source>On first system of sections</source>
+        <translation>在分节的首个谱行组上</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="194"/>
+        <source>Keep equal spacing for equal note values (per system)</source>
+        <translation>相同时值保持等距（按谱行组）</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="347"/>
+        <source>The smallest gap (in staff spaces) between an item (row) and the item which follows it on its right (column). Small notes get proportionally less, and so does everything in a system which is compressed to fit the line.</source>
+        <translation>某元素（行）与其右侧紧邻元素（列）之间的最小间距（单位：谱间）。小号音符以及被压缩以适应行宽的谱行组都会按比例缩小。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="359"/>
+        <source>Dot</source>
+        <comment>augmentation dot</comment>
+        <translation>附点</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="744"/>
+        <source>Barline to accidental</source>
+        <translation>小节线到变音记号</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoVariablesTable.qml" line="42"/>
+        <source>Number of pages</source>
+        <translation>总页数</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoVariablesTable.qml" line="54"/>
+        <source>MuseScore Studio version this score was last saved with</source>
+        <translation>上次保存此乐谱所用的 MuseScore Studio 版本</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoVariablesTable.qml" line="56"/>
+        <source>MuseScore Studio revision this score was last saved with</source>
+        <translation>上次保存此乐谱所用的 MuseScore Studio 修订号</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoVariablesTable.qml" line="57"/>
+        <source>The $ sign itself</source>
+        <translation>符号 $ 本身</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoVariablesTable.qml" line="122"/>
+        <source>&lt;b&gt;Metadata tags and current values&lt;/b&gt; (configured in &lt;b&gt;File &gt; Project properties…&lt;/b&gt;)</source>
+        <translation>&lt;b&gt;元数据标签及当前值&lt;/b&gt;（在&lt;b&gt;文件 &gt; 项目属性…&lt;/b&gt;中配置）</translation>
     </message>
 </context>
 <context>

@@ -36,10 +36,10 @@ EoPage {
 
     EoSection {
         title: qsTrc("notation/engravingoptions", "Music fonts")
+        music: "c''4 \\fermata d''8[ e''8] \\clef bass e4"
 
         EoChoice {
             sid: "musicalSymbolFont"
-            music: "c''4 \\fermata d''8[ e''8] \\clef bass e4"
             title: qsTrc("EditStyleBase", "Musical symbols font:")
             hint: qsTrc("notation/engravingoptions",
                         "The font of the notes, rests, clefs and every other music symbol. With ‘Automatically load " +
@@ -51,7 +51,7 @@ EoPage {
 
         EoCustom {
             title: qsTrc("EditStyleBase", "Automatically load style settings based on font")
-            hint: qsTrc("EditStyleBase", "MuseScore Studio will change the style to suit the font better")
+            hint: qsTrc("notation/engravingoptions", "MuseScore Studio will change the style to suit the font better.")
             fullWidth: false
 
             component: AtSwitch {
@@ -75,7 +75,7 @@ EoPage {
 
         EoChoice {
             sid: "musicalTextFont"
-            music: "c''4 \\f d''4 \\p"
+            music: "c''4 \\tempo \"<sym>metNoteQuarterUp</sym> = 120\" d''4 \\chordSymbol \"Bb7\" e''2"
             title: qsTrc("EditStyleBase", "Musical text font:")
             hint: qsTrc("notation/engravingoptions",
                         "The font of music symbols which stand inside text: the note of a metronome mark, the " +
@@ -92,12 +92,12 @@ EoPage {
             sid: "staffLineWidth"
             music: "c''4 d''4"
             title: qsTrc("EditStyleBase", "Staff line thickness:")
-            step: 0.1
+            step: 0.01
         }
 
         EoToggle {
             sid: "concertPitch"
-            music: "c''4 d''4"
+            music: "\\transpose -1 -2 \\key 2 c''4 d''4 e''4 f''4"
             title: qsTrc("EditStyleBase", "Display in concert pitch")
             hint: qsTrc("notation/engravingoptions",
                         "Transposing instruments are written at sounding pitch instead of in their own " +
@@ -116,7 +116,12 @@ EoPage {
 
         EoToggle {
             sid: "systemObjectsBelowBottomStaff"
-            music: "c''4 d''4"
+            music: "\\instruments 2 \\systemObjects 2 c''4 \\tempo \"Allegro\" e''4 g''4 e''4"
+            musicStyle: ({
+                enableVerticalSpread: false,
+                staffDistance: 3.0,
+                minVerticalDistance: 0.5
+            })
             title: qsTrc("notation/engravingoptions", "System markings below the bottom staff")
             hint: qsTrc("notation/engravingoptions",
                         "Where the bottom staff of the score also carries the system markings (tempo, rehearsal " +
@@ -210,8 +215,25 @@ EoPage {
 
         EoToggle {
             sid: "dontHideStavesInFirstSystem"
-            music: "\\staves 2 \\hideStavesIndividually c''1"
-            musicStyle: ({ hideEmptyStaves: true })
+            previewScope: "page"
+            music: "\\staves 2 \\hideStavesIndividually c''1 | \\break c''1"
+            musicStyle: ({
+                pageWidth: 4.5,
+                pageHeight: 3.2,
+                pagePrintableWidth: 3.7,
+                pageOddLeftMargin: 0.4,
+                pageEvenLeftMargin: 0.4,
+                pageOddTopMargin: 0.35,
+                pageEvenTopMargin: 0.35,
+                pageOddBottomMargin: 0.35,
+                pageEvenBottomMargin: 0.35,
+                showMeasureNumber: false,
+                staffUpperBorder: 2.0,
+                hideEmptyStaves: true,
+                enableVerticalSpread: false,
+                akkoladeDistance: 4.5,
+                minSystemDistance: 5.5
+            })
             title: qsTrc("EditStyleBase", "Don’t hide empty staves in first system")
             hint: qsTrc("notation/engravingoptions",
                         "The first system of the score, and of every section, then shows all the instruments.")
@@ -247,7 +269,11 @@ EoPage {
         EoToggle {
             sid: "hideInstrumentNameIfOneInstrument"
             music: "\\name \"Violin I\" \"Vln. I\" c''1 | c''1"
-            musicStyle: ({ firstSystemInstNameVisibility: 0 })
+            musicStyle: ({
+                firstSystemInstNameVisibility: 0,
+                enableIndentationOnFirstSystem: true,
+                firstSystemIndentationValue: 8.0
+            })
             title: qsTrc("EditStyleBase", "Hide if there is only 1 instrument")
         }
 
@@ -258,7 +284,7 @@ EoPage {
                 hideInstrumentNameIfOneInstrument: false,
                 subsSystemInstNameVisibility: 1
             })
-            title: qsTrc("EditStyleBase", "On first system of sections:")
+            title: qsTrc("notation/engravingoptions", "On first system of sections")
             hint: qsTrc("notation/engravingoptions",
                         "That is, the first system of the score and the first system after every section break.")
             choices: [
@@ -321,7 +347,7 @@ EoPage {
 
         EoChoice {
             sid: "swingUnit"
-            music: "c''8 d''8 e''8 f''8"
+            playbackOnly: true
             title: qsTrc("notation/engravingoptions", "Swung note value")
             hint: qsTrc("notation/engravingoptions",
                         "Pairs of eighth notes, or of sixteenth notes, are played long–short throughout the score; a " +
@@ -335,7 +361,7 @@ EoPage {
 
         EoNumber {
             sid: "swingRatio"
-            music: "c''8 d''8 e''8 f''8"
+            playbackOnly: true
             title: qsTrc("notation/engravingoptions", "Swing ratio")
             hint: qsTrc("notation/engravingoptions",
                         "The share of the beat which the first note of a swung pair takes: 50% is even, 67% a " +

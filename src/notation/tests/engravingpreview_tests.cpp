@@ -828,15 +828,6 @@ const std::set<QString>& optionsWhoseMusicCannotShowItYet()
         "tieSmallMaxHeight",
         "tupletMaxSlope",
         "tupletNumberRhythmicCenterStemShift",
-        // the measure number and the measure number range are moved by their minimum distance only where the
-        // skyline under them comes nearer (Autoplace::autoplaceMeasureElement, autoplace.cpp:129): no tried
-        // measure (high notes under left and centred numbers, a high multimeasure rest number) brought them together
-        "measureNumberMinDistance",
-        "mmRestRangeMinDistance",
-        // playback only: the swing of the score is read by Staff::swing (staff.cpp:1010) for playing, by nothing in
-        // the layout
-        "swingRatio",
-        "swingUnit",
         // playback only: which notes a glissando plays (Glissando::pitchSteps, spannersmetaparser.cpp)
         "glissandoStyle",
         "glissandoStyleHarp",
@@ -845,29 +836,12 @@ const std::set<QString>& optionsWhoseMusicCannotShowItYet()
         "harmonyVoiceLiteral",
         "harmonyVoicing",
         "harmonyDuration",
-        // concert pitch shows only on a transposing instrument, and the music is always written for a piano
-        "concertPitch",
-        // only where the bottom staff of the score is one of the staves chosen to show system markings (the
-        // preview's score has no such staves)
-        "systemObjectsBelowBottomStaff",
-        // a frame below a system: the music writes a frame only before the first measure (`\title`)
-        "paddingToNotationAbove",
-        "systemFrameDistance",
-        // the gap between a bracketed (braced) group and a staff outside it in the same system (VerticalGapData::
-        // addSpaceAroundNormalBracket): the music has two staves at most, so the group is the whole system, and
-        // between systems the larger factor for systems wins
-        "spreadCurlyBracket",
-        "spreadSquareBracket",
         // a jump or marker shown on a staff below the top one (a staff chosen to show system markings): the music
         // has no such staves
         "repeatTextBarlinePadding",
         // the text of a play count keeps clear of the notes under it, but no music tried (high notes up to the end
         // repeat barline, spacing 0.8 to 1.2) moved it by this
         "repeatPlayCountMinDistance",
-        // the least distance between systems decides how many systems fit on a page, so it shows only on a page
-        // which is full to within a step of it: none of 228 pages tried (7 to 10 systems, music top margin in steps
-        // of 0.25 sp) was
-        "minSystemDistance",
         // the number of dashes changes only where a gap passes a multiple of this (16 sp): a probe of a quarter of a
         // staff space shows it only on a gap within a quarter of 16 or 32 sp, which any change of the spacing would
         // move; dragging it in the pane over the long gap of its music shows it

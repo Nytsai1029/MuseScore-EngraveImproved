@@ -39,7 +39,7 @@ EoPage {
 
         EoGrid {
             rowTitles: [
-                qsTrc("notation/engravingoptions", "Bracket"),
+                qsTrc("notation/engravingoptions", "Bracket", "system bracket"),
                 qsTrc("notation/engravingoptions", "Brace")
             ]
             columnTitles: [
@@ -50,7 +50,7 @@ EoPage {
             EoNumber {
                 sid: "bracketWidth"
                 hint: qsTrc("notation/engravingoptions", "The thickness of the bracket’s heavy vertical line.")
-                min: -1000
+                min: 0
                 max: 1000
                 step: 0.1
             }
@@ -73,7 +73,9 @@ EoPage {
                             "Only with the music fonts Emmentaler and Gonville, where it is the width of the whole " +
                             "brace; with every other font the brace is the font’s own symbol, shaped by ‘Brace " +
                             "width’.")
-                step: 1.0
+                step: 0.1
+                enabled: page.value("musicalSymbolFont") === "Emmentaler"
+                         || page.value("musicalSymbolFont") === "Gonville"
             }
 
             EoNumber {
@@ -81,7 +83,7 @@ EoPage {
                 music: "\\staves 2 \\group brace c''1 | c''1"
                 hint: qsTrc("notation/engravingoptions",
                             "The gap between a brace and the line which joins the staves at the start of the system.")
-                step: 1.0
+                step: 0.1
             }
         }
 
@@ -118,6 +120,7 @@ EoPage {
                         "How far the bracket’s heavy line runs on above the top staff line and below the bottom one, " +
                         "before the curved tips begin. For every music font except Leland.")
             max: 2
+            enabled: page.value("musicalSymbolFont") !== "Leland"
         }
 
         EoNumber {
@@ -127,6 +130,7 @@ EoPage {
                         "How far the bracket’s heavy line runs on above the top staff line and below the bottom one, " +
                         "before the curved tips begin, when the music font is Leland.")
             max: 2
+            enabled: page.value("musicalSymbolFont") === "Leland"
         }
 
         EoNumber {
@@ -162,6 +166,8 @@ EoPage {
             max: 5
             step: 0.025
             decimals: 3
+            enabled: page.value("musicalSymbolFont") !== "Emmentaler"
+                     && page.value("musicalSymbolFont") !== "Gonville"
         }
 
         EoNumber {
@@ -183,9 +189,10 @@ EoPage {
                     "right margin or both.")
         music: "\\staves 2 c''4 c''4 c''4 c''4 | c''1 \\break c''1 | c''1"
         systemWidth: 30
+        musicStyle: ({ lastSystemFillLimit: 0 })
 
         EoGrid {
-            cornerTitle: qsTrc("notation/engravingoptions", "Divider")
+            cornerTitle: qsTrc("notation/engravingoptions", "Divider", "system divider")
             rowTitles: [
                 qsTrc("notation/engravingoptions", "Left"),
                 qsTrc("notation/engravingoptions", "Right")
@@ -217,7 +224,7 @@ EoPage {
                 hint: qsTrc("notation/engravingoptions",
                             "Positive values move the left divider to the right, towards the staves.")
                 min: -99
-                step: 1.0
+                step: 0.25
                 unit: qsTrc("global", "sp")
                 enabled: Boolean(page.value("dividerLeft"))
             }
@@ -228,7 +235,7 @@ EoPage {
                 hint: qsTrc("notation/engravingoptions",
                             "Positive values move the left divider down from the middle between the two systems.")
                 min: -99
-                step: 1.0
+                step: 0.25
                 unit: qsTrc("global", "sp")
                 enabled: Boolean(page.value("dividerLeft"))
             }
@@ -254,7 +261,7 @@ EoPage {
                             "Positive values move the right divider to the right, out into the margin; negative " +
                             "values towards the staves.")
                 min: -99
-                step: 1.0
+                step: 0.25
                 unit: qsTrc("global", "sp")
                 enabled: Boolean(page.value("dividerRight"))
             }
@@ -265,7 +272,7 @@ EoPage {
                 hint: qsTrc("notation/engravingoptions",
                             "Positive values move the right divider down from the middle between the two systems.")
                 min: -99
-                step: 1.0
+                step: 0.25
                 unit: qsTrc("global", "sp")
                 enabled: Boolean(page.value("dividerRight"))
             }

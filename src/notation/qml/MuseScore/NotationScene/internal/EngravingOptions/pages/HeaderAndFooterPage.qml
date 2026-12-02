@@ -45,8 +45,12 @@ EoPage {
         pageEvenTopMargin: 0.35,
         pageOddBottomMargin: 0.35,
         pageEvenBottomMargin: 0.35,
+        showMeasureNumber: false,
         headerFontSize: 12,
-        footerFontSize: 12
+        footerFontSize: 12,
+        oddHeaderR: "Sonata — $p",
+        evenHeaderL: "$p — Sonata",
+        oddFooterC: "$C"
     })
 
     EoSection {
@@ -59,14 +63,17 @@ EoPage {
 
         EoToggle {
             sid: "headerFirstPage"
-            musicStyle: ({ oddHeaderC: "$:workTitle:" })
+            musicStyle: ({ showHeader: true, oddHeaderC: "$:workTitle:" })
             title: qsTrc("EditStyleBase", "Show on first page")
+            enabled: Boolean(page.value("showHeader"))
         }
 
         EoToggle {
             sid: "headerOddEven"
+            musicStyle: ({ showHeader: true })
             title: qsTrc("EditStyleBase", "Different odd/even pages")
             hint: qsTrc("notation/engravingoptions", "Off, the texts of the odd pages are used on every page.")
+            enabled: Boolean(page.value("showHeader"))
         }
 
         EoGrid {
@@ -75,7 +82,9 @@ EoPage {
                         "Each field may hold several lines and the variables listed below, such as $p for the page " +
                         "number.")
             rowTitles: [
-                qsTrc("notation/engravingoptions", "Odd pages"),
+                Boolean(page.value("headerOddEven"))
+                    ? qsTrc("notation/engravingoptions", "Odd pages")
+                    : qsTrc("notation/engravingoptions", "All pages"),
                 qsTrc("notation/engravingoptions", "Even pages")
             ]
             columnTitles: [
@@ -87,38 +96,52 @@ EoPage {
             EoText {
                 multiline: true
                 sid: "oddHeaderL"
+                musicStyle: ({ showHeader: true })
+                enabled: Boolean(page.value("showHeader"))
             }
 
             EoText {
                 multiline: true
                 sid: "oddHeaderC"
+                musicStyle: ({ showHeader: true })
+                enabled: Boolean(page.value("showHeader"))
             }
 
             EoText {
                 multiline: true
                 sid: "oddHeaderR"
+                musicStyle: ({ showHeader: true })
+                enabled: Boolean(page.value("showHeader"))
             }
 
             EoText {
                 multiline: true
                 sid: "evenHeaderL"
+                musicStyle: ({ showHeader: true, headerOddEven: true })
                 hint: qsTrc("notation/engravingoptions", "Only with ‘Different odd/even pages’ on.")
-                enabled: Boolean(page.value("headerOddEven"))
+                enabled: Boolean(page.value("showHeader")) && Boolean(page.value("headerOddEven"))
             }
 
             EoText {
                 multiline: true
                 sid: "evenHeaderC"
+                musicStyle: ({ showHeader: true, headerOddEven: true })
                 hint: qsTrc("notation/engravingoptions", "Only with ‘Different odd/even pages’ on.")
-                enabled: Boolean(page.value("headerOddEven"))
+                enabled: Boolean(page.value("showHeader")) && Boolean(page.value("headerOddEven"))
             }
 
             EoText {
                 multiline: true
                 sid: "evenHeaderR"
+                musicStyle: ({ showHeader: true, headerOddEven: true })
                 hint: qsTrc("notation/engravingoptions", "Only with ‘Different odd/even pages’ on.")
-                enabled: Boolean(page.value("headerOddEven"))
+                enabled: Boolean(page.value("showHeader")) && Boolean(page.value("headerOddEven"))
             }
+        }
+
+        EoLink {
+            title: qsTrc("notation/engravingoptions", "Edit header text style")
+            target: "header"
         }
     }
 
@@ -133,15 +156,17 @@ EoPage {
 
         EoToggle {
             sid: "footerFirstPage"
-            musicStyle: ({ oddFooterC: "$:workTitle:" })
+            musicStyle: ({ showFooter: true, oddFooterC: "$:workTitle:" })
             title: qsTrc("EditStyleBase", "Show on first page")
+            enabled: Boolean(page.value("showFooter"))
         }
 
         EoToggle {
             sid: "footerOddEven"
-            musicStyle: ({ oddFooterR: "$p", evenFooterL: "$p" })
+            musicStyle: ({ showFooter: true, oddFooterR: "$p", evenFooterL: "$p" })
             title: qsTrc("EditStyleBase", "Different odd/even pages")
             hint: qsTrc("notation/engravingoptions", "Off, the texts of the odd pages are used on every page.")
+            enabled: Boolean(page.value("showFooter"))
         }
 
         EoGrid {
@@ -150,7 +175,9 @@ EoPage {
                         "Each field may hold several lines and the variables listed below, such as $p for the page " +
                         "number.")
             rowTitles: [
-                qsTrc("notation/engravingoptions", "Odd pages"),
+                Boolean(page.value("footerOddEven"))
+                    ? qsTrc("notation/engravingoptions", "Odd pages")
+                    : qsTrc("notation/engravingoptions", "All pages"),
                 qsTrc("notation/engravingoptions", "Even pages")
             ]
             columnTitles: [
@@ -162,38 +189,52 @@ EoPage {
             EoText {
                 multiline: true
                 sid: "oddFooterL"
+                musicStyle: ({ showFooter: true })
+                enabled: Boolean(page.value("showFooter"))
             }
 
             EoText {
                 multiline: true
                 sid: "oddFooterC"
+                musicStyle: ({ showFooter: true })
+                enabled: Boolean(page.value("showFooter"))
             }
 
             EoText {
                 multiline: true
                 sid: "oddFooterR"
+                musicStyle: ({ showFooter: true })
+                enabled: Boolean(page.value("showFooter"))
             }
 
             EoText {
                 multiline: true
                 sid: "evenFooterL"
+                musicStyle: ({ showFooter: true, footerOddEven: true })
                 hint: qsTrc("notation/engravingoptions", "Only with ‘Different odd/even pages’ on.")
-                enabled: Boolean(page.value("footerOddEven"))
+                enabled: Boolean(page.value("showFooter")) && Boolean(page.value("footerOddEven"))
             }
 
             EoText {
                 multiline: true
                 sid: "evenFooterC"
+                musicStyle: ({ showFooter: true, footerOddEven: true })
                 hint: qsTrc("notation/engravingoptions", "Only with ‘Different odd/even pages’ on.")
-                enabled: Boolean(page.value("footerOddEven"))
+                enabled: Boolean(page.value("showFooter")) && Boolean(page.value("footerOddEven"))
             }
 
             EoText {
                 multiline: true
                 sid: "evenFooterR"
+                musicStyle: ({ showFooter: true, footerOddEven: true })
                 hint: qsTrc("notation/engravingoptions", "Only with ‘Different odd/even pages’ on.")
-                enabled: Boolean(page.value("footerOddEven"))
+                enabled: Boolean(page.value("showFooter")) && Boolean(page.value("footerOddEven"))
             }
+        }
+
+        EoLink {
+            title: qsTrc("notation/engravingoptions", "Edit footer text style")
+            target: "footer"
         }
     }
 

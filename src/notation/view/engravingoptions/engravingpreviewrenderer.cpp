@@ -296,10 +296,16 @@ void EngravingPreviewRenderer::layout(const MStyle& style, const std::vector<Ove
     //! NOTE What a change of the style takes with it, as when a style is applied to a score (see ChangeStyle)
     const MStyle& oldStyle = m_score->style();
     const double oldSpatium = oldStyle.spatium();
+    const bool oldConcertPitch = oldStyle.styleB(Sid::concertPitch);
+    const bool newConcertPitch = previewStyle.styleB(Sid::concertPitch);
 
     if (oldStyle.styleSt(Sid::musicalSymbolFont) != previewStyle.styleSt(Sid::musicalSymbolFont)) {
         const std::string fontName = previewStyle.styleSt(Sid::musicalSymbolFont).toStdString();
         m_score->setEngravingFont(m_score->engravingFonts()->fontByName(fontName));
+    }
+
+    if (oldConcertPitch != newConcertPitch) {
+        m_score->cmdConcertPitchChanged(newConcertPitch);
     }
 
     m_score->setStyle(previewStyle);
