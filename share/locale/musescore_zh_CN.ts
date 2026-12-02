@@ -42217,12 +42217,12 @@ The score will be saved as:
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/LyricsPage.qml" line="180"/>
         <source>Restate dash before syllable on first note of the system</source>
-        <translation>在谱行第一个音符的音节前重申连字符</translation>
+        <translation>在谱行组首音符的音节前重复连字符</translation>
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/LyricsPage.qml" line="185"/>
         <source>Dash at the start of a system</source>
-        <translation>系统开头的连字符</translation>
+        <translation>谱行组开头的连字符</translation>
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/MeasureNumberPage.qml" line="37"/>
@@ -49904,7 +49904,7 @@ The score will be saved as:
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ArticulationsAndOrnamentsPage.qml" line="276"/>
         <source>Falls, doits, plops and scoops</source>
-        <translation>坠音、上倚音、轻落音与舀音</translation>
+        <translation>坠音、上滑音、轻落音与舀音</translation>
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ArticulationsAndOrnamentsPage.qml" line="282"/>
@@ -49939,12 +49939,12 @@ The score will be saved as:
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ArticulationsAndOrnamentsPage.qml" line="323"/>
         <source>Falls and scoops meet the note this far below the middle of the notehead, doits and plops this far above it.</source>
-        <translation>坠音和舀音在符头中心下方这一距离处与音符相接，上倚音和轻落音则在上方这一距离处。</translation>
+        <translation>坠音和舀音在符头中心下方这一距离处与音符相接，上滑音和轻落音则在上方这一距离处。</translation>
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ArticulationsAndOrnamentsPage.qml" line="333"/>
         <source>Wavy doits and plops: shift downwards</source>
-        <translation>波浪形上倚音与轻落音：下移</translation>
+        <translation>波浪形上滑音与轻落音：下移</translation>
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ArticulationsAndOrnamentsPage.qml" line="334"/>
@@ -49994,7 +49994,7 @@ The score will be saved as:
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ArticulationsAndOrnamentsPage.qml" line="397"/>
         <source>Height of the foot of a caesura relative to the top staff line, or the bottom line for a mark placed below; positive values are below that line, so 1 sp lets the strokes cut through the line.</source>
-        <translation>音顿号底端相对于谱表最上方谱线的高度（置于下方时相对于最下方谱线）；正值位于该线下方，1 sp 时斜线正好穿过该线。</translation>
+        <translation>音顿号底端相对于谱表最上方谱线的高度（置于下方时相对于最下方谱线）；正值位于该线下方，1 谱间时斜线正好穿过该线。</translation>
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ArticulationsAndOrnamentsPage.qml" line="410"/>
@@ -54349,6 +54349,81 @@ The score will be saved as:
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/VoltasPage.qml" line="142"/>
         <source>Whether the hook of a volta which ends at an end repeat barline aligns to the left or the right edge of the thick barline.</source>
         <translation>终止反复小节线处的反复跳房子折钩对齐至粗小节线的左侧还是右侧。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ArticulationsAndOrnamentsPage.qml" line="150"/>
+        <source>‘Auto’ puts staccato, tenuto, accents and the like on the notehead side, or on the stem side where the staff has several voices; ornaments go above for voices 1 and 3 and below for voices 2 and 4. ‘Above’ and ‘Below’ put them all on one side of the notes.</source>
+        <translation>“自动”将跳音、保持音、重音等放在符头侧（多声部时放在符干侧）；装饰音在第 1、3 声部置上方，第 2、4 声部置下方。“上方”和“下方”则将所有记号统一放在音符一侧。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FingeringPage.qml" line="103"/>
+        <source>Edit fingering text style</source>
+        <translation>编辑指法文本样式</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FingeringPage.qml" line="154"/>
+        <source>Edit sticking text style</source>
+        <translation>编辑左右手记号文本样式</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/LyricsPage.qml" line="305"/>
+        <source>After the header</source>
+        <translation>紧接谱号与调号之后</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/LyricsPage.qml" line="328"/>
+        <source>How a syllable followed by an extension line is aligned to its first note.</source>
+        <translation>带有延长线的歌词音节相对于首音符的对齐方式。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ParenthesesPage.qml" line="100"/>
+        <source>‘Notes’ are parentheses around a single notehead, ‘Chords’ those around a whole chord (which share end thickness with notes), ‘Chord symbols’ those inside or around a chord symbol.</source>
+        <translation>“音符”指单个符头两侧的圆括号，“和弦”指整个和弦两侧的圆括号（与音符共用末端粗细），“和弦符号”指和弦符号内部或外围的圆括号。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ParenthesesPage.qml" line="221"/>
+        <source>Gap between a parenthesis in a chord symbol and the text it encloses, as a fraction of the average height of the parenthesis and text.</source>
+        <translation>和弦符号中的圆括号与括号内文字之间的间隙，以圆括号与文字平均高度的比例表示。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ParenthesesPage.qml" line="232"/>
+        <source>Gap between a parenthesis in a chord symbol and the text before an opening or after a closing parenthesis, as a fraction of the average height of the parenthesis and text.</source>
+        <translation>和弦符号中的圆括号与左括号前或右括号后文字之间的间隙，以圆括号与文字平均高度的比例表示。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/DynamicsHairpinsPage.qml" line="58"/>
+        <source>Place above the staff on vocal instruments</source>
+        <translation>人声谱表置于谱表上方</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/DynamicsHairpinsPage.qml" line="69"/>
+        <source>Center on grand staff instruments automatically</source>
+        <translation>在大谱表乐器上自动居中</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/DynamicsHairpinsPage.qml" line="208"/>
+        <source>A dynamic is centred under the middle of its notehead. Off: it aligns to the left edge of the notehead.</source>
+        <translation>开启时，力度记号居中对齐于符头中心；关闭时，对齐至符头左边缘。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/DynamicsHairpinsPage.qml" line="218"/>
+        <source>A dynamic centred on a note is aligned by the optical centre which the music font gives for it, not by the middle of its outline; a slanted f, for example, then looks centred. Only with ‘Center on notehead’ on.</source>
+        <translation>居中于音符的力度记号按乐谱字体定义的视觉中心对齐，而非外框几何中点，例如倾斜的 f 看起来会更居中。仅在开启“以符头居中”时生效。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/DynamicsHairpinsPage.qml" line="226"/>
+        <source>Edit expression text style</source>
+        <translation>编辑表情文本样式</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/DynamicsHairpinsPage.qml" line="376"/>
+        <source>A text set here appears at the start of every hairpin, crescendo and diminuendo alike, and again on each following system. Normally empty; it has nothing to do with the cresc. and dim. lines of the next section.</source>
+        <translation>此处设置的文字会出现在每条渐强或渐弱记号开头，并在后续每个谱行组开头重复。通常留空；与下一节的 cresc. 和 dim. 渐强渐弱线无关。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/DynamicsHairpinsPage.qml" line="420"/>
+        <source>Edit hairpin text style</source>
+        <translation>编辑渐强渐弱文本样式</translation>
     </message>
 </context>
 <context>

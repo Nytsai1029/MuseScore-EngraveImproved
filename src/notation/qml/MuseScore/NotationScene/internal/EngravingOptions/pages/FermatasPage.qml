@@ -30,7 +30,7 @@ EoPage {
 
     code: "fermatas"
     legacyCodes: ["fermatas"]
-    title: qsTrc("EditStyleBase", "Fermatas")
+    title: qsTrc("notation/engravingoptions", "Fermatas")
     group: qsTrc("notation/engravingoptions", "Signs")
     music: "<< { c''1 \\fermata } \\\\ { e'1 \\fermata } >>"
 

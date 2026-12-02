@@ -50,6 +50,7 @@ EoPage {
 
         EoNumber {
             sid: "parenthesisShoulderHeightRatio"
+            music: "\\parenthesizeChord <e' g' c'' e''>1"
             title: qsTrc("notation/engravingoptions", "Shoulder position")
             hint: qsTrc("notation/engravingoptions",
                         "Where the curve turns, as a fraction of the height measured from each end: smaller values " +
@@ -96,8 +97,9 @@ EoPage {
 
         EoGrid {
             hint: qsTrc("notation/engravingoptions",
-                        "‘Notes’ are parentheses around a single notehead, ‘Chords’ those around a whole chord, " +
-                        "‘Chord symbols’ those inside or around a chord symbol.")
+                        "‘Notes’ are parentheses around a single notehead, ‘Chords’ those around a whole chord " +
+                        "(which share end thickness with notes), ‘Chord symbols’ those inside or around a chord " +
+                        "symbol.")
             rowTitles: [
                 qsTrc("notation/engravingoptions", "Extension above and below"),
                 qsTrc("notation/engravingoptions", "Height ÷ thickness in the middle"),
@@ -145,6 +147,7 @@ EoPage {
                 min: 5
                 max: 200
                 step: 1
+                decimals: 0
             }
 
             EoNumber {
@@ -156,6 +159,7 @@ EoPage {
                 min: 5
                 max: 200
                 step: 1
+                decimals: 0
             }
 
             EoNumber {
@@ -166,6 +170,7 @@ EoPage {
                 min: 5
                 max: 200
                 step: 1
+                decimals: 0
             }
 
             EoNumber {
@@ -191,7 +196,7 @@ EoPage {
 
         EoNumber {
             sid: "parenthesisChordPadding"
-            music: "\\parenthesizeChord <e' g' c''>2 \\parenthesizeChord <f' a' d''>2"
+            music: "\\parenthesizeChord <e' gis' c''>2 \\parenthesizeChord <f' aes' d''>2"
             title: qsTrc("notation/engravingoptions", "Chords: distance from noteheads and accidentals")
             hint: qsTrc("notation/engravingoptions",
                         "Horizontal gap between the parentheses around a whole chord and its outermost noteheads or " +
@@ -215,7 +220,7 @@ EoPage {
             title: qsTrc("notation/engravingoptions", "Chord symbols: gap to the text inside")
             hint: qsTrc("notation/engravingoptions",
                         "Gap between a parenthesis in a chord symbol and the text it encloses, as a fraction of the " +
-                        "height of the two.")
+                        "average height of the parenthesis and text.")
             max: 0.5
             step: 0.01
         }
@@ -226,7 +231,7 @@ EoPage {
             title: qsTrc("notation/engravingoptions", "Chord symbols: gap to the text outside")
             hint: qsTrc("notation/engravingoptions",
                         "Gap between a parenthesis in a chord symbol and the text before an opening or after a " +
-                        "closing parenthesis, as a fraction of the height of the two.")
+                        "closing parenthesis, as a fraction of the average height of the parenthesis and text.")
             max: 0.5
             step: 0.01
         }
@@ -251,9 +256,11 @@ EoPage {
                     "Parentheses of the courtesies switched on under Clefs, key and time signatures > Courtesies at " +
                     "repeats and jumps; ‘Small parentheses’ there chooses between the small and the tall form.")
         music: "\\time 2/4 c''2 | \\time 3/4 c''2. \\bar \":|.\" c''2."
+        musicStyle: ({ genCourtesyTimesig: true, showCourtesiesRepeats: true, useParensRepeatCourtesies: true })
 
         EoNumber {
             sid: "parenthesisCourtesySmallInset"
+            musicStyle: ({ smallParens: true })
             title: qsTrc("notation/engravingoptions", "Small parentheses: shorter than the signatures by")
             hint: qsTrc("notation/engravingoptions",
                         "How far each end of the parentheses stops short of the top and the bottom of the clef, key " +
@@ -261,6 +268,7 @@ EoPage {
             min: -2
             max: 2
             step: 0.05
+            enabled: Boolean(page.value("smallParens"))
         }
 
         EoNumber {
@@ -271,6 +279,7 @@ EoPage {
                         "How far the parentheses reach above the top staff line and below the bottom one.")
             max: 4
             step: 0.05
+            enabled: !Boolean(page.value("smallParens"))
         }
 
         EoNumber {
@@ -282,10 +291,12 @@ EoPage {
                         "top and the bottom of the numerals.")
             max: 5
             step: 0.05
+            enabled: !Boolean(page.value("smallParens")) && page.value("timeSigPlacement") !== 0
         }
 
         EoNumber {
             sid: "parenthesisCourtesyHeightToThicknessRatio"
+            music: "\\time 2/4 c''2 | \\time 3/4 c''2. \\bar \":|.\""
             title: qsTrc("notation/engravingoptions", "Height ÷ thickness in the middle")
             hint: qsTrc("notation/engravingoptions",
                         "The thickness in the middle is the height divided by this number: larger numbers give " +
@@ -309,6 +320,13 @@ EoPage {
         title: qsTrc("notation/engravingoptions", "Padding")
         hint: qsTrc("notation/engravingoptions", "The white space between a parenthesis and what stands next to it.")
         music: "\\key 2 a'2 | \\key 0 c''2 \\bar \":|.\" c''2"
+        musicStyle: ({
+            genCourtesyKeysig: true,
+            genCourtesyTimesig: true,
+            genCourtesyClef: true,
+            showCourtesiesRepeats: true,
+            useParensRepeatCourtesies: true
+        })
 
         EoNumber {
             sid: "parenthesisDefaultPadding"

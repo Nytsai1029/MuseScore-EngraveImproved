@@ -808,10 +808,6 @@ const std::set<QString>& optionsWhoseMusicCannotShowItYet()
         "harmonyVoiceLiteral",
         "harmonyVoicing",
         "harmonyDuration",
-        // the number of dashes changes only where a gap passes a multiple of this (16 sp): a probe of a quarter of a
-        // staff space shows it only on a gap within a quarter of 16 or 32 sp, which any change of the spacing would
-        // move; dragging it in the pane over the long gap of its music shows it
-        "lyricsDashMaxDistance",
     };
 
     return OPTIONS;

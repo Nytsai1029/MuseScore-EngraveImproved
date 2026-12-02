@@ -54,16 +54,19 @@ EoPage {
         EoToggle {
             sid: "dynamicsHairpinsAboveForVocalStaves"
             music: "\\instrument voice c''2 \\p \\< d''2 | e''1 \\! \\f"
-            title: qsTrc("EditStyleBase", "Place above the staff on vocal instruments")
+            musicStyle: ({ dynamicsHairpinVoiceBasedPlacement: 0 })
+            title: qsTrc("notation/engravingoptions", "Place above the staff on vocal instruments")
             hint: qsTrc("notation/engravingoptions",
                         "Dynamics and hairpins of singers’ staves go above the staff, out of the way of the lyrics. " +
                         "Only with the position ‘Based on voice’.")
+            enabled: page.value("dynamicsHairpinVoiceBasedPlacement") === 0
         }
 
         EoToggle {
             sid: "dynamicsHairpinsAutoCenterOnGrandStaff"
             music: "\\staves 2 c''2 \\p \\< d''2 | e''1 \\! \\f"
-            title: qsTrc("EditStyleBase", "Center on grand staff instruments automatically")
+            musicStyle: ({ dynamicsHairpinVoiceBasedPlacement: 0 })
+            title: qsTrc("notation/engravingoptions", "Center on grand staff instruments automatically")
             hint: qsTrc("notation/engravingoptions",
                         "On piano, harp and other instruments written on two or more staves, dynamics and hairpins " +
                         "which apply to the whole instrument are centred between the staves.")
@@ -137,6 +140,7 @@ EoPage {
             EoOffset {
                 sid: "dynamicsPosBelow"
                 music: "c''2 \\p e''2 \\sfz"
+                musicStyle: ({ dynamicsHairpinVoiceBasedPlacement: 2 })
                 hint: qsTrc("notation/engravingoptions",
                             "Horizontal shift and depth of a dynamic placed below, measured from the bottom staff " +
                             "line (positive is down); notes and signs in the way still push it further out.")
@@ -169,11 +173,13 @@ EoPage {
         EoNumber {
             sid: "dynamicsMinBarlineDistance"
             music: "\\staves 2 \\spanBarlines c''2 | c''4 \\fff c''4"
+            musicStyle: ({ avoidBarLines: true })
             title: qsTrc("notation/engravingoptions", "Minimum distance from barlines")
             hint: qsTrc("notation/engravingoptions",
                         "With ‘Avoid barlines’ on: how far from the barline a dynamic ends up after it has been " +
                         "moved aside.")
             max: 2
+            enabled: Boolean(page.value("avoidBarLines"))
         }
 
         EoNumber {
@@ -197,21 +203,29 @@ EoPage {
         }
 
         EoToggle {
-            sid: "dynamicsUseOpticalCenter"
-            music: "a'2 \\f a'2 \\sfz"
-            title: qsTrc("notation/engravingoptions", "Centre dynamics on their optical centre")
-            hint: qsTrc("notation/engravingoptions",
-                        "A dynamic centred on a note is aligned by the optical centre which the music font gives for " +
-                        "it, not by the middle of its outline; a slanted f, for example, then looks centred.")
-        }
-
-        EoToggle {
             sid: "centerOnNotehead"
             music: "c''2 \\p e''2 \\sfz"
             title: qsTrc("inspector", "Center on notehead")
             hint: qsTrc("notation/engravingoptions",
-                        "A dynamic is centred under the middle of its notehead. Off: it follows the alignment of the " +
-                        "text style ‘Dynamics’, so a left-aligned dynamic starts at the left edge of the note.")
+                        "A dynamic is centred under the middle of its notehead. Off: it aligns to the left edge of " +
+                        "the notehead.")
+        }
+
+        EoToggle {
+            sid: "dynamicsUseOpticalCenter"
+            music: "a'2 \\f a'2 \\sfz"
+            musicStyle: ({ centerOnNotehead: true })
+            title: qsTrc("notation/engravingoptions", "Centre dynamics on their optical centre")
+            hint: qsTrc("notation/engravingoptions",
+                        "A dynamic centred on a note is aligned by the optical centre which the music font gives for " +
+                        "it, not by the middle of its outline; a slanted f, for example, then looks centred. Only " +
+                        "with ‘Center on notehead’ on.")
+            enabled: Boolean(page.value("centerOnNotehead"))
+        }
+
+        EoLink {
+            title: qsTrc("notation/engravingoptions", "Edit expression text style")
+            target: "expression"
         }
     }
 
@@ -241,6 +255,7 @@ EoPage {
             EoOffset {
                 sid: "hairpinPosBelow"
                 music: "c''2 \\< d''2 | e''1 \\!"
+                musicStyle: ({ dynamicsHairpinVoiceBasedPlacement: 2 })
                 hint: qsTrc("notation/engravingoptions",
                             "Horizontal shift and depth of the middle line of a hairpin placed below, measured from " +
                             "the bottom staff line (positive is down); notes and signs in the way still push it " +
@@ -361,7 +376,7 @@ EoPage {
             hint: qsTrc("notation/engravingoptions",
                         "A text set here appears at the start of every hairpin, crescendo and diminuendo alike, and " +
                         "again on each following system. Normally empty; it has nothing to do with the cresc. and " +
-                        "dim. lines of this section.")
+                        "dim. lines of the next section.")
         }
 
         EoChoice {
@@ -383,6 +398,9 @@ EoPage {
             title: qsTrc("notation/engravingoptions", "Dash length")
             hint: qsTrc("notation/engravingoptions",
                         "Length of each dash as a multiple of the line thickness. Only with the line style ‘Dashed’.")
+            min: 0.1
+            max: 100
+            step: 0.1
             visible: page.value("hairpinLineStyle") === 1
         }
 
@@ -394,7 +412,15 @@ EoPage {
             hint: qsTrc("notation/engravingoptions",
                         "Gap between two dashes as a multiple of the line thickness; it is evened out slightly so " +
                         "that the line ends with a full dash. Only with the line style ‘Dashed’.")
+            min: 0.1
+            max: 100
+            step: 0.1
             visible: page.value("hairpinLineStyle") === 1
+        }
+
+        EoLink {
+            title: qsTrc("notation/engravingoptions", "Edit hairpin text style")
+            target: "hairpin"
         }
     }
 
@@ -458,6 +484,7 @@ EoPage {
             EoOffset {
                 sid: "hairpinLinePosBelow"
                 music: "c''2 \\cresc d''2 | e''1 \\!"
+                musicStyle: ({ dynamicsHairpinVoiceBasedPlacement: 2 })
                 hint: qsTrc("notation/engravingoptions",
                             "Horizontal shift and depth of a cresc. or dim. line placed below, measured from the " +
                             "bottom staff line (positive is down); notes and signs in the way still push it further " +
@@ -480,20 +507,27 @@ EoPage {
         EoNumber {
             sid: "hairpinLineDashLineLen"
             music: "c''1 \\cresc | d''1 | e''1 \\!"
+            musicStyle: ({ hairpinLineLineStyle: 1 })
             title: qsTrc("notation/engravingoptions", "Dash length")
             hint: qsTrc("notation/engravingoptions",
                         "Length of each dash as a multiple of the line thickness. Only with the line style ‘Dashed’.")
+            min: 0.1
+            max: 100
+            step: 0.1
             visible: page.value("hairpinLineLineStyle") === 1
         }
 
         EoNumber {
             sid: "hairpinLineDashGapLen"
             music: "c''1 \\cresc | d''1 | e''1 \\!"
-            musicStyle: ({ hairpinLineDashLineLen: 4 })
+            musicStyle: ({ hairpinLineLineStyle: 1, hairpinLineDashLineLen: 4 })
             title: qsTrc("notation/engravingoptions", "Gap length")
             hint: qsTrc("notation/engravingoptions",
                         "Gap between two dashes as a multiple of the line thickness; it is evened out slightly so " +
                         "that the line ends with a full dash. Only with the line style ‘Dashed’.")
+            min: 0.1
+            max: 100
+            step: 0.1
             visible: page.value("hairpinLineLineStyle") === 1
         }
     }
