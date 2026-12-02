@@ -53822,6 +53822,21 @@ The score will be saved as:
         <translation>文字中音乐符号的大小，以其在谱表中大小的百分比计。</translation>
     </message>
     <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="151"/>
+        <source>Rounding of a rectangular frame’s corners, from 0 (sharp) to 99 (pill).</source>
+        <translation>长方形框体的圆角程度，0 为直角，99 为胶囊形圆角。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="156"/>
+        <source>Background fill</source>
+        <translation>背景填充</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="488"/>
+        <source>No text style is changed</source>
+        <translation>没有已更改的文本样式</translation>
+    </message>
+    <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="404"/>
         <source>Reset text style</source>
         <translation>重置文本样式</translation>

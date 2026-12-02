@@ -434,11 +434,13 @@ QVariantList EngravingOptionsModel::textStyles() const
         const bool isUser = type >= TextStyleType::USER1 && type <= TextStyleType::USER12;
         const QString nameSid = isUser ? QString("user%1Name").arg(userIndex + 1) : QString();
 
+        const QString defaultName = TConv::userName(type).qTranslated();
+
         //! NOTE A user style is called by the name the score gives it, if any (as Score::getTextStyleUserName)
         QString name = notationStyle && isUser ? notationStyle->styleValue(styleIdByName(nameSid)).value<String>().toQString()
                        : QString();
         if (name.isEmpty()) {
-            name = TConv::userName(type).qTranslated();
+            name = defaultName;
         }
 
         int styleModified = 0;
@@ -452,7 +454,9 @@ QVariantList EngravingOptionsModel::textStyles() const
             }
             if (const engraving::TextStyle* textStyle = engraving::textStyle(type)) {
                 for (const engraving::TextStyleProperty& property : *textStyle) {
-                    if (property.sid == Sid::dummyMusicalSymbolsScale) {
+                    if (property.type == TextStylePropertyType::Undefined
+                        || property.sid == Sid::NOSTYLE
+                        || property.sid == Sid::dummyMusicalSymbolsScale) {
                         continue;
                     }
                     if (notationStyle->styleValue(property.sid) != notationStyle->defaultStyleValue(property.sid)) {
@@ -470,6 +474,7 @@ QVariantList EngravingOptionsModel::textStyles() const
             { "type", static_cast<int>(type) },
             { "code", codes.at(static_cast<qsizetype>(i)) },
             { "name", name },
+            { "defaultName", defaultName },
             { "nameSid", nameSid },
             { "modifiedCount", styleModified }
         };
@@ -496,8 +501,14 @@ QStringList EngravingOptionsModel::textStyleSids() const
         }
         if (const engraving::TextStyle* textStyle = engraving::textStyle(type)) {
             for (const engraving::TextStyleProperty& property : *textStyle) {
+                if (property.type == TextStylePropertyType::Undefined) {
+                    continue;
+                }
                 addId(property.sid);
             }
+        }
+        if (type == TextStyleType::TUPLET) {
+            addId(Sid::tupletUseSymbols);
         }
     }
 

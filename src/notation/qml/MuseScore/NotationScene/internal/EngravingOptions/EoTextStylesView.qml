@@ -48,8 +48,17 @@ Item {
     }
 
     property int currentIndex: 0
+    property bool modifiedOnly: false
     readonly property int styleLineHeight: 28
     readonly property var currentStyle: root.styles.length > root.currentIndex ? root.styles[root.currentIndex] : null
+    readonly property bool hasAnyModifiedStyle: {
+        for (var i = 0; i < root.styles.length; ++i) {
+            if (root.styles[i].modifiedCount > 0) {
+                return true
+            }
+        }
+        return false
+    }
 
     //! NOTE: the options of the chosen style, made when it is chosen
     property var options: []
@@ -137,12 +146,14 @@ Item {
             return { component: numberComp, title: qsTrc("EditStyleBase", "Thickness:"), min: 0, max: 5,
                      step: 0.01, decimals: 2, unit: qsTrc("global", "sp"), framed: true }
         case "frameRound":
-            return { component: numberComp, title: qsTrc("EditStyleBase", "Corner radius:"), min: 0, max: 100,
-                     step: 1, decimals: 0, unit: "", framed: true }
+            return { component: numberComp, title: qsTrc("EditStyleBase", "Corner radius:"), min: 0, max: 99,
+                     step: 1, decimals: 0, unit: "", rectFramed: true,
+                     hint: qsTrc("notation/engravingoptions",
+                                 "Rounding of a rectangular frame’s corners, from 0 (sharp) to 99 (pill).") }
         case "frameBorderColor":
             return { component: colorComp, title: qsTrc("EditStyleBase", "Border:"), framed: true }
         case "frameFillColor":
-            return { component: colorComp, title: qsTrc("EditStyleBase", "Highlight:"), framed: true }
+            return { component: colorComp, title: qsTrc("notation/engravingoptions", "Background fill"), framed: true }
         case "musicalSymbolsScale":
             return { component: numberComp, title: qsTrc("EditStyleBase", "Musical symbols scale:"), min: 0,
                      max: 1000, step: 5, decimals: 0, percent: true,
@@ -161,7 +172,7 @@ Item {
 
     function makeOption(component, properties, music) {
         var initial = { sid: properties.sid, title: properties.title }
-        for (var key of [ "hint", "min", "max", "step", "decimals", "unit", "percent", "choices" ]) {
+        for (var key of [ "hint", "min", "max", "step", "decimals", "unit", "percent", "choices", "placeholder" ]) {
             if (properties[key] !== undefined) {
                 initial[key] = properties[key]
             }
@@ -170,6 +181,7 @@ Item {
             initial.music = music.music
             initial.musicStyle = music.musicStyle
             initial.systemWidth = music.systemWidth
+            initial.previewScope = music.previewScope
         }
         return component.createObject(root, initial)
     }
@@ -191,12 +203,24 @@ Item {
         var music = root.musicOf(style.code)
 
         if (Boolean(style.nameSid)) {
-            made.push(root.makeOption(textComp, { sid: style.nameSid, title: qsTrc("EditStyleBase", "Name:") },
-                                      music))
+            made.push(root.makeOption(textComp, {
+                sid: style.nameSid,
+                title: qsTrc("EditStyleBase", "Name:"),
+                placeholder: style.defaultName
+            }, music))
         }
 
         var frameSid = ""
+        var spatiumDepSid = ""
         var values = root.optionsModel.textStyleProperties(style.type)
+        for (var scan of values) {
+            if (scan.property === "frameType") {
+                frameSid = scan.sid
+            } else if (scan.property === "sizeSpatiumDependent") {
+                spatiumDepSid = scan.sid
+            }
+        }
+
         for (var value of values) {
             var properties = root.optionProperties(value.property)
             if (!Boolean(properties)) {
@@ -204,10 +228,16 @@ Item {
             }
             properties.sid = value.sid
             var option = root.makeOption(properties.component, properties, music)
-            if (value.property === "frameType") {
-                frameSid = value.sid
+            if (value.property === "offset" && Boolean(spatiumDepSid)) {
+                const depSid = spatiumDepSid
+                option.unit = Qt.binding(function() {
+                    return Boolean(root.page.value(depSid)) ? qsTrc("global", "sp") : qsTrc("global", "mm")
+                })
             }
-            if (properties.framed && Boolean(frameSid)) {
+            if (properties.rectFramed && Boolean(frameSid)) {
+                const sid = frameSid
+                option.enabled = Qt.binding(function() { return root.page.value(sid) === 1 })
+            } else if (properties.framed && Boolean(frameSid)) {
                 const sid = frameSid
                 option.enabled = Qt.binding(function() { return root.page.value(sid) !== 0 })
             }
@@ -264,7 +294,19 @@ Item {
     onSubPageCodeChanged: {
         var index = root.indexOfCode(root.subPageCode)
         if (index >= 0) {
+            root.modifiedOnly = false
             root.currentIndex = index
+        }
+    }
+
+    onModifiedOnlyChanged: {
+        if (root.modifiedOnly && Boolean(root.currentStyle) && root.currentStyle.modifiedCount === 0) {
+            for (var i = 0; i < root.styles.length; ++i) {
+                if (root.styles[i].modifiedCount > 0) {
+                    root.currentIndex = i
+                    return
+                }
+            }
         }
     }
 
@@ -300,13 +342,48 @@ Item {
         accessible.name: qsTrc("EditStyleBase", "Text styles")
     }
 
+    Item {
+        id: styleFilterBar
+
+        anchors.left: parent.left
+        anchors.top: parent.top
+        width: styleList.width
+        height: 40
+
+        AtChip {
+            anchors.left: parent.left
+            anchors.leftMargin: 12
+            anchors.verticalCenter: parent.verticalCenter
+
+            text: qsTrc("notation/engravingoptions", "Changed only")
+            checked: root.modifiedOnly
+
+            navigation.panel: styleNavPanel
+            navigation.row: 0
+            navigation.column: 0
+            navigation.name: "ChangedOnlyTextStyles"
+
+            onClicked: {
+                root.modifiedOnly = !root.modifiedOnly
+            }
+        }
+
+        Rectangle {
+            anchors.left: parent.left
+            anchors.right: parent.right
+            anchors.bottom: parent.bottom
+            height: 1
+            color: AtStyle.stroke
+        }
+    }
+
     StyledFlickable {
         id: styleList
 
         anchors.left: parent.left
-        anchors.top: parent.top
+        anchors.top: styleFilterBar.bottom
         anchors.bottom: parent.bottom
-        width: 220
+        width: 196
 
         contentWidth: width
         contentHeight: styleColumn.height + 24
@@ -314,9 +391,9 @@ Item {
         Column {
             id: styleColumn
 
-            x: 12
-            y: 12
-            width: parent.width - 24
+            x: 10
+            y: 8
+            width: parent.width - 20
 
             Repeater {
                 model: root.styles
@@ -326,9 +403,11 @@ Item {
                     id: styleLine
 
                     readonly property bool isCurrent: index === root.currentIndex
+                    readonly property bool isShown: !root.modifiedOnly || modelData.modifiedCount > 0
 
                     width: styleColumn.width
-                    height: root.styleLineHeight
+                    height: isShown ? root.styleLineHeight : 0
+                    visible: isShown
 
                     transparent: true
                     isClickOnKeyNavTriggered: true
@@ -384,7 +463,7 @@ Item {
                     }
 
                     navigation.panel: styleNavPanel
-                    navigation.row: index
+                    navigation.row: index + 1
                     navigation.column: 0
                     navigation.name: "TextStyle_" + modelData.code
                     navigation.accessible.name: modelData.name
@@ -394,6 +473,21 @@ Item {
                     }
                 }
             }
+        }
+
+        StyledTextLabel {
+            anchors.left: parent.left
+            anchors.right: parent.right
+            anchors.margins: 16
+            y: 36
+
+            visible: root.modifiedOnly && !root.hasAnyModifiedStyle
+            wrapMode: Text.WordWrap
+            horizontalAlignment: Text.AlignHCenter
+
+            text: qsTrc("notation/engravingoptions", "No text style is changed")
+            font: AtStyle.font(12)
+            color: AtStyle.text3
         }
     }
 
@@ -424,9 +518,9 @@ Item {
         Column {
             id: valueColumn
 
-            x: 28
-            y: 24
-            width: Math.min(parent.width - 56, 720)
+            x: 20
+            y: 20
+            width: Math.min(parent.width - 40, 720)
 
             spacing: 6
 
