@@ -2104,15 +2104,15 @@ bool SlurTieLayout::hasArticulationAbove(SlurSegment* slurSeg, const ChordRest* 
 
 double SlurTieLayout::computeAdjustmentStep(const MStyle& style, int upSign, double spatium, double slurLength)
 {
-    double step = upSign * style.styleS(Sid::slurCollisionStep).val() * spatium;
+    double absStep = style.styleS(Sid::slurCollisionStep).val() * spatium;
 
     const double longSlurLimit = style.styleS(Sid::slurCollisionLongSlurLength).val(); // in spaces
-    if (slurLength > longSlurLimit) {
-        step *= slurLength / longSlurLimit;
-        step = std::min(step, style.styleS(Sid::slurCollisionMaxStep).val() * spatium);
+    if (longSlurLimit > 0.0 && slurLength > longSlurLimit) {
+        absStep *= slurLength / longSlurLimit;
+        absStep = std::min(absStep, style.styleS(Sid::slurCollisionMaxStep).val() * spatium);
     }
 
-    return step;
+    return upSign * absStep;
 }
 
 bool SlurTieLayout::stemSideForBeam(Slur* slur, bool start)
