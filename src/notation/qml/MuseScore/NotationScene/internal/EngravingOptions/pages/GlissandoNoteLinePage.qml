@@ -48,6 +48,7 @@ EoPage {
 
         EoChoice {
             sid: "glissandoLineStyle"
+            musicStyle: ({ glissandoType: 0 })
             title: qsTrc("EditStyleBase", "Line style:")
             hint: qsTrc("notation/engravingoptions", "Only for straight glissandos.")
             choices: [
@@ -60,6 +61,7 @@ EoPage {
 
         EoNumber {
             sid: "glissandoLineWidth"
+            musicStyle: ({ glissandoType: 0 })
             title: qsTrc("EditStyleBase", "Line thickness:")
             hint: qsTrc("notation/engravingoptions",
                         "Only for straight glissandos; a wavy one takes its weight from the music font.")
@@ -69,7 +71,8 @@ EoPage {
 
         EoNumber {
             sid: "glissandoDashLineLen"
-            musicStyle: ({ glissandoLineStyle: 1 })
+            music: "c'2 \\glissando g''2"
+            musicStyle: ({ glissandoType: 0, glissandoLineStyle: 1 })
             title: qsTrc("notation/engravingoptions", "Dash length")
             hint: qsTrc("notation/engravingoptions",
                         "Length of each dash as a multiple of the line thickness. Only with the line style ‘Dashed’.")
@@ -83,7 +86,7 @@ EoPage {
         EoNumber {
             sid: "glissandoDashGapLen"
             music: "c'2 \\glissando g''2"
-            musicStyle: ({ glissandoLineStyle: 1 })
+            musicStyle: ({ glissandoType: 0, glissandoLineStyle: 1 })
             title: qsTrc("notation/engravingoptions", "Gap length")
             hint: qsTrc("notation/engravingoptions",
                         "Gap between two dashes as a multiple of the line thickness; it is evened out slightly so " +
@@ -97,6 +100,8 @@ EoPage {
 
         EoToggle {
             sid: "glissandoShowText"
+            music: "c'2 \\glissando g''2"
+            musicStyle: ({ minStraightGlissandoLength: 5 })
             title: qsTrc("notation/engravingoptions", "Show text")
             hint: qsTrc("notation/engravingoptions",
                         "Writes the text below along the line, wherever the line is long enough to hold it.")
@@ -104,6 +109,8 @@ EoPage {
 
         EoText {
             sid: "glissandoText"
+            music: "c'2 \\glissando g''2"
+            musicStyle: ({ glissandoShowText: true, minStraightGlissandoLength: 5 })
             title: qsTrc("notation/engravingoptions", "Text")
             hint: qsTrc("notation/engravingoptions",
                         "The word written along the line, ‘gliss.’ by default. Only with ‘Show text’ on.")
@@ -112,28 +119,35 @@ EoPage {
 
         EoNumber {
             sid: "glissandoTextDistance"
+            music: "c'2 \\glissando g''2"
+            musicStyle: ({ glissandoType: 0, glissandoShowText: true, minStraightGlissandoLength: 5 })
             title: qsTrc("notation/engravingoptions", "Text distance above a straight line")
             hint: qsTrc("notation/engravingoptions", "How far the text is raised above a straight glissando line.")
             max: 2
+            enabled: Boolean(page.value("glissandoShowText")) && page.value("glissandoType") === 0
         }
 
         EoNumber {
             sid: "glissandoTextDistanceWavy"
-            musicStyle: ({ glissandoType: 1 })
+            music: "c'2 \\glissando g''2"
+            musicStyle: ({ glissandoType: 1, glissandoShowText: true, minWigglyGlissandoLength: 5 })
             title: qsTrc("notation/engravingoptions", "Text distance above a wavy line")
             hint: qsTrc("notation/engravingoptions",
                         "How far the text is raised above the middle of a wavy glissando line.")
             max: 2
+            enabled: Boolean(page.value("glissandoShowText")) && page.value("glissandoType") === 1
         }
 
         EoNumber {
             sid: "minStraightGlissandoLength"
             music: "c'16 \\glissando g'16 r8 r4 r2"
+            musicStyle: ({ glissandoType: 0 })
             title: qsTrc("notation", "Min. length (straight):")
             hint: qsTrc("notation/engravingoptions",
                         "The two notes are spaced apart far enough for a straight glissando of at least this length. " +
                         "Note-anchored lines use it too.")
             step: 0.1
+            enabled: page.value("glissandoType") === 0
         }
 
         EoNumber {
@@ -144,10 +158,23 @@ EoPage {
             hint: qsTrc("notation/engravingoptions",
                         "The two notes are spaced apart far enough for a wavy glissando of at least this length.")
             step: 0.1
+            enabled: page.value("glissandoType") === 1
         }
+
+        EoLink {
+            title: qsTrc("notation", "Edit glissando text style")
+            target: "glissando"
+        }
+    }
+
+    EoSection {
+        title: qsTrc("notation/engravingoptions", "Glissando playback")
+        hint: qsTrc("notation/engravingoptions", "How glissandos sound in playback; nothing changes on the page.")
 
         EoChoice {
             sid: "glissandoStyle"
+            playbackOnly: true
+            presentation: "dropdown"
             title: qsTrc("notation/engravingoptions", "Playback")
             hint: qsTrc("notation/engravingoptions",
                         "Which notes sound between the two ends of a glissando: every semitone, only the white or " +
@@ -164,6 +191,7 @@ EoPage {
 
         EoChoice {
             sid: "glissandoStyleHarp"
+            playbackOnly: true
             title: qsTrc("notation/engravingoptions", "Playback on harp staves")
             hint: qsTrc("notation/engravingoptions",
                         "‘Diatonic’ plays the strings as the current harp pedal diagram sets them; ‘Chromatic’ plays " +
@@ -173,16 +201,11 @@ EoPage {
                 { value: 0, title: qsTrc("notation/engravingoptions", "Chromatic") }
             ]
         }
-
-        EoLink {
-            title: qsTrc("notation", "Edit glissando text style")
-            target: "glissando"
-        }
     }
 
     EoSection {
         title: qsTrc("notation/engravingoptions", "Note-anchored lines")
-        music: "c'2 \\noteLine g'2"
+        music: "c'2 \\noteLine g''2"
 
         EoChoice {
             sid: "noteLineStyle"

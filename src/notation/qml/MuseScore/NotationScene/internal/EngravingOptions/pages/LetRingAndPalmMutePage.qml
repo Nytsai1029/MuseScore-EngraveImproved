@@ -48,8 +48,8 @@ EoPage {
                 qsTrc("notation/engravingoptions", "Line style"),
                 qsTrc("notation/engravingoptions", "Dash length"),
                 qsTrc("notation/engravingoptions", "Gap length"),
-                qsTrc("notation/engravingoptions", "Hook height"),
                 qsTrc("notation/engravingoptions", "End hook"),
+                qsTrc("notation/engravingoptions", "Hook height"),
                 qsTrc("notation/engravingoptions", "Minimum distance from notes and signs")
             ]
             columnTitles: [
@@ -95,6 +95,7 @@ EoPage {
 
             EoOffset {
                 sid: "palmMutePosBelow"
+                musicStyle: ({ palmMutePlacement: 1 })
                 hint: qsTrc("notation/engravingoptions",
                             "Horizontal shift and depth of a palm mute line placed below, measured from the bottom " +
                             "staff line (positive is down); notes and signs in the way still push it further out.")
@@ -137,6 +138,7 @@ EoPage {
             EoNumber {
                 sid: "letRingDashLineLen"
                 music: "c'4 \\startLetRing e'4 g'4 c''4 | e''2 \\stopLetRing c''2"
+                musicStyle: ({ letRingLineStyle: 1 })
                 hint: qsTrc("notation/engravingoptions",
                             "Length of each dash as a multiple of the line thickness. Only with the line style " +
                             "‘Dashed’.")
@@ -148,6 +150,7 @@ EoPage {
 
             EoNumber {
                 sid: "palmMuteDashLineLen"
+                musicStyle: ({ palmMuteLineStyle: 1 })
                 hint: qsTrc("notation/engravingoptions",
                             "Length of each dash as a multiple of the line thickness. Only with the line style " +
                             "‘Dashed’.")
@@ -160,6 +163,7 @@ EoPage {
             EoNumber {
                 sid: "letRingDashGapLen"
                 music: "c'4 \\startLetRing e'4 g'4 c''4 | e''2 \\stopLetRing c''2"
+                musicStyle: ({ letRingLineStyle: 1 })
                 hint: qsTrc("notation/engravingoptions",
                             "Gap between two dashes as a multiple of the line thickness; it is evened out slightly " +
                             "so that the line ends with a full dash. Only with the line style ‘Dashed’.")
@@ -171,6 +175,7 @@ EoPage {
 
             EoNumber {
                 sid: "palmMuteDashGapLen"
+                musicStyle: ({ palmMuteLineStyle: 1 })
                 hint: qsTrc("notation/engravingoptions",
                             "Gap between two dashes as a multiple of the line thickness; it is evened out slightly " +
                             "so that the line ends with a full dash. Only with the line style ‘Dashed’.")
@@ -178,21 +183,6 @@ EoPage {
                 max: 100
                 step: 0.1
                 enabled: page.value("palmMuteLineStyle") === 1
-            }
-
-            EoNumber {
-                sid: "letRingHookHeight"
-                music: "c'4 \\startLetRing e'4 g'4 c''4 | e''2 \\stopLetRing c''2"
-                hint: qsTrc("notation/engravingoptions",
-                            "Length of the stroke which closes the line: a T-shaped end reaches this far to both " +
-                            "sides of the line, a hook this far towards the staff.")
-            }
-
-            EoNumber {
-                sid: "palmMuteHookHeight"
-                hint: qsTrc("notation/engravingoptions",
-                            "Length of the stroke which closes the line: a T-shaped end reaches this far to both " +
-                            "sides of the line, a hook this far towards the staff.")
             }
 
             EoChoice {
@@ -223,8 +213,32 @@ EoPage {
             }
 
             EoNumber {
+                sid: "letRingHookHeight"
+                music: "c'4 \\startLetRing e'4 g'4 c''4 | e''2 \\stopLetRing c''2"
+                musicStyle: ({ letRingEndHookType: 3 })
+                hint: qsTrc("notation/engravingoptions",
+                            "Length of the stroke which closes the line: a T-shaped end reaches this far to both " +
+                            "sides of the line, a hook this far towards the staff.")
+                min: -99
+                step: 0.1
+                enabled: page.value("letRingEndHookType") !== 0
+            }
+
+            EoNumber {
+                sid: "palmMuteHookHeight"
+                musicStyle: ({ palmMuteEndHookType: 3 })
+                hint: qsTrc("notation/engravingoptions",
+                            "Length of the stroke which closes the line: a T-shaped end reaches this far to both " +
+                            "sides of the line, a hook this far towards the staff.")
+                min: -99
+                step: 0.1
+                enabled: page.value("palmMuteEndHookType") !== 0
+            }
+
+            EoNumber {
                 sid: "letRingMinDistance"
                 music: "c'4 \\startLetRing a4 f4 a4 \\stopLetRing | c'1"
+                musicStyle: ({ letRingPlacement: 1 })
                 hint: qsTrc("notation/engravingoptions",
                             "Least vertical gap between a let ring line and the notes or other signs which lie " +
                             "between it and the staff.")
@@ -233,6 +247,7 @@ EoPage {
             EoNumber {
                 sid: "palmMuteMinDistance"
                 music: "c'4 \\startPalmMute a4 f4 a4 \\stopPalmMute | c'1"
+                musicStyle: ({ palmMutePlacement: 1 })
                 hint: qsTrc("notation/engravingoptions",
                             "Least vertical gap between a palm mute line and the notes or other signs which lie " +
                             "between it and the staff.")
@@ -259,6 +274,16 @@ EoPage {
             hint: qsTrc("notation/engravingoptions",
                         "The text with which palm mute lines begin and which they repeat on each following system; a " +
                         "line whose text was changed by hand keeps its own.")
+        }
+
+        EoLink {
+            title: qsTrc("notation/engravingoptions", "Edit let ring text style")
+            target: "let-ring"
+        }
+
+        EoLink {
+            title: qsTrc("notation/engravingoptions", "Edit palm mute text style")
+            target: "palm-mute"
         }
     }
 }

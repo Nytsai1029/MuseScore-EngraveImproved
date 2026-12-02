@@ -59,7 +59,7 @@ EoPage {
 
             EoOffset {
                 sid: "trillPosBelow"
-                music: "<< { c''1 } \\\\ { g'2 \\startTrill \\stopTrill e'2 } >> | c''1"
+                music: "<< { e''1 } \\\\ { a'1 \\startTrill \\stopTrill } >> | c''1"
                 hint: qsTrc("notation/engravingoptions",
                             "Horizontal shift and depth of a trill line placed below, measured from the bottom staff " +
                             "line (positive is down); notes and signs in the way still push it further out.")
@@ -68,9 +68,11 @@ EoPage {
 
         EoChoice {
             sid: "trillAlwaysShowCueNote"
+            music: "e''2 \\startTrill \\stopTrill g''2"
             title: qsTrc("EditStyleBase", "Trill cue note")
             hint: qsTrc("notation/engravingoptions",
                         "The small note in parentheses after the main note which shows the upper note of the trill.")
+            presentation: "list"
             choices: [
                 { value: false, title: qsTrc("notation/engravingoptions",
                                              "Show only for intervals other than seconds") },
@@ -137,6 +139,7 @@ EoPage {
 
             EoOffset {
                 sid: "vibratoPosAbove"
+                musicStyle: ({ vibratoPlacement: 0 })
                 hint: qsTrc("notation/engravingoptions",
                             "Horizontal shift and height of a vibrato line placed above, measured from the top staff " +
                             "line (negative is up); notes and signs in the way still push it further out.")

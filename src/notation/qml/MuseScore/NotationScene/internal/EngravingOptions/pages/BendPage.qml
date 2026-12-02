@@ -50,7 +50,7 @@ EoPage {
 
         EoToggle {
             sid: "useCueSizeFretForGraceBends"
-            music: "\\tab \\grace g'8 \\bend a'4 r4 r2"
+            music: "\\tab \\grace g'8 \\bend a'4 r4"
             title: qsTrc("notation/engravingoptions", "Use cue sized numbers for grace note bends")
             hint: qsTrc("notation/engravingoptions",
                         "Off: on tablature the fret number of a grace note which starts a bend or pre-bend stays " +
@@ -66,6 +66,11 @@ EoPage {
             max: 10
             step: 0.1
             decimals: 1
+        }
+
+        EoLink {
+            title: qsTrc("notation/engravingoptions", "Edit bend text style")
+            target: "bend"
         }
     }
 
@@ -144,7 +149,7 @@ EoPage {
 
         EoNumber {
             sid: "guitarBendSlightBendNoteGap"
-            music: "a'4 \\slightBend r4 r2"
+            music: "a'4 \\slightBend r4"
             title: qsTrc("notation/engravingoptions", "Slight bend: gap after the notehead")
             hint: qsTrc("notation/engravingoptions",
                         "Horizontal gap between the notehead and the start of the little curve of a quarter-tone " +
@@ -154,7 +159,7 @@ EoPage {
 
         EoNumber {
             sid: "guitarBendSlightBendRaise"
-            music: "a'4 \\slightBend r4 r2"
+            music: "a'4 \\slightBend r4"
             title: qsTrc("notation/engravingoptions", "Slight bend: start height above the note")
             hint: qsTrc("notation/engravingoptions", "How far above the middle of the notehead the curve starts.")
             min: -1
@@ -163,7 +168,7 @@ EoPage {
 
         EoNumber {
             sid: "guitarBendSlightBendWidth"
-            music: "a'4 \\slightBend r4 r2"
+            music: "a'4 \\slightBend r4"
             title: qsTrc("notation/engravingoptions", "Slight bend: width")
             hint: qsTrc("notation/engravingoptions", "Horizontal length of the curve; also used on tablature staves.")
             min: 0.25
@@ -172,7 +177,7 @@ EoPage {
 
         EoNumber {
             sid: "guitarBendSlightBendHeight"
-            music: "a'4 \\slightBend r4 r2"
+            music: "a'4 \\slightBend r4"
             title: qsTrc("notation/engravingoptions", "Slight bend: height")
             hint: qsTrc("notation/engravingoptions", "How far the curve rises from its start to its tip.")
             min: 0.25
@@ -202,6 +207,7 @@ EoPage {
         EoNumber {
             sid: "guitarBendArrowHeight"
             title: qsTrc("EditStyleBase", "Arrow height:")
+            max: 10
             step: 0.1
         }
 
@@ -272,7 +278,7 @@ EoPage {
 
     EoSection {
         title: qsTrc("notation/engravingoptions", "Legacy bends")
-        music: "a'4 \\oldBend r4 r2"
+        music: "a'4 \\oldBend r4"
         hint: qsTrc("notation/engravingoptions",
                     "Bends of the old kind, as found in scores from earlier versions and in some imported Guitar Pro " +
                     "files.")
@@ -288,12 +294,13 @@ EoPage {
             sid: "bendLineWidth"
             title: qsTrc("EditStyleBase", "Line thickness:")
             hint: qsTrc("notation/engravingoptions", "Thickness of the curve and of the shaft of the arrow.")
+            step: 0.01
         }
     }
 
     EoSection {
         title: qsTrc("notation/engravingoptions", "Tremolo bar")
-        music: "a'4 \\tremoloBar r4 r2"
+        music: "a'4 \\tremoloBar r4"
 
         EoNumber {
             sid: "tremoloBarYOffset"
@@ -319,6 +326,7 @@ EoPage {
         EoNumber {
             sid: "tremoloBarLineWidth"
             title: qsTrc("EditStyleBase", "Line thickness:")
+            step: 0.01
         }
     }
 }

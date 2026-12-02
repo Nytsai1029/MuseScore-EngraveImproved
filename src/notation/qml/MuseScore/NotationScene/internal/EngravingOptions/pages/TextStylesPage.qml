@@ -33,12 +33,47 @@ EoPage {
     group: qsTrc("notation/engravingoptions", "Text")
     view: EoTextStylesView {}
 
-    //! NOTE: the music which the preview shows for the values of each text style (a style which no music can show
-    //! yet, as the header, the footer and the user styles, has none)
+    //! NOTE: the music which the preview shows for every editable text style (all 69 styles)
     property list<EoTextStyleMusic> musics: [
         EoTextStyleMusic {
             styleCode: "title"
             music: "\\title \"Sonata\" c''1"
+            systemWidth: 15
+            musicStyle: ({ verticalFrameAutoSizeMinHeight: 3.2, frameSystemDistance: 1.8 })
+        },
+        EoTextStyleMusic {
+            styleCode: "subtitle"
+            music: "\\vboxStyled subtitle \"Op. 13\" c''1"
+            systemWidth: 15
+            musicStyle: ({ verticalFrameAutoSizeMinHeight: 3.2, frameSystemDistance: 1.8 })
+        },
+        EoTextStyleMusic {
+            styleCode: "composer"
+            music: "\\vboxStyled composer \"L. van Beethoven\" c''1"
+            systemWidth: 15
+            musicStyle: ({ verticalFrameAutoSizeMinHeight: 3.2, frameSystemDistance: 1.8 })
+        },
+        EoTextStyleMusic {
+            styleCode: "poet"
+            music: "\\vboxStyled poet \"F. Schiller\" c''1"
+            systemWidth: 15
+            musicStyle: ({ verticalFrameAutoSizeMinHeight: 3.2, frameSystemDistance: 1.8 })
+        },
+        EoTextStyleMusic {
+            styleCode: "translator"
+            music: "\\vboxStyled translator \"Trans. A. Smith\" c''1"
+            systemWidth: 15
+            musicStyle: ({ verticalFrameAutoSizeMinHeight: 3.2, frameSystemDistance: 1.8 })
+        },
+        EoTextStyleMusic {
+            styleCode: "frame"
+            music: "\\vboxStyled frame \"Movement I\" c''1"
+            systemWidth: 15
+            musicStyle: ({ verticalFrameAutoSizeMinHeight: 3.2, frameSystemDistance: 1.8 })
+        },
+        EoTextStyleMusic {
+            styleCode: "instrument-name-part"
+            music: "\\vboxStyled instrument_excerpt \"Violin I\" c''1"
             systemWidth: 15
             musicStyle: ({ verticalFrameAutoSizeMinHeight: 3.2, frameSystemDistance: 1.8 })
         },
@@ -101,6 +136,18 @@ EoPage {
             })
         },
         EoTextStyleMusic {
+            styleCode: "copyright"
+            music: "\\vboxStyled copyright \"© 2026\" c''1"
+            systemWidth: 15
+            musicStyle: ({ verticalFrameAutoSizeMinHeight: 3.2, frameSystemDistance: 1.8 })
+        },
+        EoTextStyleMusic {
+            styleCode: "page-number"
+            music: "\\vboxStyled page_number \"1\" c''1"
+            systemWidth: 15
+            musicStyle: ({ verticalFrameAutoSizeMinHeight: 3.2, frameSystemDistance: 1.8 })
+        },
+        EoTextStyleMusic {
             styleCode: "measure-number"
             music: "c''2 c''2 | c''1 | c''1"
             musicStyle: ({ showMeasureNumber: true, measureNumberSystem: false, measureNumberInterval: 1 })
@@ -129,12 +176,16 @@ EoPage {
             music: "c''4 \\startTempoChange rit e''4 g''4 e''4 \\stopTempoChange | c''1"
         },
         EoTextStyleMusic {
+            styleCode: "metronome"
+            music: "c''4 \\styledText metronome \"M.M. = 120\" e''4 g''4 e''4"
+        },
+        EoTextStyleMusic {
             styleCode: "repeat-play-count"
             music: "\\bar \".|:\" c''2 c''2 \\bar \":|.\" \\playCount 3 c''2 c''2"
         },
         EoTextStyleMusic {
             styleCode: "repeat-text-left"
-            music: "\\segno c''2 c''2 | c''2 c''2"
+            music: "\\segno c''2 \\styledText repeat_left \"Segno\" c''2 | c''2 c''2"
         },
         EoTextStyleMusic {
             styleCode: "repeat-text-right"
@@ -190,6 +241,10 @@ EoPage {
             music: "\\tuplet 3/2 { c''8 d''8 e''8 } f''4 g''2"
         },
         EoTextStyleMusic {
+            styleCode: "articulation"
+            music: "c''4 \\styledText articulation \"marc.\" e''4 g''4 e''4"
+        },
+        EoTextStyleMusic {
             styleCode: "sticking"
             music: "c''4 \\sticking \"R\" d''4 \\sticking \"L\" e''2 \\sticking \"R\""
         },
@@ -202,8 +257,23 @@ EoPage {
             music: "\\tab e'4 g'4 a'4 g'4"
         },
         EoTextStyleMusic {
+            styleCode: "lh-guitar-fingering"
+            music: "c''4 \\styledText guitar_fingering_lh \"1\" d''4 \\styledText guitar_fingering_lh \"2\" " +
+                   "e''4 \\styledText guitar_fingering_lh \"3\" f''4 \\styledText guitar_fingering_lh \"4\""
+        },
+        EoTextStyleMusic {
+            styleCode: "rh-guitar-fingering"
+            music: "c''4 \\styledText guitar_fingering_rh \"p\" d''4 \\styledText guitar_fingering_rh \"i\" " +
+                   "e''4 \\styledText guitar_fingering_rh \"m\" f''4 \\styledText guitar_fingering_rh \"a\""
+        },
+        EoTextStyleMusic {
             styleCode: "hammer-ons-pull-offs-and-tapping"
             music: "\\hopoOn e'4( g'4 a'4 g'4) \\hopoOff"
+        },
+        EoTextStyleMusic {
+            styleCode: "string-number"
+            music: "c''4 \\styledText string_number \"3\" d''4 \\styledText string_number \"2\" " +
+                   "e''2 \\styledText string_number \"1\""
         },
         EoTextStyleMusic {
             styleCode: "string-tunings"
@@ -231,6 +301,10 @@ EoPage {
             music: "c''4 \\startTextLine \"sul pont.\" d''4 e''4 \\stopTextLine f''4"
         },
         EoTextStyleMusic {
+            styleCode: "note-line"
+            music: "c'2 \\styledText noteline \"Note line\" \\noteLine g''2"
+        },
+        EoTextStyleMusic {
             styleCode: "volta"
             music: "c''2 c''2 | \\volta \"1.\" 1 c''2 c''2 \\bar \":|.\" \\volta \"2.\" 1 c''2 c''2 \\bar \"|.\""
         },
@@ -242,10 +316,6 @@ EoPage {
         EoTextStyleMusic {
             styleCode: "glissando"
             music: "c'2 \\glissando c''2"
-        },
-        EoTextStyleMusic {
-            styleCode: "note-line"
-            music: "c'2 \\noteLine g''2"
         },
         EoTextStyleMusic {
             styleCode: "pedal"
@@ -262,6 +332,54 @@ EoPage {
         EoTextStyleMusic {
             styleCode: "palm-mute"
             music: "e'4 \\startPalmMute g'4 a'4 \\stopPalmMute g'4"
+        },
+        EoTextStyleMusic {
+            styleCode: "user1"
+            music: "c''4 \\styledText user_1 \"User 1\" e''4 g''4 e''4"
+        },
+        EoTextStyleMusic {
+            styleCode: "user2"
+            music: "c''4 \\styledText user_2 \"User 2\" e''4 g''4 e''4"
+        },
+        EoTextStyleMusic {
+            styleCode: "user3"
+            music: "c''4 \\styledText user_3 \"User 3\" e''4 g''4 e''4"
+        },
+        EoTextStyleMusic {
+            styleCode: "user4"
+            music: "c''4 \\styledText user_4 \"User 4\" e''4 g''4 e''4"
+        },
+        EoTextStyleMusic {
+            styleCode: "user5"
+            music: "c''4 \\styledText user_5 \"User 5\" e''4 g''4 e''4"
+        },
+        EoTextStyleMusic {
+            styleCode: "user6"
+            music: "c''4 \\styledText user_6 \"User 6\" e''4 g''4 e''4"
+        },
+        EoTextStyleMusic {
+            styleCode: "user7"
+            music: "c''4 \\styledText user_7 \"User 7\" e''4 g''4 e''4"
+        },
+        EoTextStyleMusic {
+            styleCode: "user8"
+            music: "c''4 \\styledText user_8 \"User 8\" e''4 g''4 e''4"
+        },
+        EoTextStyleMusic {
+            styleCode: "user9"
+            music: "c''4 \\styledText user_9 \"User 9\" e''4 g''4 e''4"
+        },
+        EoTextStyleMusic {
+            styleCode: "user10"
+            music: "c''4 \\styledText user_10 \"User 10\" e''4 g''4 e''4"
+        },
+        EoTextStyleMusic {
+            styleCode: "user11"
+            music: "c''4 \\styledText user_11 \"User 11\" e''4 g''4 e''4"
+        },
+        EoTextStyleMusic {
+            styleCode: "user12"
+            music: "c''4 \\styledText user_12 \"User 12\" e''4 g''4 e''4"
         }
     ]
 }

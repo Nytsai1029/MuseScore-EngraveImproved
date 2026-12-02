@@ -67,6 +67,11 @@ EoPage {
                         "When the music is transposed, each note stays on its string wherever the new fret can be " +
                         "played, instead of being fretted afresh at the lowest position.")
         }
+
+        EoLink {
+            title: qsTrc("notation/engravingoptions", "Edit tablature fret number text style")
+            target: "tab-fret-number"
+        }
     }
 
     EoSection {
@@ -75,6 +80,7 @@ EoPage {
 
         EoChoice {
             sid: "tabShowTiedFret"
+            presentation: "list"
             title: qsTrc("notation/engravingoptions", "Tied fret marks")
             hint: qsTrc("notation/engravingoptions", "What is drawn for a note which is tied to the one before it.")
             choices: [
@@ -87,6 +93,7 @@ EoPage {
         EoChoice {
             sid: "tabParenthesizeTiedFret"
             musicStyle: ({ tabShowTiedFret: 1 })
+            presentation: "list"
             title: qsTrc("notation/engravingoptions", "Parentheses indicating ties")
             hint: qsTrc("notation/engravingoptions",
                         "Where the fret number of a tied note is left out, it can still be given in parentheses as a " +
@@ -118,11 +125,6 @@ EoPage {
         hint: qsTrc("notation/engravingoptions",
                     "Which marks are shown on simple and on common tablature staves; a mark which is switched off " +
                     "stays in the score and on a linked standard staff.")
-
-        EoNote {
-            title: qsTrc("EditStyleBase",
-                         "Select the elements you would like displayed in common and simple tablature staves")
-        }
 
         EoGrid {
             hint: qsTrc("notation/engravingoptions",
@@ -335,6 +337,11 @@ EoPage {
             max: 10
             step: 0.1
             decimals: 1
+        }
+
+        EoLink {
+            title: qsTrc("notation/engravingoptions", "Edit string tunings text style")
+            target: "string-tunings"
         }
     }
 }

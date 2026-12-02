@@ -63,6 +63,7 @@ EoPage {
 
             EoOffset {
                 sid: "staffTextPosAbove"
+                musicStyle: ({ staffTextPlacement: 0 })
                 hint: qsTrc("notation/engravingoptions",
                             "Horizontal shift and height of a staff text placed above, measured from the top staff " +
                             "line (negative is up); notes and signs in the way still push it further out.")
@@ -80,6 +81,7 @@ EoPage {
         EoNumber {
             sid: "staffTextMinDistance"
             music: "a''4^\"pizz.\" c'''4 e'''4 c'''4"
+            musicStyle: ({ staffTextPlacement: 0 })
             title: qsTrc("notation/engravingoptions", "Minimum distance from notes and signs")
             hint: qsTrc("notation/engravingoptions",
                         "Least vertical gap between a staff text and the notes or other signs which lie between it " +
@@ -87,6 +89,11 @@ EoPage {
             min: -100
             step: 0.5
             decimals: 1
+        }
+
+        EoLink {
+            title: qsTrc("notation/engravingoptions", "Edit staff text style")
+            target: "staff"
         }
     }
 
@@ -137,6 +144,11 @@ EoPage {
                         "Least vertical gap between expression text and the notes or other signs which lie between " +
                         "it and the staff.")
         }
+
+        EoLink {
+            title: qsTrc("notation/engravingoptions", "Edit expression text style")
+            target: "expression"
+        }
     }
 
     EoSection {
@@ -169,10 +181,16 @@ EoPage {
         EoNumber {
             sid: "systemTextMinDistance"
             music: "a''4 \\systemText \"Tutti\" c'''4 e'''4 c'''4"
+            musicStyle: ({ systemTextPlacement: 0 })
             title: qsTrc("notation/engravingoptions", "Minimum distance from notes and signs")
             hint: qsTrc("notation/engravingoptions",
                         "Least vertical gap between system text and the notes or other signs which lie between it " +
                         "and the staff.")
+        }
+
+        EoLink {
+            title: qsTrc("notation/engravingoptions", "Edit system text style")
+            target: "system"
         }
     }
 
@@ -198,10 +216,16 @@ EoPage {
         EoNumber {
             sid: "instrumentChangeMinDistance"
             music: "a''4 \\instrumentChange \"To flute\" c'''4 e'''4 c'''4"
+            musicStyle: ({ instrumentChangePlacement: 0 })
             title: qsTrc("notation/engravingoptions", "Minimum distance from notes and signs")
             hint: qsTrc("notation/engravingoptions",
                         "Least vertical gap between an instrument change text and the notes or other signs which lie " +
                         "between it and the staff.")
+        }
+
+        EoLink {
+            title: qsTrc("notation/engravingoptions", "Edit instrument change text style")
+            target: "instrument-change"
         }
     }
 
@@ -227,6 +251,7 @@ EoPage {
         EoNumber {
             sid: "harpPedalDiagramMinDistance"
             music: "a''4 \\harpPedals c'''4 e'''4 c'''4"
+            musicStyle: ({ harpPedalDiagramPlacement: 0 })
             title: qsTrc("notation/engravingoptions", "Diagram: minimum distance from notes and signs")
             hint: qsTrc("notation/engravingoptions",
                         "Least vertical gap between a harp pedal diagram and the notes or other signs which lie " +
@@ -249,10 +274,21 @@ EoPage {
         EoNumber {
             sid: "harpPedalTextDiagramMinDistance"
             music: "a''4 \\harpPedalsText c'''4 e'''4 c'''4"
+            musicStyle: ({ harpPedalTextDiagramPlacement: 0 })
             title: qsTrc("notation/engravingoptions", "Text: minimum distance from notes and signs")
             hint: qsTrc("notation/engravingoptions",
                         "Least vertical gap between a harp pedal setting written as text and the notes or other " +
                         "signs which lie between it and the staff.")
+        }
+
+        EoLink {
+            title: qsTrc("notation/engravingoptions", "Edit harp pedal diagram text style")
+            target: "harp-pedal-diagram"
+        }
+
+        EoLink {
+            title: qsTrc("notation/engravingoptions", "Edit harp pedal text diagram style")
+            target: "harp-pedal-text-diagram"
         }
     }
 }

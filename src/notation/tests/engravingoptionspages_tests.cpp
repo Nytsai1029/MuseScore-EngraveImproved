@@ -252,7 +252,8 @@ TEST_F(Notation_EngravingOptionsPagesTests, textStyleMusicsNameTextStyles)
         EXPECT_TRUE(codes.insert(code).second) << code.toStdString() << " has two musics";
     }
 
-    EXPECT_GT(codes.size(), 30u);
+    EXPECT_EQ(codes.size(), static_cast<size_t>(textStyleSubPageCodes().size()))
+        << "every editable text style must have a preview music in TextStylesPage.qml";
 }
 
 /**

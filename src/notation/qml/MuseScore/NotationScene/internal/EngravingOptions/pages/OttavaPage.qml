@@ -32,7 +32,7 @@ EoPage {
     legacyCodes: ["ottava"]
     title: qsTrc("notation/engravingoptions", "Ottavas")
     group: qsTrc("notation/engravingoptions", "Lines")
-    music: "d''4 \\startOttava 8va f''4 a''4 f''4 | d''2 \\stopOttava b'2"
+    music: "g'4 \\startOttava 8va b'4 c''4 b'4 | g'2 \\stopOttava e'2"
 
     EoSection {
         title: qsTrc("notation/engravingoptions", "Ottavas")
@@ -68,7 +68,7 @@ EoPage {
 
             EoOffset {
                 sid: "ottavaPosBelow"
-                music: "e'4 \\startOttava 8vb c'4 b4 c'4 | e'2 \\stopOttava g'2"
+                music: "c''4 \\startOttava 8vb a'4 g'4 a'4 | c''2 \\stopOttava e''2"
                 hint: qsTrc("notation/engravingoptions",
                             "Horizontal shift and depth of an ottava line placed below, measured from the bottom " +
                             "staff line (positive is down); notes and signs in the way still push it further out.")
@@ -76,21 +76,22 @@ EoPage {
 
             EoNumber {
                 sid: "ottavaHookAbove"
+                music: "g'4 \\startOttava 8va b'4 c''4 \\stopOttava b'4"
                 hint: qsTrc("notation/engravingoptions",
                             "Length of the hook at the end of an ottava line above the staff; it points down towards " +
                             "the staff, a negative value turns it upwards.")
                 min: -99
-                step: 1.0
+                step: 0.1
             }
 
             EoNumber {
                 sid: "ottavaHookBelow"
-                music: "e'4 \\startOttava 8vb c'4 b4 c'4 | e'2 \\stopOttava g'2"
+                music: "c''4 \\startOttava 8vb a'4 g'4 \\stopOttava a'4"
                 hint: qsTrc("notation/engravingoptions",
                             "Length of the hook at the end of an ottava line below the staff; it points up towards " +
                             "the staff, a negative value turns it downwards.")
                 min: -99
-                step: 1.0
+                step: 0.1
             }
         }
 
@@ -112,6 +113,7 @@ EoPage {
 
         EoNumber {
             sid: "ottavaDashLineLen"
+            musicStyle: ({ ottavaLineStyle: 1 })
             title: qsTrc("notation/engravingoptions", "Dash length")
             hint: qsTrc("notation/engravingoptions",
                         "Length of each dash as a multiple of the line thickness. Only with the line style ‘Dashed’.")
@@ -123,6 +125,7 @@ EoPage {
 
         EoNumber {
             sid: "ottavaDashGapLen"
+            musicStyle: ({ ottavaLineStyle: 1 })
             title: qsTrc("notation/engravingoptions", "Gap length")
             hint: qsTrc("notation/engravingoptions",
                         "Gap between two dashes as a multiple of the line thickness; it is evened out slightly so " +
@@ -143,16 +146,18 @@ EoPage {
 
         EoNumber {
             sid: "ottavaEndOvershoot"
+            musicStyle: ({ ottavaExtendToEndOfDuration: false })
             title: qsTrc("notation/engravingoptions", "Line extension past last note")
             hint: qsTrc("notation/engravingoptions",
                         "How far the line continues past the right edge of the last note it covers, never beyond the " +
                         "next note. Only with ‘Extend line to end of last note’s duration’ off.")
             max: 5
+            enabled: !Boolean(page.value("ottavaExtendToEndOfDuration"))
         }
 
         EoChoice {
             sid: "ottavaTextAlignBelow"
-            music: "e'4 \\startOttava 8vb c'4 b4 c'4 | e'2 \\stopOttava g'2"
+            music: "c''4 \\startOttava 8vb a'4 g'4 a'4 | c''2 \\stopOttava e''2"
             title: qsTrc("notation/engravingoptions", "Text alignment below the staff")
             hint: qsTrc("notation/engravingoptions",
                         "Which part of the label of an ottava below the staff lies on the line: with ‘Baseline’ the " +
@@ -160,7 +165,7 @@ EoPage {
                         "the alignment of the text style ‘Ottava’ (‘Top’: the label hangs from the line).")
             choices: [
                 { value: "left,top", title: qsTrc("notation/engravingoptions", "Top") },
-                { value: "left,center", title: qsTrc("notation/engravingoptions", "Middle") },
+                { value: "left,center", title: qsTrc("notation/engravingoptions", "Middle", "vertical alignment") },
                 { value: "left,bottom", title: qsTrc("notation/engravingoptions", "Bottom") },
                 { value: "left,baseline", title: qsTrc("notation/engravingoptions", "Baseline") }
             ]
@@ -173,6 +178,11 @@ EoPage {
             hint: qsTrc("notation/engravingoptions",
                         "Least vertical gap between an ottava line and the notes or other signs which lie between it " +
                         "and the staff.")
+        }
+
+        EoLink {
+            title: qsTrc("notation/engravingoptions", "Edit ottava text style")
+            target: "ottava"
         }
     }
 
@@ -214,23 +224,27 @@ EoPage {
 
             EoText {
                 sid: "ottava8VAnoText"
-                music: "d''4 \\startOttava 8va f''4 a''4 f''4 | d''2 \\stopOttava b'2"
+                music: "g'4 \\startOttava 8va b'4 c''4 b'4 | g'2 \\stopOttava e'2"
+                musicStyle: ({ ottavaNumbersOnly: true })
                 hint: qsTrc("notation/engravingoptions",
                             "Label at the start of an 8va line while ‘Numbers only’ is on.")
+                enabled: Boolean(page.value("ottavaNumbersOnly"))
             }
 
             EoText {
                 sid: "ottava8VAnoContinueText"
-                music: "d''4 \\startOttava 8va f''4 a''4 f''4 \\break d''2 \\stopOttava b'2"
+                music: "g'4 \\startOttava 8va b'4 c''4 b'4 \\break g'4 b'4 \\stopOttava g'2"
                 systemWidth: 16
+                musicStyle: ({ ottavaNumbersOnly: true })
                 hint: qsTrc("notation/engravingoptions",
                             "Label repeated at the start of each following system of an 8va line while ‘Numbers " +
                             "only’ is on.")
+                enabled: Boolean(page.value("ottavaNumbersOnly"))
             }
 
             EoChoice {
                 sid: "ottava8VBPlacement"
-                music: "e'4 \\startOttava 8vb c'4 b4 c'4 | e'2 \\stopOttava g'2"
+                music: "c''4 \\startOttava 8vb a'4 g'4 a'4 | c''2 \\stopOttava e''2"
                 hint: qsTrc("notation/engravingoptions",
                             "Side of the staff on which 8vb lines are placed, unless one is flipped by hand.")
                 choices: [
@@ -241,23 +255,27 @@ EoPage {
 
             EoText {
                 sid: "ottava8VBnoText"
-                music: "e'4 \\startOttava 8vb c'4 b4 c'4 | e'2 \\stopOttava g'2"
+                music: "c''4 \\startOttava 8vb a'4 g'4 a'4 | c''2 \\stopOttava e''2"
+                musicStyle: ({ ottavaNumbersOnly: true })
                 hint: qsTrc("notation/engravingoptions",
                             "Label at the start of an 8vb line while ‘Numbers only’ is on.")
+                enabled: Boolean(page.value("ottavaNumbersOnly"))
             }
 
             EoText {
                 sid: "ottava8VBnoContinueText"
-                music: "e'4 \\startOttava 8vb c'4 b4 c'4 \\break e'2 \\stopOttava g'2"
+                music: "c''4 \\startOttava 8vb a'4 g'4 a'4 \\break c''4 a'4 \\stopOttava g'2"
                 systemWidth: 16
+                musicStyle: ({ ottavaNumbersOnly: true })
                 hint: qsTrc("notation/engravingoptions",
                             "Label repeated at the start of each following system of an 8vb line while ‘Numbers " +
                             "only’ is on.")
+                enabled: Boolean(page.value("ottavaNumbersOnly"))
             }
 
             EoChoice {
                 sid: "ottava15MAPlacement"
-                music: "d''4 \\startOttava 15ma f''4 a''4 f''4 | d''2 \\stopOttava b'2"
+                music: "g'4 \\startOttava 15ma b'4 c''4 b'4 | g'2 \\stopOttava e'2"
                 hint: qsTrc("notation/engravingoptions",
                             "Side of the staff on which 15ma lines are placed, unless one is flipped by hand.")
                 choices: [
@@ -268,23 +286,27 @@ EoPage {
 
             EoText {
                 sid: "ottava15MAnoText"
-                music: "d''4 \\startOttava 15ma f''4 a''4 f''4 | d''2 \\stopOttava b'2"
+                music: "g'4 \\startOttava 15ma b'4 c''4 b'4 | g'2 \\stopOttava e'2"
+                musicStyle: ({ ottavaNumbersOnly: true })
                 hint: qsTrc("notation/engravingoptions",
                             "Label at the start of a 15ma line while ‘Numbers only’ is on.")
+                enabled: Boolean(page.value("ottavaNumbersOnly"))
             }
 
             EoText {
                 sid: "ottava15MAnoContinueText"
-                music: "d''4 \\startOttava 15ma f''4 a''4 f''4 \\break d''2 \\stopOttava b'2"
+                music: "g'4 \\startOttava 15ma b'4 c''4 b'4 \\break g'4 b'4 \\stopOttava g'2"
                 systemWidth: 16
+                musicStyle: ({ ottavaNumbersOnly: true })
                 hint: qsTrc("notation/engravingoptions",
                             "Label repeated at the start of each following system of a 15ma line while ‘Numbers " +
                             "only’ is on.")
+                enabled: Boolean(page.value("ottavaNumbersOnly"))
             }
 
             EoChoice {
                 sid: "ottava15MBPlacement"
-                music: "e'4 \\startOttava 15mb c'4 b4 c'4 | e'2 \\stopOttava g'2"
+                music: "c''4 \\startOttava 15mb a'4 g'4 a'4 | c''2 \\stopOttava e''2"
                 hint: qsTrc("notation/engravingoptions",
                             "Side of the staff on which 15mb lines are placed, unless one is flipped by hand.")
                 choices: [
@@ -295,23 +317,27 @@ EoPage {
 
             EoText {
                 sid: "ottava15MBnoText"
-                music: "e'4 \\startOttava 15mb c'4 b4 c'4 | e'2 \\stopOttava g'2"
+                music: "c''4 \\startOttava 15mb a'4 g'4 a'4 | c''2 \\stopOttava e''2"
+                musicStyle: ({ ottavaNumbersOnly: true })
                 hint: qsTrc("notation/engravingoptions",
                             "Label at the start of a 15mb line while ‘Numbers only’ is on.")
+                enabled: Boolean(page.value("ottavaNumbersOnly"))
             }
 
             EoText {
                 sid: "ottava15MBnoContinueText"
-                music: "e'4 \\startOttava 15mb c'4 b4 c'4 \\break e'2 \\stopOttava g'2"
+                music: "c''4 \\startOttava 15mb a'4 g'4 a'4 \\break c''4 a'4 \\stopOttava g'2"
                 systemWidth: 16
+                musicStyle: ({ ottavaNumbersOnly: true })
                 hint: qsTrc("notation/engravingoptions",
                             "Label repeated at the start of each following system of a 15mb line while ‘Numbers " +
                             "only’ is on.")
+                enabled: Boolean(page.value("ottavaNumbersOnly"))
             }
 
             EoChoice {
                 sid: "ottava22MAPlacement"
-                music: "d''4 \\startOttava 22ma f''4 a''4 f''4 | d''2 \\stopOttava b'2"
+                music: "g'4 \\startOttava 22ma b'4 c''4 b'4 | g'2 \\stopOttava e'2"
                 hint: qsTrc("notation/engravingoptions",
                             "Side of the staff on which 22ma lines are placed, unless one is flipped by hand.")
                 choices: [
@@ -322,23 +348,27 @@ EoPage {
 
             EoText {
                 sid: "ottava22MAnoText"
-                music: "d''4 \\startOttava 22ma f''4 a''4 f''4 | d''2 \\stopOttava b'2"
+                music: "g'4 \\startOttava 22ma b'4 c''4 b'4 | g'2 \\stopOttava e'2"
+                musicStyle: ({ ottavaNumbersOnly: true })
                 hint: qsTrc("notation/engravingoptions",
                             "Label at the start of a 22ma line while ‘Numbers only’ is on.")
+                enabled: Boolean(page.value("ottavaNumbersOnly"))
             }
 
             EoText {
                 sid: "ottava22MAnoContinueText"
-                music: "d''4 \\startOttava 22ma f''4 a''4 f''4 \\break d''2 \\stopOttava b'2"
+                music: "g'4 \\startOttava 22ma b'4 c''4 b'4 \\break g'4 b'4 \\stopOttava g'2"
                 systemWidth: 16
+                musicStyle: ({ ottavaNumbersOnly: true })
                 hint: qsTrc("notation/engravingoptions",
                             "Label repeated at the start of each following system of a 22ma line while ‘Numbers " +
                             "only’ is on.")
+                enabled: Boolean(page.value("ottavaNumbersOnly"))
             }
 
             EoChoice {
                 sid: "ottava22MBPlacement"
-                music: "e'4 \\startOttava 22mb c'4 b4 c'4 | e'2 \\stopOttava g'2"
+                music: "c''4 \\startOttava 22mb a'4 g'4 a'4 | c''2 \\stopOttava e''2"
                 hint: qsTrc("notation/engravingoptions",
                             "Side of the staff on which 22mb lines are placed, unless one is flipped by hand.")
                 choices: [
@@ -349,18 +379,22 @@ EoPage {
 
             EoText {
                 sid: "ottava22MBnoText"
-                music: "e'4 \\startOttava 22mb c'4 b4 c'4 | e'2 \\stopOttava g'2"
+                music: "c''4 \\startOttava 22mb a'4 g'4 a'4 | c''2 \\stopOttava e''2"
+                musicStyle: ({ ottavaNumbersOnly: true })
                 hint: qsTrc("notation/engravingoptions",
                             "Label at the start of a 22mb line while ‘Numbers only’ is on.")
+                enabled: Boolean(page.value("ottavaNumbersOnly"))
             }
 
             EoText {
                 sid: "ottava22MBnoContinueText"
-                music: "e'4 \\startOttava 22mb c'4 b4 c'4 \\break e'2 \\stopOttava g'2"
+                music: "c''4 \\startOttava 22mb a'4 g'4 a'4 \\break c''4 a'4 \\stopOttava g'2"
                 systemWidth: 16
+                musicStyle: ({ ottavaNumbersOnly: true })
                 hint: qsTrc("notation/engravingoptions",
                             "Label repeated at the start of each following system of a 22mb line while ‘Numbers " +
                             "only’ is on.")
+                enabled: Boolean(page.value("ottavaNumbersOnly"))
             }
         }
 
@@ -384,110 +418,122 @@ EoPage {
 
             EoText {
                 sid: "ottava8VAText"
-                music: "d''4 \\startOttava 8va f''4 a''4 f''4 | d''2 \\stopOttava b'2"
+                music: "g'4 \\startOttava 8va b'4 c''4 b'4 | g'2 \\stopOttava e'2"
                 musicStyle: ({ ottavaNumbersOnly: false })
                 hint: qsTrc("notation/engravingoptions",
                             "Label at the start of an 8va line while ‘Numbers only’ is off.")
+                enabled: !Boolean(page.value("ottavaNumbersOnly"))
             }
 
             EoText {
                 sid: "ottava8VAContinueText"
-                music: "d''4 \\startOttava 8va f''4 a''4 f''4 \\break d''2 \\stopOttava b'2"
+                music: "g'4 \\startOttava 8va b'4 c''4 b'4 \\break g'4 b'4 \\stopOttava g'2"
                 systemWidth: 16
                 musicStyle: ({ ottavaNumbersOnly: false })
                 hint: qsTrc("notation/engravingoptions",
                             "Label repeated at the start of each following system of an 8va line while ‘Numbers " +
                             "only’ is off.")
+                enabled: !Boolean(page.value("ottavaNumbersOnly"))
             }
 
             EoText {
                 sid: "ottava8VBText"
-                music: "e'4 \\startOttava 8vb c'4 b4 c'4 | e'2 \\stopOttava g'2"
+                music: "c''4 \\startOttava 8vb a'4 g'4 a'4 | c''2 \\stopOttava e''2"
                 musicStyle: ({ ottavaNumbersOnly: false })
                 hint: qsTrc("notation/engravingoptions",
                             "Label at the start of an 8vb line while ‘Numbers only’ is off.")
+                enabled: !Boolean(page.value("ottavaNumbersOnly"))
             }
 
             EoText {
                 sid: "ottava8VBContinueText"
-                music: "e'4 \\startOttava 8vb c'4 b4 c'4 \\break e'2 \\stopOttava g'2"
+                music: "c''4 \\startOttava 8vb a'4 g'4 a'4 \\break c''4 a'4 \\stopOttava g'2"
                 systemWidth: 16
                 musicStyle: ({ ottavaNumbersOnly: false })
                 hint: qsTrc("notation/engravingoptions",
                             "Label repeated at the start of each following system of an 8vb line while ‘Numbers " +
                             "only’ is off.")
+                enabled: !Boolean(page.value("ottavaNumbersOnly"))
             }
 
             EoText {
                 sid: "ottava15MAText"
-                music: "d''4 \\startOttava 15ma f''4 a''4 f''4 | d''2 \\stopOttava b'2"
+                music: "g'4 \\startOttava 15ma b'4 c''4 b'4 | g'2 \\stopOttava e'2"
                 musicStyle: ({ ottavaNumbersOnly: false })
                 hint: qsTrc("notation/engravingoptions",
                             "Label at the start of a 15ma line while ‘Numbers only’ is off.")
+                enabled: !Boolean(page.value("ottavaNumbersOnly"))
             }
 
             EoText {
                 sid: "ottava15MAContinueText"
-                music: "d''4 \\startOttava 15ma f''4 a''4 f''4 \\break d''2 \\stopOttava b'2"
+                music: "g'4 \\startOttava 15ma b'4 c''4 b'4 \\break g'4 b'4 \\stopOttava g'2"
                 systemWidth: 16
                 musicStyle: ({ ottavaNumbersOnly: false })
                 hint: qsTrc("notation/engravingoptions",
                             "Label repeated at the start of each following system of a 15ma line while ‘Numbers " +
                             "only’ is off.")
+                enabled: !Boolean(page.value("ottavaNumbersOnly"))
             }
 
             EoText {
                 sid: "ottava15MBText"
-                music: "e'4 \\startOttava 15mb c'4 b4 c'4 | e'2 \\stopOttava g'2"
+                music: "c''4 \\startOttava 15mb a'4 g'4 a'4 | c''2 \\stopOttava e''2"
                 musicStyle: ({ ottavaNumbersOnly: false })
                 hint: qsTrc("notation/engravingoptions",
                             "Label at the start of a 15mb line while ‘Numbers only’ is off.")
+                enabled: !Boolean(page.value("ottavaNumbersOnly"))
             }
 
             EoText {
                 sid: "ottava15MBContinueText"
-                music: "e'4 \\startOttava 15mb c'4 b4 c'4 \\break e'2 \\stopOttava g'2"
+                music: "c''4 \\startOttava 15mb a'4 g'4 a'4 \\break c''4 a'4 \\stopOttava g'2"
                 systemWidth: 16
                 musicStyle: ({ ottavaNumbersOnly: false })
                 hint: qsTrc("notation/engravingoptions",
                             "Label repeated at the start of each following system of a 15mb line while ‘Numbers " +
                             "only’ is off.")
+                enabled: !Boolean(page.value("ottavaNumbersOnly"))
             }
 
             EoText {
                 sid: "ottava22MAText"
-                music: "d''4 \\startOttava 22ma f''4 a''4 f''4 | d''2 \\stopOttava b'2"
+                music: "g'4 \\startOttava 22ma b'4 c''4 b'4 | g'2 \\stopOttava e'2"
                 musicStyle: ({ ottavaNumbersOnly: false })
                 hint: qsTrc("notation/engravingoptions",
                             "Label at the start of a 22ma line while ‘Numbers only’ is off.")
+                enabled: !Boolean(page.value("ottavaNumbersOnly"))
             }
 
             EoText {
                 sid: "ottava22MAContinueText"
-                music: "d''4 \\startOttava 22ma f''4 a''4 f''4 \\break d''2 \\stopOttava b'2"
+                music: "g'4 \\startOttava 22ma b'4 c''4 b'4 \\break g'4 b'4 \\stopOttava g'2"
                 systemWidth: 16
                 musicStyle: ({ ottavaNumbersOnly: false })
                 hint: qsTrc("notation/engravingoptions",
                             "Label repeated at the start of each following system of a 22ma line while ‘Numbers " +
                             "only’ is off.")
+                enabled: !Boolean(page.value("ottavaNumbersOnly"))
             }
 
             EoText {
                 sid: "ottava22MBText"
-                music: "e'4 \\startOttava 22mb c'4 b4 c'4 | e'2 \\stopOttava g'2"
+                music: "c''4 \\startOttava 22mb a'4 g'4 a'4 | c''2 \\stopOttava e''2"
                 musicStyle: ({ ottavaNumbersOnly: false })
                 hint: qsTrc("notation/engravingoptions",
                             "Label at the start of a 22mb line while ‘Numbers only’ is off.")
+                enabled: !Boolean(page.value("ottavaNumbersOnly"))
             }
 
             EoText {
                 sid: "ottava22MBContinueText"
-                music: "e'4 \\startOttava 22mb c'4 b4 c'4 \\break e'2 \\stopOttava g'2"
+                music: "c''4 \\startOttava 22mb a'4 g'4 a'4 \\break c''4 a'4 \\stopOttava g'2"
                 systemWidth: 16
                 musicStyle: ({ ottavaNumbersOnly: false })
                 hint: qsTrc("notation/engravingoptions",
                             "Label repeated at the start of each following system of a 22mb line while ‘Numbers " +
                             "only’ is off.")
+                enabled: !Boolean(page.value("ottavaNumbersOnly"))
             }
         }
     }

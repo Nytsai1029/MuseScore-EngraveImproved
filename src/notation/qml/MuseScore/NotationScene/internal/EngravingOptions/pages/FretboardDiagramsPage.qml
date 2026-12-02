@@ -37,8 +37,22 @@ EoPage {
         title: qsTrc("notation/engravingoptions", "Fretboard diagrams")
         music: "c''2 \\fretDiagram \"x32010\" b'2 \\fretDiagram \"x02210\""
 
+        EoChoice {
+            sid: "fretPlacement"
+            title: qsTrc("EditStyleBase", "Position:")
+            hint: qsTrc("notation/engravingoptions",
+                        "Side of the staff on which fretboard diagrams are placed, unless one is flipped by hand. " +
+                        "Below the staff a diagram hangs under the lowest note or sign at ‘Minimum distance from " +
+                        "notes and signs’; ‘Distance above the staff’ is not used there.")
+            choices: [
+                { value: 0, title: qsTrc("notation/engravingoptions", "Above") },
+                { value: 1, title: qsTrc("notation/engravingoptions", "Below") }
+            ]
+        }
+
         EoNumber {
             sid: "fretY"
+            musicStyle: ({ fretPlacement: 0 })
             title: qsTrc("notation/engravingoptions", "Distance above the staff")
             hint: qsTrc("notation/engravingoptions",
                         "Gap between the top staff line and the bottom of the diagram, before collision avoidance " +
@@ -46,6 +60,7 @@ EoPage {
             min: -100
             max: 100
             step: 0.05
+            enabled: page.value("fretPlacement") === 0
         }
 
         EoNumber {
@@ -76,6 +91,7 @@ EoPage {
         EoNumber {
             sid: "fretMinDistance"
             music: "e'''2 \\fretDiagram \"x32010\" a'2"
+            musicStyle: ({ fretPlacement: 0 })
             title: qsTrc("notation/engravingoptions", "Minimum distance from notes and signs")
             hint: qsTrc("notation/engravingoptions",
                         "Least vertical gap between a fretboard diagram and the notes or other signs which lie " +
@@ -107,19 +123,6 @@ EoPage {
             max: 5
             step: 0.05
         }
-
-        EoChoice {
-            sid: "fretPlacement"
-            title: qsTrc("EditStyleBase", "Position:")
-            hint: qsTrc("notation/engravingoptions",
-                        "Side of the staff on which fretboard diagrams are placed, unless one is flipped by hand. " +
-                        "Below the staff a diagram hangs under the lowest note or sign at ‘Minimum distance from " +
-                        "notes and signs’; ‘Distance above the staff’ is not used there.")
-            choices: [
-                { value: 0, title: qsTrc("notation/engravingoptions", "Above") },
-                { value: 1, title: qsTrc("notation/engravingoptions", "Below") }
-            ]
-        }
     }
 
     EoSection {
@@ -144,6 +147,7 @@ EoPage {
 
         EoNumber {
             sid: "fretNutThickness"
+            musicStyle: ({ fretNut: true })
             title: qsTrc("notation", "Nut line thickness:")
             hint: qsTrc("notation/engravingoptions",
                         "Thickness of the heavy top line; it is only drawn heavy when the diagram starts at the " +
@@ -294,6 +298,7 @@ EoPage {
 
         EoNumber {
             sid: "barreLineWidth"
+            musicStyle: ({ barreAppearanceSlur: false })
             title: qsTrc("notation/engravingoptions", "Barré line thickness")
             hint: qsTrc("notation/engravingoptions",
                         "As a percentage of the dot size. Only with ‘Barré appearance’ set to ‘Line’.")
@@ -330,6 +335,7 @@ EoPage {
                             "fraction of the fret spacing.")
                 max: 1.5
                 step: 0.05
+                enabled: page.value("barreAppearanceSlur") === true
             }
 
             EoNumber {
@@ -341,6 +347,7 @@ EoPage {
                             "fraction of the fret spacing.")
                 max: 1.5
                 step: 0.05
+                enabled: page.value("barreAppearanceSlur") === true
             }
 
             EoNumber {
@@ -352,6 +359,7 @@ EoPage {
                             "ends, as a fraction of the fret spacing.")
                 max: 1.5
                 step: 0.05
+                enabled: page.value("barreAppearanceSlur") === true
             }
 
             EoNumber {
@@ -362,6 +370,7 @@ EoPage {
                             "Thickness of the arc of a slur-style barré across two strings.")
                 max: 0.5
                 step: 0.01
+                enabled: page.value("barreAppearanceSlur") === true
             }
 
             EoNumber {
@@ -372,6 +381,7 @@ EoPage {
                             "Thickness of the arc of a slur-style barré across three or more strings.")
                 max: 0.5
                 step: 0.01
+                enabled: page.value("barreAppearanceSlur") === true
             }
 
             EoGap {

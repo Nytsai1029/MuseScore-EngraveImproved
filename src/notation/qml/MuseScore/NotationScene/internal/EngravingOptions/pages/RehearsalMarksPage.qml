@@ -63,6 +63,7 @@ EoPage {
 
             EoOffset {
                 sid: "rehearsalMarkPosAbove"
+                musicStyle: ({ rehearsalMarkPlacement: 0 })
                 hint: qsTrc("notation/engravingoptions",
                             "Horizontal shift and height of a rehearsal mark placed above, measured from the top " +
                             "staff line (negative is up); notes and signs in the way still push it further out.")
@@ -80,6 +81,7 @@ EoPage {
         EoNumber {
             sid: "rehearsalMarkMinDistance"
             music: "c''1 | a''4 \\mark \"B\" c'''4 e'''4 c'''4"
+            musicStyle: ({ rehearsalMarkPlacement: 0 })
             title: qsTrc("notation/engravingoptions", "Minimum distance from notes and signs")
             hint: qsTrc("notation/engravingoptions",
                         "Least vertical gap between a rehearsal mark and the notes or other signs which lie between " +
@@ -111,6 +113,11 @@ EoPage {
                         "A rehearsal mark on the first note of a system starts where the clef, key signature and " +
                         "time signature end; off, it starts at the left end of the staff, like a rehearsal mark over " +
                         "a barline.")
+        }
+
+        EoLink {
+            title: qsTrc("notation/engravingoptions", "Edit rehearsal mark text style")
+            target: "rehearsal-mark"
         }
     }
 }

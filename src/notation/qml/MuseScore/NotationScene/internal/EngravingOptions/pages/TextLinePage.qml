@@ -35,7 +35,7 @@ EoPage {
 
     EoSection {
         title: qsTrc("notation/engravingoptions", "Text lines")
-        music: "c''4 \\startTextLine \"sul pont.\" \\hooks none 90 d''4 e''4 f''4 | e''2 \\stopTextLine c''2"
+        music: "e'4 \\startTextLine \"sul pont.\" \\hooks none 90 f'4 g'4 a'4 | g'2 \\stopTextLine e'2"
 
         EoChoice {
             sid: "textLinePlacement"
@@ -63,6 +63,7 @@ EoPage {
 
             EoOffset {
                 sid: "textLinePosAbove"
+                musicStyle: ({ textLinePlacement: 0 })
                 hint: qsTrc("notation/engravingoptions",
                             "Horizontal shift and height of a text line placed above, measured from the top staff " +
                             "line (negative is up); notes and signs in the way still push it further out.")
@@ -124,6 +125,8 @@ EoPage {
             hint: qsTrc("notation/engravingoptions",
                         "Length of the hooks of a text line which has hooks; they point towards the staff, a " +
                         "negative value turns them away.")
+            min: -99
+            step: 0.1
         }
 
         EoNumber {
@@ -134,11 +137,16 @@ EoPage {
                         "Least vertical gap between a text line and the notes or other signs which lie between it " +
                         "and the staff.")
         }
+
+        EoLink {
+            title: qsTrc("notation/engravingoptions", "Edit text line text style")
+            target: "text-line"
+        }
     }
 
     EoSection {
         title: qsTrc("notation/engravingoptions", "System text lines")
-        music: "c''4 \\startSystemTextLine \"Tutti\" \\hooks none 90 d''4 e''4 f''4 | e''2 \\stopSystemTextLine c''2"
+        music: "e'4 \\startSystemTextLine \"Tutti\" \\hooks none 90 f'4 g'4 a'4 | g'2 \\stopSystemTextLine e'2"
         hint: qsTrc("notation/engravingoptions",
                     "Text lines which belong to the whole system instead of one staff, and so appear in every part.")
 
@@ -168,6 +176,7 @@ EoPage {
 
             EoOffset {
                 sid: "systemTextLinePosAbove"
+                musicStyle: ({ systemTextLinePlacement: 0 })
                 hint: qsTrc("notation/engravingoptions",
                             "Horizontal shift and height of a system text line placed above, measured from the top " +
                             "staff line (negative is up); notes and signs in the way still push it further out.")
@@ -229,6 +238,8 @@ EoPage {
             hint: qsTrc("notation/engravingoptions",
                         "Length of the hooks of a system text line which has hooks; they point towards the staff, a " +
                         "negative value turns them away.")
+            min: -99
+            step: 0.1
         }
 
         EoNumber {
