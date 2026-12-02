@@ -39,8 +39,8 @@ EoPage {
         EoTextStyleMusic {
             styleCode: "title"
             music: "\\title \"Sonata\" c''1"
-            systemWidth: 22
-            musicStyle: ({ verticalFrameAutoSizeMinHeight: 3.5, frameSystemDistance: 2.0 })
+            systemWidth: 15
+            musicStyle: ({ verticalFrameAutoSizeMinHeight: 3.2, frameSystemDistance: 1.8 })
         },
         EoTextStyleMusic {
             styleCode: "instrument-name-long"

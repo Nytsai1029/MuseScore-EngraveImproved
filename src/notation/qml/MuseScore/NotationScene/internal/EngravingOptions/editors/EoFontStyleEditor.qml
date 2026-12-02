@@ -23,6 +23,7 @@ import QtQuick 2.15
 
 import Muse.Ui 1.0
 import Muse.UiComponents 1.0
+import MuseScore.Atelier 1.0
 
 //! NOTE: the control of a font style option (kind "fontStyle"): a toggle for each of bold, italic, underlined
 //! and struck through, which adds its bit to the value or takes it away (FontStyle)
@@ -51,19 +52,25 @@ Row {
             { iconCode: IconCode.TEXT_STRIKE, bit: 8, title: qsTrc("inspector", "Strikethrough") }
         ]
 
-        delegate: FlatToggleButton {
+        delegate: AtToolButton {
+            width: 30
+            height: 28
+
             icon: modelData.iconCode
             toolTipTitle: modelData.title
 
             checked: Boolean(root.styleItem) && (root.styleItem.value & modelData.bit) !== 0
+            checkedStyle: "soft"
 
             navigation.panel: root.navigationPanel
             navigation.row: root.navigationRow
             navigation.column: root.navigationColumn + index
             navigation.name: "Value_" + root.option.sid + "_" + index
+            navigation.accessible.role: MUAccessible.CheckBox
+            navigation.accessible.checked: checked
             navigation.accessible.name: modelData.title
 
-            onToggled: {
+            onClicked: {
                 var value = root.styleItem.value
                 root.styleItem.value = checked ? (value & ~modelData.bit) : (value | modelData.bit)
             }

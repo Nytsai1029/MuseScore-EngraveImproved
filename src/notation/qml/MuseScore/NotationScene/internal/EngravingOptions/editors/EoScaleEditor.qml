@@ -51,9 +51,10 @@ Item {
 
     readonly property int fieldWidth: compact ? 96 : 88
     readonly property int spacing: 4
+    readonly property bool hasLock: Boolean(root.lockItem)
 
-    implicitWidth: compact ? fieldWidth + spacing + lockButton.width
-                           : 2 * fieldWidth + 2 * spacing + lockButton.width
+    implicitWidth: compact ? fieldWidth + (hasLock ? spacing + lockButton.width : 0)
+                           : 2 * fieldWidth + spacing + (hasLock ? spacing + lockButton.width : 0)
     implicitHeight: compact ? widthField.height + spacing + heightField.height : widthField.height
     width: implicitWidth
     height: implicitHeight
@@ -140,12 +141,14 @@ Item {
     DimensionField {
         id: heightField
 
-        x: root.compact ? 0 : lockButton.x + lockButton.width + root.spacing
+        x: root.compact ? 0 : (root.hasLock ? lockButton.x + lockButton.width + root.spacing
+                                            : root.fieldWidth + root.spacing)
         y: root.compact ? widthField.height + root.spacing : 0
 
         dimension: "height"
 
-        navigation.column: root.navigationColumn + 2
+        navigation.row: root.navigationRow + (root.compact ? 1 : 0)
+        navigation.column: root.compact ? root.navigationColumn : root.navigationColumn + 2
         navigation.accessible.name: root.plainTitle + " " + qsTrc("notation/engravingoptions", "Height")
     }
 }

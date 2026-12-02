@@ -54,6 +54,35 @@ EoOption {
         }
     }
 
+    //! NOTE: applies a field change (from editor or preview drag handle), keeping span/distance invariants
+    function applyFieldValue(sid, newValue, optionsModel) {
+        if (!Boolean(optionsModel) || !Boolean(sid)) {
+            return
+        }
+
+        for (var i = 0; i < curves.length; ++i) {
+            var curve = curves[i]
+            if (curve.spanSid === sid) {
+                var spanItem = optionsModel.item(curve.spanSid)
+                var oldSpan = Number(spanItem.value)
+                spanItem.value = newValue
+                var distItem = optionsModel.item(curve.distanceSid)
+                if (keepProportion && oldSpan > 1e-6) {
+                    var scaled = Number(distItem.value) * (newValue / oldSpan)
+                    distItem.value = Math.max(0.0, Math.min(newValue, Math.round(scaled * 100) / 100))
+                } else if (Number(distItem.value) > newValue) {
+                    distItem.value = newValue
+                }
+                return
+            }
+        }
+
+        var item = optionsModel.item(sid)
+        if (Boolean(item)) {
+            item.value = newValue
+        }
+    }
+
     extraSids: {
         var result = []
         for (var i = 0; i < curves.length; ++i) {

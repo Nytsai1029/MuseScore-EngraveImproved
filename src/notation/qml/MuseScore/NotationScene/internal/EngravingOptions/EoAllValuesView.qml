@@ -136,7 +136,8 @@ Item {
 
         text: qsTrc("notation/engravingoptions",
                     "Every value of the style, by the name it has in a style file. "
-                    + "Distances are in staff spaces unless the name says otherwise.")
+                    + "Values marked ‘sp’ are in staff spaces; page dimensions are in inches, "
+                    + "font sizes in points, and ratios as decimals (1.0 = 100%).")
         font: AtStyle.font(12)
         color: AtStyle.text3
     }
@@ -313,6 +314,21 @@ Item {
                 id: stringComp
 
                 EoTextField {
+                    id: allValTextField
+
+                    property string pendingText: ""
+                    property bool hasPending: false
+
+                    function commitPending() {
+                        allValDebounce.stop()
+                        if (hasPending && Boolean(valueLine.styleItem)) {
+                            hasPending = false
+                            if (String(valueLine.styleItem.value) !== pendingText) {
+                                valueLine.styleItem.value = pendingText
+                            }
+                        }
+                    }
+
                     width: 280
 
                     currentText: valueLine.styleItem.value
@@ -323,9 +339,31 @@ Item {
                     navigation.name: "Value_" + valueLine.name
                     navigation.accessible.name: valueLine.name
 
-                    onTextEditingFinished: function(newTextValue) {
-                        valueLine.styleItem.value = newTextValue
+                    Timer {
+                        id: allValDebounce
+                        interval: 150
+                        onTriggered: allValTextField.commitPending()
                     }
+
+                    onTextEdited: function(newTextValue) {
+                        pendingText = String(newTextValue)
+                        hasPending = true
+                        allValDebounce.restart()
+                    }
+
+                    onTextCleared: {
+                        pendingText = ""
+                        hasPending = true
+                        commitPending()
+                    }
+
+                    onTextEditingFinished: function(newTextValue) {
+                        pendingText = String(newTextValue)
+                        hasPending = true
+                        commitPending()
+                    }
+
+                    Component.onDestruction: commitPending()
                 }
             }
 
@@ -333,33 +371,45 @@ Item {
                 id: pointComp
 
                 Row {
-                    spacing: 6
+                    spacing: 8
 
                     Repeater {
                         model: ["x", "y"]
 
-                        delegate: IncrementalPropertyControl {
+                        delegate: Row {
                             readonly property string axis: modelData
 
-                            width: 104
+                            spacing: 4
 
-                            currentValue: axis === "x" ? valueLine.styleItem.value.x : valueLine.styleItem.value.y
+                            StyledTextLabel {
+                                anchors.verticalCenter: parent.verticalCenter
 
-                            minValue: -9999
-                            maxValue: 9999
-                            step: 0.05
-                            decimals: 3
+                                text: axis.toUpperCase()
+                                font: AtStyle.font(11.5, Font.Medium)
+                                color: AtStyle.text3
+                            }
 
-                            navigation.panel: root.navigationPanel
-                            navigation.row: valueLine.navigationRow
-                            navigation.column: 1 + index
-                            navigation.name: "Value_" + valueLine.name + "_" + axis
-                            navigation.accessible.name: valueLine.name + " " + axis.toUpperCase()
+                            IncrementalPropertyControl {
+                                width: 96
 
-                            onValueEdited: function(newValue) {
-                                var value = valueLine.styleItem.value
-                                valueLine.styleItem.value = axis === "x" ? Qt.point(newValue, value.y)
-                                                                         : Qt.point(value.x, newValue)
+                                currentValue: axis === "x" ? valueLine.styleItem.value.x : valueLine.styleItem.value.y
+
+                                minValue: -9999
+                                maxValue: 9999
+                                step: 0.05
+                                decimals: 3
+
+                                navigation.panel: root.navigationPanel
+                                navigation.row: valueLine.navigationRow
+                                navigation.column: 1 + index
+                                navigation.name: "Value_" + valueLine.name + "_" + axis
+                                navigation.accessible.name: valueLine.name + " " + axis.toUpperCase()
+
+                                onValueEdited: function(newValue) {
+                                    var value = valueLine.styleItem.value
+                                    valueLine.styleItem.value = axis === "x" ? Qt.point(newValue, value.y)
+                                                                             : Qt.point(value.x, newValue)
+                                }
                             }
                         }
                     }

@@ -104,11 +104,44 @@ StyledDialogView {
         return result
     }
 
-    //! NOTE: changed options across the filterable section-based pages (matches "Changed only")
+    //! NOTE: matching text styles for the active search / changed-only filter
+    readonly property var matchedTextStyles: {
+        eoModel.revision
+        if (!isFiltered || !eoModel.isLoaded) {
+            return []
+        }
+
+        var styles = eoModel.textStyles()
+        var result = []
+        var textStylesPageTitle = ""
+        for (var p = 0; p < pages.length; ++p) {
+            if (pages[p].code === "text-styles") {
+                textStylesPageTitle = pages[p].title
+                break
+            }
+        }
+        for (var i = 0; i < styles.length; ++i) {
+            var style = styles[i]
+            if (modifiedOnly && style.modifiedCount === 0) {
+                continue
+            }
+            if (searchWords.length > 0) {
+                var haystack = (style.name + " " + style.defaultName + " " + style.code + " " + textStylesPageTitle)
+                               .toLowerCase()
+                if (!EoFilter.hasAllWords(haystack, searchWords)) {
+                    continue
+                }
+            }
+            result.push(style)
+        }
+        return result
+    }
+
+    //! NOTE: changed options across all filterable pages (including modified text styles, matching "Changed only")
     readonly property int modifiedCount: {
         var count = 0
         for (var i = 0; i < pageModifiedCounts.length; ++i) {
-            if (pages[i].sections.length > 0) {
+            if (pages[i].sections.length > 0 || pages[i].code === "text-styles") {
                 count += pageModifiedCounts[i]
             }
         }
@@ -127,9 +160,13 @@ StyledDialogView {
 
         var result = []
         for (var i = 0; i < pages.length; ++i) {
-            result.push(isFiltered && eoModel.isLoaded
-                        ? EoFilter.shownOptionCountOfPage(pages[i], searchWords, modifiedOnly, eoModel)
-                        : -1)
+            if (!isFiltered || !eoModel.isLoaded) {
+                result.push(-1)
+            } else if (pages[i].code === "text-styles") {
+                result.push(matchedTextStyles.length)
+            } else {
+                result.push(EoFilter.shownOptionCountOfPage(pages[i], searchWords, modifiedOnly, eoModel))
+            }
         }
         return result
     }
@@ -142,7 +179,23 @@ StyledDialogView {
         return count
     }
 
+    onIsFilteredChanged: {
+        if (!isFiltered) {
+            eoSession.begin(currentPage)
+        } else if (shownCount === 0) {
+            eoSession.activeOption = null
+        }
+    }
+
+    onShownCountChanged: {
+        if (isFiltered && shownCount === 0) {
+            eoSession.activeOption = null
+        }
+    }
+
     function accept() {
+        //! NOTE: ensure any focused text/number field flushes its pending edit before committing the session
+        root.forceActiveFocus()
         eoModel.accept()
         root.hide()
     }
@@ -173,8 +226,17 @@ StyledDialogView {
         target: eoSession
 
         function onPageRequested(pageCode, subPageCode) {
-            root.openPage(pagesList.indexOfCode(pageCode))
+            var idx = pagesList.indexOfCode(pageCode)
+            if (idx < 0) {
+                return
+            }
+            if (root.isFiltered) {
+                root.modifiedOnly = false
+                sidebar.clearSearch()
+            }
+            root.currentPageIndex = idx
             root.currentSubPageCode = subPageCode
+            dialogState.lastPageCode = pages[idx].code
         }
     }
 
@@ -481,6 +543,7 @@ StyledDialogView {
             sourceComponent: EoResultsView {
                 pages: root.pages
                 shownCounts: root.pageShownCounts
+                matchedTextStyles: root.matchedTextStyles
                 optionsModel: eoModel
                 session: eoSession
 

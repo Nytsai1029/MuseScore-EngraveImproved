@@ -53842,6 +53842,86 @@ The score will be saved as:
         <translation>重置文本样式</translation>
     </message>
     <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoFooter.qml" line="73"/>
+        <source>Sets all the options to their defaults, except the page size and margins, staff size, concert pitch and multimeasure rests</source>
+        <translation>把所有选项恢复为默认值，页面尺寸与页边距、谱表大小、标准音高及多节休止符除外</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoAllValuesView.qml" line="137"/>
+        <source>Every value of the style, by the name it has in a style file. Values marked ‘sp’ are in staff spaces; page dimensions are in inches, font sizes in points, and ratios as decimals (1.0 = 100%).</source>
+        <translation>样式中的每一个值，按它在样式文件中的名称列出。标有“谱间”的数值以谱间为单位；页面尺寸以英寸为单位，字号以磅为单位，比例值以小数表示（1.0 即 100%）。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="123"/>
+        <source>On</source>
+        <translation>开启</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="265"/>
+        <source>Default: %1</source>
+        <translation>默认：%1</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="270"/>
+        <source>Preview: %1</source>
+        <translation>预览：%1</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="271"/>
+        <source>Preview</source>
+        <translation>预览</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="325"/>
+        <source>Playback option — affects audio playback only and does not change score engraving.</source>
+        <translation>回放选项——仅影响音频回放，不改变乐谱外观。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="327"/>
+        <source>No live preview is available for this option.</source>
+        <translation>此选项暂无实时谱例预览。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="370"/>
+        <source>Show guides &amp; handle</source>
+        <translation>显示标注与手柄</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="371"/>
+        <source>Show change guides</source>
+        <translation>显示变化标注</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="409"/>
+        <source>Reset zoom</source>
+        <translation>重置缩放</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="448"/>
+        <source>Drag the blue handle on the preview to adjust.</source>
+        <translation>拖动预览中的蓝色手柄可直接调整数值。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="473"/>
+        <source>Hold to preview: %1</source>
+        <translation>按住预览：%1</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="512"/>
+        <source>Hold for default: %1</source>
+        <translation>按住对比默认：%1</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="513"/>
+        <source>Hold to compare default</source>
+        <translation>按住对比默认值</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoResultsView.qml" line="207"/>
+        <source>Edit text style ›</source>
+        <translation>编辑文本样式 ›</translation>
+    </message>
+    <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="64"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="66"/>
         <source>End style</source>

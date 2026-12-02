@@ -111,12 +111,13 @@ Flow {
 
                 //! NOTE: the tile fits its picture to the room inside the paper
                 zoom: {
-                    const size = paper.naturalSize
+                    const size = paper.showsPage ? paper.naturalPageSize : paper.naturalSize
                     if (size.width <= 0.0 || size.height <= 0.0) {
                         return 1.0
                     }
-                    return Math.min((paper.width - 2 * paper.padding) / size.width,
-                                    (paper.height - 2 * paper.padding) / size.height)
+                    const fit = Math.min((paper.width - 2 * paper.padding) / size.width,
+                                         (paper.height - 2 * paper.padding) / size.height)
+                    return Math.max(0.4, Math.min(2.5, fit))
                 }
 
                 border.width: tile.isCurrent ? 2 : 1
@@ -148,6 +149,15 @@ Flow {
 
                 anchors.fill: parent
                 hoverEnabled: true
+                cursorShape: Qt.PointingHandCursor
+
+                onContainsMouseChanged: {
+                    if (containsMouse && caption.truncated) {
+                        ui.tooltip.show(tile, modelData.title)
+                    } else {
+                        ui.tooltip.hide(tile)
+                    }
+                }
 
                 onClicked: {
                     tileNav.requestActiveByInteraction()

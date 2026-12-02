@@ -88,14 +88,26 @@ function unitsPerShownUnit(option) {
     return 1.0 / shownScale(option)
 }
 
+//! NOTE: estimated pixel width of a segment title, counting CJK / fullwidth characters wider than Latin
+function estimatedTitleWidth(text) {
+    var s = String(text)
+    var px = 0
+    for (var i = 0; i < s.length; ++i) {
+        var code = s.charCodeAt(i)
+        px += (code >= 0x2E80 && code <= 0x9FFF) || (code >= 0xF900 && code <= 0xFAFF)
+              || (code >= 0xFF00 && code <= 0xFFEF) ? 14 : 7.5
+    }
+    return px
+}
+
 //! NOTE: the width of a segment of an AtSegmented so that the longest title fits:
 //! between the width of a short word and of a phrase
 function segmentWidthFor(choices) {
-    var longest = 0
+    var widest = 0
     for (var i = 0; i < choices.length; ++i) {
-        longest = Math.max(longest, String(choices[i].title).length)
+        widest = Math.max(widest, estimatedTitleWidth(choices[i].title))
     }
-    return Math.max(64, Math.min(168, 26 + longest * 11))
+    return Math.max(60, Math.min(180, Math.ceil(widest) + 22))
 }
 
 //! NOTE: what is added to the text of an option of kind "text" to see where it stands (the change marks it, also

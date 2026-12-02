@@ -46,9 +46,11 @@ StyledDropdown {
 
     width: compact ? parent.width : 220
 
+    readonly property var systemFamilies: Qt.fontFamilies()
+
     //! NOTE: the families of the system, and the family of the value if the system does not have it
     model: {
-        var families = Qt.fontFamilies()
+        var families = root.systemFamilies
         var current = String(styleItem.value)
         var result = []
 

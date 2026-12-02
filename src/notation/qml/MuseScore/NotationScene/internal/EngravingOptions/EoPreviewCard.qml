@@ -40,11 +40,13 @@ Rectangle {
     property alias zoom: preview.zoom
 
     property alias activeSid: preview.activeSid
+    property alias activeAxis: preview.activeAxis
     property alias probeValue: preview.probeValue
     property alias isDraggable: preview.isDraggable
     property alias showsHandles: preview.showsHandles
     property alias showsControlPoints: preview.showsControlPoints
     property alias showingProbed: preview.showingProbed
+    property alias showingDefault: preview.showingDefault
     property alias dragMinimum: preview.dragMinimum
     property alias dragMaximum: preview.dragMaximum
     property alias dragStep: preview.dragStep
@@ -54,14 +56,20 @@ Rectangle {
     readonly property alias isValid: preview.isValid
     readonly property alias hasEffect: preview.hasEffect
     readonly property alias hasHandle: preview.hasHandle
+    readonly property alias activeProbeValue: preview.activeProbeValue
     readonly property alias isDragging: preview.isDragging
     readonly property alias dragValue: preview.dragValue
 
-    //! NOTE: optional live readout shown in the corner while the preview handle is dragged
+    //! NOTE: optional live readout shown in the corner while dragging or holding a comparison button
     property string dragReadoutText: ""
+    property string comparePillText: ""
+    property bool comparePillAccent: true
 
     //! NOTE: the handle was let go after dragging
     signal valueDropped(var value)
+
+    //! NOTE: user pressed Ctrl/Cmd + mouse wheel over the preview card
+    signal wheelZoomRequested(real stepDelta)
 
     //! NOTE: the room around the picture
     property int padding: 14
@@ -77,8 +85,8 @@ Rectangle {
     border.width: 1
     border.color: AtStyle.stroke
 
-    //! NOTE: a picture wider than the paper is scrolled horizontally inside it, not scaled down
-    Flickable {
+    //! NOTE: a picture wider or taller than the paper is scrolled inside it with scrollbars
+    StyledFlickable {
         id: flick
 
         anchors.fill: parent
@@ -89,6 +97,8 @@ Rectangle {
 
         contentWidth: preview.width + 2 * root.padding
         contentHeight: preview.height + 2 * root.padding
+
+        property bool pendingScrollToChange: false
 
         //! NOTE: where the change is is what is shown when the picture does not fit: in the middle, or from where
         //! it begins if it is larger than the room (a change over several pages begins on the first of them)
@@ -113,6 +123,20 @@ Rectangle {
             return Math.max(0, Math.min(room, target))
         }
 
+        onMovementStarted: {
+            pendingScrollToChange = false
+        }
+
+        WheelHandler {
+            acceptedModifiers: Qt.ControlModifier | Qt.MetaModifier
+            onWheel: function(event) {
+                if (event.angleDelta.y !== 0) {
+                    root.wheelZoomRequested(event.angleDelta.y > 0 ? 0.25 : -0.25)
+                    event.accepted = true
+                }
+            }
+        }
+
         EngravingPreview {
             id: preview
 
@@ -124,12 +148,20 @@ Rectangle {
             accentColor: AtStyle.accent
 
             onMusicChanged: {
+                flick.pendingScrollToChange = false
                 flick.contentX = 0
                 flick.contentY = 0
             }
 
             onChangeBoxChanged: {
-                flick.scrollToChange()
+                flick.pendingScrollToChange = true
+                Qt.callLater(flick.scrollToChange)
+            }
+
+            onContentSizeChanged: {
+                if (flick.pendingScrollToChange && !preview.isDragging) {
+                    Qt.callLater(flick.scrollToChange)
+                }
             }
 
             onValueDropped: function(value) {
@@ -139,22 +171,27 @@ Rectangle {
     }
 
     Rectangle {
+        readonly property string pillText: preview.isDragging && Boolean(root.dragReadoutText)
+                                           ? root.dragReadoutText
+                                           : (!preview.isDragging ? root.comparePillText : "")
+        readonly property bool isAccent: preview.isDragging || root.comparePillAccent
+
         anchors.top: parent.top
         anchors.right: parent.right
         anchors.margins: 8
         z: 2
 
-        visible: preview.isDragging && Boolean(root.dragReadoutText)
+        visible: Boolean(pillText)
         width: dragReadoutLabel.implicitWidth + 16
         height: dragReadoutLabel.implicitHeight + 8
         radius: 6
-        color: AtStyle.accent
+        color: isAccent ? AtStyle.accent : "#32353E"
 
         StyledTextLabel {
             id: dragReadoutLabel
 
             anchors.centerIn: parent
-            text: root.dragReadoutText
+            text: parent.pillText
             font: AtStyle.font(11.5, Font.DemiBold)
             color: "#FFFFFF"
         }

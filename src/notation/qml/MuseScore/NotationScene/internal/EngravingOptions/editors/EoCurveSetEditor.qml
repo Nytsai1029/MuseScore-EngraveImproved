@@ -226,6 +226,11 @@ Column {
                     return root.curveValues(curve)
                 }
 
+                readonly property bool isActiveCurve: root.curvesEnabled && Boolean(root.option)
+                                                      && (root.option.activeFieldSid === curve.spanSid
+                                                          || root.option.activeFieldSid === curve.heightSid
+                                                          || root.option.activeFieldSid === curve.distanceSid)
+
                 width: root.columnWidth
                 spacing: 6
 
@@ -234,8 +239,8 @@ Column {
                     horizontalAlignment: Text.AlignHCenter
 
                     text: curveColumn.curve.title
-                    font: AtStyle.font(12, Font.Medium)
-                    color: AtStyle.text
+                    font: AtStyle.font(12, curveColumn.isActiveCurve ? Font.DemiBold : Font.Medium)
+                    color: curveColumn.isActiveCurve ? AtStyle.ink : AtStyle.text
                 }
 
                 Rectangle {
@@ -244,8 +249,20 @@ Column {
 
                     radius: 6
                     color: "#FFFFFF"
-                    border.width: 1
-                    border.color: AtStyle.stroke
+                    border.width: curveColumn.isActiveCurve ? 2 : 1
+                    border.color: curveColumn.isActiveCurve ? AtStyle.accent : AtStyle.stroke
+
+                    MouseArea {
+                        anchors.fill: parent
+                        cursorShape: root.curvesEnabled ? Qt.PointingHandCursor : Qt.ArrowCursor
+
+                        onClicked: {
+                            root.activateField(curveColumn.curveIndex, curveColumn.curve.title,
+                                               qsTrc("notation/engravingoptions", "Control-point height"),
+                                               curveColumn.curve.heightSid, heightControl.minValue,
+                                               heightControl.maxValue, heightControl.step, heightControl.decimals)
+                        }
+                    }
 
                     Canvas {
                         id: diagram
@@ -397,9 +414,9 @@ Column {
                         }
                     }
 
-                    HoverHandler {
-                        onHoveredChanged: {
-                            if (hovered) {
+                    PointHandler {
+                        onActiveChanged: {
+                            if (active) {
                                 root.activateField(curveColumn.curveIndex, curveColumn.curve.title,
                                                    qsTrc("notation/engravingoptions", "Span"),
                                                    curveColumn.curve.spanSid, spanControl.minValue,
@@ -409,16 +426,7 @@ Column {
                     }
 
                     onValueEdited: function(newValue) {
-                        var spanItem = root.optionsModel.item(curveColumn.curve.spanSid)
-                        var oldSpan = Number(spanItem.value)
-                        spanItem.value = newValue
-                        var distItem = root.optionsModel.item(curveColumn.curve.distanceSid)
-                        if (root.option.keepProportion && oldSpan > 1e-6) {
-                            var scaled = Number(distItem.value) * (newValue / oldSpan)
-                            distItem.value = Math.max(0.0, Math.min(newValue, Math.round(scaled * 100) / 100))
-                        } else if (Number(distItem.value) > newValue) {
-                            distItem.value = newValue
-                        }
+                        root.option.applyFieldValue(curveColumn.curve.spanSid, newValue, root.optionsModel)
                     }
                 }
 
@@ -464,9 +472,9 @@ Column {
                         }
                     }
 
-                    HoverHandler {
-                        onHoveredChanged: {
-                            if (hovered) {
+                    PointHandler {
+                        onActiveChanged: {
+                            if (active) {
                                 root.activateField(curveColumn.curveIndex, curveColumn.curve.title,
                                                    qsTrc("notation/engravingoptions", "Control-point height"),
                                                    curveColumn.curve.heightSid, heightControl.minValue,
@@ -476,7 +484,7 @@ Column {
                     }
 
                     onValueEdited: function(newValue) {
-                        root.optionsModel.item(curveColumn.curve.heightSid).value = newValue
+                        root.option.applyFieldValue(curveColumn.curve.heightSid, newValue, root.optionsModel)
                     }
                 }
 
@@ -522,9 +530,9 @@ Column {
                         }
                     }
 
-                    HoverHandler {
-                        onHoveredChanged: {
-                            if (hovered) {
+                    PointHandler {
+                        onActiveChanged: {
+                            if (active) {
                                 root.activateField(curveColumn.curveIndex, curveColumn.curve.title,
                                                    qsTrc("notation/engravingoptions", "Control-point distance"),
                                                    curveColumn.curve.distanceSid, distanceControl.minValue,
@@ -535,7 +543,7 @@ Column {
                     }
 
                     onValueEdited: function(newValue) {
-                        root.optionsModel.item(curveColumn.curve.distanceSid).value = newValue
+                        root.option.applyFieldValue(curveColumn.curve.distanceSid, newValue, root.optionsModel)
                     }
                 }
             }
@@ -580,57 +588,6 @@ Column {
             text: qsTrc("notation/engravingoptions", "Keep the proportion of span and control-point distance")
             font: AtStyle.font(12)
             color: AtStyle.text2
-        }
-    }
-
-    // ----- real preview with control points shown -----
-
-    Column {
-        width: parent.width
-        spacing: 8
-
-        visible: Boolean(root.musicInfo) && Boolean(root.musicInfo.music)
-
-        AtSegmented {
-            visible: Boolean(root.option) && Boolean(root.option.previewContext)
-                     && root.option.previewContext.choices.length > 0
-
-            model: Boolean(root.option) && Boolean(root.option.previewContext)
-                   ? root.option.previewContext.choices : []
-            currentValue: Boolean(root.option) && Boolean(root.option.previewContext)
-                          ? root.option.previewContext.value : null
-            segmentWidth: EoMusic.segmentWidthFor(model)
-
-            navigationPanel: root.navigationPanel
-            navigationRow: root.navigationRow + 5
-            navigationOrderStart: root.navigationColumn
-            navigationNamePrefix: "CurvePreviewSpan"
-
-            onActivated: function(value) {
-                if (Boolean(root.option) && Boolean(root.option.previewContext)) {
-                    root.option.previewContext.value = value
-                }
-            }
-        }
-
-        EoPreviewCard {
-            id: livePreview
-
-            width: parent.width
-            height: Math.max(124, Math.min(180, implicitHeight))
-
-            music: Boolean(root.musicInfo) ? root.musicInfo.music : ""
-            systemWidth: Boolean(root.musicInfo) ? root.musicInfo.systemWidth : 0
-            overrides: root.musicStyle
-            showsControlPoints: true
-            zoom: {
-                var innerW = width - 2 * padding
-                var natW = naturalSize.width
-                if (innerW <= 0 || natW <= 0) {
-                    return 1.2
-                }
-                return Math.max(0.9, Math.min(2.0, innerW / natW))
-            }
         }
     }
 }

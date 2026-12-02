@@ -68,10 +68,11 @@ FocusScope {
     }
 
     //! NOTE: the kinds of which the editor takes the width of the page, under the title:
-    //! the ones the editor itself calls wide, and the ones it does not edit (a note, a full-width
-    //! custom view)
+    //! the ones the editor itself calls wide, the ones it does not edit (a note, a full-width
+    //! custom view), and multi-part editors (offset, align) when the column is too narrow beside the title
     readonly property bool isWide: option.kind === "note" || option.kind === "link"
                                    || (option.kind === "custom" && Boolean(option.fullWidth))
+                                   || ((option.kind === "offset" || option.kind === "align") && width > 0 && width < 460)
                                    || narrowEditor.isWide
 
     readonly property bool hasTitleRow: option.kind !== "note" && option.kind !== "link"
@@ -102,15 +103,21 @@ FocusScope {
         }
     }
 
+    //! NOTE: passive press activates the preview without stealing pointer events from child controls;
+    //! hovering only gives subtle visual feedback so moving the pointer to the preview pane never hijacks selection
     HoverHandler {
-        onHoveredChanged: {
-            if (hovered) {
+        id: rowHover
+    }
+
+    PointHandler {
+        onActiveChanged: {
+            if (active) {
                 root.activate()
             }
         }
     }
 
-    //! NOTE: the option which the preview pane shows is marked quietly
+    //! NOTE: the option which the preview pane shows is clearly marked with a tinted card and accent indicator
     Rectangle {
         anchors.fill: parent
         anchors.leftMargin: -8
@@ -119,8 +126,21 @@ FocusScope {
         anchors.bottomMargin: -2
 
         radius: 7
-        color: AtStyle.cell
-        visible: root.isActive
+        color: root.isActive ? AtStyle.cell : (rowHover.hovered && root.sids.length > 0 ? AtStyle.hover : "transparent")
+        visible: root.isActive || (rowHover.hovered && root.sids.length > 0)
+
+        Rectangle {
+            anchors.left: parent.left
+            anchors.top: parent.top
+            anchors.bottom: parent.bottom
+            anchors.topMargin: 6
+            anchors.bottomMargin: 6
+
+            width: 3
+            radius: 1.5
+            color: AtStyle.accent
+            visible: root.isActive
+        }
     }
 
     Column {

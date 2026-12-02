@@ -28,8 +28,8 @@ import MuseScore.Atelier 1.0
 
 import "../EoTitles.js" as EoTitles
 
-//! NOTE: the control of a color option (kind "color")
-ColorPicker {
+//! NOTE: the control of a color option (kind "color"), framed so dark swatches stay distinct on dark surfaces
+Rectangle {
     id: root
 
     required property var option
@@ -45,17 +45,29 @@ ColorPicker {
     readonly property var styleItem: Boolean(option.sid) ? optionsModel.item(option.sid) : null
 
     width: compact ? Math.min(112, parent.width) : 112
+    height: picker.implicitHeight + 2
+    radius: 5
+    color: "transparent"
+    border.width: 1
+    border.color: AtStyle.stroke
 
-    color: styleItem.value
-    allowAlpha: true
+    ColorPicker {
+        id: picker
 
-    navigation.panel: root.navigationPanel
-    navigation.row: root.navigationRow
-    navigation.column: root.navigationColumn
-    navigation.name: "Value_" + root.option.sid
-    navigation.accessible.name: EoTitles.plain(root.option.fullTitle)
+        anchors.fill: parent
+        anchors.margins: 1
 
-    onNewColorSelected: function(newColor) {
-        root.styleItem.value = newColor
+        color: root.styleItem.value
+        allowAlpha: true
+
+        navigation.panel: root.navigationPanel
+        navigation.row: root.navigationRow
+        navigation.column: root.navigationColumn
+        navigation.name: "Value_" + root.option.sid
+        navigation.accessible.name: EoTitles.plain(root.option.fullTitle)
+
+        onNewColorSelected: function(newColor) {
+            root.styleItem.value = newColor
+        }
     }
 }
