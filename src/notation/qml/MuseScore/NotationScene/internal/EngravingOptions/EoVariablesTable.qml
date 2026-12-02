@@ -39,7 +39,7 @@ Column {
         { code: "$p", meaning: qsTrc("notation/editstyle", "Page number, except on first page") },
         { code: "$N", meaning: qsTrc("notation/editstyle", "Page number, if there is more than one page") },
         { code: "$P", meaning: qsTrc("notation/editstyle", "Page number, on all pages") },
-        { code: "$n", meaning: qsTrc("notation/editstyle", "Number of pages") },
+        { code: "$n", meaning: qsTrc("notation/engravingoptions", "Number of pages") },
         { code: "$f", meaning: qsTrc("notation/editstyle", "File name") },
         { code: "$F", meaning: qsTrc("notation/editstyle", "File path+name") },
         { code: "$i", meaning: qsTrc("notation/editstyle", "Part name, except on first page") },
@@ -48,13 +48,13 @@ Column {
         { code: "$D", meaning: qsTrc("notation/editstyle", "Creation date") },
         { code: "$m", meaning: qsTrc("notation/editstyle", "Last modification time") },
         { code: "$M", meaning: qsTrc("notation/editstyle", "Last modification date") },
-        { code: "$c", meaning: qsTrc("notation/editstyle", "Copyright, on first page only") },
-        { code: "$C", meaning: qsTrc("notation/editstyle", "Copyright, on all pages") },
-        { code: "$v", meaning: qsTrc("notation/editstyle",
+        { code: "$c", meaning: qsTrc("notation/editstyle", "Copyright, on all pages") },
+        { code: "$C", meaning: qsTrc("notation/editstyle", "Copyright, on first page only") },
+        { code: "$v", meaning: qsTrc("notation/engravingoptions",
                                      "MuseScore Studio version this score was last saved with") },
-        { code: "$r", meaning: qsTrc("notation/editstyle",
+        { code: "$r", meaning: qsTrc("notation/engravingoptions",
                                      "MuseScore Studio revision this score was last saved with") },
-        { code: "$$", meaning: qsTrc("notation/editstyle", "The $ sign itself") }
+        { code: "$$", meaning: qsTrc("notation/engravingoptions", "The $ sign itself") }
     ]
 
     readonly property var tags: Boolean(optionsModel) ? optionsModel.metaTags() : []
@@ -118,7 +118,7 @@ Column {
             wrapMode: Text.WordWrap
             textFormat: Text.StyledText
 
-            text: qsTrc("notation/editstyle",
+            text: qsTrc("notation/engravingoptions",
                         "<b>Metadata tags and current values</b> (configured in <b>File > Project properties…</b>)")
             font: AtStyle.font(12)
             color: AtStyle.text
@@ -150,13 +150,16 @@ Column {
                 StyledTextLabel {
                     id: codeLabel
 
+                    width: Math.max(implicitWidth, 128)
+                    horizontalAlignment: Text.AlignLeft
+
                     text: "$:" + modelData.tag + ":"
                     font: AtStyle.font(12, Font.Medium)
                     color: AtStyle.text
                 }
 
                 StyledTextLabel {
-                    width: parent.width - (codeLabel.width + 10)
+                    width: Math.max(0, parent.width - (codeLabel.width + 10))
                     horizontalAlignment: Text.AlignLeft
                     wrapMode: Text.WrapAnywhere
 

@@ -45,7 +45,7 @@ EoPage {
                         "as a percentage of a normal staff.")
             min: 10
             max: 200
-            step: 10
+            step: 1
             decimals: 0
             percent: true
         }
@@ -59,7 +59,7 @@ EoPage {
                         "percentage of the clef at the start of a system.")
             min: 10
             max: 200
-            step: 10
+            step: 1
             decimals: 0
             percent: true
         }
@@ -73,7 +73,7 @@ EoPage {
                         "notes.")
             min: 10
             max: 200
-            step: 10
+            step: 1
             decimals: 0
             percent: true
         }
@@ -87,7 +87,7 @@ EoPage {
                         "as small is reduced by both.")
             min: 10
             max: 200
-            step: 10
+            step: 1
             decimals: 0
             percent: true
         }

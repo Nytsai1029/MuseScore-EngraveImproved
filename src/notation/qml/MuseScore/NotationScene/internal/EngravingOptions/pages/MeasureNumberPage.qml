@@ -117,6 +117,16 @@ EoPage {
             choices: page.model.choices("textStyles")
             enabled: Boolean(page.value("showMeasureNumber"))
         }
+
+        EoLink {
+            title: qsTrc("notation/engravingoptions", "Edit measure number text style")
+            target: "measure-number"
+        }
+
+        EoLink {
+            title: qsTrc("notation/engravingoptions", "Edit alternate measure number text style")
+            target: "measure-number-alternate"
+        }
     }
 
     EoSection {
@@ -279,13 +289,19 @@ EoPage {
                         "A left- or right-aligned number which would touch a barline running between the staves is " +
                         "moved sideways until it is this far from it; centred numbers stay where they are.")
             max: 2
-            enabled: Boolean(page.value("showMeasureNumber"))
+            enabled: Boolean(page.value("showMeasureNumber")) && page.value("measureNumberHPlacement") !== 2
         }
 
         EoNumber {
             sid: "measureNumberMinDistance"
             music: "c''2 | a'''8 a''' a''' a''' | c''2"
-            musicStyle: ({ showMeasureNumber: true, measureNumberSystem: false, measureNumberInterval: 1 })
+            musicStyle: ({
+                showMeasureNumber: true,
+                measureNumberSystem: false,
+                measureNumberInterval: 1,
+                measureNumberAlignToBarline: false,
+                measureNumberHPlacement: 2
+            })
             title: qsTrc("notation/engravingoptions", "Minimum distance from notes and signs")
             hint: qsTrc("notation/engravingoptions",
                         "Least vertical gap between a measure number and the notes or other signs which lie between " +
@@ -381,6 +397,7 @@ EoPage {
                             "The sideways and vertical shift of a range which stands above the staff; a negative " +
                             "vertical value moves it further up.")
                 enabled: Boolean(page.value("mmRestShowMeasureNumberRange"))
+                         && page.value("mmRestRangeVPlacement") === 0
             }
 
             EoOffset {
@@ -395,6 +412,7 @@ EoPage {
                             "The sideways and vertical shift of a range which stands below the staff; a positive " +
                             "vertical value moves it further down.")
                 enabled: Boolean(page.value("mmRestShowMeasureNumberRange"))
+                         && page.value("mmRestRangeVPlacement") === 1
             }
         }
 
@@ -412,12 +430,22 @@ EoPage {
         EoNumber {
             sid: "mmRestRangeMinDistance"
             music: "c''1 | R1 | R1 | R1 | c''1"
-            musicStyle: ({ createMultiMeasureRests: true, mmRestShowMeasureNumberRange: true })
+            musicStyle: ({
+                createMultiMeasureRests: true,
+                mmRestShowMeasureNumberRange: true,
+                mmRestRangeVPlacement: 0,
+                mmRestNumberPos: -2.0
+            })
             title: qsTrc("notation/engravingoptions", "Minimum distance from notes and signs")
             hint: qsTrc("notation/engravingoptions",
                         "Least vertical gap between a measure number range and the notes or other signs which lie " +
                         "between it and the staff.")
             enabled: Boolean(page.value("mmRestShowMeasureNumberRange"))
+        }
+
+        EoLink {
+            title: qsTrc("notation/engravingoptions", "Edit measure number range text style")
+            target: "multimeasure-rest-range"
         }
     }
 }

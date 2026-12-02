@@ -61,6 +61,7 @@ EoPage {
             max: 2
             step: 0.1
             decimals: 3
+            enabled: !Boolean(page.value("useAdaptiveSpacingRatio"))
         }
 
         EoNumber {
@@ -138,6 +139,7 @@ EoPage {
             max: 2
             step: 0.1
             decimals: 3
+            enabled: Boolean(page.value("useAdaptiveSpacingRatio"))
         }
 
         EoNumber {
@@ -153,6 +155,7 @@ EoPage {
             min: 0.31
             max: 2
             step: 0.01
+            enabled: Boolean(page.value("useAdaptiveSpacingRatio"))
         }
 
         EoNumber {
@@ -167,6 +170,7 @@ EoPage {
             max: 2
             step: 0.1
             decimals: 3
+            enabled: Boolean(page.value("useAdaptiveSpacingRatio"))
         }
 
         EoNumber {
@@ -182,12 +186,13 @@ EoPage {
             min: 0.01
             max: 0.3
             step: 0.01
+            enabled: Boolean(page.value("useAdaptiveSpacingRatio"))
         }
 
         EoToggle {
             sid: "keepEqualDurationSpacing"
             music: "<< { c''4. d''8 c''4. d''8 } \\\\ { e'4 f'4 e'4 f'4 } >>"
-            title: qsTrc("EditStyleBase", "Keep equal spacing for equal note values (per system)")
+            title: qsTrc("notation/engravingoptions", "Keep equal spacing for equal note values (per system)")
             hint: qsTrc("notation/engravingoptions",
                         "Notes of the same value get the same width everywhere in a system, also where the voices " +
                         "move in different rhythms, such as triplets against eighth notes.")
@@ -236,7 +241,7 @@ EoPage {
             hint: qsTrc("notation/engravingoptions",
                         "The first note stands at least this far from the left end of the staff; it shows where a " +
                         "system begins without clef or key signature.")
-            step: 1.0
+            step: 0.05
         }
 
         EoNumber {
@@ -340,15 +345,9 @@ EoPage {
     EoSection {
         title: qsTrc("notation/engravingoptions", "Padding between items")
         hint: qsTrc("notation/engravingoptions",
-                    "The smallest gap between an item (row) and the item which follows it on its right (column). " +
-                    "Small notes get proportionally less, and so does everything in a system which is compressed to " +
-                    "fit the line.")
-
-        EoNote {
-            title: qsTrc("notation/engravingoptions",
-                         "The smallest gap between an item (row) and the item which follows it (column), in staff " +
-                         "spaces.")
-        }
+                    "The smallest gap (in staff spaces) between an item (row) and the item which follows it on its " +
+                    "right (column). Small notes get proportionally less, and so does everything in a system which " +
+                    "is compressed to fit the line.")
 
         EoGrid {
             hint: qsTrc("notation/engravingoptions",
@@ -357,7 +356,7 @@ EoPage {
             rowTitles: [
                 qsTrc("notation/engravingoptions", "Note"),
                 qsTrc("notation/engravingoptions", "Flag"),
-                qsTrc("notation/engravingoptions", "Dot"),
+                qsTrc("notation/engravingoptions", "Dot", "augmentation dot"),
                 qsTrc("notation/engravingoptions", "Rest"),
                 qsTrc("notation/engravingoptions", "Stem"),
                 qsTrc("notation/engravingoptions", "Clef"),
@@ -485,16 +484,16 @@ EoPage {
 
             EoNumber {
                 sid: "flagKeyDistance"
-                music: "\\stemUp \\noBeam g'8 | \\key 2 c''16"
-                musicStyle: ({ flagBarlineDistance: 0.0, keysigLeftMargin: 0.0, spacingDensity: 1.0 })
+                music: "\\key 2 a'4 | \\key 0 \\stemUp \\noBeam g'8 \\bar \":|.\" c''4"
+                musicStyle: ({ useParensRepeatCourtesies: false, showCourtesiesAfterCancellingRepeats: false })
                 title: qsTrc("notation/engravingoptions", "Flag to key signature")
                 max: 5
             }
 
             EoNumber {
                 sid: "flagTimesigDistance"
-                music: "\\stemUp \\noBeam g'8 | \\time 3/4 c''16"
-                musicStyle: ({ flagBarlineDistance: 0.0, timesigLeftMargin: 0.0, spacingDensity: 1.0 })
+                music: "\\time 3/4 c''2. | \\time 1/4 \\stemUp \\noBeam g'8 \\bar \":|.\" c''4"
+                musicStyle: ({ useParensRepeatCourtesies: false, showCourtesiesAfterCancellingRepeats: false })
                 title: qsTrc("notation/engravingoptions", "Flag to time signature")
                 max: 5
             }
@@ -542,16 +541,16 @@ EoPage {
 
             EoNumber {
                 sid: "dotKeyDistance"
-                music: "c''8. | \\key 2 c''16"
-                musicStyle: ({ dotBarlineDistance: 0.0, keysigLeftMargin: 0.0, spacingDensity: 1.0 })
+                music: "\\key 2 a'4 | \\key 0 c''8. \\bar \":|.\" c''4"
+                musicStyle: ({ useParensRepeatCourtesies: false, showCourtesiesAfterCancellingRepeats: false })
                 title: qsTrc("notation/engravingoptions", "Augmentation dot to key signature")
                 max: 5
             }
 
             EoNumber {
                 sid: "dotTimesigDistance"
-                music: "c''8. | \\time 3/4 c''16"
-                musicStyle: ({ dotBarlineDistance: 0.0, timesigLeftMargin: 0.0, spacingDensity: 1.0 })
+                music: "\\time 3/4 c''2. | \\time 1/4 c''8. \\bar \":|.\" c''4"
+                musicStyle: ({ useParensRepeatCourtesies: false, showCourtesiesAfterCancellingRepeats: false })
                 title: qsTrc("notation/engravingoptions", "Augmentation dot to time signature")
                 max: 5
             }
@@ -594,16 +593,16 @@ EoPage {
 
             EoNumber {
                 sid: "restKeyDistance"
-                music: "r16 | \\key 2 c''16"
-                musicStyle: ({ restBarlineDistance: 0.0, keysigLeftMargin: 0.0, spacingDensity: 1.0 })
+                music: "\\key 2 a'4 | \\key 0 r8 \\bar \":|.\" c''4"
+                musicStyle: ({ useParensRepeatCourtesies: false, showCourtesiesAfterCancellingRepeats: false })
                 title: qsTrc("notation/engravingoptions", "Rest to key signature")
                 max: 5
             }
 
             EoNumber {
                 sid: "restTimesigDistance"
-                music: "r16 | \\time 3/4 c''16"
-                musicStyle: ({ restBarlineDistance: 0.0, timesigLeftMargin: 0.0, spacingDensity: 1.0 })
+                music: "\\time 3/4 c''2. | \\time 1/4 r8 \\bar \":|.\" c''4"
+                musicStyle: ({ useParensRepeatCourtesies: false, showCourtesiesAfterCancellingRepeats: false })
                 title: qsTrc("notation/engravingoptions", "Rest to time signature")
                 max: 5
             }
@@ -742,7 +741,7 @@ EoPage {
                 sid: "barAccidentalDistance"
                 music: "c''16 | cis''16"
                 musicStyle: ({ spacingDensity: 1.0 })
-                title: qsTrc("EditStyleBase", "Barline to accidental:")
+                title: qsTrc("notation/engravingoptions", "Barline to accidental")
                 hint: qsTrc("notation/engravingoptions",
                             "The gap between a barline and the accidental of the first note after it.")
                 step: 0.1

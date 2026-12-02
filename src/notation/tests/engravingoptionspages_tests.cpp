@@ -368,7 +368,9 @@ TEST_F(Notation_EngravingOptionsPagesTests, optionsOfPagesWithMusicHaveMusic)
                 }
 
                 ++checked;
-                const bool hasOwn = option.property("music") || section.property("music") || page.property("music")
+                const bool isPlaybackOnly = option.property("playbackOnly").value_or(QString()).trimmed() == "true";
+                const bool hasOwn = isPlaybackOnly || option.property("music") || section.property("music")
+                                    || page.property("music")
                                     || (entry.second && entry.second->property("music").has_value());
                 EXPECT_TRUE(hasOwn) << file.toStdString() << ": " << option.sid().toStdString() << " has no music";
             }
@@ -387,16 +389,41 @@ TEST_F(Notation_EngravingOptionsPagesTests, everyGridIsARectangle)
 {
     size_t grids = 0;
 
-    //! NOTE: the entries of a `titles: [ … ]` list: each a `qsTrc(…)` call or a plain string
+    //! NOTE: count top-level comma-separated entries inside `[ … ]`, ignoring commas inside quotes or nested delimiters
     const auto titleCount = [](const SourceBlock& block, const QString& name) {
-        QString list = block.property(name).value_or(QString());
-        //! NOTE a title may have parentheses of its own: the call ends after its last string
-        static const QRegularExpression TRANSLATED(
-            "qsTrc?\\s*\\(\\s*\"(?:[^\"\\\\]|\\\\.)*\"(?:\\s*,\\s*\"(?:[^\"\\\\]|\\\\.)*\")*\\s*\\)");
-        const int translated = list.count(TRANSLATED);
-        list.remove(TRANSLATED);
-        static const QRegularExpression PLAIN("\"(?:[^\"\\\\]|\\\\.)*\"");
-        return translated + list.count(PLAIN);
+        const QString list = block.property(name).value_or(QString()).trimmed();
+        if (!list.startsWith('[') || !list.endsWith(']')) {
+            return 0;
+        }
+        const QString inner = list.mid(1, list.size() - 2).trimmed();
+        if (inner.isEmpty()) {
+            return 0;
+        }
+
+        int count = 1;
+        int depth = 0;
+        bool inString = false;
+        for (int i = 0; i < inner.size(); ++i) {
+            const QChar c = inner.at(i);
+            if (inString) {
+                if (c == '\\') {
+                    ++i;
+                } else if (c == '"') {
+                    inString = false;
+                }
+                continue;
+            }
+            if (c == '"') {
+                inString = true;
+            } else if (c == '(' || c == '[' || c == '{') {
+                ++depth;
+            } else if (c == ')' || c == ']' || c == '}') {
+                --depth;
+            } else if (c == ',' && depth == 0) {
+                ++count;
+            }
+        }
+        return count;
     };
 
     for (const QString& file : pageFiles()) {
