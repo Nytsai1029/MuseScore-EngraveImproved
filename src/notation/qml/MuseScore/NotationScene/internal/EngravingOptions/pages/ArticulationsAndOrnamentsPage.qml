@@ -43,7 +43,7 @@ EoPage {
             hint: qsTrc("notation/engravingoptions",
                         "Size of articulations, ornaments and fermatas relative to their normal size.")
             max: 300
-            step: 10
+            step: 1
             decimals: 0
             percent: true
         }
@@ -91,7 +91,7 @@ EoPage {
 
         EoChoice {
             sid: "articulationStemHAlign"
-            music: "<< { e''2-. c''2-. } \\\\ { g'2 e'2 } >>"
+            music: "<< { e''4-. c''4-. } \\\\ { g'4 e'4 } >>"
             title: qsTrc("EditStyleBase", "Articulation alignment when positioned at the stem")
             hint: qsTrc("notation/engravingoptions",
                         "Whether a staccato dot, tenuto or similar mark at the stem end of a note is centred on the " +
@@ -106,7 +106,8 @@ EoPage {
 
         EoChoice {
             sid: "articulationKeepTogether"
-            music: "e''8-.->[ e'8] d''8-.->[ f'8] c''2"
+            music: "e''8-.->[ e'8] d''8-.->[ f'8]"
+            musicStyle: ({ articulationStaccatoCloseToNote: true })
             title: qsTrc("notation/engravingoptions", "Keep combined articulations together")
             hint: qsTrc("notation/engravingoptions",
                         "‘Always keep together’: a staccato or tenuto on a note which also has an accent or another " +
@@ -117,6 +118,8 @@ EoPage {
                 { value: true, title: qsTrc("notation/engravingoptions", "Always keep together") },
                 { value: false, title: qsTrc("notation/engravingoptions", "Prefer closeness to notehead") }
             ]
+            enabled: Boolean(page.value("articulationStaccatoCloseToNote"))
+                     || Boolean(page.value("articulationTenutoCloseToNote"))
         }
 
         EoNumber {
@@ -147,9 +150,8 @@ EoPage {
             title: qsTrc("notation/engravingoptions", "Position of articulations and ornaments")
             hint: qsTrc("notation/engravingoptions",
                         "‘Auto’ puts staccato, tenuto, accents and the like on the notehead side, or on the stem " +
-                        "side where the staff has several voices; ornaments and trill lines go above for voices 1 " +
-                        "and 3 and below for voices 2 and 4. ‘Above’ and ‘Below’ put them all on one side of the " +
-                        "notes.")
+                        "side where the staff has several voices; ornaments go above for voices 1 and 3 and below " +
+                        "for voices 2 and 4. ‘Above’ and ‘Below’ put them all on one side of the notes.")
             choices: [
                 { value: 2, title: qsTrc("notation/engravingoptions", "Auto") },
                 { value: 0, title: qsTrc("notation/engravingoptions", "Above") },
@@ -194,10 +196,12 @@ EoPage {
         EoToggle {
             sid: "articulationMarcatoAbove"
             music: "e'4-^ g'4-^"
+            musicStyle: ({ articulationAnchorDefault: 2 })
             title: qsTrc("notation/engravingoptions", "Marcato always above the staff")
             hint: qsTrc("notation/engravingoptions",
                         "Marcato marks stand above the staff whatever the stem direction; off puts them on the " +
                         "notehead side like other articulations.")
+            enabled: page.value("articulationAnchorDefault") === 2
         }
 
         EoToggle {
@@ -231,21 +235,25 @@ EoPage {
         EoNumber {
             sid: "articulationTenutoTieClearance"
             music: "a''2--~ a''2"
+            musicStyle: ({ articulationTenutoCloseToNote: true })
             title: qsTrc("notation/engravingoptions", "Tenuto: extra distance from notehead next to a tie")
             hint: qsTrc("notation/engravingoptions",
                         "Added to ‘Distance from notehead’ when the tenuto stands outside the staff on the side " +
                         "where a tie starts or ends, so that the tie passes between notehead and mark.")
             max: 3
+            enabled: Boolean(page.value("articulationTenutoCloseToNote"))
         }
 
         EoNumber {
             sid: "articulationStaccatoTieClearance"
             music: "a''2-.~ a''2"
+            musicStyle: ({ articulationStaccatoCloseToNote: true })
             title: qsTrc("notation/engravingoptions", "Staccato: extra distance from notehead next to a tie")
             hint: qsTrc("notation/engravingoptions",
                         "Added to ‘Distance from notehead’ when the staccato dot stands outside the staff on the " +
                         "side where a tie starts or ends, so that the tie passes between notehead and dot.")
             max: 3
+            enabled: Boolean(page.value("articulationStaccatoCloseToNote"))
         }
     }
 
@@ -424,6 +432,8 @@ EoPage {
 
         EoNumber {
             sid: "keyboardHandBracketShortSide"
+            music: "<e' g' c''>2 \\handBracket right"
+            musicStyle: ({ keyboardHandBracketLineWidth: 0.25 })
             title: qsTrc("inspector", "Short side")
             hint: qsTrc("notation/engravingoptions", "Length of the horizontal stroke of the bracket.")
             decimals: 3
@@ -439,6 +449,8 @@ EoPage {
         EoNumber {
             sid: "keyboardHandBracketLineWidth"
             title: qsTrc("EditStyleBase", "Line thickness:")
+            max: 2
+            step: 0.01
         }
     }
 }
