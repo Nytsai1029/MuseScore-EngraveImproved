@@ -85,7 +85,6 @@ FocusScope {
     height: implicitHeight
 
     enabled: option.enabled
-    opacity: enabled ? 1.0 : ui.theme.itemOpacityDisabled
 
     function resetToDefault() {
         optionsModel.resetValues(sids)
@@ -168,6 +167,7 @@ FocusScope {
                 anchors.verticalCenter: parent.verticalCenter
 
                 spacing: 2
+                opacity: root.enabled ? 1.0 : 0.55
 
                 StyledTextLabel {
                     width: parent.width

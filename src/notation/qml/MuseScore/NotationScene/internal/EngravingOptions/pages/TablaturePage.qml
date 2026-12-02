@@ -35,7 +35,7 @@ EoPage {
 
     EoSection {
         title: qsTrc("notation/engravingoptions", "Fret numbers")
-        music: "\\tab e'''16 f'''16 g'''16 f'''16 e'''8 d'''8 e'''4 c'''4"
+        music: "\\tab e''16 f''16 g''16 f''16 e''8 d''8 e''4 c''4"
 
         EoNumber {
             sid: "tabFretPadding"
@@ -62,6 +62,8 @@ EoPage {
 
         EoToggle {
             sid: "preferSameStringForTranspose"
+            noPreviewReason: qsTrc("notation/engravingoptions",
+                                   "Editing option — only affects fret assignment when transposing music, not current score engraving.")
             title: qsTrc("EditStyleBase", "Prefer the same string when transposing")
             hint: qsTrc("notation/engravingoptions",
                         "When the music is transposed, each note stays on its string wherever the new fret can be " +

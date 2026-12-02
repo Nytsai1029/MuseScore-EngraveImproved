@@ -226,7 +226,9 @@ Item {
                 width: parent.width
                 height: Math.min(Math.max(190, implicitHeight), Math.max(240, Math.round(root.height * 0.56)))
 
-                visible: Boolean(root.music) && !(Boolean(root.option) && Boolean(root.option.playbackOnly))
+                visible: Boolean(root.music)
+                         && !(Boolean(root.option)
+                              && (Boolean(root.option.playbackOnly) || Boolean(root.option.noPreviewReason)))
 
                 music: root.music
                 systemWidth: root.musicInfo.systemWidth
@@ -321,10 +323,12 @@ Item {
                     horizontalAlignment: Text.AlignLeft
                     wrapMode: Text.WordWrap
 
-                    text: Boolean(root.option) && Boolean(root.option.playbackOnly)
-                          ? qsTrc("notation/engravingoptions",
-                                  "Playback option — affects audio playback only and does not change score engraving.")
-                          : qsTrc("notation/engravingoptions", "No live preview is available for this option.")
+                    text: Boolean(root.option) && Boolean(root.option.noPreviewReason)
+                          ? root.option.noPreviewReason
+                          : (Boolean(root.option) && Boolean(root.option.playbackOnly)
+                             ? qsTrc("notation/engravingoptions",
+                                     "Playback option — affects audio playback only and does not change score engraving.")
+                             : qsTrc("notation/engravingoptions", "No live preview is available for this option."))
                     font: AtStyle.font(12)
                     color: AtStyle.text2
                 }

@@ -369,8 +369,9 @@ TEST_F(Notation_EngravingOptionsPagesTests, optionsOfPagesWithMusicHaveMusic)
                 }
 
                 ++checked;
-                const bool isPlaybackOnly = option.property("playbackOnly").value_or(QString()).trimmed() == "true";
-                const bool hasOwn = isPlaybackOnly || option.property("music") || section.property("music")
+                const bool isNonVisual = option.property("playbackOnly").value_or(QString()).trimmed() == "true"
+                                         || option.property("noPreviewReason").has_value();
+                const bool hasOwn = isNonVisual || option.property("music") || section.property("music")
                                     || page.property("music")
                                     || (entry.second && entry.second->property("music").has_value());
                 EXPECT_TRUE(hasOwn) << file.toStdString() << ": " << option.sid().toStdString() << " has no music";

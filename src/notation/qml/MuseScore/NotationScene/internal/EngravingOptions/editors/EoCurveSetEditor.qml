@@ -209,7 +209,7 @@ Column {
         spacing: root.columnSpacing
 
         enabled: root.curvesEnabled
-        opacity: root.curvesEnabled ? 1.0 : ui.theme.itemOpacityDisabled
+        opacity: root.curvesEnabled ? 1.0 : 0.55
 
         Repeater {
             model: root.curves
@@ -557,7 +557,7 @@ Column {
         spacing: 8
 
         enabled: root.curvesEnabled
-        opacity: root.curvesEnabled ? 1.0 : ui.theme.itemOpacityDisabled
+        opacity: root.curvesEnabled ? 1.0 : 0.55
 
         AtSwitch {
             id: proportionSwitch

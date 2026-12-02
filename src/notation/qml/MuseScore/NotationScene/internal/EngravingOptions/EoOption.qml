@@ -62,6 +62,9 @@ QtObject {
     //! NOTE: true for playback-only options that have no visual engraving effect on the score
     property bool playbackOnly: false
 
+    //! NOTE: non-empty explanation shown in place of the live preview for non-visual / editing-only options
+    property string noPreviewReason: ""
+
     property bool enabled: true
     property bool visible: true
 
