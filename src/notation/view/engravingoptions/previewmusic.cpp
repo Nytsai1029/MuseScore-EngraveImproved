@@ -380,6 +380,8 @@ struct Event {
     std::optional<ChordSymbol> chordSymbol;    // `\\chordSymbol "text"`: as C7(b9)/E, in parentheses (F), C|D
     //! The texts at the chord by the element they are in the file: SystemText, Tempo, RehearsalMark, InstrumentChange
     std::vector<std::pair<QString, QString> > texts;
+    //! `\\styledText <style> "text"`: a StaffText with an explicit XML text style name (e.g. `user_1`, `metronome`)
+    std::vector<std::pair<QString, QString> > styledTexts;
     int harpPedals = 0;             // `\\harpPedals` 1: a harp pedal diagram, `\\harpPedalsText` 2: the same as text
     std::optional<std::pair<int, QString> > numeral;   // `\\romanNumeral` `\\nashville`: HarmonyType and the text
     std::optional<FretDiagramMark> fretDiagram;    // `\\fretDiagram "x32010"`
@@ -436,6 +438,7 @@ struct Measure {
     Fraction repeatedLength;    // and as long as the measure it repeats
     QStringList markers;        // `\\segno` `\\coda` `\\fine` `\\toCoda` of the measure, by their command names
     QString jump;               // the text of a jump at its end
+    QString vboxAfter;          // `\\vbox "text"`: a mid-score VBox after this measure (empty: none)
 
     static Fraction lengthOf(const Voice& voice)
     {
@@ -471,8 +474,10 @@ using Music = std::deque<Measure>;
 struct Piece {
     Music measures;
     int staves = 1;
-    //! the bracket over the staves, as the BracketType enum: brace by default (none for two instruments), -1 for none
+    //! the bracket over the staves, as the BracketType enum: brace by default (none for separate instruments), -1 for none
     int bracket = 1;
+    int bracketStart = 0;           // 0-based first staff carrying the bracket
+    int bracketSpan = 0;            // number of staves spanned (0: all staves)
     std::map<int, bool> tabStaves;  // the staves which are tablature (0-based), each true if it is a common one
     std::map<int, int> staffLines;  // the number of lines of a staff which has not five, by its 0-based index
     std::set<int> smallStaves;      // 0-based indices of the small staves
@@ -480,9 +485,13 @@ struct Piece {
     bool hideStavesIndividually = false;    // an empty staff is hidden although the other staff has notes
     QString longName;               // of the instrument, on the first system
     QString shortName;              // on the other systems
-    bool instruments = false;       // the two staves are two instruments of one staff each, not a grand staff
+    bool instruments = false;       // each staff is a separate instrument of one staff, not a grand staff
     QString title;                  // of the score, in a frame above the music; empty: no frame
+    QString titleStyle;             // XML style name for the top frame text (empty -> "title")
     std::map<int, QString> instrumentIds;   // of the parts which are not a piano, by the index of their first staff
+    std::map<int, std::pair<int, int> > transpositions;  // staff -> { diatonic, chromatic }
+    std::set<int> systemObjectStaves;       // 0-based indices (> 0) of staves showing system markings
+    bool linkedTab = false;         // staff 2 is a tablature staff linked to standard staff 1 in the same part
 };
 
 //---------------------------------------------------------
@@ -609,9 +618,11 @@ public:
             }
         }
 
-        return { std::move(m_music), m_staves, m_bracket.value_or(m_instruments ? -1 : 1), std::move(m_tabStaves),
+        return { std::move(m_music), m_staves, m_bracket.value_or(m_instruments || m_linkedTab ? -1 : 1),
+                 m_bracketStart, m_bracketSpan, std::move(m_tabStaves),
                  std::move(m_staffLines), std::move(m_smallStaves), m_spanBarlines, m_hideStavesIndividually,
-                 m_longName, m_shortName, m_instruments, m_title, std::move(m_instrumentIds) };
+                 m_longName, m_shortName, m_instruments, m_title, m_titleStyle, std::move(m_instrumentIds),
+                 std::move(m_transpositions), std::move(m_systemObjectStaves), m_linkedTab };
     }
 
 private:
@@ -788,10 +799,30 @@ private:
             }
             //! NOTE A simple tablature shows the frets alone, a common one also the rhythm (with stems)
             m_tabStaves[m_staff] = takeWordIfOneOf({ "common" }).has_value();
+        } else if (text == "\\linkedTab") {
+            if (m_music.size() > 1 || !measure().isEmpty()) {
+                fail("\\linkedTab is written at the beginning", token.position);
+            }
+            if (m_instruments) {
+                fail("\\linkedTab and \\instruments are not written together", token.position);
+            }
+            m_staves = 2;
+            m_linkedTab = true;
+            m_tabStaves[1] = takeWordIfOneOf({ "common" }).has_value();
         } else if (text == "\\lines") {
             readLines(token);
         } else if (text == "\\name") {
             readName(token);
+        } else if (text == "\\transpose") {
+            readTranspose(token);
+        } else if (text == "\\systemObjects") {
+            readSystemObjects(token);
+        } else if (text == "\\vbox") {
+            readVbox(token);
+        } else if (text == "\\vboxStyled") {
+            readVboxStyled(token);
+        } else if (text == "\\styledText") {
+            readStyledText(token);
         } else if (text == "\\tieSolid" || text == "\\tieDotted" || text == "\\tieDashed"
                    || text == "\\tieWideDashed") {
             m_tieStyle = lineStyleOf(text.mid(4));
@@ -1333,14 +1364,14 @@ private:
 
     void readStaves(const Token& command)
     {
-        const Token number = takeToken("a number of staves (1 or 2)", command);
+        const Token number = takeToken("a number of staves (1 to 4)", command);
         if (m_instruments) {
             fail("\\staves and \\instruments are not written together", command.position);
         }
 
         m_staves = readNumber(number.text, number.position);
-        if (m_staves < 1 || m_staves > 2) {
-            fail("one or two staves", number.position);
+        if (m_staves < 1 || m_staves > 4) {
+            fail("1 to 4 staves", number.position);
         }
 
         if (m_music.size() > 1 || !measure().isEmpty()) {
@@ -1460,24 +1491,85 @@ private:
         m_lastEndRepeat.reset();
     }
 
-    //! `\\instruments 2`: two instruments of one staff each, where `\\staves 2` is one instrument on two staves
+    //! `\\instruments N`: N instruments of one staff each (2 to 4), where `\\staves N` is one instrument on N staves
     void readInstruments(const Token& command)
     {
-        const Token number = takeToken("a number of instruments (2)", command);
+        const Token number = takeToken("a number of instruments (2 to 4)", command);
         if (m_staves > 1) {
             fail("\\staves and \\instruments are not written together", command.position);
         }
 
-        if (readNumber(number.text, number.position) != 2) {
-            fail("two instruments", number.position);
+        const int count = readNumber(number.text, number.position);
+        if (count < 2 || count > 4) {
+            fail("2 to 4 instruments", number.position);
         }
 
         if (m_music.size() > 1 || !measure().isEmpty()) {
             fail("\\instruments is written at the beginning", command.position);
         }
 
-        m_staves = 2;
+        m_staves = count;
         m_instruments = true;
+    }
+
+    //! `\\transpose diatonic chromatic`: instrument transposition (e.g. `-1 -2` for Bb clarinet), at the beginning
+    void readTranspose(const Token& command)
+    {
+        if (m_music.size() > 1 || !measure().isEmpty()) {
+            fail("\\transpose is written at the beginning", command.position);
+        }
+        const Token dia = takeToken("diatonic transposition", command);
+        const Token chr = takeToken("chromatic transposition", command);
+        m_transpositions[m_staff] = { readNumber(dia.text, dia.position), readNumber(chr.text, chr.position) };
+    }
+
+    //! `\\systemObjects staff`: marks a staff (> 1) as showing system markings (written at the beginning)
+    void readSystemObjects(const Token& command)
+    {
+        if (m_music.size() > 1 || !measure().isEmpty()) {
+            fail("\\systemObjects is written at the beginning", command.position);
+        }
+        const Token num = takeToken("a staff number (2 to 4)", command);
+        const int staff = readNumber(num.text, num.position);
+        if (staff < 2 || staff > m_staves) {
+            fail(QString("there is no lower staff %1").arg(staff), num.position);
+        }
+        m_systemObjectStaves.insert(staff - 1);
+    }
+
+    //! `\\vbox "text"`: inserts a mid-score text frame after the preceding measure
+    void readVbox(const Token& command)
+    {
+        const QString text = quoted(takeToken("the frame text in quotes", command));
+        if (measure().isEmpty()) {
+            if (m_music.size() < 2) {
+                fail("there is no measure before \\vbox", command.position);
+            }
+            m_music[m_music.size() - 2].vboxAfter = text;
+        } else {
+            measure().vboxAfter = text;
+            endMeasure(command);
+        }
+    }
+
+    //! `\\vboxStyled style "text"`: top frame text with a specific XML style name (e.g. `subtitle`, `composer`)
+    void readVboxStyled(const Token& command)
+    {
+        if (m_music.size() > 1 || !measure().isEmpty()) {
+            fail("\\vboxStyled is written at the beginning", command.position);
+        }
+        const Token style = takeToken("the text style name", command);
+        m_titleStyle = style.text;
+        m_title = quoted(takeToken("the text in quotes", command));
+    }
+
+    //! `\\styledText style "text"`: attaches a StaffText with an explicit XML text style name to the preceding note
+    void readStyledText(const Token& command)
+    {
+        Event& event = lastEvent(command);
+        const Token style = takeToken("the text style name", command);
+        const QString content = quoted(takeToken("the text in quotes", command));
+        event.styledTexts.emplace_back(style.text, content);
     }
 
     //! `\\title "text"`: the title of the score, in a frame above the music (written at the beginning)
@@ -1563,8 +1655,7 @@ private:
         return word.mid(1, word.size() - 2);
     }
 
-    //! `\\group bracket|square|line|brace|none`: the kind of the bracket which the two staves
-    //! of `\\staves 2` get (a grand staff has a brace; written at the beginning too)
+    //! `\\group bracket|square|line|brace|none [startStaff span]`: the kind (and optional staff range) of the bracket
     void readGroup(const Token& command)
     {
         const Token kind = takeToken("bracket, square, line, brace or none", command);
@@ -1582,6 +1673,18 @@ private:
 
         if (m_music.size() > 1 || !measure().isEmpty()) {
             fail("\\group is written at the beginning", command.position);
+        }
+
+        if (m_next < m_tokens.size() && m_tokens.at(m_next).text.at(0).isDigit()) {
+            const Token startTok = takeToken();
+            const Token spanTok = takeToken("the bracket span", startTok);
+            const int start = readNumber(startTok.text, startTok.position);
+            const int span = readNumber(spanTok.text, spanTok.position);
+            if (start < 1 || span < 1 || start - 1 + span > m_staves) {
+                fail("bracket staff range is out of bounds", startTok.position);
+            }
+            m_bracketStart = start - 1;
+            m_bracketSpan = span;
         }
     }
 
@@ -2032,7 +2135,10 @@ private:
 
     int m_staves = 1;
     bool m_instruments = false;
-    std::optional<int> m_bracket;   // as given by `\\group`
+    bool m_linkedTab = false;
+    std::optional<int> m_bracket;
+    int m_bracketStart = 0;
+    int m_bracketSpan = 0;   // as given by `\\group`
     std::optional<size_t> m_lastEndRepeat;  // the measure whose repeat the last `\\bar` ended, for `\\playCount`
     int m_staff = 0;
     int m_crossStaff = 0;
@@ -2046,7 +2152,10 @@ private:
     QString m_longName;
     QString m_shortName;
     QString m_title;
+    QString m_titleStyle;
     std::map<int, QString> m_instrumentIds;
+    std::map<int, std::pair<int, int> > m_transpositions;
+    std::set<int> m_systemObjectStaves;
     bool m_ambitus = false;
     bool m_inGraceGroup = false;
     bool m_graceGroupFirst = false;
@@ -2486,9 +2595,48 @@ private:
             m_xml.writeCharacters(m_piece.title);
             m_xml.writeEndElement();
         }
+        m_xml.writeStartElement("metaTag");
+        m_xml.writeAttribute("name", "copyright");
+        m_xml.writeCharacters(QStringLiteral("\u00A9 2026"));
+        m_xml.writeEndElement();
+        if (!m_piece.systemObjectStaves.empty()) {
+            m_xml.writeStartElement("SystemObjects");
+            for (int staff : m_piece.systemObjectStaves) {
+                m_xml.writeEmptyElement("Instance");
+                m_xml.writeAttribute("staffId", QString::number(staff + 1));
+            }
+            m_xml.writeEndElement();
+        }
     }
 
-    //! The instrument on all the staves, or (`\\instruments 2`) an instrument on each staff
+    static QString clefTypeXml(const QString& name)
+    {
+        static const std::map<QString, QString> CLEF_TYPES {
+            { "treble", "G" }, { "bass", "F" }, { "alto", "C3" }, { "tenor", "C4" }
+        };
+        return CLEF_TYPES.at(name);
+    }
+
+    //! If the very first event on `staff` in measure 0 begins with `\clef`, return its XML clef type so it becomes
+    //! the staff's `<defaultClef>` rather than a mid-measure clef change after a redundant treble clef
+    QString initialClefOf(int staff) const
+    {
+        if (m_piece.measures.empty() || m_piece.measures.front().voices.empty()) {
+            return QString();
+        }
+        for (const Event& event : m_piece.measures.front().voices.front()) {
+            if (event.staff != staff) {
+                continue;
+            }
+            if (event.place.position.isZero() && event.clef) {
+                return clefTypeXml(*event.clef);
+            }
+            break;
+        }
+        return QString();
+    }
+
+    //! The instrument on all the staves, or (`\\instruments N`) an instrument on each staff
     void writeParts()
     {
         if (!m_piece.instruments) {
@@ -2509,16 +2657,41 @@ private:
         for (int staff = firstStaff; staff < firstStaff + staves; ++staff) {
             m_xml.writeStartElement("Staff");
             m_xml.writeAttribute("id", QString::number(staff + 1));
+            if (m_piece.linkedTab) {
+                if (staff == 0) {
+                    text("eid", "C_C");
+                } else if (staff == 1) {
+                    text("eid", "D_D");
+                    text("linkedTo", "C_C");
+                }
+            }
             m_xml.writeStartElement("StaffType");
             if (m_piece.tabStaves.count(staff)) {
+                const bool isCommon = m_piece.tabStaves.at(staff);
                 m_xml.writeAttribute("group", "tablature");
-                text("name", m_piece.tabStaves.at(staff) ? "tab6StrCommon" : "tab6StrSimple");
+                text("name", isCommon ? "tab6StrCommon" : "tab6StrSimple");
+                number("lines", m_piece.staffLines.count(staff) ? m_piece.staffLines.at(staff) : 6);
+                number("lineDistance", 1.5);
+                number("fretUseTextStyle", 1);
+                if (isCommon) {
+                    number("stemless", 0);
+                    number("timesig", 1);
+                    number("stemsDown", 1);
+                    number("stemsThrough", 0);
+                    number("minimStyle", 1);
+                    number("showRests", 1);
+                } else {
+                    number("stemless", 1);
+                    number("timesig", 0);
+                    number("durations", 0);
+                    number("showRests", 0);
+                }
             } else {
                 m_xml.writeAttribute("group", "pitched");
                 text("name", "stdNormal");
-            }
-            if (m_piece.staffLines.count(staff)) {
-                number("lines", m_piece.staffLines.at(staff));
+                if (m_piece.staffLines.count(staff)) {
+                    number("lines", m_piece.staffLines.at(staff));
+                }
             }
             if (m_piece.smallStaves.count(staff)) {
                 number("small", 1);
@@ -2527,16 +2700,20 @@ private:
             if (staff == 0 && m_piece.staves > 1 && m_piece.spanBarlines) {
                 number("barLineSpan", 1);
             }
-            if (m_piece.staffLines.count(staff) && m_piece.staffLines.at(staff) == 1) {
+            const QString initialClef = initialClefOf(staff);
+            if (!initialClef.isEmpty()) {
+                text("defaultClef", initialClef);
+            } else if (m_piece.staffLines.count(staff) && m_piece.staffLines.at(staff) == 1) {
                 text("defaultClef", "PERC");
             } else if (staff == 1 && !m_piece.instruments && !m_piece.tabStaves.count(staff)) {
                 text("defaultClef", "F");
             }
             //! NOTE: the staves' bracket, as TWrite writes it (twrite.cpp): type, span, col, visible
-            if (staff == 0 && m_piece.staves > 1 && m_piece.bracket >= 0) {
+            if (staff == m_piece.bracketStart && m_piece.staves > 1 && m_piece.bracket >= 0) {
+                const int span = m_piece.bracketSpan > 0 ? m_piece.bracketSpan : m_piece.staves;
                 m_xml.writeEmptyElement("bracket");
                 m_xml.writeAttribute("type", QString::number(m_piece.bracket));
-                m_xml.writeAttribute("span", QString::number(m_piece.staves));
+                m_xml.writeAttribute("span", QString::number(span));
                 m_xml.writeAttribute("col", "0");
                 m_xml.writeAttribute("visible", "1");
             }
@@ -2563,6 +2740,11 @@ private:
             text("shortName", m_piece.shortName);
         }
         text("trackName", trackName);
+        const auto transpose = m_piece.transpositions.find(firstStaff);
+        if (transpose != m_piece.transpositions.end()) {
+            number("transposeDiatonic", transpose->second.first);
+            number("transposeChromatic", transpose->second.second);
+        }
         if (hasTablature) {
             m_xml.writeStartElement("StringData");
             number("frets", GUITAR_FRETS);
@@ -2589,7 +2771,7 @@ private:
         if (staff == 0 && !m_piece.title.isEmpty()) {
             m_xml.writeStartElement("VBox");
             m_xml.writeStartElement("Text");
-            text("style", "title");
+            text("style", m_piece.titleStyle.isEmpty() ? QStringLiteral("title") : m_piece.titleStyle);
             text("text", m_piece.title);
             m_xml.writeEndElement();
             m_xml.writeEndElement();
@@ -2597,6 +2779,14 @@ private:
 
         for (size_t i = 0; i < m_piece.measures.size(); ++i) {
             writeMeasure(i, staff);
+            if (staff == 0 && !m_piece.measures[i].vboxAfter.isEmpty()) {
+                m_xml.writeStartElement("VBox");
+                m_xml.writeStartElement("Text");
+                text("style", "title");
+                text("text", m_piece.measures[i].vboxAfter);
+                m_xml.writeEndElement();
+                m_xml.writeEndElement();
+            }
         }
 
         m_xml.writeEndElement();
@@ -2639,11 +2829,21 @@ private:
         }
 
         //! NOTE The voices which have events on the staff are its voices, one after the other; the barline ends the
-        //! first of them
+        //! first of them. For `\\linkedTab`, staff 2 mirrors staff 1's voices when nothing is written explicitly on it
         bool hasVoice = false;
+        int sourceStaff = staff;
+        if (m_piece.linkedTab && staff == 1) {
+            bool hasOwn = false;
+            for (const Voice& v : measure.voices) {
+                hasOwn = hasOwn || isOnStaff(v, staff);
+            }
+            if (!hasOwn) {
+                sourceStaff = 0;
+            }
+        }
         for (size_t v = 0; v < measure.voices.size(); ++v) {
-            if (isOnStaff(measure.voices[v], staff)) {
-                writeVoice(index, v, staff, !hasVoice);
+            if (isOnStaff(measure.voices[v], sourceStaff)) {
+                writeVoice(index, v, staff, !hasVoice, sourceStaff);
                 hasVoice = true;
             }
         }
@@ -2772,12 +2972,13 @@ private:
         m_xml.writeEndElement();
     }
 
-    void writeVoice(size_t index, size_t voiceIndex, int staff, bool withBarline)
+    void writeVoice(size_t index, size_t voiceIndex, int staff, bool withBarline, int sourceStaff = -1)
     {
+        const int eventStaff = sourceStaff >= 0 ? sourceStaff : staff;
         const Measure& measure = m_piece.measures[index];
         std::vector<const Event*> events;
         for (const Event& event : measure.voices[voiceIndex]) {
-            if (event.staff == staff) {
+            if (event.staff == eventStaff) {
                 events.push_back(&event);
             }
         }
@@ -2792,7 +2993,9 @@ private:
         for (size_t i = 0; i < events.size(); ++i) {
             writeGapRests(events[i]->place.position - cursor);
 
-            writeEvent(*events[i]);
+            const bool skipInitialClef = (index == 0 && voiceIndex == 0 && i == 0
+                                          && events[i]->place.position.isZero() && events[i]->clef.has_value());
+            writeEvent(*events[i], skipInitialClef);
             cursor = events[i]->place.position + events[i]->length();
         }
 
@@ -2885,9 +3088,9 @@ private:
         }
     }
 
-    void writeEvent(const Event& event)
+    void writeEvent(const Event& event, bool skipInitialClef = false)
     {
-        writePrefix(event);
+        writePrefix(event, skipInitialClef);
 
         if (!event.dynamic.isEmpty()) {
             m_xml.writeStartElement("Dynamic");
@@ -2924,6 +3127,13 @@ private:
 
         for (const auto& [element, text] : event.texts) {
             writeTextElement(element, text);
+        }
+
+        for (const auto& [styleName, content] : event.styledTexts) {
+            m_xml.writeStartElement("StaffText");
+            text("style", styleName);
+            text("text", content);
+            m_xml.writeEndElement();
         }
 
         if (event.harpPedals) {
@@ -3158,16 +3368,12 @@ private:
         m_xml.writeEndElement();
     }
 
-    void writePrefix(const Event& event)
+    void writePrefix(const Event& event, bool skipClef = false)
     {
-        static const std::map<QString, QString> CLEF_TYPES {
-            { "treble", "G" }, { "bass", "F" }, { "alto", "C3" }, { "tenor", "C4" }
-        };
-
-        if (event.clef) {
+        if (event.clef && !skipClef) {
             m_xml.writeStartElement("Clef");
-            text("concertClefType", CLEF_TYPES.at(*event.clef));
-            text("transposingClefType", CLEF_TYPES.at(*event.clef));
+            text("concertClefType", clefTypeXml(*event.clef));
+            text("transposingClefType", clefTypeXml(*event.clef));
             m_xml.writeEndElement();
         }
 
@@ -3521,7 +3727,8 @@ private:
         }
 
         m_xml.writeStartElement("Accidental");
-        text("role", "user");
+        //! NOTE AccidentalRole::USER == 1 (TConv::fromXml parses an integer, not "user")
+        number("role", 1);
         if (pitch.accidental == Pitch::Accidental::Parenthesised) {
             number("bracket", 1);
         } else if (pitch.accidental == Pitch::Accidental::Braced) {

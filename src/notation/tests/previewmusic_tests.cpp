@@ -481,7 +481,7 @@ TEST_F(Notation_PreviewMusicTests, mistakesAreReportedWhereTheyAre)
         { "r4_\"la\"", "(at character 1)" },
         { "c'4 \\time 3", "(at character 11)" },
         { "<< { c'2 } \\\\ { d'4 } >>", "(at character 1)" },
-        { "\\staves 3 c'4", "(at character 9)" },
+        { "\\staves 5 c'4", "(at character 9)" },
         { "\\crossStaff down c'4", "(at character 1)" },
         { "c'4 \\staff 2", "(at character 12)" },
         { "\\tremolo 16 { c'2 }", "(at character 13)" },
@@ -797,7 +797,7 @@ TEST_F(Notation_PreviewMusicTests, twoInstruments)
     EXPECT_EQ(score()->staff(0)->brackets().front()->bracketSpan(), 2u);
 
     EXPECT_FALSE(errorOf("\\staves 2 \\instruments 2 c''1").empty());
-    EXPECT_FALSE(errorOf("\\instruments 3 c''1").empty());
+    EXPECT_FALSE(errorOf("\\instruments 5 c''1").empty());
     EXPECT_FALSE(errorOf("c''1 | \\instruments 2 c''1").empty());
 }
 
@@ -1720,4 +1720,90 @@ TEST_F(Notation_PreviewMusicTests, partialTiesOnNotes)
     EXPECT_FALSE(outgoing->incomingPartialTie());
 
     EXPECT_FALSE(errorOf("\\partialTie c''2").empty());
+}
+
+/**
+ * @TEST_CASE forcedNaturalTabPresetsAndInitialClef
+ * @details `!` emits numeric AccidentalRole::USER so forced naturals survive updateAccidentals;
+ *          `\tab` and `\tab common` write real 6-string StaffType presets with distinct stemless/common settings;
+ *          a leading `\clef bass` sets defaultClef without emitting a second mid-measure clef
+ */
+TEST_F(Notation_PreviewMusicTests, forcedNaturalTabPresetsAndInitialClef)
+{
+    // Forced natural on a natural note in C major survives updateAccidentals
+    ASSERT_TRUE(load("<e'! c''!>4"));
+    const std::vector<Chord*> natChords = chords();
+    ASSERT_EQ(natChords.size(), 1u);
+    for (const Note* note : natChords.front()->notes()) {
+        ASSERT_TRUE(note->accidental());
+        EXPECT_EQ(note->accidental()->accidentalType(), AccidentalType::NATURAL);
+        EXPECT_EQ(note->accidental()->role(), AccidentalRole::USER);
+    }
+
+    // Simple vs Common tab have 6 lines, fretUseTextStyle, and distinct stemless flags
+    ASSERT_TRUE(load("\\tab e'4"));
+    const StaffType* simpleTab = score()->staff(0)->staffType(Fraction());
+    EXPECT_EQ(simpleTab->lines(), 6);
+    EXPECT_TRUE(simpleTab->fretUseTextStyle());
+    EXPECT_TRUE(simpleTab->stemless());
+
+    ASSERT_TRUE(load("\\tab common e'4"));
+    const StaffType* commonTab = score()->staff(0)->staffType(Fraction());
+    EXPECT_EQ(commonTab->lines(), 6);
+    EXPECT_TRUE(commonTab->fretUseTextStyle());
+    EXPECT_FALSE(commonTab->stemless());
+
+    // Initial \clef bass sets defaultClef and emits no redundant mid-measure Clef segment
+    ASSERT_TRUE(load("\\clef bass c4 d4"));
+    EXPECT_EQ(score()->staff(0)->defaultClefType().concertClef, ClefType::F);
+    int midClefCount = 0;
+    for (const Segment* s = score()->firstMeasure()->first(); s; s = s->next()) {
+        if (s->isClefType() && s->element(0)) {
+            ++midClefCount;
+        }
+    }
+    EXPECT_EQ(midClefCount, 0);
+}
+
+/**
+ * @TEST_CASE transposeGroupRangeSystemObjectsVboxLinkedTabAndStyledText
+ * @details Extended PreviewMusic directives produce valid scores with transposition, partial-group brackets,
+ *          system-object staves, mid-score VBox, linked standard+tablature staves, and styled text elements
+ */
+TEST_F(Notation_PreviewMusicTests, transposeGroupRangeSystemObjectsVboxLinkedTabAndStyledText)
+{
+    ASSERT_TRUE(load("\\transpose -1 -2 \\key 2 c''4 d''4"));
+    EXPECT_EQ(score()->staff(0)->part()->instrument()->transpose().diatonic, -1);
+    EXPECT_EQ(score()->staff(0)->part()->instrument()->transpose().chromatic, -2);
+
+    ASSERT_TRUE(load("\\instruments 3 \\group bracket 2 2 c''1"));
+    ASSERT_EQ(score()->nstaves(), 3u);
+    EXPECT_TRUE(score()->staff(0)->brackets().empty());
+    ASSERT_EQ(score()->staff(1)->brackets().size(), 1u);
+    EXPECT_EQ(score()->staff(1)->brackets().front()->bracketType(), BracketType::NORMAL);
+    EXPECT_EQ(score()->staff(1)->brackets().front()->bracketSpan(), 2u);
+
+    ASSERT_TRUE(load("\\instruments 2 \\systemObjects 2 c''4 \\mark \"A\" c''4"));
+    EXPECT_EQ(score()->systemObjectStaves().size(), 1u);
+    EXPECT_EQ(score()->systemObjectStaves().front(), score()->staff(1));
+
+    ASSERT_TRUE(load("c''1 \\break \\vbox \"II\" c''1"));
+    int vboxes = 0;
+    for (const MeasureBase* mb = score()->first(); mb; mb = mb->next()) {
+        if (mb->isVBox()) {
+            ++vboxes;
+        }
+    }
+    EXPECT_EQ(vboxes, 1);
+
+    ASSERT_TRUE(load("\\linkedTab <c' e' g'>4 \\arpeggio r2."));
+    ASSERT_EQ(score()->nstaves(), 2u);
+    EXPECT_TRUE(score()->staff(0)->isPitchedStaff(Fraction()));
+    EXPECT_TRUE(score()->staff(1)->isTabStaff(Fraction()));
+    EXPECT_EQ(score()->staff(0)->staffList().size(), 2u);
+
+    ASSERT_TRUE(load("c''4 \\styledText user_1 \"Sample\" e''4"));
+    const EngravingItem* st = chords().front()->segment()->findAnnotation(ElementType::STAFF_TEXT, 0, 0);
+    ASSERT_TRUE(st);
+    EXPECT_EQ(toTextBase(st)->textStyleType(), TextStyleType::USER1);
 }

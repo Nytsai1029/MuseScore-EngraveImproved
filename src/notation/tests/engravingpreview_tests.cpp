@@ -779,7 +779,6 @@ const std::set<QString>& optionsWhoseMusicCannotShowItYet()
         "accidentalColumnAlignThreshold",
         "accidentalDisplacementSplitThreshold",
         "accidentalLargeGroupLimit",
-        "accidentalNaturalKerningOfFourth",
         "accidentalNaturalSixthsShareColumn",
         "accidentalOffsetOctaveAlignMaxDistance",
         "accidentalSharpVerticalClearance",
@@ -893,6 +892,7 @@ const std::map<QString, const char*>& optionsWhichMusicCannotFitThePane()
         { "dividerRightSym",                "two systems of a grand staff after a \\break" },
         { "dividerRightX",                  "two systems of a grand staff after a \\break" },
         { "dividerRightY",                  "two systems of a grand staff after a \\break" },
+        { "hideTabClefAfterFirst",          "two systems of a six-line tablature staff after a \\break" },
         { "timeSigVSMarginCentered",        "two systems after a \\break, each with a time signature above" },
         { "timeSigVSMarginNonCentered",     "two systems after a \\break, each with a time signature above" },
     };
