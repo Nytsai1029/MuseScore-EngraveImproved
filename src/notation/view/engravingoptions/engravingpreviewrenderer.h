@@ -80,6 +80,8 @@ public:
         std::vector<muse::RectF> changed;
         //! the boxes, in the same frame, where the changed or added items land in the probed layout
         std::vector<muse::RectF> afterChanged;
+        //! the boxes, in the layout as it is, of items that disappear completely in the probed layout
+        std::vector<muse::RectF> removed;
         //! how far the probed picture's origin shifts relative to the layout as it is, in staff spaces
         muse::PointF probeFrameShift;
         bool hasHandle = false;
@@ -135,6 +137,7 @@ public:
         std::vector<std::pair<Item, Item> > pairs;
         std::vector<muse::RectF> boxes;
         std::vector<muse::RectF> afterBoxes;
+        std::vector<muse::RectF> removedBoxes;
     };
 
     //! NOTE Which items are marked as changed between two layouts of the same music: an item which is only
@@ -148,10 +151,11 @@ public:
     static PropertyValue valueOf(const engraving::MStyle& style, const std::vector<Override>& overrides, StyleId id);
 
     //! NOTE What a value is changed to, to see what it does: a visible step in the direction which has room
-    //! (below `maximum`) — of a scale, in both dimensions —, or the other value of a switch. Nothing for a value
-    //! which a handle cannot take
+    //! (within `[minimum, maximum]`) — of a scale, in both dimensions; of a point with `axis` ("x"/"y"), along
+    //! that axis only —, or the other value of a switch. Nothing for a value which a handle cannot take
     static std::optional<PropertyValue> probeOf(const engraving::MStyle& style, const std::vector<Override>& overrides,
-                                                StyleId id, double maximum = 1e9);
+                                                StyleId id, double maximum = 1e9, double minimum = -1e9,
+                                                double step = 0.0, const QString& axis = QString());
 
     //! NOTE The score, for what the items do not tell
     const engraving::MasterScore* score() const;

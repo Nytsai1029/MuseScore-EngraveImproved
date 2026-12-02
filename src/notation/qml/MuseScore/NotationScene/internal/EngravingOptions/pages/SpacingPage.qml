@@ -171,7 +171,8 @@ EoPage {
 
         EoNumber {
             sid: "spacingRatioSparseThreshold"
-            music: "c''1 | c''2 c''2"
+            music: "c''2 c''4 c''8 c''8"
+            systemWidth: 24
             musicStyle: ({ useAdaptiveSpacingRatio: true })
             title: qsTrc("notation/engravingoptions", "Note density of a sparse line")
             hint: qsTrc("notation/engravingoptions",

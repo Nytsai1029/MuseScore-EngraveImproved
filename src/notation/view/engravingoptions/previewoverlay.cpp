@@ -33,8 +33,10 @@ using namespace mu::notation;
 static constexpr double WASH_OPACITY = 0.26;
 static constexpr double WASH_GROWTH = 0.20;
 static constexpr double WASH_MIN_SIZE = 0.85;
+static constexpr double WASH_MIN_PIXELS = 12.0;
 static constexpr double WASH_RADIUS = 3.0;
 static constexpr double GHOST_OPACITY = 0.52;
+static constexpr double REMOVED_GHOST_OPACITY = 0.50;
 static constexpr double GHOST_CLIP_PAD = 0.25;
 static constexpr int GHOST_ALPHA_THRESHOLD = 16;
 static constexpr double HANDLE_RADIUS = 4.5;
@@ -46,7 +48,7 @@ static constexpr double CONTROL_POINT_SIZE = 4.0;
 QRectF PreviewOverlay::washRectFor(const QRectF& itemRect, double pixelsPerStaffSpace)
 {
     const double growth = WASH_GROWTH * pixelsPerStaffSpace;
-    const double minSize = WASH_MIN_SIZE * pixelsPerStaffSpace;
+    const double minSize = std::max(WASH_MIN_PIXELS, WASH_MIN_SIZE * pixelsPerStaffSpace);
     QRectF rect = itemRect.adjusted(-growth, -growth, growth, growth);
     if (rect.width() < minSize) {
         const double pad = (minSize - rect.width()) * 0.5;
@@ -131,6 +133,94 @@ PreviewOverlay::Ghost PreviewOverlay::probedGhost(const QImage& before, const QI
                 const int r = (accentR * alpha + 127) / 255;
                 const int g = (accentG * alpha + 127) / 255;
                 const int b = (accentB * alpha + 127) / 255;
+                rowG[px - unionRect.left()] = qRgba(r, g, b, alpha);
+                anyPixel = true;
+            }
+        }
+    }
+
+    if (!anyPixel) {
+        return result;
+    }
+
+    result.image = std::move(ghost);
+    result.offset = QPointF(unionRect.left() / dpr, unionRect.top() / dpr);
+    return result;
+}
+
+PreviewOverlay::Ghost PreviewOverlay::removedGhost(const QImage& before, const QImage& after,
+                                                   const QPointF& probeFrameShiftLogical,
+                                                   const std::vector<QRectF>& beforeRegionsLogical,
+                                                   double pixelsPerStaffSpace, const QColor& tint)
+{
+    Ghost result;
+    if (before.isNull() || after.isNull() || beforeRegionsLogical.empty() || pixelsPerStaffSpace <= 0.0) {
+        return result;
+    }
+
+    const QImage beforeImg = before.format() == QImage::Format_ARGB32_Premultiplied
+                             ? before : before.convertToFormat(QImage::Format_ARGB32_Premultiplied);
+    const QImage afterImg = after.format() == QImage::Format_ARGB32_Premultiplied
+                            ? after : after.convertToFormat(QImage::Format_ARGB32_Premultiplied);
+
+    const double dpr = beforeImg.devicePixelRatio() > 0.0 ? beforeImg.devicePixelRatio() : 1.0;
+    const int shiftX = static_cast<int>(std::lround(probeFrameShiftLogical.x() * dpr));
+    const int shiftY = static_cast<int>(std::lround(probeFrameShiftLogical.y() * dpr));
+    const QRect beforeBounds(0, 0, beforeImg.width(), beforeImg.height());
+
+    const double pad = GHOST_CLIP_PAD * pixelsPerStaffSpace;
+    std::vector<QRect> clips;
+    clips.reserve(beforeRegionsLogical.size());
+    QRect unionRect;
+
+    for (const QRectF& region : beforeRegionsLogical) {
+        const QRectF padded = region.adjusted(-pad, -pad, pad, pad);
+        const int x0 = static_cast<int>(std::floor(padded.left() * dpr));
+        const int y0 = static_cast<int>(std::floor(padded.top() * dpr));
+        const int x1 = static_cast<int>(std::ceil(padded.right() * dpr));
+        const int y1 = static_cast<int>(std::ceil(padded.bottom() * dpr));
+        const QRect clip = QRect(QPoint(x0, y0), QPoint(x1 - 1, y1 - 1)).intersected(beforeBounds);
+        if (!clip.isEmpty()) {
+            clips.push_back(clip);
+            unionRect = unionRect.isEmpty() ? clip : unionRect.united(clip);
+        }
+    }
+
+    if (unionRect.isEmpty()) {
+        return result;
+    }
+
+    QImage ghost(unionRect.size(), QImage::Format_ARGB32_Premultiplied);
+    ghost.setDevicePixelRatio(dpr);
+    ghost.fill(Qt::transparent);
+
+    const int tintR = tint.red();
+    const int tintG = tint.green();
+    const int tintB = tint.blue();
+    bool anyPixel = false;
+
+    for (const QRect& clip : clips) {
+        for (int py = clip.top(); py <= clip.bottom(); ++py) {
+            const int gy = py - unionRect.top();
+            const int ay = py - shiftY;
+            const bool inAfterY = ay >= 0 && ay < afterImg.height();
+            QRgb* rowG = reinterpret_cast<QRgb*>(ghost.scanLine(gy));
+            const QRgb* rowB = reinterpret_cast<const QRgb*>(beforeImg.constScanLine(py));
+            const QRgb* rowA = inAfterY ? reinterpret_cast<const QRgb*>(afterImg.constScanLine(ay)) : nullptr;
+
+            for (int px = clip.left(); px <= clip.right(); ++px) {
+                const int aB = qAlpha(rowB[px]);
+                const int ax = px - shiftX;
+                const int aA = (rowA && ax >= 0 && ax < afterImg.width()) ? qAlpha(rowA[ax]) : 0;
+                const int removed = aB - aA;
+                if (removed <= GHOST_ALPHA_THRESHOLD) {
+                    continue;
+                }
+
+                const int alpha = std::clamp(static_cast<int>(std::lround(removed * REMOVED_GHOST_OPACITY)), 0, 255);
+                const int r = (tintR * alpha + 127) / 255;
+                const int g = (tintG * alpha + 127) / 255;
+                const int b = (tintB * alpha + 127) / 255;
                 rowG[px - unionRect.left()] = qRgba(r, g, b, alpha);
                 anyPixel = true;
             }

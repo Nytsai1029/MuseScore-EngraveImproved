@@ -39,6 +39,7 @@ EoPage {
 
         EoNumber {
             sid: "voltaPosAbove"
+            musicStyle: ({ voltaMinDistance: 0.5 })
             title: qsTrc("notation/editstyle/voltas", "Vertical position:")
             hint: qsTrc("notation/engravingoptions",
                         "Height of the volta line above the top staff line (negative numbers are above the staff); " +

@@ -1070,7 +1070,8 @@ TEST_F(Notation_EngravingPreviewTests, previewShowsWhatTheOptionDoes)
                 const std::optional<PropertyValue> probe
                     = choiceProbe ? choiceProbe
                       : option.type == "EoText" ? std::optional<PropertyValue>(textProbeOf(style, overrides, id))
-                      : EngravingPreviewRenderer::probeOf(style, overrides, id, dragMaximumOf(option));
+                      : EngravingPreviewRenderer::probeOf(style, overrides, id, dragMaximumOf(option),
+                                                          dragMinimumOf(option), dragStepOf(option), axisOf(option));
                 if (!probe) {
                     continue;
                 }
@@ -1500,4 +1501,68 @@ TEST_F(Notation_EngravingPreviewTests, pictureOriginShiftKeepsUnmovedItemsAnchor
     // Applying the origin delta brings the unmoved staff back to the exact pre-drag Y position
     const double anchoredStaffTop = (originAfter.y() - originBefore.y()) + staffTopAfter;
     EXPECT_NEAR(anchoredStaffTop, staffTopBefore, 0.01);
+}
+
+/**
+ * @TEST_CASE probeOfRespectsMinimumStepAndAxis
+ * @details probeOf never leaves [minimum, maximum], scales large-step spatium probes, and probes only the given
+ *          axis of a P_TYPE::POINT so single-axis controls get a 1D vertical/horizontal drag handle
+ */
+TEST_F(Notation_EngravingPreviewTests, probeOfRespectsMinimumStepAndAxis)
+{
+    const MStyle style = baseStyle();
+
+    // Tight-range REAL value (tremoloBarHeightScale default 0.02, range [0.005, 0.1]) stays strictly positive
+    const std::optional<PropertyValue> tremProbe
+        = EngravingPreviewRenderer::probeOf(style, {}, Sid::tremoloBarHeightScale, 0.1, 0.005, 0.005);
+    ASSERT_TRUE(tremProbe.has_value());
+    EXPECT_GE(tremProbe->toReal(), 0.005);
+    EXPECT_LE(tremProbe->toReal(), 0.1);
+    EXPECT_GT(tremProbe->toReal(), 0.02);
+
+    // Single-axis POINT probe moves only Y and creates a vertical handle
+    const std::optional<PropertyValue> lyricsProbe
+        = EngravingPreviewRenderer::probeOf(style, {}, Sid::lyricsPosBelow, 100.0, 0.0, 0.05, "y");
+    ASSERT_TRUE(lyricsProbe.has_value());
+    const muse::PointF beforePt = style.styleV(Sid::lyricsPosBelow).value<muse::PointF>();
+    const muse::PointF afterPt = lyricsProbe->value<muse::PointF>();
+    EXPECT_DOUBLE_EQ(afterPt.x(), beforePt.x());
+    EXPECT_NE(afterPt.y(), beforePt.y());
+
+    auto lyricsRenderer = laidOut("c''4_\"Glo-\" d''4_\"ri-\" e''2_\"a\"", style);
+    ASSERT_TRUE(lyricsRenderer);
+    const EngravingPreviewRenderer::Effect lyricsEffect
+        = lyricsRenderer->effectOf(style, {}, Sid::lyricsPosBelow, *lyricsProbe);
+    EXPECT_FALSE(lyricsEffect.isEmpty());
+    EXPECT_TRUE(lyricsEffect.hasHandle);
+    EXPECT_DOUBLE_EQ(lyricsEffect.direction.x(), 0.0);
+    EXPECT_DOUBLE_EQ(std::abs(lyricsEffect.direction.y()), 1.0);
+
+    // Large-step SPATIUM value (lyricsDashMaxDistance default 16, step 1) steps proportionally instead of by 0.25
+    const std::optional<PropertyValue> dashProbe
+        = EngravingPreviewRenderer::probeOf(style, {}, Sid::lyricsDashMaxDistance, 99.99, 0.0, 1.0);
+    ASSERT_TRUE(dashProbe.has_value());
+    EXPECT_GE(std::abs(dashProbe->value<Spatium>().val() - 16.0), 3.0);
+}
+
+/**
+ * @TEST_CASE curveControlPointChangeGetsHandle
+ * @details Adjusting tie shoulder width moves Bezier control points horizontally without changing outer bbox edges,
+ *          and still produces a horizontal drag handle anchored on the control point
+ */
+TEST_F(Notation_EngravingPreviewTests, curveControlPointChangeGetsHandle)
+{
+    const MStyle style = baseStyle();
+    const std::vector<EngravingPreviewRenderer::Override> overrides = {
+        { Sid::tieCurveByReferenceSpans, false }
+    };
+    auto renderer = laidOut("c''2~ c''2", style, overrides);
+    ASSERT_TRUE(renderer);
+
+    const double current = style.styleD(Sid::tieShoulderWidth);
+    const EngravingPreviewRenderer::Effect effect
+        = renderer->effectOf(style, overrides, Sid::tieShoulderWidth, PropertyValue(current + 0.2));
+    EXPECT_FALSE(effect.isEmpty());
+    EXPECT_TRUE(effect.hasHandle);
+    EXPECT_DOUBLE_EQ(std::abs(effect.direction.x()), 1.0);
 }

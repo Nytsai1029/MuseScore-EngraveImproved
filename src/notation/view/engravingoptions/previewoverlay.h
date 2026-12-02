@@ -72,6 +72,12 @@ public:
                              const std::vector<QRectF>& afterRegionsLogical, double pixelsPerStaffSpace,
                              const QColor& accent);
 
+    //! NOTE Builds a tinted overlay for pixels present in `before` that disappear or get masked in `after`,
+    //! clipped to `beforeRegionsLogical` (used when toggling off or masking elements leaves no added ink)
+    static Ghost removedGhost(const QImage& before, const QImage& after, const QPointF& probeFrameShiftLogical,
+                              const std::vector<QRectF>& beforeRegionsLogical, double pixelsPerStaffSpace,
+                              const QColor& tint);
+
     //! NOTE The washes, painted behind the music so that it is not smeared
     void paintBelow(QPainter* painter) const;
     //! NOTE The control polygons and the handle, painted over the music

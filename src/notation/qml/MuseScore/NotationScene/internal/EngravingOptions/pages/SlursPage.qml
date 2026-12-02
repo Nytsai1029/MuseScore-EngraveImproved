@@ -506,7 +506,8 @@ EoPage {
 
         EoNumber {
             sid: "slurArcClearanceLengthRatio"
-            music: "c''4( d'' e'' f'' | g''' f'' e'' d'')"
+            music: "c''4( d'' a'' d'' c'')"
+            musicStyle: ({ slurArcClearanceMax: 2.0 })
             title: qsTrc("notation/engravingoptions", "Extra clearance in the middle: growth with length")
             hint: qsTrc("notation/engravingoptions",
                         "On top of the clearances above, the middle of a slur keeps an extra distance from the music " +
