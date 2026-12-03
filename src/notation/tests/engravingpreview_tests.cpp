@@ -28,10 +28,16 @@
 #include <string>
 #include <vector>
 
+#include <QCoreApplication>
 #include <QImage>
+#include <QQmlEngine>
+#include <QQuickItem>
+#include <QQuickWindow>
+#include <QScopeGuard>
 #include <QString>
 
 #include "draw/painter.h"
+#include "modularity/ioc.h"
 
 #include "engraving/compat/scoreaccess.h"
 #include "engraving/dom/masterscore.h"
@@ -40,8 +46,12 @@
 #include "engraving/style/textstyle.h"
 #include "engraving/types/types.h"
 
+#include "notation/view/engravingoptions/engravingpreview.h"
 #include "notation/view/engravingoptions/engravingpreviewrenderer.h"
 
+#include "mocks/globalcontextmock.h"
+#include "mocks/notationelementsmock.h"
+#include "mocks/notationmock.h"
 #include "view/styledialog/styleuivalue.h"
 #include "view/styledialog/textstylepagecodes.h"
 
@@ -122,6 +132,81 @@ protected:
 
     bool m_useRead302 = false;
 };
+
+TEST_F(Notation_EngravingPreviewTests, changingTargetDiscardsPreviousEffectBeforeQueuedLayout)
+{
+    using testing::NiceMock;
+    using testing::Return;
+
+    class PreviewItem : public EngravingPreview
+    {
+    public:
+        using EngravingPreview::EngravingPreview;
+        using EngravingPreview::componentComplete;
+    };
+
+    const std::unique_ptr<MasterScore> score(compat::ScoreAccess::createMasterScoreWithBaseStyle(nullptr));
+    auto elements = std::make_shared<NiceMock<NotationElementsMock> >();
+    EXPECT_CALL(*elements, msScore()).WillRepeatedly(Return(score.get()));
+    auto notation = std::make_shared<NiceMock<NotationMock> >();
+    EXPECT_CALL(*notation, elements()).WillRepeatedly(Return(elements));
+    auto context = std::make_shared<NiceMock<mu::context::GlobalContextMock> >();
+    EXPECT_CALL(*context, currentNotation()).WillRepeatedly(Return(notation));
+
+    muse::modularity::globalIoc()->registerExport<mu::context::IGlobalContext>("utests", context);
+    const auto unregisterContext = qScopeGuard([]() {
+        muse::modularity::globalIoc()->unregister<mu::context::IGlobalContext>("utests");
+    });
+
+    QQmlEngine engine;
+    QQuickWindow window;
+    PreviewItem preview(window.contentItem());
+    QQmlEngine::setContextForObject(&preview, engine.rootContext());
+    preview.setMusic("\\parenthesize c''2 \\parenthesize e''2");
+    preview.setActiveSid("parenthesisNoteHeightToThicknessRatio");
+    preview.setProbeValue(60.0);
+    preview.componentComplete();
+    QCoreApplication::processEvents();
+    ASSERT_TRUE(preview.hasHandle());
+    ASSERT_TRUE(preview.activeProbeValue().isValid());
+    EXPECT_DOUBLE_EQ(preview.activeProbeValue().toDouble(), 60.0);
+
+    int sidChanges = 0;
+    QObject::connect(&preview, &EngravingPreview::activeSidChanged, &preview, [&]() {
+        ++sidChanges;
+        EXPECT_FALSE(preview.activeProbeValue().isValid());
+        EXPECT_FALSE(preview.hasEffect());
+        EXPECT_FALSE(preview.hasHandle());
+    });
+
+    preview.setActiveSid("parenthesisNoteExtension");
+    EXPECT_FALSE(preview.activeProbeValue().isValid());
+    EXPECT_TRUE(preview.isValid());
+    preview.setProbeValue(0.45);
+    QCoreApplication::processEvents();
+    ASSERT_TRUE(preview.hasEffect());
+    ASSERT_TRUE(preview.activeProbeValue().isValid());
+    EXPECT_DOUBLE_EQ(preview.activeProbeValue().toDouble(), 0.45);
+
+    preview.setActiveSid("parenthesisNotePadding");
+    preview.setProbeValue(1.0);
+    QCoreApplication::processEvents();
+    ASSERT_TRUE(preview.hasEffect());
+    ASSERT_TRUE(preview.activeProbeValue().isValid());
+    EXPECT_DOUBLE_EQ(preview.activeProbeValue().toDouble(), 1.0);
+
+    preview.setActiveAxis("x");
+    EXPECT_FALSE(preview.activeProbeValue().isValid());
+    EXPECT_FALSE(preview.hasHandle());
+    QCoreApplication::processEvents();
+    ASSERT_TRUE(preview.activeProbeValue().isValid());
+
+    preview.setActiveSid({});
+    QCoreApplication::processEvents();
+    EXPECT_FALSE(preview.activeProbeValue().isValid());
+    EXPECT_FALSE(preview.hasEffect());
+    EXPECT_EQ(sidChanges, 3);
+}
 
 /**
  * @TEST_CASE musicIsLaidOut

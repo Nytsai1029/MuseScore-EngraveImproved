@@ -174,7 +174,9 @@ Item {
         return ""
     }
 
-    readonly property string probeValueLabel: formatOptionValue(card.activeProbeValue)
+    readonly property string effectiveAxis: Boolean(option) && Boolean(option.axis) ? option.axis : ""
+    readonly property string probeValueLabel: card.activeSid === effectiveSid && card.activeAxis === effectiveAxis
+                                              ? formatOptionValue(card.activeProbeValue) : ""
     readonly property bool canCompareDefault: card.visible && Boolean(root.styleItem) && !root.styleItem.isDefault
     readonly property string defaultValueLabel: canCompareDefault ? formatOptionValue(root.styleItem.defaultValue) : ""
 
@@ -237,7 +239,7 @@ Item {
                 zoom: root.zoom
 
                 activeSid: root.effectiveSid
-                activeAxis: Boolean(root.option) && Boolean(root.option.axis) ? root.option.axis : ""
+                activeAxis: root.effectiveAxis
                 probeValue: EoMusic.probeValueOf(root.option, root.styleItem)
                 isDraggable: (Boolean(root.option) && root.option.enabled && root.option.kind === "number")
                              || root.isCurveField

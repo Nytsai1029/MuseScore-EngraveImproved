@@ -245,9 +245,9 @@ void EngravingPreview::setActiveSid(const QString& sid)
     cancelDrag();
     m_activeSid = sid;
     m_activeStyleId = MStyle::styleIdx(String::fromQString(sid));
+    invalidateActiveEffect();
     emit activeSidChanged();
-
-    invalidateLayout();
+    emit effectChanged();
 }
 
 QString EngravingPreview::activeAxis() const
@@ -263,9 +263,9 @@ void EngravingPreview::setActiveAxis(const QString& axis)
 
     cancelDrag();
     m_activeAxis = axis;
+    invalidateActiveEffect();
     emit activeAxisChanged();
-
-    invalidateLayout();
+    emit effectChanged();
 }
 
 QVariant EngravingPreview::probeValue() const
@@ -578,6 +578,21 @@ void EngravingPreview::invalidateLayout()
     enqueue();
 }
 
+void EngravingPreview::invalidateActiveEffect()
+{
+    // QML can read the previous layout's result before the next queued render.
+    clearEffect();
+    clearComparisonPictures();
+
+    if (m_isHandleHovered) {
+        m_isHandleHovered = false;
+        unsetCursor();
+    }
+
+    invalidateLayout();
+    update();
+}
+
 void EngravingPreview::invalidatePaint()
 {
     m_needsPaint = true;
@@ -624,6 +639,22 @@ void EngravingPreview::layoutMusic(const MStyle& style)
     m_renderer->layout(style, currentOverrides(), m_systemWidth, keptId);
 }
 
+void EngravingPreview::clearEffect()
+{
+    m_effect = {};
+    m_activeProbe.reset();
+    m_changeBox = muse::RectF();
+}
+
+void EngravingPreview::clearComparisonPictures()
+{
+    m_probedImage = QImage();
+    m_defaultImage = QImage();
+    m_defaultFrameShift = muse::PointF();
+    m_probedGhost = {};
+    m_removedGhost = {};
+}
+
 //! NOTE Lays the music out, and finds what `activeSid` does to it. The layout is left as the real values have it
 void EngravingPreview::updateEffect(const MStyle& style)
 {
@@ -649,8 +680,13 @@ void EngravingPreview::updateEffect(const MStyle& style)
                                                   m_dragStep, m_activeAxis);
     }
 
+    if (probe && probe->type() != MStyle::valueType(id)) {
+        LOGE() << "Unexpected preview probe type for " << m_activeSid << ": " << static_cast<int>(probe->type())
+               << ", expected " << static_cast<int>(MStyle::valueType(id));
+        probe.reset();
+    }
+
     if (!probe) {
-        m_activeProbe.reset();
         layoutMusic(style);
         return;
     }
@@ -686,19 +722,12 @@ void EngravingPreview::render()
 
         m_image = QImage();
         if (!dragging) {
-            m_probedImage = QImage();
-            m_defaultImage = QImage();
-            m_defaultFrameShift = muse::PointF();
-            m_probedGhost = {};
-            m_removedGhost = {};
             m_extraBounds = QMarginsF();
             m_contentSize = QSizeF();
             m_naturalSize = QSizeF();
             m_naturalPageSize = QSizeF();
             m_pages.clear();
-            m_effect = {};
-            m_activeProbe.reset();
-            m_changeBox = muse::RectF();
+            clearEffect();
             m_curves.clear();
         }
         m_error.clear();
@@ -782,11 +811,7 @@ void EngravingPreview::paintPicture()
 
     const bool dragging = isDragging();
     if (!dragging) {
-        m_probedImage = QImage();
-        m_defaultImage = QImage();
-        m_defaultFrameShift = muse::PointF();
-        m_probedGhost = {};
-        m_removedGhost = {};
+        clearComparisonPictures();
         m_extraBounds = QMarginsF();
         m_contentSize = QSizeF();
     }

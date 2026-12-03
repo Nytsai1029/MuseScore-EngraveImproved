@@ -245,6 +245,7 @@ private:
 
     //! NOTE Something the picture is made of changed: it is laid out again (and painted again)
     void invalidateLayout();
+    void invalidateActiveEffect();
     //! NOTE Only how the picture is shown changed: it is painted again of the same layout
     void invalidatePaint();
     //! NOTE Has the queued turn of the event loop do what is due
@@ -254,6 +255,8 @@ private:
 
     void layoutMusic(const engraving::MStyle& style);
     std::vector<EngravingPreviewRenderer::Override> currentOverrides() const;
+    void clearEffect();
+    void clearComparisonPictures();
     void updateEffect(const engraving::MStyle& style);
     void paintPicture();
 
