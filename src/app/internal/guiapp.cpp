@@ -321,6 +321,9 @@ void GuiApp::finish()
 #endif
 
     // Engine quit
+#ifdef Q_OS_MAC
+    accessibilityController()->beginShutdown();
+#endif
     ioc()->resolve<muse::ui::IUiEngine>("app")->quit();
 
     // Deinit

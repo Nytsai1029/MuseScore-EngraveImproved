@@ -213,6 +213,32 @@ TEST_F(Accessibility_ControllerTests, SendEventOnFocusChanged)
     testing::Mock::AllowLeak(m_configuration.get());
 }
 
+TEST_F(Accessibility_ControllerTests, ShutdownSuppressesNotificationsButUnregistersItems)
+{
+    AccessibleItem* item = new AccessibleItem();
+    item->setParent(m_controller.get());
+
+    int eventCount = 0;
+    async::Asyncable eventReceiver;
+    m_controller->eventSent().onReceive(&eventReceiver, [&eventCount](QAccessibleEvent*) {
+        ++eventCount;
+    });
+
+    m_controller->reg(item);
+    const int registeredEventCount = eventCount;
+    ASSERT_GT(registeredEventCount, 0);
+    ASSERT_EQ(m_controller->childCount(m_controller.get()), 1);
+
+    m_controller->beginShutdown();
+    m_controller->beginShutdown();
+    m_controller->unreg(item);
+
+    EXPECT_EQ(eventCount, registeredEventCount);
+    EXPECT_EQ(m_controller->childCount(m_controller.get()), 0);
+
+    delete item;
+}
+
 TEST_F(Accessibility_ControllerTests, NotSendEventOnFocusChangedIfAccessibilityIsNotActive)
 {
     //! [GIVEN] Accessibility is enabled

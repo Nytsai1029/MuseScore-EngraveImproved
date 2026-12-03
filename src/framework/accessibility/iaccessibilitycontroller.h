@@ -33,6 +33,8 @@ class IAccessibilityController : MODULE_EXPORT_INTERFACE
 public:
     virtual ~IAccessibilityController() = default;
 
+    virtual void beginShutdown() = 0;
+
     virtual void reg(IAccessible* item) = 0;
     virtual void unreg(IAccessible* item) = 0;
 

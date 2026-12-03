@@ -69,6 +69,7 @@ public:
     void setAccesibilityEnabled(bool enabled);
 
     // IAccessibilityController
+    void beginShutdown() override;
     void reg(IAccessible* item) override;
     void unreg(IAccessible* item) override;
 
@@ -185,6 +186,7 @@ private:
 
     bool m_inited = false;
     bool m_enabled = false;
+    bool m_shuttingDown = false;
 
     bool m_ignorePanelChangingVoice = false;
     bool m_needToVoicePanelInfo = false;
