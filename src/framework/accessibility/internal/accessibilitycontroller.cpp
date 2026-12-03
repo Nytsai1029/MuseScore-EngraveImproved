@@ -68,8 +68,19 @@ AccessibilityController::AccessibilityController(const muse::modularity::Context
 
 AccessibilityController::~AccessibilityController()
 {
-    m_pretendFocusTimer.stop();
+    beginShutdown();
     unreg(this);
+}
+
+void AccessibilityController::beginShutdown()
+{
+    if (m_shuttingDown) {
+        return;
+    }
+
+    m_shuttingDown = true;
+    m_pretendFocusTimer.stop();
+    disconnectAll();
 }
 
 QAccessibleInterface* AccessibilityController::accessibleInterface(QObject*)
@@ -147,7 +158,7 @@ void AccessibilityController::init()
 
 void AccessibilityController::reg(IAccessible* item)
 {
-    if (!m_enabled) {
+    if (m_shuttingDown || !m_enabled) {
         return;
     }
 
@@ -332,6 +343,10 @@ void AccessibilityController::setIgnoreQtAccessibilityEvents(bool ignore)
 
 void AccessibilityController::propertyChanged(IAccessible* item, IAccessible::Property property, const Val& value)
 {
+    if (m_shuttingDown) {
+        return;
+    }
+
     // NOTE: Handling of properties must match accessibleiteminterface.cpp.
     // See AccessibleItemInterface::text(type) among others.
     const Item& it = findItem(item);
@@ -408,7 +423,7 @@ void AccessibilityController::propertyChanged(IAccessible* item, IAccessible::Pr
 
 void AccessibilityController::stateChanged(IAccessible* aitem, State state, bool arg)
 {
-    if (!configuration()->enabled()) {
+    if (m_shuttingDown || !configuration()->enabled()) {
         return;
     }
 
@@ -479,6 +494,10 @@ void AccessibilityController::stateChanged(IAccessible* aitem, State state, bool
 
 void AccessibilityController::sendEvent(QAccessibleEvent* ev)
 {
+    if (m_shuttingDown) {
+        return;
+    }
+
 #ifdef MUSE_MODULE_ACCESSIBILITY_TRACE
     AccessibleObject* obj = qobject_cast<AccessibleObject*>(ev->object());
     MYLOG() << "object: " << obj->item()->accessibleName() << ", event: " << int(ev->type());
@@ -603,6 +622,10 @@ void AccessibilityController::triggerRevoicing(const Item& current)
 
 void AccessibilityController::restoreFocus()
 {
+    if (m_shuttingDown) {
+        return;
+    }
+
     m_ignorePanelChangingVoice = false;
 
     if (!m_pretendFocus) {

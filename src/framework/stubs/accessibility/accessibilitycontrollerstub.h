@@ -28,6 +28,7 @@ namespace muse::accessibility {
 class AccessibilityControllerStub : public IAccessibilityController
 {
 public:
+    void beginShutdown() override;
     void reg(IAccessible* item) override;
     void unreg(IAccessible* item) override;
 

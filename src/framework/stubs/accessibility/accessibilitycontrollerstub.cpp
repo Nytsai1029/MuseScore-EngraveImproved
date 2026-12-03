@@ -23,6 +23,10 @@
 
 using namespace muse::accessibility;
 
+void AccessibilityControllerStub::beginShutdown()
+{
+}
+
 void AccessibilityControllerStub::reg(IAccessible*)
 {
 }
