@@ -100,6 +100,7 @@ compile_commands.json
 /*.pdf
 /*.png
 /*.svg
+/tmp/
 
 # Local release packaging output
 /dist/
