@@ -26,6 +26,20 @@ if (OS_IS_MAC)
     install(FILES MsczIcon/MS4_MsczIcon.icns RENAME MsczIcon.icns DESTINATION ${Mscore_SHARE_NAME}${Mscore_INSTALL_NAME})
     install(FILES MscxIcon/MS4_MscxIcon.icns RENAME MscxIcon.icns DESTINATION ${Mscore_SHARE_NAME}${Mscore_INSTALL_NAME})
 
+    # Refresh the .app bundle & Info.plist timestamps so macOS Finder/LaunchServices invalidates
+    # cached bundle icons immediately after install.
+    install(CODE "
+        string(REGEX REPLACE \"/+$\" \"\" _res_dir \"\${CMAKE_INSTALL_PREFIX}/${Mscore_SHARE_NAME}${Mscore_INSTALL_NAME}\")
+        get_filename_component(_bundle_contents \"\${_res_dir}\" DIRECTORY)
+        get_filename_component(_bundle_root \"\${_bundle_contents}\" DIRECTORY)
+        if (EXISTS \"\${_bundle_root}\")
+            execute_process(COMMAND /usr/bin/touch \"\${_bundle_root}\")
+        endif()
+        if (EXISTS \"\${_bundle_contents}/Info.plist\")
+            execute_process(COMMAND /usr/bin/touch \"\${_bundle_contents}/Info.plist\")
+        endif()
+    ")
+
 elseif(OS_IS_WIN)
     # See also windows_icons.rc
 
