@@ -373,12 +373,54 @@ Column {
                 }
 
                 // Span field
-                StyledTextLabel {
+                Item {
                     width: parent.width
-                    horizontalAlignment: Text.AlignLeft
-                    text: qsTrc("notation/engravingoptions", "Span")
-                    font: AtStyle.font(11.5)
-                    color: AtStyle.text2
+                    height: Math.max(spanLabel.implicitHeight, 22)
+
+                    StyledTextLabel {
+                        id: spanLabel
+
+                        anchors.left: parent.left
+                        anchors.right: spanResetButton.visible ? spanResetButton.left : parent.right
+                        anchors.rightMargin: spanResetButton.visible ? 4 : 0
+                        anchors.verticalCenter: parent.verticalCenter
+                        horizontalAlignment: Text.AlignLeft
+                        elide: Text.ElideRight
+
+                        text: qsTrc("notation/engravingoptions", "Span")
+                        font: AtStyle.font(11.5)
+                        color: AtStyle.text2
+                    }
+
+                    AtToolButton {
+                        id: spanResetButton
+
+                        anchors.right: parent.right
+                        anchors.verticalCenter: parent.verticalCenter
+
+                        width: 22
+                        height: 22
+                        radius: 5
+                        shape: "reset"
+                        visible: {
+                            root.optionsModel.revision
+                            return Boolean(root.option)
+                                   && root.option.canResetField(curveColumn.curve.spanSid, root.optionsModel)
+                        }
+
+                        toolTipTitle: qsTrc("notation/engravingoptions", "Reset to default")
+
+                        navigation.panel: root.navigationPanel
+                        navigation.row: root.navigationRow + 1
+                        navigation.column: root.navigationColumn + curveColumn.curveIndex * 2 + 1
+                        navigation.name: "Reset_" + curveColumn.curve.spanSid
+                        navigation.accessible.name: toolTipTitle + ": " + curveColumn.curve.title + " — "
+                                                    + spanLabel.text
+
+                        onClicked: {
+                            root.option.resetFieldValue(curveColumn.curve.spanSid, root.optionsModel)
+                        }
+                    }
                 }
 
                 IncrementalPropertyControl {
@@ -394,7 +436,7 @@ Column {
 
                     navigation.panel: root.navigationPanel
                     navigation.row: root.navigationRow + 1
-                    navigation.column: root.navigationColumn + curveColumn.curveIndex
+                    navigation.column: root.navigationColumn + curveColumn.curveIndex * 2
                     navigation.name: "Value_" + curveColumn.curve.spanSid
                     navigation.accessible.name: curveColumn.curve.title + " — "
                                                 + qsTrc("notation/engravingoptions", "Span")
@@ -431,12 +473,54 @@ Column {
                 }
 
                 // Height field
-                StyledTextLabel {
+                Item {
                     width: parent.width
-                    horizontalAlignment: Text.AlignLeft
-                    text: qsTrc("notation/engravingoptions", "Control-point height")
-                    font: AtStyle.font(11.5)
-                    color: AtStyle.text2
+                    height: Math.max(heightLabel.implicitHeight, 22)
+
+                    StyledTextLabel {
+                        id: heightLabel
+
+                        anchors.left: parent.left
+                        anchors.right: heightResetButton.visible ? heightResetButton.left : parent.right
+                        anchors.rightMargin: heightResetButton.visible ? 4 : 0
+                        anchors.verticalCenter: parent.verticalCenter
+                        horizontalAlignment: Text.AlignLeft
+                        elide: Text.ElideRight
+
+                        text: qsTrc("notation/engravingoptions", "Control-point height")
+                        font: AtStyle.font(11.5)
+                        color: AtStyle.text2
+                    }
+
+                    AtToolButton {
+                        id: heightResetButton
+
+                        anchors.right: parent.right
+                        anchors.verticalCenter: parent.verticalCenter
+
+                        width: 22
+                        height: 22
+                        radius: 5
+                        shape: "reset"
+                        visible: {
+                            root.optionsModel.revision
+                            return Boolean(root.option)
+                                   && root.option.canResetField(curveColumn.curve.heightSid, root.optionsModel)
+                        }
+
+                        toolTipTitle: qsTrc("notation/engravingoptions", "Reset to default")
+
+                        navigation.panel: root.navigationPanel
+                        navigation.row: root.navigationRow + 2
+                        navigation.column: root.navigationColumn + curveColumn.curveIndex * 2 + 1
+                        navigation.name: "Reset_" + curveColumn.curve.heightSid
+                        navigation.accessible.name: toolTipTitle + ": " + curveColumn.curve.title + " — "
+                                                    + heightLabel.text
+
+                        onClicked: {
+                            root.option.resetFieldValue(curveColumn.curve.heightSid, root.optionsModel)
+                        }
+                    }
                 }
 
                 IncrementalPropertyControl {
@@ -452,7 +536,7 @@ Column {
 
                     navigation.panel: root.navigationPanel
                     navigation.row: root.navigationRow + 2
-                    navigation.column: root.navigationColumn + curveColumn.curveIndex
+                    navigation.column: root.navigationColumn + curveColumn.curveIndex * 2
                     navigation.name: "Value_" + curveColumn.curve.heightSid
                     navigation.accessible.name: curveColumn.curve.title + " — "
                                                 + qsTrc("notation/engravingoptions", "Control-point height")
@@ -489,12 +573,54 @@ Column {
                 }
 
                 // Control-point distance field
-                StyledTextLabel {
+                Item {
                     width: parent.width
-                    horizontalAlignment: Text.AlignLeft
-                    text: qsTrc("notation/engravingoptions", "Control-point distance")
-                    font: AtStyle.font(11.5)
-                    color: AtStyle.text2
+                    height: Math.max(distanceLabel.implicitHeight, 22)
+
+                    StyledTextLabel {
+                        id: distanceLabel
+
+                        anchors.left: parent.left
+                        anchors.right: distanceResetButton.visible ? distanceResetButton.left : parent.right
+                        anchors.rightMargin: distanceResetButton.visible ? 4 : 0
+                        anchors.verticalCenter: parent.verticalCenter
+                        horizontalAlignment: Text.AlignLeft
+                        elide: Text.ElideRight
+
+                        text: qsTrc("notation/engravingoptions", "Control-point distance")
+                        font: AtStyle.font(11.5)
+                        color: AtStyle.text2
+                    }
+
+                    AtToolButton {
+                        id: distanceResetButton
+
+                        anchors.right: parent.right
+                        anchors.verticalCenter: parent.verticalCenter
+
+                        width: 22
+                        height: 22
+                        radius: 5
+                        shape: "reset"
+                        visible: {
+                            root.optionsModel.revision
+                            return Boolean(root.option)
+                                   && root.option.canResetField(curveColumn.curve.distanceSid, root.optionsModel)
+                        }
+
+                        toolTipTitle: qsTrc("notation/engravingoptions", "Reset to default")
+
+                        navigation.panel: root.navigationPanel
+                        navigation.row: root.navigationRow + 3
+                        navigation.column: root.navigationColumn + curveColumn.curveIndex * 2 + 1
+                        navigation.name: "Reset_" + curveColumn.curve.distanceSid
+                        navigation.accessible.name: toolTipTitle + ": " + curveColumn.curve.title + " — "
+                                                    + distanceLabel.text
+
+                        onClicked: {
+                            root.option.resetFieldValue(curveColumn.curve.distanceSid, root.optionsModel)
+                        }
+                    }
                 }
 
                 IncrementalPropertyControl {
@@ -510,7 +636,7 @@ Column {
 
                     navigation.panel: root.navigationPanel
                     navigation.row: root.navigationRow + 3
-                    navigation.column: root.navigationColumn + curveColumn.curveIndex
+                    navigation.column: root.navigationColumn + curveColumn.curveIndex * 2
                     navigation.name: "Value_" + curveColumn.curve.distanceSid
                     navigation.accessible.name: curveColumn.curve.title + " — "
                                                 + qsTrc("notation/engravingoptions", "Control-point distance")

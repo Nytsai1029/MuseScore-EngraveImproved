@@ -54550,6 +54550,70 @@ The score will be saved as:
         <source>Editing option — only affects fret assignment when transposing music, not current score engraving.</source>
         <translation>编辑选项——仅在执行移调操作时影响品位分配，不改变当前乐谱版面。</translation>
     </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="163"/>
+        <source>Note position</source>
+        <translation>音符位置</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="166"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="262"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="321"/>
+        <source>Line note</source>
+        <translation>线音</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="167"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="263"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="322"/>
+        <source>Space note</source>
+        <translation>间音</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="175"/>
+        <source>Start stem</source>
+        <translation>起点符干</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="188"/>
+        <source>Tie direction</source>
+        <translation>延音线方向</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="201"/>
+        <source>End stem</source>
+        <translation>终点符干</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="251"/>
+        <source>Horizontal end-point offset</source>
+        <translation>端点横向微调</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="252"/>
+        <source>Added to the base horizontal placement on standard staves (not tablature); positive values move both ends towards the middle of the tie. Negative values can pull an end back into avoided items.</source>
+        <translation>叠加在标准五线谱（不含指法谱）的基础横向位置之上；正值使两端向延音线中间靠拢，负值可能将端点拉回已避让的区域。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="310"/>
+        <source>Vertical end-point offset</source>
+        <translation>端点纵向微调</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="311"/>
+        <source>Added to ‘Vertical offset from notehead’ on standard staves (not tablature); positive values move ends away from the notehead in the curve direction. Horizontal alignment of matching endpoints and staff-line avoidance may still adjust the final vertical position.</source>
+        <translation>叠加在标准五线谱（不含指法谱）的“相对符头的垂直偏移”之上；正值沿弧线弯曲方向远离符头。两端水平对齐与谱线避让仍可能合并或覆盖最终的纵向位置。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="382"/>
+        <source>End point avoidance</source>
+        <translation>端点避让</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="393"/>
+        <source>Show control points &amp; guides</source>
+        <translation>显示控制点和辅助线</translation>
+    </message>
 </context>
 <context>
     <name>notation/layoutconsistency</name>

@@ -35,8 +35,37 @@ function musicInfoOf(option, section, page) {
 
     for (const object of objects) {
         if (Boolean(object) && Boolean(object.music)) {
+            const rawMusic = String(object.music)
+            const contextsByName = {}
+            if (Boolean(section) && Boolean(section.options)) {
+                for (var i = 0; i < section.options.length; ++i) {
+                    var candidate = section.options[i]
+                    if (candidate.kind === "context" && Boolean(candidate.variable)) {
+                        contextsByName[String(candidate.variable)] = candidate
+                    }
+                }
+            }
+
+            const variables = []
+            const music = rawMusic.replace(/\$[A-Za-z][A-Za-z0-9_]*/g, function(token) {
+                if (variables.indexOf(token) < 0) {
+                    variables.push(token)
+                }
+                const context = contextsByName[token.slice(1)]
+                if (!Boolean(context) || !Boolean(context.choices)) {
+                    return ""
+                }
+                for (var j = 0; j < context.choices.length; ++j) {
+                    if (context.choices[j].value === context.value) {
+                        return Boolean(context.choices[j].music) ? String(context.choices[j].music) : ""
+                    }
+                }
+                return ""
+            })
+
             return {
-                music: object.music,
+                music: music,
+                variables: variables,
                 systemWidth: object.systemWidth || 0,
                 showsPage: showsPage,
                 fromSection: object === section
@@ -44,7 +73,7 @@ function musicInfoOf(option, section, page) {
         }
     }
 
-    return { music: "", systemWidth: 0, showsPage: false, fromSection: false }
+    return { music: "", variables: [], systemWidth: 0, showsPage: false, fromSection: false }
 }
 
 

@@ -22,6 +22,7 @@
 
 #include <gtest/gtest.h>
 
+#include <algorithm>
 #include <cmath>
 #include <functional>
 #include <map>
@@ -579,6 +580,201 @@ TEST_F(Notation_EngravingOptionsPagesTests, eoFilterCollectsGridSidsAndSearchesG
     const QStringList sids = result.property("sids").toVariant().toStringList();
     EXPECT_EQ(sids, QStringList({ "showHeader", "oddHeaderL", "evenHeaderR", "evenHeaderC" }));
     EXPECT_TRUE(result.property("hintMatch").toBool());
+}
+
+/**
+ * @TEST_CASE eoMusicSubstitutesPreviewVariablesByExactName
+ * @details EoMusic.musicInfoOf substitutes `$name` placeholders by full variable name in a single pass,
+ *          records matched variables, strips unknown variables, and keeps option → grid → section → page precedence
+ */
+TEST_F(Notation_EngravingOptionsPagesTests, eoMusicSubstitutesPreviewVariablesByExactName)
+{
+    QString source = readText(OPTIONS_DIR + "/EoMusic.js");
+    ASSERT_FALSE(source.isEmpty());
+    source.replace(".pragma library", "");
+
+    QJSEngine engine;
+    const QJSValue loadResult = engine.evaluate(source, "EoMusic.js");
+    ASSERT_FALSE(loadResult.isError()) << loadResult.toString().toStdString();
+
+    const QJSValue result = engine.evaluate(R"js(
+        (function() {
+            var section = {
+                music: "$tie $tieDir c'4~ c'",
+                options: [
+                    {
+                        kind: "context",
+                        variable: "tie",
+                        value: "up",
+                        choices: [
+                            { value: "auto", title: "Auto", music: "\\stemNeutral" },
+                            { value: "up", title: "Up", music: "\\stemUp" }
+                        ]
+                    },
+                    {
+                        kind: "context",
+                        variable: "tieDir",
+                        value: "down",
+                        choices: [
+                            { value: "auto", title: "Auto", music: "\\tieAuto" },
+                            { value: "down", title: "Down", music: "\\tieDown" }
+                        ]
+                    },
+                    {
+                        kind: "context",
+                        variable: "",
+                        value: "single",
+                        choices: [
+                            { value: "single", title: "Single" }
+                        ]
+                    }
+                ]
+            };
+
+            var fromSection = musicInfoOf({ kind: "number", sid: "a", music: "" }, section, {});
+            var fromOption = musicInfoOf(
+                { kind: "number", sid: "b", music: "$tieDir $unknown $tieDir d'4~ d'" },
+                section, {});
+            var grid = { kind: "grid", music: "$tie e'4~ e'" };
+            var fromGrid = musicInfoOf({ kind: "number", sid: "c", grid: grid, music: "" }, section, {});
+            return {
+                sectionMusic: fromSection.music,
+                sectionVars: fromSection.variables,
+                sectionFromSection: fromSection.fromSection,
+                optionMusic: fromOption.music,
+                optionVars: fromOption.variables,
+                optionFromSection: fromOption.fromSection,
+                gridMusic: fromGrid.music,
+                gridVars: fromGrid.variables,
+                gridFromSection: fromGrid.fromSection
+            };
+        })()
+    )js");
+    ASSERT_FALSE(result.isError()) << result.toString().toStdString();
+
+    EXPECT_EQ(result.property("sectionMusic").toString(), QString("\\stemUp \\tieDown c'4~ c'"));
+    EXPECT_EQ(result.property("sectionVars").toVariant().toStringList(), QStringList({ "$tie", "$tieDir" }));
+    EXPECT_TRUE(result.property("sectionFromSection").toBool());
+
+    EXPECT_EQ(result.property("optionMusic").toString(), QString("\\tieDown  \\tieDown d'4~ d'"));
+    EXPECT_EQ(result.property("optionVars").toVariant().toStringList(), QStringList({ "$tieDir", "$unknown" }));
+    EXPECT_FALSE(result.property("optionFromSection").toBool());
+
+    EXPECT_EQ(result.property("gridMusic").toString(), QString("\\stemUp e'4~ e'"));
+    EXPECT_EQ(result.property("gridVars").toVariant().toStringList(), QStringList({ "$tie" }));
+    EXPECT_FALSE(result.property("gridFromSection").toBool());
+}
+
+/**
+ * @TEST_CASE everyPreviewVariableIsDeclaredAndValid
+ * @details Every `$name` placeholder used in a section's music is declared by a matching `EoContext { variable }`
+ *          in that section, and substituting its choices produces valid PreviewMusic
+ */
+TEST_F(Notation_EngravingOptionsPagesTests, everyPreviewVariableIsDeclaredAndValid)
+{
+    static const QRegularExpression VALID_NAME(R"(^[A-Za-z][A-Za-z0-9_]*$)");
+    static const QRegularExpression PLACEHOLDER(R"(\$([A-Za-z][A-Za-z0-9_]*))");
+
+    for (const QString& file : pageFiles()) {
+        const SourceBlock page = readPageSource(OPTIONS_DIR + "/pages/" + file);
+        ASSERT_EQ(page.type, QString("EoPage")) << file.toStdString();
+
+        for (const SourceBlock& section : page.children) {
+            if (section.type != "EoSection") {
+                continue;
+            }
+
+            std::map<QString, PreviewVariableContext> declared;
+            for (const PreviewVariableContext& ctx : variableContextsOf(section)) {
+                EXPECT_TRUE(VALID_NAME.match(ctx.variable).hasMatch())
+                    << file.toStdString() << ": invalid variable name " << ctx.variable.toStdString();
+                EXPECT_TRUE(declared.emplace(ctx.variable, ctx).second)
+                    << file.toStdString() << ": duplicate variable " << ctx.variable.toStdString();
+                EXPECT_FALSE(ctx.choices.empty())
+                    << file.toStdString() << ": variable " << ctx.variable.toStdString() << " has no choices";
+                const bool defaultFound = std::any_of(ctx.choices.begin(), ctx.choices.end(),
+                                                      [&ctx](const PreviewVariableChoice& choice) {
+                    return choice.value == ctx.defaultValue;
+                });
+                EXPECT_TRUE(defaultFound)
+                    << file.toStdString() << ": variable " << ctx.variable.toStdString()
+                    << " default value '" << ctx.defaultValue.toStdString() << "' is not among its choices";
+            }
+
+            QMap<QString, QString> defaults;
+            for (const auto& [name, ctx] : declared) {
+                defaults.insert(name, ctx.defaultMusic());
+            }
+
+            forEachBlock(section, [&](const SourceBlock& block) {
+                for (const QString& rawMusic : musicLiteralsOf(block)) {
+                    QStringList usedVars;
+                    QRegularExpressionMatchIterator it = PLACEHOLDER.globalMatch(rawMusic);
+                    while (it.hasNext()) {
+                        const QString name = it.next().captured(1);
+                        if (!usedVars.contains(name)) {
+                            usedVars << name;
+                        }
+                        EXPECT_TRUE(declared.count(name))
+                            << file.toStdString() << ": undeclared preview variable $" << name.toStdString()
+                            << " in " << rawMusic.toStdString();
+                    }
+
+                    if (usedVars.isEmpty()) {
+                        continue;
+                    }
+
+                    // Test all combinations when the product is small (e.g. 3 x 3 x 3 = 27); otherwise vary each.
+                    size_t product = 1;
+                    for (const QString& var : usedVars) {
+                        auto found = declared.find(var);
+                        if (found != declared.end()) {
+                            product *= std::max<size_t>(1, found->second.choices.size());
+                        }
+                    }
+
+                    if (product <= 64) {
+                        std::function<void(int, QMap<QString, QString>&)> testCombos
+                            = [&](int idx, QMap<QString, QString>& values) {
+                            if (idx == usedVars.size()) {
+                                const QString resolved = substitutePreviewVariables(rawMusic, values);
+                                const muse::RetVal<muse::ByteArray> mscx = PreviewMusic::toMscx(resolved);
+                                EXPECT_TRUE(mscx.ret) << file.toStdString() << ": " << resolved.toStdString()
+                                                      << ": " << mscx.ret.text();
+                                return;
+                            }
+                            auto found = declared.find(usedVars[idx]);
+                            if (found == declared.end()) {
+                                testCombos(idx + 1, values);
+                                return;
+                            }
+                            for (const PreviewVariableChoice& choice : found->second.choices) {
+                                values[usedVars[idx]] = choice.music;
+                                testCombos(idx + 1, values);
+                            }
+                        };
+                        QMap<QString, QString> values = defaults;
+                        testCombos(0, values);
+                    } else {
+                        for (const QString& var : usedVars) {
+                            auto found = declared.find(var);
+                            if (found == declared.end()) {
+                                continue;
+                            }
+                            for (const PreviewVariableChoice& choice : found->second.choices) {
+                                QMap<QString, QString> values = defaults;
+                                values[var] = choice.music;
+                                const QString resolved = substitutePreviewVariables(rawMusic, values);
+                                const muse::RetVal<muse::ByteArray> mscx = PreviewMusic::toMscx(resolved);
+                                EXPECT_TRUE(mscx.ret) << file.toStdString() << ": " << resolved.toStdString()
+                                                      << ": " << mscx.ret.text();
+                            }
+                        }
+                    }
+                }
+            });
+        }
+    }
 }
 
 /**

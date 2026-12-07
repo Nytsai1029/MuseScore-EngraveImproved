@@ -25799,14 +25799,14 @@ Fret %1 on strings %2</translation>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EditStyle/VoltasPage.qml" line="65"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EditStyle/VoltasPage.qml" line="86"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EditStyle/VoltasPage.qml" line="95"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/editors/EoCurveSetEditor.qml" line="393"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/editors/EoCurveSetEditor.qml" line="451"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/editors/EoCurveSetEditor.qml" line="509"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/editors/EoCurveSetEditor.qml" line="435"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/editors/EoCurveSetEditor.qml" line="535"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/editors/EoCurveSetEditor.qml" line="635"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/editors/EoNumberEditor.qml" line="95"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/editors/EoOffsetEditor.qml" line="78"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/editors/EoOffsetEditor.qml" line="79"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoAllValuesView.qml" line="281"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="158"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="165"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="162"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="169"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="144"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="147"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="234"/>
@@ -31479,7 +31479,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="490"/>
         <location filename="../../src/appshell/qml/Atelier/AtelierPreviewStatusBar.qml" line="165"/>
         <location filename="../../src/appshell/qml/Atelier/AtelierStatusBar.qml" line="439"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="394"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="417"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/ZoomControl.qml" line="58"/>
         <source>Zoom out</source>
         <translation type="unfinished">Zoom out</translation>
@@ -31494,7 +31494,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="520"/>
         <location filename="../../src/appshell/qml/Atelier/AtelierPreviewStatusBar.qml" line="193"/>
         <location filename="../../src/appshell/qml/Atelier/AtelierStatusBar.qml" line="491"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="432"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="455"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/ZoomControl.qml" line="78"/>
         <source>Zoom in</source>
         <translation type="unfinished">Zoom in</translation>
@@ -33292,7 +33292,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EditStyle/LaissezVibrSection.qml" line="71"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="570"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="730"/>
         <source>Use SMuFL symbols</source>
         <translation type="unfinished">Use SMuFL symbols</translation>
     </message>
@@ -33356,19 +33356,19 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EditStyle/TiesSection.qml" line="157"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="440"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="612"/>
         <source>Minimum hanging tie length:</source>
         <translation type="unfinished">Minimum hanging tie length:</translation>
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EditStyle/TiesSection.qml" line="179"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="449"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="621"/>
         <source>Minimum tie height:</source>
         <translation type="unfinished">Minimum tie height:</translation>
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EditStyle/TiesSection.qml" line="201"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="459"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="631"/>
         <source>Maximum tie height:</source>
         <translation type="unfinished">Maximum tie height:</translation>
     </message>
@@ -33972,6 +33972,9 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Every value of the style, by the name it has in a style file. Distances are in staff spaces unless the name says otherwise.</translation>
     </message>
     <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/editors/EoCurveSetEditor.qml" line="411"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/editors/EoCurveSetEditor.qml" line="511"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/editors/EoCurveSetEditor.qml" line="611"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoAllValuesView.qml" line="253"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoGridView.qml" line="500"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoGridView.qml" line="517"/>
@@ -40861,7 +40864,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Pairs of eighth notes, or of sixteenth notes, are played long–short throughout the score; a swing text in the score takes over from the place where it stands.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="124"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="128"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ScorePage.qml" line="356"/>
         <source>Off</source>
         <translation type="unfinished">Off</translation>
@@ -41816,7 +41819,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="284"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="478"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="418"/>
         <source>End point distance from staff lines</source>
         <translation type="unfinished">End point distance from staff lines</translation>
     </message>
@@ -43856,7 +43859,6 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">The same for normal-size notes with four beams when the wide beam distance is on. Rounded to quarter spaces.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="163"/>
         <source>Stem direction</source>
         <translation type="unfinished">Stem direction</translation>
     </message>
@@ -43989,7 +43991,9 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ArticulationsAndOrnamentsPage.qml" line="171"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ArticulationsAndOrnamentsPage.qml" line="186"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="125"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="166"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="178"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="191"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="204"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="47"/>
         <source>Auto</source>
         <translation type="unfinished">Auto</translation>
@@ -44019,75 +44023,75 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Length and height</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="430"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="602"/>
         <source>Minimum tie length</source>
         <translation type="unfinished">Minimum tie length</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="431"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="603"/>
         <source>Tied notes are spaced far enough apart for the tie between them to be at least this long.</source>
         <translation type="unfinished">Tied notes are spaced far enough apart for the tie between them to be at least this long.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="441"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="613"/>
         <source>The same for a tie which is cut off at one end: the half of a tie before or after a system break, and ties into or out of a repeat or volta.</source>
         <translation type="unfinished">The same for a tie which is cut off at one end: the half of a tie before or after a system break, and ties into or out of a repeat or volta.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="450"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="622"/>
         <source>Height of the shortest ties. Tie heights are measured at the control points of the curve; the arc itself rises three quarters as high.</source>
         <translation type="unfinished">Height of the shortest ties. Tie heights are measured at the control points of the curve; the arc itself rises three quarters as high.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="460"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="632"/>
         <source>However long a tie is, it does not arch higher than this.</source>
         <translation type="unfinished">However long a tie is, it does not arch higher than this.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="341"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="513"/>
         <source>Height gained with length</source>
         <translation type="unfinished">Height gained with length</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="282"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="454"/>
         <source>Curve shape</source>
         <translation type="unfinished">Curve shape</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="291"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="463"/>
         <source>Reference length</source>
         <translation type="unfinished">Reference length</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="294"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="318"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="466"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="490"/>
         <source>Short</source>
         <translation type="unfinished">Short</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="295"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="324"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="467"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="496"/>
         <source>Medium</source>
         <translation type="unfinished">Medium</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="296"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="330"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="468"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="502"/>
         <source>Long</source>
         <translation type="unfinished">Long</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="303"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="475"/>
         <source>Define tie curve by reference spans</source>
         <translation type="unfinished">Define tie curve by reference spans</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="304"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="476"/>
         <source>On: tie height and control-point distance are interpolated from the three reference spans below. Off: they follow the formula.</source>
         <translation type="unfinished">On: tie height and control-point distance are interpolated from the three reference spans below. Off: they follow the formula.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="310"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="482"/>
         <source>Reference spans</source>
         <translation type="unfinished">Reference spans</translation>
     </message>
@@ -44096,82 +44100,82 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Each curve is defined by its span, control-point height and distance between the two control points; other tie lengths interpolate smoothly between them.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="342"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="514"/>
         <source>Longer ties arch higher: a tie 4 sp longer than the ‘Tie length with the minimum height’ is higher than the minimum by twice this value (in sp), one 9 sp longer by three times, up to the maximum height.</source>
         <translation type="unfinished">Longer ties arch higher: a tie 4 sp longer than the ‘Tie length with the minimum height’ is higher than the minimum by twice this value (in sp), one 9 sp longer by three times, up to the maximum height.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="353"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="525"/>
         <source>Tie length with the minimum height</source>
         <translation type="unfinished">Tie length with the minimum height</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="354"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="526"/>
         <source>A tie of this length gets the ‘Minimum tie height’; from there the height grows with the length.</source>
         <translation type="unfinished">A tie of this length gets the ‘Minimum tie height’; from there the height grows with the length.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="366"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="538"/>
         <source>How square the tie is: with a larger value the ends rise more steeply and the middle is flatter; with a smaller value the tie is more pointed. It is the distance between the two control points of the curve, as a fraction of the tie’s length.</source>
         <translation type="unfinished">How square the tie is: with a larger value the ends rise more steeply and the middle is flatter; with a smaller value the tie is more pointed. It is the distance between the two control points of the curve, as a fraction of the tie’s length.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="375"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="547"/>
         <source>Gaps at signatures</source>
         <translation type="unfinished">Gaps at signatures</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="381"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="553"/>
         <source>Leave a gap at key signatures</source>
         <translation type="unfinished">Leave a gap at key signatures</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="382"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="554"/>
         <source>Masks a tie where it crosses a key signature so the accidentals stay legible.</source>
         <translation type="unfinished">Masks a tie where it crosses a key signature so the accidentals stay legible.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="391"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="563"/>
         <source>Gap width around key signature</source>
         <translation type="unfinished">Gap width around key signature</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="392"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="564"/>
         <source>Extra clear space kept on each side of the key signature when leaving a gap.</source>
         <translation type="unfinished">Extra clear space kept on each side of the key signature when leaving a gap.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="403"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="575"/>
         <source>Leave a gap at time signatures</source>
         <translation type="unfinished">Leave a gap at time signatures</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="404"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="576"/>
         <source>Masks a tie where it crosses a time signature so the figures stay legible.</source>
         <translation type="unfinished">Masks a tie where it crosses a time signature so the figures stay legible.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="413"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="585"/>
         <source>Gap width around time signature</source>
         <translation type="unfinished">Gap width around time signature</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="414"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="586"/>
         <source>Extra clear space kept on each side of the time signature when leaving a gap.</source>
         <translation type="unfinished">Extra clear space kept on each side of the time signature when leaving a gap.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="424"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="596"/>
         <source>Length and limits</source>
         <translation type="unfinished">Length and limits</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="467"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="639"/>
         <source>The least white space between two neighbouring ties of a chord which curve the same way; ties which would be closer have their arcs pushed apart.</source>
         <translation type="unfinished">The least white space between two neighbouring ties of a chord which curve the same way; ties which would be closer have their arcs pushed apart.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="175"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="213"/>
         <source>For an outside tie, the gap between its ends and the top or bottom of the notehead; for an inside tie, how far its ends sit above or below the middle of the notehead.</source>
         <translation type="unfinished">For an outside tie, the gap between its ends and the top or bottom of the notehead; for an inside tie, how far its ends sit above or below the middle of the notehead.</translation>
     </message>
@@ -44192,81 +44196,146 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="154"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="257"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="316"/>
         <source>Single note / outer note of a chord</source>
         <translation type="unfinished">Single note / outer note of a chord</translation>
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="155"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="258"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="317"/>
         <source>Inner note of a chord</source>
         <translation type="unfinished">Inner note of a chord</translation>
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="156"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="259"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="318"/>
         <source>Inner second</source>
         <translation type="unfinished">Inner second</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="184"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="163"/>
+        <source>Note position</source>
+        <translation type="unfinished">Note position</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="166"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="262"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="321"/>
+        <source>Line note</source>
+        <translation type="unfinished">Line note</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="167"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="263"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="322"/>
+        <source>Space note</source>
+        <translation type="unfinished">Space note</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="175"/>
+        <source>Start stem</source>
+        <translation type="unfinished">Start stem</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="188"/>
+        <source>Tie direction</source>
+        <translation type="unfinished">Tie direction</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="201"/>
+        <source>End stem</source>
+        <translation type="unfinished">End stem</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="222"/>
         <source>How far the ends of an outside tie are moved from the middle of the notehead towards the other note; 0 puts them exactly over the middle.</source>
         <translation type="unfinished">How far the ends of an outside tie are moved from the middle of the notehead towards the other note; 0 puts them exactly over the middle.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="195"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="233"/>
         <source>Used instead when the chord has another note straight above the tied one (for a tie curving up; below for one curving down), so that the tie end clears that notehead.</source>
         <translation type="unfinished">Used instead when the chord has another note straight above the tied one (for a tie curving up; below for one curving down), so that the tie end clears that notehead.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="206"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="244"/>
         <source>The horizontal gap between the notehead and the end of an inside tie; also used for ties on slash noteheads and on hidden fret marks.</source>
         <translation type="unfinished">The horizontal gap between the notehead and the end of an inside tie; also used for ties on slash noteheads and on hidden fret marks.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="216"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="251"/>
+        <source>Horizontal end-point offset</source>
+        <translation type="unfinished">Horizontal end-point offset</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="252"/>
+        <source>Added to the base horizontal placement on standard staves (not tablature); positive values move both ends towards the middle of the tie. Negative values can pull an end back into avoided items.</source>
+        <translation type="unfinished">Added to the base horizontal placement on standard staves (not tablature); positive values move both ends towards the middle of the tie. Negative values can pull an end back into avoided items.</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="310"/>
+        <source>Vertical end-point offset</source>
+        <translation type="unfinished">Vertical end-point offset</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="311"/>
+        <source>Added to ‘Vertical offset from notehead’ on standard staves (not tablature); positive values move ends away from the notehead in the curve direction. Horizontal alignment of matching endpoints and staff-line avoidance may still adjust the final vertical position.</source>
+        <translation type="unfinished">Added to ‘Vertical offset from notehead’ on standard staves (not tablature); positive values move ends away from the notehead in the curve direction. Horizontal alignment of matching endpoints and staff-line avoidance may still adjust the final vertical position.</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="382"/>
+        <source>End point avoidance</source>
+        <translation type="unfinished">End point avoidance</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="388"/>
         <source>The horizontal gap a tie end keeps from an augmentation dot, an accidental, a stem or a neighbouring notehead which is in its way.</source>
         <translation type="unfinished">The horizontal gap a tie end keeps from an augmentation dot, an accidental, a stem or a neighbouring notehead which is in its way.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="225"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="397"/>
         <source>Extra shift where two ties meet on a note</source>
         <translation type="unfinished">Extra shift where two ties meet on a note</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="226"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="398"/>
         <source>When a note is tied on both sides and both ties curve the same way, each of the two tie ends is moved this much further from the middle of the notehead, so that the ties do not touch. For outside ties.</source>
         <translation type="unfinished">When a note is tied on both sides and both ties curve the same way, each of the two tie ends is moved this much further from the middle of the notehead, so that the ties do not touch. For outside ties.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="237"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="409"/>
         <source>A tie end which would be closer than this to a ledger line lying on the side it curves to is moved back from that line.</source>
         <translation type="unfinished">A tie end which would be closer than this to a ledger line lying on the side it curves to is moved back from that line.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="247"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="431"/>
         <source>Items the tie end avoids: reach on the curved side</source>
         <translation type="unfinished">Items the tie end avoids: reach on the curved side</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="248"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="432"/>
         <source>A tie end stops short of an accidental, dot, stem or neighbouring notehead when that item lies within this distance above the end point (for a tie curving up; below for one curving down).</source>
         <translation type="unfinished">A tie end stops short of an accidental, dot, stem or neighbouring notehead when that item lies within this distance above the end point (for a tie curving up; below for one curving down).</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="260"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="444"/>
         <source>Items the tie end avoids: reach on the other side</source>
         <translation type="unfinished">Items the tie end avoids: reach on the other side</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="261"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="445"/>
         <source>The same reach on the side the tie curves away from: below the end point of a tie curving up.</source>
         <translation type="unfinished">The same reach on the side the tie curves away from: below the end point of a tie curving up.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="271"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="371"/>
         <source>Slash noteheads: distance of the tie from the tip of the slash</source>
         <translation type="unfinished">Slash noteheads: distance of the tie from the tip of the slash</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="272"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="372"/>
         <source>On slash noteheads a tie above is attached near the upper right tip of the slash and a tie below near the lower left tip; this is how far inwards from the tip.</source>
         <translation type="unfinished">On slash noteheads a tie above is attached near the upper right tip of the slash and a tie below near the lower left tip; this is how far inwards from the tip.</translation>
     </message>
@@ -44275,102 +44344,102 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Ties and staff lines</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="479"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="419"/>
         <source>A tie end never stops closer than this to the staff line it curves towards: it is moved to this distance on the far side of that line.</source>
         <translation type="unfinished">A tie end never stops closer than this to the staff line it curves towards: it is moved to this distance on the far side of that line.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="491"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="651"/>
         <source>The thick middle of a tie inside the staff stays at least this far from the nearest staff line: the tie is made a little higher or flatter until the gap is there.</source>
         <translation type="unfinished">The thick middle of a tie inside the staff stays at least this far from the nearest staff line: the tie is made a little higher or flatter until the gap is there.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="503"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="663"/>
         <source>The same gap for ties shorter than the ‘Length below which a tie counts as short’.</source>
         <translation type="unfinished">The same gap for ties shorter than the ‘Length below which a tie counts as short’.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="518"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="678"/>
         <source>Length below which a tie counts as short</source>
         <translation type="unfinished">Length below which a tie counts as short</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="519"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="679"/>
         <source>Ties shorter than this use ‘Arc distance from staff lines (short ties)’.</source>
         <translation type="unfinished">Ties shorter than this use ‘Arc distance from staff lines (short ties)’.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="529"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="689"/>
         <source>Small tie: shorter than</source>
         <translation type="unfinished">Small tie: shorter than</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="530"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="690"/>
         <source>A tie which is both shorter than this and lower than the next value is not reshaped when its arc comes too near a staff line: it is moved as a whole into the staff space, or, where it cannot be moved, made higher but never flatter.</source>
         <translation type="unfinished">A tie which is both shorter than this and lower than the next value is not reshaped when its arc comes too near a staff line: it is moved as a whole into the staff space, or, where it cannot be moved, made higher but never flatter.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="543"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="703"/>
         <source>Small tie: lower than</source>
         <translation type="unfinished">Small tie: lower than</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="544"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="704"/>
         <source>The height limit of the same rule, measured over the whole tie including its thickness.</source>
         <translation type="unfinished">The height limit of the same rule, measured over the whole tie including its thickness.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="554"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="714"/>
         <source>Largest change of height to avoid a staff line</source>
         <translation type="unfinished">Largest change of height to avoid a staff line</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="555"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="715"/>
         <source>The arc is made higher or flatter by at most this share of the tie’s height; when it would have to be raised more, the whole tie is moved outwards for the rest.</source>
         <translation type="unfinished">The arc is made higher or flatter by at most this share of the tie’s height; when it would have to be raised more, the whole tie is moved outwards for the rest.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="592"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="752"/>
         <source>On a note in parentheses the laissez vibrer tie starts this far above or below the parenthesis, so that it passes clear of it.</source>
         <translation type="unfinished">On a note in parentheses the laissez vibrer tie starts this far above or below the parenthesis, so that it passes clear of it.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="601"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="761"/>
         <source>Gap to the next note or rest</source>
         <translation type="unfinished">Gap to the next note or rest</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="602"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="762"/>
         <source>The least horizontal space between the end of a laissez vibrer tie and the note or rest which follows; the music is spaced wider if needed.</source>
         <translation type="unfinished">The least horizontal space between the end of a laissez vibrer tie and the note or rest which follows; the music is spaced wider if needed.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="611"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="771"/>
         <source>Gap to the next accidental</source>
         <translation type="unfinished">Gap to the next accidental</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="612"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="772"/>
         <source>The same when the following note has an accidental in the way of the tie.</source>
         <translation type="unfinished">The same when the following note has an accidental in the way of the tie.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="620"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="780"/>
         <source>Gap to the next stem</source>
         <translation type="unfinished">Gap to the next stem</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="621"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="781"/>
         <source>The same when the stem of the following note is in the way of the tie.</source>
         <translation type="unfinished">The same when the stem of the following note is in the way of the tie.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="629"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="789"/>
         <source>Gap to the barline</source>
         <translation type="unfinished">Gap to the barline</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="630"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="790"/>
         <source>The least horizontal space between the end of a laissez vibrer tie and the barline after it.</source>
         <translation type="unfinished">The least horizontal space between the end of a laissez vibrer tie and the barline after it.</translation>
     </message>
@@ -44393,7 +44462,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Chords</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="174"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="212"/>
         <source>Vertical offset from notehead</source>
         <translation type="unfinished">Vertical offset from notehead</translation>
     </message>
@@ -44402,7 +44471,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Vertical distance of tie ends from the top or bottom of the notehead (outside ties) or from its centre (inside ties).</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="183"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="221"/>
         <source>Outside tie: inward shift from notehead centre</source>
         <translation type="unfinished">Outside tie: inward shift from notehead centre</translation>
     </message>
@@ -44411,7 +44480,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Horizontal shift of the end of an outside tie from the optical centre of the notehead towards the other note.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="194"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="232"/>
         <source>Outside tie: inward shift past another chord note</source>
         <translation type="unfinished">Outside tie: inward shift past another chord note</translation>
     </message>
@@ -44420,7 +44489,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">The same shift when another note of the chord lies directly above or below on the side the tie curves towards.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="205"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="243"/>
         <source>Inside tie: gap to notehead</source>
         <translation type="unfinished">Inside tie: gap to notehead</translation>
     </message>
@@ -44429,7 +44498,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Horizontal gap between the notehead and the end of an inside tie (also used for slash noteheads and hidden fret marks).</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="215"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="387"/>
         <source>Gap to dots, accidentals and other items</source>
         <translation type="unfinished">Gap to dots, accidentals and other items</translation>
     </message>
@@ -44446,7 +44515,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Horizontal shift of a tie end when the same note also carries a tie on its other side curving the same way, so that the two do not touch.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="236"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="408"/>
         <source>End point distance from ledger lines</source>
         <translation type="unfinished">End point distance from ledger lines</translation>
     </message>
@@ -44468,7 +44537,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="354"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="365"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="537"/>
         <source>Shoulder width</source>
         <translation type="unfinished">Shoulder width</translation>
     </message>
@@ -44481,7 +44550,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Tie ends that would lie closer than this to a staff line are moved away from it.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="490"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="650"/>
         <source>Arc distance from staff lines</source>
         <translation type="unfinished">Arc distance from staff lines</translation>
     </message>
@@ -44490,7 +44559,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">The apex of a tie inside the staff keeps at least this distance from a staff line.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="502"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="662"/>
         <source>Arc distance from staff lines (short ties)</source>
         <translation type="unfinished">Arc distance from staff lines (short ties)</translation>
     </message>
@@ -44507,7 +44576,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Ties shorter than this use the arc distance for short ties.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="466"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="638"/>
         <source>Gap between stacked ties</source>
         <translation type="unfinished">Gap between stacked ties</translation>
     </message>
@@ -44516,7 +44585,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Minimum vertical distance between neighbouring ties of a chord that curve the same way.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="564"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="724"/>
         <source>Laissez vibrer</source>
         <translation type="unfinished">Laissez vibrer</translation>
     </message>
@@ -44524,27 +44593,27 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BendPage.qml" line="63"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/DynamicsHairpinsPage.qml" line="314"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/LyricsPage.qml" line="340"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="580"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="740"/>
         <source>Minimum length</source>
         <translation type="unfinished">Minimum length</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="581"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="741"/>
         <source>A laissez vibrer tie is drawn this long; in a chord all of them end at the same point, so some are longer.</source>
         <translation type="unfinished">A laissez vibrer tie is drawn this long; in a chord all of them end at the same point, so some are longer.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="571"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="731"/>
         <source>The laissez vibrer tie is the ready-made sign of the music font, with a fixed length and shape, instead of a drawn tie.</source>
         <translation type="unfinished">The laissez vibrer tie is the ready-made sign of the music font, with a fixed length and shape, instead of a drawn tie.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="311"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="483"/>
         <source>Each curve is defined by its span, control-point height and distance between the two control points; other tie lengths interpolate linearly between them.</source>
         <translation type="unfinished">Each curve is defined by its span, control-point height and distance between the two control points; other tie lengths interpolate linearly between them.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="591"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="751"/>
         <source>Gap to parenthesis</source>
         <translation type="unfinished">Gap to parenthesis</translation>
     </message>
@@ -44603,7 +44672,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">‘Default’: all strokes stop short of both stems. ‘Traditional’: all strokes join the two stems like beams. ‘Traditional alternative’: only the outer stroke joins the stems, the others stop short of them. Not used on tablature staves.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="268"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="275"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="176"/>
         <source>Default</source>
         <translation type="unfinished">Default</translation>
@@ -44889,13 +44958,17 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">On which side of the notes the number and the bracket stand; ‘Auto’ puts them on the side of the stems.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="167"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="179"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="192"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="205"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="48"/>
         <source>Up</source>
         <translation type="unfinished">Up</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="168"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="180"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="193"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="206"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="49"/>
         <source>Down</source>
         <translation type="unfinished">Down</translation>
@@ -45400,77 +45473,82 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Show handles</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="123"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="127"/>
         <source>On</source>
         <translation type="unfinished">On</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="267"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="274"/>
         <source>Default: %1</source>
         <translation type="unfinished">Default: %1</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="272"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="279"/>
         <source>Preview: %1</source>
         <translation type="unfinished">Preview: %1</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="273"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="280"/>
         <source>Preview</source>
         <translation type="unfinished">Preview</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="329"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="336"/>
         <source>Playback option — affects audio playback only and does not change score engraving.</source>
         <translation type="unfinished">Playback option — affects audio playback only and does not change score engraving.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="331"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="338"/>
         <source>No live preview is available for this option.</source>
         <translation type="unfinished">No live preview is available for this option.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="374"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="393"/>
+        <source>Show control points &amp; guides</source>
+        <translation type="unfinished">Show control points &amp; guides</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="395"/>
         <source>Show guides &amp; handle</source>
         <translation type="unfinished">Show guides &amp; handle</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="375"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="396"/>
         <source>Show change guides</source>
         <translation type="unfinished">Show change guides</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="413"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="436"/>
         <source>Reset zoom</source>
         <translation type="unfinished">Reset zoom</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="452"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="475"/>
         <source>Drag the blue handle on the preview to adjust.</source>
         <translation type="unfinished">Drag the blue handle on the preview to adjust.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="477"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="500"/>
         <source>Hold to preview: %1</source>
         <translation type="unfinished">Hold to preview: %1</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="478"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="501"/>
         <source>Hold to preview change</source>
         <translation type="unfinished">Hold to preview change</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="516"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="539"/>
         <source>Hold for default: %1</source>
         <translation type="unfinished">Hold for default: %1</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="517"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="540"/>
         <source>Hold to compare default</source>
         <translation type="unfinished">Hold to compare default</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="650"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="685"/>
         <source>This music does not show the option.</source>
         <translation type="unfinished">This music does not show the option.</translation>
     </message>
@@ -47456,35 +47534,35 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Reset text style</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/editors/EoCurveSetEditor.qml" line="379"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/editors/EoCurveSetEditor.qml" line="400"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/editors/EoCurveSetEditor.qml" line="404"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/editors/EoCurveSetEditor.qml" line="412"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/editors/EoCurveSetEditor.qml" line="421"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/editors/EoCurveSetEditor.qml" line="390"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/editors/EoCurveSetEditor.qml" line="442"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/editors/EoCurveSetEditor.qml" line="446"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/editors/EoCurveSetEditor.qml" line="454"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/editors/EoCurveSetEditor.qml" line="463"/>
         <source>Span</source>
         <translation type="unfinished">Span</translation>
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/editors/EoCurveSetEditor.qml" line="261"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/editors/EoCurveSetEditor.qml" line="437"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/editors/EoCurveSetEditor.qml" line="458"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/editors/EoCurveSetEditor.qml" line="462"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/editors/EoCurveSetEditor.qml" line="470"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/editors/EoCurveSetEditor.qml" line="479"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/editors/EoCurveSetEditor.qml" line="490"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/editors/EoCurveSetEditor.qml" line="542"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/editors/EoCurveSetEditor.qml" line="546"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/editors/EoCurveSetEditor.qml" line="554"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/editors/EoCurveSetEditor.qml" line="563"/>
         <source>Control-point height</source>
         <translation type="unfinished">Control-point height</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/editors/EoCurveSetEditor.qml" line="495"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/editors/EoCurveSetEditor.qml" line="516"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/editors/EoCurveSetEditor.qml" line="520"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/editors/EoCurveSetEditor.qml" line="528"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/editors/EoCurveSetEditor.qml" line="537"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/editors/EoCurveSetEditor.qml" line="590"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/editors/EoCurveSetEditor.qml" line="642"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/editors/EoCurveSetEditor.qml" line="646"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/editors/EoCurveSetEditor.qml" line="654"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/editors/EoCurveSetEditor.qml" line="663"/>
         <source>Control-point distance</source>
         <translation type="unfinished">Control-point distance</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/editors/EoCurveSetEditor.qml" line="588"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/editors/EoCurveSetEditor.qml" line="714"/>
         <source>Keep the proportion of span and control-point distance</source>
         <translation type="unfinished">Keep the proportion of span and control-point distance</translation>
     </message>

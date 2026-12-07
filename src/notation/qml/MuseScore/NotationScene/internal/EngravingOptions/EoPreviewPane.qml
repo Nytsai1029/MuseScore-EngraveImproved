@@ -97,15 +97,19 @@ Item {
 
     readonly property int sideMargin: 20
 
-    //! NOTE: the contexts of the section are shown only when the active option's music actually comes from the
-    //! section, so static option-specific previews never display dead context buttons
+    //! NOTE: show music variables which the current example uses; ordinary contexts remain section-scoped
     readonly property var contexts: {
-        if (!Boolean(section) || !musicInfo.fromSection) {
+        if (!Boolean(section)) {
             return []
         }
 
         return section.options.filter(function(candidate) {
-            return candidate.kind === "context"
+            if (candidate.kind !== "context") {
+                return false
+            }
+            return Boolean(candidate.variable)
+                   ? musicInfo.variables.indexOf("$" + candidate.variable) >= 0
+                   : musicInfo.fromSection
         })
     }
 
@@ -244,8 +248,9 @@ Item {
                 isDraggable: (Boolean(root.option) && root.option.enabled && root.option.kind === "number")
                              || root.isCurveField
                 showsHandles: root.dialogState.showsHandles
-                showsControlPoints: (Boolean(root.option) && Boolean(root.option.showsControlPoints))
-                                    || (Boolean(root.section) && Boolean(root.section.showsControlPoints))
+                showsControlPoints: root.dialogState.showsHandles
+                                    && ((Boolean(root.option) && Boolean(root.option.showsControlPoints))
+                                        || (Boolean(root.section) && Boolean(root.section.showsControlPoints)))
                 showingProbed: compareButton.held
                 showingDefault: defaultCompareButton.held
 
@@ -340,18 +345,26 @@ Item {
 
             Item {
                 width: parent.width
-                height: 28
+                height: Math.max(28, handlesRow.visible ? handlesRow.implicitHeight : 0, zoomRow.implicitHeight)
 
                 visible: card.visible
 
                 Row {
+                    id: handlesRow
+
                     anchors.left: parent.left
+                    anchors.right: zoomRow.left
+                    anchors.rightMargin: 8
                     anchors.verticalCenter: parent.verticalCenter
 
-                    visible: Boolean(card.activeSid) && card.hasEffect
+                    visible: (Boolean(card.activeSid) && card.hasEffect)
+                             || (Boolean(root.option) && Boolean(root.option.showsControlPoints))
+                             || (Boolean(root.section) && Boolean(root.section.showsControlPoints))
                     spacing: 8
 
                     AtSwitch {
+                        id: handlesSwitch
+
                         anchors.verticalCenter: parent.verticalCenter
 
                         checked: root.dialogState.showsHandles
@@ -370,17 +383,25 @@ Item {
                     StyledTextLabel {
                         id: handlesLabel
 
+                        width: Math.max(0, handlesRow.width - handlesSwitch.width - handlesRow.spacing)
                         anchors.verticalCenter: parent.verticalCenter
+                        horizontalAlignment: Text.AlignLeft
+                        wrapMode: Text.WordWrap
 
-                        text: card.hasHandle
-                              ? qsTrc("notation/engravingoptions", "Show guides & handle")
-                              : qsTrc("notation/engravingoptions", "Show change guides")
+                        text: (Boolean(root.option) && Boolean(root.option.showsControlPoints))
+                              || (Boolean(root.section) && Boolean(root.section.showsControlPoints))
+                              ? qsTrc("notation/engravingoptions", "Show control points & guides")
+                              : (card.hasHandle
+                                 ? qsTrc("notation/engravingoptions", "Show guides & handle")
+                                 : qsTrc("notation/engravingoptions", "Show change guides"))
                         font: AtStyle.font(12)
                         color: AtStyle.text2
                     }
                 }
 
                 Row {
+                    id: zoomRow
+
                     anchors.right: parent.right
                     anchors.verticalCenter: parent.verticalCenter
 
@@ -544,70 +565,82 @@ Item {
 
             // ----- the situations the picture can show -----
 
-            Repeater {
-                model: root.contexts
+            Flow {
+                width: column.width
+                spacing: 12
+                visible: root.contexts.length > 0
 
-                delegate: Column {
-                    width: column.width
-                    spacing: 6
+                Repeater {
+                    model: root.contexts
 
-                    readonly property var contextChoices: modelData.choices
-                    //! NOTE: a segmented control shows the situations when they fit; more than three
-                    //! or ones which do not fit are a dropdown
-                    readonly property int contextSegmentWidth: EoMusic.segmentWidthFor(contextChoices)
-                    readonly property bool asDropdown: contextChoices.length > 3
-                                                       || contextChoices.length * (contextSegmentWidth + 2) > width
+                    delegate: Column {
+                        readonly property var contextChoices: modelData.choices
+                        readonly property int contextSegmentWidth: EoMusic.segmentWidthFor(contextChoices)
+                        //! NOTE: matches AtSegmented.implicitWidth (outer 4 px margin + 2 px spacing between segments)
+                        readonly property int segmentedWidth: contextChoices.length > 0
+                                                              ? contextChoices.length * (contextSegmentWidth + 2) + 2
+                                                              : 0
+                        //! NOTE: a segmented control shows the situations when they fit; more than three
+                        //! or ones which do not fit are a dropdown
+                        readonly property bool asDropdown: contextChoices.length > 3 || segmentedWidth > column.width
 
-                    StyledTextLabel {
-                        width: parent.width
-                        horizontalAlignment: Text.AlignLeft
+                        width: asDropdown
+                               ? Math.min(280, column.width)
+                               : Math.min(column.width, Math.max(150, segmentedWidth))
+                        spacing: 6
 
-                        text: modelData.title
-                        font: AtStyle.font(12)
-                        color: AtStyle.text2
-                    }
+                        StyledTextLabel {
+                            width: parent.width
+                            horizontalAlignment: Text.AlignLeft
+                            wrapMode: Text.WordWrap
 
-                    AtSegmented {
-                        visible: !parent.asDropdown
-
-                        model: modelData.choices
-                        currentValue: modelData.value
-                        segmentWidth: parent.contextSegmentWidth
-
-                        navigationPanel: root.navigationPanel
-                        navigationRow: 90000100 + index * 10
-                        navigationOrderStart: 1
-                        navigationNamePrefix: "Context_" + index
-
-                        onActivated: function(value) {
-                            modelData.value = value
+                            text: modelData.title
+                            font: AtStyle.font(12)
+                            color: AtStyle.text2
                         }
-                    }
 
-                    StyledDropdown {
-                        visible: parent.asDropdown
-                        width: Math.min(280, parent.width)
+                        AtSegmented {
+                            visible: !parent.asDropdown
 
-                        model: modelData.choices
-                        textRole: "title"
-                        valueRole: "value"
+                            model: modelData.choices
+                            currentValue: modelData.value
+                            segmentWidth: parent.contextSegmentWidth
 
-                        currentIndex: {
-                            for (var i = 0; i < modelData.choices.length; ++i) {
-                                if (modelData.choices[i].value === modelData.value) {
-                                    return i
-                                }
+                            navigationPanel: root.navigationPanel
+                            navigationRow: 90000100 + index * 10
+                            navigationOrderStart: 1
+                            navigationNamePrefix: "Context_" + index
+
+                            onActivated: function(value) {
+                                modelData.value = value
                             }
-                            return -1
                         }
 
-                        navigation.panel: root.navigationPanel
-                        navigation.row: 90000100 + index * 10
-                        navigation.column: 1
-                        navigation.name: "Context_" + modelData.value
+                        StyledDropdown {
+                            visible: parent.asDropdown
+                            width: parent.width
 
-                        onActivated: function(index, value) {
-                            modelData.value = value
+                            model: modelData.choices
+                            textRole: "title"
+                            valueRole: "value"
+
+                            currentIndex: {
+                                for (var i = 0; i < modelData.choices.length; ++i) {
+                                    if (modelData.choices[i].value === modelData.value) {
+                                        return i
+                                    }
+                                }
+                                return -1
+                            }
+
+                            navigation.panel: root.navigationPanel
+                            navigation.row: 90000100 + index * 10
+                            navigation.column: 1
+                            navigation.name: "Context_" + index
+
+                            onActivated: function(index, value) {
+                                modelData.value = value
+                            }
                         }
                     }
                 }

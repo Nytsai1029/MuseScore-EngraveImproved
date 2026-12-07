@@ -241,6 +241,133 @@ inline QMap<QString, QString> contextsOf(const SourceBlock& parent)
     return contexts;
 }
 
+struct PreviewVariableChoice {
+    QString value;
+    QString music;
+};
+
+struct PreviewVariableContext {
+    QString variable;
+    QString defaultValue;
+    std::vector<PreviewVariableChoice> choices;
+
+    QString defaultMusic() const
+    {
+        for (const PreviewVariableChoice& choice : choices) {
+            if (choice.value == defaultValue) {
+                return choice.music;
+            }
+        }
+        return QString();
+    }
+};
+
+//! Parses `{ value: …, music: … }` entries from an EoContext's `choices` array
+inline std::vector<PreviewVariableChoice> previewVariableChoicesOf(const SourceBlock& block)
+{
+    std::vector<PreviewVariableChoice> result;
+    const std::optional<QString> expr = block.property("choices");
+    if (!expr) {
+        return result;
+    }
+
+    static const QRegularExpression VALUE_RE(R"re(\bvalue:\s*("(?:[^"\\]|\\.)*"|[^,}\]]+))re");
+    static const QRegularExpression MUSIC_RE(
+        R"re(\bmusic:\s*("(?:[^"\\]|\\.)*"(?:\s*\+\s*"(?:[^"\\]|\\.)*")*))re");
+
+    const QString& text = *expr;
+    int depth = 0;
+    int objStart = -1;
+    bool inStr = false;
+    for (int i = 0; i < text.size(); ++i) {
+        const QChar ch = text.at(i);
+        if (inStr) {
+            if (ch == '\\' && i + 1 < text.size()) {
+                ++i;
+            } else if (ch == '"') {
+                inStr = false;
+            }
+            continue;
+        }
+        if (ch == '"') {
+            inStr = true;
+        } else if (ch == '{') {
+            if (depth == 0) {
+                objStart = i;
+            }
+            ++depth;
+        } else if (ch == '}') {
+            --depth;
+            if (depth == 0 && objStart >= 0) {
+                const QString obj = text.mid(objStart, i - objStart + 1);
+                objStart = -1;
+
+                const QRegularExpressionMatch valueMatch = VALUE_RE.match(obj);
+                if (!valueMatch.hasMatch()) {
+                    continue;
+                }
+                const QString rawVal = valueMatch.captured(1).trimmed();
+                const QString unqVal = SourceBlock::unquoted(rawVal);
+
+                QString music;
+                const QRegularExpressionMatch musicMatch = MUSIC_RE.match(obj);
+                if (musicMatch.hasMatch()) {
+                    music = SourceBlock::unquoted(musicMatch.captured(1));
+                }
+
+                result.push_back({ unqVal.isEmpty() ? rawVal : unqVal, music });
+            }
+        }
+    }
+
+    return result;
+}
+
+//! The variable-based EoContext blocks among the children of a section
+inline std::vector<PreviewVariableContext> variableContextsOf(const SourceBlock& section)
+{
+    std::vector<PreviewVariableContext> result;
+    for (const SourceBlock& child : section.children) {
+        if (child.type != "EoContext") {
+            continue;
+        }
+        const std::optional<QString> varProp = child.property("variable");
+        if (!varProp) {
+            continue;
+        }
+        const QString variable = SourceBlock::unquoted(*varProp);
+        if (variable.isEmpty()) {
+            continue;
+        }
+
+        const QString rawDefault = child.property("value").value_or(QString()).trimmed();
+        const QString unqDefault = SourceBlock::unquoted(rawDefault);
+        result.push_back({ variable, unqDefault.isEmpty() ? rawDefault : unqDefault,
+                           previewVariableChoicesOf(child) });
+    }
+
+    return result;
+}
+
+//! Replaces `$name` tokens in a single pass using exact variable names, stripping unknown variables
+inline QString substitutePreviewVariables(const QString& rawMusic, const QMap<QString, QString>& variableValues)
+{
+    static const QRegularExpression VAR_RE(R"(\$([A-Za-z][A-Za-z0-9_]*))");
+
+    QString out;
+    out.reserve(rawMusic.size());
+    int last = 0;
+    QRegularExpressionMatchIterator it = VAR_RE.globalMatch(rawMusic);
+    while (it.hasNext()) {
+        const QRegularExpressionMatch match = it.next();
+        out += rawMusic.mid(last, match.capturedStart() - last);
+        out += variableValues.value(match.captured(1));
+        last = match.capturedEnd();
+    }
+    out += rawMusic.mid(last);
+    return out;
+}
+
 //! The music an expression gives with the given context values: a plain literal, or recursively resolved
 //! nested `name.value === "x" ? a : b` conditionals (with optional outer parentheses)
 inline QString musicResolved(const QString& expression, const QMap<QString, QString>& contexts)
@@ -371,14 +498,23 @@ inline MusicInfo musicInfoOf(const SourceBlock& option, const SourceBlock* grid,
         }
     }
 
+    const QMap<QString, QString> variableDefaults = [&section] {
+        QMap<QString, QString> map;
+        for (const PreviewVariableContext& ctx : variableContextsOf(section)) {
+            map.insert(ctx.variable, ctx.defaultMusic());
+        }
+        return map;
+    }();
+
     for (const SourceBlock* block : blocks) {
         if (!block) {
             continue;
         }
         const std::optional<QString> expression = block->property("music");
         if (expression) {
-            const QString music = musicResolved(*expression, contexts);
-            if (!music.isEmpty()) {
+            const QString rawMusic = musicResolved(*expression, contexts);
+            if (!rawMusic.isEmpty()) {
+                const QString music = substitutePreviewVariables(rawMusic, variableDefaults);
                 const double systemWidth = block->property("systemWidth").value_or(QStringLiteral("0")).toDouble();
                 return { music, systemWidth, showsPage };
             }
