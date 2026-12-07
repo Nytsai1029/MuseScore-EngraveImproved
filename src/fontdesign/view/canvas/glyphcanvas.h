@@ -35,6 +35,7 @@
 
 #include "../../ifontdesignservice.h"
 #include "../../ifontdesigneditsurface.h"
+#include "../../internal/project/glyphitem.h"
 #include "../../internal/project/glyphoutline.h"
 
 namespace mu::fontdesign {

@@ -24,6 +24,7 @@
 #include "translation.h"
 
 #include "internal/fontdesigntypes.h"
+#include "internal/project/fontdesignproject.h"
 #include "internal/smufldatabase.h"
 
 using namespace mu::fontdesign;

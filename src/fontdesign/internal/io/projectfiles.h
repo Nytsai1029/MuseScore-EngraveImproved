@@ -22,21 +22,14 @@
 #pragma once
 
 #include <string>
-#include <vector>
 
 #include "io/path.h"
 #include "types/ret.h"
 
+#include "../../fontdesignservicetypes.h"
+
 namespace mu::fontdesign {
 class FontDesignProject;
-
-//! 保存会写到哪里，以及会不会盖掉别人的文件
-struct SaveTargets {
-    muse::io::path_t fontPath;
-    muse::io::path_t metadataPath;
-    //! 目标位置上已存在、但不是本项目自己的文件（另一个字体 / 另一份元数据）
-    std::vector<muse::io::path_t> foreignFiles;
-};
 
 //! 字体项目的磁盘文件规则：元数据配对、保存目标、首次覆盖前的原件备份。
 //! 纯函数（不依赖 IoC 与界面），供 FontDesignService 使用，可直接单测。

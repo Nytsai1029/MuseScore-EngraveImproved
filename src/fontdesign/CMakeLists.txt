@@ -30,6 +30,7 @@ set(MODULE_SRC
     ${CMAKE_CURRENT_LIST_DIR}/fontdesignmodule.cpp
     ${CMAKE_CURRENT_LIST_DIR}/fontdesignmodule.h
     ${CMAKE_CURRENT_LIST_DIR}/ifontdesignservice.h
+    ${CMAKE_CURRENT_LIST_DIR}/fontdesignservicetypes.h
     ${CMAKE_CURRENT_LIST_DIR}/ifontdesignprojectscenario.h
     ${CMAKE_CURRENT_LIST_DIR}/ifontdesigneditsurface.h
     ${CMAKE_CURRENT_LIST_DIR}/ifontdesignconfiguration.h

@@ -24,6 +24,8 @@
 #include <QPainter>
 #include <QPainterPath>
 
+#include "../../internal/project/fontdesignproject.h"
+
 using namespace mu::fontdesign;
 
 GlyphCellView::GlyphCellView(QQuickItem* parent)

@@ -31,6 +31,7 @@
 #include "../internal/io/fontexporter.h"
 #include "../internal/io/metadatawriter.h"
 #include "../internal/io/projectfiles.h"
+#include "../internal/project/fontdesignproject.h"
 
 using namespace mu::fontdesign;
 using namespace muse;

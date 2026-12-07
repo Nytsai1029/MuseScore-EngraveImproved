@@ -21,9 +21,9 @@
  */
 #pragma once
 
-#include "internal/project/glyphoutline.h"
-
 namespace mu::fontdesign {
+class GlyphOutline;
+
 //! 画布编辑面（GlyphCanvas）向页面级动作暴露的能力桥：
 //! 复制/粘贴/全选动作按当前画布选择集工作，而不是只对整字形操作。
 //! 画布创建时经 IFontDesignService::setActiveEditSurface 注册，析构时注销。
