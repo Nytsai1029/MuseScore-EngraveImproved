@@ -120,8 +120,8 @@ void StartupScenario::setStartupFontDesignFile(const std::optional<QString>& pat
     m_startupFontDesignFile = path;
 }
 
-//! --fontdesign <path>：直接打开字体设计编辑器（“在新窗口打开字体”的新实例走这里）。
-//! IFontDesignService 弱解析：模块被关闭时退回常规启动。
+//! --fontdesign <path>: open the font design editor directly (entry path for "Open font in new window" instances).
+//! Weak IFontDesignService resolution: falls back to normal startup if the module is disabled.
 bool StartupScenario::tryStartupFontDesign()
 {
     if (!m_startupFontDesignFile.has_value()) {

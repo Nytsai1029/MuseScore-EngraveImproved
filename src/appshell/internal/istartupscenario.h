@@ -42,7 +42,7 @@ public:
     virtual const project::ProjectFile& startupScoreFile() const = 0;
     virtual void setStartupScoreFile(const std::optional<project::ProjectFile>& file) = 0;
 
-    //! 启动即打开字体设计编辑器（--fontdesign <path>；“在新窗口打开字体”用）
+    //! Open the font design editor directly on startup (--fontdesign <path>; used by "Open font in new window")
     virtual void setStartupFontDesignFile(const std::optional<QString>& path) = 0;
 
     virtual muse::async::Promise<muse::Ret> runOnSplashScreen() = 0;

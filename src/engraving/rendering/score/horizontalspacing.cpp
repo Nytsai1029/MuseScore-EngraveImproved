@@ -1173,7 +1173,7 @@ bool HorizontalSpacing::crossRhythmDurationStretch(const Segment* segment, Horiz
     return true;
 }
 
-// 日式间距: equal-duration spacing gives every segment the width of its own duration. Where voices cross (a note of one
+// Japanese engraving spacing: equal-duration spacing gives every segment the width of its own duration. Where voices cross (a note of one
 // voice starts inside a note of another voice and ends after it), segments cut notes into pieces that add up to more
 // than the note gets whole, so equal notes came out uneven: a tuplet against plain notes, even notes against dotted
 // ones. In such a cross-rhythm, the voice that fills it with notes of one length (the shortest such voice) rules: each
@@ -1354,7 +1354,7 @@ double HorizontalSpacing::computeSegmentDurationStretch(const Segment* curSeg, c
     const MStyle& style = curSeg->style();
     double slope = spacingRatio > 0.0 ? spacingRatio : style.styleD(Sid::measureSpacing);
 
-    // 日式间距: when keeping equal spacing for equal durations, space purely by this
+    // Japanese engraving spacing: when keeping equal spacing for equal durations, space purely by this
     // segment's own duration (skip the polyphony shortest-note scaling), so identical
     // note values get identical width within a system.
     bool equalDurationSpacing = style.styleB(Sid::keepEqualDurationSpacing) && curSeg->isChordRestType();

@@ -24,7 +24,7 @@
 #include "modularity/imoduleinterface.h"
 
 namespace mu::notation {
-//! 重新扫描全局 + 用户音乐字体目录（安装自定义 SMuFL 字体后即时生效）
+//! Rescan global and user music font directories (so newly installed custom SMuFL fonts take effect immediately)
 class IEngravingFontsScanner : MODULE_EXPORT_INTERFACE
 {
     INTERFACE_ID(IEngravingFontsScanner)

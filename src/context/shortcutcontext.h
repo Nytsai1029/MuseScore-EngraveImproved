@@ -44,7 +44,7 @@ static const std::string CTX_NOTATION_TEXT_EDITING("notation-text-editing");
 
 static const std::string CTX_NOTATION_LIST_SELECTION("notation-list-selection");
 
-//! Font Design 页面专属快捷键上下文（仅在字体设计页面激活）
+//! Shortcut context exclusive to the Font Design page (active only while on the font design page)
 static const std::string CTX_FONTDESIGN_OPENED("fontdesign-opened");
 
 class ShortcutContextPriority : public muse::shortcuts::IShortcutContextPriority

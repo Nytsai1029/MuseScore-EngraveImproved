@@ -26,7 +26,7 @@ public:
 
     virtual const std::string& name() const = 0;
     virtual const std::string& family() const = 0;
-    //! 字体文件路径（内置字体为 qrc 路径 ":/fonts/…"）；fontdesign 组合来源用
+    //! Font file path (qrc path ":/fonts/..." for built-in fonts); used as a composition source by fontdesign
     virtual const muse::io::path_t& fontPath() const = 0;
 
     // Misc
