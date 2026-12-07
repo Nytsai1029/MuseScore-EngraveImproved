@@ -48,7 +48,7 @@ class StartupScenario : public IStartupScenario, public muse::Injectable, public
     muse::Inject<project::IProjectAutoSaver> projectAutoSaver = { this };
     muse::Inject<muse::audioplugins::IRegisterAudioPluginsScenario> registerAudioPluginsScenario = { this };
 
-    //! 弱依赖：fontdesign 模块关闭时解析为空，退回常规启动
+    //! Weak dependency: resolves to nullptr when the fontdesign module is disabled, falling back to normal startup
     muse::Inject<mu::fontdesign::IFontDesignService> fontDesignService = { this };
 
 public:

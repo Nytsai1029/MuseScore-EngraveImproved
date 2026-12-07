@@ -62,7 +62,7 @@ class ApplicationActionController : public QObject, public muse::Injectable, pub
     muse::Inject<muse::IApplication> application = { this };
     muse::Inject<muse::extensions::IExtensionInstaller> extensionInstaller = { this };
     muse::Inject<context::IGlobalContext> globalContext = { this };
-    //! 弱依赖：fontdesign 模块关闭时解析为空
+    //! Weak dependency: resolves to nullptr when the fontdesign module is disabled
     muse::Inject<mu::fontdesign::IFontDesignProjectScenario> fontDesignScenario = { this };
 
 public:

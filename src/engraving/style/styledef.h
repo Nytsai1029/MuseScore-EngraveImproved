@@ -260,10 +260,10 @@ enum class Sid {
 
     spacingDensity,
     measureSpacing, // At some point we should rename this. This name is a legacy relic. This is now the spacing ratio.
-    useAdaptiveSpacingRatio, // 日式间距: vary the spacing ratio R per system according to note density
+    useAdaptiveSpacingRatio, // Japanese engraving spacing: vary the spacing ratio R per system according to note density
     spacingRatioDense,       // R used for dense (note-crowded) systems
     spacingRatioSparse,      // R used for sparse (note-sparse) systems
-    keepEqualDurationSpacing, // 日式间距: equal note values get equal spacing within a system (width follows density)
+    keepEqualDurationSpacing, // Japanese engraving spacing: equal note values get equal spacing within a system (width follows density)
     crossStaffBeamSpacingOffset, // when false, drop the ±notehead spacing offset for cross-staff beamed notes
     // Horizontal spacing: space of a quarter note, density thresholds of the adaptive spacing ratio
     spacingQuarterNoteSpace,

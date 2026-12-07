@@ -217,7 +217,7 @@ bool ApplicationActionController::quit(bool isAllInstances, const muse::io::path
         m_quiting = false;
     };
 
-    //! 字体设计页的项目不归 projectFilesController 管：退出前单独确认未保存的修改
+    //! Font design projects are outside projectFilesController; confirm unsaved changes separately before quitting
     if (fontDesignScenario() && !fontDesignScenario()->confirmDiscardOrSave()) {
         return false;
     }

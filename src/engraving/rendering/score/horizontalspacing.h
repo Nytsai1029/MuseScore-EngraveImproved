@@ -80,9 +80,9 @@ private:
         double stretchReduction = 1.0;
         double squeezeFactor = 1.0;
         double spacingDensity = 1.0;
-        double spacingRatio = 0.0; // 日式间距: effective spacing ratio R for this system; 0 = use Sid::measureSpacing
+        double spacingRatio = 0.0; // Japanese engraving spacing: effective spacing ratio R for this system; 0 = use Sid::measureSpacing
         bool overrideMinMeasureWidth = false;
-        // 日式间距: duration stretches of the segments that lie in a cross-rhythm, worked out once per measure
+        // Japanese engraving spacing: duration stretches of the segments that lie in a cross-rhythm, worked out once per measure
         std::unordered_map<const Measure*, std::unordered_map<const Segment*, double> > crossRhythmStretches;
 
         // Official export: see pinSegment()
