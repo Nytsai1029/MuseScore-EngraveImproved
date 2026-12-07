@@ -23,6 +23,8 @@
 
 #include "translation.h"
 
+#include "project/fontdesignproject.h"
+
 using namespace mu::fontdesign;
 using namespace muse;
 

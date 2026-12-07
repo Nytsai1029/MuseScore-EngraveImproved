@@ -26,6 +26,7 @@
 
 #include "translation.h"
 
+#include "../internal/project/fontdesignproject.h"
 #include "../internal/project/outlinegeometry.h"
 #include "../internal/smufldatabase.h"
 

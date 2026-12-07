@@ -24,6 +24,7 @@
 #include <algorithm>
 #include <cmath>
 
+#include <QCursor>
 #include <QKeyEvent>
 #include <QLineF>
 #include <QPainter>

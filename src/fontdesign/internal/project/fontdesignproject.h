@@ -22,27 +22,18 @@
 #pragma once
 
 #include <map>
-#include <memory>
 
 #include "async/notification.h"
 #include "io/path.h"
 #include "types/ret.h"
 
+#include "../../fontdesignservicetypes.h"
 #include "fontmetadata.h"
 #include "glyphitem.h"
 #include "undostack.h"
 
 namespace mu::fontdesign {
 class SmuflDatabase;
-
-//! 从零新建字体的基本信息（新建对话框收集）
-struct NewFontParams {
-    std::string fontName;
-    double fontVersion = 1.0;
-    double upem = 1000.0;
-    std::string copyright;
-    muse::io::path_t folder;    //! 保存位置：<folder>/<fontName>.otf + <fontName>_metadata.json
-};
 
 //! 一个打开的字体项目：字形表 + 元数据 + 当前编辑状态。
 //! 本体 =（字体文件 + SMuFL 元数据 JSON）对。
@@ -131,6 +122,4 @@ private:
     UndoStack m_undoStack;
     muse::async::Notification m_changed;
 };
-
-using FontDesignProjectPtr = std::shared_ptr<FontDesignProject>;
 }

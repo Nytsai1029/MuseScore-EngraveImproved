@@ -21,27 +21,17 @@
  */
 #pragma once
 
-#include <string>
-#include <vector>
-
 #include "modularity/imoduleinterface.h"
 
 #include "async/notification.h"
 #include "io/path.h"
 #include "types/ret.h"
 
-#include "internal/io/projectfiles.h"
-#include "internal/project/fontdesignproject.h"
+#include "fontdesignservicetypes.h"
 
 namespace mu::fontdesign {
 class SmuflDatabase;
 class IFontDesignEditSurface;
-
-//! saveProject 的结果说明（不含成败，成败看 Ret）
-struct SaveReport {
-    std::vector<std::string> warnings;          // 导出回读校验的告警
-    std::vector<muse::io::path_t> backups;      // 本次保存新建的原件备份（*.bak）
-};
 
 class IFontDesignService : MODULE_EXPORT_INTERFACE
 {
