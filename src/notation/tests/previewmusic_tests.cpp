@@ -1802,27 +1802,47 @@ TEST_F(Notation_PreviewMusicTests, forcedNaturalTabPresetsAndInitialClef)
 }
 
 /**
- * @TEST_CASE transposeGroupRangeSystemObjectsVboxLinkedTabAndStyledText
- * @details Extended PreviewMusic directives produce valid scores with transposition, partial-group brackets,
- *          system-object staves, mid-score VBox, linked standard+tablature staves, and styled text elements
+ * @TEST_CASE transposeSetsInstrumentTransposition
+ * @details The \transpose directive sets diatonic and chromatic transposition on the staff instrument
  */
-TEST_F(Notation_PreviewMusicTests, transposeGroupRangeSystemObjectsVboxLinkedTabAndStyledText)
+TEST_F(Notation_PreviewMusicTests, transposeSetsInstrumentTransposition)
 {
     ASSERT_TRUE(load("\\transpose -1 -2 \\key 2 c''4 d''4"));
     EXPECT_EQ(score()->staff(0)->part()->instrument()->transpose().diatonic, -1);
     EXPECT_EQ(score()->staff(0)->part()->instrument()->transpose().chromatic, -2);
+}
 
+/**
+ * @TEST_CASE groupSpanAppliesBracketToSubsetOfStaves
+ * @details The \group directive with start staff and span applies a bracket only to the specified staff range
+ */
+TEST_F(Notation_PreviewMusicTests, groupSpanAppliesBracketToSubsetOfStaves)
+{
     ASSERT_TRUE(load("\\instruments 3 \\group bracket 2 2 c''1"));
     ASSERT_EQ(score()->nstaves(), 3u);
     EXPECT_TRUE(score()->staff(0)->brackets().empty());
     ASSERT_EQ(score()->staff(1)->brackets().size(), 1u);
     EXPECT_EQ(score()->staff(1)->brackets().front()->bracketType(), BracketType::NORMAL);
     EXPECT_EQ(score()->staff(1)->brackets().front()->bracketSpan(), 2u);
+}
 
+/**
+ * @TEST_CASE systemObjectsMarksSecondaryStaff
+ * @details The \systemObjects directive registers the targeted staff in score system-object staves
+ */
+TEST_F(Notation_PreviewMusicTests, systemObjectsMarksSecondaryStaff)
+{
     ASSERT_TRUE(load("\\instruments 2 \\systemObjects 2 c''4 \\mark \"A\" c''4"));
     EXPECT_EQ(score()->systemObjectStaves().size(), 1u);
     EXPECT_EQ(score()->systemObjectStaves().front(), score()->staff(1));
+}
 
+/**
+ * @TEST_CASE vboxInsertsMidScoreVerticalFrame
+ * @details The \vbox directive inserts a vertical frame between measures
+ */
+TEST_F(Notation_PreviewMusicTests, vboxInsertsMidScoreVerticalFrame)
+{
     ASSERT_TRUE(load("c''1 \\break \\vbox \"II\" c''1"));
     int vboxes = 0;
     for (const MeasureBase* mb = score()->first(); mb; mb = mb->next()) {
@@ -1831,13 +1851,27 @@ TEST_F(Notation_PreviewMusicTests, transposeGroupRangeSystemObjectsVboxLinkedTab
         }
     }
     EXPECT_EQ(vboxes, 1);
+}
 
+/**
+ * @TEST_CASE linkedTabCreatesLinkedPitchedAndTabStaves
+ * @details The \linkedTab directive creates a linked standard pitched staff and tablature staff pair
+ */
+TEST_F(Notation_PreviewMusicTests, linkedTabCreatesLinkedPitchedAndTabStaves)
+{
     ASSERT_TRUE(load("\\linkedTab <c' e' g'>4 \\arpeggio r2."));
     ASSERT_EQ(score()->nstaves(), 2u);
     EXPECT_TRUE(score()->staff(0)->isPitchedStaff(Fraction()));
     EXPECT_TRUE(score()->staff(1)->isTabStaff(Fraction()));
     EXPECT_EQ(score()->staff(0)->staffList().size(), 2u);
+}
 
+/**
+ * @TEST_CASE styledTextAssignsTextStyleType
+ * @details The \styledText directive creates a staff text annotation with the requested text style type
+ */
+TEST_F(Notation_PreviewMusicTests, styledTextAssignsTextStyleType)
+{
     ASSERT_TRUE(load("c''4 \\styledText user_1 \"Sample\" e''4"));
     const EngravingItem* st = chords().front()->segment()->findAnnotation(ElementType::STAFF_TEXT, 0, 0);
     ASSERT_TRUE(st);
