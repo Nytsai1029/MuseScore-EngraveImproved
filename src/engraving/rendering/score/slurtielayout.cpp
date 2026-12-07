@@ -2295,8 +2295,10 @@ TieSegment* SlurTieLayout::layoutTieFor(Tie* item, System* system)
 
     if (segment->autoplace() && !segment->isEdited()) {
         adjustX(segment, sPos, Grip::START);
+        applyEndPointOffsetX(segment, sPos, Grip::START);
         if (segment->isSingleType()) {
             adjustX(segment, sPos, Grip::END);
+            applyEndPointOffsetX(segment, sPos, Grip::END);
         }
     }
 
@@ -2368,6 +2370,7 @@ TieSegment* SlurTieLayout::layoutTieBack(Tie* item, System* system, LayoutContex
 
     if (segment->autoplace() && !segment->isEdited()) {
         adjustX(segment, sPos, Grip::END);
+        applyEndPointOffsetX(segment, sPos, Grip::END);
     }
 
     adjustYforLedgerLines(segment, sPos);
@@ -2405,6 +2408,163 @@ void SlurTieLayout::computeStartAndEndSystem(Tie* item, SlurTiePos& slurTiePos)
 
     slurTiePos.system1 = startSystem;
     slurTiePos.system2 = endSystem;
+}
+
+//! NOTE Pure direction computation shared by calculateDirection() and neighbour tie checks so
+//! auto-direction lookups do not depend on note layout traversal order.
+static bool computeTieDirection(const Tie* item)
+{
+    if (!item->startNote() && !item->endNote()) {
+        return item->up();
+    }
+    if (item->slurDirection() != DirectionV::AUTO) {
+        return item->slurDirection() == DirectionV::UP;
+    }
+
+    const bool tieHasBothNotes = item->startNote() && item->endNote();
+
+    const Note* primaryNote = item->startNote() ? item->startNote() : item->endNote();
+    const Chord* primaryChord = primaryNote->chord();
+    const Measure* primaryMeasure = primaryChord->measure();
+
+    const Note* secondaryNote = tieHasBothNotes ? item->endNote() : nullptr;
+    const Chord* secondaryChord = secondaryNote ? secondaryNote->chord() : nullptr;
+    const Measure* secondaryMeasure = secondaryChord ? secondaryChord->measure() : nullptr;
+
+    const std::vector<Note*>& notes = primaryChord->notes();
+    const size_t n = notes.size();
+    const StaffType* st = item->staff()->staffType(primaryNote ? primaryNote->tick() : Fraction(0, 1));
+    const bool simpleException = st && st->isSimpleTabStaff();
+    // if there are multiple voices, the tie direction goes on stem side
+    if (primaryMeasure->hasVoices(primaryChord->staffIdx(), primaryChord->tick(), primaryChord->actualTicks())) {
+        return simpleException ? isUpVoice(primaryChord->voice()) : primaryChord->up();
+    }
+    if (tieHasBothNotes && secondaryMeasure->hasVoices(secondaryChord->staffIdx(), secondaryChord->tick(),
+                                                       secondaryChord->actualTicks())) {
+        return simpleException ? isUpVoice(secondaryChord->voice()) : secondaryChord->up();
+    }
+    if (n == 1) {
+        // single note
+        if (tieHasBothNotes && primaryChord->up() != secondaryChord->up()) {
+            // if stem direction is mixed, always up
+            return true;
+        }
+        return !primaryChord->up();
+    }
+
+    // chords: first, find pivot point in chord (below which all ties curve down and above which all ties curve up)
+    const Note* pivotPoint = nullptr;
+    bool multiplePivots = false;
+    for (size_t i = 0; i < n - 1; ++i) {
+        if (!notes[i]->tieFor()) {
+            continue; // don't include notes that don't have ties
+        }
+        for (size_t j = i + 1; j < n; ++j) {
+            if (!notes[j]->tieFor()) {
+                continue;
+            }
+            const int noteDiff = compareNotesPos(notes[i], notes[j]);
+            if (!multiplePivots && std::abs(noteDiff) <= 1) {
+                if (pivotPoint) {
+                    multiplePivots = true;
+                    pivotPoint = nullptr;
+                } else {
+                    pivotPoint = noteDiff < 0 ? notes[i] : notes[j];
+                }
+            }
+        }
+    }
+    if (!pivotPoint) {
+        // if the pivot point was not found (either there are no unisons/seconds or there are more than one),
+        // determine if this note is in the lower or upper half of this chord
+        int notesAbove = 0;
+        int tiesAbove = 0;
+        int notesBelow = 0;
+        int tiesBelow = 0;
+        int unisonTies = 0;
+        for (size_t i = 0; i < n; ++i) {
+            if (notes[i] == primaryNote) {
+                continue;
+            }
+            const int noteDiff = compareNotesPos(primaryNote, notes[i]);
+            if (noteDiff == 0) { // unison
+                if (notes[i]->tieFor()) {
+                    unisonTies++;
+                }
+            }
+            if (noteDiff < 0) { // the note is above startNote
+                notesAbove++;
+                if (notes[i]->tieFor()) {
+                    tiesAbove++;
+                }
+            }
+            if (noteDiff > 0) { // the note is below startNote
+                notesBelow++;
+                if (notes[i]->tieFor()) {
+                    tiesBelow++;
+                }
+            }
+        }
+
+        if (tiesAbove == 0 && tiesBelow == 0 && unisonTies == 0) {
+            // this is the only tie in the chord.
+            if (notesAbove == notesBelow) {
+                return !primaryChord->up();
+            }
+            return notesAbove < notesBelow;
+        }
+        if (tiesAbove == tiesBelow) {
+            // this note is dead center, so its tie should go counter to the stem direction
+            return !primaryChord->up();
+        }
+        return tiesAbove < tiesBelow;
+    }
+    if (pivotPoint == primaryNote) {
+        // the current note is the lower of the only second or unison in the chord; tie goes down.
+        return false;
+    }
+    // if lower than the pivot, tie goes down, otherwise up
+    return compareNotesPos(primaryNote, pivotPoint) >= 0;
+}
+
+//! NOTE In staff spaces. The case is the place of the note in its chord (the outer note on the side the tie
+//! curves to, a note a second apart from a neighbour, any other inner note) and whether it is on a line
+static double tieEndPointOffsetSp(const Tie* tie, const Note* note, Grip startOrEnd, bool vertical)
+{
+    const StaffType* staffType = note->staffType();
+    if ((staffType && staffType->isTabStaff()) || tie->isLaissezVib() || tie->isPartialTie()) {
+        return 0.0;
+    }
+
+    const Chord* chord = note->chord();
+    const bool isOuter = tie->isOuterTieOfChord(startOrEnd);
+    bool isSecond = false;
+    if (!isOuter) {
+        const int secondInsideLine = tie->up() ? note->line() + 1 : note->line() - 1;
+        for (const Note* other : chord->notes()) {
+            const Tie* otherTie = startOrEnd == Grip::START ? other->tieFor() : other->tieBack();
+            if (other->line() == secondInsideLine && otherTie && computeTieDirection(otherTie) == tie->up()) {
+                isSecond = true;
+                break;
+            }
+        }
+    }
+
+    const bool onLine = note->line() % 2 == 0;
+
+    Sid sid = Sid::NOSTYLE;
+    if (isOuter) {
+        sid = vertical ? (onLine ? Sid::tieOuterLineNoteOffsetY : Sid::tieOuterSpaceNoteOffsetY)
+              : (onLine ? Sid::tieOuterLineNoteOffsetX : Sid::tieOuterSpaceNoteOffsetX);
+    } else if (isSecond) {
+        sid = vertical ? (onLine ? Sid::tieSecondLineNoteOffsetY : Sid::tieSecondSpaceNoteOffsetY)
+              : (onLine ? Sid::tieSecondLineNoteOffsetX : Sid::tieSecondSpaceNoteOffsetX);
+    } else {
+        sid = vertical ? (onLine ? Sid::tieInnerLineNoteOffsetY : Sid::tieInnerSpaceNoteOffsetY)
+              : (onLine ? Sid::tieInnerLineNoteOffsetX : Sid::tieInnerSpaceNoteOffsetX);
+    }
+
+    return tie->style().styleS(sid).val();
 }
 
 PointF SlurTieLayout::computeDefaultStartOrEndPoint(const Tie* tie, Grip startOrEnd)
@@ -2448,11 +2608,33 @@ PointF SlurTieLayout::computeDefaultStartOrEndPoint(const Tie* tie, Grip startOr
     }
 
     double visualInset = visualInsetSp * spatium * leftRightSign;
-    const double yOffset = tie->style().styleS(Sid::tieEndpointYOffset).val() * spatium * upSign; // TODO: style
+    const double yOffsetSp = tie->style().styleS(Sid::tieEndpointYOffset).val()
+                             + tieEndPointOffsetSp(tie, note, startOrEnd, true);
+    const double yOffset = yOffsetSp * spatium * upSign;
 
     result += PointF(visualInset, yOffset);
 
     return result;
+}
+
+//! NOTE After adjustX(), which replaces the x of an inner tie end by the clearance of the chord
+void SlurTieLayout::applyEndPointOffsetX(TieSegment* tieSegment, SlurTiePos& sPos, Grip startOrEnd)
+{
+    const bool start = startOrEnd == Grip::START;
+
+    const Tie* tie = tieSegment->tie();
+    const Note* note = start ? tie->startNote() : tie->endNote();
+    if (!note || note->shouldHideFret()) {
+        return;
+    }
+
+    const double offset = tieEndPointOffsetSp(tie, note, startOrEnd, false) * tieSegment->spatium() * (start ? 1 : -1);
+    if (muse::RealIsNull(offset)) {
+        return;
+    }
+
+    PointF& tiePoint = start ? sPos.p1 : sPos.p2;
+    tiePoint.setX(tiePoint.x() + offset);
 }
 
 double SlurTieLayout::noteOpticalCenterForTie(const Note* note, bool up)
@@ -3857,120 +4039,7 @@ void SlurTieLayout::calculateDirection(Tie* item)
     if (!item->startNote() && !item->endNote()) {
         return;
     }
-    const bool tieHasBothNotes = item->startNote() && item->endNote();
-
-    const Note* primaryNote = item->startNote() ? item->startNote() : item->endNote();
-    const Chord* primaryChord = primaryNote->chord();
-    const Measure* primaryMeasure = primaryChord->measure();
-
-    const Note* secondaryNote = tieHasBothNotes ? item->endNote() : nullptr;
-    const Chord* secondaryChord = secondaryNote ? secondaryNote->chord() : nullptr;
-    const Measure* secondaryMeasure = secondaryChord ? secondaryChord->measure() : nullptr;
-
-    if (item->slurDirection() == DirectionV::AUTO) {
-        std::vector<Note*> notes = primaryChord->notes();
-        size_t n = notes.size();
-        StaffType* st = item->staff()->staffType(primaryNote ? primaryNote->tick() : Fraction(0, 1));
-        bool simpleException = st && st->isSimpleTabStaff();
-        // if there are multiple voices, the tie direction goes on stem side
-        if (primaryMeasure->hasVoices(primaryChord->staffIdx(), primaryChord->tick(), primaryChord->actualTicks())) {
-            item->setUp(simpleException ? isUpVoice(primaryChord->voice()) : primaryChord->up());
-        } else if (tieHasBothNotes && secondaryMeasure->hasVoices(secondaryChord->staffIdx(), secondaryChord->tick(),
-                                                                  secondaryChord->actualTicks())) {
-            item->setUp(simpleException ? isUpVoice(secondaryChord->voice()) : secondaryChord->up());
-        } else if (n == 1) {
-            //
-            // single note
-            //
-            if (tieHasBothNotes && primaryChord->up() != secondaryChord->up()) {
-                // if stem direction is mixed, always up
-                item->setUp(true);
-            } else {
-                item->setUp(!primaryChord->up());
-            }
-        } else {
-            //
-            // chords
-            //
-            // first, find pivot point in chord (below which all ties curve down and above which all ties curve up)
-            Note* pivotPoint = nullptr;
-            bool multiplePivots = false;
-            for (size_t i = 0; i < n - 1; ++i) {
-                if (!notes[i]->tieFor()) {
-                    continue; // don't include notes that don't have ties
-                }
-                for (size_t j = i + 1; j < n; ++j) {
-                    if (!notes[j]->tieFor()) {
-                        continue;
-                    }
-                    int noteDiff = compareNotesPos(notes[i], notes[j]);
-                    if (!multiplePivots && std::abs(noteDiff) <= 1) {
-                        // TODO: Fix unison ties somehow--if noteDiff == 0 then we need to determine which of the unison is 'lower'
-                        if (pivotPoint) {
-                            multiplePivots = true;
-                            pivotPoint = nullptr;
-                        } else {
-                            pivotPoint = noteDiff < 0 ? notes[i] : notes[j];
-                        }
-                    }
-                }
-            }
-            if (!pivotPoint) {
-                // if the pivot point was not found (either there are no unisons/seconds or there are more than one),
-                // determine if this note is in the lower or upper half of this chord
-                int notesAbove = 0, tiesAbove = 0;
-                int notesBelow = 0, tiesBelow = 0;
-                int unisonTies = 0;
-                for (size_t i = 0; i < n; ++i) {
-                    if (notes[i] == primaryNote) {
-                        // skip counting if this note is the current note or if this note doesn't have a tie
-                        continue;
-                    }
-                    int noteDiff = compareNotesPos(primaryNote, notes[i]);
-                    if (noteDiff == 0) {  // unison
-                        if (notes[i]->tieFor()) {
-                            unisonTies++;
-                        }
-                    }
-                    if (noteDiff < 0) { // the note is above startNote
-                        notesAbove++;
-                        if (notes[i]->tieFor()) {
-                            tiesAbove++;
-                        }
-                    }
-                    if (noteDiff > 0) { // the note is below startNote
-                        notesBelow++;
-                        if (notes[i]->tieFor()) {
-                            tiesBelow++;
-                        }
-                    }
-                }
-
-                if (tiesAbove == 0 && tiesBelow == 0 && unisonTies == 0) {
-                    // this is the only tie in the chord.
-                    if (notesAbove == notesBelow) {
-                        item->setUp(!primaryChord->up());
-                    } else {
-                        item->setUp(notesAbove < notesBelow);
-                    }
-                } else if (tiesAbove == tiesBelow) {
-                    // this note is dead center, so its tie should go counter to the stem direction
-                    item->setUp(!primaryChord->up());
-                } else {
-                    item->setUp(tiesAbove < tiesBelow);
-                }
-            } else if (pivotPoint == primaryNote) {
-                // the current note is the lower of the only second or unison in the chord; tie goes down.
-                item->setUp(false);
-            } else {
-                // if lower than the pivot, tie goes down, otherwise up
-                int noteDiff = compareNotesPos(primaryNote, pivotPoint);
-                item->setUp(noteDiff >= 0);
-            }
-        }
-    } else {
-        item->setUp(item->slurDirection() == DirectionV::UP ? true : false);
-    }
+    item->setUp(computeTieDirection(item));
 }
 
 void SlurTieLayout::calculateIsInside(Tie* item)

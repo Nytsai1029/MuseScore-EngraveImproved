@@ -54,7 +54,7 @@ EoOption {
         }
     }
 
-    //! NOTE: applies a field change (from editor or preview drag handle), keeping span/distance invariants
+    //! NOTE: applies a field change (from editor, per-field reset or preview drag handle), keeping span/distance invariants
     function applyFieldValue(sid, newValue, optionsModel) {
         if (!Boolean(optionsModel) || !Boolean(sid)) {
             return
@@ -75,12 +75,75 @@ EoOption {
                 }
                 return
             }
+            if (curve.distanceSid === sid) {
+                var distSpanItem = optionsModel.item(curve.spanSid)
+                var targetDistItem = optionsModel.item(curve.distanceSid)
+                if (Boolean(targetDistItem)) {
+                    var maxDist = Boolean(distSpanItem) ? Math.max(0.0, Number(distSpanItem.value)) : newValue
+                    targetDistItem.value = Math.max(0.0, Math.min(maxDist, newValue))
+                }
+                return
+            }
         }
 
         var item = optionsModel.item(sid)
         if (Boolean(item)) {
             item.value = newValue
         }
+    }
+
+    //! NOTE: target value when resetting a single curve field, clamped to active span/height bounds
+    function resetTargetValue(sid, optionsModel) {
+        if (!Boolean(optionsModel) || !Boolean(sid)) {
+            return undefined
+        }
+
+        var item = optionsModel.item(sid)
+        if (!Boolean(item) || item.defaultValue === undefined) {
+            return undefined
+        }
+
+        var target = Number(item.defaultValue)
+        for (var i = 0; i < curves.length; ++i) {
+            var curve = curves[i]
+            if (curve.distanceSid === sid) {
+                var spanItem = optionsModel.item(curve.spanSid)
+                var span = Boolean(spanItem) ? Math.max(0.0, Number(spanItem.value)) : target
+                return Math.max(0.0, Math.min(span, target))
+            }
+            if (curve.heightSid === sid) {
+                var minItem = optionsModel.item("tieMinShoulderHeight")
+                var maxItem = optionsModel.item("tieMaxShoulderHeight")
+                var minH = Boolean(minItem) ? Number(minItem.value) : 0.3
+                var maxH = Math.max(minH, Boolean(maxItem) ? Number(maxItem.value) : 2.0)
+                return Math.max(minH, Math.min(maxH, target))
+            }
+        }
+
+        return target
+    }
+
+    //! NOTE: true only when resetting the field actually moves it towards its clamped default
+    function canResetField(sid, optionsModel) {
+        if (!curvesEnabled || !Boolean(optionsModel) || !Boolean(sid)) {
+            return false
+        }
+
+        var item = optionsModel.item(sid)
+        if (!Boolean(item) || item.isDefault) {
+            return false
+        }
+
+        var target = resetTargetValue(sid, optionsModel)
+        return target !== undefined && Math.abs(Number(item.value) - target) > 1e-6
+    }
+
+    function resetFieldValue(sid, optionsModel) {
+        var target = resetTargetValue(sid, optionsModel)
+        if (target === undefined) {
+            return
+        }
+        applyFieldValue(sid, target, optionsModel)
     }
 
     extraSids: {

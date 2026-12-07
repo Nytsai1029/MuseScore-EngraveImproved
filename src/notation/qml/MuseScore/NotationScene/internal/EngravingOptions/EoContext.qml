@@ -27,7 +27,10 @@ import QtQuick 2.15
 EoOption {
     kind: "context"
 
-    //! NOTE: a list of { value, title }
+    //! NOTE: preview variable replaced in the music, if any
+    property string variable: ""
+
+    //! NOTE: a list of { value, title, music }
     property var choices: []
 
     //! NOTE: the choice which is made; the page says which one is first

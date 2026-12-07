@@ -335,6 +335,7 @@ struct Event {
     bool small = false;             // `\\small`: a small (cue) chord or rest
     int slurStyle = 0;
     int slurDirection = 0;          // DirectionV: 0 auto, 1 up, 2 down
+    int tieDirection = 0;           // DirectionV: 0 auto, 1 up, 2 down
     bool slurFlat = false;          // CurveMode::FlatMiddle
     bool hammerOnPullOff = false;   // `\\hopoOn`: the slurs which begin at the chord are hammer-on / pull-off slurs
     bool laissezVibrer = false;
@@ -653,6 +654,11 @@ private:
             readVoices(token);
         } else if (text.startsWith('\\') && text != "\\\\") {
             handleCommand(token);
+        } else if (text.startsWith('$')) {
+            static const QRegularExpression NAME(R"(^\$[A-Za-z][A-Za-z0-9_]*$)");
+            if (!NAME.match(text).hasMatch()) {
+                fail("this is not a valid preview variable", token.position);
+            }
         } else if (text == "{" || text == "}" || text == ">>" || text == "\\\\") {
             fail(QString("%1 is not expected here").arg(text), token.position);
         } else {
@@ -787,6 +793,8 @@ private:
             m_slurStyle = lineStyleOf(text.mid(5));
         } else if (text == "\\slurUp" || text == "\\slurDown" || text == "\\slurAuto") {
             m_slurDirection = text == "\\slurAuto" ? 0 : (text == "\\slurUp" ? 1 : 2);
+        } else if (text == "\\tieUp" || text == "\\tieDown" || text == "\\tieAuto") {
+            m_tieDirection = text == "\\tieAuto" ? 0 : (text == "\\tieUp" ? 1 : 2);
         } else if (text == "\\slurFlat") {
             m_slurFlat = true;
         } else if (text == "\\hopoOn" || text == "\\hopoOff") {
@@ -2077,6 +2085,7 @@ private:
         event.slurFlat = m_slurFlat;
         event.hammerOnPullOff = m_hammerOnPullOff;
         event.tieStyle = m_tieStyle;
+        event.tieDirection = m_tieDirection;
         event.staff = m_staff;
         event.staffMove = m_crossStaff;
         event.ambitus = std::exchange(m_ambitus, false);
@@ -2147,6 +2156,7 @@ private:
     int m_slurDirection = 0;
     bool m_slurFlat = false;
     int m_tieStyle = 0;
+    int m_tieDirection = 0;
     std::map<int, bool> m_tabStaves;
     std::map<int, int> m_staffLines;
     QString m_longName;
@@ -2329,6 +2339,7 @@ private:
                 Link link { Link::Kind::Tie };
                 link.midi = pitch.midi;
                 link.subtype = from.tieStyle;
+                link.slurDirection = from.tieDirection;
                 connect(from, *to, link);
             }
         }

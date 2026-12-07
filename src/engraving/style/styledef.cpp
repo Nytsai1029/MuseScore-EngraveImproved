@@ -2572,6 +2572,19 @@ const std::array<StyleDef::StyleValue, size_t(Sid::STYLES)> StyleDef::styleValue
     styleDef(repeatPlayCountShow,         true),
     styleDef(repeatPlayCountShowSingleRepeats,           false),
     styleDef(systemObjectsBelowBottomStaff,              false),
+
+    styleDef(tieOuterLineNoteOffsetX,                    Spatium(0.0)),
+    styleDef(tieOuterSpaceNoteOffsetX,                   Spatium(0.0)),
+    styleDef(tieInnerLineNoteOffsetX,                    Spatium(0.0)),
+    styleDef(tieInnerSpaceNoteOffsetX,                   Spatium(0.0)),
+    styleDef(tieSecondLineNoteOffsetX,                   Spatium(0.0)),
+    styleDef(tieSecondSpaceNoteOffsetX,                  Spatium(0.0)),
+    styleDef(tieOuterLineNoteOffsetY,                    Spatium(0.0)),
+    styleDef(tieOuterSpaceNoteOffsetY,                   Spatium(0.0)),
+    styleDef(tieInnerLineNoteOffsetY,                    Spatium(0.0)),
+    styleDef(tieInnerSpaceNoteOffsetY,                   Spatium(0.0)),
+    styleDef(tieSecondLineNoteOffsetY,                   Spatium(0.0)),
+    styleDef(tieSecondSpaceNoteOffsetY,                  Spatium(0.0)),
 } };
 
 #undef styleDef

@@ -658,6 +658,42 @@ TEST_F(Notation_PreviewMusicTests, slurCommandsGiveDirectionAndFlatness)
 }
 
 /**
+ * @TEST_CASE tieCommandsGiveDirection
+ * @details `\tieUp` and `\tieDown` force the direction of ties which begin after them, and `\tieAuto` restores auto
+ */
+TEST_F(Notation_PreviewMusicTests, tieCommandsGiveDirection)
+{
+    ASSERT_TRUE(load("\\tieUp c'4~ c' \\tieDown d'4~ d' \\tieAuto e'4~ e'"));
+
+    const std::vector<Chord*> found = chords();
+    ASSERT_EQ(found.size(), 6u);
+
+    Tie* upTie = found[0]->notes().front()->tieFor();
+    Tie* downTie = found[2]->notes().front()->tieFor();
+    Tie* autoTie = found[4]->notes().front()->tieFor();
+    ASSERT_NE(upTie, nullptr);
+    ASSERT_NE(downTie, nullptr);
+    ASSERT_NE(autoTie, nullptr);
+
+    EXPECT_EQ(upTie->slurDirection(), DirectionV::UP);
+    EXPECT_EQ(downTie->slurDirection(), DirectionV::DOWN);
+    EXPECT_EQ(autoTie->slurDirection(), DirectionV::AUTO);
+}
+
+/**
+ * @TEST_CASE placeholderTokensAreAccepted
+ * @details Valid `$name` preview variable placeholders are accepted as no-ops during static parsing; malformed
+ *          `$` tokens fail with an error
+ */
+TEST_F(Notation_PreviewMusicTests, placeholderTokensAreAccepted)
+{
+    EXPECT_TRUE(load("$startStem c'4~ $endStem c'"));
+    EXPECT_FALSE(errorOf("$ c'4~ c'").empty());
+    EXPECT_FALSE(errorOf("$1bad c'4~ c'").empty());
+    EXPECT_FALSE(errorOf("$invalid-variable c'4~ c'").empty());
+}
+
+/**
  * @TEST_CASE tieOfOneNoteOfAChord
  * @details `~` after a note inside a chord ties only that note; the next chord need not have the others
  */

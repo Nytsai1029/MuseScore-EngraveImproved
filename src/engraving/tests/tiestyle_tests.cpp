@@ -23,6 +23,7 @@
 #include <gtest/gtest.h>
 
 #include <algorithm>
+#include <array>
 #include <cmath>
 #include <iostream>
 #include <memory>
@@ -59,6 +60,8 @@ using muse::draw::Transform;
 namespace {
 const String REF_SPANS_SCORE(u"tiestyle_data/referenceSpans.mscx");
 const String SIG_GAPS_SCORE(u"tiestyle_data/signatureGaps.mscx");
+const String END_POINT_CASES_SCORE(u"tiestyle_data/endPointCases.mscx");
+const String TAB_TIE_SCORE(u"midi/midirenderer_data/slide_to_tied_note.mscx");
 
 std::vector<TieSegment*> collectTieSegments(Score* score)
 {
@@ -460,6 +463,297 @@ TEST_F(Engraving_TieStyleTests, roundEndsAreRound)
     delete tieSeg->tie();
     delete slurSeg->slur();
     delete multiSlur->slur();
+}
+
+namespace {
+const std::array<Sid, 12> END_POINT_OFFSET_SIDS {
+    Sid::tieOuterLineNoteOffsetX, Sid::tieOuterSpaceNoteOffsetX,
+    Sid::tieInnerLineNoteOffsetX, Sid::tieInnerSpaceNoteOffsetX,
+    Sid::tieSecondLineNoteOffsetX, Sid::tieSecondSpaceNoteOffsetX,
+    Sid::tieOuterLineNoteOffsetY, Sid::tieOuterSpaceNoteOffsetY,
+    Sid::tieInnerLineNoteOffsetY, Sid::tieInnerSpaceNoteOffsetY,
+    Sid::tieSecondLineNoteOffsetY, Sid::tieSecondSpaceNoteOffsetY,
+};
+
+PointF noteSystemPos(const Note* note)
+{
+    const Chord* chord = note->chord();
+    return note->pos() + chord->pos() + chord->segment()->pos() + chord->measure()->pos();
+}
+
+PointF tieEndPointRelativeToNote(const TieSegment* seg, Grip grip)
+{
+    const Note* note = grip == Grip::START ? seg->tie()->startNote() : seg->tie()->endNote();
+    return seg->ups(grip).pos() - noteSystemPos(note);
+}
+}
+
+TEST_F(Engraving_TieStyleTests, endPointOffsetsKeepDefaults)
+{
+    std::unique_ptr<MasterScore> score(ScoreRW::readScore(END_POINT_CASES_SCORE));
+    ASSERT_NE(score, nullptr);
+
+    for (Sid sid : END_POINT_OFFSET_SIDS) {
+        EXPECT_DOUBLE_EQ(score->style().styleS(sid).val(), 0.0);
+    }
+}
+
+TEST_F(Engraving_TieStyleTests, endPointOffsetMovesOnlyItsNoteAndAxis)
+{
+    std::unique_ptr<MasterScore> score(ScoreRW::readScore(END_POINT_CASES_SCORE));
+    ASSERT_NE(score, nullptr);
+
+    score->style().set(Sid::tieEndpointStaffLineMargin, Spatium(0.0));
+    score->style().set(Sid::tieArcStaffLineMargin, Spatium(0.0));
+    score->style().set(Sid::tieArcStaffLineMarginShort, Spatium(0.0));
+    relayout(score.get());
+
+    enum class Position { Outer, Inner, Second };
+    struct Case {
+        Fraction tick;
+        int pitch;
+        Position position;
+        bool line;
+    };
+    const std::array<Case, 6> cases {{
+        { Fraction(0, 1), 71, Position::Outer, true },
+        { Fraction(1, 4), 69, Position::Outer, false },
+        { Fraction(1, 2), 67, Position::Inner, true },
+        { Fraction(3, 4), 65, Position::Inner, false },
+        { Fraction(1, 1), 67, Position::Second, true },
+        { Fraction(5, 4), 69, Position::Second, false },
+    }};
+
+    const auto findCase = [](const std::vector<TieSegment*>& ties, const Case& c) -> TieSegment* {
+        for (TieSegment* candidate : ties) {
+            if (candidate->tie()->tick() == c.tick && candidate->tie()->startNote()->pitch() == c.pitch) {
+                return candidate;
+            }
+        }
+        return nullptr;
+    };
+
+    const double sp = score->style().spatium();
+    const std::vector<TieSegment*> baseTies = collectTieSegments(score.get());
+    std::array<PointF, 6> baselineStart;
+    std::array<PointF, 6> baselineEnd;
+    for (size_t caseIndex = 0; caseIndex < cases.size(); ++caseIndex) {
+        TieSegment* seg = findCase(baseTies, cases[caseIndex]);
+        ASSERT_NE(seg, nullptr) << "baseline case " << caseIndex;
+        baselineStart[caseIndex] = tieEndPointRelativeToNote(seg, Grip::START);
+        baselineEnd[caseIndex] = tieEndPointRelativeToNote(seg, Grip::END);
+    }
+
+    for (size_t sidIndex = 0; sidIndex < END_POINT_OFFSET_SIDS.size(); ++sidIndex) {
+        for (double deltaSp : { 0.3, -0.2 }) {
+            score->style().set(END_POINT_OFFSET_SIDS[sidIndex], Spatium(deltaSp));
+            relayout(score.get());
+            const std::vector<TieSegment*> ties = collectTieSegments(score.get());
+
+            for (size_t caseIndex = 0; caseIndex < cases.size(); ++caseIndex) {
+                TieSegment* seg = findCase(ties, cases[caseIndex]);
+                ASSERT_NE(seg, nullptr) << "case " << caseIndex;
+
+                const bool xAxis = sidIndex < 6;
+                const Position position = static_cast<Position>((sidIndex % 6) / 2);
+                const bool line = (sidIndex % 2) == 0;
+                const bool matches = position == cases[caseIndex].position && line == cases[caseIndex].line;
+
+                const PointF actualStart = tieEndPointRelativeToNote(seg, Grip::START) - baselineStart[caseIndex];
+                const PointF actualEnd = tieEndPointRelativeToNote(seg, Grip::END) - baselineEnd[caseIndex];
+                const double expectedStartX = matches && xAxis ? deltaSp * sp : 0.0;
+                const double expectedEndX = matches && xAxis ? -deltaSp * sp : 0.0;
+                const double expectedY = matches && !xAxis ? -deltaSp * sp : 0.0;
+
+                EXPECT_NEAR(actualStart.x(), expectedStartX, 1e-6)
+                    << "sid " << sidIndex << " delta " << deltaSp << " case " << caseIndex << " start x";
+                EXPECT_NEAR(actualStart.y(), expectedY, 1e-6)
+                    << "sid " << sidIndex << " delta " << deltaSp << " case " << caseIndex << " start y";
+                EXPECT_NEAR(actualEnd.x(), expectedEndX, 1e-6)
+                    << "sid " << sidIndex << " delta " << deltaSp << " case " << caseIndex << " end x";
+                EXPECT_NEAR(actualEnd.y(), expectedY, 1e-6)
+                    << "sid " << sidIndex << " delta " << deltaSp << " case " << caseIndex << " end y";
+            }
+        }
+
+        score->style().set(END_POINT_OFFSET_SIDS[sidIndex], Spatium(0.0));
+    }
+}
+
+TEST_F(Engraving_TieStyleTests, endPointOffsetAutoDirectionSecondIndependentOfTraversalOrder)
+{
+    std::unique_ptr<MasterScore> score(ScoreRW::readScore(END_POINT_CASES_SCORE));
+    ASSERT_NE(score, nullptr);
+
+    score->style().set(Sid::tieEndpointStaffLineMargin, Spatium(0.0));
+    score->style().set(Sid::tieArcStaffLineMargin, Spatium(0.0));
+    score->style().set(Sid::tieArcStaffLineMarginShort, Spatium(0.0));
+    relayout(score.get());
+
+    const auto findAutoSecondLine = [](Score* s) -> TieSegment* {
+        for (TieSegment* seg : collectTieSegments(s)) {
+            if (seg->tie()->tick() == Fraction(2, 1) && seg->tie()->startNote()->pitch() == 67) {
+                return seg;
+            }
+        }
+        return nullptr;
+    };
+
+    TieSegment* baseSeg = findAutoSecondLine(score.get());
+    ASSERT_NE(baseSeg, nullptr);
+    ASSERT_EQ(baseSeg->tie()->slurDirection(), DirectionV::AUTO);
+    ASSERT_FALSE(baseSeg->tie()->up());
+
+    const PointF baseStart = tieEndPointRelativeToNote(baseSeg, Grip::START);
+    const PointF baseEnd = tieEndPointRelativeToNote(baseSeg, Grip::END);
+    const double sp = score->style().spatium();
+
+    // Force every tie's cached m_up to the opposite direction so the first layout pass must not rely on
+    // a previously cached neighbour direction when visiting lower pitch G4 before upper neighbour A4.
+    for (TieSegment* seg : collectTieSegments(score.get())) {
+        seg->tie()->setUp(true);
+    }
+
+    score->style().set(Sid::tieSecondLineNoteOffsetX, Spatium(0.25));
+    score->style().set(Sid::tieSecondLineNoteOffsetY, Spatium(0.25));
+    relayout(score.get());
+
+    TieSegment* firstPass = findAutoSecondLine(score.get());
+    ASSERT_NE(firstPass, nullptr);
+    ASSERT_FALSE(firstPass->tie()->up());
+
+    const PointF firstStart = tieEndPointRelativeToNote(firstPass, Grip::START);
+    const PointF firstEnd = tieEndPointRelativeToNote(firstPass, Grip::END);
+    EXPECT_NEAR((firstStart - baseStart).x(), 0.25 * sp, 1e-6);
+    EXPECT_NEAR((firstStart - baseStart).y(), 0.25 * sp, 1e-6);
+    EXPECT_NEAR((firstEnd - baseEnd).x(), -0.25 * sp, 1e-6);
+    EXPECT_NEAR((firstEnd - baseEnd).y(), 0.25 * sp, 1e-6);
+
+    relayout(score.get());
+    TieSegment* secondPass = findAutoSecondLine(score.get());
+    ASSERT_NE(secondPass, nullptr);
+    EXPECT_NEAR(tieEndPointRelativeToNote(secondPass, Grip::START).x(), firstStart.x(), 1e-6);
+    EXPECT_NEAR(tieEndPointRelativeToNote(secondPass, Grip::START).y(), firstStart.y(), 1e-6);
+    EXPECT_NEAR(tieEndPointRelativeToNote(secondPass, Grip::END).x(), firstEnd.x(), 1e-6);
+    EXPECT_NEAR(tieEndPointRelativeToNote(secondPass, Grip::END).y(), firstEnd.y(), 1e-6);
+}
+
+TEST_F(Engraving_TieStyleTests, endPointOffsetAppliesAcrossSystemBreak)
+{
+    std::unique_ptr<MasterScore> score(ScoreRW::readScore(END_POINT_CASES_SCORE));
+    ASSERT_NE(score, nullptr);
+
+    score->style().set(Sid::tieEndpointStaffLineMargin, Spatium(0.0));
+    score->style().set(Sid::tieArcStaffLineMargin, Spatium(0.0));
+    score->style().set(Sid::tieArcStaffLineMarginShort, Spatium(0.0));
+    relayout(score.get());
+
+    const auto findCrossSystem = [](Score* s) -> std::pair<TieSegment*, TieSegment*> {
+        TieSegment* beginSeg = nullptr;
+        TieSegment* endSeg = nullptr;
+        for (TieSegment* seg : collectTieSegments(s)) {
+            if (seg->tie()->tick() == Fraction(3, 1) && seg->tie()->startNote()->pitch() == 71) {
+                if (seg->isBeginType()) {
+                    beginSeg = seg;
+                } else if (seg->isEndType()) {
+                    endSeg = seg;
+                }
+            }
+        }
+        return { beginSeg, endSeg };
+    };
+
+    const auto [baseBegin, baseEnd] = findCrossSystem(score.get());
+    ASSERT_NE(baseBegin, nullptr);
+    ASSERT_NE(baseEnd, nullptr);
+
+    const PointF baseBeginStart = tieEndPointRelativeToNote(baseBegin, Grip::START);
+    const PointF baseEndFinish = tieEndPointRelativeToNote(baseEnd, Grip::END);
+    const double sp = score->style().spatium();
+
+    score->style().set(Sid::tieOuterLineNoteOffsetX, Spatium(0.3));
+    score->style().set(Sid::tieOuterLineNoteOffsetY, Spatium(0.25));
+    relayout(score.get());
+
+    const auto [afterBegin, afterEnd] = findCrossSystem(score.get());
+    ASSERT_NE(afterBegin, nullptr);
+    ASSERT_NE(afterEnd, nullptr);
+
+    const PointF deltaBegin = tieEndPointRelativeToNote(afterBegin, Grip::START) - baseBeginStart;
+    const PointF deltaEnd = tieEndPointRelativeToNote(afterEnd, Grip::END) - baseEndFinish;
+    EXPECT_NEAR(deltaBegin.x(), 0.3 * sp, 1e-6);
+    EXPECT_NEAR(deltaBegin.y(), -0.25 * sp, 1e-6);
+    EXPECT_NEAR(deltaEnd.x(), -0.3 * sp, 1e-6);
+    EXPECT_NEAR(deltaEnd.y(), -0.25 * sp, 1e-6);
+}
+
+TEST_F(Engraving_TieStyleTests, endPointOffsetsDoNotAffectTabStaff)
+{
+    std::unique_ptr<MasterScore> score(ScoreRW::readScore(TAB_TIE_SCORE));
+    ASSERT_NE(score, nullptr);
+
+    score->style().set(Sid::tieEndpointStaffLineMargin, Spatium(0.0));
+    score->style().set(Sid::tieArcStaffLineMargin, Spatium(0.0));
+    score->style().set(Sid::tieArcStaffLineMarginShort, Spatium(0.0));
+    relayout(score.get());
+
+    struct Baseline {
+        const Tie* tie = nullptr;
+        bool isTab = false;
+        PointF start;
+        PointF end;
+    };
+    std::vector<Baseline> baselines;
+    size_t tabCount = 0;
+    size_t standardCount = 0;
+    for (TieSegment* seg : collectTieSegments(score.get())) {
+        const StaffType* st = seg->tie()->startNote()->staffType();
+        const bool isTab = st && st->isTabStaff();
+        baselines.push_back({
+            seg->tie(),
+            isTab,
+            tieEndPointRelativeToNote(seg, Grip::START),
+            tieEndPointRelativeToNote(seg, Grip::END),
+        });
+        if (isTab) {
+            ++tabCount;
+        } else {
+            ++standardCount;
+        }
+    }
+    ASSERT_GT(tabCount, 0u);
+    ASSERT_GT(standardCount, 0u);
+
+    for (Sid sid : END_POINT_OFFSET_SIDS) {
+        score->style().set(sid, Spatium(0.3));
+    }
+    relayout(score.get());
+
+    const double sp = score->style().spatium();
+    for (const Baseline& base : baselines) {
+        TieSegment* seg = nullptr;
+        for (TieSegment* candidate : collectTieSegments(score.get())) {
+            if (candidate->tie() == base.tie) {
+                seg = candidate;
+                break;
+            }
+        }
+        ASSERT_NE(seg, nullptr);
+
+        const PointF deltaStart = tieEndPointRelativeToNote(seg, Grip::START) - base.start;
+        const PointF deltaEnd = tieEndPointRelativeToNote(seg, Grip::END) - base.end;
+        if (base.isTab) {
+            EXPECT_NEAR(deltaStart.x(), 0.0, 1e-6);
+            EXPECT_NEAR(deltaStart.y(), 0.0, 1e-6);
+            EXPECT_NEAR(deltaEnd.x(), 0.0, 1e-6);
+            EXPECT_NEAR(deltaEnd.y(), 0.0, 1e-6);
+        } else {
+            EXPECT_NEAR(deltaStart.x(), 0.3 * sp, 1e-6);
+            EXPECT_NEAR(deltaEnd.x(), -0.3 * sp, 1e-6);
+            EXPECT_NEAR(std::abs(deltaStart.y()), 0.3 * sp, 1e-6);
+            EXPECT_NEAR(std::abs(deltaEnd.y()), 0.3 * sp, 1e-6);
+        }
+    }
 }
 
 TEST_F(Engraving_TieStyleTests, gapAtSignatures)

@@ -2624,6 +2624,19 @@ enum class Sid {
 
     systemObjectsBelowBottomStaff,
 
+    tieOuterLineNoteOffsetX,
+    tieOuterSpaceNoteOffsetX,
+    tieInnerLineNoteOffsetX,
+    tieInnerSpaceNoteOffsetX,
+    tieSecondLineNoteOffsetX,
+    tieSecondSpaceNoteOffsetX,
+    tieOuterLineNoteOffsetY,
+    tieOuterSpaceNoteOffsetY,
+    tieInnerLineNoteOffsetY,
+    tieInnerSpaceNoteOffsetY,
+    tieSecondLineNoteOffsetY,
+    tieSecondSpaceNoteOffsetY,
+
     STYLES
     ///\}
 };

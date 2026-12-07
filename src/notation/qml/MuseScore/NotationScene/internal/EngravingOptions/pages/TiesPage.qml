@@ -134,16 +134,16 @@ EoPage {
     EoSection {
         title: qsTrc("notation/engravingoptions", "Connection and end points")
         music: situation.value === "inner"
-               ? (stemDir.value === "up" ? "\\stemUp <c' e' g'>2~ <c' e' g'>2"
-                  : stemDir.value === "down" ? "\\stemDown <c' e' g'>2~ <c' e' g'>2"
-                  : "<c'' e'' g''>2~ <c'' e'' g''>2")
+               ? (notePos.value === "space"
+                  ? "$startStem $tieDir <a' c''~ e''>2 $endStem <a' c'' e''>2"
+                  : "$startStem $tieDir <g' b'~ d''>2 $endStem <g' b' d''>2")
                : situation.value === "second"
-               ? (stemDir.value === "up" ? "\\stemUp <c' d' g'>2~ <c' d' g'>2"
-                  : stemDir.value === "down" ? "\\stemDown <c' d' g'>2~ <c' d' g'>2"
-                  : "<c'' d'' g''>2~ <c'' d'' g''>2")
-               : (stemDir.value === "up" ? "\\stemUp a'2~ a'2"
-                  : stemDir.value === "down" ? "\\stemDown e''2~ e''2"
-                  : "a'2~ a'2 | e''2~ e''2")
+               ? (notePos.value === "space"
+                  ? "$startStem $tieDir <f' a'~ b'~ c''~ e''>2 $endStem <f' a' b' c'' e''>2"
+                  : "$startStem $tieDir <e' g'~ a'~ b'~ d''>2 $endStem <e' g' a' b' d''>2")
+               : (notePos.value === "space"
+                  ? "$startStem $tieDir c''2~ $endStem c''2"
+                  : "$startStem $tieDir b'2~ $endStem b'2")
 
         EoContext {
             id: situation
@@ -158,14 +158,52 @@ EoPage {
         }
 
         EoContext {
-            id: stemDir
+            id: notePos
 
-            title: qsTrc("notation/engravingoptions", "Stem direction")
+            title: qsTrc("notation/engravingoptions", "Note position")
+            value: "line"
+            choices: [
+                { value: "line", title: qsTrc("notation/engravingoptions", "Line note") },
+                { value: "space", title: qsTrc("notation/engravingoptions", "Space note") }
+            ]
+        }
+
+        EoContext {
+            id: startStem
+
+            variable: "startStem"
+            title: qsTrc("notation/engravingoptions", "Start stem")
             value: "auto"
             choices: [
-                { value: "auto", title: qsTrc("notation/engravingoptions", "Auto") },
-                { value: "up", title: qsTrc("notation/engravingoptions", "Up") },
-                { value: "down", title: qsTrc("notation/engravingoptions", "Down") }
+                { value: "auto", title: qsTrc("notation/engravingoptions", "Auto"), music: "\\stemNeutral" },
+                { value: "up", title: qsTrc("notation/engravingoptions", "Up"), music: "\\stemUp" },
+                { value: "down", title: qsTrc("notation/engravingoptions", "Down"), music: "\\stemDown" }
+            ]
+        }
+
+        EoContext {
+            id: tieDir
+
+            variable: "tieDir"
+            title: qsTrc("notation/engravingoptions", "Tie direction")
+            value: "auto"
+            choices: [
+                { value: "auto", title: qsTrc("notation/engravingoptions", "Auto"), music: "\\tieAuto" },
+                { value: "up", title: qsTrc("notation/engravingoptions", "Up"), music: "\\tieUp" },
+                { value: "down", title: qsTrc("notation/engravingoptions", "Down"), music: "\\tieDown" }
+            ]
+        }
+
+        EoContext {
+            id: endStem
+
+            variable: "endStem"
+            title: qsTrc("notation/engravingoptions", "End stem")
+            value: "auto"
+            choices: [
+                { value: "auto", title: qsTrc("notation/engravingoptions", "Auto"), music: "\\stemNeutral" },
+                { value: "up", title: qsTrc("notation/engravingoptions", "Up"), music: "\\stemUp" },
+                { value: "down", title: qsTrc("notation/engravingoptions", "Down"), music: "\\stemDown" }
             ]
         }
 
@@ -200,7 +238,7 @@ EoPage {
 
         EoNumber {
             sid: "tieInsideInset"
-            music: "c''2~ c''2"
+            music: "$startStem $tieDir c''2~ $endStem c''2"
             musicStyle: ({ tiePlacementSingleNote: 1 })
             title: qsTrc("notation/engravingoptions", "Inside tie: gap to notehead")
             hint: qsTrc("notation/engravingoptions",
@@ -208,6 +246,140 @@ EoPage {
                         "slash noteheads and on hidden fret marks.")
             max: 1
         }
+
+        EoGrid {
+            title: qsTrc("notation/engravingoptions", "Horizontal end-point offset")
+            hint: qsTrc("notation/engravingoptions",
+                        "Added to the base horizontal placement on standard staves (not tablature); positive values " +
+                        "move both ends towards the middle of the tie. Negative values can pull an end back into " +
+                        "avoided items.")
+            rowTitles: [
+                qsTrc("notation/engravingoptions", "Single note / outer note of a chord"),
+                qsTrc("notation/engravingoptions", "Inner note of a chord"),
+                qsTrc("notation/engravingoptions", "Inner second")
+            ]
+            columnTitles: [
+                qsTrc("notation/engravingoptions", "Line note"),
+                qsTrc("notation/engravingoptions", "Space note")
+            ]
+
+            EoNumber {
+                sid: "tieOuterLineNoteOffsetX"
+                music: "$startStem $tieDir b'2~ $endStem b'2"
+                min: -1
+                max: 1
+            }
+
+            EoNumber {
+                sid: "tieOuterSpaceNoteOffsetX"
+                music: "$startStem $tieDir c''2~ $endStem c''2"
+                min: -1
+                max: 1
+            }
+
+            EoNumber {
+                sid: "tieInnerLineNoteOffsetX"
+                music: "$startStem $tieDir <g' b'~ d''>2 $endStem <g' b' d''>2"
+                min: -1
+                max: 1
+            }
+
+            EoNumber {
+                sid: "tieInnerSpaceNoteOffsetX"
+                music: "$startStem $tieDir <a' c''~ e''>2 $endStem <a' c'' e''>2"
+                min: -1
+                max: 1
+            }
+
+            EoNumber {
+                sid: "tieSecondLineNoteOffsetX"
+                music: "$startStem $tieDir <e' g'~ a'~ b'~ d''>2 $endStem <e' g' a' b' d''>2"
+                min: -1
+                max: 1
+            }
+
+            EoNumber {
+                sid: "tieSecondSpaceNoteOffsetX"
+                music: "$startStem $tieDir <f' a'~ b'~ c''~ e''>2 $endStem <f' a' b' c'' e''>2"
+                min: -1
+                max: 1
+            }
+        }
+
+        EoGrid {
+            title: qsTrc("notation/engravingoptions", "Vertical end-point offset")
+            hint: qsTrc("notation/engravingoptions",
+                        "Added to ‘Vertical offset from notehead’ on standard staves (not tablature); positive " +
+                        "values move ends away from the notehead in the curve direction. Horizontal alignment of " +
+                        "matching endpoints and staff-line avoidance may still adjust the final vertical position.")
+            rowTitles: [
+                qsTrc("notation/engravingoptions", "Single note / outer note of a chord"),
+                qsTrc("notation/engravingoptions", "Inner note of a chord"),
+                qsTrc("notation/engravingoptions", "Inner second")
+            ]
+            columnTitles: [
+                qsTrc("notation/engravingoptions", "Line note"),
+                qsTrc("notation/engravingoptions", "Space note")
+            ]
+
+            EoNumber {
+                sid: "tieOuterLineNoteOffsetY"
+                music: "$startStem $tieDir b'2~ $endStem b'2"
+                min: -1
+                max: 1
+            }
+
+            EoNumber {
+                sid: "tieOuterSpaceNoteOffsetY"
+                music: "$startStem $tieDir c''2~ $endStem c''2"
+                min: -1
+                max: 1
+            }
+
+            EoNumber {
+                sid: "tieInnerLineNoteOffsetY"
+                music: "$startStem $tieDir <g' b'~ d''>2 $endStem <g' b' d''>2"
+                min: -1
+                max: 1
+            }
+
+            EoNumber {
+                sid: "tieInnerSpaceNoteOffsetY"
+                music: "$startStem $tieDir <a' c''~ e''>2 $endStem <a' c'' e''>2"
+                min: -1
+                max: 1
+            }
+
+            EoNumber {
+                sid: "tieSecondLineNoteOffsetY"
+                music: "$startStem $tieDir <e' g'~ a'~ b'~ d''>2 $endStem <e' g' a' b' d''>2"
+                min: -1
+                max: 1
+            }
+
+            EoNumber {
+                sid: "tieSecondSpaceNoteOffsetY"
+                music: "$startStem $tieDir <f' a'~ b'~ c''~ e''>2 $endStem <f' a' b' c'' e''>2"
+                min: -1
+                max: 1
+            }
+        }
+
+        EoNumber {
+            sid: "tieSlashNoteheadCenterOffset"
+            music: "\\slash b'4~ \\slash b'4 \\slash b'4~ \\slash b'4"
+            title: qsTrc("notation/engravingoptions", "Slash noteheads: distance of the tie from the tip of the slash")
+            hint: qsTrc("notation/engravingoptions",
+                        "On slash noteheads a tie above is attached near the upper right tip of the slash and a tie " +
+                        "below near the lower left tip; this is how far inwards from the tip.")
+            min: -1
+            max: 1
+            step: 0.05
+        }
+    }
+
+    EoSection {
+        title: qsTrc("notation/engravingoptions", "End point avoidance")
 
         EoNumber {
             sid: "tieItemPadding"
@@ -241,6 +413,18 @@ EoPage {
         }
 
         EoNumber {
+            sid: "tieEndpointStaffLineMargin"
+            music: "d''2~ d''2"
+            title: qsTrc("notation/engravingoptions", "End point distance from staff lines")
+            hint: qsTrc("notation/engravingoptions",
+                        "A tie end never stops closer than this to the staff line it curves towards: it is moved to " +
+                        "this distance on the far side of that line.")
+            max: 0.45
+            step: 0.025
+            decimals: 3
+        }
+
+        EoNumber {
             sid: "tieItemDetectionMarginArcSide"
             music: "<e'~ g'~ b'>2 <e' g' bes'>2"
             musicStyle: ({ tiePlacementChord: 1, tieEndpointYOffset: -0.25 })
@@ -262,18 +446,6 @@ EoPage {
                         "The same reach on the side the tie curves away from: below the end point of a tie curving " +
                         "up.")
             max: 2
-            step: 0.05
-        }
-
-        EoNumber {
-            sid: "tieSlashNoteheadCenterOffset"
-            music: "\\slash b'4~ \\slash b'4 \\slash b'4~ \\slash b'4"
-            title: qsTrc("notation/engravingoptions", "Slash noteheads: distance of the tie from the tip of the slash")
-            hint: qsTrc("notation/engravingoptions",
-                        "On slash noteheads a tie above is attached near the upper right tip of the slash and a tie " +
-                        "below near the lower left tip; this is how far inwards from the tip.")
-            min: -1
-            max: 1
             step: 0.05
         }
     }
@@ -468,18 +640,6 @@ EoPage {
                         "The least white space between two neighbouring ties of a chord which curve the same way; " +
                         "ties which would be closer have their arcs pushed apart.")
             max: 1
-            step: 0.025
-            decimals: 3
-        }
-
-        EoNumber {
-            sid: "tieEndpointStaffLineMargin"
-            music: "d''2~ d''2"
-            title: qsTrc("notation/engravingoptions", "End point distance from staff lines")
-            hint: qsTrc("notation/engravingoptions",
-                        "A tie end never stops closer than this to the staff line it curves towards: it is moved to " +
-                        "this distance on the far side of that line.")
-            max: 0.45
             step: 0.025
             decimals: 3
         }
