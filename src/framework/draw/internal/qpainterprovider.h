@@ -21,10 +21,13 @@
  */
 #pragma once
 
+#include <vector>
+
 #include "../ipaintprovider.h"
 
 class QPainter;
 class QImage;
+class QString;
 
 namespace muse::draw {
 class DrawObjectsLogger;
@@ -94,13 +97,29 @@ protected:
     QPainter* m_painter = nullptr;
 
 private:
+    struct SavedState {
+        Font font;
+        Pen pen;
+        Brush brush;
+        Transform transform;
+        bool fontValid = false;
+        bool penValid = false;
+        bool brushValid = false;
+    };
+
+    void drawQStringText(const PointF& point, const QString& text);
+
     bool m_ownsPainter = false;
     bool m_drawTextAsPath = false;
     DrawObjectsLogger* m_drawObjectsLogger = nullptr;
     Font m_font;
     Pen m_pen;
     Brush m_brush;
+    bool m_fontValid = false;
+    bool m_penValid = false;
+    bool m_brushValid = false;
 
     Transform m_transform;
+    std::vector<SavedState> m_stateStack;
 };
 }

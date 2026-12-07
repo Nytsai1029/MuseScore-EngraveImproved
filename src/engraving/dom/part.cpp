@@ -776,6 +776,9 @@ void Part::clearHarpDiagrams()
 
 HarpPedalDiagram* Part::currentHarpDiagram(const Fraction& tick) const
 {
+    if (harpDiagrams.empty()) {
+        return nullptr;
+    }
     auto i = harpDiagrams.upper_bound(tick.ticks());
     if (i != harpDiagrams.begin()) {
         --i;

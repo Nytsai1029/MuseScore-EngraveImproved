@@ -23,6 +23,9 @@
 #ifndef MU_ENGRAVING_PAGE_H
 #define MU_ENGRAVING_PAGE_H
 
+#include <array>
+#include <map>
+#include <memory>
 #include <vector>
 
 #include "engravingitem.h"
@@ -50,11 +53,57 @@ class Page final : public EngravingItem
     DECLARE_CLASSOF(ElementType::PAGE)
 
 public:
+    struct LayoutData : public EngravingItem::LayoutData {
+        static constexpr int HEADER_FOOTER_COUNT = 6;
+
+        struct HeaderFooterCacheEntry {
+            bool valid = false;
+            String rawTemplate;
+            page_idx_t pageNo = 0;
+            size_t npages = 0;
+            int pageNumberOffset = 0;
+            double pixelRatio = 0.0;
+            double pageWidth = 0.0;
+            double pageHeight = 0.0;
+            double lm = 0.0;
+            double rm = 0.0;
+            double tm = 0.0;
+            double bm = 0.0;
+            bool scoreDirty = false;
+            bool scoreSaved = false;
+            String partName;
+            String copyright;
+            String filePath;
+            std::map<String, String> metaTags;
+            std::map<String, String> masterMetaTags;
+            std::vector<PropertyValue> styleValues;
+            std::unique_ptr<Text> text;
+        };
+
+        mutable std::array<HeaderFooterCacheEntry, HEADER_FOOTER_COUNT> headerFooters;
+
+        void resetHeaderFooters() const
+        {
+            for (HeaderFooterCacheEntry& entry : headerFooters) {
+                entry.valid = false;
+                entry.text.reset();
+            }
+        }
+
+        void reset() override
+        {
+            EngravingItem::LayoutData::reset();
+            resetHeaderFooters();
+        }
+    };
+    DECLARE_LAYOUTDATA_METHODS(Page)
+
     // Score Tree functions
     EngravingObject* scanParent() const override;
     EngravingObjectList scanChildren() const override;
 
     Page* clone() const override { return new Page(*this); }
+    void styleChanged() override;
     const std::vector<System*>& systems() const { return m_systems; }
     std::vector<System*>& systems() { return m_systems; }
     System* system(size_t idx) { return m_systems[idx]; }

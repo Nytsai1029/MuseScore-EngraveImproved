@@ -685,12 +685,15 @@ void TDraw::draw(const BarLine* item, Painter* painter)
 {
     TRACE_DRAW_ITEM;
 
-    painter->save();
-    setMask(item, painter);
-
     const BarLine::LayoutData* data = item->ldata();
     IF_ASSERT_FAILED(data) {
         return;
+    }
+
+    const bool hasMask = !data->mask().empty();
+    if (hasMask) {
+        painter->save();
+        setMask(item, painter);
     }
 
     switch (item->barLineType()) {
@@ -862,7 +865,9 @@ void TDraw::draw(const BarLine* item, Painter* painter)
         }
     }
 
-    painter->restore();
+    if (hasMask) {
+        painter->restore();
+    }
 }
 
 void TDraw::draw(const Beam* item, Painter* painter)
@@ -2028,11 +2033,16 @@ void TDraw::draw(const LaissezVibSegment* item, muse::draw::Painter* painter)
 {
     const LaissezVibSegment::LayoutData* ldata = item->ldata();
     if (item->score()->style().styleB(Sid::laissezVibUseSmuflSym) && !item->isEdited()) {
-        painter->save();
-        setMask(item, painter);
+        const bool hasMask = !ldata->mask().empty();
+        if (hasMask) {
+            painter->save();
+            setMask(item, painter);
+        }
         painter->setPen(item->curColor());
         item->drawSymbol(ldata->symbol, painter);
-        painter->restore();
+        if (hasMask) {
+            painter->restore();
+        }
     } else {
         draw(static_cast<const TieSegment*>(item), painter);
     }
@@ -2232,18 +2242,20 @@ void TDraw::draw(const Note* item, Painter* painter)
 
     auto config = item->configuration();
 
-    bool negativeFret = item->negativeFretUsed() && item->staff()->isTabStaff(item->tick());
+    const Staff* staff = item->staff();
+    const Chord* chord = item->chord();
+    const bool tablature = staff && staff->isTabStaff(chord ? chord->tick() : item->tick());
+    const bool negativeFret = item->negativeFretUsed() && tablature;
 
     Color c(negativeFret ? config->criticalColor() : item->curColor());
     painter->setPen(c);
-    bool tablature = item->staff() && item->staff()->isTabStaff(item->chord()->tick());
 
     // tablature
     if (tablature) {
         if (item->displayFret() == Note::DisplayFretOption::Hide || item->shouldHideFret()) {
             return;
         }
-        const Staff* st = item->staff();
+        const Staff* st = staff;
         const StaffType* tab = st->staffTypeForElement(item);
 
         if (negativeFret || (item->fretConflict() && !item->score()->printing() && item->score()->showUnprintable())) {                    //on fret conflict, draw on red background
@@ -2266,28 +2278,31 @@ void TDraw::draw(const Note* item, Painter* painter)
     // NOT tablature
     else {
         // skip drawing, if second note of a cross-measure value
-        if (item->chord() && item->chord()->crossMeasure() == CrossMeasure::SECOND) {
+        if (chord && chord->crossMeasure() == CrossMeasure::SECOND) {
             return;
         }
-        // warn if pitch extends usable range of instrument
-        // by coloring the notehead
-        if (item->chord() && item->chord()->segment() && item->staff()
-            && !item->score()->printing() && MScore::warnPitchRange && !item->staff()->isDrumStaff(item->chord()->tick())) {
-            const Instrument* in = item->part()->instrument(item->chord()->tick());
-            int i = item->ppitch();
-            if (i < in->minPitchP() || i > in->maxPitchP()) {
-                painter->setPen(
-                    item->selected() ? config->criticalSelectedColor() : config->criticalColor());
-            } else if (i < in->minPitchA() || i > in->maxPitchA()) {
-                painter->setPen(item->selected() ? config->warningSelectedColor() : config->warningColor());
-            }
-        }
-        // Warn if notes are unplayable based on previous harp diagram setting
-        if (item->chord() && item->chord()->segment() && item->staff() && !item->score()->printing()
-            && !item->staff()->isDrumStaff(item->chord()->tick())) {
-            HarpPedalDiagram* prevDiagram = item->part()->currentHarpDiagram(item->chord()->segment()->tick());
-            if (prevDiagram && !prevDiagram->isTpcPlayable(item->tpc())) {
-                painter->setPen(item->selected() ? config->criticalSelectedColor() : config->criticalColor());
+        if (chord && chord->segment() && staff && !item->score()->printing()) {
+            const Part* part = item->part();
+            const Instrument* in = part->instrument(chord->tick());
+            if (!in->useDrumset()) {
+                // warn if pitch extends usable range of instrument
+                // by coloring the notehead
+                if (MScore::warnPitchRange) {
+                    int i = item->ppitch();
+                    if (i < in->minPitchP() || i > in->maxPitchP()) {
+                        painter->setPen(
+                            item->selected() ? config->criticalSelectedColor() : config->criticalColor());
+                    } else if (i < in->minPitchA() || i > in->maxPitchA()) {
+                        painter->setPen(item->selected() ? config->warningSelectedColor() : config->warningColor());
+                    }
+                }
+                // Warn if notes are unplayable based on previous harp diagram setting
+                if (part->hasHarpDiagrams()) {
+                    HarpPedalDiagram* prevDiagram = part->currentHarpDiagram(chord->segment()->tick());
+                    if (prevDiagram && !prevDiagram->isTpcPlayable(item->tpc())) {
+                        painter->setPen(item->selected() ? config->criticalSelectedColor() : config->criticalColor());
+                    }
+                }
             }
         }
         // draw blank notehead to avoid staff and ledger lines
@@ -2361,7 +2376,6 @@ void TDraw::draw(const Page* item, Painter* painter)
         p->translate(text->pos());
         draw(text, p);
         p->translate(-text->pos());
-        text->resetExplicitParent();
     };
 
     String s1, s2, s3;
@@ -2592,8 +2606,11 @@ void TDraw::draw(const SlurSegment* item, Painter* painter)
 {
     TRACE_DRAW_ITEM;
 
-    painter->save();
-    setMask(item, painter);
+    const bool hasMask = !item->ldata()->mask().empty();
+    if (hasMask) {
+        painter->save();
+        setMask(item, painter);
+    }
 
     Pen pen(item->curColor());
     double mag = item->staff() ? item->staff()->staffMag(item->slur()->tick()) : 1.0;
@@ -2630,7 +2647,9 @@ void TDraw::draw(const SlurSegment* item, Painter* painter)
     painter->setPen(pen);
     painter->drawPath(item->ldata()->path());
 
-    painter->restore();
+    if (hasMask) {
+        painter->restore();
+    }
 }
 
 void TDraw::draw(const Spacer* item, Painter* painter)
@@ -2652,14 +2671,18 @@ void TDraw::draw(const Spacer* item, Painter* painter)
 void TDraw::draw(const StaffLines* item, Painter* painter)
 {
     TRACE_DRAW_ITEM;
-    painter->save();
-
-    setMask(item, painter);
+    const bool hasMask = !item->ldata()->mask().empty();
+    if (hasMask) {
+        painter->save();
+        setMask(item, painter);
+    }
 
     painter->setPen(Pen(item->curColor(), item->lw(), PenStyle::SolidLine, PenCapStyle::FlatCap));
     painter->drawLines(item->lines());
 
-    painter->restore();
+    if (hasMask) {
+        painter->restore();
+    }
 }
 
 void TDraw::draw(const StaffState* item, Painter* painter)
@@ -3067,10 +3090,13 @@ void TDraw::draw(const TieSegment* item, Painter* painter)
         return;
     }
 
-    painter->save();
-    setMask(item, painter);
+    const bool hasMask = !item->ldata()->mask().empty();
+    if (hasMask) {
+        painter->save();
+        setMask(item, painter);
+    }
 
-    Color penColor = item->curColor(item->getProperty(Pid::VISIBLE).toBool(), item->getProperty(Pid::COLOR).value<Color>());
+    Color penColor = item->curColor(item->isVisibleProperty(), item->spanner() ? item->spanner()->color() : item->color());
     if (!item->score()->printing() && item->ldata()->allJumpPointsInactive) {
         penColor.setAlpha(std::min(penColor.alpha(), 85));
     }
@@ -3109,7 +3135,9 @@ void TDraw::draw(const TieSegment* item, Painter* painter)
     painter->setPen(pen);
     painter->drawPath(item->ldata()->path());
 
-    painter->restore();
+    if (hasMask) {
+        painter->restore();
+    }
 }
 
 void TDraw::draw(const TimeSig* item, Painter* painter)

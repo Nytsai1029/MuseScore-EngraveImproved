@@ -161,6 +161,7 @@ public:
     void addHarpDiagram(HarpPedalDiagram*);
     void removeHarpDiagram(HarpPedalDiagram*);
     void clearHarpDiagrams();
+    bool hasHarpDiagrams() const { return !harpDiagrams.empty(); }
     HarpPedalDiagram* currentHarpDiagram(const Fraction&) const;
     HarpPedalDiagram* nextHarpDiagram(const Fraction&) const;
     HarpPedalDiagram* prevHarpDiagram(const Fraction&) const;

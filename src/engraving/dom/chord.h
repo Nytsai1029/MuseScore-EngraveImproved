@@ -188,6 +188,7 @@ public:
 
     bool isChordPlayable() const;
     void setIsChordPlayable(const bool isPlayable);
+    bool isVisibleProperty() const override { return true; }
 
     // Chord has at least one Note
     Note* upNote() const;

@@ -28,6 +28,7 @@
 #include <QFileInfo>
 #include <QFontDatabase>
 #include <QFontInfo>
+#include <QHash>
 #include <QSet>
 #include <QStandardPaths>
 
@@ -122,9 +123,24 @@ const QStringList& localFontFiles()
     return files;
 }
 
+bool hasFontFamilyCached(const QString& family)
+{
+    thread_local QSet<QString> knownFamilies;
+    if (knownFamilies.contains(family)) {
+        return true;
+    }
+
+    if (QFontDatabase::hasFamily(family)) {
+        knownFamilies.insert(family);
+        return true;
+    }
+
+    return false;
+}
+
 bool hasRequestedFontStyle(const QString& family, bool bold, bool italic)
 {
-    if (!QFontDatabase::hasFamily(family)) {
+    if (!hasFontFamilyCached(family)) {
         return false;
     }
 
@@ -173,8 +189,21 @@ QString matchingStyleName(const QString& family, bool bold, bool italic)
         return QString();
     }
 
+    const bool knownFamily = hasFontFamilyCached(family);
+    const QString cacheKey = knownFamily ? (family + QLatin1Char('|') + QChar((bold ? 2 : 0) + (italic ? 1 : 0))) : QString();
+    thread_local QHash<QString, QString> styleCache;
+    if (knownFamily) {
+        auto it = styleCache.constFind(cacheKey);
+        if (it != styleCache.constEnd()) {
+            return it.value();
+        }
+    }
+
     const QStringList styles = QFontDatabase::styles(family);
     if (styles.empty()) {
+        if (knownFamily) {
+            styleCache.insert(cacheKey, QString());
+        }
         return QString();
     }
 
@@ -190,6 +219,9 @@ QString matchingStyleName(const QString& family, bool bold, bool italic)
     for (const QString& preferredStyle : preferred) {
         for (const QString& style : styles) {
             if (style.compare(preferredStyle, Qt::CaseInsensitive) == 0) {
+                if (knownFamily) {
+                    styleCache.insert(cacheKey, style);
+                }
                 return style;
             }
         }
@@ -197,10 +229,16 @@ QString matchingStyleName(const QString& family, bool bold, bool italic)
 
     for (const QString& style : styles) {
         if (fontStyleNameHasBold(style) == bold && fontStyleNameHasItalic(style) == italic) {
+            if (knownFamily) {
+                styleCache.insert(cacheKey, style);
+            }
             return style;
         }
     }
 
+    if (knownFamily) {
+        styleCache.insert(cacheKey, QString());
+    }
     return QString();
 }
 
@@ -249,8 +287,14 @@ bool Font::operator ==(const Font& other) const
 
 void Font::setFamily(const FontFamily& family, Type type)
 {
+    if (m_family == family && m_type == type) {
+        return;
+    }
     m_family = family;
     m_type = type;
+#ifndef NO_QT_SUPPORT
+    m_qfontDirty = true;
+#endif
 }
 
 Font::FontFamily Font::family() const
@@ -270,8 +314,14 @@ double Font::pointSizeF() const
 
 void Font::setPointSizeF(double s)
 {
+    if (RealIsEqual(m_pointSizeF, s) && m_pixelSize == -1) {
+        return;
+    }
     m_pointSizeF = s;
     m_pixelSize = -1;
+#ifndef NO_QT_SUPPORT
+    m_qfontDirty = true;
+#endif
 }
 
 int Font::pixelSize() const
@@ -281,8 +331,14 @@ int Font::pixelSize() const
 
 void Font::setPixelSize(int s)
 {
+    if (m_pixelSize == s && RealIsEqual(m_pointSizeF, -1.0)) {
+        return;
+    }
     m_pixelSize = s;
     m_pointSizeF = -1.0;
+#ifndef NO_QT_SUPPORT
+    m_qfontDirty = true;
+#endif
 }
 
 Font::Weight Font::weight() const
@@ -292,7 +348,13 @@ Font::Weight Font::weight() const
 
 void Font::setWeight(Weight w)
 {
+    if (m_weight == w) {
+        return;
+    }
     m_weight = w;
+#ifndef NO_QT_SUPPORT
+    m_qfontDirty = true;
+#endif
 }
 
 bool Font::bold() const
@@ -302,7 +364,13 @@ bool Font::bold() const
 
 void Font::setBold(bool arg)
 {
+    if (bold() == arg) {
+        return;
+    }
     m_style.setFlag(Style::Bold, arg);
+#ifndef NO_QT_SUPPORT
+    m_qfontDirty = true;
+#endif
 }
 
 bool Font::italic() const
@@ -312,7 +380,13 @@ bool Font::italic() const
 
 void Font::setItalic(bool arg)
 {
+    if (italic() == arg) {
+        return;
+    }
     m_style.setFlag(Style::Italic, arg);
+#ifndef NO_QT_SUPPORT
+    m_qfontDirty = true;
+#endif
 }
 
 bool Font::underline() const
@@ -322,7 +396,13 @@ bool Font::underline() const
 
 void Font::setUnderline(bool arg)
 {
+    if (underline() == arg) {
+        return;
+    }
     m_style.setFlag(Style::Underline, arg);
+#ifndef NO_QT_SUPPORT
+    m_qfontDirty = true;
+#endif
 }
 
 bool Font::strike() const
@@ -332,7 +412,13 @@ bool Font::strike() const
 
 void Font::setStrike(bool arg)
 {
+    if (strike() == arg) {
+        return;
+    }
     m_style.setFlag(Style::Strike, arg);
+#ifndef NO_QT_SUPPORT
+    m_qfontDirty = true;
+#endif
 }
 
 double Font::letterSpacing() const
@@ -342,12 +428,24 @@ double Font::letterSpacing() const
 
 void Font::setLetterSpacing(double spacing)
 {
+    if (RealIsEqual(m_letterSpacing, spacing)) {
+        return;
+    }
     m_letterSpacing = spacing;
+#ifndef NO_QT_SUPPORT
+    m_qfontDirty = true;
+#endif
 }
 
 void Font::setNoFontMerging(bool arg)
 {
+    if (m_noFontMerging == arg) {
+        return;
+    }
     m_noFontMerging = arg;
+#ifndef NO_QT_SUPPORT
+    m_qfontDirty = true;
+#endif
 }
 
 bool Font::noFontMerging() const
@@ -365,12 +463,23 @@ Font::Hinting Font::hinting() const
 
 void Font::setHinting(Hinting hinting)
 {
+    if (m_hinting == hinting) {
+        return;
+    }
     m_hinting = hinting;
+#ifndef NO_QT_SUPPORT
+    m_qfontDirty = true;
+#endif
 }
 
 #ifndef NO_QT_SUPPORT
-QFont Font::toQFont() const
+const QFont& Font::cachedQFont() const
 {
+    const bool noMerging = noFontMerging();
+    if (!m_qfontDirty && m_cachedNoFontMerging == noMerging) {
+        return m_cachedQFont;
+    }
+
     const QString requestedFamily = family().id().toQString();
     const bool isBold = bold() || fontStyleNameHasBold(requestedFamily);
     const bool isItalic = italic() || fontStyleNameHasItalic(requestedFamily);
@@ -391,7 +500,7 @@ QFont Font::toQFont() const
 
     // Some PDF backends choose the regular face unless a concrete family style is set.
     const bool hasMatchingRequestedStyle = applyMatchingStyleName(qf, requestedFamily, fontWeight, isBold, isItalic);
-    if ((isBold || isItalic) && !hasMatchingRequestedStyle && !QFontDatabase::hasFamily(requestedFamily)) {
+    if ((isBold || isItalic) && !hasMatchingRequestedStyle && !hasFontFamilyCached(requestedFamily)) {
         const QString fallbackFamily = QFontInfo(qf).family();
         if (!fallbackFamily.isEmpty() && fallbackFamily.compare(requestedFamily, Qt::CaseInsensitive) != 0) {
             applyMatchingStyleName(qf, fallbackFamily, fontWeight, isBold, isItalic);
@@ -401,12 +510,15 @@ QFont Font::toQFont() const
     if (!RealIsNull(m_letterSpacing)) {
         qf.setLetterSpacing(QFont::PercentageSpacing, 100.0 + m_letterSpacing);
     }
-    if (noFontMerging()) {
+    if (noMerging) {
         qf.setStyleStrategy(QFont::NoFontMerging);
     }
     qf.setHintingPreference(static_cast<QFont::HintingPreference>(hinting()));
 
-    return qf;
+    m_cachedQFont = std::move(qf);
+    m_cachedNoFontMerging = noMerging;
+    m_qfontDirty = false;
+    return m_cachedQFont;
 }
 
 Font Font::fromQFont(const QFont& qf, Font::Type type)

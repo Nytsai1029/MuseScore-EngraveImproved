@@ -922,7 +922,7 @@ double SlurSegment::dottedWidth() const
 
 Color SlurSegment::curColor() const
 {
-    return EngravingItem::curColor(getProperty(Pid::VISIBLE).toBool(), getProperty(Pid::COLOR).value<Color>());
+    return EngravingItem::curColor(isVisibleProperty(), spanner() ? spanner()->color() : color());
 }
 
 Slur::Slur(const Slur& s)

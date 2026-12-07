@@ -140,6 +140,5 @@ Color Parenthesis::curColor() const
         return parentItem()->curColor();
     }
 
-    return EngravingItem::curColor(getProperty(Pid::VISIBLE).toBool(),
-                                   getProperty(Pid::COLOR).value<Color>());
+    return EngravingItem::curColor(isVisibleProperty(), color());
 }

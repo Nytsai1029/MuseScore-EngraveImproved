@@ -219,6 +219,8 @@ public:
 
     bool visible() const { return !flag(ElementFlag::INVISIBLE); }
     virtual void setVisible(bool f);
+    // Fast non-variant equivalent of getProperty(Pid::VISIBLE).toBool().
+    virtual bool isVisibleProperty() const { return visible(); }
 
     bool isInteractionAvailable() const;
 

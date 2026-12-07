@@ -23,18 +23,13 @@
 #ifndef MU_ENGRAVING_BSP_H
 #define MU_ENGRAVING_BSP_H
 
-#include <list>
+#include <vector>
 
 #include "global/allocator.h"
 #include "types/string.h"
 #include "../types/types.h"
 
 namespace mu::engraving {
-class BspTreeVisitor;
-class InsertItemBspTreeVisitor;
-class RemoveItemBspTreeVisitor;
-class FindItemBspTreeVisitor;
-
 class EngravingItem;
 
 //---------------------------------------------------------
@@ -55,24 +50,39 @@ public:
         };
         Type type;
     };
+
+    struct BspLeafEntry {
+        EngravingItem* item = nullptr;
+        RectF pageBbox;
+    };
+
 private:
 
     void initialize(const RectF& rect, int depth, int index);
-    void climbTree(BspTreeVisitor* visitor, const PointF& pos, int index = 0);
-    void climbTree(BspTreeVisitor* visitor, const RectF& rect, int index = 0);
+    void insertEntry(const BspLeafEntry& entry, int index = 0);
+    void removeEntry(EngravingItem* element, const RectF& rect, int index = 0);
+    void findItems(std::vector<EngravingItem*>& foundItems, const RectF& rect, int index) const;
+    void findItems(std::vector<EngravingItem*>& foundItems, const PointF& pos, int index) const;
 
-    void findItems(std::list<EngravingItem*>* foundItems, const RectF& rect, int index);
-    void findItems(std::list<EngravingItem*>* foundItems, const PointF& pos, int index);
+    bool isOversized(const RectF& rect) const
+    {
+        return (m_oversizedWidth > 0.0 && rect.width() > m_oversizedWidth)
+               || (m_oversizedHeight > 0.0 && rect.height() > m_oversizedHeight);
+    }
 
-    void nearestNeighbor(const PointF& pos, EngravingItem** bestItem, double& bestDistance, int nodeIndex = 0);
+    void nearestNeighbor(const PointF& pos, EngravingItem** bestItem, double& bestDistance, double& bestDistSq, int nodeIndex = 0) const;
 
     RectF rectForIndex(int index) const;
 
     unsigned int m_depth = 0;
     std::vector<Node> m_nodes;
-    std::vector<std::list<EngravingItem*> > m_leaves;
+    std::vector<std::vector<BspLeafEntry> > m_leaves;
+    std::vector<BspLeafEntry> m_oversizedItems;
     int m_leafCnt = 0;
     RectF m_rect;
+    double m_oversizedWidth = 0.0;
+    double m_oversizedHeight = 0.0;
+    size_t m_lastQuerySize = 0;
 
 public:
     BspTree();
@@ -99,18 +109,6 @@ public:
 #ifndef NDEBUG
     String debug(int index) const;
 #endif
-};
-
-//---------------------------------------------------------
-//   BspTreeVisitor
-//---------------------------------------------------------
-
-class BspTreeVisitor
-{
-    OBJECT_ALLOCATOR(engraving, BspTreeVisitor)
-public:
-    virtual ~BspTreeVisitor() {}
-    virtual void visit(std::list<EngravingItem*>* items) = 0;
 };
 } // namespace mu::engraving
 #endif

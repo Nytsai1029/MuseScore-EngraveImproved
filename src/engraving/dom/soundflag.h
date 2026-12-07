@@ -44,6 +44,7 @@ public:
     PropertyValue getProperty(Pid id) const override;
     bool setProperty(Pid id, const PropertyValue& value) override;
     PropertyValue propertyDefault(Pid id) const override;
+    bool isVisibleProperty() const override { return false; }
 
     bool canBeExcludedFromOtherParts() const override { return false; }
 

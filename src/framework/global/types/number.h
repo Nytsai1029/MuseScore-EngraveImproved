@@ -44,18 +44,20 @@ inline constexpr bool is_equal(T v1, T v2)
 }
 
 template<typename T>
-inline T check_valid(T v, T def = T())
+inline constexpr T check_valid(T v, T def = T())
 {
-    if constexpr (std::numeric_limits<T>::is_integer) {
-        return v;
-    } else {
+#ifndef NDEBUG
+    if constexpr (!std::numeric_limits<T>::is_integer) {
         bool valid = !std::isnan(v) && !std::isinf(v);
         if (!valid) {
             assert(!std::isnan(v) && !std::isinf(v));
             return def;
         }
-        return v;
     }
+#else
+    (void)def;
+#endif
+    return v;
 }
 
 template<typename T>

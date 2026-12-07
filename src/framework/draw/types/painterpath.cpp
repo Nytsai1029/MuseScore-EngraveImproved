@@ -289,19 +289,22 @@ void PainterPath::arcTo(const RectF& rect, double startAngle, double sweepLength
 }
 
 #ifndef NO_QT_SUPPORT
-QPainterPath PainterPath::toQPainterPath(const PainterPath& path)
+const QPainterPath& PainterPath::toQPainterPath() const
 {
+    if (!m_dirtyQPath) {
+        return m_cachedQPath;
+    }
+
     QPainterPath qpath;
-    std::vector<QPainterPath::Element> curveEls;
+    QPainterPath::Element curveEls[2];
+    size_t curveCount = 0;
 
-    qpath.setFillRule(static_cast<Qt::FillRule>(path.fillRule()));
+    qpath.setFillRule(static_cast<Qt::FillRule>(fillRule()));
 
-    for (size_t i = 0; i < path.elementCount(); i++) {
-        auto elem = path.elementAt(i);
-
-        QPainterPath::ElementType type = static_cast<QPainterPath::ElementType>(elem.type);
-        double x = elem.x;
-        double y = elem.y;
+    for (const Element& elem : m_elements) {
+        const QPainterPath::ElementType type = static_cast<QPainterPath::ElementType>(elem.type);
+        const double x = elem.x;
+        const double y = elem.y;
 
         switch (type) {
         case QPainterPath::MoveToElement: {
@@ -311,36 +314,42 @@ QPainterPath PainterPath::toQPainterPath(const PainterPath& path)
             qpath.lineTo(x, y);
         } break;
         case QPainterPath::CurveToElement: {
-            IF_ASSERT_FAILED(curveEls.empty()) {
+            IF_ASSERT_FAILED(curveCount == 0) {
                 continue;
             }
-            QPainterPath::Element e;
-            e.type = type;
-            e.x = x;
-            e.y = y;
-            curveEls.push_back(std::move(e));
+            curveEls[0].type = type;
+            curveEls[0].x = x;
+            curveEls[0].y = y;
+            curveCount = 1;
         } break;
         case QPainterPath::CurveToDataElement: {
-            if (curveEls.size() == 1) { // only CurveToElement
-                QPainterPath::Element e;
-                e.type = type;
-                e.x = x;
-                e.y = y;
-                curveEls.push_back(std::move(e));
+            if (curveCount == 1) { // only CurveToElement
+                curveEls[1].type = type;
+                curveEls[1].x = x;
+                curveEls[1].y = y;
+                curveCount = 2;
                 continue;
             }
 
-            IF_ASSERT_FAILED(curveEls.size() == 2) { // must be CurveToElement and one CurveToDataElement
-                curveEls.clear();
+            IF_ASSERT_FAILED(curveCount == 2) { // must be CurveToElement and one CurveToDataElement
+                curveCount = 0;
                 continue;
             }
 
-            qpath.cubicTo(curveEls.at(0).x, curveEls.at(0).y, curveEls.at(1).x, curveEls.at(1).y, x, y);
-            curveEls.clear();
+            qpath.cubicTo(curveEls[0].x, curveEls[0].y, curveEls[1].x, curveEls[1].y, x, y);
+            curveCount = 0;
         } break;
         }
     }
-    return qpath;
+
+    m_cachedQPath = std::move(qpath);
+    m_dirtyQPath = false;
+    return m_cachedQPath;
+}
+
+QPainterPath PainterPath::toQPainterPath(const PainterPath& path)
+{
+    return path.toQPainterPath();
 }
 
 #endif
@@ -748,5 +757,8 @@ void PainterPath::setDirty()
 {
     m_dirtyBounds = true;
     m_convex = false;
+#ifndef NO_QT_SUPPORT
+    m_dirtyQPath = true;
+#endif
 }
 }
