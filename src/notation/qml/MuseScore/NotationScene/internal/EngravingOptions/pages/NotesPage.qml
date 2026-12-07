@@ -57,8 +57,42 @@ EoPage {
             music: "a''16 b'' c''' d''' e''' f''' g''' a'''"
             title: qsTrc("EditStyleBase", "Shorten ledger lines that would touch their neighbours")
             hint: qsTrc("notation/engravingoptions",
-                        "In tightly spaced music the ledger lines of neighbouring notes are shortened on the sides " +
-                        "which face each other; only the part that sticks out past the notehead is taken away.")
+                        "In tightly spaced music ledger lines are shortened on the sides that would touch " +
+                        "neighbouring ledger lines, noteheads or stems, according to the options below; only the " +
+                        "part that sticks out past the notehead is taken away.")
+        }
+
+        EoToggle {
+            sid: "ledgerLineAutoCutAvoidLedgerLines"
+            music: "a''16 b'' c''' d''' e''' f''' g''' a'''"
+            musicStyle: ({ ledgerLineAutoCut: true })
+            title: qsTrc("notation/engravingoptions", "Avoid neighbouring ledger lines")
+            hint: qsTrc("notation/engravingoptions",
+                        "Shorten ledger lines on the sides that face neighbouring ledger lines at the same height. " +
+                        "Only with ‘Shorten ledger lines that would touch their neighbours’ on.")
+            enabled: Boolean(page.value("ledgerLineAutoCut"))
+        }
+
+        EoToggle {
+            sid: "ledgerLineAutoCutAvoidNoteheads"
+            music: "<< { a''4 } \\\\ { g''4 } >>"
+            musicStyle: ({ ledgerLineAutoCut: true })
+            title: qsTrc("notation/engravingoptions", "Avoid neighbouring noteheads")
+            hint: qsTrc("notation/engravingoptions",
+                        "Shorten ledger lines that would touch the notehead of another chord or voice at that " +
+                        "height; noteheads of the same chord are left alone.")
+            enabled: Boolean(page.value("ledgerLineAutoCut"))
+        }
+
+        EoToggle {
+            sid: "ledgerLineAutoCutAvoidStems"
+            music: "\\stemUp f''32 c''' f'' c''' f'' c''' f'' c'''"
+            musicStyle: ({ ledgerLineAutoCut: true })
+            title: qsTrc("notation/engravingoptions", "Avoid neighbouring stems")
+            hint: qsTrc("notation/engravingoptions",
+                        "Shorten ledger lines that would touch the stem of another chord or voice passing through " +
+                        "that height; the chord’s own stem is left alone.")
+            enabled: Boolean(page.value("ledgerLineAutoCut"))
         }
 
         EoNumber {
@@ -71,6 +105,9 @@ EoPage {
                         "without regard to their ledger lines, so this value alone does not move them apart.")
             max: 2
             enabled: Boolean(page.value("ledgerLineAutoCut"))
+                     && (Boolean(page.value("ledgerLineAutoCutAvoidLedgerLines"))
+                         || Boolean(page.value("ledgerLineAutoCutAvoidNoteheads"))
+                         || Boolean(page.value("ledgerLineAutoCutAvoidStems")))
         }
 
         EoNumber {
@@ -84,6 +121,9 @@ EoPage {
                         "neighbours’ on.")
             max: 2
             enabled: Boolean(page.value("ledgerLineAutoCut"))
+                     && (Boolean(page.value("ledgerLineAutoCutAvoidLedgerLines"))
+                         || Boolean(page.value("ledgerLineAutoCutAvoidNoteheads"))
+                         || Boolean(page.value("ledgerLineAutoCutAvoidStems")))
         }
 
         EoNumber {
@@ -97,6 +137,9 @@ EoPage {
             max: 2
             step: 0.05
             enabled: Boolean(page.value("ledgerLineAutoCut"))
+                     && (Boolean(page.value("ledgerLineAutoCutAvoidLedgerLines"))
+                         || Boolean(page.value("ledgerLineAutoCutAvoidNoteheads"))
+                         || Boolean(page.value("ledgerLineAutoCutAvoidStems")))
         }
 
         EoNumber {
@@ -111,6 +154,9 @@ EoPage {
             max: 1
             step: 0.01
             enabled: Boolean(page.value("ledgerLineAutoCut"))
+                     && (Boolean(page.value("ledgerLineAutoCutAvoidLedgerLines"))
+                         || Boolean(page.value("ledgerLineAutoCutAvoidNoteheads"))
+                         || Boolean(page.value("ledgerLineAutoCutAvoidStems")))
         }
     }
 

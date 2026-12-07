@@ -24,12 +24,15 @@
 
 #include <algorithm>
 #include <filesystem>
+#include <fstream>
 #include <limits>
 #include <map>
 #include <set>
+#include <string>
 #include <tuple>
 #include <vector>
 
+#include "dom/beam.h"
 #include "dom/chord.h"
 #include "dom/editdata.h"
 #include "dom/ledgerline.h"
@@ -39,6 +42,7 @@
 #include "dom/note.h"
 #include "dom/property.h"
 #include "dom/segment.h"
+#include "dom/stem.h"
 #include "dom/system.h"
 #include "dom/undo.h"
 
@@ -788,6 +792,488 @@ TEST_F(Engraving_LedgerLineTests, legacyOffsetsLandOnTheirStaffLine)
     ASSERT_TRUE(ledgerLineAt(chord, -4));
     ASSERT_TRUE(ledgerLineAt(chord, -2));
     EXPECT_NEAR(ledgerLineAt(chord, -4)->len() - ledgerLineAt(chord, -2)->len(), 3.0 * chord->spatium(), 1e-6);
+
+    delete score;
+}
+
+static MasterScore* readInlineScore(const char* fileName, const std::string& measuresXml)
+{
+    const std::string xml
+        = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
+          "<museScore version=\"4.60\">\n"
+          "  <Score>\n"
+          "    <Division>480</Division>\n"
+          "    <Style><Spatium>1.75</Spatium></Style>\n"
+          "    <Part>\n"
+          "      <Staff id=\"1\"><StaffType group=\"pitched\"><name>stdNormal</name></StaffType></Staff>\n"
+          "      <trackName>Piano</trackName>\n"
+          "      <Instrument><trackName>Piano</trackName><Channel><program value=\"0\"/></Channel></Instrument>\n"
+          "    </Part>\n"
+          "    <Staff id=\"1\">\n"
+          + measuresXml
+          + "    </Staff>\n"
+            "  </Score>\n"
+            "</museScore>\n";
+
+    const std::filesystem::path path = std::filesystem::temp_directory_path() / fileName;
+    {
+        std::ofstream out(path, std::ios::binary | std::ios::trunc);
+        out << xml;
+    }
+    MasterScore* score = ScoreRW::readScore(String::fromStdString(path.string()), true);
+    std::error_code ec;
+    std::filesystem::remove(path, ec);
+    return score;
+}
+
+static std::string chordXml(const char* dur, const std::vector<std::pair<int, int> >& pitchTpc,
+                            const char* stemDir = nullptr)
+{
+    std::string out = "<Chord><durationType>";
+    out += dur;
+    out += "</durationType>";
+    if (stemDir) {
+        out += "<StemDirection>";
+        out += stemDir;
+        out += "</StemDirection>";
+    }
+    for (const auto& [pitch, tpc] : pitchTpc) {
+        out += "<Note><pitch>" + std::to_string(pitch) + "</pitch><tpc>" + std::to_string(tpc) + "</tpc></Note>";
+    }
+    out += "</Chord>";
+    return out;
+}
+
+static std::vector<Chord*> measureVoiceChords(Measure* measure, track_idx_t track = 0)
+{
+    std::vector<Chord*> result;
+    for (Segment* seg = measure->first(SegmentType::ChordRest); seg; seg = seg->next(SegmentType::ChordRest)) {
+        if (EngravingItem* el = seg->element(track); el && el->isChord()) {
+            result.push_back(toChord(el));
+        }
+    }
+    return result;
+}
+
+TEST_F(Engraving_LedgerLineTests, autoCutSubOptionDefaultsAndAvoidLedgerLinesToggle)
+{
+    MasterScore* score = ScoreRW::readScore(LEDGERLINE_DATA_DIR + u"tightSixteenths.mscx");
+    ASSERT_TRUE(score);
+    score->doLayout();
+
+    EXPECT_FALSE(score->style().styleB(Sid::ledgerLineAutoCut));
+    EXPECT_TRUE(score->style().styleB(Sid::ledgerLineAutoCutAvoidLedgerLines));
+    EXPECT_TRUE(score->style().styleB(Sid::ledgerLineAutoCutAvoidNoteheads));
+    EXPECT_TRUE(score->style().styleB(Sid::ledgerLineAutoCutAvoidStems));
+
+    const std::vector<double> gapsOff = neighbourGaps(score);
+    ASSERT_FALSE(gapsOff.empty());
+    EXPECT_LT(gapsOff.front(), 0.0);
+
+    // Turning off all three sub-options leaves every ledger line uncut even with ledgerLineAutoCut on
+    score->style().set(Sid::ledgerLineAutoCut, true);
+    score->style().set(Sid::ledgerLineAutoCutAvoidLedgerLines, false);
+    score->style().set(Sid::ledgerLineAutoCutAvoidNoteheads, false);
+    score->style().set(Sid::ledgerLineAutoCutAvoidStems, false);
+    score->setLayoutAll();
+    score->doLayout();
+
+    EXPECT_TRUE(cutSides(score).empty());
+    const std::vector<double> gapsAllSubOff = neighbourGaps(score);
+    ASSERT_EQ(gapsAllSubOff.size(), gapsOff.size());
+    for (size_t i = 0; i < gapsAllSubOff.size(); ++i) {
+        EXPECT_NEAR(gapsAllSubOff[i], gapsOff[i], 1e-6);
+    }
+
+    // Re-enabling avoidLedgerLines alone restores the ledger-to-ledger gap
+    score->style().set(Sid::ledgerLineAutoCutAvoidLedgerLines, true);
+    score->setLayoutAll();
+    score->doLayout();
+
+    const double padding = score->paddingTable().at(ElementType::LEDGER_LINE).at(ElementType::LEDGER_LINE);
+    const std::vector<double> gapsLedgerOnly = neighbourGaps(score);
+    ASSERT_FALSE(gapsLedgerOnly.empty());
+    EXPECT_NEAR(gapsLedgerOnly.front(), 0.5 * padding, 1e-6);
+
+    delete score;
+}
+
+TEST_F(Engraving_LedgerLineTests, autoCutAvoidsNeighbouringNoteheads)
+{
+    // Treble clef: F5(77)=line 0, G5(79)=line -1, A5(81)=line -2; D4(62)=line 9, C4(60)=line 10
+    // M1: beat 1 has two-voice offset (V1 A5 left, V2 G5 right); beat 2 has shared-column unison (V1 A5, V2 A5)
+    std::string m1 = "<Measure><voice><TimeSig><sigN>4</sigN><sigD>4</sigD></TimeSig>"
+                     + chordXml("quarter", { { 81, 17 } })
+                     + chordXml("quarter", { { 81, 17 } })
+                     + "<Rest><durationType>half</durationType></Rest></voice>"
+                       "<voice>"
+                     + chordXml("quarter", { { 79, 15 } })
+                     + chordXml("quarter", { { 81, 17 } })
+                     + "<Rest><durationType>half</durationType></Rest></voice></Measure>";
+
+    // M2: tight 32nd notes alternating space note and ledger-line note above (G5/A5) and below (D4/C4) the staff
+    std::string m2 = "<Measure><voice>";
+    for (int i = 0; i < 8; ++i) {
+        m2 += chordXml("32nd", { { 79, 15 } }, "down");
+        m2 += chordXml("32nd", { { 81, 17 } }, "down");
+    }
+    for (int i = 0; i < 8; ++i) {
+        m2 += chordXml("32nd", { { 62, 16 } }, "up");
+        m2 += chordXml("32nd", { { 60, 14 } }, "up");
+    }
+    m2 += "</voice></Measure>";
+
+    // M3: tight 32nd notes with F5 (line 0, no vertical overlap with line -2) and A5 (line -2)
+    std::string m3 = "<Measure><voice>";
+    for (int i = 0; i < 16; ++i) {
+        m3 += chordXml("32nd", { { 77, 13 } }, "down");
+        m3 += chordXml("32nd", { { 81, 17 } }, "down");
+    }
+    m3 += "</voice></Measure>";
+
+    // M4: same-chord seconds <G5 A5> with stem down and stem up (own notehead must not trigger cutting)
+    std::string m4 = "<Measure><voice>"
+                     + chordXml("quarter", { { 79, 15 }, { 81, 17 } }, "down")
+                     + chordXml("quarter", { { 79, 15 }, { 81, 17 } }, "up")
+                     + "<Rest><durationType>half</durationType></Rest></voice></Measure>";
+
+    MasterScore* score = readInlineScore("musescore-ledgerAutoCut-noteheads.mscx", m1 + m2 + m3 + m4);
+    ASSERT_TRUE(score);
+    // Narrow printable width so 32nd-note measures are tightly spaced enough for ledger lines to reach adjacent noteheads
+    score->style().set(Sid::pagePrintableWidth, 4.2);
+    score->setLayoutAll();
+    score->doLayout();
+
+    const std::vector<double> positionsOff = chordRestSegmentPositions(score);
+    const double sp = score->style().spatium();
+    const double targetGap = score->style().styleD(Sid::ledgerLineAutoCutGapRatio)
+                             * score->paddingTable().at(ElementType::LEDGER_LINE).at(ElementType::LEDGER_LINE);
+
+    // Isolate notehead avoidance
+    score->style().set(Sid::ledgerLineAutoCut, true);
+    score->style().set(Sid::ledgerLineAutoCutAvoidLedgerLines, false);
+    score->style().set(Sid::ledgerLineAutoCutAvoidNoteheads, true);
+    score->style().set(Sid::ledgerLineAutoCutAvoidStems, false);
+    score->setLayoutAll();
+    score->doLayout();
+
+    Measure* measure1 = score->firstMeasure();
+    ASSERT_TRUE(measure1);
+    Measure* measure2 = measure1->nextMeasure();
+    ASSERT_TRUE(measure2);
+    Measure* measure3 = measure2->nextMeasure();
+    ASSERT_TRUE(measure3);
+    Measure* measure4 = measure3->nextMeasure();
+    ASSERT_TRUE(measure4);
+
+    // M1 beat 1: V1 A5 (left) and V2 G5 (offset right) — A5's right extension is cut to clear G5's notehead
+    {
+        const std::vector<Chord*> v1 = measureVoiceChords(measure1, 0);
+        const std::vector<Chord*> v2 = measureVoiceChords(measure1, 1);
+        ASSERT_GE(v1.size(), 2u);
+        ASSERT_GE(v2.size(), 2u);
+
+        const LedgerLine* a5Line = ledgerLineAt(v1[0], -2);
+        ASSERT_TRUE(a5Line);
+        const Note* g5Note = v2[0]->upNote();
+        ASSERT_TRUE(g5Note);
+        const double g5Left = g5Note->pageX() + g5Note->ldata()->bbox().left();
+        const double a5HeadsRight = automaticRight(a5Line) - a5Line->ldata()->defaultExtension;
+        const double expectedKept = std::clamp(g5Left - a5HeadsRight - targetGap, 0.0, a5Line->ldata()->defaultExtension);
+        EXPECT_GT(a5Line->ldata()->autoCutRight, 0.0);
+        EXPECT_NEAR(a5Line->ldata()->autoCutRight, a5Line->ldata()->defaultExtension - expectedKept, 1e-6);
+        EXPECT_DOUBLE_EQ(a5Line->ldata()->autoCutLeft, 0.0);
+
+        // Beat 2: unison V1 A5 and V2 A5 share a column, neither side is cut
+        const LedgerLine* u1 = ledgerLineAt(v1[1], -2);
+        const LedgerLine* u2 = ledgerLineAt(v2[1], -2);
+        ASSERT_TRUE(u1);
+        ASSERT_TRUE(u2);
+        EXPECT_DOUBLE_EQ(u1->ldata()->autoCutLeft, 0.0);
+        EXPECT_DOUBLE_EQ(u1->ldata()->autoCutRight, 0.0);
+        EXPECT_DOUBLE_EQ(u2->ldata()->autoCutLeft, 0.0);
+        EXPECT_DOUBLE_EQ(u2->ldata()->autoCutRight, 0.0);
+    }
+
+    // M2: tight G5/A5 above staff and D4/C4 below staff cut facing extensions against neighbouring noteheads
+    {
+        const std::vector<Chord*> m2Chords = measureVoiceChords(measure2, 0);
+        ASSERT_EQ(m2Chords.size(), 32u);
+        size_t cutAboveCount = 0;
+        size_t cutBelowCount = 0;
+        for (size_t i = 1; i < 16; i += 2) {
+            const LedgerLine* line = ledgerLineAt(m2Chords[i], -2);
+            ASSERT_TRUE(line);
+            const Note* prevNote = m2Chords[i - 1]->upNote();
+            const double prevRight = prevNote->pageX() + prevNote->ldata()->bbox().right();
+            if (line->ldata()->autoCutLeft > 0.0) {
+                ++cutAboveCount;
+                const double headsLeft = automaticLeft(line) + line->ldata()->defaultExtension;
+                const double expectedLeft = std::min(headsLeft, prevRight + targetGap);
+                EXPECT_NEAR(line->pageX(), expectedLeft, 1e-5);
+            }
+        }
+        for (size_t i = 17; i < 32; i += 2) {
+            const LedgerLine* line = ledgerLineAt(m2Chords[i], 10);
+            ASSERT_TRUE(line);
+            const Note* prevNote = m2Chords[i - 1]->downNote();
+            const double prevRight = prevNote->pageX() + prevNote->ldata()->bbox().right();
+            if (line->ldata()->autoCutLeft > 0.0) {
+                ++cutBelowCount;
+                const double headsLeft = automaticLeft(line) + line->ldata()->defaultExtension;
+                const double expectedLeft = std::min(headsLeft, prevRight + targetGap);
+                EXPECT_NEAR(line->pageX(), expectedLeft, 1e-5);
+            }
+        }
+        EXPECT_GT(cutAboveCount, 0u);
+        EXPECT_GT(cutBelowCount, 0u);
+    }
+
+    // M3: F5 (line 0) does not vertically overlap line -2, so A5 is never cut
+    for (const Chord* chord : measureVoiceChords(measure3, 0)) {
+        for (const LedgerLine* line : chord->ledgerLines()) {
+            EXPECT_DOUBLE_EQ(line->ldata()->autoCutLeft, 0.0);
+            EXPECT_DOUBLE_EQ(line->ldata()->autoCutRight, 0.0);
+        }
+    }
+
+    // M4: same-chord seconds <G5 A5> are never cut by their own displaced notehead
+    for (const Chord* chord : measureVoiceChords(measure4, 0)) {
+        for (const LedgerLine* line : chord->ledgerLines()) {
+            EXPECT_DOUBLE_EQ(line->ldata()->autoCutLeft, 0.0);
+            EXPECT_DOUBLE_EQ(line->ldata()->autoCutRight, 0.0);
+        }
+    }
+
+    // No note moved
+    const std::vector<double> positionsOn = chordRestSegmentPositions(score);
+    ASSERT_EQ(positionsOn.size(), positionsOff.size());
+    for (size_t i = 0; i < positionsOn.size(); ++i) {
+        EXPECT_NEAR(positionsOn[i], positionsOff[i], 1e-6);
+    }
+
+    // MinExtension caps the cut on notehead-avoided lines
+    const double minExt = 0.2 * sp;
+    score->style().set(Sid::ledgerLineAutoCutMinExtension, Spatium(minExt / sp));
+    score->setLayoutAll();
+    score->doLayout();
+    {
+        const Chord* a5 = measureVoiceChords(measure1, 0).front();
+        const LedgerLine* a5Line = ledgerLineAt(a5, -2);
+        ASSERT_TRUE(a5Line);
+        const double kept = a5Line->ldata()->defaultExtension - a5Line->ldata()->autoCutRight;
+        EXPECT_GE(kept, minExt - 1e-6);
+    }
+
+    // Turning off avoidNoteheads restores all ledger lines to uncut
+    score->style().set(Sid::ledgerLineAutoCutMinExtension, Spatium(0.0));
+    score->style().set(Sid::ledgerLineAutoCutAvoidNoteheads, false);
+    score->setLayoutAll();
+    score->doLayout();
+
+    for (Measure* m = score->firstMeasure(); m; m = m->nextMeasure()) {
+        for (Segment* seg = m->first(SegmentType::ChordRest); seg; seg = seg->next(SegmentType::ChordRest)) {
+            for (EngravingItem* el : seg->elist()) {
+                if (!el || !el->isChord()) {
+                    continue;
+                }
+                for (const LedgerLine* line : toChord(el)->ledgerLines()) {
+                    EXPECT_DOUBLE_EQ(line->ldata()->autoCutLeft, 0.0);
+                    EXPECT_DOUBLE_EQ(line->ldata()->autoCutRight, 0.0);
+                }
+            }
+        }
+    }
+
+    delete score;
+}
+
+TEST_F(Engraving_LedgerLineTests, autoCutAvoidsNeighbouringStems)
+{
+    // Treble clef: F5(77)=line 0, C6(84)=line -4 (ledger lines -2 and -4); B4(71)=line 4, C4(60)=line 10
+    // M1: above staff — F5 (line 0, stem up crosses lines -2 and -4) beamed with C6 (line -4, stem up)
+    std::string m1 = "<Measure><voice><TimeSig><sigN>4</sigN><sigD>4</sigD></TimeSig>";
+    for (int i = 0; i < 16; ++i) {
+        m1 += chordXml("32nd", { { 77, 13 } }, "up");
+        m1 += chordXml("32nd", { { 84, 14 } }, "up");
+    }
+    m1 += "</voice></Measure>";
+
+    // M2: below staff — B4 (line 4, stem down crosses line 10) beamed with C4 (line 10, stem down)
+    std::string m2 = "<Measure><voice>";
+    for (int i = 0; i < 16; ++i) {
+        m2 += chordXml("32nd", { { 71, 19 } }, "down");
+        m2 += chordXml("32nd", { { 60, 14 } }, "down");
+    }
+    m2 += "</voice></Measure>";
+
+    // M3: negative cases — F5 with stem DOWN (stem starts at line 0 and goes down, never reaching -2/-4)
+    // next to C6, plus single chord <F5 C6> with its own stem UP
+    std::string m3 = "<Measure><voice>";
+    for (int i = 0; i < 8; ++i) {
+        m3 += chordXml("32nd", { { 77, 13 } }, "down");
+        m3 += chordXml("32nd", { { 84, 14 } }, "down");
+    }
+    m3 += chordXml("quarter", { { 77, 13 }, { 84, 14 } }, "up");
+    m3 += "<Rest><durationType>quarter</durationType></Rest></voice></Measure>";
+
+    MasterScore* score = readInlineScore("musescore-ledgerAutoCut-stems.mscx", m1 + m2 + m3);
+    ASSERT_TRUE(score);
+    // Narrow printable width so 32nd-note measures are tightly spaced enough for ledger lines to reach adjacent stems
+    score->style().set(Sid::pagePrintableWidth, 4.2);
+    score->setLayoutAll();
+    score->doLayout();
+
+    // Auto-beams ignore individual chord stemDirection; set beam directions explicitly for M1 (up), M2 (down), M3 (down)
+    auto setMeasureBeamDirection = [](Measure* m, DirectionV dir) {
+        for (Chord* c : measureVoiceChords(m, 0)) {
+            if (Beam* b = c->beam()) {
+                b->setDirection(dir);
+            }
+        }
+    };
+    setMeasureBeamDirection(score->firstMeasure(), DirectionV::UP);
+    setMeasureBeamDirection(score->firstMeasure()->nextMeasure(), DirectionV::DOWN);
+    setMeasureBeamDirection(score->firstMeasure()->nextMeasure()->nextMeasure(), DirectionV::DOWN);
+    score->setLayoutAll();
+    score->doLayout();
+
+    const std::vector<double> positionsOff = chordRestSegmentPositions(score);
+    const double sp = score->style().spatium();
+    const double targetGap = score->style().styleD(Sid::ledgerLineAutoCutGapRatio)
+                             * score->paddingTable().at(ElementType::LEDGER_LINE).at(ElementType::LEDGER_LINE);
+
+    // Isolate stem avoidance
+    score->style().set(Sid::ledgerLineAutoCut, true);
+    score->style().set(Sid::ledgerLineAutoCutAvoidLedgerLines, false);
+    score->style().set(Sid::ledgerLineAutoCutAvoidNoteheads, false);
+    score->style().set(Sid::ledgerLineAutoCutAvoidStems, true);
+    score->setLayoutAll();
+    score->doLayout();
+
+    Measure* measure1 = score->firstMeasure();
+    ASSERT_TRUE(measure1);
+    Measure* measure2 = measure1->nextMeasure();
+    ASSERT_TRUE(measure2);
+    Measure* measure3 = measure2->nextMeasure();
+    ASSERT_TRUE(measure3);
+
+    auto stemLeftEdge = [](const Stem* stem) {
+        const LineF line = stem->ldata()->line;
+        return stem->pageX() + std::min(line.p1().x(), line.p2().x()) - stem->lineWidthMag() * 0.5;
+    };
+    auto stemRightEdge = [](const Stem* stem) {
+        const LineF line = stem->ldata()->line;
+        return stem->pageX() + std::max(line.p1().x(), line.p2().x()) + stem->lineWidthMag() * 0.5;
+    };
+
+    // M1: C6's lines -2 and -4 are shortened on the left to clear F5's upward stem
+    {
+        const std::vector<Chord*> chords = measureVoiceChords(measure1, 0);
+        ASSERT_EQ(chords.size(), 32u);
+        ASSERT_TRUE(chords[0]->up());
+        size_t cutLine2 = 0;
+        size_t cutLine4 = 0;
+        for (size_t i = 1; i < chords.size(); i += 2) {
+            const Stem* prevStem = chords[i - 1]->stem();
+            ASSERT_TRUE(prevStem);
+            const double prevStemRight = stemRightEdge(prevStem);
+            for (int lineNo : { -2, -4 }) {
+                const LedgerLine* ll = ledgerLineAt(chords[i], lineNo);
+                ASSERT_TRUE(ll);
+                if (ll->ldata()->autoCutLeft > 0.0) {
+                    if (lineNo == -2) {
+                        ++cutLine2;
+                    } else {
+                        ++cutLine4;
+                    }
+                    const double headsLeft = automaticLeft(ll) + ll->ldata()->defaultExtension;
+                    const double expectedLeft = std::min(headsLeft, prevStemRight + targetGap);
+                    EXPECT_NEAR(ll->pageX(), expectedLeft, 1e-5);
+                }
+            }
+        }
+        EXPECT_GT(cutLine2, 0u);
+        EXPECT_GT(cutLine4, 0u);
+    }
+
+    // M2: C4's line 10 is shortened on the right to clear the following B4's downward stem
+    {
+        const std::vector<Chord*> chords = measureVoiceChords(measure2, 0);
+        ASSERT_EQ(chords.size(), 32u);
+        ASSERT_FALSE(chords[0]->up());
+        size_t cutBelow = 0;
+        for (size_t i = 1; i + 1 < chords.size(); i += 2) {
+            const Stem* nextStem = chords[i + 1]->stem();
+            ASSERT_TRUE(nextStem);
+            const double nextStemLeft = stemLeftEdge(nextStem);
+            const LedgerLine* ll = ledgerLineAt(chords[i], 10);
+            ASSERT_TRUE(ll);
+            if (ll->ldata()->autoCutRight > 0.0) {
+                ++cutBelow;
+                const double headsRight = automaticRight(ll) - ll->ldata()->defaultExtension;
+                const double expectedRight = std::max(headsRight, nextStemLeft - targetGap);
+                EXPECT_NEAR(ll->pageX() + ll->len(), expectedRight, 1e-5);
+            }
+        }
+        EXPECT_GT(cutBelow, 0u);
+    }
+
+    // M3: F5 with stem DOWN does not reach lines -2/-4, and <F5 C6>'s own stem UP does not cut its own lines
+    for (const Chord* chord : measureVoiceChords(measure3, 0)) {
+        for (const LedgerLine* line : chord->ledgerLines()) {
+            EXPECT_DOUBLE_EQ(line->ldata()->autoCutLeft, 0.0);
+            EXPECT_DOUBLE_EQ(line->ldata()->autoCutRight, 0.0);
+        }
+    }
+
+    // No note moved
+    const std::vector<double> positionsOn = chordRestSegmentPositions(score);
+    ASSERT_EQ(positionsOn.size(), positionsOff.size());
+    for (size_t i = 0; i < positionsOn.size(); ++i) {
+        EXPECT_NEAR(positionsOn[i], positionsOff[i], 1e-6);
+    }
+
+    // Larger minGap widens the clearance from neighbouring stems; minExtension caps the cut
+    const double biggerGap = 0.25 * sp;
+    score->style().set(Sid::ledgerLineAutoCutMinGap, Spatium(biggerGap / sp));
+    score->setLayoutAll();
+    score->doLayout();
+    {
+        const std::vector<Chord*> chords = measureVoiceChords(measure1, 0);
+        const LedgerLine* ll = ledgerLineAt(chords[1], -2);
+        ASSERT_TRUE(ll);
+        const double prevStemRight = stemRightEdge(chords[0]->stem());
+        const double headsLeft = automaticLeft(ll) + ll->ldata()->defaultExtension;
+        EXPECT_NEAR(ll->pageX(), std::min(headsLeft, prevStemRight + biggerGap), 1e-5);
+    }
+
+    const double minExt = 0.25 * sp;
+    score->style().set(Sid::ledgerLineAutoCutMinExtension, Spatium(minExt / sp));
+    score->setLayoutAll();
+    score->doLayout();
+    {
+        const std::vector<Chord*> chords = measureVoiceChords(measure1, 0);
+        const LedgerLine* ll = ledgerLineAt(chords[1], -2);
+        ASSERT_TRUE(ll);
+        EXPECT_GE(ll->ldata()->defaultExtension - ll->ldata()->autoCutLeft, minExt - 1e-6);
+    }
+
+    // Turning off avoidStems restores all cuts to 0
+    score->style().set(Sid::ledgerLineAutoCutMinGap, Spatium(0.0));
+    score->style().set(Sid::ledgerLineAutoCutMinExtension, Spatium(0.0));
+    score->style().set(Sid::ledgerLineAutoCutAvoidStems, false);
+    score->setLayoutAll();
+    score->doLayout();
+
+    for (Measure* m = score->firstMeasure(); m; m = m->nextMeasure()) {
+        for (const Chord* chord : measureVoiceChords(m, 0)) {
+            for (const LedgerLine* line : chord->ledgerLines()) {
+                EXPECT_DOUBLE_EQ(line->ldata()->autoCutLeft, 0.0);
+                EXPECT_DOUBLE_EQ(line->ldata()->autoCutRight, 0.0);
+            }
+        }
+    }
 
     delete score;
 }
