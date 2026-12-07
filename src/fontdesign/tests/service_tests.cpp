@@ -202,3 +202,39 @@ TEST_F(FontDesign_ServiceTests, OwnFontsAreSavedWithoutBackup)
     EXPECT_TRUE(second.backups.empty());
     EXPECT_EQ(fileNames(m_dir), QStringList({ "Fresh.json", "Fresh.otf" }));
 }
+
+//! 回归：配对到的元数据 JSON 损坏或结构非法时，打开必须失败并拒绝加载，
+//! 避免后续保存用空元数据静默覆盖原文件
+TEST_F(FontDesign_ServiceTests, CorruptPairedMetadataBlocksOpenAndPreservesOriginalFile)
+{
+    ASSERT_TRUE(QFile::copy(fontsRoot() + "/leland/Leland.otf", path("Leland.otf")));
+
+    const QString metaPath = path("leland_metadata.json");
+    const QByteArray invalidJson("{ \"fontName\": \"Leland\", broken ");
+    {
+        QFile f(metaPath);
+        ASSERT_TRUE(f.open(QIODevice::WriteOnly | QIODevice::Truncate));
+        ASSERT_EQ(f.write(invalidJson), invalidJson.size());
+    }
+
+    FontDesignService service;
+    Ret ret = service.openProject(io::path_t(path("Leland.otf")));
+    EXPECT_FALSE(ret);
+    EXPECT_FALSE(ret.text().empty());
+    EXPECT_EQ(service.currentProject(), nullptr);
+    EXPECT_EQ(readFile(metaPath), invalidJson);
+
+    // 根值不是 JSON 对象时同样报错且错误信息明确
+    const QByteArray nonObjectJson("[]");
+    {
+        QFile f(metaPath);
+        ASSERT_TRUE(f.open(QIODevice::WriteOnly | QIODevice::Truncate));
+        ASSERT_EQ(f.write(nonObjectJson), nonObjectJson.size());
+    }
+
+    Ret nonObjRet = service.openProject(io::path_t(path("Leland.otf")));
+    EXPECT_FALSE(nonObjRet);
+    EXPECT_NE(nonObjRet.text().find("not a JSON object"), std::string::npos);
+    EXPECT_EQ(service.currentProject(), nullptr);
+    EXPECT_EQ(readFile(metaPath), nonObjectJson);
+}

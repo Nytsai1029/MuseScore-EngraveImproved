@@ -137,7 +137,9 @@ Ret MetadataReader::read(const io::path_t& path, const SmuflDatabase& db, const 
     std::string err;
     JsonDocument doc = JsonDocument::fromJson(ByteArray::fromQByteArray(file.readAll()), &err);
     if (!err.empty() || !doc.isObject()) {
-        return make_ret(Ret::Code::UnknownError, std::string("failed to parse metadata: ") + err);
+        const std::string reason = !err.empty() ? err : "root value is not a JSON object";
+        return make_ret(Ret::Code::UnknownError,
+                        std::string("failed to parse metadata (") + path.toStdString() + "): " + reason);
     }
 
     JsonObject root = doc.rootObject();
