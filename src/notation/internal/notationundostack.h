@@ -22,6 +22,8 @@
 
 #pragma once
 
+#include "async/asyncable.h"
+
 #include "inotationundostack.h"
 #include "igetscore.h"
 
@@ -33,7 +35,7 @@ class EditData;
 }
 
 namespace mu::notation {
-class NotationUndoStack : public INotationUndoStack
+class NotationUndoStack : public INotationUndoStack, public muse::async::Asyncable
 {
 public:
     NotationUndoStack(IGetScore* getScore, muse::async::Notification notationChanged);
@@ -69,6 +71,7 @@ public:
     muse::async::Notification undoRedoNotification() const override;
 
 private:
+    void subscribeToScoreChanges();
     void notifyAboutNotationChanged();
     void notifyAboutStateChanged();
     void notifyAboutUndoRedo();
@@ -82,5 +85,7 @@ private:
     muse::async::Notification m_notationChanged;
     muse::async::Notification m_stackStateChanged;
     muse::async::Notification m_undoRedoNotification;
+    muse::async::Asyncable m_changesReceiver;
+    bool m_inUndoStackCommand = false;
 };
 }

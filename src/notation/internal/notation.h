@@ -97,6 +97,7 @@ private:
 
     engraving::Score* m_score = nullptr;
     muse::async::Notification m_scoreInited;
+    muse::async::Asyncable m_scoreChangesReceiver;
 
     muse::async::Notification m_openChanged;
 

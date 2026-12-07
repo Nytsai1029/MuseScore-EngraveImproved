@@ -742,7 +742,10 @@ void Score::dragPosition(const PointF& pos, staff_idx_t* rst, Segment** seg, dou
 
 void Score::setShowInvisible(bool v)
 {
-    m_showInvisible = v;
+    if (m_showInvisible != v) {
+        m_showInvisible = v;
+        bumpVisualRevision();
+    }
     // BSP tree does not include elements which are not
     // displayed, so we need to refresh it to get
     // invisible elements displayed or properly hidden.
@@ -755,7 +758,10 @@ void Score::setShowInvisible(bool v)
 
 void Score::setShowUnprintable(bool v)
 {
-    m_showUnprintable = v;
+    if (m_showUnprintable != v) {
+        m_showUnprintable = v;
+        bumpVisualRevision();
+    }
 }
 
 //---------------------------------------------------------
@@ -764,7 +770,10 @@ void Score::setShowUnprintable(bool v)
 
 void Score::setShowFrames(bool v)
 {
-    m_showFrames = v;
+    if (m_showFrames != v) {
+        m_showFrames = v;
+        bumpVisualRevision();
+    }
 }
 
 //---------------------------------------------------------
@@ -773,7 +782,10 @@ void Score::setShowFrames(bool v)
 
 void Score::setShowPageborders(bool v)
 {
-    m_showPageborders = v;
+    if (m_showPageborders != v) {
+        m_showPageborders = v;
+        bumpVisualRevision();
+    }
 }
 
 void Score::setShowSoundFlags(bool v)
@@ -783,12 +795,16 @@ void Score::setShowSoundFlags(bool v)
     }
 
     m_showSoundFlags = v;
+    bumpVisualRevision();
     setLayoutAll();
 }
 
 void Score::setShowAlignmentGuides(bool v)
 {
-    m_showAlignmentGuides = v;
+    if (m_showAlignmentGuides != v) {
+        m_showAlignmentGuides = v;
+        bumpVisualRevision();
+    }
 }
 
 //---------------------------------------------------------
@@ -797,17 +813,29 @@ void Score::setShowAlignmentGuides(bool v)
 
 void Score::setMarkIrregularMeasures(bool v)
 {
-    m_markIrregularMeasures = v;
+    if (m_markIrregularMeasures != v) {
+        m_markIrregularMeasures = v;
+        bumpVisualRevision();
+    }
 }
 
 void Score::setShowAnchors(const ShowAnchors& showAnchors)
 {
+    if (m_showAnchors == showAnchors) {
+        return;
+    }
+
     m_showAnchors = showAnchors;
+    bumpVisualRevision();
 }
 
 void Score::hideAnchors()
 {
+    const bool hadAnchors = m_showAnchors.staffIdx != muse::nidx || m_showAnchors.voiceIdx != muse::nidx;
     m_showAnchors.reset();
+    if (hadAnchors) {
+        bumpVisualRevision();
+    }
     EditTimeTickAnchors::cleanupUnusedAnchors(this);
 }
 
@@ -6089,6 +6117,7 @@ void Score::doLayoutRange(const Fraction& st, const Fraction& et)
     }
 
     renderer()->layoutScore(this, start, end);
+    bumpVisualRevision();
 
     if (m_resetAutoplace) {
         m_resetAutoplace = false;

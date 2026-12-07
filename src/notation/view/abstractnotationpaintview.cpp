@@ -32,7 +32,9 @@
 #include <QMimeData>
 
 #include "actions/actiontypes.h"
+#include "engraving/dom/score.h"
 #include "engraving/dom/shadownote.h"
+#include "engraving/dom/spanner.h"
 #include "log.h"
 
 using namespace mu;
@@ -273,6 +275,8 @@ void AbstractNotationPaintView::onCurrentNotationChanged()
 
 void AbstractNotationPaintView::onLoadNotation(INotationPtr)
 {
+    m_hasScoreVisualRevision = false;
+    m_lastScoreVisualRevision = 0;
     invalidateScoreCache();
     m_prevSelectionRects.clear();
     m_prevSelectionWasFull = false;
@@ -388,6 +392,8 @@ void AbstractNotationPaintView::onLoadNotation(INotationPtr)
 
 void AbstractNotationPaintView::onUnloadNotation(INotationPtr)
 {
+    m_hasScoreVisualRevision = false;
+    m_lastScoreVisualRevision = 0;
     invalidateScoreCache();
     m_prevSelectionRects.clear();
     m_prevSelectionWasFull = false;
@@ -855,9 +861,38 @@ void AbstractNotationPaintView::invalidateScoreCache()
     m_cachedContentRectValid = false;
     m_isInteractiveZoom = false;
     m_zoomSettleTimer.stop();
+    if (const INotationElementsPtr elements = notationElements()) {
+        if (const engraving::Score* score = elements->msScore()) {
+            m_lastScoreVisualRevision = score->visualRevision();
+            m_hasScoreVisualRevision = true;
+        }
+    }
     if (m_continuousPanel) {
         m_continuousPanel->invalidate();
     }
+}
+
+bool AbstractNotationPaintView::syncScoreVisualRevision()
+{
+    const INotationElementsPtr elements = notationElements();
+    const engraving::Score* score = elements ? elements->msScore() : nullptr;
+    if (!score) {
+        return false;
+    }
+
+    const uint64_t rev = score->visualRevision();
+    if (!m_hasScoreVisualRevision) {
+        m_lastScoreVisualRevision = rev;
+        m_hasScoreVisualRevision = true;
+        return false;
+    }
+
+    if (rev == m_lastScoreVisualRevision) {
+        return false;
+    }
+
+    invalidateScoreCache();
+    return true;
 }
 
 void AbstractNotationPaintView::invalidateSelectionTiles()
@@ -902,12 +937,48 @@ void AbstractNotationPaintView::invalidateSelectionTiles()
                            ? notationElements()->msScore()->style().spatium() : 20.0;
     const double pad = spatium * 4.0;
 
+    auto fallbackToFullInvalidation = [this]() {
+        m_prevSelectionRects.clear();
+        m_prevSelectionWasFull = true;
+        m_tileCache.invalidateAll();
+    };
+
+    auto invalidateElementRect = [&](const RectF& rect) -> bool {
+        if (!rect.isValid() || rect.isEmpty()) {
+            fallbackToFullInvalidation();
+            return false;
+        }
+        const RectF padded = rect.adjusted(-pad, -pad, pad, pad);
+        m_prevSelectionRects.push_back(padded);
+        m_tileCache.invalidateRect(padded);
+        return true;
+    };
+
     for (const EngravingItem* el : elements) {
         if (!el) {
             continue;
         }
+
+        // Selecting a single SpannerSegment cascades selection to all sibling segments
+        // across systems/pages via Spanner::setSelected().
+        if (el->isSpannerSegment() || el->isSpanner()) {
+            const engraving::Spanner* spanner = el->isSpannerSegment()
+                                                ? engraving::toSpannerSegment(el)->spanner()
+                                                : engraving::toSpanner(el);
+            if (!spanner || spanner->spannerSegments().empty() || spanner->spannerSegments().size() > 16) {
+                fallbackToFullInvalidation();
+                return;
+            }
+            for (const engraving::SpannerSegment* seg : spanner->spannerSegments()) {
+                if (!seg || !invalidateElementRect(seg->canvasBoundingRect())) {
+                    return;
+                }
+            }
+            continue;
+        }
+
         RectF r = el->canvasBoundingRect();
-        if (el->isNote()) {
+        if (el->isNote() || el->isSoundFlag()) {
             if (const EngravingItem* parent = el->parentItem()) {
                 const RectF pr = parent->canvasBoundingRect();
                 if (pr.isValid() && !pr.isEmpty()) {
@@ -915,15 +986,9 @@ void AbstractNotationPaintView::invalidateSelectionTiles()
                 }
             }
         }
-        if (!r.isValid() || r.isEmpty()) {
-            m_prevSelectionRects.clear();
-            m_prevSelectionWasFull = true;
-            m_tileCache.invalidateAll();
+        if (!invalidateElementRect(r)) {
             return;
         }
-        const RectF padded = r.adjusted(-pad, -pad, pad, pad);
-        m_prevSelectionRects.push_back(padded);
-        m_tileCache.invalidateRect(padded);
     }
 }
 
@@ -937,6 +1002,8 @@ QSGNode* AbstractNotationPaintView::updatePaintNode(QSGNode* oldNode, UpdatePain
     if (!win) {
         return oldNode;
     }
+
+    syncScoreVisualRevision();
 
     ScoreTileCache::SyncParams params;
     params.isInited = isInited();
@@ -1101,6 +1168,40 @@ void AbstractNotationPaintView::onNotationSetup()
     });
 
     engravingConfiguration()->scoreInversionChanged().onNotify(this, [this]() {
+        invalidateScoreCache();
+        scheduleRedraw();
+    });
+
+    configuration()->colorNotesOutsideOfUsablePitchRangeChanged().onReceive(this, [this](bool) {
+        invalidateScoreCache();
+        scheduleRedraw();
+    });
+
+    configuration()->warnGuitarBendsChanged().onReceive(this, [this](bool) {
+        invalidateScoreCache();
+        scheduleRedraw();
+    });
+
+    configuration()->useNoteInputCursorInInputByDurationChanged().onNotify(this, [this]() {
+        scheduleRedraw();
+    });
+
+    engravingConfiguration()->formattingColorChanged().onReceive(this, [this](const muse::draw::Color&) {
+        invalidateScoreCache();
+        scheduleRedraw();
+    });
+
+    engravingConfiguration()->invisibleColorChanged().onReceive(this, [this](const muse::draw::Color&) {
+        invalidateScoreCache();
+        scheduleRedraw();
+    });
+
+    engravingConfiguration()->unlinkedColorChanged().onReceive(this, [this](const muse::draw::Color&) {
+        invalidateScoreCache();
+        scheduleRedraw();
+    });
+
+    engravingConfiguration()->frameColorChanged().onReceive(this, [this](const muse::draw::Color&) {
         invalidateScoreCache();
         scheduleRedraw();
     });
