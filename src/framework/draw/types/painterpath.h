@@ -129,7 +129,7 @@ public:
     void setFillRule(PainterPath::FillRule fillRule);
 
 #ifndef NO_QT_SUPPORT
-    QPainterPath toQPainterPath() const { return toQPainterPath(*this); }
+    const QPainterPath& toQPainterPath() const;
     static QPainterPath toQPainterPath(const PainterPath& path);
 #endif
 
@@ -176,6 +176,11 @@ private:
     FillRule m_fillRule = FillRule::OddEvenFill;
 
     std::vector<Element> m_elements;
+
+#ifndef NO_QT_SUPPORT
+    mutable QPainterPath m_cachedQPath;
+    mutable bool m_dirtyQPath = true;
+#endif
 
     friend class Transform;
 };

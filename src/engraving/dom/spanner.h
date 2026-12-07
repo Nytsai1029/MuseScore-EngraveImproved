@@ -106,6 +106,7 @@ public:
 
     void setSelected(bool f) override;
     void setVisible(bool f) override;
+    bool isVisibleProperty() const override;
     void setColor(const Color& col) override;
 
     void scanElements(void* data, void (* func)(void*, EngravingItem*), bool all=true) override;

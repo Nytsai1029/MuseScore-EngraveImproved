@@ -87,7 +87,9 @@ void EngravingConfiguration::init()
     });
 
     settings()->setDefaultValue(INVERT_SCORE_COLOR, Val(false));
-    settings()->valueChanged(INVERT_SCORE_COLOR).onReceive(nullptr, [this](const Val&) {
+    m_scoreInversionEnabled = settings()->value(INVERT_SCORE_COLOR).toBool();
+    settings()->valueChanged(INVERT_SCORE_COLOR).onReceive(this, [this](const Val& val) {
+        m_scoreInversionEnabled = val.toBool();
         m_scoreInversionChanged.notify();
     });
 
@@ -132,38 +134,52 @@ void EngravingConfiguration::init()
     settings()->setDefaultValue(FRAME_COLOR, Val(Color("#A0A0A4").toQColor()));
     settings()->setDescription(FRAME_COLOR, muse::trc("engraving", "Frame color"));
     settings()->setCanBeManuallyEdited(FRAME_COLOR, true);
-    settings()->valueChanged(FRAME_COLOR).onReceive(nullptr, [this](const Val& val) {
-        m_frameColorChanged.send(Color::fromQColor(val.toQColor()));
+    m_frameColor = Color::fromQColor(settings()->value(FRAME_COLOR).toQColor());
+    settings()->valueChanged(FRAME_COLOR).onReceive(this, [this](const Val& val) {
+        m_frameColor = Color::fromQColor(val.toQColor());
+        m_frameColorChanged.send(m_frameColor);
     });
 
     settings()->setDefaultValue(SCORE_GREY_COLOR, Val(Color("#A0A0A4").toQColor()));
     settings()->setDescription(SCORE_GREY_COLOR, muse::trc("engraving", "Score grey color"));
     settings()->setCanBeManuallyEdited(SCORE_GREY_COLOR, false);
+    m_scoreGreyColor = Color::fromQColor(settings()->value(SCORE_GREY_COLOR).toQColor());
+    settings()->valueChanged(SCORE_GREY_COLOR).onReceive(this, [this](const Val& val) {
+        m_scoreGreyColor = Color::fromQColor(val.toQColor());
+    });
 
     settings()->setDefaultValue(FORMATTING_COLOR, Val(Color("#C31989").toQColor()));
     settings()->setDescription(FORMATTING_COLOR, muse::trc("engraving", "Formatting color"));
     settings()->setCanBeManuallyEdited(FORMATTING_COLOR, true);
-    settings()->valueChanged(FORMATTING_COLOR).onReceive(nullptr, [this](const Val& val) {
-        m_formattingColorChanged.send(Color::fromQColor(val.toQColor()));
+    m_formattingColor = Color::fromQColor(settings()->value(FORMATTING_COLOR).toQColor());
+    settings()->valueChanged(FORMATTING_COLOR).onReceive(this, [this](const Val& val) {
+        m_formattingColor = Color::fromQColor(val.toQColor());
+        m_formattingColorChanged.send(m_formattingColor);
     });
 
     settings()->setDefaultValue(INVISIBLE_COLOR, Val(Color("#808080").toQColor()));
     settings()->setDescription(INVISIBLE_COLOR, muse::trc("engraving", "Invisible color"));
     settings()->setCanBeManuallyEdited(INVISIBLE_COLOR, true);
-    settings()->valueChanged(INVISIBLE_COLOR).onReceive(nullptr, [this](const Val& val) {
-        m_invisibleColorChanged.send(Color::fromQColor(val.toQColor()));
+    m_invisibleColor = Color::fromQColor(settings()->value(INVISIBLE_COLOR).toQColor());
+    settings()->valueChanged(INVISIBLE_COLOR).onReceive(this, [this](const Val& val) {
+        m_invisibleColor = Color::fromQColor(val.toQColor());
+        m_invisibleColorChanged.send(m_invisibleColor);
     });
 
     settings()->setDefaultValue(UNLINKED_COLOR, Val(Color(UNLINKED_ITEM_COLOR).toQColor()));
     settings()->setDescription(UNLINKED_COLOR, muse::trc("engraving", "Desynchronized color"));
     settings()->setCanBeManuallyEdited(UNLINKED_COLOR, true);
-    settings()->valueChanged(UNLINKED_COLOR).onReceive(nullptr, [this](const Val& val) {
-        m_unlinkedColorChanged.send(Color::fromQColor(val.toQColor()));
+    m_unlinkedColor = Color::fromQColor(settings()->value(UNLINKED_COLOR).toQColor());
+    settings()->valueChanged(UNLINKED_COLOR).onReceive(this, [this](const Val& val) {
+        m_unlinkedColor = Color::fromQColor(val.toQColor());
+        m_unlinkedColorChanged.send(m_unlinkedColor);
     });
 
     settings()->setDefaultValue(DO_NOT_SAVE_EIDS_FOR_BACK_COMPAT, Val(false));
     settings()->setDescription(DO_NOT_SAVE_EIDS_FOR_BACK_COMPAT, muse::trc("engraving", "Do not save EIDs"));
     settings()->setCanBeManuallyEdited(DO_NOT_SAVE_EIDS_FOR_BACK_COMPAT, false);
+
+    m_initialized = true;
 }
 
 muse::io::path_t EngravingConfiguration::appDataPath() const
@@ -337,11 +353,15 @@ Color EngravingConfiguration::highlightSelectionColor(voice_idx_t voice) const
 
 bool EngravingConfiguration::scoreInversionEnabled() const
 {
+    if (m_initialized) {
+        return m_scoreInversionEnabled;
+    }
     return settings()->value(INVERT_SCORE_COLOR).toBool();
 }
 
 void EngravingConfiguration::setScoreInversionEnabled(bool value)
 {
+    m_scoreInversionEnabled = value;
     settings()->setSharedValue(INVERT_SCORE_COLOR, Val(value));
 }
 
@@ -382,6 +402,9 @@ muse::async::Notification EngravingConfiguration::scoreInversionChanged() const
 
 Color EngravingConfiguration::formattingColor() const
 {
+    if (m_initialized) {
+        return m_formattingColor;
+    }
     return Color::fromQColor(settings()->value(FORMATTING_COLOR).toQColor());
 }
 
@@ -392,6 +415,9 @@ muse::async::Channel<Color> EngravingConfiguration::formattingColorChanged() con
 
 Color EngravingConfiguration::frameColor() const
 {
+    if (m_initialized) {
+        return m_frameColor;
+    }
     return Color::fromQColor(settings()->value(FRAME_COLOR).toQColor());
 }
 
@@ -402,11 +428,17 @@ muse::async::Channel<Color> EngravingConfiguration::frameColorChanged() const
 
 Color EngravingConfiguration::scoreGreyColor() const
 {
+    if (m_initialized) {
+        return m_scoreGreyColor;
+    }
     return Color::fromQColor(settings()->value(SCORE_GREY_COLOR).toQColor());
 }
 
 Color EngravingConfiguration::invisibleColor() const
 {
+    if (m_initialized) {
+        return m_invisibleColor;
+    }
     return Color::fromQColor(settings()->value(INVISIBLE_COLOR).toQColor());
 }
 
@@ -417,6 +449,9 @@ muse::async::Channel<Color> EngravingConfiguration::invisibleColorChanged() cons
 
 Color EngravingConfiguration::unlinkedColor() const
 {
+    if (m_initialized) {
+        return m_unlinkedColor;
+    }
     return Color::fromQColor(settings()->value(UNLINKED_COLOR).toQColor());
 }
 

@@ -337,11 +337,15 @@ QPainterProvider::QPainterProvider(QPainter* painter, bool ownsPainter, bool dra
     : m_painter(painter), m_ownsPainter(ownsPainter), m_drawTextAsPath(drawTextAsPath),
     m_drawObjectsLogger(new DrawObjectsLogger())
 {
+    m_stateStack.reserve(16);
     if (painter->isActive()) {
         m_font = Font::fromQFont(m_painter->font(), Font::Type::Undefined);
         m_pen = Pen::fromQPen(m_painter->pen());
         m_brush = Brush::fromQBrush(m_painter->brush());
         m_transform = Transform::fromQTransform(m_painter->transform());
+        m_fontValid = true;
+        m_penValid = true;
+        m_brushValid = true;
     }
 }
 
@@ -433,9 +437,10 @@ void QPainterProvider::setViewport(const RectF& viewport)
 
 void QPainterProvider::setFont(const Font& font)
 {
-    if (m_font != font) {
-        m_painter->setFont(font.toQFont());
+    if (!m_fontValid || m_font != font) {
+        m_painter->setFont(font.cachedQFont());
         m_font = font;
+        m_fontValid = true;
     }
 }
 
@@ -446,14 +451,21 @@ const Font& QPainterProvider::font() const
 
 void QPainterProvider::setPen(const Pen& pen)
 {
-    m_pen = pen;
-    m_painter->setPen(Pen::toQPen(m_pen));
+    if (!m_penValid || m_pen != pen) {
+        m_pen = pen;
+        m_penValid = true;
+        m_painter->setPen(Pen::toQPen(m_pen));
+    }
 }
 
 void QPainterProvider::setNoPen()
 {
+    if (m_penValid && m_pen.style() == PenStyle::NoPen) {
+        return;
+    }
     m_pen = Pen(PenStyle::NoPen);
-    m_painter->setPen(Pen::toQPen(m_pen));
+    m_penValid = true;
+    m_painter->setPen(Qt::NoPen);
 }
 
 const Pen& QPainterProvider::pen() const
@@ -463,8 +475,11 @@ const Pen& QPainterProvider::pen() const
 
 void QPainterProvider::setBrush(const Brush& brush)
 {
-    m_brush = brush;
-    m_painter->setBrush(Brush::toQBrush(m_brush));
+    if (!m_brushValid || m_brush != brush) {
+        m_brush = brush;
+        m_brushValid = true;
+        m_painter->setBrush(Brush::toQBrush(m_brush));
+    }
 }
 
 const Brush& QPainterProvider::brush() const
@@ -474,16 +489,32 @@ const Brush& QPainterProvider::brush() const
 
 void QPainterProvider::save()
 {
+    m_stateStack.push_back({ m_font, m_pen, m_brush, m_transform, m_fontValid, m_penValid, m_brushValid });
     m_painter->save();
 }
 
 void QPainterProvider::restore()
 {
     m_painter->restore();
-    m_font = Font::fromQFont(m_painter->font(), Font::Type::Undefined);
-    m_pen = Pen::fromQPen(m_painter->pen());
-    m_brush = Brush::fromQBrush(m_painter->brush());
-    m_transform = Transform::fromQTransform(m_painter->transform());
+    if (!m_stateStack.empty()) {
+        SavedState& st = m_stateStack.back();
+        m_font = std::move(st.font);
+        m_pen = std::move(st.pen);
+        m_brush = std::move(st.brush);
+        m_transform = std::move(st.transform);
+        m_fontValid = st.fontValid;
+        m_penValid = st.penValid;
+        m_brushValid = st.brushValid;
+        m_stateStack.pop_back();
+    } else {
+        m_font = Font::fromQFont(m_painter->font(), Font::Type::Undefined);
+        m_pen = Pen::fromQPen(m_painter->pen());
+        m_brush = Brush::fromQBrush(m_painter->brush());
+        m_transform = Transform::fromQTransform(m_painter->transform());
+        m_fontValid = true;
+        m_penValid = true;
+        m_brushValid = true;
+    }
 }
 
 void QPainterProvider::setTransform(const Transform& transform)
@@ -501,7 +532,7 @@ const Transform& QPainterProvider::transform() const
 
 void QPainterProvider::drawPath(const PainterPath& path)
 {
-    m_painter->drawPath(PainterPath::toQPainterPath(path));
+    m_painter->drawPath(path.toQPainterPath());
 }
 
 void QPainterProvider::drawPolygon(const PointF* points, size_t pointCount, PolygonMode mode)
@@ -526,11 +557,11 @@ void QPainterProvider::drawPolygon(const PointF* points, size_t pointCount, Poly
     }
 }
 
-void QPainterProvider::drawText(const PointF& point, const String& text)
+void QPainterProvider::drawQStringText(const PointF& point, const QString& t)
 {
     QPointF p = point.toQPointF();
-    QString t = text.toQString();
-    const bool needsSyntheticItalic = isPdfPainter(m_painter) && needsSyntheticPdfItalic(m_font, m_painter->font());
+    const bool isPdf = isPdfPainter(m_painter);
+    const bool needsSyntheticItalic = isPdf && needsSyntheticPdfItalic(m_font, m_painter->font());
 
     if (m_drawTextAsPath) {
         if (needsSyntheticItalic) {
@@ -541,7 +572,7 @@ void QPainterProvider::drawText(const PointF& point, const String& text)
         return;
     }
 
-    if (isPdfPainter(m_painter) && needsPdfRegularPathWorkaround(m_font, m_painter->font())) {
+    if (isPdf && needsPdfRegularPathWorkaround(m_font, m_painter->font())) {
         drawTextAsPath(m_painter, p, t);
         return;
     }
@@ -552,6 +583,11 @@ void QPainterProvider::drawText(const PointF& point, const String& text)
     }
 
     m_painter->drawText(p, t);
+}
+
+void QPainterProvider::drawText(const PointF& point, const String& text)
+{
+    drawQStringText(point, text.toQString());
 }
 
 void QPainterProvider::drawText(const RectF& rect, int flags, const String& text)
@@ -657,12 +693,23 @@ void QPainterProvider::drawTextWorkaround(const Font& f, const PointF& pos, cons
 
 void QPainterProvider::drawSymbol(const PointF& point, char32_t ucs4Code)
 {
-    static QHash<char32_t, QString> cache;
-    if (!cache.contains(ucs4Code)) {
-        cache[ucs4Code] = QString::fromUcs4(&ucs4Code, 1);
+    struct SymbolStringSlot {
+        char32_t code = 0;
+        QString str;
+    };
+    thread_local SymbolStringSlot cache[256];
+    SymbolStringSlot& slot = cache[ucs4Code & 0xFF];
+    if (slot.code != ucs4Code || slot.str.isEmpty()) {
+        slot.code = ucs4Code;
+        slot.str = QString::fromUcs4(&ucs4Code, 1);
     }
 
-    drawText(point, cache.value(ucs4Code));
+    if (!m_drawTextAsPath && !isPdfPainter(m_painter)) {
+        m_painter->drawText(point.toQPointF(), slot.str);
+        return;
+    }
+
+    drawQStringText(point, slot.str);
 }
 
 void QPainterProvider::drawPixmap(const PointF& point, const Pixmap& pm)

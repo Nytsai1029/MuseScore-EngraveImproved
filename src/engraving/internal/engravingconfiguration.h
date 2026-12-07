@@ -141,6 +141,14 @@ private:
 
     muse::ValNt<DebuggingOptions> m_debuggingOptions;
 
+    bool m_initialized = false;
+    bool m_scoreInversionEnabled = false;
+    muse::draw::Color m_formattingColor;
+    muse::draw::Color m_frameColor;
+    muse::draw::Color m_scoreGreyColor;
+    muse::draw::Color m_invisibleColor;
+    muse::draw::Color m_unlinkedColor;
+
     bool m_multiVoice = false;
 };
 }

@@ -155,6 +155,7 @@ public:
     bool setProperty(Pid propertyId, const PropertyValue& v) override;
     PropertyValue propertyDefault(Pid id) const override;
     EngravingItem* propertyDelegate(Pid id) override;
+    bool isVisibleProperty() const override { return visible(); }
 
     PointF vertexPointOff() const { return m_vertexPointOff; }
     void setVertexPointOff(PointF p) { m_vertexPointOff = p; }

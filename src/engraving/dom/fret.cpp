@@ -105,7 +105,40 @@ static std::unordered_map<String /*pattern*/, std::vector<String /*harmonyName*/
 
 static const muse::io::path_t HARMONY_TO_DIAGRAM_FILE_PATH("://data/harmony_to_diagram.xml");
 
-static HarmonyMapKey createHarmonyMapKey(const String& harmony, const NoteSpellingType& spellingType, const ChordList* cl)
+// Exact XML bodies from harmony_to_diagram.xml for the 21 standard Fretboard Diagram palette entries,
+// allowing palette initialization at startup without synchronously parsing the 2.5 MB XML table.
+static const char16_t* findBuiltinPaletteDiagramXml(const String& harmonyName)
+{
+    static const std::unordered_map<String, const char16_t*> s_builtinDiagrams = {
+        { u"C", u"<fretDiagram><string no=\"0\"><marker>cross</marker></string><string no=\"1\"><dot fret=\"3\">normal</dot></string><string no=\"2\"><dot fret=\"2\">normal</dot></string><string no=\"3\"><marker>circle</marker></string><string no=\"4\"><dot fret=\"1\">normal</dot></string><string no=\"5\"><marker>circle</marker></string></fretDiagram>" },
+        { u"Cm", u"<fretOffset>2</fretOffset><fretDiagram><string no=\"0\"><marker>cross</marker></string><string no=\"2\"><dot fret=\"3\">normal</dot></string><string no=\"3\"><dot fret=\"3\">normal</dot></string><string no=\"4\"><dot fret=\"2\">normal</dot></string><barre start=\"1\" end=\"5\">1</barre></fretDiagram>" },
+        { u"C7", u"<fretDiagram><string no=\"0\"><marker>cross</marker></string><string no=\"1\"><dot fret=\"3\">normal</dot></string><string no=\"2\"><dot fret=\"2\">normal</dot></string><string no=\"3\"><dot fret=\"3\">normal</dot></string><string no=\"4\"><dot fret=\"1\">normal</dot></string><string no=\"5\"><marker>circle</marker></string></fretDiagram>" },
+        { u"D", u"<fretDiagram><string no=\"0\"><marker>cross</marker></string><string no=\"1\"><marker>cross</marker></string><string no=\"2\"><marker>circle</marker></string><string no=\"3\"><dot fret=\"2\">normal</dot></string><string no=\"4\"><dot fret=\"3\">normal</dot></string><string no=\"5\"><dot fret=\"2\">normal</dot></string></fretDiagram>" },
+        { u"Dm", u"<fretDiagram><string no=\"0\"><marker>cross</marker></string><string no=\"1\"><marker>cross</marker></string><string no=\"2\"><marker>circle</marker></string><string no=\"3\"><dot fret=\"2\">normal</dot></string><string no=\"4\"><dot fret=\"3\">normal</dot></string><string no=\"5\"><dot fret=\"1\">normal</dot></string></fretDiagram>" },
+        { u"D7", u"<fretDiagram><string no=\"0\"><marker>cross</marker></string><string no=\"1\"><marker>cross</marker></string><string no=\"2\"><marker>circle</marker></string><string no=\"3\"><dot fret=\"2\">normal</dot></string><string no=\"4\"><dot fret=\"1\">normal</dot></string><string no=\"5\"><dot fret=\"2\">normal</dot></string></fretDiagram>" },
+        { u"E", u"<fretDiagram><string no=\"0\"><marker>circle</marker></string><string no=\"1\"><dot fret=\"2\">normal</dot></string><string no=\"2\"><dot fret=\"2\">normal</dot></string><string no=\"3\"><dot fret=\"1\">normal</dot></string><string no=\"4\"><marker>circle</marker></string><string no=\"5\"><marker>circle</marker></string></fretDiagram>" },
+        { u"Em", u"<fretDiagram><string no=\"0\"><marker>circle</marker></string><string no=\"1\"><dot fret=\"2\">normal</dot></string><string no=\"2\"><dot fret=\"2\">normal</dot></string><string no=\"3\"><marker>circle</marker></string><string no=\"4\"><marker>circle</marker></string><string no=\"5\"><marker>circle</marker></string></fretDiagram>" },
+        { u"E7", u"<fretDiagram><string no=\"0\"><marker>circle</marker></string><string no=\"1\"><dot fret=\"2\">normal</dot></string><string no=\"2\"><marker>circle</marker></string><string no=\"3\"><dot fret=\"1\">normal</dot></string><string no=\"4\"><marker>circle</marker></string><string no=\"5\"><marker>circle</marker></string></fretDiagram>" },
+        { u"F", u"<fretDiagram><string no=\"1\"><dot fret=\"3\">normal</dot></string><string no=\"2\"><dot fret=\"3\">normal</dot></string><string no=\"3\"><dot fret=\"2\">normal</dot></string><barre start=\"0\" end=\"5\">1</barre></fretDiagram>" },
+        { u"Fm", u"<fretDiagram><string no=\"1\"><dot fret=\"3\">normal</dot></string><string no=\"2\"><dot fret=\"3\">normal</dot></string><barre start=\"0\" end=\"-1\">1</barre></fretDiagram><barre>1</barre>" },
+        { u"F7", u"<fretDiagram><string no=\"1\"><dot fret=\"3\">normal</dot></string><string no=\"3\"><dot fret=\"2\">normal</dot></string><barre start=\"0\" end=\"5\">1</barre></fretDiagram>" },
+        { u"G", u"<fretDiagram><string no=\"0\"><dot fret=\"3\">normal</dot></string><string no=\"1\"><dot fret=\"2\">normal</dot></string><string no=\"2\"><marker>circle</marker></string><string no=\"3\"><marker>circle</marker></string><string no=\"4\"><marker>circle</marker></string><string no=\"5\"><dot fret=\"3\">normal</dot></string></fretDiagram>" },
+        { u"Gm", u"<fretOffset>2</fretOffset><fretDiagram><string no=\"1\"><dot fret=\"3\">normal</dot></string><string no=\"2\"><dot fret=\"3\">normal</dot></string><barre start=\"0\" end=\"5\">1</barre></fretDiagram>" },
+        { u"G7", u"<fretDiagram><string no=\"0\"><dot fret=\"3\">normal</dot></string><string no=\"1\"><dot fret=\"2\">normal</dot></string><string no=\"2\"><marker>circle</marker></string><string no=\"3\"><marker>circle</marker></string><string no=\"4\"><marker>circle</marker></string><string no=\"5\"><dot fret=\"1\">normal</dot></string></fretDiagram>" },
+        { u"A", u"<fretDiagram><string no=\"0\"><marker>cross</marker></string><string no=\"1\"><marker>circle</marker></string><string no=\"2\"><dot fret=\"2\">normal</dot></string><string no=\"3\"><dot fret=\"2\">normal</dot></string><string no=\"4\"><dot fret=\"2\">normal</dot></string><string no=\"5\"><marker>circle</marker></string></fretDiagram>" },
+        { u"Am", u"<fretDiagram><string no=\"0\"><marker>cross</marker></string><string no=\"1\"><marker>circle</marker></string><string no=\"2\"><dot fret=\"2\">normal</dot></string><string no=\"3\"><dot fret=\"2\">normal</dot></string><string no=\"4\"><dot fret=\"1\">normal</dot></string><string no=\"5\"><marker>circle</marker></string></fretDiagram>" },
+        { u"A7", u"<fretDiagram><string no=\"0\"><marker>cross</marker></string><string no=\"1\"><marker>circle</marker></string><string no=\"2\"><dot fret=\"2\">normal</dot></string><string no=\"3\"><marker>circle</marker></string><string no=\"4\"><dot fret=\"2\">normal</dot></string><string no=\"5\"><marker>circle</marker></string></fretDiagram>" },
+        { u"B", u"<fretDiagram><string no=\"0\"><marker>cross</marker></string><string no=\"2\"><dot fret=\"4\">normal</dot></string><string no=\"3\"><dot fret=\"4\">normal</dot></string><string no=\"4\"><dot fret=\"4\">normal</dot></string><barre start=\"1\" end=\"-1\">2</barre></fretDiagram><barre>1</barre>" },
+        { u"Bm", u"<fretDiagram><string no=\"0\"><marker>cross</marker></string><string no=\"2\"><dot fret=\"4\">normal</dot></string><string no=\"3\"><dot fret=\"4\">normal</dot></string><string no=\"4\"><dot fret=\"3\">normal</dot></string><barre start=\"1\" end=\"5\">2</barre></fretDiagram>" },
+        { u"B7", u"<fretDiagram><string no=\"0\"><marker>cross</marker></string><string no=\"1\"><dot fret=\"2\">normal</dot></string><string no=\"2\"><dot fret=\"1\">normal</dot></string><string no=\"3\"><dot fret=\"2\">normal</dot></string><string no=\"4\"><marker>circle</marker></string><string no=\"5\"><dot fret=\"2\">normal</dot></string></fretDiagram>" },
+    };
+
+    auto it = s_builtinDiagrams.find(harmonyName);
+    return it != s_builtinDiagrams.end() ? it->second : nullptr;
+}
+
+static HarmonyMapKey createHarmonyMapKey(const String& harmony, const NoteSpellingType& spellingType, const ChordList* cl,
+                                         std::unordered_map<String, int>* qualityKeysCache = nullptr)
 {
     String s = harmony;
     NoteCaseType noteCase;
@@ -129,12 +162,26 @@ static HarmonyMapKey createHarmonyMapKey(const String& harmony, const NoteSpelli
         s = s.mid(idx);
     }
 
-    ParsedChord chord;
-    if (!chord.parse(s, cl)) {
-        LOGE() << "Error parse " << harmony;
+    int keys = 0;
+    if (qualityKeysCache) {
+        auto it = qualityKeysCache->find(s);
+        if (it != qualityKeysCache->end()) {
+            keys = it->second;
+        } else {
+            ParsedChord chord;
+            if (!chord.parse(s, cl)) {
+                LOGE() << "Error parse " << harmony;
+            }
+            keys = chord.keys();
+            qualityKeysCache->emplace(s, keys);
+        }
+    } else {
+        ParsedChord chord;
+        if (!chord.parse(s, cl)) {
+            LOGE() << "Error parse " << harmony;
+        }
+        keys = chord.keys();
     }
-
-    int keys = chord.keys();
 
     return HarmonyMapKey(keys, rootTpc, bassTpc);
 }
@@ -242,24 +289,32 @@ Segment* FretDiagram::segment() const
 
 void FretDiagram::updateDiagram(const String& harmonyName)
 {
-    if (s_harmonyToDiagramMap.empty()) {
-        readHarmonyToDiagramFile(HARMONY_TO_DIAGRAM_FILE_PATH);
+    String diagramXml;
+
+    const NoteSpellingType spellingType = style().styleV(Sid::chordSymbolSpelling).value<NoteSpellingType>();
+    if (s_harmonyToDiagramMap.empty() && spellingType == NoteSpellingType::STANDARD) {
+        if (const char16_t* builtinXml = findBuiltinPaletteDiagramXml(harmonyName)) {
+            diagramXml = String(builtinXml);
+        }
     }
-
-    String _harmonyName = harmonyName;
-
-    NoteSpellingType spellingType = style().styleV(Sid::chordSymbolSpelling).value<NoteSpellingType>();
-    HarmonyMapKey key = createHarmonyMapKey(_harmonyName, spellingType, score()->chordList());
-
-    std::vector<DiagramInfo> availableDiagrams = muse::value(s_harmonyToDiagramMap, key);
-    if (availableDiagrams.empty()) {
-        return;
-    }
-
-    String diagramXml = resolveDiagram(availableDiagrams).diagramXml;
 
     if (diagramXml.empty()) {
-        return;
+        if (s_harmonyToDiagramMap.empty()) {
+            readHarmonyToDiagramFile(HARMONY_TO_DIAGRAM_FILE_PATH);
+        }
+
+        HarmonyMapKey key = createHarmonyMapKey(harmonyName, spellingType, score()->chordList());
+
+        std::vector<DiagramInfo> availableDiagrams = muse::value(s_harmonyToDiagramMap, key);
+        if (availableDiagrams.empty()) {
+            return;
+        }
+
+        diagramXml = resolveDiagram(availableDiagrams).diagramXml;
+
+        if (diagramXml.empty()) {
+            return;
+        }
     }
 
     clear();
@@ -1442,8 +1497,12 @@ void FretDiagram::readHarmonyToDiagramFile(const muse::io::path_t& filePath) con
     const ChordList* chordList = score()->chordList();
     const NoteSpellingType spellingType = NoteSpellingType::STANDARD;
 
+    std::unordered_map<String, int> qualityKeysCache;
+    qualityKeysCache.reserve(512);
+    s_diagramPatternToHarmoniesMap.reserve(harmonyToDiagramMap.size());
+
     for (auto& [key, value] : harmonyToDiagramMap) {
-        HarmonyMapKey mapKey = createHarmonyMapKey(key, spellingType, chordList);
+        HarmonyMapKey mapKey = createHarmonyMapKey(key, spellingType, chordList, &qualityKeysCache);
 
         s_harmonyToDiagramMap[mapKey].push_back({ key, value.xml, value.pattern });
         s_diagramPatternToHarmoniesMap[value.pattern].push_back(key);

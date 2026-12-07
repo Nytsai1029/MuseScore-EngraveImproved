@@ -21,6 +21,9 @@
  */
 #include "paint.h"
 
+#include <algorithm>
+#include <cstdint>
+
 #include "draw/painter.h"
 #include "dom/score.h"
 #include "dom/page.h"
@@ -77,6 +80,27 @@ void Paint::paintScore(Painter* painter, Score* score, const IScoreRenderer::Pai
     int fromPage = opt.fromPage >= 0 ? opt.fromPage : 0;
     int toPage = (opt.toPage >= 0 && opt.toPage < int(pages.size())) ? opt.toPage : (int(pages.size()) - 1);
 
+    const bool hasFrameRect = opt.frameRect.isValid();
+    const bool isVerticalPageLayout = (pages.size() > 1)
+                                      && (pages[1]->pos().y() > pages[0]->pos().y())
+                                      && (pages[1]->pos().x() == pages[0]->pos().x());
+
+    if (hasFrameRect && opt.trimMarginPixelSize < 0 && (toPage - fromPage) > 16) {
+        auto beginIt = pages.begin() + fromPage;
+        auto endIt = pages.begin() + toPage + 1;
+        if (isVerticalPageLayout) {
+            auto it = std::lower_bound(beginIt, endIt, opt.frameRect.top(), [](const Page* p, double frameTop) {
+                return (p->ldata()->bbox().bottom() + p->pos().y()) < frameTop;
+            });
+            fromPage = static_cast<int>(it - pages.begin());
+        } else {
+            auto it = std::lower_bound(beginIt, endIt, opt.frameRect.left(), [](const Page* p, double frameLeft) {
+                return (p->ldata()->bbox().right() + p->pos().x()) < frameLeft;
+            });
+            fromPage = static_cast<int>(it - pages.begin());
+        }
+    }
+
     for (int copy = 0; copy < opt.copyCount; ++copy) {
         bool firstPage = true;
         for (int pi = fromPage; pi <= toPage; ++pi) {
@@ -94,13 +118,31 @@ void Paint::paintScore(Painter* painter, Score* score, const IScoreRenderer::Pai
             //! NOTE Check draw rect, usually for optimisation drawing on screen (draw only what we see)
             RectF drawRect;
             RectF pageAbsRect = pageRect.translated(pagePos);
-            if (opt.frameRect.isValid()) {
-                if (pageAbsRect.right() < opt.frameRect.left()) {
-                    continue;
-                }
+            if (hasFrameRect) {
+                if (isVerticalPageLayout) {
+                    if (pageAbsRect.bottom() < opt.frameRect.top()) {
+                        continue;
+                    }
 
-                if (pageAbsRect.left() > opt.frameRect.right()) {
-                    break;
+                    if (pageAbsRect.top() > opt.frameRect.bottom()) {
+                        break;
+                    }
+
+                    if (pageAbsRect.right() < opt.frameRect.left() || pageAbsRect.left() > opt.frameRect.right()) {
+                        continue;
+                    }
+                } else {
+                    if (pageAbsRect.right() < opt.frameRect.left()) {
+                        continue;
+                    }
+
+                    if (pageAbsRect.left() > opt.frameRect.right()) {
+                        break;
+                    }
+
+                    if (pageAbsRect.bottom() < opt.frameRect.top() || pageAbsRect.top() > opt.frameRect.bottom()) {
+                        continue;
+                    }
                 }
 
                 drawRect = opt.frameRect;
@@ -147,7 +189,7 @@ void Paint::paintScore(Painter* painter, Score* score, const IScoreRenderer::Pai
             }
 
             std::vector<EngravingItem*> elements = page->items(drawRect.translated(-pagePos));
-            paintItems(*painter, elements);
+            paintItemsInPlace(*painter, elements);
             //DebugPaint::paintPageTree(*painter, page);
 
             if (disableClipping) {
@@ -221,7 +263,6 @@ SizeF Paint::pageSizeInch(const Score* score, const IScoreRenderer::PaintOptions
 
 void Paint::paintItem(Painter& painter, const EngravingItem* item)
 {
-    TRACEFUNC;
     if (item->ldata()->isSkipDraw()) {
         return;
     }
@@ -233,18 +274,50 @@ void Paint::paintItem(Painter& painter, const EngravingItem* item)
     painter.translate(-itemPosition);
 }
 
-void Paint::paintItems(Painter& painter, const std::vector<EngravingItem*>& items)
+namespace {
+struct PaintSortEntry {
+    int z = 0;
+    uint8_t flags = 0; // bit 1: selected, bit 0: visible (matches elementLessThan ordering)
+    track_idx_t track = 0;
+    const EngravingItem* item = nullptr;
+};
+
+void sortAndPaint(Painter& painter, const std::vector<EngravingItem*>& items)
 {
-    TRACEFUNC;
-    std::vector<EngravingItem*> sortedItems(items.begin(), items.end());
-
-    std::sort(sortedItems.begin(), sortedItems.end(), mu::engraving::elementLessThan);
-
-    for (const EngravingItem* item : sortedItems) {
+    std::vector<PaintSortEntry> sorted;
+    sorted.reserve(items.size());
+    for (const EngravingItem* item : items) {
         if (!item->isInteractionAvailable()) {
             continue;
         }
-
-        paintItem(painter, item);
+        const uint8_t flags = static_cast<uint8_t>((item->selected() ? 2u : 0u) | (item->visible() ? 1u : 0u));
+        sorted.push_back({ item->z(), flags, item->track(), item });
     }
+
+    std::sort(sorted.begin(), sorted.end(), [](const PaintSortEntry& a, const PaintSortEntry& b) {
+        if (a.z != b.z) {
+            return a.z < b.z;
+        }
+        if (a.flags != b.flags) {
+            return a.flags < b.flags;
+        }
+        return a.track < b.track;
+    });
+
+    for (const PaintSortEntry& entry : sorted) {
+        Paint::paintItem(painter, entry.item);
+    }
+}
+}
+
+void Paint::paintItems(Painter& painter, const std::vector<EngravingItem*>& items)
+{
+    TRACEFUNC;
+    sortAndPaint(painter, items);
+}
+
+void Paint::paintItemsInPlace(Painter& painter, std::vector<EngravingItem*>& items)
+{
+    TRACEFUNC;
+    sortAndPaint(painter, items);
 }

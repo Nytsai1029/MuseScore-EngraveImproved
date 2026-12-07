@@ -135,7 +135,8 @@ public:
     bool operator !=(const Font& other) const { return !this->operator ==(other); }
 
 #ifndef NO_QT_SUPPORT
-    QFont toQFont() const;
+    QFont toQFont() const { return cachedQFont(); }
+    const QFont& cachedQFont() const;
     static Font fromQFont(const QFont& qf, Type type);
 #endif
 
@@ -152,6 +153,12 @@ private:
     double m_letterSpacing = 0.0;
     bool m_noFontMerging = false;
     Hinting m_hinting = Hinting::PreferDefaultHinting;
+
+#ifndef NO_QT_SUPPORT
+    mutable QFont m_cachedQFont;
+    mutable bool m_qfontDirty = true;
+    mutable bool m_cachedNoFontMerging = false;
+#endif
 };
 }
 

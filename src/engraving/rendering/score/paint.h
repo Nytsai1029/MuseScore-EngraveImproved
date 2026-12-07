@@ -46,6 +46,7 @@ public:
     static SizeF pageSizeInch(const Score* score, const IScoreRenderer::PaintOptions& opt);
 
 private:
+    static void paintItemsInPlace(muse::draw::Painter& painter, std::vector<EngravingItem*>& items);
 };
 }
 

@@ -33,6 +33,7 @@
 #include "score.h"
 #include "system.h"
 #include "text.h"
+#include "../style/textstyle.h"
 
 #include "log.h"
 
@@ -52,6 +53,12 @@ Page::Page(RootItem* parent)
     : EngravingItem(ElementType::PAGE, parent, ElementFlag::NOT_SELECTABLE), m_no(0)
 {
     m_bspTreeValid = false;
+}
+
+void Page::styleChanged()
+{
+    ldata()->resetHeaderFooters();
+    EngravingItem::styleChanged();
 }
 
 //---------------------------------------------------------
@@ -88,34 +95,180 @@ void Page::appendSystem(System* s)
 //   layoutHeaderFooter
 //---------------------------------------------------------
 
+namespace {
+struct HeaderFooterMacroFlags {
+    bool hasLiveDateTime = false;
+    bool usesPartName = false;
+    bool usesCopyright = false;
+    bool usesFileOrMeta = false;
+};
+
+HeaderFooterMacroFlags analyzeHeaderFooterMacros(const String& s)
+{
+    HeaderFooterMacroFlags flags;
+    const size_t n = s.size();
+    for (size_t i = 0; i + 1 < n; ++i) {
+        if (s.at(i) != u'$') {
+            continue;
+        }
+        switch (s.at(i + 1).toAscii()) {
+        case 'd':
+        case 'm':
+        case 'M':
+            flags.hasLiveDateTime = true;
+            break;
+        case 'i':
+        case 'I':
+            flags.usesPartName = true;
+            break;
+        case 'c':
+        case 'C':
+            flags.usesCopyright = true;
+            break;
+        case 'f':
+        case 'F':
+        case 'D':
+        case 'v':
+        case 'r':
+        case ':':
+            flags.usesFileOrMeta = true;
+            break;
+        default:
+            break;
+        }
+        ++i;
+    }
+    return flags;
+}
+
+const std::vector<Sid>& headerFooterStyleSids(bool isHeader)
+{
+    static const auto build = [](bool header) {
+        std::vector<Sid> sids;
+        const TextStyle* ts = textStyle(header ? TextStyleType::HEADER : TextStyleType::FOOTER);
+        sids.reserve(ts->size() + 7);
+        for (const TextStyleProperty& sp : *ts) {
+            sids.push_back(sp.sid);
+        }
+        sids.push_back(Sid::spatium);
+        sids.push_back(Sid::copyrightFontStyle);
+        sids.push_back(Sid::copyrightFontSize);
+        sids.push_back(Sid::copyrightFontFace);
+        sids.push_back(Sid::pageNumberFontStyle);
+        sids.push_back(Sid::pageNumberFontSize);
+        sids.push_back(Sid::pageNumberFontFace);
+        return sids;
+    };
+    static const std::vector<Sid> headerSids = build(true);
+    static const std::vector<Sid> footerSids = build(false);
+    return isHeader ? headerSids : footerSids;
+}
+
+bool headerFooterStyleMatches(const MStyle& style, bool isHeader, const std::vector<PropertyValue>& cached)
+{
+    const std::vector<Sid>& sids = headerFooterStyleSids(isHeader);
+    if (cached.size() != sids.size()) {
+        return false;
+    }
+    for (size_t i = 0; i < sids.size(); ++i) {
+        if (style.value(sids[i]) != cached[i]) {
+            return false;
+        }
+    }
+    return true;
+}
+
+void captureHeaderFooterStyle(const MStyle& style, bool isHeader, std::vector<PropertyValue>& out)
+{
+    const std::vector<Sid>& sids = headerFooterStyleSids(isHeader);
+    out.resize(sids.size());
+    for (size_t i = 0; i < sids.size(); ++i) {
+        out[i] = style.value(sids[i]);
+    }
+}
+}
+
 Text* Page::layoutHeaderFooter(int area, const String& s) const
 {
+    static_assert(Page::LayoutData::HEADER_FOOTER_COUNT == MAX_HEADERS + MAX_FOOTERS);
+
     if (s.empty()) {
         return nullptr;
     }
 
-    bool isHeader = area < MAX_HEADERS;
-    Text* text;
-    if (isHeader) {
-        text = score()->headerText(area);
-        if (!text) {
-            text = Factory::createText((Page*)this, TextStyleType::HEADER);
-            text->setFlag(ElementFlag::MOVABLE, false);
-            text->setFlag(ElementFlag::GENERATED, true);       // set to disable editing
-            text->setLayoutToParentWidth(true);
-            score()->setHeaderText(text, area);
-        }
-    } else {
-        text = score()->footerText(area - MAX_HEADERS);     // because they are 3 4 5
-        if (!text) {
-            text = Factory::createText((Page*)this, TextStyleType::FOOTER);
-            text->setFlag(ElementFlag::MOVABLE, false);
-            text->setFlag(ElementFlag::GENERATED, true);       // set to disable editing
-            text->setLayoutToParentWidth(true);
-            score()->setFooterText(text, area - MAX_HEADERS);
+    if (area < 0 || area >= Page::LayoutData::HEADER_FOOTER_COUNT) {
+        return nullptr;
+    }
+
+    const bool isHeader = area < MAX_HEADERS;
+    const TextStyleType styleType = isHeader ? TextStyleType::HEADER : TextStyleType::FOOTER;
+
+    // Keep Score's shared header/footer Text alive for hit-testing & selection (NotationInteraction::hitElements).
+    Text* scoreText = isHeader ? score()->headerText(area) : score()->footerText(area - MAX_HEADERS);
+    if (!scoreText) {
+        scoreText = Factory::createText(score()->dummy(), styleType);
+        scoreText->setFlag(ElementFlag::MOVABLE, false);
+        scoreText->setFlag(ElementFlag::GENERATED, true); // set to disable editing
+        scoreText->setLayoutToParentWidth(true);
+        if (isHeader) {
+            score()->setHeaderText(scoreText, area);
+        } else {
+            score()->setFooterText(scoreText, area - MAX_HEADERS);
         }
     }
-    text->setParent((Page*)this);
+
+    const HeaderFooterMacroFlags macroFlags = analyzeHeaderFooterMacros(s);
+    const double curWidth = width();
+    const double curHeight = height();
+    const double curLm = lm();
+    const double curRm = rm();
+    const double curTm = tm();
+    const double curBm = bm();
+    const size_t curNpages = score()->npages();
+    const int curPageNumOffset = score()->pageNumberOffset();
+    const bool curDirty = score()->dirty();
+    const bool curSaved = masterScore()->saved();
+
+    LayoutData::HeaderFooterCacheEntry& entry = ldata()->headerFooters[area];
+
+    bool cacheHit = entry.valid
+                    && !macroFlags.hasLiveDateTime
+                    && entry.rawTemplate == s
+                    && entry.pageNo == m_no
+                    && entry.npages == curNpages
+                    && entry.pageNumberOffset == curPageNumOffset
+                    && muse::RealIsEqual(entry.pixelRatio, MScore::pixelRatio)
+                    && muse::RealIsEqual(entry.pageWidth, curWidth)
+                    && muse::RealIsEqual(entry.pageHeight, curHeight)
+                    && muse::RealIsEqual(entry.lm, curLm)
+                    && muse::RealIsEqual(entry.rm, curRm)
+                    && muse::RealIsEqual(entry.tm, curTm)
+                    && muse::RealIsEqual(entry.bm, curBm)
+                    && entry.scoreDirty == curDirty
+                    && entry.scoreSaved == curSaved
+                    && headerFooterStyleMatches(style(), isHeader, entry.styleValues);
+
+    if (cacheHit && macroFlags.usesPartName) {
+        cacheHit = (entry.partName == score()->metaTag(u"partName"));
+    }
+    if (cacheHit && macroFlags.usesCopyright) {
+        cacheHit = (entry.copyright == score()->metaTag(u"copyright"));
+    }
+    if (cacheHit && macroFlags.usesFileOrMeta) {
+        cacheHit = (entry.filePath == masterScore()->fileInfo()->path().toString())
+                   && (entry.metaTags == score()->metaTags())
+                   && (entry.masterMetaTags == masterScore()->metaTags());
+    }
+
+    if (cacheHit) {
+        if (entry.text) {
+            scoreText->mutldata()->setPos(entry.text->pos());
+            scoreText->mutldata()->setBbox(entry.text->ldata()->bbox());
+            scoreText->mutldata()->setShape(entry.text->ldata()->shape());
+            entry.text->setSelected(scoreText->selected());
+        }
+        return entry.text.get();
+    }
 
     Align align = { AlignH::LEFT, AlignV::TOP };
     switch (area) {
@@ -132,6 +285,12 @@ Text* Page::layoutHeaderFooter(int area, const String& s) const
     case 5: align = { AlignH::RIGHT, AlignV::BOTTOM };
         break;
     }
+
+    std::unique_ptr<Text> text(Factory::createText(const_cast<Page*>(this), styleType, false));
+    text->setParent(const_cast<Page*>(this));
+    text->setFlag(ElementFlag::MOVABLE, false);
+    text->setFlag(ElementFlag::GENERATED, true); // set to disable editing
+    text->setLayoutToParentWidth(true);
     text->setAlign(align);
 
     // Hack: we can't use toXmlEscaped on the entire string because this would erase any manual XML
@@ -157,30 +316,66 @@ Text* Page::layoutHeaderFooter(int area, const String& s) const
 
     // second formatting pass - replace macros and apply their unique formatting (if any)
     int emptyBlocks = 0;
-    const TextStyleType style = isHeader ? TextStyleType::HEADER : TextStyleType::FOOTER;
     std::vector<TextBlock> newBlocks;
     for (const TextBlock& oldBlock : text->ldata()->blocks) {
-        Text* dummyText = Factory::createText(score()->dummy(), style);
+        Text* dummyText = Factory::createText(score()->dummy(), styleType, false);
         dummyText->mutldata()->blocks = { replaceTextMacros(oldBlock) };
         dummyText->genText();
         dummyText->createBlocks();
         if (dummyText->xmlText().isEmpty()) {
-            emptyBlocks++;                                 // count empty blocks to remove them later if there is only 1 empty block
+            emptyBlocks++; // count empty blocks to remove them later if there is only 1 empty block
         }
         newBlocks.insert(newBlocks.end(), dummyText->ldata()->blocks.cbegin(), dummyText->ldata()->blocks.cend());
         delete dummyText;
     }
 
+    entry.rawTemplate = s;
+    entry.pageNo = m_no;
+    entry.npages = curNpages;
+    entry.pageNumberOffset = curPageNumOffset;
+    entry.pixelRatio = MScore::pixelRatio;
+    entry.pageWidth = curWidth;
+    entry.pageHeight = curHeight;
+    entry.lm = curLm;
+    entry.rm = curRm;
+    entry.tm = curTm;
+    entry.bm = curBm;
+    entry.scoreDirty = curDirty;
+    entry.scoreSaved = curSaved;
+    entry.partName = macroFlags.usesPartName ? score()->metaTag(u"partName") : String();
+    entry.copyright = macroFlags.usesCopyright ? score()->metaTag(u"copyright") : String();
+    if (macroFlags.usesFileOrMeta) {
+        entry.filePath = masterScore()->fileInfo()->path().toString();
+        entry.metaTags = score()->metaTags();
+        entry.masterMetaTags = masterScore()->metaTags();
+    } else {
+        entry.filePath.clear();
+        entry.metaTags.clear();
+        entry.masterMetaTags.clear();
+    }
+    captureHeaderFooterStyle(style(), isHeader, entry.styleValues);
+
     if (newBlocks.empty() || (newBlocks.size() == 1 && emptyBlocks == 1)) {
         // If there is no block, or the only block is empty.
         // This preserves empty lines if and only if there also is some text anywhere in the header/footer.
+        entry.text.reset();
+        entry.valid = !macroFlags.hasLiveDateTime;
         return nullptr;
     }
 
-    text->mutldata()->blocks = newBlocks;
-    renderer()->layoutItem(text);
+    text->mutldata()->blocks = std::move(newBlocks);
+    renderer()->layoutItem(text.get());
 
-    return text;
+    // Keep shared scoreText geometry in sync so clicking headers/footers hits accurately.
+    scoreText->setAlign(align);
+    scoreText->mutldata()->setPos(text->pos());
+    scoreText->mutldata()->setBbox(text->ldata()->bbox());
+    scoreText->mutldata()->setShape(text->ldata()->shape());
+    text->setSelected(scoreText->selected());
+
+    entry.text = std::move(text);
+    entry.valid = !macroFlags.hasLiveDateTime;
+    return entry.text.get();
 }
 
 #ifndef ENGRAVING_NO_ACCESSIBILITY

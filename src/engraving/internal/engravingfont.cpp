@@ -1183,19 +1183,28 @@ void EngravingFont::draw(SymId id, Painter* painter, const SizeF& mag, const Poi
         return;
     }
 
+    const double size = 20.0 * MScore::pixelRatio;
+    if (!RealIsEqual(m_font.pointSizeF(), size)) {
+        m_font.setPointSizeF(size);
+    }
+
+    if (RealIsNull(angle) && RealIsEqual(mag.width(), 1.0) && RealIsEqual(mag.height(), 1.0)) {
+        painter->setFont(m_font);
+        painter->drawSymbol(pos, sym.code);
+        return;
+    }
+
     painter->save();
-    double size = 20.0 * MScore::pixelRatio;
-    m_font.setPointSizeF(size);
     painter->scale(mag.width(), mag.height());
     painter->setFont(m_font);
-    if (angle != 0) {
+    if (!RealIsNull(angle)) {
         const double _width = sym.bbox.width() / 2;
         const double _height = sym.bbox.height() / 2;
         painter->translate(_width, -_height);
         painter->rotate(angle);
         painter->translate(-_width, _height);
     }
-    painter->drawSymbol(PointF(pos.x() / mag.width(), pos.y() / mag.height()), symCode(id));
+    painter->drawSymbol(PointF(pos.x() / mag.width(), pos.y() / mag.height()), sym.code);
     painter->restore();
 }
 

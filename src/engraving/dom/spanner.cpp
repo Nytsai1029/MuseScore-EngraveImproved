@@ -153,6 +153,11 @@ EngravingItem* SpannerSegment::propertyDelegate(Pid pid)
     return nullptr;
 }
 
+bool SpannerSegment::isVisibleProperty() const
+{
+    return m_spanner ? m_spanner->isVisibleProperty() : visible();
+}
+
 //---------------------------------------------------------
 //   getProperty
 //---------------------------------------------------------
