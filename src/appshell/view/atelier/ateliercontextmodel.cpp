@@ -23,6 +23,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <initializer_list>
 #include <vector>
 
 #include <QFontDatabase>
@@ -47,43 +48,61 @@ struct AtelierGlyphSpec {
     qreal minInkHeight = 0.0;
     qreal maxInkHeight = 0.0;
     qreal letterSpacing = 0.0;
+
+    AtelierGlyphSpec& repeat(int count) { repeatCount = count; return *this; }
+    AtelierGlyphSpec& pixelSize(qreal size) { preferredPixelSize = size; return *this; }
+    AtelierGlyphSpec& maxWidthRatio(qreal ratio) { maxInkWidthRatio = ratio; return *this; }
+    AtelierGlyphSpec& maxHeightRatio(qreal ratio) { maxInkHeightRatio = ratio; return *this; }
+    AtelierGlyphSpec& inkHeightRange(qreal minH, qreal maxH) { minInkHeight = minH; maxInkHeight = maxH; return *this; }
+    AtelierGlyphSpec& maxInk(qreal maxH) { maxInkHeight = maxH; return *this; }
+    AtelierGlyphSpec& spacing(qreal value) { letterSpacing = value; return *this; }
 };
+
+AtelierGlyphSpec glyphSpec(std::initializer_list<mu::engraving::SymId> candidates)
+{
+    return AtelierGlyphSpec { std::vector<mu::engraving::SymId>(candidates) };
+}
 
 static const std::unordered_map<std::string, AtelierGlyphSpec>& actionGlyphSpecs()
 {
     using mu::engraving::SymId;
 
     static const std::unordered_map<std::string, AtelierGlyphSpec> SPECS = {
-        { "note-longa", { { SymId::noteLongaDown, SymId::noteLongaUp, SymId::mensuralWhiteLonga }, 1, 20.0, 0.74, 0.70 } },
-        { "note-breve", { { SymId::noteDoubleWhole, SymId::metNoteDoubleWhole, SymId::noteheadDoubleWhole }, 1, 20.0, 0.74, 0.70 } },
-        { "pad-note-1", { { SymId::noteWhole, SymId::metNoteWhole, SymId::noteheadWhole }, 1, 22.0, 0.74, 0.70 } },
-        { "pad-note-2", { { SymId::noteHalfUp, SymId::metNoteHalfUp }, 1, 20.0, 0.74, 0.70 } },
-        { "pad-note-4", { { SymId::noteQuarterUp, SymId::metNoteQuarterUp }, 1, 20.0, 0.74, 0.70 } },
-        { "pad-note-8", { { SymId::note8thUp, SymId::metNote8thUp }, 1, 20.0, 0.74, 0.70 } },
-        { "pad-note-16", { { SymId::note16thUp, SymId::metNote16thUp }, 1, 20.0, 0.74, 0.70 } },
-        { "pad-note-32", { { SymId::note32ndUp, SymId::metNote32ndUp }, 1, 20.0, 0.74, 0.70 } },
-        { "pad-note-64", { { SymId::note64thUp, SymId::metNote64thUp }, 1, 20.0, 0.74, 0.70 } },
-        { "pad-note-128", { { SymId::note128thUp, SymId::metNote128thUp }, 1, 20.0, 0.74, 0.70 } },
-        { "pad-note-256", { { SymId::note256thUp, SymId::metNote256thUp }, 1, 20.0, 0.74, 0.70 } },
-        { "pad-note-512", { { SymId::note512thUp, SymId::metNote512thUp }, 1, 20.0, 0.74, 0.70 } },
-        { "pad-note-1024", { { SymId::note1024thUp, SymId::metNote1024thUp }, 1, 20.0, 0.74, 0.70 } },
+        { "note-longa", glyphSpec({ SymId::noteLongaDown, SymId::noteLongaUp, SymId::mensuralWhiteLonga }) },
+        { "note-breve", glyphSpec({ SymId::noteDoubleWhole, SymId::metNoteDoubleWhole, SymId::noteheadDoubleWhole }) },
+        { "pad-note-1", glyphSpec({ SymId::noteWhole, SymId::metNoteWhole, SymId::noteheadWhole }).pixelSize(22.0) },
+        { "pad-note-2", glyphSpec({ SymId::noteHalfUp, SymId::metNoteHalfUp }) },
+        { "pad-note-4", glyphSpec({ SymId::noteQuarterUp, SymId::metNoteQuarterUp }) },
+        { "pad-note-8", glyphSpec({ SymId::note8thUp, SymId::metNote8thUp }) },
+        { "pad-note-16", glyphSpec({ SymId::note16thUp, SymId::metNote16thUp }) },
+        { "pad-note-32", glyphSpec({ SymId::note32ndUp, SymId::metNote32ndUp }) },
+        { "pad-note-64", glyphSpec({ SymId::note64thUp, SymId::metNote64thUp }) },
+        { "pad-note-128", glyphSpec({ SymId::note128thUp, SymId::metNote128thUp }) },
+        { "pad-note-256", glyphSpec({ SymId::note256thUp, SymId::metNote256thUp }) },
+        { "pad-note-512", glyphSpec({ SymId::note512thUp, SymId::metNote512thUp }) },
+        { "pad-note-1024", glyphSpec({ SymId::note1024thUp, SymId::metNote1024thUp }) },
 
-        { "pad-dot", { { SymId::augmentationDot, SymId::metAugmentationDot }, 1, 42.0, 0.74, 0.70, 4.0, 5.2, 0.0 } },
-        { "pad-dot2", { { SymId::augmentationDot, SymId::metAugmentationDot }, 2, 38.0, 0.74, 0.70, 3.6, 4.8, 2.5 } },
-        { "pad-dot3", { { SymId::augmentationDot, SymId::metAugmentationDot }, 3, 34.0, 0.74, 0.70, 3.2, 4.4, 2.0 } },
-        { "pad-dot4", { { SymId::augmentationDot, SymId::metAugmentationDot }, 4, 30.0, 0.74, 0.70, 2.8, 4.0, 1.5 } },
-        { "pad-rest", { { SymId::restQuarter }, 1, 22.0, 0.74, 0.66 } },
+        { "pad-dot", glyphSpec({ SymId::augmentationDot, SymId::metAugmentationDot })
+          .pixelSize(42.0).inkHeightRange(4.0, 5.2) },
+        { "pad-dot2", glyphSpec({ SymId::augmentationDot, SymId::metAugmentationDot })
+          .repeat(2).pixelSize(38.0).inkHeightRange(3.6, 4.8).spacing(2.5) },
+        { "pad-dot3", glyphSpec({ SymId::augmentationDot, SymId::metAugmentationDot })
+          .repeat(3).pixelSize(34.0).inkHeightRange(3.2, 4.4).spacing(2.0) },
+        { "pad-dot4", glyphSpec({ SymId::augmentationDot, SymId::metAugmentationDot })
+          .repeat(4).pixelSize(30.0).inkHeightRange(2.8, 4.0).spacing(1.5) },
+        { "pad-rest", glyphSpec({ SymId::restQuarter }).pixelSize(22.0).maxHeightRatio(0.66) },
 
-        { "flat2", { { SymId::accidentalDoubleFlat }, 1, 22.0, 0.74, 0.66 } },
-        { "flat", { { SymId::accidentalFlat }, 1, 22.0, 0.74, 0.66 } },
-        { "nat", { { SymId::accidentalNatural }, 1, 22.0, 0.74, 0.66 } },
-        { "sharp", { { SymId::accidentalSharp }, 1, 22.0, 0.74, 0.66 } },
-        { "sharp2", { { SymId::accidentalDoubleSharp }, 1, 26.0, 0.74, 0.66, 0.0, 9.5 } },
+        { "flat2", glyphSpec({ SymId::accidentalDoubleFlat }).pixelSize(22.0).maxHeightRatio(0.66) },
+        { "flat", glyphSpec({ SymId::accidentalFlat }).pixelSize(22.0).maxHeightRatio(0.66) },
+        { "nat", glyphSpec({ SymId::accidentalNatural }).pixelSize(22.0).maxHeightRatio(0.66) },
+        { "sharp", glyphSpec({ SymId::accidentalSharp }).pixelSize(22.0).maxHeightRatio(0.66) },
+        { "sharp2", glyphSpec({ SymId::accidentalDoubleSharp }).pixelSize(26.0).maxHeightRatio(0.66).maxInk(9.5) },
 
-        { "add-marcato", { { SymId::articMarcatoAbove }, 1, 28.0, 0.74, 0.66, 0.0, 10.5 } },
-        { "add-sforzato", { { SymId::articAccentAbove }, 1, 28.0, 0.74, 0.66, 0.0, 9.5 } },
-        { "add-tenuto", { { SymId::articTenutoAbove }, 1, 30.0, 0.48, 0.66 } },
-        { "add-staccato", { { SymId::articStaccatoAbove }, 1, 42.0, 0.74, 0.66, 4.0, 5.0 } },
+        { "add-marcato", glyphSpec({ SymId::articMarcatoAbove }).pixelSize(28.0).maxHeightRatio(0.66).maxInk(10.5) },
+        { "add-sforzato", glyphSpec({ SymId::articAccentAbove }).pixelSize(28.0).maxHeightRatio(0.66).maxInk(9.5) },
+        { "add-tenuto", glyphSpec({ SymId::articTenutoAbove }).pixelSize(30.0).maxWidthRatio(0.48).maxHeightRatio(0.66) },
+        { "add-staccato", glyphSpec({ SymId::articStaccatoAbove })
+          .pixelSize(42.0).maxHeightRatio(0.66).inkHeightRange(4.0, 5.0) },
     };
     return SPECS;
 }
