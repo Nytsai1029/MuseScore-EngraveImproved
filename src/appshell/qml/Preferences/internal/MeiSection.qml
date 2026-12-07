@@ -26,6 +26,7 @@ import Muse.UiComponents 1.0
 BaseSection {
     id: root
 
+    sectionKey: "mei"
     //: MEI refers to a file format that can be imported and exported in MuseScore. It stands for Music Encoding Initiative.
     title: qsTrc("appshell/preferences", "MEI")
 
@@ -33,17 +34,17 @@ BaseSection {
 
     signal meiImportLayoutChangeRequested(bool meiImportLayout)
 
-    CheckBox {
+    PrefSwitchRow {
         id: meiImportLayoutBox
         width: parent.width
 
         text: qsTrc("appshell/preferences", "Import MEI layout")
 
-        navigation.name: "MeiImportLayoutBox"
-        navigation.panel: root.navigation
-        navigation.row: 0
+        navigationName: "MeiImportLayoutBox"
+        navigationPanel: root.navigation
+        navigationRow: 0
 
-        onClicked: {
+        onToggled: {
             root.meiImportLayoutChangeRequested(!checked)
         }
     }

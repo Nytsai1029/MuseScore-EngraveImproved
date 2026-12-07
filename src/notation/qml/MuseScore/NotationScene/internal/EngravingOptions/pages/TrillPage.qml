@@ -37,6 +37,17 @@ EoPage {
     EoSection {
         title: qsTrc("notation/engravingoptions", "Trill lines")
 
+        EoChoice {
+            sid: "trillPlacement"
+            title: qsTrc("EditStyleBase", "Position:")
+            hint: qsTrc("notation/engravingoptions",
+                        "Side of the staff on which trill lines are placed, unless one is flipped by hand.")
+            choices: [
+                { value: 0, title: qsTrc("notation/engravingoptions", "Above") },
+                { value: 1, title: qsTrc("notation/engravingoptions", "Below") }
+            ]
+        }
+
         EoGrid {
             hint: qsTrc("notation/engravingoptions",
                         "Offset: X moves the line to the right, Y moves it down from the top staff line (above the " +

@@ -24,13 +24,20 @@ import QtQuick.Layouts 1.15
 
 import Muse.Ui 1.0
 import Muse.UiComponents 1.0
+import MuseScore.Atelier 1.0
 
 ListItemBlank {
     id: root
 
     property int sideMargin: 12
+    readonly property bool atelierStyle: ui.theme.skin === "atelier"
 
-    normalColor: ui.theme.textFieldColor
+    normalColor: atelierStyle ? "transparent" : ui.theme.textFieldColor
+    radius: atelierStyle ? AtStyle.controlRadius : 0
+    background.anchors.leftMargin: atelierStyle ? 8 : 0
+    background.anchors.rightMargin: atelierStyle ? 8 : 0
+    background.anchors.topMargin: atelierStyle ? 1 : 0
+    background.anchors.bottomMargin: atelierStyle ? 1 : 0
     navigation.column: 0
     navigation.accessible.name: titleLabel.text
 
@@ -58,6 +65,7 @@ ListItemBlank {
 
             Layout.preferredWidth: 24
             Layout.preferredHeight: 24
+            transparent: root.atelierStyle
 
             icon: IconCode.PLUS
             onClicked: root.clicked(null)
@@ -67,10 +75,17 @@ ListItemBlank {
             id: titleLabel
             Layout.fillWidth: true
 
+            font: root.atelierStyle ? AtStyle.font(12, Font.Medium) : ui.theme.bodyFont
+            color: root.atelierStyle ? AtStyle.text2 : ui.theme.fontPrimaryColor
             text: model ? model.itemRole.title : ""
             horizontalAlignment: Text.AlignLeft
         }
     }
 
-    SeparatorLine { anchors.bottom: parent.bottom; }
+    SeparatorLine {
+        anchors.bottom: parent.bottom
+        anchors.leftMargin: root.atelierStyle ? 12 : 0
+        anchors.rightMargin: root.atelierStyle ? 12 : 0
+        color: root.atelierStyle ? AtStyle.dividerHairline : ui.theme.strokeColor
+    }
 }

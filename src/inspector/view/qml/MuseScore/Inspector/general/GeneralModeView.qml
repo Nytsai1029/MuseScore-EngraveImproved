@@ -56,7 +56,7 @@ Column {
     component GroupLine: Rectangle {
         width: root.width
         height: 1
-        color: AtStyle.stroke
+        color: AtStyle.dividerHairline
     }
 
     // ---------- Input: how it sounds ----------

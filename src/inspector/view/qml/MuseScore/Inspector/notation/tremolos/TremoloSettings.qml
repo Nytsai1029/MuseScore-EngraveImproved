@@ -75,13 +75,11 @@ Column {
         navigationRowStart: root.navigationRowStart + 2
     }
 
-    Row {
-        width: parent.width
-        spacing: 8
+    InspectorAdaptiveRow {
+        collapseThreshold: 216
 
-        SpinBoxPropertyView {
+        first: SpinBoxPropertyView {
             id: strokeStartOffsetXSection
-            width: (parent.width - parent.spacing) / 2
 
             titleText: qsTrc("inspector", "Start offset X")
             propertyItem: root.model ? root.model.strokeStartOffsetX : null
@@ -96,9 +94,8 @@ Column {
             navigationRowStart: directionSection.navigationRowEnd + 1
         }
 
-        SpinBoxPropertyView {
+        second: SpinBoxPropertyView {
             id: strokeStartOffsetYSection
-            width: (parent.width - parent.spacing) / 2
 
             titleText: qsTrc("inspector", "Start offset Y")
             propertyItem: root.model ? root.model.strokeStartOffsetY : null
@@ -114,13 +111,11 @@ Column {
         }
     }
 
-    Row {
-        width: parent.width
-        spacing: 8
+    InspectorAdaptiveRow {
+        collapseThreshold: 216
 
-        SpinBoxPropertyView {
+        first: SpinBoxPropertyView {
             id: strokeEndOffsetXSection
-            width: (parent.width - parent.spacing) / 2
 
             titleText: qsTrc("inspector", "End offset X")
             propertyItem: root.model ? root.model.strokeEndOffsetX : null
@@ -135,9 +130,8 @@ Column {
             navigationRowStart: strokeStartOffsetYSection.navigationRowEnd + 1
         }
 
-        SpinBoxPropertyView {
+        second: SpinBoxPropertyView {
             id: strokeEndOffsetYSection
-            width: (parent.width - parent.spacing) / 2
 
             titleText: qsTrc("inspector", "End offset Y")
             propertyItem: root.model ? root.model.strokeEndOffsetY : null

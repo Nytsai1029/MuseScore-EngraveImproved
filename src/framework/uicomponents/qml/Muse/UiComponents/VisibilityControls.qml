@@ -82,6 +82,7 @@ RowLayout {
 
     Item {
         Layout.fillWidth: true
+        Layout.minimumWidth: 0
         Layout.leftMargin: 12 * root.expandableDepth
         height: childrenRect.height
 

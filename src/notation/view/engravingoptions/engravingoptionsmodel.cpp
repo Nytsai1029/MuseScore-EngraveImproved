@@ -21,18 +21,31 @@
  */
 #include "engravingoptionsmodel.h"
 
+#include <algorithm>
+#include <array>
+#include <cstdint>
 #include <set>
+#include <unordered_map>
+#include <utility>
 
+#include <QCoreApplication>
 #include <QHash>
+#include <QMetaObject>
 #include <QQmlEngine>
 
-#include "engraving/dom/score.h"
+#include "engraving/dom/figuredbass.h"
 #include "engraving/dom/masterscore.h"
+#include "engraving/dom/score.h"
+#include "engraving/dom/undo.h"
 #include "engraving/iengravingfont.h"
+#include "engraving/style/defaultstyle.h"
 #include "engraving/style/style.h"
 #include "engraving/style/textstyle.h"
 #include "engraving/types/symnames.h"
 #include "engraving/types/typesconv.h"
+#include "io/file.h"
+#include "io/fileinfo.h"
+#include "translation.h"
 #include "types/translatablestring.h"
 
 #include "notation/inotation.h"
@@ -153,11 +166,53 @@ void EngravingOptionsModel::setLoadsFontDefaults(bool loads)
     emit loadsFontDefaultsChanged();
 }
 
+bool EngravingOptionsModel::liveScoreSync() const
+{
+    return m_liveScoreSync;
+}
+
+void EngravingOptionsModel::setLiveScoreSync(bool live)
+{
+    if (m_liveScoreSync == live) {
+        return;
+    }
+
+    m_liveScoreSync = live;
+    emit liveScoreSyncChanged();
+
+    if (m_liveScoreSync && isLoaded() && !m_pendingOverrides.empty()) {
+        flushPendingChanges();
+        emit statusNotice(muse::qtrc("notation/engravingoptions", "Pending changes applied to score"));
+    }
+}
+
+int EngravingOptionsModel::pendingChangesCount() const
+{
+    return static_cast<int>(m_pendingOverrides.size());
+}
+
+QVariantMap EngravingOptionsModel::pendingOverrides() const
+{
+    return m_pendingUiOverrides;
+}
+
+void EngravingOptionsModel::applyPendingChanges()
+{
+    if (!isLoaded() || m_pendingOverrides.empty()) {
+        return;
+    }
+
+    flushPendingChanges();
+    emit statusNotice(muse::qtrc("notation/engravingoptions", "Pending changes applied to score"));
+}
+
 void EngravingOptionsModel::load()
 {
     IF_ASSERT_FAILED(!isLoaded()) {
         return;
     }
+
+    clearPendingChanges();
 
     m_notation = globalContext()->currentNotation();
     if (!m_notation) {
@@ -187,6 +242,12 @@ void EngravingOptionsModel::endSession(bool accepted)
 {
     if (!isLoaded()) {
         return;
+    }
+
+    if (accepted && !m_pendingOverrides.empty()) {
+        flushPendingChanges();
+    } else if (!accepted) {
+        clearPendingChanges();
     }
 
     //! NOTE The notification of the end must not come back to the values of a session which is over
@@ -276,7 +337,7 @@ StyleItem* EngravingOptionsModel::item(const QString& name)
         return found->second;
     }
 
-    StyleItem* item = new StyleItem(this, styleValueToUi(id, style()->styleValue(id)),
+    StyleItem* item = new StyleItem(this, styleValueToUi(id, effectiveStyleValue(id)),
                                     styleValueToUi(id, style()->defaultStyleValue(id)));
 
     //! NOTE The item is handed to QML by a method, which must not make QML its owner
@@ -292,10 +353,40 @@ StyleItem* EngravingOptionsModel::item(const QString& name)
     return item;
 }
 
+void EngravingOptionsModel::stageValue(StyleId id, const PropertyValue& value)
+{
+    const INotationStylePtr notationStyle = style();
+    const QString key = QString::fromLatin1(MStyle::valueName(id));
+
+    if (notationStyle && value == notationStyle->styleValue(id)) {
+        m_pendingOverrides.erase(id);
+        m_pendingOrder.erase(std::remove(m_pendingOrder.begin(), m_pendingOrder.end(), id), m_pendingOrder.end());
+        m_pendingUiOverrides.remove(key);
+        return;
+    }
+
+    const bool alreadyPresent = m_pendingOverrides.find(id) != m_pendingOverrides.end();
+    m_pendingOverrides[id] = value;
+    if (!alreadyPresent) {
+        m_pendingOrder.push_back(id);
+    }
+    m_pendingUiOverrides.insert(key, styleValueToUi(id, value));
+}
+
 void EngravingOptionsModel::setValue(StyleId id, const PropertyValue& value)
 {
     if (id == StyleId::musicalSymbolFont) {
         setMusicFont(value);
+        return;
+    }
+
+    if (!m_liveScoreSync) {
+        stageValue(id, value);
+        for (const auto& [linkedId, linkedValue] : linkedStyleValues(id, value)) {
+            stageValue(linkedId, linkedValue);
+        }
+        refreshItemsAndBumpRevision();
+        emit pendingChangesChanged();
         return;
     }
 
@@ -313,20 +404,33 @@ void EngravingOptionsModel::setMusicFont(const PropertyValue& fontName)
 {
     const INotationStylePtr notationStyle = style();
 
-    if (!notationStyle->styleValue(StyleId::dynamicsOverrideFont).toBool()) {
-        notationStyle->setStyleValue(StyleId::dynamicsFont, fontName);
+    const auto write = [this, &notationStyle](StyleId id, const PropertyValue& val) {
+        if (!m_liveScoreSync) {
+            stageValue(id, val);
+        } else {
+            notationStyle->setStyleValue(id, val);
+        }
+    };
+
+    if (!effectiveStyleValue(StyleId::dynamicsOverrideFont).toBool()) {
+        write(StyleId::dynamicsFont, fontName);
     }
 
     if (m_loadsFontDefaults) {
         const IEngravingFontPtr font = engravingFonts()->fontByName(fontName.value<String>().toStdString());
         if (font) {
             for (const auto& [defaultId, defaultValue] : font->engravingDefaults()) {
-                notationStyle->setStyleValue(defaultId, defaultValue);
+                write(defaultId, defaultValue);
             }
         }
     }
 
-    notationStyle->setStyleValue(StyleId::musicalSymbolFont, fontName);
+    write(StyleId::musicalSymbolFont, fontName);
+
+    if (!m_liveScoreSync) {
+        refreshItemsAndBumpRevision();
+        emit pendingChangesChanged();
+    }
 }
 
 QVariantList EngravingOptionsModel::choices(const QString& list) const
@@ -358,6 +462,36 @@ QVariantList EngravingOptionsModel::choices(const QString& list) const
             add(SymNames::translatedUserNameForSymId(id).toQString(),
                 QString(SymNames::nameForSymId(id).toQLatin1String()));
         }
+    } else if (list == "figuredBassFonts") {
+        bool hasCurrent = false;
+        const QString currentFamily = isLoaded()
+                                      ? effectiveStyleValue(StyleId::figuredBassFontFamily).value<String>().toQString()
+                                      : QString();
+
+        for (int i = 0;; ++i) {
+            String family;
+            String displayName;
+            if (!FiguredBass::fontData(i, &family, &displayName, nullptr, nullptr)) {
+                break;
+            }
+            const QString familyStr = family.toQString();
+            const QString titleStr = displayName.isEmpty() ? familyStr : displayName.toQString();
+            add(titleStr, familyStr);
+            if (familyStr == currentFamily) {
+                hasCurrent = true;
+            }
+        }
+
+        if (result.isEmpty()) {
+            add(QStringLiteral("MuseScore Figured Bass"), QStringLiteral("MScoreBC"));
+            if (currentFamily == QLatin1String("MScoreBC")) {
+                hasCurrent = true;
+            }
+        }
+
+        if (!currentFamily.isEmpty() && !hasCurrent) {
+            add(currentFamily, currentFamily);
+        }
     } else {
         LOGE() << "no such list of choices: " << list;
     }
@@ -384,13 +518,65 @@ int EngravingOptionsModel::modifiedCount(const QStringList& names) const
     const INotationStylePtr notationStyle = style();
     int count = 0;
 
-    for (StyleId id : styleIdsByNames(names)) {
-        if (notationStyle->styleValue(id) != notationStyle->defaultStyleValue(id)) {
+    for (const StyleId id : styleIdsByNames(names)) {
+        if (effectiveStyleValue(id) != notationStyle->defaultStyleValue(id)) {
             ++count;
         }
     }
 
     return count;
+}
+
+QVariantMap EngravingOptionsModel::modifiedCountsByPage(const QVariantMap& sidsByPage) const
+{
+    QVariantMap result;
+    if (!isLoaded()) {
+        for (auto it = sidsByPage.cbegin(); it != sidsByPage.cend(); ++it) {
+            result.insert(it.key(), 0);
+        }
+        return result;
+    }
+
+    std::array<uint8_t, static_cast<size_t>(StyleId::STYLES)> modifiedFlags {};
+    const INotationStylePtr notationStyle = style();
+    for (int i = static_cast<int>(StyleId::NOSTYLE) + 1; i < static_cast<int>(StyleId::STYLES); ++i) {
+        const StyleId id = static_cast<StyleId>(i);
+        if (effectiveStyleValue(id) != notationStyle->defaultStyleValue(id)) {
+            modifiedFlags[static_cast<size_t>(i)] = 1;
+        }
+    }
+
+    for (auto it = sidsByPage.cbegin(); it != sidsByPage.cend(); ++it) {
+        int count = 0;
+        const QStringList names = it.value().toStringList();
+        for (const QString& name : names) {
+            const StyleId id = styleIdByName(name);
+            if (id != StyleId::NOSTYLE && modifiedFlags[static_cast<size_t>(id)]) {
+                ++count;
+            }
+        }
+        result.insert(it.key(), count);
+    }
+
+    return result;
+}
+
+QVariantMap EngravingOptionsModel::modifiedSidsMap() const
+{
+    QVariantMap result;
+    if (!isLoaded()) {
+        return result;
+    }
+
+    const INotationStylePtr notationStyle = style();
+    for (int i = static_cast<int>(StyleId::NOSTYLE) + 1; i < static_cast<int>(StyleId::STYLES); ++i) {
+        const StyleId id = static_cast<StyleId>(i);
+        if (effectiveStyleValue(id) != notationStyle->defaultStyleValue(id)) {
+            result.insert(QString::fromLatin1(MStyle::valueName(id)), true);
+        }
+    }
+
+    return result;
 }
 
 int EngravingOptionsModel::resettableModifiedCount() const
@@ -408,7 +594,7 @@ int EngravingOptionsModel::resettableModifiedCount() const
         if (kept.count(id)) {
             continue;
         }
-        if (notationStyle->styleValue(id) != notationStyle->defaultStyleValue(id)) {
+        if (effectiveStyleValue(id) != notationStyle->defaultStyleValue(id)) {
             ++count;
         }
     }
@@ -437,7 +623,7 @@ QVariantList EngravingOptionsModel::textStyles() const
         const QString defaultName = TConv::userName(type).qTranslated();
 
         //! NOTE A user style is called by the name the score gives it, if any (as Score::getTextStyleUserName)
-        QString name = notationStyle && isUser ? notationStyle->styleValue(styleIdByName(nameSid)).value<String>().toQString()
+        QString name = notationStyle && isUser ? effectiveStyleValue(styleIdByName(nameSid)).value<String>().toQString()
                        : QString();
         if (name.isEmpty()) {
             name = defaultName;
@@ -448,7 +634,7 @@ QVariantList EngravingOptionsModel::textStyles() const
             if (isUser) {
                 const StyleId nameId = styleIdByName(nameSid);
                 if (nameId != StyleId::NOSTYLE
-                    && notationStyle->styleValue(nameId) != notationStyle->defaultStyleValue(nameId)) {
+                    && effectiveStyleValue(nameId) != notationStyle->defaultStyleValue(nameId)) {
                     ++styleModified;
                 }
             }
@@ -459,13 +645,13 @@ QVariantList EngravingOptionsModel::textStyles() const
                         || property.sid == Sid::dummyMusicalSymbolsScale) {
                         continue;
                     }
-                    if (notationStyle->styleValue(property.sid) != notationStyle->defaultStyleValue(property.sid)) {
+                    if (effectiveStyleValue(property.sid) != notationStyle->defaultStyleValue(property.sid)) {
                         ++styleModified;
                     }
                 }
             }
             if (type == TextStyleType::TUPLET
-                && notationStyle->styleValue(Sid::tupletUseSymbols) != notationStyle->defaultStyleValue(Sid::tupletUseSymbols)) {
+                && effectiveStyleValue(Sid::tupletUseSymbols) != notationStyle->defaultStyleValue(Sid::tupletUseSymbols)) {
                 ++styleModified;
             }
         }
@@ -599,6 +785,21 @@ void EngravingOptionsModel::resetValues(const QStringList& names)
     //! NOTE A value which is reset is chosen again as its default is: what comes with it is set too (the file of
     //! the default preset of the chord symbols)
     const std::vector<StyleId> ids = styleIdsByNames(names);
+
+    if (!m_liveScoreSync) {
+        const INotationStylePtr notationStyle = style();
+        for (const StyleId id : ids) {
+            const PropertyValue defVal = notationStyle->defaultStyleValue(id);
+            stageValue(id, defVal);
+            for (const auto& [linkedId, linkedValue] : linkedStyleValues(id, defVal)) {
+                stageValue(linkedId, linkedValue);
+            }
+        }
+        refreshItemsAndBumpRevision();
+        emit pendingChangesChanged();
+        return;
+    }
+
     style()->resetStyleValues(ids);
     for (const StyleId id : ids) {
         for (const auto& [linkedId, linkedValue] : linkedStyleValues(id, style()->defaultStyleValue(id))) {
@@ -613,13 +814,267 @@ void EngravingOptionsModel::resetAllValues()
         return;
     }
 
+    if (!m_liveScoreSync) {
+        const INotationStylePtr notationStyle = style();
+        const StyleIdSet& kept = resetAllKeptValues();
+        for (int i = static_cast<int>(StyleId::NOSTYLE) + 1; i < static_cast<int>(StyleId::STYLES); ++i) {
+            const StyleId id = static_cast<StyleId>(i);
+            if (kept.count(id)) {
+                continue;
+            }
+            const PropertyValue defVal = notationStyle->defaultStyleValue(id);
+            if (effectiveStyleValue(id) != defVal) {
+                stageValue(id, defVal);
+            }
+        }
+        refreshItemsAndBumpRevision();
+        emit pendingChangesChanged();
+        return;
+    }
+
     style()->resetAllStyleValues(resetAllKeptValues());
 }
 
 void EngravingOptionsModel::applyToAllParts()
 {
-    if (isLoaded()) {
-        style()->applyToAllParts();
+    if (!isLoaded()) {
+        return;
+    }
+
+    if (!m_pendingOverrides.empty()) {
+        flushPendingChanges();
+    }
+
+    style()->applyToAllParts();
+    emit statusNotice(muse::qtrc("notation/engravingoptions", "Applied to all parts"));
+}
+
+bool EngravingOptionsModel::loadStyleFile()
+{
+    if (!isLoaded() || !interactive()) {
+        return false;
+    }
+
+    const muse::io::path_t dir = configuration() ? configuration()->userStylesPath() : muse::io::path_t();
+    const std::string filterName = muse::trc("notation", "MuseScore style files");
+    const std::vector<std::string> filter = { filterName + " (*.mss)" };
+
+    const muse::io::path_t path = interactive()->selectOpeningFileSync(
+        muse::trc("notation", "Load style"), dir, filter);
+    if (path.empty()) {
+        return false;
+    }
+
+    muse::io::File validationFile(path);
+    if (!validationFile.open(muse::io::IODevice::ReadOnly) || !MStyle::isValid(&validationFile)) {
+        interactive()->error(muse::trc("notation", "The style file could not be loaded."),
+                             validationFile.errorString());
+        return false;
+    }
+    validationFile.close();
+
+    if (loadStyleFromPath(path.toQString(), false)) {
+        emit statusNotice(muse::qtrc("notation/engravingoptions", "Style loaded"));
+        return true;
+    }
+
+    auto promise = interactive()->warning(
+        muse::trc("notation",
+                  "Since this style file is from a different version of MuseScore Studio, your score is not guaranteed to display correctly."),
+        muse::trc("notation", "Click OK to load anyway."),
+        { muse::IInteractive::Button::Ok, muse::IInteractive::Button::Cancel },
+        muse::IInteractive::Button::Ok);
+
+    promise.onResolve(this, [this, path](const muse::IInteractive::Result& res) {
+        if (isLoaded() && res.isButton(muse::IInteractive::Button::Ok)) {
+            if (loadStyleFromPath(path.toQString(), true)) {
+                emit statusNotice(muse::qtrc("notation/engravingoptions", "Style loaded"));
+            }
+        }
+    });
+
+    return false;
+}
+
+bool EngravingOptionsModel::loadStyleFromPath(const QString& path, bool allowAnyVersion)
+{
+    if (!isLoaded() || path.isEmpty()) {
+        return false;
+    }
+
+    muse::io::File file { muse::io::path_t(path) };
+    if (!file.open(muse::io::IODevice::ReadOnly)) {
+        LOGE() << "cannot open style file: " << path;
+        return false;
+    }
+
+    MStyle loadedStyle = effectiveStyle();
+    const bool ok = loadedStyle.read(&file, allowAnyVersion);
+    file.close();
+    if (!ok) {
+        return false;
+    }
+
+    if (!m_liveScoreSync) {
+        for (int i = static_cast<int>(StyleId::NOSTYLE) + 1; i < static_cast<int>(StyleId::STYLES); ++i) {
+            const StyleId id = static_cast<StyleId>(i);
+            stageValue(id, loadedStyle.styleV(id));
+        }
+        refreshItemsAndBumpRevision();
+        emit pendingChangesChanged();
+        return true;
+    }
+
+    //! NOTE Apply inside the already-active "Edit style" undo transaction so Cancel rolls back
+    //! cleanly and OK commits everything as one atomic undo step (never call NotationStyle::loadStyle).
+    if (Score* score = currentScore()) {
+        score->undo(new engraving::ChangeStyle(score, loadedStyle, false));
+        score->update();
+        style()->styleChanged().notify();
+        return true;
+    }
+
+    const INotationStylePtr notationStyle = style();
+    for (int i = static_cast<int>(StyleId::NOSTYLE) + 1; i < static_cast<int>(StyleId::STYLES); ++i) {
+        const StyleId id = static_cast<StyleId>(i);
+        const PropertyValue nextValue = loadedStyle.styleV(id);
+        if (nextValue != notationStyle->styleValue(id)) {
+            notationStyle->setStyleValue(id, nextValue);
+        }
+    }
+    onStyleChanged();
+    return true;
+}
+
+bool EngravingOptionsModel::saveStyleFile()
+{
+    if (!isLoaded() || !interactive()) {
+        return false;
+    }
+
+    const muse::io::path_t dir = configuration() ? configuration()->userStylesPath() : muse::io::path_t();
+    const std::string filterName = muse::trc("notation", "MuseScore style file");
+    const std::vector<std::string> filter = { filterName + " (*.mss)" };
+
+    const muse::io::path_t path = interactive()->selectSavingFileSync(
+        muse::trc("notation", "Save style"), dir, filter);
+    if (path.empty()) {
+        return false;
+    }
+
+    if (!saveStyleToPath(path.toQString())) {
+        interactive()->error(muse::trc("notation", "The style file could not be saved."),
+                             muse::trc("notation", "An error occurred."));
+        return false;
+    }
+
+    emit statusNotice(muse::qtrc("notation/engravingoptions", "Style saved"));
+    return true;
+}
+
+bool EngravingOptionsModel::saveStyleToPath(const QString& path) const
+{
+    if (!isLoaded() || path.isEmpty()) {
+        return false;
+    }
+
+    muse::io::FileInfo info { muse::io::path_t(path) };
+    const muse::io::path_t targetPath = info.suffix().isEmpty()
+                                        ? muse::io::path_t(info.filePath() + u".mss")
+                                        : muse::io::path_t(info.filePath());
+
+    if (m_pendingOverrides.empty() && currentScore()) {
+        return style()->saveStyle(targetPath);
+    }
+
+    muse::io::File outFile(targetPath);
+    if (!outFile.open(muse::io::IODevice::WriteOnly)) {
+        LOGE() << "failed to open style file for writing: " << targetPath;
+        return false;
+    }
+
+    MStyle st = effectiveStyle();
+    const bool ok = st.write(&outFile);
+    outFile.close();
+    return ok;
+}
+
+bool EngravingOptionsModel::saveAsDefaultStyle()
+{
+    if (!isLoaded() || !interactive() || !configuration()) {
+        return false;
+    }
+
+    const bool isPart = canApplyToAllParts();
+    muse::io::path_t suggested = isPart ? configuration()->partStyleFilePath() : configuration()->defaultStyleFilePath();
+    if (suggested.empty()) {
+        const muse::io::path_t baseDir = configuration()->userStylesPath();
+        suggested = baseDir.appendingComponent(isPart ? "part-default.mss" : "default.mss");
+    }
+
+    const std::string filterName = muse::trc("notation", "MuseScore style file");
+    const std::vector<std::string> filter = { filterName + " (*.mss)" };
+
+    const muse::io::path_t selected = interactive()->selectSavingFileSync(
+        muse::trc("notation/engravingoptions", "Save as default style"), suggested, filter);
+    if (selected.empty()) {
+        return false;
+    }
+
+    muse::io::FileInfo info(selected);
+    const muse::io::path_t targetPath = info.suffix().isEmpty()
+                                        ? muse::io::path_t(info.filePath() + u".mss")
+                                        : muse::io::path_t(info.filePath());
+
+    if (!saveStyleToPath(targetPath.toQString())) {
+        interactive()->error(muse::trc("notation", "The style file could not be saved."),
+                             muse::trc("notation", "An error occurred."));
+        return false;
+    }
+
+    if (isPart) {
+        configuration()->setPartStyleFilePath(targetPath);
+    } else {
+        configuration()->setDefaultStyleFilePath(targetPath);
+    }
+
+    emit statusNotice(muse::qtrc("notation/engravingoptions", "Saved as default style"));
+    return true;
+}
+
+void EngravingOptionsModel::openPageSettings()
+{
+    if (!dispatcher()) {
+        return;
+    }
+
+    const auto dispatchPtr = dispatcher();
+    if (QCoreApplication* app = QCoreApplication::instance()) {
+        QMetaObject::invokeMethod(app, [dispatchPtr]() {
+            if (dispatchPtr) {
+                dispatchPtr->dispatch("page-settings");
+            }
+        }, Qt::QueuedConnection);
+    } else {
+        dispatchPtr->dispatch("page-settings");
+    }
+}
+
+void EngravingOptionsModel::openClassicStyleDialog()
+{
+    if (!dispatcher()) {
+        return;
+    }
+
+    const auto dispatchPtr = dispatcher();
+    if (QCoreApplication* app = QCoreApplication::instance()) {
+        QMetaObject::invokeMethod(app, [dispatchPtr]() {
+            if (dispatchPtr) {
+                dispatchPtr->dispatch("edit-style-classic");
+            }
+        }, Qt::QueuedConnection);
+    } else {
+        dispatchPtr->dispatch("edit-style-classic");
     }
 }
 
@@ -628,13 +1083,121 @@ INotationStylePtr EngravingOptionsModel::style() const
     return m_notation ? m_notation->style() : nullptr;
 }
 
-void EngravingOptionsModel::onStyleChanged()
+Score* EngravingOptionsModel::currentScore() const
 {
+    if (!m_notation || !m_notation->elements()) {
+        return nullptr;
+    }
+
+    return m_notation->elements()->msScore();
+}
+
+MStyle EngravingOptionsModel::effectiveStyle() const
+{
+    MStyle result = currentScore() ? currentScore()->style() : DefaultStyle::defaultStyle();
+
+    if (!currentScore() && isLoaded()) {
+        const INotationStylePtr notationStyle = style();
+        for (int i = static_cast<int>(StyleId::NOSTYLE) + 1; i < static_cast<int>(StyleId::STYLES); ++i) {
+            const StyleId id = static_cast<StyleId>(i);
+            result.set(id, notationStyle->styleValue(id));
+        }
+    }
+
+    for (const auto& [id, value] : m_pendingOverrides) {
+        result.set(id, value);
+    }
+
+    return result;
+}
+
+PropertyValue EngravingOptionsModel::effectiveStyleValue(StyleId id) const
+{
+    const auto pending = m_pendingOverrides.find(id);
+    if (pending != m_pendingOverrides.end()) {
+        return pending->second;
+    }
+
+    return isLoaded() ? style()->styleValue(id) : PropertyValue();
+}
+
+void EngravingOptionsModel::flushPendingChanges()
+{
+    if (!isLoaded() || m_pendingOverrides.empty()) {
+        return;
+    }
+
+    const auto overrides = std::move(m_pendingOverrides);
+    const auto order = std::move(m_pendingOrder);
+    m_pendingOverrides.clear();
+    m_pendingOrder.clear();
+    m_pendingUiOverrides.clear();
+
     const INotationStylePtr notationStyle = style();
+
+    if (Score* score = currentScore()) {
+        std::unordered_map<Sid, PropertyValue> batch;
+        std::vector<StyleId> orderedSpecial;
+
+        for (const StyleId id : order) {
+            const auto it = overrides.find(id);
+            if (it == overrides.end()) {
+                continue;
+            }
+            if (id == StyleId::concertPitch || id == StyleId::chordStyle
+                || id == StyleId::chordDescriptionFile || id == StyleId::musicalSymbolFont) {
+                orderedSpecial.push_back(id);
+            } else {
+                batch.emplace(id, it->second);
+            }
+        }
+
+        if (!batch.empty()) {
+            score->undoChangeStyleValues(std::move(batch));
+            score->update();
+            notationStyle->styleChanged().notify();
+        }
+
+        for (const StyleId id : orderedSpecial) {
+            const auto it = overrides.find(id);
+            if (it != overrides.end()) {
+                notationStyle->setStyleValue(id, it->second);
+            }
+        }
+    } else {
+        for (const StyleId id : order) {
+            const auto it = overrides.find(id);
+            if (it != overrides.end()) {
+                notationStyle->setStyleValue(id, it->second);
+            }
+        }
+    }
+
+    emit pendingChangesChanged();
+}
+
+void EngravingOptionsModel::clearPendingChanges()
+{
+    const bool hadPending = !m_pendingOverrides.empty();
+    m_pendingOverrides.clear();
+    m_pendingOrder.clear();
+    m_pendingUiOverrides.clear();
+    if (hadPending) {
+        emit pendingChangesChanged();
+    }
+}
+
+void EngravingOptionsModel::refreshItemsAndBumpRevision()
+{
     for (const auto& [id, item] : m_items) {
-        item->setValue(styleValueToUi(id, notationStyle->styleValue(id)));
+        item->setValue(styleValueToUi(id, effectiveStyleValue(id)));
     }
 
     ++m_revision;
     emit revisionChanged();
+}
+
+void EngravingOptionsModel::onStyleChanged()
+{
+    refreshItemsAndBumpRevision();
 }

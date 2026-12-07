@@ -24,11 +24,15 @@ import QtQuick.Controls 2.15
 
 import Muse.Ui 1.0
 import Muse.UiComponents 1.0
+import MuseScore.Atelier 1.0
 
 Rectangle {
     id: root
-    height: parent.height
-    color: ui.theme.backgroundSecondaryColor
+
+    readonly property bool atelierStyle: ui.theme.skin === "atelier"
+
+    height: parent ? parent.height : 0
+    color: atelierStyle ? AtStyle.homeSurface : ui.theme.backgroundSecondaryColor
 
     default property alias contentData: content.data
 
@@ -36,9 +40,15 @@ Rectangle {
     // When necessary, the page becomes scrollable automatically.
     // If true, the contentHeight of the Flickable is determined by the available height for the page.
     property bool contentFillsAvailableHeight: false
+    property string pageTitle: ""
 
-    readonly property int sectionsSpacing: 24
-    readonly property int sideMargin: 30
+    readonly property bool isScrolled: flickable.contentY > -flickable.topMargin + 2
+    readonly property bool isScrolling: flickable.moving || scrollAnim.running
+    readonly property real scrollContentY: flickable.contentY
+    readonly property real scrollContentHeight: flickable.contentHeight
+
+    readonly property int sectionsSpacing: atelierStyle ? 18 : 24
+    readonly property int sideMargin: atelierStyle ? 24 : 30
 
     property NavigationSection navigationSection: null
     property int navigationOrderStart: 0
@@ -55,11 +65,81 @@ Rectangle {
     function reset() {
     }
 
+    function findSectionItem(parentItem, targetKey) {
+        if (!Boolean(parentItem) || !Boolean(parentItem.children)) {
+            return null
+        }
+
+        var kids = parentItem.children
+        for (var i = 0; i < kids.length; ++i) {
+            var child = kids[i]
+            if (!Boolean(child)) {
+                continue
+            }
+            if (typeof child.matchesSectionKey === "function" && child.matchesSectionKey(targetKey)) {
+                return child
+            }
+            if (child.sectionKey !== undefined && child.sectionKey === targetKey) {
+                return child
+            }
+            var nested = findSectionItem(child, targetKey)
+            if (Boolean(nested)) {
+                return nested
+            }
+        }
+
+        return null
+    }
+
+    function scrollToSetting(sectionKey) {
+        if (!Boolean(sectionKey)) {
+            return false
+        }
+
+        var target = findSectionItem(content, sectionKey)
+        if (!Boolean(target) || !target.visible) {
+            return false
+        }
+
+        var pos = target.mapToItem(content, 0, 0)
+        var minY = -flickable.topMargin
+        var maxY = Math.max(minY, flickable.contentHeight - flickable.height + flickable.bottomMargin)
+        var desiredY = Math.max(minY, Math.min(maxY, pos.y - flickable.topMargin - 12))
+
+        if (AtStyle.reduceMotion || Math.abs(flickable.contentY - desiredY) < 2) {
+            scrollAnim.stop()
+            flickable.contentY = desiredY
+        } else {
+            scrollAnim.stop()
+            scrollAnim.from = flickable.contentY
+            scrollAnim.to = desiredY
+            scrollAnim.start()
+        }
+
+        if (typeof target.pulseHighlight === "function") {
+            target.pulseHighlight()
+        }
+
+        return true
+    }
+
+    NumberAnimation {
+        id: scrollAnim
+
+        target: flickable
+        property: "contentY"
+        duration: 260
+        easing.type: Easing.OutCubic
+    }
+
     function ensureContentVisibleRequested(contentRect) {
-        if (flickable.contentY + flickable.height < contentRect.y + contentRect.height) {
-            flickable.contentY += contentRect.y + contentRect.height - (flickable.contentY + flickable.height)
-        } else if (flickable.contentY > contentRect.y) {
-            flickable.contentY -= flickable.contentY - contentRect.y
+        var visibleTop = flickable.contentY + flickable.topMargin
+        var visibleBottom = flickable.contentY + flickable.height - flickable.bottomMargin
+
+        if (visibleBottom < contentRect.y + contentRect.height) {
+            flickable.contentY += (contentRect.y + contentRect.height) - visibleBottom
+        } else if (visibleTop > contentRect.y) {
+            flickable.contentY -= visibleTop - contentRect.y
         }
     }
 
@@ -67,20 +147,24 @@ Rectangle {
         id: flickable
         anchors.fill: parent
 
-        readonly property real availableWidth: width - leftMargin - rightMargin
-        readonly property real availableHeight: height - topMargin - bottomMargin
+        readonly property real availableWidth: Math.max(0, width - leftMargin - rightMargin)
+        readonly property real availableHeight: Math.max(0, height - topMargin - bottomMargin)
 
         readonly property bool isScrollable: contentHeight > availableHeight
 
         contentWidth: availableWidth
         contentHeight: root.contentFillsAvailableHeight ? availableHeight : content.childrenRect.height
 
-        topMargin: root.sideMargin
+        topMargin: root.atelierStyle ? 68 : root.sideMargin
         leftMargin: root.sideMargin
         rightMargin: root.sideMargin
-        bottomMargin: root.sideMargin
+        bottomMargin: root.atelierStyle ? 82 : root.sideMargin
 
-        ScrollBar.vertical: StyledScrollBar { id: scrollBar }
+        ScrollBar.vertical: StyledScrollBar {
+            id: scrollBar
+            topPadding: root.atelierStyle ? 64 : 4
+            bottomPadding: root.atelierStyle ? 78 : 4
+        }
 
         Item {
             id: content
@@ -90,7 +174,7 @@ Rectangle {
 
     GradientRectangle {
         id: topGradient
-        visible: flickable.isScrollable
+        visible: !root.atelierStyle && flickable.isScrollable
 
         anchors.top: flickable.top
         anchors.left: flickable.left
@@ -105,7 +189,7 @@ Rectangle {
 
     GradientRectangle {
         id: bottomGradient
-        visible: flickable.isScrollable
+        visible: !root.atelierStyle && flickable.isScrollable
 
         anchors.left: flickable.left
         anchors.right: flickable.right

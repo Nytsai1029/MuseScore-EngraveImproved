@@ -66,13 +66,14 @@ Column {
 
                 readonly property bool isMenuButton: root.model && root.model.isMultiStaffInstrument
 
-                Layout.preferredWidth: (parent.width - 2 * parent.spacing) / 3 // One third
+                Layout.minimumWidth: Math.max(48, Math.min(72, implicitWidth))
+                Layout.preferredWidth: Math.max(Layout.minimumWidth, (parent.width - 2 * parent.spacing) / 3) // One third
 
                 text: qsTrc("inspector", "All")
                 accentButton: voiceAssignmentSection.propertyItem
                               && (voiceAssignmentSection.propertyItem.value === VoiceTypes.VOICE_ALL_IN_INSTRUMENT
                                   || voiceAssignmentSection.propertyItem.value === VoiceTypes.VOICE_ALL_IN_STAFF)
-                backgroundRadius: 2 // match FlatRadioButton
+                backgroundRadius: ui.theme.skin === "atelier" ? ui.theme.controlRadius : 2 // match FlatRadioButton
 
                 navigation.panel: root.navigationPanel
                 navigation.row: voiceAssignmentSection.navigationRowStart + 1

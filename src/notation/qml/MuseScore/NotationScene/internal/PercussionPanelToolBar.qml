@@ -25,6 +25,7 @@ import Muse.Ui 1.0
 import Muse.UiComponents 1.0
 import Muse.GraphicalEffects 1.0
 import MuseScore.NotationScene 1.0
+import MuseScore.Atelier 1.0
 
 Item {
     id: root
@@ -37,6 +38,8 @@ Item {
 
     QtObject {
         id: prv
+        readonly property bool atelierStyle: ui.theme.skin === "atelier"
+
         // The central buttons are placed centrally relative to the panel, not the toolbar area
         readonly property int tabAreaLength: root.panelWidth - root.width
         readonly property int centerX: (root.panelWidth / 2) - prv.tabAreaLength
@@ -51,6 +54,20 @@ Item {
         order: root.navigationOrderStart
     }
 
+    Rectangle {
+        id: atelierSegmentTrack
+
+        anchors.centerIn: centralButtonsRow
+        width: centralButtonsRow.width + 4
+        height: centralButtonsRow.height + 4
+        visible: prv.atelierStyle && centralButtonsRow.visible
+
+        radius: AtStyle.controlRadius
+        color: AtStyle.controlNormal
+        border.width: 1
+        border.color: AtStyle.dividerHairline
+    }
+
     Row {
         id: centralButtonsRow
 
@@ -58,11 +75,14 @@ Item {
 
         anchors.verticalCenter: parent.verticalCenter
         x: prv.centerX - (centralButtonsRow.width / 2)
+        spacing: prv.atelierStyle ? 2 : 0
 
         visible: root.model.currentPanelMode !== PanelMode.EDIT_LAYOUT
 
         FlatButton {
             id: writeButton
+
+            readonly property bool isSelected: root.model.currentPanelMode === PanelMode.WRITE
 
             width: centralButtonsRow.buttonWidth
 
@@ -71,8 +91,10 @@ Item {
             icon: IconCode.EDIT
             text: qsTrc("notation/percussion", "Write")
             orientation: Qt.Horizontal
-            accentButton: root.model.currentPanelMode === PanelMode.WRITE
+            accentButton: !prv.atelierStyle && writeButton.isSelected
             backgroundRadius: 0
+            iconColor: prv.atelierStyle ? (writeButton.isSelected ? AtStyle.text : AtStyle.text2) : ui.theme.fontPrimaryColor
+            textFont: prv.atelierStyle ? AtStyle.font(12, writeButton.isSelected ? Font.DemiBold : Font.Medium) : ui.theme.bodyFont
 
             navigation.panel: centralNavPanel
             navigation.row: 0
@@ -81,12 +103,31 @@ Item {
                 id: writeButtonBackground
 
                 property real backgroundOpacity: ui.theme.buttonOpacityNormal
-                color: Utils.colorWithAlpha(writeButton.accentButton ? ui.theme.accentColor : ui.theme.buttonColor, backgroundOpacity)
+                color: {
+                    if (prv.atelierStyle) {
+                        if (writeButton.isSelected) {
+                            return AtStyle.segmentedThumb
+                        }
+                        if (writeButton.mouseArea.pressed) {
+                            return AtStyle.controlPressed
+                        }
+                        return writeButton.mouseArea.containsMouse ? AtStyle.controlHover : "transparent"
+                    }
+                    return Utils.colorWithAlpha(writeButton.accentButton ? ui.theme.accentColor : ui.theme.buttonColor, backgroundOpacity)
+                }
 
-                topLeftRadius: 3
-                topRightRadius: 0
-                bottomLeftRadius: 3
-                bottomRightRadius: 0
+                border.width: prv.atelierStyle && writeButton.isSelected ? 1 : 0
+                border.color: prv.atelierStyle && writeButton.isSelected ? AtStyle.segmentedThumbBorder : "transparent"
+
+                topLeftRadius: prv.atelierStyle ? 6 : 3
+                topRightRadius: prv.atelierStyle ? 6 : 0
+                bottomLeftRadius: prv.atelierStyle ? 6 : 3
+                bottomRightRadius: prv.atelierStyle ? 6 : 0
+
+                Behavior on color {
+                    enabled: prv.atelierStyle && !AtStyle.reduceMotion
+                    ColorAnimation { duration: AtStyle.motionFast }
+                }
 
                 NavigationFocusBorder {
                     drawOutsideParent: false
@@ -96,7 +137,7 @@ Item {
                 states: [
                     State {
                         name: "PRESSED"
-                        when: writeButton.mouseArea.pressed
+                        when: !prv.atelierStyle && writeButton.mouseArea.pressed
 
                         PropertyChanges {
                             target: writeButtonBackground
@@ -106,7 +147,7 @@ Item {
 
                     State {
                         name: "HOVERED"
-                        when: !writeButton.mouseArea.pressed && writeButton.mouseArea.containsMouse
+                        when: !prv.atelierStyle && !writeButton.mouseArea.pressed && writeButton.mouseArea.containsMouse
 
                         PropertyChanges {
                             target: writeButtonBackground
@@ -123,6 +164,7 @@ Item {
 
         Rectangle {
             id: separator
+            visible: !prv.atelierStyle
             height: parent.height
             width: 1
             color: ui.theme.strokeColor
@@ -131,6 +173,8 @@ Item {
         FlatButton {
             id: previewButton
 
+            readonly property bool isSelected: root.model.currentPanelMode === PanelMode.SOUND_PREVIEW
+
             width: centralButtonsRow.buttonWidth
 
             enabled: root.model.enabled
@@ -138,8 +182,10 @@ Item {
             icon: IconCode.PLAY
             text: qsTrc("notation/percussion", "Preview")
             orientation: Qt.Horizontal
-            accentButton: root.model.currentPanelMode === PanelMode.SOUND_PREVIEW
+            accentButton: !prv.atelierStyle && previewButton.isSelected
             backgroundRadius: 0
+            iconColor: prv.atelierStyle ? (previewButton.isSelected ? AtStyle.text : AtStyle.text2) : ui.theme.fontPrimaryColor
+            textFont: prv.atelierStyle ? AtStyle.font(12, previewButton.isSelected ? Font.DemiBold : Font.Medium) : ui.theme.bodyFont
 
             navigation.panel: centralNavPanel
             navigation.row: 1
@@ -148,12 +194,31 @@ Item {
                 id: previewButtonBackground
 
                 property real backgroundOpacity: ui.theme.buttonOpacityNormal
-                color: Utils.colorWithAlpha(previewButton.accentButton ? ui.theme.accentColor : ui.theme.buttonColor, backgroundOpacity)
+                color: {
+                    if (prv.atelierStyle) {
+                        if (previewButton.isSelected) {
+                            return AtStyle.segmentedThumb
+                        }
+                        if (previewButton.mouseArea.pressed) {
+                            return AtStyle.controlPressed
+                        }
+                        return previewButton.mouseArea.containsMouse ? AtStyle.controlHover : "transparent"
+                    }
+                    return Utils.colorWithAlpha(previewButton.accentButton ? ui.theme.accentColor : ui.theme.buttonColor, backgroundOpacity)
+                }
 
-                topLeftRadius: 0
-                topRightRadius: 3
-                bottomLeftRadius: 0
-                bottomRightRadius: 3
+                border.width: prv.atelierStyle && previewButton.isSelected ? 1 : 0
+                border.color: prv.atelierStyle && previewButton.isSelected ? AtStyle.segmentedThumbBorder : "transparent"
+
+                topLeftRadius: prv.atelierStyle ? 6 : 0
+                topRightRadius: prv.atelierStyle ? 6 : 3
+                bottomLeftRadius: prv.atelierStyle ? 6 : 0
+                bottomRightRadius: prv.atelierStyle ? 6 : 3
+
+                Behavior on color {
+                    enabled: prv.atelierStyle && !AtStyle.reduceMotion
+                    ColorAnimation { duration: AtStyle.motionFast }
+                }
 
                 NavigationFocusBorder {
                     drawOutsideParent: false
@@ -163,7 +228,7 @@ Item {
                 states: [
                     State {
                         name: "PRESSED"
-                        when: previewButton.mouseArea.pressed
+                        when: !prv.atelierStyle && previewButton.mouseArea.pressed
 
                         PropertyChanges {
                             target: previewButtonBackground
@@ -173,7 +238,7 @@ Item {
 
                     State {
                         name: "HOVERED"
-                        when: !previewButton.mouseArea.pressed && previewButton.mouseArea.containsMouse
+                        when: !prv.atelierStyle && !previewButton.mouseArea.pressed && previewButton.mouseArea.containsMouse
 
                         PropertyChanges {
                             target: previewButtonBackground

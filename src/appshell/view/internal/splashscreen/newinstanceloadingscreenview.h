@@ -23,6 +23,7 @@
 #ifndef MU_APPSHELL_NEWINSTANCELOADINSCREENVIEW_H
 #define MU_APPSHELL_NEWINSTANCELOADINSCREENVIEW_H
 
+#include <QRectF>
 #include <QWidget>
 
 #include "modularity/ioc.h"
@@ -42,13 +43,23 @@ class NewInstanceLoadingScreenView : public QWidget, public muse::Injectable
 public:
     explicit NewInstanceLoadingScreenView(bool forNewScore, const QString& openingFileName, QWidget* parent = nullptr);
 
+    void setNativeGlassActive(bool active);
+    QRectF cardRect() const;
+    qreal cornerRadius() const;
+
 private:
     bool event(QEvent* event) override;
     void draw(QPainter* painter);
+    void drawLegacy(QPainter* painter);
+    void drawAtelier(QPainter* painter);
+
+    bool m_isAtelier = false;
+    bool m_nativeGlassActive = false;
+    int m_shadowMargin = 0;
 
     QString m_message;
-
     QSize m_dialogSize;
+    QSvgRenderer* m_logoRenderer = nullptr;
 };
 }
 

@@ -23,6 +23,8 @@
 #ifndef MUSE_UI_IPLATFORMTHEME_H
 #define MUSE_UI_IPLATFORMTHEME_H
 
+#include <QRectF>
+
 #include "modularity/imoduleinterface.h"
 #include "async/notification.h"
 #include "uitypes.h"
@@ -45,10 +47,38 @@ public:
     virtual bool isSystemThemeDark() const = 0;
     virtual async::Notification platformThemeChanged() const = 0;
 
+    virtual void startAccessibilityListening() {}
+    virtual void stopAccessibilityListening() {}
+
+    virtual bool isReduceTransparencyEnabled() const { return false; }
+    virtual bool isIncreaseContrastEnabled() const { return false; }
+    virtual bool isReduceMotionEnabled() const { return false; }
+    virtual async::Notification platformAccessibilityChanged() const { return {}; }
+
     virtual bool isGlobalMenuAvailable() const = 0;
 
     virtual void applyPlatformStyleOnAppForTheme(const ThemeCode& themeCode) = 0;
     virtual void applyPlatformStyleOnWindowForTheme(QWindow* window, const ThemeCode& themeCode) = 0;
+
+    virtual WindowChromeMetrics applyWindowChrome(QWindow* window, const WindowChromeConfig& config)
+    {
+        (void)window;
+        (void)config;
+        return {};
+    }
+
+    virtual void updateNativeGlassRegion(QWindow* window, const QRectF& rectInWindow, qreal cornerRadius, qreal opacity = 1.0)
+    {
+        (void)window;
+        (void)rectInWindow;
+        (void)cornerRadius;
+        (void)opacity;
+    }
+
+    virtual void clearWindowChrome(QWindow* window)
+    {
+        (void)window;
+    }
 };
 }
 

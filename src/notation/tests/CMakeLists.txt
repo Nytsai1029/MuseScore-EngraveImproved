@@ -48,6 +48,7 @@ set(MODULE_TEST_SRC
     ${CMAKE_CURRENT_LIST_DIR}/notationruler_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/notespacing_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/notationviewinputcontroller_tests.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/pagesettingsmodel_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/previewmusic_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/previewoverlay_tests.cpp
 )

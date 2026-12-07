@@ -25,10 +25,12 @@ import QtQuick.Layouts 1.15
 import Muse.Ui 1.0
 import Muse.UiComponents 1.0
 import MuseScore.Preferences 1.0
+import MuseScore.Atelier 1.0
 
 BaseSection {
     id: root
 
+    sectionKey: "uiColors"
     title: qsTrc("appshell/preferences", "UI colors")
     navigation.direction: NavigationPanel.Both
 
@@ -58,8 +60,10 @@ BaseSection {
                     id: titleLabel
                     anchors.verticalCenter: parent.verticalCenter
                     text: modelData["textRole"]
-                    width: root.columnWidth / 2
+                    width: root.atelierStyle ? Math.max(root.columnWidth / 2, parent.width - 112 - root.columnSpacing) : root.columnWidth / 2
                     horizontalAlignment: Text.AlignLeft
+                    font: root.atelierStyle ? AtStyle.font(13, Font.Normal) : ui.theme.bodyFont
+                    color: root.atelierStyle ? AtStyle.text : ui.theme.fontPrimaryColor
                 }
 
                 ColorPicker {

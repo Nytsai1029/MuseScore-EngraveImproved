@@ -677,6 +677,21 @@ EoPage {
         }
 
         EoNumber {
+            sid: "beamCustomMaxSlantForTwoNotes"
+            music: "\\stemUp c'8[ c''8]"
+            musicStyle: ({ beamNoSlope: false, useDefaultBeamSlantRules: false })
+            title: qsTrc("notation/engravingoptions", "Maximum slant for two-note beams (custom rules)")
+            hint: qsTrc("notation/engravingoptions",
+                        "Overall upper limit on the slant of a two-note beam when custom slant rules are active.")
+            max: 4
+            step: 0.25
+            decimals: 2
+            unitScale: 0.25
+            unit: qsTrc("global", "sp")
+            enabled: !Boolean(page.value("beamNoSlope")) && !Boolean(page.value("useDefaultBeamSlantRules"))
+        }
+
+        EoNumber {
             sid: "beamCustomRepeatedEndNoteSlant"
             music: "\\stemUp a'8[ a'8 f'8 d'8]"
             musicStyle: ({ useDefaultBeamSlantRules: false, beamCustomPositioningRules: false })

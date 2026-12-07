@@ -4,10 +4,13 @@
         <file>qml/MuseScore/CommonScene/TempoView.qml</file>
         <file>qml/MuseScore/Atelier/AtDivider.qml</file>
         <file>qml/MuseScore/Atelier/AtIcon.qml</file>
+        <file>qml/MuseScore/Atelier/AtIconCatalog.js</file>
         <file>qml/MuseScore/Atelier/AtPaneHeader.qml</file>
         <file>qml/MuseScore/Atelier/AtSegmented.qml</file>
         <file>qml/MuseScore/Atelier/AtStripButton.qml</file>
         <file>qml/MuseScore/Atelier/AtStyle.qml</file>
+        <file>qml/MuseScore/Atelier/AtGlassBackdrop.qml</file>
+        <file>qml/MuseScore/Atelier/AtGlassSurface.qml</file>
         <file>qml/MuseScore/Atelier/AtTabs.qml</file>
         <file>qml/MuseScore/Atelier/AtSwitch.qml</file>
         <file>qml/MuseScore/Atelier/AtSwitchRow.qml</file>

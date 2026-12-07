@@ -129,7 +129,8 @@ Item {
         }
 
         delegate: ListItemBlank {
-            normalColor: ui.theme.backgroundPrimaryColor
+            normalColor: ui.theme.skin === "atelier" ? "transparent" : ui.theme.backgroundPrimaryColor
+            radius: ui.theme.skin === "atelier" ? 8 : 0
 
             isSelected: selectedRole
 

@@ -174,12 +174,20 @@ void PaletteTreeModel::notifyAboutCellsChanged(int changedRole)
     const size_t npalettes = palettes().size();
     for (size_t row = 0; row < npalettes; ++row) {
         Palette* palette = palettes()[row].get();
+        if (!palette || palette->cellsCount() <= 0) {
+            continue;
+        }
 
         const QModelIndex parent = index(int(row), 0, QModelIndex());
         const QModelIndex first = index(0, 0, parent);
         const QModelIndex last = index(palette->cellsCount() - 1, 0, parent);
         emit dataChanged(first, last, { changedRole });
     }
+}
+
+void PaletteTreeModel::refreshCellIcons()
+{
+    notifyAboutCellsChanged(Qt::DecorationRole);
 }
 
 //---------------------------------------------------------

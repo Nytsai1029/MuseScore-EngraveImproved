@@ -37,7 +37,7 @@ RadioDelegate {
     implicitWidth: leftPadding + implicitIndicatorWidth + (implicitIndicatorWidth > 0 && implicitContentWidth > 0 ? spacing : 0) + implicitContentWidth + rightPadding
     implicitHeight: topPadding + Math.max(implicitIndicatorHeight, implicitContentHeight) + bottomPadding
 
-    spacing: 6
+    spacing: atelierPrv.isAtelier ? 8 : 6
     padding: 0
 
     font: ui.theme.bodyFont
@@ -48,6 +48,16 @@ RadioDelegate {
 
     onToggled: {
         navigation.requestActiveByInteraction()
+    }
+
+    QtObject {
+        id: atelierPrv
+
+        readonly property bool isAtelier: ui.theme.skin === "atelier"
+        readonly property bool isAtelierDark: isAtelier && ui.theme.isDark
+        readonly property bool isAtelierHighContrast: isAtelier && (ui.theme.isHighContrast || ui.theme.increaseContrast)
+        readonly property bool isAtelierReduceTransparency: isAtelier && ui.theme.reduceTransparency
+        readonly property int motionFast: isAtelier && !ui.theme.reduceMotion ? 110 : 0
     }
 
     NavigationControl {
@@ -101,7 +111,7 @@ RadioDelegate {
         x: root.leftPadding
         y: Boolean(parent) ? parent.height / 2 - height / 2 : 0
 
-        implicitWidth: 20
+        implicitWidth: atelierPrv.isAtelier ? 16 : 20
         implicitHeight: implicitWidth
 
         Rectangle {
@@ -109,15 +119,93 @@ RadioDelegate {
             anchors.centerIn: parent
             width: 2 * radius
             height: width
-            radius: 10
+            radius: atelierPrv.isAtelier ? 8 : 10
 
             property real borderColorOpacity: ui.theme.buttonOpacityNormal
 
+            scale: atelierPrv.isAtelier && root.pressed && root.enabled && !ui.theme.reduceMotion ? 0.93 : 1.0
+
+            Behavior on scale {
+                enabled: atelierPrv.isAtelier && !ui.theme.reduceMotion
+                NumberAnimation {
+                    duration: atelierPrv.motionFast
+                    easing.type: Easing.OutCubic
+                }
+            }
+
             NavigationFocusBorder { navigationCtrl: keynavCtrl }
 
-            color: ui.theme.textFieldColor
-            border.color: Utils.colorWithAlpha(ui.theme.fontPrimaryColor, borderColorOpacity)
+            color: {
+                if (!atelierPrv.isAtelier) {
+                    return ui.theme.textFieldColor
+                }
+                if (root.checked) {
+                    if (root.pressed) {
+                        return Qt.darker(ui.theme.accentColor, 1.12)
+                    }
+                    return root.hovered ? Qt.lighter(ui.theme.accentColor, 1.06) : ui.theme.accentColor
+                }
+                if (atelierPrv.isAtelierHighContrast || atelierPrv.isAtelierReduceTransparency) {
+                    return ui.theme.textFieldColor
+                }
+                if (root.pressed) {
+                    return atelierPrv.isAtelierDark ? Qt.rgba(1, 1, 1, 0.16) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.10)
+                }
+                if (root.hovered) {
+                    return atelierPrv.isAtelierDark ? Qt.rgba(1, 1, 1, 0.11) : Qt.rgba(1, 1, 1, 0.92)
+                }
+                return atelierPrv.isAtelierDark ? Qt.rgba(12 / 255, 13 / 255, 17 / 255, 0.46) : Qt.rgba(1, 1, 1, 0.78)
+            }
+
+            Behavior on color {
+                enabled: atelierPrv.isAtelier && !ui.theme.reduceMotion
+                ColorAnimation {
+                    duration: atelierPrv.motionFast
+                    easing.type: Easing.OutCubic
+                }
+            }
+
+            border.color: {
+                if (!atelierPrv.isAtelier) {
+                    return Utils.colorWithAlpha(ui.theme.fontPrimaryColor, borderColorOpacity)
+                }
+                if (atelierPrv.isAtelierHighContrast) {
+                    return atelierPrv.isAtelierDark ? "#FFFFFF" : "#000000"
+                }
+                if (root.checked) {
+                    return Qt.rgba(1, 1, 1, atelierPrv.isAtelierDark ? 0.22 : 0.28)
+                }
+                if (root.hovered) {
+                    return atelierPrv.isAtelierDark ? Qt.rgba(1, 1, 1, 0.34) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.32)
+                }
+                return atelierPrv.isAtelierDark ? Qt.rgba(1, 1, 1, 0.22) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.22)
+            }
+
+            Behavior on border.color {
+                enabled: atelierPrv.isAtelier && !ui.theme.reduceMotion
+                ColorAnimation { duration: atelierPrv.motionFast }
+            }
+
             border.width: 1
+
+            Rectangle {
+                anchors.fill: parent
+                radius: parent.radius
+                visible: atelierPrv.isAtelier && root.checked && !atelierPrv.isAtelierHighContrast
+
+                gradient: Gradient {
+                    GradientStop {
+                        position: 0.0
+                        color: ui.colorWithAlphaF(Qt.lighter(ui.theme.accentColor, atelierPrv.isAtelierDark ? 1.05 : 1.12),
+                                                  atelierPrv.isAtelierDark ? 0.94 : 0.95)
+                    }
+                    GradientStop {
+                        position: 1.0
+                        color: ui.colorWithAlphaF(Qt.darker(ui.theme.accentColor, atelierPrv.isAtelierDark ? 1.20 : 1.10),
+                                                  atelierPrv.isAtelierDark ? 0.90 : 0.92)
+                    }
+                }
+            }
         }
 
         Rectangle {
@@ -125,10 +213,21 @@ RadioDelegate {
             anchors.centerIn: parent
             width: 2 * radius
             height: width
-            radius: 5
+            radius: atelierPrv.isAtelier ? 3 : 5
 
-            color: ui.theme.accentColor
-            visible: root.checked
+            color: atelierPrv.isAtelier
+                   ? (atelierPrv.isAtelierHighContrast && atelierPrv.isAtelierDark ? "#000000" : "#FFFFFF")
+                   : ui.theme.accentColor
+            scale: atelierPrv.isAtelier ? (root.checked ? 1.0 : 0.0) : 1.0
+            visible: atelierPrv.isAtelier ? scale > 0.01 : root.checked
+
+            Behavior on scale {
+                enabled: atelierPrv.isAtelier && !ui.theme.reduceMotion
+                NumberAnimation {
+                    duration: atelierPrv.motionFast
+                    easing.type: Easing.OutCubic
+                }
+            }
         }
     }
 
@@ -137,7 +236,7 @@ RadioDelegate {
     states: [
         State {
             name: "PRESSED"
-            when: root.pressed
+            when: !atelierPrv.isAtelier && root.pressed
 
             PropertyChanges {
                 target: backgroundRect
@@ -152,7 +251,7 @@ RadioDelegate {
 
         State {
             name: "SELECTED"
-            when: root.checked && !root.hovered
+            when: !atelierPrv.isAtelier && root.checked && !root.hovered
 
             PropertyChanges {
                 target: backgroundRect
@@ -167,7 +266,7 @@ RadioDelegate {
 
         State {
             name: "HOVERED"
-            when: root.hovered && !root.checked && !root.pressed
+            when: !atelierPrv.isAtelier && root.hovered && !root.checked && !root.pressed
 
             PropertyChanges {
                 target: backgroundRect
@@ -177,7 +276,7 @@ RadioDelegate {
 
         State {
             name: "SELECTED_HOVERED"
-            when: root.hovered && root.checked
+            when: !atelierPrv.isAtelier && root.hovered && root.checked
 
             PropertyChanges {
                 target: backgroundRect

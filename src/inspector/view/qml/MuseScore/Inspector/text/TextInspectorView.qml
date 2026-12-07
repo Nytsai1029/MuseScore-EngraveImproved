@@ -24,6 +24,7 @@ import QtQuick 2.15
 import Muse.UiComponents 1.0
 import Muse.Ui 1.0
 import MuseScore.Inspector 1.0
+import MuseScore.Atelier 1.0
 
 import "../common"
 
@@ -67,18 +68,17 @@ InspectorSectionView {
             }
         }
 
-        Item {
-            height: childrenRect.height
-            width: parent.width
+        InspectorAdaptiveRow {
+            id: styleAndSizeRow
 
-            InspectorPropertyView {
+            collapseThreshold: 252
+            columnSpacing: 10
+            firstColumnWeight: 0.56
+
+            first: InspectorPropertyView {
                 id: styleSection
                 titleText: qsTrc("inspector", "Style")
                 propertyItem: root.model ? root.model.fontStyle : null
-
-                anchors.left: parent.left
-                anchors.right: parent.horizontalCenter
-                anchors.rightMargin: 2
 
                 navigationName: "StyleMenu"
                 navigationPanel: root.navigationPanel
@@ -88,7 +88,8 @@ InspectorSectionView {
                 RadioButtonGroup {
                     id: styleGroup
                     height: ui.theme.controlHeight
-                    width: implicitWidth
+                    width: parent.width
+                    clip: true
 
                     property int navigationRowStart: styleSection.navigationRowStart + 1
                     property int navigationRowEnd: navigationRowStart + count
@@ -117,6 +118,9 @@ InspectorSectionView {
                     ]
 
                     delegate: FlatToggleButton {
+                        width: Math.max(24, Math.floor((styleGroup.width - (styleGroup.count - 1) * styleGroup.spacing) / Math.max(1, styleGroup.count)))
+                        height: styleGroup.height
+
                         navigation.panel: root.navigationPanel
                         navigation.name: "FontStyle" + model.index
                         navigation.row: styleGroup.navigationRowStart + model.index
@@ -136,11 +140,8 @@ InspectorSectionView {
                 }
             }
 
-            SpinBoxPropertyView {
+            second: SpinBoxPropertyView {
                 id: sizeSection
-                anchors.left: parent.horizontalCenter
-                anchors.leftMargin: 2
-                anchors.right: parent.right
 
                 navigationName: "Size"
                 navigationPanel: root.navigationPanel
@@ -185,21 +186,30 @@ InspectorSectionView {
             }
 
             Item {
-                height: childrenRect.height
+                id: alignmentContainer
+
+                readonly property bool isStacked: width > 0 && width < 228
+                readonly property int groupDividerSpace: 13
+
+                height: isStacked
+                        ? (horizontalAlignmentButtonList.height + 6 + verticalAlignmentButtonList.height)
+                        : Math.max(horizontalAlignmentButtonList.height, verticalAlignmentButtonList.height)
                 width: parent.width
 
                 RadioButtonGroup {
-                    enabled: root.model ? root.model.isHorizontalAlignmentAvailable : false
                     id: horizontalAlignmentButtonList
+                    enabled: root.model ? root.model.isHorizontalAlignmentAvailable : false
 
                     property int navigationRowStart: alignmentSection.navigationRowStart + 1
                     property int navigationRowEnd: navigationRowStart + count
 
-                    anchors.left: parent.left
-                    anchors.right: parent.horizontalCenter
-                    anchors.rightMargin: 2
-
+                    x: 0
+                    y: 0
+                    width: alignmentContainer.isStacked
+                           ? alignmentContainer.width
+                           : Math.floor(Math.max(0, alignmentContainer.width - alignmentContainer.groupDividerSpace) * 3 / 7)
                     height: ui.theme.controlHeight
+                    spacing: alignmentContainer.isStacked ? 4 : 2
 
                     model: [
                         {
@@ -232,7 +242,6 @@ InspectorSectionView {
                         toolTipTitle: modelData.title
                         toolTipDescription: modelData.description
 
-                        width: 30
                         transparent: true
 
                         iconCode: modelData.iconRole
@@ -243,17 +252,28 @@ InspectorSectionView {
                     }
                 }
 
+                Rectangle {
+                    visible: !alignmentContainer.isStacked
+                    x: horizontalAlignmentButtonList.width + 6
+                    anchors.verticalCenter: horizontalAlignmentButtonList.verticalCenter
+                    width: 1
+                    height: 18
+                    color: ui.theme.skin === "atelier" ? AtStyle.dividerHairline : ui.theme.strokeColor
+                }
+
                 RadioButtonGroup {
                     id: verticalAlignmentButtonList
 
                     property int navigationRowStart: horizontalAlignmentButtonList.navigationRowEnd + 1
                     property int navigationRowEnd: navigationRowStart + count
 
-                    anchors.left: parent.horizontalCenter
-                    anchors.leftMargin: 2
-                    anchors.right: parent.right
-
+                    x: alignmentContainer.isStacked ? 0 : (horizontalAlignmentButtonList.width + alignmentContainer.groupDividerSpace)
+                    y: alignmentContainer.isStacked ? (horizontalAlignmentButtonList.height + 6) : 0
+                    width: alignmentContainer.isStacked
+                           ? alignmentContainer.width
+                           : Math.max(0, alignmentContainer.width - x)
                     height: ui.theme.controlHeight
+                    spacing: alignmentContainer.isStacked ? 4 : 2
 
                     model: [
                         {
@@ -292,7 +312,6 @@ InspectorSectionView {
                         toolTipTitle: modelData.title
                         toolTipDescription: modelData.description
 
-                        width: 30
                         transparent: true
 
                         iconCode: modelData.iconRole

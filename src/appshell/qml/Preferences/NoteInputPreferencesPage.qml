@@ -64,7 +64,9 @@ PreferencesPage {
             }
         }
 
-        SeparatorLine {}
+        SeparatorLine {
+            visible: !root.atelierStyle
+        }
 
         MidiInputSection {
             midiInputEnabled: noteInputModel.midiInputEnabled
@@ -92,7 +94,9 @@ PreferencesPage {
             }
         }
 
-        SeparatorLine {}
+        SeparatorLine {
+            visible: !root.atelierStyle
+        }
 
         NotePreviewSection {
             id: notePreviewSection
@@ -144,7 +148,9 @@ PreferencesPage {
             }
         }
 
-        SeparatorLine {}
+        SeparatorLine {
+            visible: !root.atelierStyle
+        }
 
         VoiceAssignmentSection {
             width: parent.width
@@ -159,7 +165,9 @@ PreferencesPage {
             }
         }
 
-        SeparatorLine {}
+        SeparatorLine {
+            visible: !root.atelierStyle
+        }
 
         FretboardDiagramsSection {
             width: parent.width
@@ -174,7 +182,9 @@ PreferencesPage {
             }
         }
 
-        SeparatorLine {}
+        SeparatorLine {
+            visible: !root.atelierStyle
+        }
 
         NoteColorsSection {
             width: parent.width

@@ -85,19 +85,14 @@ Column {
         topNoteSection.focusOnFirst()
     }
 
-    Item {
-        height: childrenRect.height
-        width: parent.width
+    InspectorAdaptiveRow {
+        collapseThreshold: 224
 
-        DropdownPropertyView {
+        first: DropdownPropertyView {
             id: topNoteSection
             propertyItem: root.model ? root.model.topTpc : null
             titleText: qsTrc("inspector", "Top note")
             showButton: false
-
-            anchors.left: parent.left
-            anchors.right: parent.horizontalCenter
-            anchors.rightMargin: 2
 
             model: root.tpcListModel
 
@@ -105,15 +100,11 @@ Column {
             navigationRowStart: root.navigationRowStart + 1
         }
 
-        SpinBoxPropertyView {
+        second: SpinBoxPropertyView {
             id: topOctaveSection
             propertyItem: root.model ? root.model.topOctave : null
             showTitle: true // Show empty label for correct alignment
             showButton: false
-
-            anchors.left: parent.horizontalCenter
-            anchors.leftMargin: 2
-            anchors.right: parent.right
 
             step: 1
             decimals: 0
@@ -125,19 +116,14 @@ Column {
         }
     }
 
-    Item {
-        height: childrenRect.height
-        width: parent.width
+    InspectorAdaptiveRow {
+        collapseThreshold: 224
 
-        DropdownPropertyView {
+        first: DropdownPropertyView {
             id: bottomNoteSection
             propertyItem: root.model ? root.model.bottomTpc : null
             titleText: qsTrc("inspector", "Bottom note")
             showButton: false
-
-            anchors.left: parent.left
-            anchors.right: parent.horizontalCenter
-            anchors.rightMargin: 2
 
             model: root.tpcListModel
 
@@ -145,15 +131,11 @@ Column {
             navigationRowStart: topOctaveSection.navigationRowEnd + 1
         }
 
-        SpinBoxPropertyView {
+        second: SpinBoxPropertyView {
             id: bottomOctaveSection
             propertyItem: root.model ? root.model.bottomOctave : null
             showTitle: true // Show empty label for correct alignment
             showButton: false
-
-            anchors.left: parent.horizontalCenter
-            anchors.leftMargin: 2
-            anchors.right: parent.right
 
             step: 1
             decimals: 0
@@ -230,10 +212,6 @@ Column {
             }
 
             SpinBoxPropertyView {
-                anchors.left: parent.left
-                anchors.right: parent.horizontalCenter
-                anchors.rightMargin: 2
-
                 titleText: qsTrc("inspector", "Line thickness")
                 propertyItem: root.model ? root.model.lineThickness : null
 

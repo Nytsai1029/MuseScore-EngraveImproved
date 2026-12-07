@@ -28,14 +28,18 @@ import Muse.Cloud 1.0
 StyledDialogView {
     id: root
 
+    readonly property bool isAtelier: ui.theme.skin === "atelier"
+
     property alias text: content.text
     property bool publishingScore: true
     property string cloudCode: ""
 
+    chromeMode: isAtelier ? StyledDialogView.Alert : StyledDialogView.Standard
+
     contentWidth: content.implicitWidth
     contentHeight: content.implicitHeight
 
-    margins: 16
+    margins: isAtelier ? 22 : 16
 
     CloudsModel {
         id: cloudsModel

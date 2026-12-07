@@ -53,15 +53,11 @@ Column {
         navigation.row: root.navigationRowStart + 1
     }
 
-    Item {
-        height: childrenRect.height
-        width: parent.width
+    InspectorAdaptiveRow {
+        collapseThreshold: 216
 
-        SpinBoxPropertyView {
+        first: SpinBoxPropertyView {
             id: sizeOffset
-            anchors.left: parent.left
-            anchors.right: parent.horizontalCenter
-            anchors.rightMargin: 2
 
             titleText: qsTrc("inspector", "Offset")
             propertyItem: root.model ? root.model.verticalOffset : null
@@ -76,11 +72,8 @@ Column {
             navigationRowStart: root.navigationRowStart + 1
         }
 
-        SpinBoxPropertyView {
+        second: SpinBoxPropertyView {
             id: scaleSection
-            anchors.left: parent.horizontalCenter
-            anchors.leftMargin: 2
-            anchors.right: parent.right
 
             titleText: qsTrc("inspector", "Scale")
             propertyItem: root.model ? root.model.scale : null
@@ -98,15 +91,11 @@ Column {
 
     SeparatorLine { anchors.margins: -12 }
 
-    Item {
-        height: childrenRect.height
-        width: parent.width
+    InspectorAdaptiveRow {
+        collapseThreshold: 216
 
-        SpinBoxPropertyView {
+        first: SpinBoxPropertyView {
             id: numberOfLinesSection
-            anchors.left: parent.left
-            anchors.right: parent.horizontalCenter
-            anchors.rightMargin: 2
 
             titleText: qsTrc("inspector", "Number of lines")
             propertyItem: root.model ? root.model.lineCount : null
@@ -120,11 +109,8 @@ Column {
             navigationRowStart: scaleSection.navigationRowEnd + 1
         }
 
-        SpinBoxPropertyView {
+        second: SpinBoxPropertyView {
             id: lineDistance
-            anchors.left: parent.horizontalCenter
-            anchors.leftMargin: 2
-            anchors.right: parent.right
 
             titleText: qsTrc("inspector", "Line distance")
             propertyItem: root.model ? root.model.lineDistance : null
@@ -141,9 +127,6 @@ Column {
 
     SpinBoxPropertyView {
         id: stepOffset
-        anchors.left: parent.left
-        anchors.right: parent.horizontalCenter
-        anchors.rightMargin: 2
 
         titleText: qsTrc("inspector", "Step offset")
         propertyItem: root.model ? root.model.stepOffset : null

@@ -86,7 +86,10 @@ Slider {
     QtObject {
         id: prv
 
-        readonly property real rulerLineWidth: 2
+        readonly property bool isAtelier: ui.theme.skin === "atelier"
+        readonly property bool isDark: ui.theme.isDark
+
+        readonly property real rulerLineWidth: isAtelier ? 3 : 2
         readonly property real rulerLineHeight: root.height - prv.handleHeight
 
         // value ranges
@@ -100,7 +103,10 @@ Slider {
         readonly property int fullValueRangeLength: Math.abs(root.from) + Math.abs(root.to)
 
         readonly property real unitsTextWidth: 12
-        readonly property color unitTextColor: Utils.colorWithAlpha(ui.theme.fontPrimaryColor, 0.8)
+        readonly property color unitTextColor: isAtelier
+                                               ? (isDark ? Qt.rgba(235 / 255, 237 / 255, 245 / 255, 0.62)
+                                                         : Qt.rgba(18 / 255, 20 / 255, 26 / 255, 0.56))
+                                               : Utils.colorWithAlpha(ui.theme.fontPrimaryColor, 0.8)
         readonly property string unitTextFont: {
             var pxSize = String('8px')
             var family = String('\'' + ui.theme.bodyFont.family + '\'')
@@ -108,20 +114,29 @@ Slider {
             return pxSize + ' ' + family
         }
 
+        onIsAtelierChanged: { bgCanvas.requestPaint() }
         onUnitTextColorChanged: { bgCanvas.requestPaint() }
         onUnitTextFontChanged: { bgCanvas.requestPaint() }
 
         // strokes
         readonly property real strokeHorizontalMargin: 2
         readonly property real longStrokeHeight: 1
-        readonly property real longStrokeWidth: 8
-        readonly property color longStrokeColor: Utils.colorWithAlpha(ui.theme.fontPrimaryColor, 0.5)
+        readonly property real longStrokeWidth: isAtelier ? 6 : 8
+        readonly property color longStrokeColor: isAtelier
+                                                 ? (isDark ? Qt.rgba(1, 1, 1, 0.28) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.24))
+                                                 : Utils.colorWithAlpha(ui.theme.fontPrimaryColor, 0.5)
         readonly property real shortStrokeHeight: 1
-        readonly property real shortStrokeWidth: 4
-        readonly property color shortStrokeColor: Utils.colorWithAlpha(ui.theme.fontPrimaryColor, 0.3)
+        readonly property real shortStrokeWidth: isAtelier ? 3 : 4
+        readonly property color shortStrokeColor: isAtelier
+                                                  ? (isDark ? Qt.rgba(1, 1, 1, 0.14) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.12))
+                                                  : Utils.colorWithAlpha(ui.theme.fontPrimaryColor, 0.3)
+        readonly property color trackColor: isAtelier
+                                            ? (isDark ? Qt.rgba(1, 1, 1, 0.16) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.14))
+                                            : Utils.colorWithAlpha(ui.theme.fontPrimaryColor, 0.5)
 
         onLongStrokeColorChanged: { bgCanvas.requestPaint() }
         onShortStrokeColorChanged: { bgCanvas.requestPaint() }
+        onTrackColorChanged: { bgCanvas.requestPaint() }
 
         readonly property real handleWidth: 16
         readonly property real handleHeight: 32
@@ -239,7 +254,7 @@ Slider {
             ctx.clearRect(0, 0, bgCanvas.height, bgCanvas.width)
             ctx.font = prv.unitTextFont
 
-            ctx.fillStyle = Utils.colorWithAlpha(ui.theme.fontPrimaryColor, 0.5)
+            ctx.fillStyle = prv.trackColor
             ctx.fillRect(prv.handleHeight/2, // vertical pos
                          bgCanvas.width - prv.handleWidth/2 - prv.rulerLineWidth/2, // horizontal pos
                          prv.rulerLineHeight,
@@ -291,25 +306,29 @@ Slider {
         StyledRectangularShadow {
             anchors.fill: handleRect
 
-            blur: 4
-            color: "#33000000"
+            visible: ui.isEffectsAllowed && GraphicsInfo.api !== GraphicsInfo.Software
+            blur: prv.isAtelier ? 6 : 4
+            color: prv.isAtelier ? Qt.rgba(0, 0, 0, prv.isDark ? 0.45 : 0.20) : "#33000000"
             radius: handleRect.radius
-
         }
 
         Rectangle {
             id: handleRect
             anchors.fill: parent
-            radius: 2
-            color: "white"
+            radius: prv.isAtelier ? 5 : 2
+            color: prv.isAtelier ? (prv.isDark ? "#E6E9F0" : "#FFFFFF") : "white"
+            border.color: prv.isAtelier
+                          ? (prv.isDark ? Qt.rgba(0, 0, 0, 0.55) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.22))
+                          : "transparent"
+            border.width: prv.isAtelier ? 1 : 0
 
             Rectangle {
                 anchors.fill: parent
-                radius: 2
+                radius: prv.isAtelier ? 5 : 2
 
-                color: Utils.colorWithAlpha(ui.theme.popupBackgroundColor, 0.1)
-                border.color: Qt.rgba(0, 0, 0, 0.7)
-                border.width: 1
+                color: prv.isAtelier ? "transparent" : Utils.colorWithAlpha(ui.theme.popupBackgroundColor, 0.1)
+                border.color: prv.isAtelier ? "transparent" : Qt.rgba(0, 0, 0, 0.7)
+                border.width: prv.isAtelier ? 0 : 1
 
                 Rectangle {
                     anchors.verticalCenter: parent.verticalCenter
@@ -318,9 +337,9 @@ Slider {
                     anchors.leftMargin: 3
                     anchors.rightMargin: 3
 
-                    height: 1
+                    height: prv.isAtelier ? 2 : 1
                     radius: height / 2
-                    color: "#000000"
+                    color: prv.isAtelier ? ui.theme.accentColor : "#000000"
                 }
             }
         }

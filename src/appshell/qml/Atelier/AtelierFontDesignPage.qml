@@ -28,12 +28,14 @@ import MuseScore.Atelier 1.0
 
 import MuseScore.FontDesign 1.0
 
-//! NOTE: the font design window: the glyphs on the left, the glyph which is edited in the middle,
-//! its properties on the right. The tools are in the toolbar of the window and in the strip below it
+//! NOTE: Font design workspace with full-bleed Z0 glyph canvas and detached Z1 Liquid Glass chrome
 Item {
     id: root
 
     required property AtelierShellView shell
+
+    readonly property Item backdropSourceItem: z0Backdrop
+    readonly property var glassBackdrop: Boolean(root.shell) ? root.shell.glassBackdrop : null
 
     readonly property string pageUri: "musescore://fontdesign"
 
@@ -46,7 +48,18 @@ Item {
     readonly property var glyphCanvas: central.glyphCanvas
     readonly property bool hasFont: Boolean(root.fontModel) && root.fontModel.hasProject
 
-    //! NOTE: what the toolbar of the window shows for this page
+    readonly property bool leftPaneOpen: root.hasFont && root.isOpen(root.leftPaneName)
+    readonly property bool rightPaneOpen: root.hasFont && root.isOpen(root.rightPaneName)
+
+    readonly property real centerLeft: root.leftPaneOpen
+                                       ? (AtStyle.windowMargin + leftPane.width + AtStyle.chromeGap)
+                                       : AtStyle.windowMargin
+    readonly property real centerRight: root.rightPaneOpen
+                                        ? (AtStyle.windowMargin + rightPane.width + AtStyle.chromeGap)
+                                        : AtStyle.windowMargin
+    readonly property real centerWidth: Math.max(0, root.width - centerLeft - centerRight)
+
+    //! NOTE: what the toolbar of the window shows for this page (hosted inside AtelierToolBar pills)
     readonly property string toolBarTitle: root.hasFont ? root.fontModel.projectTitle : qsTrc("appshell", "Font design")
     readonly property bool toolBarModified: root.hasFont && root.fontModel.isDirty
     readonly property string toolBarSubtitle: root.hasFont ? qsTrc("appshell", "Font design") : ""
@@ -55,6 +68,28 @@ Item {
 
     function isOpen(name) {
         return root.shell.isPanelOpen(root.pageUri, name, root.shell.panelsRevision)
+    }
+
+    function markBackdropDirty(burstMs) {
+        if (root.glassBackdrop) {
+            root.glassBackdrop.markDirty(burstMs)
+        }
+    }
+
+    onHasFontChanged: markBackdropDirty(260)
+
+    Connections {
+        target: root.glyphCanvas
+        ignoreUnknownSignals: true
+
+        function onPaintRevisionChanged() { root.markBackdropDirty(320) }
+    }
+
+    Binding {
+        target: root.glyphCanvas
+        property: "mipmapEnabled"
+        value: Boolean(root.glassBackdrop) && root.glassBackdrop.active
+        when: Boolean(root.glyphCanvas)
     }
 
     property NavigationSection toolsNavSec: NavigationSection {
@@ -68,76 +103,66 @@ Item {
         root.shell.declarePanel(root.pageUri, root.rightPaneName, true)
     }
 
-    // ---------- the tools (shown in the middle of the toolbar) ----------
+    // ---------- the tools (hosted inside AtelierToolBar center pill — zero nested glass) ----------
 
     Component {
         id: toolsComp
 
-        Rectangle {
-            width: toolsRow.width + 4
-            height: 30
+        Row {
+            spacing: 2
 
-            radius: 9
-            color: AtStyle.button
+            Repeater {
+                //! NOTE: the values of GlyphCanvas.Tool
+                model: [
+                    { tool: 0, kind: "select", title: qsTrc("fontdesign", "Select / move (V)") },
+                    { tool: 1, kind: "node", title: qsTrc("fontdesign", "Edit nodes (A)") },
+                    { tool: 2, kind: "pen", title: qsTrc("fontdesign", "Pen — straight (P)") },
+                    { tool: 5, kind: "curvepen", title: qsTrc("fontdesign", "Pen — curve (C)") },
+                    { tool: 3, kind: "rect", title: qsTrc("fontdesign", "Rectangle (R)") },
+                    { tool: 4, kind: "ellipse", title: qsTrc("fontdesign", "Ellipse (E)") }
+                ]
 
-            Row {
-                id: toolsRow
+                delegate: AtToolButton {
+                    readonly property bool isCurrent: Boolean(root.glyphCanvas) && root.glyphCanvas.tool === modelData.tool
 
-                x: 2
-                y: 2
-                spacing: 2
+                    width: 32
+                    height: AtStyle.toolbarButtonSize
+                    pill: true
 
-                Repeater {
-                    //! NOTE: the values of GlyphCanvas.Tool
-                    model: [
-                        { tool: 0, kind: "select", title: qsTrc("fontdesign", "Select / move (V)") },
-                        { tool: 1, kind: "node", title: qsTrc("fontdesign", "Edit nodes (A)") },
-                        { tool: 2, kind: "pen", title: qsTrc("fontdesign", "Pen — straight (P)") },
-                        { tool: 5, kind: "curvepen", title: qsTrc("fontdesign", "Pen — curve (C)") },
-                        { tool: 3, kind: "rect", title: qsTrc("fontdesign", "Rectangle (R)") },
-                        { tool: 4, kind: "ellipse", title: qsTrc("fontdesign", "Ellipse (E)") }
-                    ]
+                    checked: isCurrent
+                    checkedStyle: "raised"
 
-                    delegate: AtToolButton {
-                        readonly property bool isCurrent: Boolean(root.glyphCanvas) && root.glyphCanvas.tool === modelData.tool
+                    toolTipTitle: modelData.title
 
-                        width: 34
-                        height: 26
+                    navigation.name: "Tool_" + modelData.kind
+                    navigation.accessible.name: modelData.title
 
-                        checked: isCurrent
-                        checkedStyle: "raised"
+                    onClicked: {
+                        root.glyphCanvas.tool = modelData.tool
+                        root.glyphCanvas.forceActiveFocus()
+                    }
 
-                        toolTipTitle: modelData.title
-
-                        navigation.name: "Tool_" + modelData.kind
-                        navigation.accessible.name: modelData.title
-
-                        onClicked: {
-                            root.glyphCanvas.tool = modelData.tool
-                            root.glyphCanvas.forceActiveFocus()
-                        }
-
-                        FontToolIcon {
-                            anchors.centerIn: parent
-                            kind: modelData.kind
-                            strokeColor: parent.isCurrent ? AtStyle.text : AtStyle.text2
-                        }
+                    FontToolIcon {
+                        anchors.centerIn: parent
+                        kind: modelData.kind
+                        strokeColor: parent.isCurrent ? AtStyle.text : AtStyle.text2
                     }
                 }
             }
         }
     }
 
-    // ---------- the history and the file (shown at the right of the toolbar) ----------
+    // ---------- the history and the file (hosted inside AtelierToolBar right pill — zero nested glass) ----------
 
     Component {
         id: fileActionsComp
 
         Row {
-            spacing: 0
+            spacing: 2
 
             AtToolButton {
                 anchors.verticalCenter: parent.verticalCenter
+                pill: true
 
                 shape: "undo"
                 enabled: root.fontModel.canUndo
@@ -152,6 +177,7 @@ Item {
 
             AtToolButton {
                 anchors.verticalCenter: parent.verticalCenter
+                pill: true
 
                 shape: "redo"
                 enabled: root.fontModel.canRedo
@@ -166,13 +192,17 @@ Item {
 
             AtDivider {
                 anchors.verticalCenter: parent.verticalCenter
+                lineHeight: 16
+                sideMargin: 4
             }
 
             AtToolButton {
                 anchors.verticalCenter: parent.verticalCenter
+                pill: true
 
                 text: qsTrc("fontdesign", "Check font")
-                textFont: AtStyle.font(13)
+                textFont: AtStyle.font(12.5, Font.Medium)
+                contentColor: AtStyle.text
 
                 toolTipTitle: qsTrc("fontdesign", "Check font (SMuFL validation)")
 
@@ -183,9 +213,11 @@ Item {
 
             AtToolButton {
                 anchors.verticalCenter: parent.verticalCenter
+                pill: true
 
                 text: qsTrc("fontdesign", "Save")
-                textFont: AtStyle.font(13)
+                textFont: AtStyle.font(12.5, Font.Medium)
+                contentColor: AtStyle.text
 
                 toolTipTitle: qsTrc("fontdesign", "Save font")
                 toolTipShortcut: "Ctrl+S"
@@ -197,9 +229,11 @@ Item {
 
             AtToolButton {
                 anchors.verticalCenter: parent.verticalCenter
+                pill: true
 
                 text: qsTrc("fontdesign", "Export…")
-                textFont: AtStyle.font(13)
+                textFont: AtStyle.font(12.5, Font.Medium)
+                contentColor: AtStyle.text
 
                 toolTipTitle: qsTrc("fontdesign", "Export font as…")
 
@@ -209,19 +243,19 @@ Item {
             }
 
             Item {
-                width: 6
+                width: 4
                 height: 1
             }
 
-            FlatButton {
+            AtToolButton {
                 anchors.verticalCenter: parent.verticalCenter
+                pill: true
 
-                height: 28
-                minWidth: 0
-                margins: 14
+                checked: true
+                checkedStyle: "accentGlass"
 
                 text: qsTrc("fontdesign", "Install")
-                accentButton: true
+                textFont: AtStyle.font(12.5, Font.DemiBold)
 
                 toolTipTitle: qsTrc("fontdesign", "Install to MuseScore music fonts folder")
 
@@ -232,415 +266,517 @@ Item {
         }
     }
 
-    // ---------- the strip: what is done to the contours ----------
+    // ---------- Z0: full-bleed non-glass glyph editing canvas ----------
 
-    Rectangle {
-        id: strip
+    Item {
+        id: z0Backdrop
 
-        anchors.top: parent.top
-        width: parent.width
-        height: visible ? stripRow.height + 9 : 0
+        anchors.fill: parent
 
-        visible: root.hasFont
-        color: AtStyle.island
-
-        NavigationPanel {
-            id: stripNavPanel
-            name: "FontDesignStrip"
-            section: root.toolsNavSec
-            order: 1
-            enabled: strip.visible
-            accessible.name: qsTrc("appshell", "Font design tools")
+        Rectangle {
+            anchors.fill: parent
+            color: AtStyle.canvas
         }
 
-        component ShapeButton: AtToolButton {
-            property string kind: ""
+        FontDesignCentral {
+            id: central
 
-            width: 30
-            height: 32
+            anchors.fill: parent
+            chromeVisible: false
+        }
+    }
 
-            navigation.panel: stripNavPanel
-            navigation.name: kind
-            navigation.accessible.name: toolTipTitle
+    // ---------- Z1: detached floating Liquid Glass chrome ----------
 
-            FontPaletteIcon {
-                anchors.centerIn: parent
-                kind: parent.kind
-                strokeColor: AtStyle.text
+    Item {
+        id: z1Chrome
+
+        anchors.fill: parent
+        z: 10
+
+        // ----- top centered floating contour tool island -----
+
+        AtGlassSurface {
+            id: strip
+
+            tier: "strip"
+            backdrop: root.glassBackdrop
+            radius: AtStyle.stripRadius
+
+            readonly property real maxAllowedWidth: Math.max(120, root.centerWidth - 16)
+
+            x: Math.round(root.centerLeft + (root.centerWidth - width) / 2)
+            y: AtStyle.toolBarHeight
+            z: 5
+            width: Math.min(maxAllowedWidth, stripRow.implicitWidth + 16)
+            height: 42
+
+            visible: root.hasFont
+
+            NavigationPanel {
+                id: stripNavPanel
+                name: "FontDesignStrip"
+                section: root.toolsNavSec
+                order: 1
+                enabled: strip.visible
+                accessible.name: qsTrc("appshell", "Font design tools")
             }
-        }
 
-        Row {
-            id: stripRow
+            component ShapeButton: AtToolButton {
+                property string kind: ""
 
-            anchors.horizontalCenter: parent.horizontalCenter
-            y: 5
-
-            spacing: 1
-
-            Item {
-                width: snapChip.width
+                width: 30
                 height: 32
+                radius: 12
 
-                AtChip {
-                    id: snapChip
+                navigation.panel: stripNavPanel
+                navigation.name: kind
+                navigation.accessible.name: toolTipTitle
+
+                FontPaletteIcon {
+                    anchors.centerIn: parent
+                    kind: parent.kind
+                    strokeColor: AtStyle.text
+                }
+            }
+
+            MouseArea {
+                anchors.fill: parent
+                acceptedButtons: Qt.AllButtons
+
+                onWheel: function(wheel) {
+                    if (stripFlickable.contentWidth > stripFlickable.width) {
+                        var delta = Math.abs(wheel.angleDelta.x) > Math.abs(wheel.angleDelta.y)
+                                    ? wheel.angleDelta.x
+                                    : wheel.angleDelta.y
+                        var maxScroll = Math.max(0, stripFlickable.contentWidth - stripFlickable.width)
+                        stripFlickable.contentX = Math.max(0, Math.min(maxScroll, stripFlickable.contentX - delta * 0.5))
+                    }
+                    wheel.accepted = true
+                }
+            }
+
+            Flickable {
+                id: stripFlickable
+
+                anchors.fill: parent
+                anchors.leftMargin: 8
+                anchors.rightMargin: 8
+
+                contentWidth: stripRow.implicitWidth
+                contentHeight: height
+                flickableDirection: Flickable.HorizontalFlick
+                clip: true
+                interactive: contentWidth > width
+                boundsBehavior: Flickable.StopAtBounds
+
+                Row {
+                    id: stripRow
 
                     anchors.verticalCenter: parent.verticalCenter
+                    spacing: 1
 
-                    text: qsTrc("fontdesign", "Snap")
-                    checked: Boolean(root.glyphCanvas) && root.glyphCanvas.snapEnabled
+                    Item {
+                        width: snapChip.width
+                        height: 32
 
-                    toolTipTitle: qsTrc("fontdesign", "Snap to units, staff lines and advance")
+                        AtChip {
+                            id: snapChip
 
-                    navigation.panel: stripNavPanel
-                    navigation.name: "Snap"
-                    navigation.order: 1
+                            anchors.verticalCenter: parent.verticalCenter
 
-                    onClicked: {
-                        root.glyphCanvas.snapEnabled = !root.glyphCanvas.snapEnabled
-                        root.glyphCanvas.forceActiveFocus()
+                            text: qsTrc("fontdesign", "Snap")
+                            checked: Boolean(root.glyphCanvas) && root.glyphCanvas.snapEnabled
+
+                            toolTipTitle: qsTrc("fontdesign", "Snap to units, staff lines and advance")
+
+                            navigation.panel: stripNavPanel
+                            navigation.name: "Snap"
+                            navigation.order: 1
+
+                            onClicked: {
+                                root.glyphCanvas.snapEnabled = !root.glyphCanvas.snapEnabled
+                                root.glyphCanvas.forceActiveFocus()
+                            }
+                        }
+                    }
+
+                    AtDivider {
+                        anchors.verticalCenter: parent.verticalCenter
+                        lineHeight: 20
+                        sideMargin: 7
+                    }
+
+                    ShapeButton {
+                        kind: "union"
+                        toolTipTitle: qsTrc("fontdesign", "Union — merge selected contours, or all when nothing is selected")
+                        navigation.order: 2
+
+                        onClicked: {
+                            root.glyphCanvas.booleanUnion()
+                            root.glyphCanvas.forceActiveFocus()
+                        }
+                    }
+
+                    ShapeButton {
+                        kind: "subtract"
+                        toolTipTitle: qsTrc("fontdesign", "Subtract — cut the selected contours out of the rest")
+                        navigation.order: 3
+
+                        onClicked: {
+                            root.glyphCanvas.booleanSubtract()
+                            root.glyphCanvas.forceActiveFocus()
+                        }
+                    }
+
+                    ShapeButton {
+                        kind: "intersect"
+                        toolTipTitle: qsTrc("fontdesign", "Intersect — keep the overlap of the selected contours and the rest")
+                        navigation.order: 4
+
+                        onClicked: {
+                            root.glyphCanvas.booleanIntersect()
+                            root.glyphCanvas.forceActiveFocus()
+                        }
+                    }
+
+                    AtDivider {
+                        anchors.verticalCenter: parent.verticalCenter
+                        lineHeight: 20
+                        sideMargin: 7
+                    }
+
+                    ShapeButton {
+                        kind: "fliph"
+                        toolTipTitle: qsTrc("fontdesign", "Flip horizontally")
+                        navigation.order: 5
+
+                        onClicked: {
+                            root.glyphCanvas.flipHorizontally()
+                            root.glyphCanvas.forceActiveFocus()
+                        }
+                    }
+
+                    ShapeButton {
+                        kind: "flipv"
+                        toolTipTitle: qsTrc("fontdesign", "Flip vertically")
+                        navigation.order: 6
+
+                        onClicked: {
+                            root.glyphCanvas.flipVertically()
+                            root.glyphCanvas.forceActiveFocus()
+                        }
+                    }
+
+                    ShapeButton {
+                        kind: "direction"
+                        toolTipTitle: qsTrc("fontdesign", "Correct path directions — make nested contours punch holes")
+                        navigation.order: 7
+
+                        onClicked: {
+                            root.glyphCanvas.correctPathDirections()
+                            root.glyphCanvas.forceActiveFocus()
+                        }
+                    }
+
+                    AtDivider {
+                        anchors.verticalCenter: parent.verticalCenter
+                        lineHeight: 20
+                        sideMargin: 7
+                    }
+
+                    AtToolButton {
+                        width: 30
+                        height: 32
+                        radius: 12
+
+                        icon: IconCode.IMAGE_MOUNTAINS
+                        iconFont: ui.theme.toolbarIconsFont
+                        contentColor: AtStyle.text
+
+                        checked: Boolean(root.glyphCanvas) && root.glyphCanvas.hasReferenceImage
+                        checkedStyle: "accent"
+
+                        toolTipTitle: qsTrc("fontdesign", "Import reference image (Alt+drag to move, Alt+wheel to scale)")
+
+                        navigation.panel: stripNavPanel
+                        navigation.name: "ImportReferenceImage"
+                        navigation.order: 8
+
+                        onClicked: {
+                            root.glyphCanvas.importReferenceImage()
+                        }
+                    }
+
+                    AtToolButton {
+                        width: 30
+                        height: 32
+                        radius: 12
+
+                        icon: IconCode.FIT_SELECTION
+                        iconFont: ui.theme.toolbarIconsFont
+                        contentColor: AtStyle.text
+
+                        toolTipTitle: qsTrc("fontdesign", "Fit glyph to view")
+
+                        navigation.panel: stripNavPanel
+                        navigation.name: "FitGlyph"
+                        navigation.order: 9
+
+                        onClicked: {
+                            root.glyphCanvas.resetView()
+                        }
+                    }
+
+                    AtToolButton {
+                        width: 30
+                        height: 32
+                        radius: 12
+
+                        shape: "plus"
+                        contentColor: AtStyle.text
+
+                        toolTipTitle: qsTrc("fontdesign", "Add glyph from another font…")
+
+                        navigation.panel: stripNavPanel
+                        navigation.name: "AddGlyph"
+                        navigation.order: 10
+
+                        onClicked: {
+                            root.fontModel.openAddGlyphDialog()
+                        }
                     }
                 }
             }
+        }
 
-            AtDivider {
-                y: 5
-                lineHeight: 22
-                sideMargin: 8
-            }
+        // ----- left floating glass glyphs pane -----
 
-            ShapeButton {
-                kind: "union"
-                toolTipTitle: qsTrc("fontdesign", "Union — merge selected contours, or all when nothing is selected")
-                navigation.order: 2
+        AtGlassSurface {
+            id: leftPane
 
-                onClicked: {
-                    root.glyphCanvas.booleanUnion()
-                    root.glyphCanvas.forceActiveFocus()
+            tier: "pane"
+            backdrop: root.glassBackdrop
+            radius: AtStyle.paneRadius
+
+            property real slideOffset: root.leftPaneOpen ? 0 : (AtStyle.reduceMotion ? 0 : -14)
+
+            Behavior on slideOffset {
+                enabled: !AtStyle.reduceMotion
+                NumberAnimation {
+                    duration: AtStyle.motionPane
+                    easing.type: Easing.OutQuart
                 }
             }
 
-            ShapeButton {
-                kind: "subtract"
-                toolTipTitle: qsTrc("fontdesign", "Subtract — cut the selected contours out of the rest")
-                navigation.order: 3
+            x: AtStyle.windowMargin + slideOffset
+            y: AtStyle.toolBarHeight
+            width: leftResizer.paneWidth
+            height: Math.max(0, parent.height - AtStyle.toolBarHeight - AtStyle.windowMargin)
 
-                onClicked: {
-                    root.glyphCanvas.booleanSubtract()
-                    root.glyphCanvas.forceActiveFocus()
+            opacity: root.leftPaneOpen ? 1.0 : 0.0
+            visible: opacity > 0.001
+            enabled: root.leftPaneOpen
+
+            Behavior on opacity {
+                enabled: !AtStyle.reduceMotion
+                NumberAnimation {
+                    duration: AtStyle.motionPane
+                    easing.type: Easing.OutQuart
                 }
             }
 
-            ShapeButton {
-                kind: "intersect"
-                toolTipTitle: qsTrc("fontdesign", "Intersect — keep the overlap of the selected contours and the rest")
-                navigation.order: 4
-
-                onClicked: {
-                    root.glyphCanvas.booleanIntersect()
-                    root.glyphCanvas.forceActiveFocus()
-                }
+            MouseArea {
+                anchors.fill: parent
+                acceptedButtons: Qt.AllButtons
+                onWheel: function(wheel) { wheel.accepted = true }
             }
 
-            AtDivider {
-                y: 5
-                lineHeight: 22
-                sideMargin: 8
+            AtPaneHeader {
+                id: glyphsHeader
+
+                width: parent.width
+
+                title: qsTrc("appshell", "Glyphs")
+                leftPadding: 14
+                separatorVisible: true
             }
 
-            ShapeButton {
-                kind: "fliph"
-                toolTipTitle: qsTrc("fontdesign", "Flip horizontally")
-                navigation.order: 5
-
-                onClicked: {
-                    root.glyphCanvas.flipHorizontally()
-                    root.glyphCanvas.forceActiveFocus()
-                }
-            }
-
-            ShapeButton {
-                kind: "flipv"
-                toolTipTitle: qsTrc("fontdesign", "Flip vertically")
-                navigation.order: 6
-
-                onClicked: {
-                    root.glyphCanvas.flipVertically()
-                    root.glyphCanvas.forceActiveFocus()
-                }
-            }
-
-            ShapeButton {
-                kind: "direction"
-                toolTipTitle: qsTrc("fontdesign", "Correct path directions — make nested contours punch holes")
-                navigation.order: 7
-
-                onClicked: {
-                    root.glyphCanvas.correctPathDirections()
-                    root.glyphCanvas.forceActiveFocus()
-                }
-            }
-
-            AtDivider {
-                y: 5
-                lineHeight: 22
-                sideMargin: 8
-            }
-
-            AtToolButton {
-                width: 30
-                height: 32
-
-                icon: IconCode.IMAGE_MOUNTAINS
-                iconFont: ui.theme.toolbarIconsFont
-                contentColor: AtStyle.text
-
-                checked: Boolean(root.glyphCanvas) && root.glyphCanvas.hasReferenceImage
-                checkedStyle: "accent"
-
-                toolTipTitle: qsTrc("fontdesign", "Import reference image (Alt+drag to move, Alt+wheel to scale)")
-
-                navigation.panel: stripNavPanel
-                navigation.name: "ImportReferenceImage"
-                navigation.order: 8
-
-                onClicked: {
-                    root.glyphCanvas.importReferenceImage()
-                }
-            }
-
-            AtToolButton {
-                width: 30
-                height: 32
-
-                icon: IconCode.FIT_SELECTION
-                iconFont: ui.theme.toolbarIconsFont
-                contentColor: AtStyle.text
-
-                toolTipTitle: qsTrc("fontdesign", "Fit glyph to view")
-
-                navigation.panel: stripNavPanel
-                navigation.name: "FitGlyph"
-                navigation.order: 9
-
-                onClicked: {
-                    root.glyphCanvas.resetView()
-                }
-            }
-
-            AtToolButton {
-                width: 30
-                height: 32
-
-                shape: "plus"
-                contentColor: AtStyle.text
-
-                toolTipTitle: qsTrc("fontdesign", "Add glyph from another font…")
-
-                navigation.panel: stripNavPanel
-                navigation.name: "AddGlyph"
-                navigation.order: 10
-
-                onClicked: {
-                    root.fontModel.openAddGlyphDialog()
-                }
+            GlyphBrowserPanel {
+                anchors.top: glyphsHeader.bottom
+                anchors.bottom: parent.bottom
+                width: parent.width
             }
         }
 
-        Rectangle {
+        // ----- right floating glass properties pane -----
+
+        AtGlassSurface {
+            id: rightPane
+
+            tier: "pane"
+            backdrop: root.glassBackdrop
+            radius: AtStyle.paneRadius
+
+            property real slideOffset: root.rightPaneOpen ? 0 : (AtStyle.reduceMotion ? 0 : 14)
+
+            Behavior on slideOffset {
+                enabled: !AtStyle.reduceMotion
+                NumberAnimation {
+                    duration: AtStyle.motionPane
+                    easing.type: Easing.OutQuart
+                }
+            }
+
+            x: parent.width - width - AtStyle.windowMargin + slideOffset
+            y: AtStyle.toolBarHeight
+            width: rightResizer.paneWidth
+            height: Math.max(0, parent.height - AtStyle.toolBarHeight - AtStyle.windowMargin)
+
+            opacity: root.rightPaneOpen ? 1.0 : 0.0
+            visible: opacity > 0.001
+            enabled: root.rightPaneOpen
+
+            Behavior on opacity {
+                enabled: !AtStyle.reduceMotion
+                NumberAnimation {
+                    duration: AtStyle.motionPane
+                    easing.type: Easing.OutQuart
+                }
+            }
+
+            MouseArea {
+                anchors.fill: parent
+                acceptedButtons: Qt.AllButtons
+                onWheel: function(wheel) { wheel.accepted = true }
+            }
+
+            AtPaneHeader {
+                id: propertiesHeader
+
+                width: parent.width
+
+                title: qsTrc("appshell", "Properties")
+                separatorVisible: false
+                scrolled: inspectorPanel.isScrolled
+            }
+
+            FontDesignInspectorPanel {
+                id: inspectorPanel
+
+                anchors.top: propertiesHeader.bottom
+                anchors.bottom: parent.bottom
+                width: parent.width
+            }
+        }
+
+        // ----- bottom floating zoom pill -----
+
+        AtGlassSurface {
+            id: footer
+
+            tier: "pill"
+            backdrop: root.glassBackdrop
+
+            x: Math.round(root.centerLeft + root.centerWidth - width)
             anchors.bottom: parent.bottom
-            width: parent.width
-            height: 1
-            color: AtStyle.stroke
-        }
-    }
+            anchors.bottomMargin: AtStyle.windowMargin
+            width: zoomRow.implicitWidth + 6
+            height: AtStyle.statusBarHeight
 
-    // ---------- the footer: the zoom of the glyph ----------
+            visible: root.hasFont
 
-    Rectangle {
-        id: footer
-
-        anchors.bottom: parent.bottom
-        width: parent.width
-        height: visible ? AtStyle.statusBarHeight : 0
-
-        visible: root.hasFont
-        color: AtStyle.island
-
-        Rectangle {
-            width: parent.width
-            height: 1
-            color: AtStyle.stroke
-        }
-
-        Row {
-            anchors.right: parent.right
-            anchors.rightMargin: 8
-            anchors.verticalCenter: parent.verticalCenter
-
-            spacing: 2
-
-            AtToolButton {
-                anchors.verticalCenter: parent.verticalCenter
-                width: 22
-                height: 22
-                radius: 6
-
-                shape: "minus"
-                toolTipTitle: qsTrc("notation", "Zoom out")
-
-                onClicked: {
-                    root.glyphCanvas.zoomOut()
-                }
+            MouseArea {
+                anchors.fill: parent
+                acceptedButtons: Qt.AllButtons
+                onWheel: function(wheel) { wheel.accepted = true }
             }
 
-            AtToolButton {
-                anchors.verticalCenter: parent.verticalCenter
-                height: 22
-                radius: 6
+            Row {
+                id: zoomRow
 
-                //: A button which fits the glyph to the view
-                text: qsTrc("appshell", "Fit")
-                textFont: AtStyle.font(11.5)
+                anchors.centerIn: parent
+                spacing: 2
 
-                toolTipTitle: qsTrc("fontdesign", "Fit glyph to view")
+                AtToolButton {
+                    anchors.verticalCenter: parent.verticalCenter
+                    width: 24
+                    height: 24
+                    pill: true
 
-                onClicked: {
-                    root.glyphCanvas.resetView()
+                    shape: "minus"
+                    toolTipTitle: qsTrc("notation", "Zoom out")
+
+                    onClicked: {
+                        root.glyphCanvas.zoomOut()
+                    }
                 }
-            }
 
-            AtToolButton {
-                anchors.verticalCenter: parent.verticalCenter
-                width: 22
-                height: 22
-                radius: 6
+                AtToolButton {
+                    anchors.verticalCenter: parent.verticalCenter
+                    height: 24
+                    pill: true
 
-                shape: "plus"
-                toolTipTitle: qsTrc("notation", "Zoom in")
+                    //: A button which fits the glyph to the view
+                    text: qsTrc("appshell", "Fit")
+                    textFont: AtStyle.font(11.5, Font.Medium)
+                    contentColor: AtStyle.text
 
-                onClicked: {
-                    root.glyphCanvas.zoomIn()
+                    toolTipTitle: qsTrc("fontdesign", "Fit glyph to view")
+
+                    onClicked: {
+                        root.glyphCanvas.resetView()
+                    }
+                }
+
+                AtToolButton {
+                    anchors.verticalCenter: parent.verticalCenter
+                    width: 24
+                    height: 24
+                    pill: true
+
+                    shape: "plus"
+                    toolTipTitle: qsTrc("notation", "Zoom in")
+
+                    onClicked: {
+                        root.glyphCanvas.zoomIn()
+                    }
                 }
             }
         }
-    }
 
-    // ---------- left: the glyphs ----------
+        // ----- pane edge resizers -----
 
-    Item {
-        id: leftPane
+        AtelierPaneResizer {
+            id: leftResizer
 
-        anchors.left: parent.left
-        anchors.top: strip.bottom
-        anchors.bottom: footer.top
+            z: 20
+            shell: root.shell
+            pane: leftPane
+            edge: Qt.RightEdge
 
-        width: visible ? leftResizer.paneWidth : 0
-        visible: root.hasFont && root.isOpen(root.leftPaneName)
+            pageUri: root.pageUri
+            name: "leftPane"
 
-        AtPaneHeader {
-            id: glyphsHeader
-
-            width: parent.width - 1
-
-            title: qsTrc("appshell", "Glyphs")
-            leftPadding: 14
+            defaultWidth: AtStyle.libraryWidth
+            minimumWidth: 220
+            maximumWidth: Math.max(minimumWidth, Math.min(480, Math.floor((root.width - 420) / 2)))
         }
 
-        GlyphBrowserPanel {
-            anchors.top: glyphsHeader.bottom
-            anchors.bottom: parent.bottom
-            width: parent.width - 1
+        AtelierPaneResizer {
+            id: rightResizer
 
-            color: AtStyle.island
+            z: 20
+            shell: root.shell
+            pane: rightPane
+            edge: Qt.LeftEdge
+
+            pageUri: root.pageUri
+            name: "rightPane"
+
+            defaultWidth: 320
+            minimumWidth: 280
+            maximumWidth: Math.max(minimumWidth, Math.min(480, Math.floor((root.width - 420) / 2)))
         }
-
-        Rectangle {
-            anchors.right: parent.right
-            width: 1
-            height: parent.height
-            color: AtStyle.stroke
-        }
-    }
-
-    // ---------- right: the properties ----------
-
-    Item {
-        id: rightPane
-
-        anchors.right: parent.right
-        anchors.top: strip.bottom
-        anchors.bottom: footer.top
-
-        width: visible ? rightResizer.paneWidth : 0
-        visible: root.hasFont && root.isOpen(root.rightPaneName)
-
-        Rectangle {
-            width: 1
-            height: parent.height
-            color: AtStyle.stroke
-        }
-
-        AtPaneHeader {
-            id: propertiesHeader
-
-            x: 1
-            width: parent.width - 1
-
-            title: qsTrc("appshell", "Properties")
-            separatorVisible: true
-        }
-
-        FontDesignInspectorPanel {
-            anchors.top: propertiesHeader.bottom
-            anchors.bottom: parent.bottom
-            x: 1
-            width: parent.width - 1
-        }
-    }
-
-    // ---------- middle: the glyph ----------
-
-    FontDesignCentral {
-        id: central
-
-        anchors.left: leftPane.right
-        anchors.right: rightPane.left
-        anchors.top: strip.bottom
-        anchors.bottom: footer.top
-
-        chromeVisible: false
-    }
-
-    // ---------- the edges of the panes: dragged, they change the widths of the panes ----------
-
-    AtelierPaneResizer {
-        id: leftResizer
-
-        shell: root.shell
-        pane: leftPane
-        edge: Qt.RightEdge
-
-        pageUri: root.pageUri
-        name: "leftPane"
-
-        defaultWidth: AtStyle.libraryWidth
-        minimumWidth: 220
-        maximumWidth: Math.max(minimumWidth, Math.min(520, (root.width - 320) / 2))
-    }
-
-    AtelierPaneResizer {
-        id: rightResizer
-
-        shell: root.shell
-        pane: rightPane
-        edge: Qt.LeftEdge
-
-        pageUri: root.pageUri
-        name: "rightPane"
-
-        defaultWidth: 320
-        minimumWidth: 280
-        maximumWidth: Math.max(minimumWidth, Math.min(520, (root.width - 320) / 2))
     }
 }

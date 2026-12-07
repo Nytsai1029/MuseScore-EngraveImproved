@@ -46,7 +46,15 @@ ListItemBlank {
 
     height: 34
 
-    normalColor: (index % 2 == 0) ? ui.theme.backgroundSecondaryColor : ui.theme.backgroundPrimaryColor
+    normalColor: {
+        if (ui.theme.skin === "atelier") {
+            if (index % 2 === 0) {
+                return ui.theme.isDark ? Qt.rgba(1, 1, 1, 0.03) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.025)
+            }
+            return "transparent"
+        }
+        return (index % 2 == 0) ? ui.theme.backgroundSecondaryColor : ui.theme.backgroundPrimaryColor
+    }
 
     navigation.accessible.name: titleLabel.text + ": " + (Boolean(loader.item) ? loader.item.accessibleName : "")
 

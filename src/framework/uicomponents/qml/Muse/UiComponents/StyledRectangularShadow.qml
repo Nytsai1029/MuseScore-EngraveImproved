@@ -22,9 +22,32 @@
 import QtQuick
 import QtQuick.Effects
 
-RectangularShadow {
-    offset.x: 0
-    offset.y: 2
-    color: Qt.rgba(0.0, 0.0, 0.0, 0.25)
-    blur: 10
+import Muse.Ui 1.0
+
+Item {
+    id: root
+
+    property real blur: 10
+    property vector2d offset: Qt.vector2d(0, 2)
+    property color color: Qt.rgba(0.0, 0.0, 0.0, 0.25)
+    property real radius: 0
+    property real spread: 0
+    property bool cached: false
+
+    Loader {
+        anchors.fill: parent
+        active: (typeof ui === "undefined" || ui.isEffectsAllowed)
+                && root.visible
+                && GraphicsInfo.api !== GraphicsInfo.Software
+
+        sourceComponent: RectangularShadow {
+            anchors.fill: parent
+            blur: root.blur
+            offset: root.offset
+            color: root.color
+            radius: root.radius
+            spread: root.spread
+            cached: root.cached
+        }
+    }
 }

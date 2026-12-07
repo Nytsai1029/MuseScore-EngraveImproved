@@ -24,31 +24,81 @@ import QtQuick 2.15
 import Muse.Ui 1.0
 import Muse.UiComponents 1.0
 
-//! NOTE: a command in a list of a pane: its name on the left, its key on the right
+//! NOTE: a command in a list of a pane: optional leading icon, name on the left, key hint on the right
 FlatButton {
     id: root
 
     //! NOTE: e.g. "⌘R"
     property string keyHint: ""
 
-    height: Math.max(28, label.implicitHeight + 6)
+    //! NOTE: optional AtIcon name shown before the label
+    property string iconName: ""
+    property color iconColor: root.checked ? AtStyle.ink : AtStyle.text2
+    property bool checked: false
+
+    height: Math.max(30, label.implicitHeight + 8)
 
     transparent: true
     isClickOnKeyNavTriggered: true
 
     backgroundItem: Rectangle {
-        radius: 7
+        radius: AtStyle.controlRadius
+
+        scale: root.mouseArea.pressed && root.enabled && !AtStyle.reduceMotion ? 0.98 : 1.0
+
+        Behavior on scale {
+            enabled: !AtStyle.reduceMotion
+            NumberAnimation {
+                duration: AtStyle.motionFast
+                easing.type: Easing.OutCubic
+            }
+        }
 
         color: {
-            if (root.mouseArea.pressed) {
-                return AtStyle.pressed
+            if (root.checked) {
+                return AtStyle.soft
             }
 
-            return root.mouseArea.containsMouse ? AtStyle.hover : "transparent"
+            if (root.mouseArea.pressed) {
+                return AtStyle.controlPressed
+            }
+
+            return root.mouseArea.containsMouse ? AtStyle.controlHover : "transparent"
+        }
+
+        Behavior on color {
+            enabled: !AtStyle.reduceMotion
+            ColorAnimation {
+                duration: AtStyle.motionFast
+                easing.type: Easing.OutCubic
+            }
+        }
+
+        Rectangle {
+            anchors.top: parent.top
+            anchors.topMargin: 1
+            anchors.left: parent.left
+            anchors.right: parent.right
+            anchors.leftMargin: 6
+            anchors.rightMargin: 6
+
+            height: 1
+            visible: !AtStyle.highContrastEffective
+            color: AtStyle.specularTop
+            opacity: root.mouseArea.containsMouse && root.enabled && !root.mouseArea.pressed
+                     ? (AtStyle.dark ? 0.42 : 0.65)
+                     : 0.0
+
+            Behavior on opacity {
+                enabled: !AtStyle.reduceMotion
+                NumberAnimation { duration: AtStyle.motionFast }
+            }
         }
 
         NavigationFocusBorder {
             navigationCtrl: root.navigation
+            border.color: AtStyle.focusRing
+            border.width: AtStyle.highContrastEffective ? 2.5 : 2
         }
     }
 
@@ -57,34 +107,74 @@ FlatButton {
         implicitHeight: 0
     }
 
-    StyledTextLabel {
-        id: label
+    Item {
+        anchors.fill: parent
 
-        anchors.left: parent.left
-        anchors.leftMargin: 8
-        anchors.right: hintLabel.visible ? hintLabel.left : parent.right
-        anchors.rightMargin: 8
-        anchors.verticalCenter: parent.verticalCenter
+        scale: root.mouseArea.pressed && root.enabled && !AtStyle.reduceMotion ? 0.98 : 1.0
 
-        horizontalAlignment: Text.AlignLeft
-        wrapMode: Text.WordWrap
-        maximumLineCount: 2
+        Behavior on scale {
+            enabled: !AtStyle.reduceMotion
+            NumberAnimation {
+                duration: AtStyle.motionFast
+                easing.type: Easing.OutCubic
+            }
+        }
 
-        text: root.text
-        font: AtStyle.font(12.5)
-    }
+        AtIcon {
+            id: rowIcon
 
-    StyledTextLabel {
-        id: hintLabel
+            anchors.left: parent.left
+            anchors.leftMargin: 8
+            anchors.verticalCenter: parent.verticalCenter
 
-        anchors.right: parent.right
-        anchors.rightMargin: 8
-        anchors.verticalCenter: parent.verticalCenter
+            width: 15
+            height: 15
 
-        visible: Boolean(root.keyHint)
+            name: root.iconName
+            color: root.iconColor
+            visible: !isEmpty
 
-        text: root.keyHint
-        font: AtStyle.font(11)
-        color: AtStyle.text3
+            Behavior on color {
+                enabled: !AtStyle.reduceMotion
+                ColorAnimation { duration: AtStyle.motionFast }
+            }
+        }
+
+        StyledTextLabel {
+            id: label
+
+            anchors.left: rowIcon.visible ? rowIcon.right : parent.left
+            anchors.leftMargin: 8
+            anchors.right: hintLabel.visible ? hintLabel.left : parent.right
+            anchors.rightMargin: 8
+            anchors.verticalCenter: parent.verticalCenter
+
+            horizontalAlignment: Text.AlignLeft
+            wrapMode: Text.WordWrap
+            maximumLineCount: 2
+
+            text: root.text
+            font: AtStyle.font(12.5, root.checked ? Font.DemiBold : Font.Normal)
+            color: root.checked ? AtStyle.ink : AtStyle.text
+
+            Behavior on color {
+                enabled: !AtStyle.reduceMotion
+                ColorAnimation { duration: AtStyle.motionFast }
+            }
+        }
+
+        StyledTextLabel {
+            id: hintLabel
+
+            anchors.right: parent.right
+            anchors.rightMargin: 8
+            anchors.verticalCenter: parent.verticalCenter
+
+            visible: Boolean(root.keyHint)
+
+            text: root.keyHint
+            font: AtStyle.font(11, Font.Medium)
+            color: AtStyle.text3
+        }
     }
 }

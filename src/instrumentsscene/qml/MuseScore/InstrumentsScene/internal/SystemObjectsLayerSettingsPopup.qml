@@ -24,11 +24,13 @@ import QtQuick 2.15
 import Muse.Ui 1.0
 import Muse.UiComponents 1.0
 import MuseScore.InstrumentsScene 1.0
+import MuseScore.Atelier 1.0
 
 StyledPopupView {
     id: root
 
     property bool needActiveFirstItem: false
+    readonly property bool atelierStyle: ui.theme.skin === "atelier"
 
     contentHeight: contentColumn.childrenRect.height
 
@@ -55,7 +57,8 @@ StyledPopupView {
 
         StyledTextLabel {
             text: qsTrc("layoutpanel", "Display at this position on the score")
-            font: ui.theme.bodyBoldFont
+            font: root.atelierStyle ? AtStyle.font(12, Font.DemiBold) : ui.theme.bodyBoldFont
+            color: root.atelierStyle ? AtStyle.text2 : ui.theme.fontPrimaryColor
         }
 
         StyledListView {

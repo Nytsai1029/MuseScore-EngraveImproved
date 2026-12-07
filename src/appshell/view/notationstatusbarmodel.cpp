@@ -20,6 +20,8 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+#include <QMetaMethod>
+
 #include "notationstatusbarmodel.h"
 
 #include "types/translatablestring.h"
@@ -263,11 +265,11 @@ void NotationStatusBarModel::onCurrentNotationChanged()
     });
 
     notation()->viewState()->zoomPercentage().ch.onReceive(this, [this](int) {
-        initAvailableZoomList();
+        onZoomChanged();
     });
 
     notation()->viewState()->zoomType().ch.onReceive(this, [this](ZoomType) {
-        initAvailableZoomList();
+        onZoomChanged();
     });
 
     listenChangesInAccessibility();
@@ -302,24 +304,62 @@ void NotationStatusBarModel::initAvailableZoomList()
 
     qDeleteAll(m_availableZoomList);
     m_availableZoomList.clear();
+    m_customZoomItem = nullptr;
+    m_zoomListDirty = true;
 
-    DEFER {
-        emit availableZoomListChanged();
-        emit currentZoomPercentageChanged();
-    };
+    if (notation() && isSignalConnected(QMetaMethod::fromSignal(&NotationStatusBarModel::availableZoomListChanged))) {
+        ensureAvailableZoomListUpToDate();
+    }
+
+    emit availableZoomListChanged();
+    emit currentZoomPercentageChanged();
+}
+
+void NotationStatusBarModel::onZoomChanged()
+{
+    m_zoomListDirty = true;
+    emit currentZoomPercentageChanged();
+
+    if (isSignalConnected(QMetaMethod::fromSignal(&NotationStatusBarModel::availableZoomListChanged))) {
+        bool structureChanged = false;
+        ensureAvailableZoomListUpToDate(&structureChanged);
+        if (structureChanged) {
+            emit availableZoomListChanged();
+        }
+    }
+}
+
+void NotationStatusBarModel::ensureAvailableZoomListUpToDate(bool* listStructureChanged)
+{
+    if (listStructureChanged) {
+        *listStructureChanged = false;
+    }
+
+    if (!m_zoomListDirty) {
+        return;
+    }
+    m_zoomListDirty = false;
 
     if (!notation()) {
+        if (!m_availableZoomList.isEmpty()) {
+            qDeleteAll(m_availableZoomList);
+            m_availableZoomList.clear();
+            m_customZoomItem = nullptr;
+            if (listStructureChanged) {
+                *listStructureChanged = true;
+            }
+        }
         return;
     }
 
-    int currZoomPercentage = currentZoomPercentage();
-    ZoomType currZoomType = currentZoomType();
+    const int currZoomPercentage = currentZoomPercentage();
+    const ZoomType currZoomType = currentZoomType();
 
     auto zoomPercentageTitle = [](int percentage) {
         return muse::TranslatableString::untranslatable("%1%").arg(percentage);
     };
 
-    auto buildZoomItem = [=](ZoomType type, const muse::TranslatableString& title = {}, int value = 0) {
+    auto buildZoomItem = [this](ZoomType type, const muse::TranslatableString& title = {}, int value = 0) {
         MenuItem* menuItem = new MenuItem(this);
         menuItem->setId(QString::number(static_cast<int>(type)) + QString::number(value));
 
@@ -332,35 +372,70 @@ void NotationStatusBarModel::initAvailableZoomList()
         menuItem->setState(state);
 
         menuItem->setSelectable(true);
-        if (currZoomType == type) {
-            menuItem->setSelected(type == ZoomType::Percentage ? value == currZoomPercentage : true);
-        }
-
         menuItem->setArgs(ActionData::make_arg2<ZoomType, int>(type, value));
-
         return menuItem;
     };
 
-    QList<int> possibleZoomList = possibleZoomPercentageList();
+    const QList<int> possibleZoomList = possibleZoomPercentageList();
+    const int baseCount = possibleZoomList.size() + 3;
 
-    for (int zoom : possibleZoomList) {
-        m_availableZoomList << buildZoomItem(ZoomType::Percentage, zoomPercentageTitle(zoom), zoom);
+    // Build preset items once; subsequent zoom ticks update selection & custom item in-place.
+    if (m_availableZoomList.size() < baseCount) {
+        qDeleteAll(m_availableZoomList);
+        m_availableZoomList.clear();
+        m_customZoomItem = nullptr;
+
+        for (int zoom : possibleZoomList) {
+            m_availableZoomList << buildZoomItem(ZoomType::Percentage, zoomPercentageTitle(zoom), zoom);
+        }
+        m_availableZoomList << buildZoomItem(ZoomType::PageWidth);
+        m_availableZoomList << buildZoomItem(ZoomType::WholePage);
+        m_availableZoomList << buildZoomItem(ZoomType::TwoPages);
+
+        if (listStructureChanged) {
+            *listStructureChanged = true;
+        }
     }
 
-    m_availableZoomList << buildZoomItem(ZoomType::PageWidth);
-    m_availableZoomList << buildZoomItem(ZoomType::WholePage);
-    m_availableZoomList << buildZoomItem(ZoomType::TwoPages);
+    for (int i = 0; i < baseCount; ++i) {
+        MenuItem* item = m_availableZoomList[i];
+        const ZoomType type = item->args().arg<ZoomType>(0);
+        const int value = item->args().arg<int>(1);
+        const bool selected = (currZoomType == type) && (type != ZoomType::Percentage || value == currZoomPercentage);
+        item->setSelected(selected);
+    }
 
-    bool isCustomZoom = currZoomType == ZoomType::Percentage && !possibleZoomList.contains(currZoomPercentage);
+    const bool isCustomZoom = currZoomType == ZoomType::Percentage && !possibleZoomList.contains(currZoomPercentage);
     if (isCustomZoom) {
-        MenuItem* customZoom = buildZoomItem(ZoomType::Percentage, zoomPercentageTitle(currZoomPercentage), currZoomPercentage);
-        customZoom->setSelected(true);
-        m_availableZoomList << customZoom;
+        if (!m_customZoomItem) {
+            m_customZoomItem = buildZoomItem(ZoomType::Percentage, zoomPercentageTitle(currZoomPercentage), currZoomPercentage);
+            m_customZoomItem->setSelected(true);
+            m_availableZoomList << m_customZoomItem;
+            if (listStructureChanged) {
+                *listStructureChanged = true;
+            }
+        } else {
+            m_customZoomItem->setId(QString::number(static_cast<int>(ZoomType::Percentage)) + QString::number(currZoomPercentage));
+            UiAction action = m_customZoomItem->action();
+            action.title = zoomPercentageTitle(currZoomPercentage);
+            m_customZoomItem->setAction(action);
+            m_customZoomItem->setArgs(ActionData::make_arg2<ZoomType, int>(ZoomType::Percentage, currZoomPercentage));
+            m_customZoomItem->setSelected(true);
+        }
+    } else if (m_customZoomItem) {
+        m_availableZoomList.removeOne(m_customZoomItem);
+        delete m_customZoomItem;
+        m_customZoomItem = nullptr;
+        if (listStructureChanged) {
+            *listStructureChanged = true;
+        }
     }
 }
 
 void NotationStatusBarModel::setCurrentZoom(const QString& zoomId)
 {
+    ensureAvailableZoomListUpToDate();
+
     int zoomIndex = -1;
     for (int i = 0; i < m_availableZoomList.size(); ++i) {
         const MenuItem* zoomItem = m_availableZoomList[i];
@@ -452,6 +527,7 @@ QVariantList NotationStatusBarModel::availableViewModeList_property()
 
 QVariantList NotationStatusBarModel::availableZoomList_property()
 {
+    ensureAvailableZoomListUpToDate();
     return menuItemListToVariantList(m_availableZoomList);
 }
 

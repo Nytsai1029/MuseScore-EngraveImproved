@@ -27,7 +27,7 @@ import MuseScore.Inspector 1.0
 
 import "../../../common"
 
-Item {
+InspectorAdaptiveRow {
     id: root
 
     property PropertyItem leftGap: null
@@ -37,14 +37,10 @@ Item {
     property int navigationRowStart: 1
     property int navigationRowEnd: rightGap.navigationRowEnd
 
-    height: childrenRect.height
-    width: parent.width
+    collapseThreshold: 224
 
-    SpinBoxPropertyView {
+    first: SpinBoxPropertyView {
         id: leftGap
-        anchors.left: parent.left
-        anchors.right: parent.horizontalCenter
-        anchors.rightMargin: 4
 
         titleText: qsTrc("inspector", "Left gap")
         propertyItem: root.leftGap
@@ -55,11 +51,8 @@ Item {
         navigationRowStart: root.navigationRowStart + 1
     }
 
-    SpinBoxPropertyView {
+    second: SpinBoxPropertyView {
         id: rightGap
-        anchors.left: parent.horizontalCenter
-        anchors.leftMargin: 4
-        anchors.right: parent.right
 
         titleText: qsTrc("inspector", "Right gap")
         propertyItem: root.rightGap

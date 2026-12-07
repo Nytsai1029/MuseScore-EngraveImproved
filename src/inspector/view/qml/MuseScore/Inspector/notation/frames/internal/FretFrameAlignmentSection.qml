@@ -49,6 +49,7 @@ InspectorPropertyView {
         property int navigationRowStart: root.navigationRowStart + 1
         property int navigationRowEnd: navigationRowStart + count
 
+        width: parent.width
         height: ui.theme.controlHeight
 
         model: [
@@ -82,7 +83,6 @@ InspectorPropertyView {
             toolTipTitle: modelData.title
             toolTipDescription: modelData.description
 
-            width: 30
             transparent: true
 
             iconCode: modelData.iconRole

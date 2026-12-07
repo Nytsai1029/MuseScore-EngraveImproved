@@ -37,6 +37,11 @@
         <file>qml/Preferences/PreferencesDialog.qml</file>
         <file>qml/Preferences/internal/PreferencesButtonsPanel.qml</file>
         <file>qml/Preferences/internal/PreferencesMenu.qml</file>
+        <file>qml/Preferences/internal/PreferencesSearchIndex.js</file>
+        <file>qml/Preferences/internal/PreferencesSearchResults.qml</file>
+        <file>qml/Preferences/internal/PrefRow.qml</file>
+        <file>qml/Preferences/internal/PrefSwitchRow.qml</file>
+        <file>qml/Preferences/internal/ScoreCanvasPreview.qml</file>
         <file>qml/Preferences/internal/SkinSection.qml</file>
         <file>qml/Preferences/internal/ThemesSection.qml</file>
         <file>qml/Preferences/internal/AccentColorsSection.qml</file>

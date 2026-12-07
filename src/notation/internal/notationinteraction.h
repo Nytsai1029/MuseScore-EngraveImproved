@@ -65,6 +65,8 @@ public:
     NotationInteraction(Notation* notation, INotationUndoStackPtr undoStack);
 
     void paint(muse::draw::Painter* painter);
+    bool hasActiveVisualOverlay() const override;
+    muse::RectF activeOverlayLogicalRect() const override;
 
     // Put notes
     INotationNoteInputPtr noteInput() const override;

@@ -154,6 +154,35 @@ enum class IconSizeType {
     Toolbar
 };
 
+enum class WindowChromeMode {
+    NativeDefault,
+    UnifiedHeader,
+    UnifiedCustom,
+    ModalAlertSheet,
+    FloatingPopover,
+    WidgetDialog
+};
+
+struct WindowChromeConfig {
+    WindowChromeMode mode = WindowChromeMode::NativeDefault;
+    int titleBarHeight = 40;
+    bool resizable = false;
+    bool closable = true;
+    bool enableNativeGlass = false;
+    bool isDark = false;
+    bool isTinted = false;
+    bool reduceTransparency = false;
+    bool highContrast = false;
+    qreal cornerRadius = 14.0;
+};
+
+struct WindowChromeMetrics {
+    bool titleBarMerged = false;
+    bool nativeGlassActive = false;
+    int titleBarLeftInset = 0;
+    int titleBarRightInset = 0;
+};
+
 class ContainerType
 {
     Q_GADGET

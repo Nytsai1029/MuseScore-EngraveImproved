@@ -27,7 +27,7 @@ import MuseScore.Inspector 1.0
 
 import "../../../common"
 
-Item {
+Column {
     id: root
 
     property PropertyItem gapAbove: null
@@ -39,8 +39,8 @@ Item {
     property int navigationRowStart: 1
     property int navigationRowEnd: gapNotationBelow.navigationRowEnd
 
-    height: childrenRect.height
     width: parent.width
+    spacing: 8
 
     function focusOnFirst() {
         gapAbove.focusOnFirst()
@@ -48,91 +48,82 @@ Item {
 
     StyledTextLabel {
         id: gapToStaff
+        width: parent.width
         horizontalAlignment: Text.AlignLeft
         text: qsTrc("inspector", "Gap to staff/frames")
         font: ui.theme.bodyBoldFont
     }
 
-    SpinBoxPropertyView {
-        id: gapAbove
-        anchors.top: gapToStaff.bottom
-        anchors.topMargin: 4
-        anchors.left: parent.left
-        anchors.right: parent.horizontalCenter
-        anchors.rightMargin: 4
+    InspectorAdaptiveRow {
+        collapseThreshold: 224
 
-        titleText: qsTrc("inspector", "Above")
-        propertyItem: root.gapAbove
+        first: SpinBoxPropertyView {
+            id: gapAbove
 
-        icon: IconCode.GAP_ABOVE
-        measureUnitsSymbol: qsTrc("global", "sp")
+            titleText: qsTrc("inspector", "Above")
+            propertyItem: root.gapAbove
 
-        navigationPanel: root.navigationPanel
-        navigationRowStart: root.navigationRowStart + 1
-        accessibleName: qsTrc("inspector", "Gap to staff/frames above")
-    }
+            icon: IconCode.GAP_ABOVE
+            measureUnitsSymbol: qsTrc("global", "sp")
 
-    SpinBoxPropertyView {
-        id: gapBelow
-        anchors.top: gapAbove.top
-        anchors.left: parent.horizontalCenter
-        anchors.leftMargin: 4
-        anchors.right: parent.right
+            navigationPanel: root.navigationPanel
+            navigationRowStart: root.navigationRowStart + 1
+            accessibleName: qsTrc("inspector", "Gap to staff/frames above")
+        }
 
-        titleText: qsTrc("inspector", "Below")
-        propertyItem: root.gapBelow
+        second: SpinBoxPropertyView {
+            id: gapBelow
 
-        icon: IconCode.GAP_BELOW
-        measureUnitsSymbol: qsTrc("global", "sp")
+            titleText: qsTrc("inspector", "Below")
+            propertyItem: root.gapBelow
 
-        navigationPanel: root.navigationPanel
-        navigationRowStart: gapAbove.navigationRowEnd + 1
-        accessibleName: qsTrc("inspector", "Gap to staff/frames below")
+            icon: IconCode.GAP_BELOW
+            measureUnitsSymbol: qsTrc("global", "sp")
+
+            navigationPanel: root.navigationPanel
+            navigationRowStart: gapAbove.navigationRowEnd + 1
+            accessibleName: qsTrc("inspector", "Gap to staff/frames below")
+        }
     }
 
     StyledTextLabel {
         id: notationPadding
-        anchors.top: gapAbove.bottom
-        anchors.topMargin: 12
+        width: parent.width
+        topPadding: 4
         horizontalAlignment: Text.AlignLeft
         text: qsTrc("inspector", "Clearance for notation")
         font: ui.theme.bodyBoldFont
     }
 
-    SpinBoxPropertyView {
-        id: gapNotationAbove
-        anchors.top: notationPadding.bottom
-        anchors.topMargin: 4
-        anchors.left: parent.left
-        anchors.right: parent.horizontalCenter
-        anchors.rightMargin: 4
+    InspectorAdaptiveRow {
+        collapseThreshold: 224
 
-        titleText: qsTrc("inspector", "Above")
-        propertyItem: root.notationGapAbove
+        first: SpinBoxPropertyView {
+            id: gapNotationAbove
 
-        icon: IconCode.GAP_ABOVE
-        measureUnitsSymbol: qsTrc("global", "sp")
+            titleText: qsTrc("inspector", "Above")
+            propertyItem: root.notationGapAbove
 
-        navigationPanel: root.navigationPanel
-        navigationRowStart: gapBelow.navigationRowEnd + 1
-        accessibleName: qsTrc("inspector", "Clearance for notation above")
-    }
+            icon: IconCode.GAP_ABOVE
+            measureUnitsSymbol: qsTrc("global", "sp")
 
-    SpinBoxPropertyView {
-        id: gapNotationBelow
-        anchors.top: gapNotationAbove.top
-        anchors.left: parent.horizontalCenter
-        anchors.leftMargin: 4
-        anchors.right: parent.right
+            navigationPanel: root.navigationPanel
+            navigationRowStart: gapBelow.navigationRowEnd + 1
+            accessibleName: qsTrc("inspector", "Clearance for notation above")
+        }
 
-        titleText: qsTrc("inspector", "Below")
-        propertyItem: root.notationGapBelow
+        second: SpinBoxPropertyView {
+            id: gapNotationBelow
 
-        icon: IconCode.GAP_BELOW
-        measureUnitsSymbol: qsTrc("global", "sp")
+            titleText: qsTrc("inspector", "Below")
+            propertyItem: root.notationGapBelow
 
-        navigationPanel: root.navigationPanel
-        navigationRowStart: gapNotationAbove.navigationRowEnd + 1
-        accessibleName: qsTrc("inspector", "Clearance for notation below")
+            icon: IconCode.GAP_BELOW
+            measureUnitsSymbol: qsTrc("global", "sp")
+
+            navigationPanel: root.navigationPanel
+            navigationRowStart: gapNotationAbove.navigationRowEnd + 1
+            accessibleName: qsTrc("inspector", "Clearance for notation below")
+        }
     }
 }

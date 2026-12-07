@@ -64,6 +64,7 @@
 #include "view/engravingoptions/engravingoptionsstate.h"
 #include "view/engravingoptions/engravingpreview.h"
 #include "view/pagethumbnailview.h"
+#include "view/pagesettingsmodel.h"
 #include "view/previewpagesmodel.h"
 #include "view/editpercussionshortcutmodel.h"
 #include "view/paintedengravingitem.h"
@@ -196,6 +197,7 @@ void NotationModule::resolveImports()
         ir->registerQmlUri(Uri("musescore://notation/selectmeasurescount"), "MuseScore/NotationScene/SelectMeasuresCountDialog.qml");
         ir->registerQmlUri(Uri("musescore://notation/editgridsize"), "MuseScore/NotationScene/EditGridSizeDialog.qml");
         ir->registerQmlUri(Uri("musescore://notation/engravingoptions"), "MuseScore/NotationScene/EngravingOptionsDialog.qml");
+        ir->registerQmlUri(Uri("musescore://notation/atelierpagesettings"), "MuseScore/NotationScene/AtelierPageSettingsDialog.qml");
         ir->registerQmlUri(Uri("musescore://notation/percussionpanelpadswap"), "MuseScore/NotationScene/PercussionPanelPadSwapDialog.qml");
 
         ir->registerQmlUri(Uri("musescore://notation/editpercussionshortcut"), "MuseScore/NotationScene/EditPercussionShortcutDialog.qml");
@@ -234,6 +236,7 @@ void NotationModule::registerUiTypes()
     qmlRegisterType<EngravingOptionsState>("MuseScore.NotationScene", 1, 0, "EngravingOptionsDialogState");
     qmlRegisterType<EngravingPreview>("MuseScore.NotationScene", 1, 0, "EngravingPreview");
     qmlRegisterType<PageThumbnailView>("MuseScore.NotationScene", 1, 0, "PageThumbnailView");
+    qmlRegisterType<PageSettingsModel>("MuseScore.NotationScene", 1, 0, "PageSettingsModel");
     qmlRegisterType<PreviewPagesModel>("MuseScore.NotationScene", 1, 0, "PreviewPagesModel");
     qmlRegisterType<EditPercussionShortcutModel>("MuseScore.NotationScene", 1, 0, "EditPercussionShortcutModel");
     qmlRegisterType<PianoKeyboardView>("MuseScore.NotationScene", 1, 0, "PianoKeyboardView");

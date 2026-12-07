@@ -25,6 +25,7 @@ import Muse.Ui 1.0
 import Muse.UiComponents 1.0
 import Muse.Audio 1.0
 import MuseScore.Playback 1.0
+import MuseScore.Atelier 1.0
 
 Loader {
     id: root
@@ -44,6 +45,7 @@ Loader {
     property int navigationRowStart: 0
 
     property bool needReadChannelName: false
+    readonly property bool atelierStyle: ui.theme.skin === "atelier"
 
     default property Component delegateComponent
 
@@ -65,10 +67,12 @@ Loader {
             width: root.headerWidth
             height: root.headerHeight
 
-            leftPadding: 12
-            rightPadding: 12
+            leftPadding: root.atelierStyle ? 10 : 12
+            rightPadding: root.atelierStyle ? 10 : 12
 
             horizontalAlignment: Qt.AlignRight
+            font: root.atelierStyle ? AtStyle.font(11, Font.DemiBold) : ui.theme.bodyFont
+            color: root.atelierStyle ? AtStyle.text2 : ui.theme.fontPrimaryColor
             text: root.headerTitle
         }
 

@@ -62,6 +62,8 @@ static const SkinCode ATELIER_SKIN = "atelier";
 
 static const std::string STYLE_DIALOG_URI = "musescore://notation/style";
 static const std::string ENGRAVING_OPTIONS_DIALOG_URI = "musescore://notation/engravingoptions";
+static const std::string PAGE_SETTINGS_DIALOG_URI = "musescore://notation/pagesettings";
+static const std::string ATELIER_PAGE_SETTINGS_DIALOG_URI = "musescore://notation/atelierpagesettings";
 
 static const QMap<ActionCode, Fraction> DURATIONS_FOR_TEXT_NAVIGATION {
     { "advance-longa", Fraction(4, 1) },
@@ -1931,7 +1933,8 @@ void NotationActionController::openStyleDialog(const std::string& dialogUri, con
 
 void NotationActionController::openPageSettingsDialog()
 {
-    interactive()->open("musescore://notation/pagesettings");
+    const bool isAtelier = uiConfiguration()->currentSkin() == ATELIER_SKIN;
+    interactive()->open(isAtelier ? ATELIER_PAGE_SETTINGS_DIALOG_URI : PAGE_SETTINGS_DIALOG_URI);
 }
 
 void NotationActionController::openStaffProperties()

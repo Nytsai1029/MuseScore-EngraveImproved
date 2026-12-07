@@ -29,9 +29,13 @@ import MuseScore.NotationScene 1.0
 StyledDialogView {
     id: root
 
-    contentWidth: 284
-    contentHeight: 146
-    margins: 16
+    readonly property bool isAtelier: ui.theme.skin === "atelier"
+
+    chromeMode: isAtelier ? StyledDialogView.Alert : StyledDialogView.Standard
+
+    contentWidth: isAtelier ? 296 : 284
+    contentHeight: isAtelier ? 158 : 146
+    margins: isAtelier ? 20 : 16
 
     EditGridSizeDialogModel {
         id: model
@@ -52,7 +56,7 @@ StyledDialogView {
 
             StyledTextLabel {
                 text: qsTrc("notation", "Edit grid")
-                font: ui.theme.bodyBoldFont
+                font: root.isAtelier ? ui.theme.largeBodyBoldFont : ui.theme.bodyBoldFont
             }
 
             Item {

@@ -27,17 +27,24 @@ import MuseScore.AppShell 1.0
 import MuseScore.NotationScene 1.0
 import MuseScore.Atelier 1.0
 
-//! NOTE: the tool strip of the Engrave mode: moving what is selected (the arrow keys do the same),
-//! flipping and resetting it, the stretch of the measures, the placement and what is shown on the score
-Rectangle {
+//! NOTE: floating contextual Liquid Glass island for the Engrave mode:
+//! nudge & leading-space controls, compact tabular step segmented selector (0.01 / 0.1 / 1 sp),
+//! flip / reset / tighten / widen actions, auto-place / snap-to-grid chips, and a compact
+//! Overlays toggle popover — all aligned to a single vertical rhythm with zero narrow-window overflow.
+Item {
     id: root
 
-    property NavigationSection navigationSection: null
+    property var glassBackdrop: null
+    property real maxWidth: 960
 
+    property NavigationSection navigationSection: null
     property bool keyHintsVisible: true
 
-    implicitHeight: strip.height + 9
-    color: AtStyle.island
+    implicitWidth: Math.min(root.maxWidth, contentRow.implicitWidth + 16)
+    implicitHeight: contentRow.implicitHeight + 10
+
+    width: implicitWidth
+    height: implicitHeight
 
     property NavigationPanel navigationPanel: NavigationPanel {
         name: "EngraveBar"
@@ -70,7 +77,7 @@ Rectangle {
         }
     }
 
-    //! NOTE: the actions by their codes
+    //! NOTE: the actions indexed by their codes
     readonly property var items: {
         var result = {}
         var list = actions.items
@@ -82,10 +89,27 @@ Rectangle {
         return result
     }
 
+    readonly property int activeOverlayCount: {
+        var count = 0
+        var codes = ["show-invisible", "show-unprintable", "show-frames", "show-pageborders", "show-alignment-guides"]
+        for (var i = 0; i < codes.length; ++i) {
+            var it = root.items[codes[i]]
+            if (Boolean(it) && it.checked) {
+                count++
+            }
+        }
+        if (engraveModel.isLedgerGuidesVisible) {
+            count++
+        }
+        return count
+    }
+
     component ActionButton: AtStripButton {
         property string code: ""
         readonly property var item: root.items[code]
 
+        radius: 12
+        checkedStyle: "soft"
         enabled: Boolean(item) && item.enabled
 
         toolTipTitle: Boolean(item) ? AtStyle.plainTitle(item.title) : ""
@@ -100,415 +124,533 @@ Rectangle {
         }
     }
 
-    component ShowChip: Item {
-        id: chipCell
-
+    component OverlayActionSwitch: AtSwitchRow {
         property string code: ""
-        property alias text: chip.text
-        property alias navigation: chip.navigation
-
         readonly property var item: root.items[code]
 
-        width: chip.width
-        height: 32
+        width: parent.width
+        font: AtStyle.font(12.5)
+        checked: Boolean(item) && item.checked
+        enabled: Boolean(item) && item.enabled
 
-        AtChip {
-            id: chip
+        navigation.panel: overlaysNavPanel
+        navigation.name: "Overlay_" + code
 
-            anchors.verticalCenter: parent.verticalCenter
-
-            checked: Boolean(chipCell.item) && chipCell.item.checked
-            enabled: Boolean(chipCell.item) && chipCell.item.enabled
-
-            toolTipTitle: Boolean(chipCell.item) ? AtStyle.plainTitle(chipCell.item.title) : ""
-            toolTipShortcut: Boolean(chipCell.item) ? AtStyle.keyHint(chipCell.item.shortcuts) : ""
-
-            navigation.panel: root.navigationPanel
-            navigation.name: chipCell.code
-
-            onClicked: {
-                actions.trigger(chipCell.code)
-            }
+        onToggled: {
+            actions.trigger(code)
         }
     }
 
-    Row {
-        id: strip
+    AtGlassSurface {
+        id: glassShell
 
-        anchors.horizontalCenter: parent.horizontalCenter
-        y: 5
+        anchors.fill: parent
 
-        spacing: 1
+        tier: "strip"
+        radius: AtStyle.stripRadius
+        backdrop: root.glassBackdrop
 
-        // ----- nudge -----
+        MouseArea {
+            anchors.fill: parent
+            acceptedButtons: Qt.AllButtons
 
-        AtStripButton {
-            buttonWidth: 28
-            shape: "arrow-left"
-            enabled: engraveModel.hasSelection
-
-            toolTipTitle: qsTrc("appshell", "Nudge left")
-            keyHint: "←"
-            keyHintsVisible: root.keyHintsVisible
-
-            navigation.panel: root.navigationPanel
-            navigation.name: "NudgeLeft"
-            navigation.order: 1
-
-            onClicked: {
-                actions.trigger("notation-move-left")
+            onWheel: function(wheel) {
+                if (flickable.contentWidth > flickable.width) {
+                    var delta = Math.abs(wheel.angleDelta.x) > Math.abs(wheel.angleDelta.y)
+                                ? wheel.angleDelta.x
+                                : wheel.angleDelta.y
+                    var maxScroll = Math.max(0, flickable.contentWidth - flickable.width)
+                    flickable.contentX = Math.max(0, Math.min(maxScroll, flickable.contentX - delta * 0.5))
+                }
+                wheel.accepted = true
             }
         }
 
-        AtStripButton {
-            buttonWidth: 28
-            shape: "arrow-up"
-            enabled: engraveModel.hasSelection
+        readonly property bool isOverflowing: contentRow.implicitWidth + 16 > width + 1
 
-            toolTipTitle: qsTrc("appshell", "Nudge up")
-            keyHint: "↑"
-            keyHintsVisible: root.keyHintsVisible
+        Flickable {
+            id: flickable
 
-            navigation.panel: root.navigationPanel
-            navigation.name: "NudgeUp"
-            navigation.order: 2
+            anchors.fill: parent
+            anchors.leftMargin: glassShell.isOverflowing ? 28 : 8
+            anchors.rightMargin: glassShell.isOverflowing ? 28 : 8
+            anchors.topMargin: 5
+            anchors.bottomMargin: 5
 
-            onClicked: {
-                actions.trigger("pitch-up")
-            }
-        }
+            contentWidth: contentRow.implicitWidth
+            contentHeight: contentRow.implicitHeight
+            flickableDirection: Flickable.HorizontalFlick
+            interactive: glassShell.isOverflowing
+            boundsBehavior: Flickable.StopAtBounds
+            clip: true
 
-        AtStripButton {
-            buttonWidth: 28
-            shape: "arrow-down"
-            enabled: engraveModel.hasSelection
+            Row {
+                id: contentRow
 
-            toolTipTitle: qsTrc("appshell", "Nudge down")
-            keyHint: "↓"
-            keyHintsVisible: root.keyHintsVisible
+                spacing: 2
 
-            navigation.panel: root.navigationPanel
-            navigation.name: "NudgeDown"
-            navigation.order: 3
+                // ----- Group 1: nudge & leading space -----
 
-            onClicked: {
-                actions.trigger("pitch-down")
-            }
-        }
+                AtStripButton {
+                    buttonWidth: 28
+                    radius: 12
+                    shape: "arrow-left"
+                    enabled: engraveModel.hasSelection
 
-        AtStripButton {
-            buttonWidth: 28
-            shape: "arrow-right"
-            enabled: engraveModel.hasSelection
-
-            toolTipTitle: qsTrc("appshell", "Nudge right")
-            keyHint: "→"
-            keyHintsVisible: root.keyHintsVisible
-
-            navigation.panel: root.navigationPanel
-            navigation.name: "NudgeRight"
-            navigation.order: 4
-
-            onClicked: {
-                actions.trigger("notation-move-right")
-            }
-        }
-
-        // ----- leading space before note / rest -----
-
-        Item {
-            width: 6
-            height: 1
-        }
-
-        AtStripButton {
-            buttonWidth: 28
-            shape: "space-less"
-            enabled: engraveModel.hasLeadingSpaceSelection
-
-            toolTipTitle: qsTrc("appshell", "Space before note −")
-            keyHint: Qt.platform.os === "osx" ? "⌥←" : "Alt+←"
-            keyHintsVisible: root.keyHintsVisible
-
-            navigation.panel: root.navigationPanel
-            navigation.name: "SpaceBeforeNoteLess"
-            navigation.order: 5
-
-            onClicked: {
-                actions.trigger("engrave-space-left")
-            }
-        }
-
-        AtStripButton {
-            buttonWidth: 28
-            shape: "space-more"
-            enabled: engraveModel.hasLeadingSpaceSelection
-
-            toolTipTitle: qsTrc("appshell", "Space before note +")
-            keyHint: Qt.platform.os === "osx" ? "⌥→" : "Alt+→"
-            keyHintsVisible: root.keyHintsVisible
-
-            navigation.panel: root.navigationPanel
-            navigation.name: "SpaceBeforeNoteMore"
-            navigation.order: 6
-
-            onClicked: {
-                actions.trigger("engrave-space-right")
-            }
-        }
-
-        // ----- the step of the nudge -----
-
-        Item {
-            width: 8
-            height: 1
-        }
-
-        Repeater {
-            //! NOTE: the keys are the modifiers which give this step whatever step is chosen
-            model: [
-                { step: 0.01, title: "0.01", key: "" },
-                { step: 0.1, title: "0.1", key: "" },
-                { step: 1.0, title: "1", key: Qt.platform.os === "osx" ? "⌘" : "Ctrl" }
-            ]
-
-            delegate: Item {
-                id: stepCell
-
-                readonly property bool isCurrent: Math.abs(engraveModel.nudgeStep - modelData.step) < 0.0001
-
-                width: stepButton.width
-                height: 32 + (root.keyHintsVisible ? 12 : 0)
-
-                AtToolButton {
-                    id: stepButton
-
-                    y: 4
-                    width: Math.max(30, implicitWidth)
-                    height: 24
-                    radius: 6
-
-                    text: modelData.title
-                    textFont: AtStyle.font(12, Font.DemiBold)
-                    contentColor: AtStyle.text
-
-                    checked: stepCell.isCurrent
-                    checkedStyle: "accent"
-
-                    //: %1 is a distance in staff spaces, e.g. 0.1
-                    toolTipTitle: qsTrc("appshell", "Step %1 sp").arg(modelData.title)
-                    toolTipDescription: qsTrc("appshell", "Press [ or ] to switch step")
+                    toolTipTitle: qsTrc("appshell", "Nudge left")
+                    keyHint: "←"
+                    keyHintsVisible: root.keyHintsVisible
 
                     navigation.panel: root.navigationPanel
-                    navigation.name: "NudgeStep" + modelData.title
-                    navigation.order: 7 + index
-                    navigation.accessible.name: toolTipTitle
+                    navigation.name: "NudgeLeft"
+                    navigation.order: 1
 
                     onClicked: {
-                        engraveModel.nudgeStep = modelData.step
+                        actions.trigger("notation-move-left")
                     }
                 }
 
-                StyledTextLabel {
-                    y: 33
-                    width: parent.width
-                    height: 11
+                AtStripButton {
+                    buttonWidth: 28
+                    radius: 12
+                    shape: "arrow-up"
+                    enabled: engraveModel.hasSelection
 
-                    visible: root.keyHintsVisible
+                    toolTipTitle: qsTrc("appshell", "Nudge up")
+                    keyHint: "↑"
+                    keyHintsVisible: root.keyHintsVisible
 
-                    text: modelData.key
-                    font: AtStyle.font(9, Font.Medium)
-                    color: AtStyle.text3
+                    navigation.panel: root.navigationPanel
+                    navigation.name: "NudgeUp"
+                    navigation.order: 2
+
+                    onClicked: {
+                        actions.trigger("pitch-up")
+                    }
+                }
+
+                AtStripButton {
+                    buttonWidth: 28
+                    radius: 12
+                    shape: "arrow-down"
+                    enabled: engraveModel.hasSelection
+
+                    toolTipTitle: qsTrc("appshell", "Nudge down")
+                    keyHint: "↓"
+                    keyHintsVisible: root.keyHintsVisible
+
+                    navigation.panel: root.navigationPanel
+                    navigation.name: "NudgeDown"
+                    navigation.order: 3
+
+                    onClicked: {
+                        actions.trigger("pitch-down")
+                    }
+                }
+
+                AtStripButton {
+                    buttonWidth: 28
+                    radius: 12
+                    shape: "arrow-right"
+                    enabled: engraveModel.hasSelection
+
+                    toolTipTitle: qsTrc("appshell", "Nudge right")
+                    keyHint: "→"
+                    keyHintsVisible: root.keyHintsVisible
+
+                    navigation.panel: root.navigationPanel
+                    navigation.name: "NudgeRight"
+                    navigation.order: 4
+
+                    onClicked: {
+                        actions.trigger("notation-move-right")
+                    }
+                }
+
+                Item {
+                    width: 4
+                    height: 1
+                }
+
+                AtStripButton {
+                    buttonWidth: 32
+                    radius: 12
+                    shape: "space-less"
+                    enabled: engraveModel.hasLeadingSpaceSelection
+
+                    toolTipTitle: qsTrc("appshell", "Space before note −")
+                    keyHint: Qt.platform.os === "osx" ? "⌥←" : "Alt+←"
+                    keyHintsVisible: root.keyHintsVisible
+
+                    navigation.panel: root.navigationPanel
+                    navigation.name: "SpaceBeforeNoteLess"
+                    navigation.order: 5
+
+                    onClicked: {
+                        actions.trigger("engrave-space-left")
+                    }
+                }
+
+                AtStripButton {
+                    buttonWidth: 32
+                    radius: 12
+                    shape: "space-more"
+                    enabled: engraveModel.hasLeadingSpaceSelection
+
+                    toolTipTitle: qsTrc("appshell", "Space before note +")
+                    keyHint: Qt.platform.os === "osx" ? "⌥→" : "Alt+→"
+                    keyHintsVisible: root.keyHintsVisible
+
+                    navigation.panel: root.navigationPanel
+                    navigation.name: "SpaceBeforeNoteMore"
+                    navigation.order: 6
+
+                    onClicked: {
+                        actions.trigger("engrave-space-right")
+                    }
+                }
+
+                AtDivider {
+                    y: 5
+                    lineHeight: 22
+                    sideMargin: 6
+                }
+
+                // ----- Group 2: compact tabular step segmented selector (0.01 / 0.1 / 1 sp) -----
+
+                Item {
+                    id: stepContainer
+
+                    width: stepRow.implicitWidth
+                    height: 32 + (root.keyHintsVisible ? 13 : 0)
+
+                    Row {
+                        id: stepRow
+
+                        height: 32
+                        spacing: 4
+
+                        AtSegmented {
+                            id: stepSegmented
+
+                            anchors.verticalCenter: parent.verticalCenter
+
+                            pill: true
+                            segmentWidth: 0
+                            minSegmentWidth: 30
+                            segmentHeight: 22
+                            trackPadding: 2
+                            segmentSpacing: 1
+                            fontSize: 11.5
+                            tabularNumbers: true
+
+                            currentValue: Math.abs(engraveModel.nudgeStep - 0.01) < 0.0001
+                                          ? 0.01
+                                          : (Math.abs(engraveModel.nudgeStep - 0.1) < 0.0001 ? 0.1 : 1.0)
+
+                            model: [
+                                { title: "0.01", value: 0.01 },
+                                { title: "0.1", value: 0.1 },
+                                { title: "1", value: 1.0 }
+                            ]
+
+                            navigationPanel: root.navigationPanel
+                            navigationOrderStart: 7
+                            navigationNamePrefix: "NudgeStep"
+
+                            onActivated: function(value) {
+                                engraveModel.nudgeStep = value
+                            }
+                        }
+
+                        StyledTextLabel {
+                            id: unitLabel
+
+                            anchors.verticalCenter: parent.verticalCenter
+
+                            text: qsTrc("global", "sp")
+                            font: AtStyle.font(11, Font.Medium)
+                            color: AtStyle.text3
+
+                            MouseArea {
+                                anchors.fill: parent
+                                hoverEnabled: true
+                                acceptedButtons: Qt.NoButton
+
+                                onContainsMouseChanged: {
+                                    if (containsMouse) {
+                                        ui.tooltip.show(stepContainer,
+                                                        qsTrc("appshell", "Step %1 sp").arg(Number(engraveModel.nudgeStep)),
+                                                        qsTrc("appshell", "Press [ or ] to switch step"),
+                                                        "")
+                                    } else {
+                                        ui.tooltip.hide(stepContainer)
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    StyledTextLabel {
+                        y: 33
+                        width: stepSegmented.width
+                        height: 12
+
+                        visible: root.keyHintsVisible
+                        horizontalAlignment: Text.AlignHCenter
+                        verticalAlignment: Text.AlignVCenter
+                        text: "[  ]"
+                        font: AtStyle.font(9.5, Font.Medium)
+                        color: AtStyle.text3
+                    }
+                }
+
+                AtDivider {
+                    y: 5
+                    lineHeight: 22
+                    sideMargin: 6
+                }
+
+                // ----- Group 3: flip / reset / tighten / widen -----
+
+                ActionButton {
+                    code: "flip"
+                    shape: "flip-vertical"
+                    navigation.order: 10
+                }
+
+                ActionButton {
+                    code: "reset"
+                    shape: "reset"
+                    navigation.order: 11
+                }
+
+                Item {
+                    width: 4
+                    height: 1
+                }
+
+                ActionButton {
+                    code: "stretch-"
+                    shape: "tighten"
+                    navigation.order: 12
+                }
+
+                ActionButton {
+                    code: "stretch+"
+                    shape: "widen"
+                    navigation.order: 13
+                }
+
+                AtDivider {
+                    y: 5
+                    lineHeight: 22
+                    sideMargin: 6
+                }
+
+                // ----- Group 4: placement & compact Overlays toggle popover (unified vertical midline) -----
+
+                Row {
+                    height: 32
+                    spacing: 5
+
+                    AtChip {
+                        anchors.verticalCenter: parent.verticalCenter
+                        height: 26
+
+                        text: qsTrc("inspector", "Auto-place")
+                        checked: engraveModel.isAutoplaceOn
+                        enabled: engraveModel.hasSelection
+
+                        toolTipTitle: Boolean(root.items["toggle-autoplace"])
+                                      ? AtStyle.plainTitle(root.items["toggle-autoplace"].title)
+                                      : ""
+
+                        navigation.panel: root.navigationPanel
+                        navigation.name: "AutoPlace"
+                        navigation.order: 14
+
+                        onClicked: {
+                            engraveModel.toggleAutoplace()
+                        }
+                    }
+
+                    AtChip {
+                        anchors.verticalCenter: parent.verticalCenter
+                        height: 26
+
+                        text: qsTrc("inspector", "Snap to grid")
+                        checked: engraveModel.isSnappedToGrid
+
+                        toolTipTitle: qsTrc("appshell", "Snap dragged elements to the canvas grid")
+
+                        navigation.panel: root.navigationPanel
+                        navigation.name: "SnapToGrid"
+                        navigation.order: 15
+
+                        onClicked: {
+                            engraveModel.isSnappedToGrid = !engraveModel.isSnappedToGrid
+                        }
+                    }
+
+                    AtToolButton {
+                        id: overlaysButton
+
+                        anchors.verticalCenter: parent.verticalCenter
+
+                        radius: height / 2
+                        height: 26
+
+                        shape: "eye"
+                        text: root.activeOverlayCount > 0
+                              ? qsTrc("appshell", "Overlays") + " · " + root.activeOverlayCount
+                              : qsTrc("appshell", "Overlays")
+                        textFont: AtStyle.tabularFont(12, Font.Medium)
+                        hasMenuArrow: true
+
+                        checked: overlaysPopup.isOpened || root.activeOverlayCount > 0
+                        checkedStyle: "soft"
+
+                        toolTipTitle: qsTrc("appshell", "Overlays")
+
+                        navigation.panel: root.navigationPanel
+                        navigation.name: "Overlays"
+                        navigation.order: 16
+
+                        onClicked: {
+                            overlaysPopup.toggleOpened()
+                        }
+
+                        StyledPopupView {
+                            id: overlaysPopup
+
+                            objectName: "EngraveOverlaysPopup"
+                            placementPolicies: PopupView.PreferBelow
+                            margins: 12
+                            contentWidth: 236
+                            contentHeight: overlaysColumn.implicitHeight
+                            navigationSection.name: "EngraveOverlaysPopup"
+
+                            Column {
+                                id: overlaysColumn
+
+                                width: 236
+                                spacing: 4
+
+                                NavigationPanel {
+                                    id: overlaysNavPanel
+
+                                    name: "EngraveOverlaysList"
+                                    section: overlaysPopup.navigationSection
+                                    order: 1
+                                    direction: NavigationPanel.Vertical
+                                    enabled: overlaysPopup.isOpened
+                                }
+
+                                AtSectionTitle {
+                                    width: parent.width
+                                    text: qsTrc("inspector", "Show")
+                                }
+
+                                Rectangle {
+                                    width: parent.width
+                                    height: 1
+                                    color: AtStyle.dividerHairline
+                                }
+
+                                OverlayActionSwitch {
+                                    code: "show-invisible"
+                                    text: qsTrc("inspector", "Invisible")
+                                    navigation.row: 0
+                                }
+
+                                OverlayActionSwitch {
+                                    code: "show-unprintable"
+                                    text: qsTrc("inspector", "Formatting")
+                                    navigation.row: 1
+                                }
+
+                                OverlayActionSwitch {
+                                    code: "show-frames"
+                                    text: qsTrc("inspector", "Frames")
+                                    navigation.row: 2
+                                }
+
+                                OverlayActionSwitch {
+                                    code: "show-pageborders"
+                                    text: qsTrc("appshell", "Margins")
+                                    navigation.row: 3
+                                }
+
+                                OverlayActionSwitch {
+                                    code: "show-alignment-guides"
+                                    text: qsTrc("inspector", "Guides")
+                                    navigation.row: 4
+                                }
+
+                                Rectangle {
+                                    width: parent.width
+                                    height: 1
+                                    color: AtStyle.dividerHairline
+                                }
+
+                                //! NOTE: working aid shown in Engrave mode only
+                                AtSwitchRow {
+                                    width: parent.width
+                                    font: AtStyle.font(12.5)
+                                    text: qsTrc("appshell", "Ledger guides")
+                                    checked: engraveModel.isLedgerGuidesVisible
+
+                                    navigation.panel: overlaysNavPanel
+                                    navigation.name: "LedgerGuides"
+                                    navigation.row: 5
+                                    navigation.accessible.description: qsTrc("appshell",
+                                                                             "Show guide lines at the ledger line positions above and below each staff")
+
+                                    onToggled: {
+                                        engraveModel.isLedgerGuidesVisible = !engraveModel.isLedgerGuidesVisible
+                                    }
+                                }
+                            }
+                        }
+                    }
                 }
             }
         }
 
-        Item {
-            width: unitLabel.implicitWidth + 4
-            height: 32
+        // Dedicated overflow scroll cues in reserved gutters when constrained on narrow windows
+        AtToolButton {
+            anchors.left: parent.left
+            anchors.leftMargin: 4
+            y: 10
 
-            StyledTextLabel {
-                id: unitLabel
+            pill: true
+            width: 22
+            height: 22
+            shape: "chevron-left"
+            visible: glassShell.isOverflowing
+            enabled: flickable.contentX > 1
 
-                x: 4
-                anchors.verticalCenter: parent.verticalCenter
-
-                text: qsTrc("global", "sp")
-                font: AtStyle.font(11.5)
-                color: AtStyle.text3
+            onClicked: {
+                flickable.contentX = Math.max(0, flickable.contentX - 160)
             }
         }
 
-        AtDivider {
-            y: 5
-            lineHeight: 22
-            sideMargin: 9
-        }
+        AtToolButton {
+            anchors.right: parent.right
+            anchors.rightMargin: 4
+            y: 10
 
-        // ----- the selection -----
+            pill: true
+            width: 22
+            height: 22
+            shape: "chevron-right"
+            visible: glassShell.isOverflowing
+            enabled: flickable.contentX < flickable.contentWidth - flickable.width - 1
 
-        ActionButton {
-            code: "flip"
-            shape: "flip"
-            navigation.order: 10
-        }
-
-        ActionButton {
-            code: "reset"
-            shape: "reset"
-            navigation.order: 11
-        }
-
-        AtDivider {
-            y: 5
-            lineHeight: 22
-            sideMargin: 9
-        }
-
-        // ----- the stretch of the measures -----
-
-        ActionButton {
-            code: "stretch-"
-            shape: "stretch-less"
-            navigation.order: 12
-        }
-
-        ActionButton {
-            code: "stretch+"
-            shape: "stretch-more"
-            navigation.order: 13
-        }
-
-        AtDivider {
-            y: 5
-            lineHeight: 22
-            sideMargin: 9
-        }
-
-        // ----- placement -----
-
-        Row {
-            height: 32
-            spacing: 4
-
-            AtChip {
-                anchors.verticalCenter: parent.verticalCenter
-
-                text: qsTrc("inspector", "Auto-place")
-                checked: engraveModel.isAutoplaceOn
-                enabled: engraveModel.hasSelection
-
-                toolTipTitle: Boolean(root.items["toggle-autoplace"]) ? AtStyle.plainTitle(root.items["toggle-autoplace"].title)
-                                                                      : ""
-
-                navigation.panel: root.navigationPanel
-                navigation.name: "AutoPlace"
-                navigation.order: 14
-
-                onClicked: {
-                    engraveModel.toggleAutoplace()
-                }
-            }
-        }
-
-        AtDivider {
-            y: 5
-            lineHeight: 22
-            sideMargin: 9
-        }
-
-        // ----- canvas grid -----
-
-        Row {
-            height: 32
-            spacing: 4
-
-            AtChip {
-                anchors.verticalCenter: parent.verticalCenter
-
-                text: qsTrc("inspector", "Snap to grid")
-                checked: engraveModel.isSnappedToGrid
-
-                toolTipTitle: qsTrc("appshell", "Snap dragged elements to the canvas grid")
-
-                navigation.panel: root.navigationPanel
-                navigation.name: "SnapToGrid"
-                navigation.order: 15
-
-                onClicked: {
-                    engraveModel.isSnappedToGrid = !engraveModel.isSnappedToGrid
-                }
-            }
-        }
-
-        AtDivider {
-            y: 5
-            lineHeight: 22
-            sideMargin: 9
-        }
-
-        // ----- what is shown -----
-
-        Row {
-            height: 32
-            spacing: 4
-
-            StyledTextLabel {
-                anchors.verticalCenter: parent.verticalCenter
-                rightPadding: 4
-
-                text: qsTrc("inspector", "Show")
-                font: AtStyle.font(11.5)
-                color: AtStyle.text3
-            }
-
-            ShowChip {
-                code: "show-invisible"
-                text: qsTrc("inspector", "Invisible")
-                navigation.order: 16
-            }
-
-            ShowChip {
-                code: "show-unprintable"
-                text: qsTrc("inspector", "Formatting")
-                navigation.order: 17
-            }
-
-            ShowChip {
-                code: "show-frames"
-                text: qsTrc("inspector", "Frames")
-                navigation.order: 18
-            }
-
-            ShowChip {
-                code: "show-pageborders"
-                text: qsTrc("appshell", "Margins")
-                navigation.order: 19
-            }
-
-            ShowChip {
-                code: "show-alignment-guides"
-                text: qsTrc("inspector", "Guides")
-                navigation.order: 20
-            }
-
-            //! NOTE: not an action of the score: a working aid which is shown in this mode only
-            AtChip {
-                anchors.verticalCenter: parent.verticalCenter
-
-                text: qsTrc("appshell", "Ledger guides")
-                checked: engraveModel.isLedgerGuidesVisible
-
-                toolTipTitle: qsTrc("appshell",
-                                    "Show guide lines at the ledger line positions above and below each staff")
-
-                navigation.panel: root.navigationPanel
-                navigation.name: "LedgerGuides"
-                navigation.order: 21
-
-                onClicked: {
-                    engraveModel.isLedgerGuidesVisible = !engraveModel.isLedgerGuidesVisible
-                }
+            onClicked: {
+                var maxScroll = Math.max(0, flickable.contentWidth - flickable.width)
+                flickable.contentX = Math.min(maxScroll, flickable.contentX + 160)
             }
         }
     }

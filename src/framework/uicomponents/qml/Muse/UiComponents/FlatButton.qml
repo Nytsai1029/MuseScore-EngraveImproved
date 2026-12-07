@@ -125,6 +125,15 @@ FocusScope {
         Qt.callLater(root.clicked, mouse)
     }
 
+    QtObject {
+        id: atelierPrv
+
+        readonly property bool isAtelier: ui.theme.skin === "atelier"
+        readonly property bool isAtelierDark: isAtelier && ui.theme.isDark
+        readonly property bool isAtelierHighContrast: isAtelier && (ui.theme.isHighContrast || ui.theme.increaseContrast)
+        readonly property int motionFast: isAtelier && !ui.theme.reduceMotion ? 110 : 0
+    }
+
     NavigationControl {
         id: navCtrl
         name: root.objectName !== "" ? root.objectName : "FlatButton"
@@ -156,12 +165,176 @@ FocusScope {
         Rectangle {
             id: background
 
-            color: root.normalColor
-            opacity: root.isSolidAccent ? 1.0 : ui.theme.buttonOpacityNormal
+            readonly property bool useAtelierDefaultFill: atelierPrv.isAtelier && !root.isSolidAccent
+                                                          && (root.transparent || Qt.colorEqual(root.normalColor, ui.theme.buttonColor))
+            readonly property color atelierNormalFill: {
+                if (root.transparent) {
+                    return "transparent"
+                }
+                if (atelierPrv.isAtelierHighContrast) {
+                    return atelierPrv.isAtelierDark ? Qt.rgba(1, 1, 1, 0.14) : Qt.rgba(0, 0, 0, 0.09)
+                }
+                return atelierPrv.isAtelierDark ? Qt.rgba(1, 1, 1, 0.075) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.055)
+            }
+            readonly property color atelierHoverFill: {
+                if (root.transparent && root.accentButton) {
+                    return ui.colorWithAlphaF(root.accentColor, atelierPrv.isAtelierDark ? 0.22 : 0.14)
+                }
+                if (atelierPrv.isAtelierHighContrast) {
+                    return atelierPrv.isAtelierDark ? Qt.rgba(1, 1, 1, 0.24) : Qt.rgba(0, 0, 0, 0.16)
+                }
+                return atelierPrv.isAtelierDark ? Qt.rgba(1, 1, 1, 0.13) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.10)
+            }
+            readonly property color atelierPressedFill: {
+                if (root.transparent && root.accentButton) {
+                    return ui.colorWithAlphaF(root.accentColor, atelierPrv.isAtelierDark ? 0.32 : 0.22)
+                }
+                if (atelierPrv.isAtelierHighContrast) {
+                    return atelierPrv.isAtelierDark ? Qt.rgba(1, 1, 1, 0.34) : Qt.rgba(0, 0, 0, 0.24)
+                }
+                return atelierPrv.isAtelierDark ? Qt.rgba(1, 1, 1, 0.19) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.15)
+            }
+
+            scale: atelierPrv.isAtelier && mouseArea.pressed && root.enabled && !ui.theme.reduceMotion ? 0.97 : 1.0
+
+            Behavior on scale {
+                enabled: atelierPrv.isAtelier && !ui.theme.reduceMotion
+                NumberAnimation {
+                    duration: atelierPrv.motionFast
+                    easing.type: Easing.OutCubic
+                }
+            }
+
+            color: {
+                if (!atelierPrv.isAtelier) {
+                    return root.normalColor
+                }
+                if (root.isSolidAccent) {
+                    return mouseArea.pressed ? Qt.darker(root.accentColor, 1.12)
+                                             : (mouseArea.containsMouse ? Qt.lighter(root.accentColor, 1.06) : root.accentColor)
+                }
+                if (useAtelierDefaultFill) {
+                    if (mouseArea.pressed) {
+                        return atelierPressedFill
+                    }
+                    if (mouseArea.containsMouse) {
+                        return atelierHoverFill
+                    }
+                    return atelierNormalFill
+                }
+                return mouseArea.pressed || mouseArea.containsMouse ? root.hoverHitColor : root.normalColor
+            }
+
+            Behavior on color {
+                enabled: atelierPrv.isAtelier && !ui.theme.reduceMotion
+                ColorAnimation {
+                    duration: atelierPrv.motionFast
+                    easing.type: Easing.OutCubic
+                }
+            }
+
+            opacity: {
+                if (atelierPrv.isAtelier) {
+                    if (!useAtelierDefaultFill && !root.isSolidAccent) {
+                        if (mouseArea.pressed) {
+                            return ui.theme.buttonOpacityHit
+                        }
+                        return mouseArea.containsMouse ? ui.theme.buttonOpacityHover : ui.theme.buttonOpacityNormal
+                    }
+                    return 1.0
+                }
+                return root.isSolidAccent ? 1.0 : ui.theme.buttonOpacityNormal
+            }
 
             radius: root.backgroundRadius
-            border.width: ui.theme.borderWidth
-            border.color: ui.theme.strokeColor
+            border.width: {
+                if (!atelierPrv.isAtelier) {
+                    return ui.theme.borderWidth
+                }
+                if (root.isSolidAccent) {
+                    return 1
+                }
+                if (root.transparent) {
+                    return atelierPrv.isAtelierHighContrast && (mouseArea.containsMouse || mouseArea.pressed) ? 1 : 0
+                }
+                return 1
+            }
+            border.color: {
+                if (!atelierPrv.isAtelier) {
+                    return ui.theme.strokeColor
+                }
+                if (root.isSolidAccent) {
+                    return atelierPrv.isAtelierHighContrast ? root.accentColor
+                                                            : Qt.rgba(1, 1, 1, atelierPrv.isAtelierDark ? 0.22 : 0.28)
+                }
+                if (atelierPrv.isAtelierHighContrast) {
+                    return atelierPrv.isAtelierDark ? "#FFFFFF" : "#000000"
+                }
+                if (atelierPrv.isAtelierDark) {
+                    return Qt.rgba(1, 1, 1, mouseArea.containsMouse ? 0.20 : 0.11)
+                }
+                return Qt.rgba(15 / 255, 23 / 255, 42 / 255, mouseArea.containsMouse ? 0.16 : 0.09)
+            }
+
+            Behavior on border.color {
+                enabled: atelierPrv.isAtelier && !ui.theme.reduceMotion
+                ColorAnimation { duration: atelierPrv.motionFast }
+            }
+
+            Rectangle {
+                anchors.fill: parent
+                radius: parent.radius
+                visible: atelierPrv.isAtelier && root.isSolidAccent && !atelierPrv.isAtelierHighContrast
+
+                gradient: Gradient {
+                    GradientStop {
+                        position: 0.0
+                        color: ui.colorWithAlphaF(
+                                   Qt.lighter(root.accentColor,
+                                              mouseArea.pressed ? 0.96
+                                                                : (mouseArea.containsMouse ? (atelierPrv.isAtelierDark ? 1.12 : 1.18)
+                                                                                           : (atelierPrv.isAtelierDark ? 1.05 : 1.12))),
+                                   atelierPrv.isAtelierDark ? 0.93 : 0.94)
+                    }
+                    GradientStop {
+                        position: 1.0
+                        color: ui.colorWithAlphaF(
+                                   Qt.darker(root.accentColor,
+                                             mouseArea.pressed ? 1.28 : (atelierPrv.isAtelierDark ? 1.24 : 1.12)),
+                                   atelierPrv.isAtelierDark ? 0.88 : 0.90)
+                    }
+                }
+            }
+
+            Rectangle {
+                anchors.top: parent.top
+                anchors.topMargin: 1
+                anchors.left: parent.left
+                anchors.right: parent.right
+                anchors.leftMargin: Math.max(4, parent.radius * 0.45)
+                anchors.rightMargin: Math.max(4, parent.radius * 0.45)
+
+                height: 1
+                visible: atelierPrv.isAtelier && !atelierPrv.isAtelierHighContrast
+                color: atelierPrv.isAtelierDark ? Qt.rgba(1, 1, 1, 0.24) : Qt.rgba(1, 1, 1, 0.92)
+                opacity: {
+                    if (root.isSolidAccent) {
+                        return mouseArea.pressed ? 0.18 : (mouseArea.containsMouse ? 0.72 : 0.48)
+                    }
+                    if (!root.transparent) {
+                        return mouseArea.pressed ? 0.0 : (mouseArea.containsMouse ? (atelierPrv.isAtelierDark ? 0.52 : 0.78)
+                                                                                  : (atelierPrv.isAtelierDark ? 0.28 : 0.55))
+                    }
+                    return mouseArea.containsMouse && root.enabled && !mouseArea.pressed
+                           ? (atelierPrv.isAtelierDark ? 0.42 : 0.65)
+                           : 0.0
+                }
+
+                Behavior on opacity {
+                    enabled: atelierPrv.isAtelier && !ui.theme.reduceMotion
+                    NumberAnimation { duration: atelierPrv.motionFast }
+                }
+            }
 
             NavigationFocusBorder {
                 navigationCtrl: navCtrl
@@ -171,7 +344,7 @@ FocusScope {
             states: [
                 State {
                     name: "PRESSED"
-                    when: mouseArea.pressed
+                    when: !atelierPrv.isAtelier && mouseArea.pressed
 
                     PropertyChanges {
                         target: background
@@ -182,7 +355,7 @@ FocusScope {
 
                 State {
                     name: "HOVERED"
-                    when: mouseArea.containsMouse && !mouseArea.pressed
+                    when: !atelierPrv.isAtelier && mouseArea.containsMouse && !mouseArea.pressed
 
                     PropertyChanges {
                         target: background
@@ -213,6 +386,15 @@ FocusScope {
         ColumnLayout {
             width: Math.min(implicitWidth, root.width)
             spacing: 4
+            scale: atelierPrv.isAtelier && mouseArea.pressed && root.enabled && !ui.theme.reduceMotion ? 0.97 : 1.0
+
+            Behavior on scale {
+                enabled: atelierPrv.isAtelier && !ui.theme.reduceMotion
+                NumberAnimation {
+                    duration: atelierPrv.motionFast
+                    easing.type: Easing.OutCubic
+                }
+            }
 
             StyledIconLabel {
                 Layout.alignment: Qt.AlignHCenter
@@ -242,6 +424,15 @@ FocusScope {
         RowLayout {
             width: Math.min(implicitWidth, root.width)
             spacing: 8
+            scale: atelierPrv.isAtelier && mouseArea.pressed && root.enabled && !ui.theme.reduceMotion ? 0.97 : 1.0
+
+            Behavior on scale {
+                enabled: atelierPrv.isAtelier && !ui.theme.reduceMotion
+                NumberAnimation {
+                    duration: atelierPrv.motionFast
+                    easing.type: Easing.OutCubic
+                }
+            }
 
             StyledIconLabel {
                 Layout.alignment: Qt.AlignVCenter

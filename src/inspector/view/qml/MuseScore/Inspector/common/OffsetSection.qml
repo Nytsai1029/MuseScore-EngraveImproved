@@ -37,18 +37,17 @@ InspectorPropertyView {
     navigationName: "OffsetSection"
     navigationRowEnd: verticalOffsetControl.navigation.row
 
-    Row {
+    InspectorAdaptiveRow {
         id: row
 
-        height: childrenRect.height
-        width: parent.width
+        collapseThreshold: 220
+        columnSpacing: 8
+        rowSpacing: 8
 
-        spacing: 8
-
-        IncrementalPropertyControl {
+        first: IncrementalPropertyControl {
             id: horizontalOffsetControl
 
-            width: parent.width / 2 - row.spacing / 2
+            width: parent.width
 
             navigation.name: "HorizontalOffsetControl"
             navigation.panel: root.navigationPanel
@@ -65,12 +64,12 @@ InspectorPropertyView {
             }
         }
 
-        IncrementalPropertyControl {
+        second: IncrementalPropertyControl {
             id: verticalOffsetControl
 
             enabled: root.isVerticalOffsetAvailable
 
-            width: parent.width / 2 - row.spacing / 2
+            width: parent.width
 
             navigation.name: "VerticalOffsetControl"
             navigation.panel: root.navigationPanel

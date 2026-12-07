@@ -87,13 +87,24 @@ bool MixerPanelContextMenuModel::audioFxSectionVisible() const
 
 bool MixerPanelContextMenuModel::auxSendsSectionVisible() const
 {
+    return visibleAuxSendCount() > 0;
+}
+
+int MixerPanelContextMenuModel::visibleAuxSendCount() const
+{
+    int count = 0;
     for (aux_channel_idx_t idx = 0; idx < AUX_CHANNEL_NUM; ++idx) {
         if (configuration()->isAuxSendVisible(idx)) {
-            return true;
+            ++count;
         }
     }
 
-    return false;
+    return count;
+}
+
+bool MixerPanelContextMenuModel::compactMode() const
+{
+    return !soundSectionVisible() && !audioFxSectionVisible() && !auxSendsSectionVisible();
 }
 
 bool MixerPanelContextMenuModel::balanceSectionVisible() const
@@ -133,6 +144,7 @@ void MixerPanelContextMenuModel::load()
         setViewMenuItemChecked(auxSendVisibleMenuItemId(auxSendIndex), newVisibilityValue);
 
         emit auxSendsSectionVisibleChanged();
+        emit compactModeChanged();
     });
 
     configuration()->isAuxChannelVisibleChanged().onReceive(this, [this](aux_channel_idx_t auxChannelIndex, bool newVisibilityValue) {
@@ -171,6 +183,48 @@ void MixerPanelContextMenuModel::load()
     };
 
     setItems(items);
+}
+
+void MixerPanelContextMenuModel::toggleSoundSection()
+{
+    configuration()->setMixerSectionVisible(MixerSectionType::Sound, !soundSectionVisible());
+}
+
+void MixerPanelContextMenuModel::toggleAudioFxSection()
+{
+    configuration()->setMixerSectionVisible(MixerSectionType::AudioFX, !audioFxSectionVisible());
+}
+
+void MixerPanelContextMenuModel::toggleAuxSendsSection()
+{
+    if (auxSendsSectionVisible()) {
+        for (aux_channel_idx_t idx = 0; idx < AUX_CHANNEL_NUM; ++idx) {
+            if (configuration()->isAuxSendVisible(idx)) {
+                configuration()->setAuxSendVisible(idx, false);
+            }
+        }
+    } else {
+        configuration()->setAuxSendVisible(REVERB_CHANNEL_IDX, true);
+    }
+}
+
+void MixerPanelContextMenuModel::setCompactMode(bool compact)
+{
+    if (compact) {
+        configuration()->setMixerSectionVisible(MixerSectionType::Sound, false);
+        configuration()->setMixerSectionVisible(MixerSectionType::AudioFX, false);
+        for (aux_channel_idx_t idx = 0; idx < AUX_CHANNEL_NUM; ++idx) {
+            if (configuration()->isAuxSendVisible(idx)) {
+                configuration()->setAuxSendVisible(idx, false);
+            }
+        }
+    } else {
+        configuration()->setMixerSectionVisible(MixerSectionType::Sound, true);
+        configuration()->setMixerSectionVisible(MixerSectionType::AudioFX, true);
+        if (!auxSendsSectionVisible()) {
+            configuration()->setAuxSendVisible(REVERB_CHANNEL_IDX, true);
+        }
+    }
 }
 
 bool MixerPanelContextMenuModel::isSectionVisible(MixerSectionType sectionType) const
@@ -299,9 +353,11 @@ void MixerPanelContextMenuModel::emitMixerSectionVisibilityChanged(MixerSectionT
         break;
     case MixerSectionType::Sound:
         emit soundSectionVisibleChanged();
+        emit compactModeChanged();
         break;
     case MixerSectionType::AudioFX:
         emit audioFxSectionVisibleChanged();
+        emit compactModeChanged();
         break;
     case MixerSectionType::Balance:
         emit balanceSectionVisibleChanged();

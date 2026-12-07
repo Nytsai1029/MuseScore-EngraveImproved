@@ -58,9 +58,7 @@ Column {
 
     SpinBoxPropertyView {
         id: widthSection
-        anchors.left: parent.left
-        anchors.right: parent.horizontalCenter
-        anchors.rightMargin: 2
+        width: parent.width < 216 ? parent.width : Math.floor((parent.width - 8) / 2)
 
         titleText: qsTrc("inspector", "Width")
         propertyItem: root.model ? root.model.frameWidth : null

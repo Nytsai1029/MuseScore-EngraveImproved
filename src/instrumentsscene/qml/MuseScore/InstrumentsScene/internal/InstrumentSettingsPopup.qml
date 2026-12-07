@@ -24,11 +24,13 @@ import QtQuick 2.15
 import Muse.Ui 1.0
 import Muse.UiComponents 1.0
 import MuseScore.InstrumentsScene 1.0
+import MuseScore.Atelier 1.0
 
 StyledPopupView {
     id: root
 
     property bool needActiveFirstItem: false
+    readonly property bool atelierStyle: ui.theme.skin === "atelier"
 
     signal replaceInstrumentRequested()
     signal resetAllFormattingRequested()
@@ -69,6 +71,8 @@ StyledPopupView {
             StyledTextLabel {
                 id: nameLabel
                 width: parent.width
+                font: root.atelierStyle ? AtStyle.font(12, Font.Medium) : ui.theme.bodyFont
+                color: root.atelierStyle ? AtStyle.text2 : ui.theme.fontPrimaryColor
                 text: settingsModel.isMainScore ? qsTrc("layoutpanel/instrumentsettingspopup", "Name on main score") :
                                                   qsTrc("layoutpanel/instrumentsettingspopup", "Name on part score")
                 horizontalAlignment: Text.AlignLeft
@@ -98,6 +102,8 @@ StyledPopupView {
             StyledTextLabel {
                 id: abbreviatureLabel
                 width: parent.width
+                font: root.atelierStyle ? AtStyle.font(12, Font.Medium) : ui.theme.bodyFont
+                color: root.atelierStyle ? AtStyle.text2 : ui.theme.fontPrimaryColor
                 text: qsTrc("layoutpanel/instrumentsettingspopup", "Abbreviated name")
                 horizontalAlignment: Text.AlignLeft
             }
@@ -117,7 +123,9 @@ StyledPopupView {
             }
         }
 
-        SeparatorLine {}
+        SeparatorLine {
+            color: root.atelierStyle ? AtStyle.dividerHairline : ui.theme.strokeColor
+        }
 
         Column {
             width: parent.width
@@ -127,7 +135,8 @@ StyledPopupView {
                 id: hideEmptyStavesLabel
                 width: parent.width
                 text: qsTrc("layoutpanel/instrumentsettingspopup", "Hide empty staves")
-                font: ui.theme.bodyBoldFont
+                font: root.atelierStyle ? AtStyle.font(12, Font.DemiBold) : ui.theme.bodyBoldFont
+                color: root.atelierStyle ? AtStyle.text2 : ui.theme.fontPrimaryColor
                 horizontalAlignment: Text.AlignLeft
             }
 
@@ -166,6 +175,8 @@ StyledPopupView {
                 width: parent.width
                 visible: settingsModel.hasMultipleStaves
                 enabled: settingsModel.hideWhenEmpty !== 2 // Not "Never hide"
+                showAsSwitch: root.atelierStyle
+                switchOnRight: root.atelierStyle
 
                 navigation.panel: root.navigationPanel
                 navigation.row: 6
@@ -179,7 +190,9 @@ StyledPopupView {
             }
         }
 
-        SeparatorLine {}
+        SeparatorLine {
+            color: root.atelierStyle ? AtStyle.dividerHairline : ui.theme.strokeColor
+        }
 
         Column {
             width: parent.width

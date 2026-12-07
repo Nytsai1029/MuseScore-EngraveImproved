@@ -40,9 +40,7 @@ ExpandableBlank {
     width: parent.width
 
     contentItemComponent: SpinBoxPropertyView {
-        anchors.left: parent.left
-        anchors.right: parent.horizontalCenter
-        anchors.rightMargin: 2
+        width: parent.width < 216 ? parent.width : Math.floor((parent.width - 8) / 2)
 
         navigationName: "Time stretch"
         navigationPanel: root.navigation.panel

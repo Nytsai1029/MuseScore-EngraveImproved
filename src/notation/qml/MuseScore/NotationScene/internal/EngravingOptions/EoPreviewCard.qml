@@ -20,21 +20,24 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 import QtQuick 2.15
+import QtQuick.Window
 
 import Muse.Ui 1.0
 import Muse.UiComponents 1.0
+import Muse.GraphicalEffects 1.0
 import MuseScore.NotationScene 1.0
 import MuseScore.Atelier 1.0
 
 //! NOTE: a picture of music on a piece of paper (see EngravingPreview).
-//! The paper is white whatever the theme is: it is what the page of the score looks like.
-//! Music which is not valid is not drawn: what is wrong with it is written instead, so that the author
-//! of a page sees it at once
+//! The paper is crisp opaque white whatever the theme is. When `elevated` and `showHud` are enabled
+//! (in EoPreviewPane), soft guarded GPU elevation shadows and sleek floating frosted HUD pills
+//! (Compare / Default / Guides / Reset + Zoom) float cleanly over the paper canvas.
 Rectangle {
     id: root
 
     property alias music: preview.music
     property alias overrides: preview.overrides
+    property alias sessionOverrides: preview.sessionOverrides
     property alias systemWidth: preview.systemWidth
     property alias showsPage: preview.showsPage
     property alias zoom: preview.zoom
@@ -60,10 +63,31 @@ Rectangle {
     readonly property alias isDragging: preview.isDragging
     readonly property alias dragValue: preview.dragValue
 
-    //! NOTE: optional live readout shown in the corner while dragging or holding a comparison button
+    //! NOTE: optional live readout shown in the top-right corner while dragging or holding comparison
     property string dragReadoutText: ""
     property string comparePillText: ""
     property bool comparePillAccent: true
+
+    //! NOTE: enabled in EoPreviewPane (disabled in compact EoTilesEditor choice tiles)
+    property bool elevated: false
+    property bool showHud: false
+
+    //! NOTE: HUD state wired from EoPreviewPane when showHud is true
+    property real userScale: 1.0
+    property bool canShowGuides: false
+    property bool canCompareDefault: false
+    property string guidesToolTip: ""
+    property string compareToolTip: ""
+    property string defaultToolTip: ""
+    property NavigationPanel navigationPanel: null
+
+    readonly property bool compareHeld: showHud && hudCompareBtn.held
+    readonly property bool defaultHeld: showHud && hudDefaultBtn.held
+
+    function clearCompareToggles() {
+        hudCompareBtn.keyToggled = false
+        hudDefaultBtn.keyToggled = false
+    }
 
     //! NOTE: the handle was let go after dragging
     signal valueDropped(var value)
@@ -71,32 +95,74 @@ Rectangle {
     //! NOTE: user pressed Ctrl/Cmd + mouse wheel over the preview card
     signal wheelZoomRequested(real stepDelta)
 
+    //! NOTE: HUD button signals
+    signal zoomInRequested()
+    signal zoomOutRequested()
+    signal zoomResetRequested()
+    signal toggleGuidesRequested()
+    signal resetOptionRequested()
+
     //! NOTE: the room around the picture
     property int padding: 14
+    readonly property int bottomContentPadding: showHud ? 44 : padding
+    readonly property bool compactHud: width < 330
 
     readonly property alias contentSize: preview.contentSize
 
     implicitWidth: preview.contentSize.width + 2 * padding
     implicitHeight: preview.error ? errorLabel.implicitHeight + 2 * padding
-                                  : preview.contentSize.height + 2 * padding
+                                  : preview.contentSize.height + padding + bottomContentPadding
 
-    radius: 8
+    radius: elevated ? 12 : 8
     color: "#FFFFFF"
     border.width: 1
-    border.color: AtStyle.stroke
+    border.color: elevated ? AtStyle.cardBorder : AtStyle.stroke
+
+    //! NOTE: guarded soft GPU drop shadow for the elevated preview sheet
+    Loader {
+        anchors.fill: parent
+        z: -1
+        active: root.elevated
+                && ui.isEffectsAllowed
+                && root.GraphicsInfo.api !== GraphicsInfo.Software
+                && !AtStyle.highContrastEffective
+
+        sourceComponent: Item {
+            anchors.fill: parent
+
+            StyledRectangularShadow {
+                anchors.fill: parent
+                offset.x: 0
+                offset.y: AtStyle.dark ? 8 : 6
+                blur: AtStyle.dark ? 24 : 18
+                radius: root.radius
+                color: AtStyle.dark ? Qt.rgba(0, 0, 0, 0.44) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.09)
+            }
+
+            StyledRectangularShadow {
+                anchors.fill: parent
+                offset.x: 0
+                offset.y: 1
+                blur: 4
+                radius: root.radius
+                color: AtStyle.dark ? Qt.rgba(0, 0, 0, 0.34) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.06)
+            }
+        }
+    }
 
     //! NOTE: a picture wider or taller than the paper is scrolled inside it with scrollbars
     StyledFlickable {
         id: flick
 
         anchors.fill: parent
+        anchors.margins: 1
 
         boundsBehavior: Flickable.StopAtBounds
         interactive: !preview.isDragging && (contentWidth > width || contentHeight > height)
         clip: true
 
         contentWidth: preview.width + 2 * root.padding
-        contentHeight: preview.height + 2 * root.padding
+        contentHeight: preview.height + root.padding + root.bottomContentPadding
 
         property bool pendingScrollToChange: false
 
@@ -143,7 +209,7 @@ Rectangle {
             x: root.padding
             y: root.padding
             width: Math.max(flick.width - 2 * root.padding, contentSize.width)
-            height: Math.max(flick.height - 2 * root.padding, contentSize.height)
+            height: Math.max(flick.height - root.padding - root.bottomContentPadding, contentSize.height)
 
             accentColor: AtStyle.accent
 
@@ -170,30 +236,322 @@ Rectangle {
         }
     }
 
+    // ----- top-right live readout / handle cue pill -----
+
     Rectangle {
-        readonly property string pillText: preview.isDragging && Boolean(root.dragReadoutText)
-                                           ? root.dragReadoutText
-                                           : (!preview.isDragging ? root.comparePillText : "")
+        id: statusPill
+
+        readonly property string pillText: {
+            if (preview.isDragging && Boolean(root.dragReadoutText)) {
+                return root.dragReadoutText
+            }
+            if (!preview.isDragging && Boolean(root.comparePillText)) {
+                return root.comparePillText
+            }
+            return ""
+        }
         readonly property bool isAccent: preview.isDragging || root.comparePillAccent
 
         anchors.top: parent.top
         anchors.right: parent.right
         anchors.margins: 8
-        z: 2
+        z: 3
 
         visible: Boolean(pillText)
-        width: dragReadoutLabel.implicitWidth + 16
-        height: dragReadoutLabel.implicitHeight + 8
-        radius: 6
-        color: isAccent ? AtStyle.accent : "#32353E"
+        width: dragReadoutLabel.implicitWidth + 18
+        height: 24
+        radius: 12
+        color: isAccent ? AtStyle.accent : "#2A2D36"
 
         StyledTextLabel {
             id: dragReadoutLabel
 
             anchors.centerIn: parent
-            text: parent.pillText
-            font: AtStyle.font(11.5, Font.DemiBold)
+            text: statusPill.pillText
+            font: AtStyle.tabularFont(11, Font.DemiBold)
             color: "#FFFFFF"
+        }
+    }
+
+    //! NOTE: subtle interactive cue pill when a draggable handle is ready on the preview
+    AtGlassSurface {
+        anchors.top: parent.top
+        anchors.right: parent.right
+        anchors.margins: 8
+        z: 2
+
+        tier: "pill"
+        backdrop: null
+        shadowEnabled: false
+        visible: root.showHud && !statusPill.visible && preview.hasHandle && preview.showsHandles && !preview.isDragging
+        width: handleHintRow.implicitWidth + 16
+        height: 22
+        radius: 11
+
+        Row {
+            id: handleHintRow
+            anchors.centerIn: parent
+            spacing: 5
+
+            Rectangle {
+                anchors.verticalCenter: parent.verticalCenter
+                width: 6
+                height: 6
+                radius: 3
+                color: AtStyle.accent
+            }
+
+            StyledTextLabel {
+                anchors.verticalCenter: parent.verticalCenter
+                text: qsTrc("notation/engravingoptions", "Drag handle")
+                font: AtStyle.font(11, Font.Medium)
+                color: AtStyle.text2
+            }
+        }
+    }
+
+    // ----- bottom-left floating glass HUD pill (Guides · Compare · Default · Reset) -----
+
+    AtGlassSurface {
+        id: leftHudPill
+
+        anchors.left: parent.left
+        anchors.bottom: parent.bottom
+        anchors.margins: 8
+        z: 3
+
+        tier: "pill"
+        backdrop: null
+        visible: root.showHud && !preview.error
+                 && (root.canShowGuides || preview.hasEffect || root.canCompareDefault)
+        width: leftHudRow.implicitWidth + 8
+        height: 28
+        radius: 14
+
+        MouseArea {
+            anchors.fill: parent
+            acceptedButtons: Qt.AllButtons
+            onWheel: function(wheel) { wheel.accepted = true }
+        }
+
+        Row {
+            id: leftHudRow
+
+            anchors.centerIn: parent
+            spacing: 2
+
+            AtToolButton {
+                id: hudGuidesBtn
+
+                anchors.verticalCenter: parent.verticalCenter
+                width: 24
+                height: 24
+                pill: true
+                visible: root.canShowGuides
+
+                shape: "eye"
+                checked: root.showsHandles
+                checkedStyle: "soft"
+                toolTipTitle: root.guidesToolTip
+
+                navigation.panel: root.navigationPanel
+                navigation.row: 90000000
+                navigation.column: 1
+                navigation.name: "ShowHandles"
+                navigation.accessible.name: root.guidesToolTip
+
+                onClicked: {
+                    root.toggleGuidesRequested()
+                }
+            }
+
+            AtToolButton {
+                id: hudCompareBtn
+
+                property bool keyToggled: false
+                readonly property bool held: (mouseArea.pressed || keyToggled) && enabled
+
+                anchors.verticalCenter: parent.verticalCenter
+                height: 24
+                pill: true
+                visible: preview.hasEffect
+                enabled: visible && !preview.isDragging
+                checked: held
+                checkedStyle: "accent"
+                isClickOnKeyNavTriggered: false
+
+                text: qsTrc("notation/engravingoptions", "Compare")
+                textFont: AtStyle.font(11, Font.Medium)
+                toolTipTitle: root.compareToolTip
+
+                navigation.panel: root.navigationPanel
+                navigation.row: 90000050
+                navigation.column: 1
+                navigation.name: "PreviewCompare"
+                navigation.accessible.name: root.compareToolTip
+
+                navigation.onTriggered: {
+                    keyToggled = !keyToggled
+                }
+                navigation.onActiveChanged: {
+                    if (!navigation.active) {
+                        keyToggled = false
+                    }
+                }
+                onVisibleChanged: {
+                    if (!visible) {
+                        keyToggled = false
+                    }
+                }
+            }
+
+            AtToolButton {
+                id: hudDefaultBtn
+
+                property bool keyToggled: false
+                readonly property bool held: (mouseArea.pressed || keyToggled) && enabled
+
+                anchors.verticalCenter: parent.verticalCenter
+                height: 24
+                pill: true
+                visible: root.canCompareDefault
+                enabled: visible && !preview.isDragging
+                checked: held
+                checkedStyle: "raised"
+                isClickOnKeyNavTriggered: false
+
+                text: qsTrc("notation/engravingoptions", "Default")
+                textFont: AtStyle.font(11, Font.Medium)
+                toolTipTitle: root.defaultToolTip
+
+                navigation.panel: root.navigationPanel
+                navigation.row: 90000050
+                navigation.column: 2
+                navigation.name: "PreviewCompareDefault"
+                navigation.accessible.name: root.defaultToolTip
+
+                navigation.onTriggered: {
+                    keyToggled = !keyToggled
+                }
+                navigation.onActiveChanged: {
+                    if (!navigation.active) {
+                        keyToggled = false
+                    }
+                }
+                onVisibleChanged: {
+                    if (!visible) {
+                        keyToggled = false
+                    }
+                }
+            }
+
+            AtToolButton {
+                id: hudResetBtn
+
+                anchors.verticalCenter: parent.verticalCenter
+                width: 24
+                height: 24
+                pill: true
+                visible: root.canCompareDefault && !root.compactHud
+
+                shape: "reset"
+                toolTipTitle: qsTrc("notation/engravingoptions", "Reset to default")
+
+                navigation.panel: root.navigationPanel
+                navigation.row: 90000050
+                navigation.column: 3
+                navigation.name: "PreviewResetActive"
+
+                onClicked: {
+                    root.resetOptionRequested()
+                }
+            }
+        }
+    }
+
+    // ----- bottom-right floating glass Zoom HUD pill -----
+
+    AtGlassSurface {
+        id: zoomHudPill
+
+        anchors.right: parent.right
+        anchors.bottom: parent.bottom
+        anchors.margins: 8
+        z: 3
+
+        tier: "pill"
+        backdrop: null
+        visible: root.showHud && !preview.error
+        width: zoomHudRow.implicitWidth + 6
+        height: 28
+        radius: 14
+
+        MouseArea {
+            anchors.fill: parent
+            acceptedButtons: Qt.AllButtons
+            onWheel: function(wheel) { wheel.accepted = true }
+        }
+
+        Row {
+            id: zoomHudRow
+
+            anchors.centerIn: parent
+            spacing: 1
+
+            AtToolButton {
+                anchors.verticalCenter: parent.verticalCenter
+                width: 22
+                height: 22
+                pill: true
+
+                shape: "minus"
+                enabled: root.userScale > 0.5
+                toolTipTitle: qsTrc("notation", "Zoom out")
+
+                navigation.panel: root.navigationPanel
+                navigation.row: 90000000
+                navigation.column: 2
+                navigation.name: "PreviewZoomOut"
+
+                onClicked: root.zoomOutRequested()
+            }
+
+            AtToolButton {
+                anchors.verticalCenter: parent.verticalCenter
+                width: 44
+                height: 22
+                pill: true
+
+                text: Math.round(root.userScale * 100) + "%"
+                textFont: AtStyle.tabularFont(11, Font.Medium)
+                contentColor: AtStyle.text2
+                toolTipTitle: qsTrc("notation/engravingoptions", "Reset zoom")
+
+                navigation.panel: root.navigationPanel
+                navigation.row: 90000000
+                navigation.column: 3
+                navigation.name: "PreviewZoomReset"
+
+                onClicked: root.zoomResetRequested()
+            }
+
+            AtToolButton {
+                anchors.verticalCenter: parent.verticalCenter
+                width: 22
+                height: 22
+                pill: true
+
+                shape: "plus"
+                enabled: root.userScale < 3.0
+                toolTipTitle: qsTrc("notation", "Zoom in")
+
+                navigation.panel: root.navigationPanel
+                navigation.row: 90000000
+                navigation.column: 4
+                navigation.name: "PreviewZoomIn"
+
+                onClicked: root.zoomInRequested()
+            }
         }
     }
 

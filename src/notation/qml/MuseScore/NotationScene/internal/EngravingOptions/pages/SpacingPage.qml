@@ -929,6 +929,16 @@ EoPage {
                 max: 5
             }
         }
+
+        EoNumber {
+            sid: "barGraceDistance"
+            music: "c''4 | \\acciaccatura e''8 d''4"
+            musicStyle: ({ spacingDensity: 1.0 })
+            title: qsTrc("EditStyleBase", "Barline to grace note:")
+            hint: qsTrc("notation/engravingoptions",
+                        "Horizontal gap between a barline and a leading grace note at the start of a measure.")
+            step: 0.1
+        }
     }
 
     EoSection {

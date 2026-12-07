@@ -21,16 +21,22 @@
  */
 import QtQuick 2.15
 
+import Muse.Ui 1.0
 import Muse.UiComponents 1.0
+import MuseScore.Atelier 1.0
 
-Row {
+Item {
     id: root
+
+    readonly property bool atelierStyle: ui.theme.skin === "atelier"
+    property bool fullWidth: atelierStyle
 
     property alias isOpened: comboBox.isOpened
 
     property alias title: titleLabel.text
 
     property real columnWidth: 208
+    property int spacing: 12
 
     property alias currentIndex: comboBox.currentIndex
     property alias currentValue: comboBox.currentValue
@@ -41,7 +47,12 @@ Row {
 
     signal valueEdited(int newIndex, var newValue)
 
-    spacing: 12
+    implicitWidth: (fullWidth ? titleLabel.implicitWidth : columnWidth) + spacing + comboBox.width
+    implicitHeight: Math.max(fullWidth ? 32 : 0, titleLabel.implicitHeight, comboBox.height)
+    width: fullWidth ? (parent ? parent.width : implicitWidth) : (titleLabel.width + spacing + comboBox.width)
+    height: implicitHeight
+
+    opacity: root.enabled ? 1.0 : ui.theme.itemOpacityDisabled
 
     function indexOfValue(value) {
         return comboBox.indexOfValue(value)
@@ -50,18 +61,28 @@ Row {
     StyledTextLabel {
         id: titleLabel
 
-        width: root.columnWidth
+        x: 0
+        width: root.fullWidth
+               ? Math.max(0, root.width - comboBox.width - root.spacing)
+               : root.columnWidth
         anchors.verticalCenter: parent.verticalCenter
 
         horizontalAlignment: Qt.AlignLeft
         wrapMode: Text.WordWrap
         maximumLineCount: 2
+
+        font: root.atelierStyle ? AtStyle.font(13, Font.Normal) : ui.theme.bodyFont
+        color: root.atelierStyle ? AtStyle.text : ui.theme.fontPrimaryColor
     }
 
     StyledDropdown {
         id: comboBox
 
-        width: root.columnWidth
+        x: root.fullWidth
+           ? Math.max(0, root.width - width)
+           : (titleLabel.width + root.spacing)
+        width: root.atelierStyle ? 220 : root.columnWidth
+        anchors.verticalCenter: parent.verticalCenter
 
         navigation.accessible.name: root.title + " " + currentText
 

@@ -21,6 +21,8 @@
  */
 #include "popupwindow_qquickview.h"
 
+#include <QGuiApplication>
+#include <QSurfaceFormat>
 #include <QTimer>
 
 #include "log.h"
@@ -57,6 +59,15 @@ static Qt::WindowFlags resolveWindowFlags()
     return flags;
 }
 
+static bool isCocoaPlatform()
+{
+#ifdef Q_OS_MAC
+    return qGuiApp && qGuiApp->platformName() == QLatin1String("cocoa");
+#else
+    return false;
+#endif
+}
+
 PopupWindow_QQuickView::PopupWindow_QQuickView(const modularity::ContextPtr& iocCtx, QObject* parent)
     : IPopupWindow(parent), muse::Injectable(iocCtx)
 {
@@ -65,16 +76,25 @@ PopupWindow_QQuickView::PopupWindow_QQuickView(const modularity::ContextPtr& ioc
 
 PopupWindow_QQuickView::~PopupWindow_QQuickView()
 {
+    clearWindowChrome();
     delete m_view;
 }
 
-void PopupWindow_QQuickView::init(QQmlEngine* engine, bool isDialogMode, bool isFrameless)
+void PopupWindow_QQuickView::init(QQmlEngine* engine, bool isDialogMode, bool isFrameless,
+                                  const ui::WindowChromeConfig& chromeConfig)
 {
-    QQuickWindow::setDefaultAlphaBuffer(!isDialogMode);
+    m_isDialogMode = isDialogMode;
+    m_isFrameless = isFrameless;
+    m_chromeConfig = chromeConfig;
 
     //! NOTE: do not set the window when constructing the view
     //! This causes different bugs on different OS (e.g., no transparency for popups on windows)
     m_view = new QQuickView(engine, nullptr);
+
+    // Configure alpha per window rather than mutating QQuickWindow::setDefaultAlphaBuffer() globally.
+    QSurfaceFormat format = QSurfaceFormat::defaultFormat();
+    format.setAlphaBufferSize(wantsAlphaBuffer() ? 8 : 0);
+    m_view->setFormat(format);
 
     //! NOTE: We must set the parent
     //! Otherwise, the garbage collector may take ownership of the view and destroy it when we don't expect it
@@ -94,29 +114,24 @@ void PopupWindow_QQuickView::init(QQmlEngine* engine, bool isDialogMode, bool is
     if (isDialogMode) {
         m_view->setFlags(Qt::Dialog);
         m_view->setIcon(QIcon(uiConfiguration()->appIconPath().toString()));
-
-        if (isFrameless) {
-            m_view->setColor(QColor(Qt::transparent));
-        } else {
-            auto updateBackgroundColor = [this]() {
-                if (!m_view) {
-                    return;
-                }
-
-                QString bgColorStr = uiConfiguration()->currentTheme().values.value(ui::BACKGROUND_PRIMARY_COLOR).toString();
-                m_view->setColor(QColor(bgColorStr));
-            };
-
-            uiConfiguration()->currentThemeChanged().onNotify(this, updateBackgroundColor);
-
-            updateBackgroundColor();
-        }
     }
     // popup
     else {
         m_view->setFlags(resolveWindowFlags());
-        m_view->setColor(QColor(Qt::transparent));
     }
+
+    auto onAppearanceChanged = [this]() {
+        updateWindowColor();
+        if (m_view && m_view->isVisible()) {
+            applyWindowChrome();
+        }
+    };
+
+    uiConfiguration()->currentThemeChanged().onNotify(this, onAppearanceChanged);
+    uiConfiguration()->glassAppearance().notification.onNotify(this, onAppearanceChanged);
+    uiConfiguration()->accessibilityChanged().onNotify(this, onAppearanceChanged);
+
+    updateWindowColor();
 
     // TODO: Can't use new `connect` syntax because the QQuickView::closing
     // has a parameter of type QQuickCloseEvent, which is not public, so we
@@ -191,14 +206,29 @@ void PopupWindow_QQuickView::show(QScreen* screen, QRect geometry, bool activate
         }
     });
 
+    updateWindowColor();
+
+    // Apply unified/glass chrome before mapping so first frame has no legacy titlebar flash
+    // and integrated header height is already reflected in rootObject implicitHeight.
+    applyWindowChrome();
+
+    QQuickItem* item = m_view->rootObject();
+    if (item && item->implicitWidth() > 0 && item->implicitHeight() > 0) {
+        updateSize(QSize(item->implicitWidth(), item->implicitHeight()));
+    }
+
     m_view->show();
+
+    // Re-sync after QCocoaWindow::setVisible(true) so standard button layout and insets are final.
+    applyWindowChrome();
 
     if (activateFocus) {
         m_view->requestActivate();
     }
 
-    QQuickItem* item = m_view->rootObject();
-    updateSize(QSize(item->implicitWidth(), item->implicitHeight()));
+    if (item) {
+        updateSize(QSize(item->implicitWidth(), item->implicitHeight()));
+    }
 
     if (activateFocus) {
         QTimer::singleShot(0, this, [this]() {
@@ -261,6 +291,7 @@ void PopupWindow_QQuickView::setResizable(bool resizable)
     m_resizable = resizable;
     if (m_view && isVisible()) {
         updateSize(m_view->size());
+        applyWindowChrome();
     }
 }
 
@@ -284,11 +315,52 @@ void PopupWindow_QQuickView::setTakeFocusOnClick(bool takeFocusOnClick)
     m_takeFocusOnClick = takeFocusOnClick;
 }
 
+void PopupWindow_QQuickView::setWindowChromeConfig(const ui::WindowChromeConfig& config)
+{
+    m_chromeConfig = config;
+    updateWindowColor();
+
+    if (m_view && m_view->isVisible()) {
+        applyWindowChrome();
+    }
+}
+
+muse::ui::WindowChromeMetrics PopupWindow_QQuickView::windowChromeMetrics() const
+{
+    return m_chromeMetrics;
+}
+
+void PopupWindow_QQuickView::updateNativeGlassRegion(const QRectF& rectInWindow, qreal cornerRadius, qreal opacity)
+{
+    m_hasNativeGlassRegion = true;
+    m_nativeGlassRect = rectInWindow;
+    m_nativeGlassRadius = cornerRadius;
+    m_nativeGlassOpacity = opacity;
+
+    if (m_view && uiConfiguration() && m_chromeMetrics.nativeGlassActive) {
+        uiConfiguration()->updateNativeGlassRegion(m_view, rectInWindow, cornerRadius, opacity);
+    }
+}
+
+void PopupWindow_QQuickView::clearWindowChrome()
+{
+    if (!m_view || !uiConfiguration()) {
+        return;
+    }
+
+    if (m_chromeMetrics.titleBarMerged || m_chromeMetrics.nativeGlassActive) {
+        uiConfiguration()->clearWindowChrome(m_view);
+        m_chromeMetrics = {};
+        emit windowChromeMetricsChanged();
+    }
+}
+
 bool PopupWindow_QQuickView::eventFilter(QObject* watched, QEvent* event)
 {
     if (watched == m_view) {
         switch (event->type()) {
         case QEvent::Hide:
+            clearWindowChrome();
             if (m_onHidden) {
                 m_onHidden();
             }
@@ -328,5 +400,85 @@ void PopupWindow_QQuickView::updateSize(const QSize& newSize)
         m_view->setMinimumSize(newSize);
         m_view->setMaximumSize(newSize);
         m_view->resize(newSize);
+    }
+}
+
+bool PopupWindow_QQuickView::wantsAlphaBuffer() const
+{
+    if (!m_isDialogMode || m_isFrameless || (m_view && m_view->flags().testFlag(Qt::FramelessWindowHint))) {
+        return true;
+    }
+
+    if (!uiConfiguration() || uiConfiguration()->currentSkin() != "atelier") {
+        return false;
+    }
+
+    return isCocoaPlatform()
+           && m_chromeConfig.mode != ui::WindowChromeMode::NativeDefault
+           && m_chromeConfig.enableNativeGlass;
+}
+
+void PopupWindow_QQuickView::updateWindowColor()
+{
+    if (!m_view) {
+        return;
+    }
+
+    if (wantsAlphaBuffer()) {
+        m_view->setColor(QColor(Qt::transparent));
+        return;
+    }
+
+    QString bgColorStr = uiConfiguration()->currentTheme().values.value(ui::BACKGROUND_PRIMARY_COLOR).toString();
+    m_view->setColor(QColor(bgColorStr));
+}
+
+muse::ui::WindowChromeConfig PopupWindow_QQuickView::resolvedChromeConfig() const
+{
+    ui::WindowChromeConfig cfg = m_chromeConfig;
+    if (!uiConfiguration() || uiConfiguration()->currentSkin() != "atelier") {
+        cfg.mode = ui::WindowChromeMode::NativeDefault;
+        cfg.enableNativeGlass = false;
+        return cfg;
+    }
+
+    cfg.resizable = m_resizable;
+    cfg.isDark = uiConfiguration()->isDarkMode();
+    cfg.isTinted = (uiConfiguration()->glassAppearance().val == "tinted");
+    cfg.reduceTransparency = uiConfiguration()->isReduceTransparency();
+    cfg.highContrast = uiConfiguration()->isHighContrast() || uiConfiguration()->isIncreaseContrast();
+    if (cfg.reduceTransparency || cfg.highContrast) {
+        cfg.enableNativeGlass = false;
+    }
+
+    return cfg;
+}
+
+void PopupWindow_QQuickView::applyWindowChrome()
+{
+    if (!m_view || !uiConfiguration()) {
+        return;
+    }
+
+    const ui::WindowChromeConfig cfg = resolvedChromeConfig();
+    if (cfg.mode == ui::WindowChromeMode::NativeDefault
+        && !m_chromeMetrics.titleBarMerged
+        && !m_chromeMetrics.nativeGlassActive) {
+        return;
+    }
+
+    const ui::WindowChromeMetrics metrics = uiConfiguration()->applyWindowChrome(m_view, cfg);
+    const bool changed = (metrics.titleBarMerged != m_chromeMetrics.titleBarMerged)
+                         || (metrics.nativeGlassActive != m_chromeMetrics.nativeGlassActive)
+                         || (metrics.titleBarLeftInset != m_chromeMetrics.titleBarLeftInset)
+                         || (metrics.titleBarRightInset != m_chromeMetrics.titleBarRightInset);
+    m_chromeMetrics = metrics;
+
+    if (m_chromeMetrics.nativeGlassActive && m_hasNativeGlassRegion) {
+        uiConfiguration()->updateNativeGlassRegion(m_view, m_nativeGlassRect, m_nativeGlassRadius, m_nativeGlassOpacity);
+    }
+
+    if (changed) {
+        emit windowChromeMetricsChanged();
     }
 }

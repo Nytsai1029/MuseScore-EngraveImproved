@@ -44,16 +44,11 @@ Column {
         scoreFontSection.focusOnFirst()
     }
 
-    Item {
-        height: childrenRect.height
-        width: parent.width
-        
-        SpinBoxPropertyView {
-            id: symbolSize
+    InspectorAdaptiveRow {
+        collapseThreshold: 216
 
-            anchors.left: parent.left
-            anchors.right: parent.horizontalCenter
-            anchors.rightMargin: 8
+        first: SpinBoxPropertyView {
+            id: symbolSize
 
             navigationName: "Scale"
             navigationPanel: root.navigationPanel
@@ -69,11 +64,8 @@ Column {
             maxValue: 1000
         }
 
-        SpinBoxPropertyView {
+        second: SpinBoxPropertyView {
             id: symAngle
-
-            anchors.left: parent.horizontalCenter
-            anchors.right: parent.right
 
             navigationName: "Rotation"
             navigationPanel: root.navigationPanel
@@ -91,21 +83,16 @@ Column {
         }
     }
 
-    Item {
+    InspectorAdaptiveRow {
         readonly property bool showKeyboardHandControls: root.model
             && root.model.keyboardHandShortSide
             && root.model.keyboardHandShortSide.isVisible
 
-        height: showKeyboardHandControls ? childrenRect.height : 0
-        width: parent.width
+        collapseThreshold: 216
         visible: showKeyboardHandControls
 
-        SpinBoxPropertyView {
+        first: SpinBoxPropertyView {
             id: keyboardHandShortSide
-
-            anchors.left: parent.left
-            anchors.right: parent.horizontalCenter
-            anchors.rightMargin: 8
 
             navigationName: "ShortSide"
             navigationPanel: root.navigationPanel
@@ -121,11 +108,8 @@ Column {
             maxValue: 20
         }
 
-        SpinBoxPropertyView {
+        second: SpinBoxPropertyView {
             id: keyboardHandLongSide
-
-            anchors.left: parent.horizontalCenter
-            anchors.right: parent.right
 
             navigationName: "LongSide"
             navigationPanel: root.navigationPanel
@@ -172,21 +156,16 @@ Column {
         }
     }
 
-    Item {
+    InspectorAdaptiveRow {
         readonly property bool showTimeSigBracketControls: root.model
             && root.model.timeSigBracketHeight
             && root.model.timeSigBracketHeight.isVisible
 
-        height: showTimeSigBracketControls ? childrenRect.height : 0
-        width: parent.width
+        collapseThreshold: 216
         visible: showTimeSigBracketControls
 
-        SpinBoxPropertyView {
+        first: SpinBoxPropertyView {
             id: timeSigBracketHeight
-
-            anchors.left: parent.left
-            anchors.right: parent.horizontalCenter
-            anchors.rightMargin: 8
 
             navigationName: "Height"
             navigationPanel: root.navigationPanel
@@ -202,11 +181,8 @@ Column {
             maxValue: 40
         }
 
-        SpinBoxPropertyView {
+        second: SpinBoxPropertyView {
             id: timeSigBracketTopHook
-
-            anchors.left: parent.horizontalCenter
-            anchors.right: parent.right
 
             navigationName: "TopHook"
             navigationPanel: root.navigationPanel
@@ -223,21 +199,16 @@ Column {
         }
     }
 
-    Item {
+    InspectorAdaptiveRow {
         readonly property bool showTimeSigBracketControls: root.model
             && root.model.timeSigBracketBottomHook
             && root.model.timeSigBracketBottomHook.isVisible
 
-        height: showTimeSigBracketControls ? childrenRect.height : 0
-        width: parent.width
+        collapseThreshold: 216
         visible: showTimeSigBracketControls
 
-        SpinBoxPropertyView {
+        first: SpinBoxPropertyView {
             id: timeSigBracketBottomHook
-
-            anchors.left: parent.left
-            anchors.right: parent.horizontalCenter
-            anchors.rightMargin: 8
 
             navigationName: "BottomHook"
             navigationPanel: root.navigationPanel
@@ -253,11 +224,8 @@ Column {
             maxValue: 20
         }
 
-        SpinBoxPropertyView {
+        second: SpinBoxPropertyView {
             id: timeSigBracketLineWidth
-
-            anchors.left: parent.horizontalCenter
-            anchors.right: parent.right
 
             navigationName: "BracketThickness"
             navigationPanel: root.navigationPanel

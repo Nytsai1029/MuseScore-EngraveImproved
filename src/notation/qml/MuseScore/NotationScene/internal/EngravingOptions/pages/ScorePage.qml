@@ -398,6 +398,20 @@ EoPage {
                         "pass each other sideways by less than this.")
         }
 
+        EoChoice {
+            sid: "autoplaceVerticalAlignRange"
+            music: "c'4 \\ff d'4 \\pp | e'4 \\ff f'4 \\pp"
+            title: qsTrc("EditStyleBase", "Vertical align range:")
+            hint: qsTrc("notation/engravingoptions",
+                        "Scope over which compatible markings, such as dynamics, align vertically during automatic " +
+                        "placement.")
+            choices: [
+                { value: 0, title: qsTrc("notation/editstyle", "Segment") },
+                { value: 1, title: qsTrc("notation/editstyle", "Measure") },
+                { value: 2, title: qsTrc("notation/editstyle", "System") }
+            ]
+        }
+
         EoToggle {
             sid: "autoplaceEnabled"
             music: "c'4 \\ff d'4 \\pp"

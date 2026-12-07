@@ -53,7 +53,9 @@ PreferencesPage {
             }
         }
 
-        SeparatorLine {}
+        SeparatorLine {
+            visible: !root.atelierStyle
+        }
 
         MidiDevicesSection {
             inputDeviceId: audioMidiModel.midiInputDeviceId
@@ -80,7 +82,9 @@ PreferencesPage {
             }
         }
 
-        SeparatorLine {}
+        SeparatorLine {
+            visible: !root.atelierStyle
+        }
 
         MixerSection {
             muteHiddenInstruments: audioMidiModel.muteHiddenInstruments
@@ -93,7 +97,9 @@ PreferencesPage {
             }
         }
 
-        SeparatorLine { visible: onlineSoundsSection.visible }
+        SeparatorLine {
+            visible: !root.atelierStyle && onlineSoundsSection.visible
+        }
 
         OnlineSoundsSection {
             id: onlineSoundsSection

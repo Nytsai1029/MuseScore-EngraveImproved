@@ -30,13 +30,17 @@ import "internal"
 StyledDialogView {
     id: root
 
+    readonly property bool isAtelier: ui.theme.skin === "atelier"
+
     property alias notes: view.notes
     property alias previousReleasesNotes: view.previousReleasesNotes
 
-    contentWidth: 644
-    contentHeight: 474
+    chromeMode: isAtelier ? StyledDialogView.Alert : StyledDialogView.Standard
 
-    margins: 22
+    contentWidth: 644
+    contentHeight: isAtelier ? 492 : 474
+
+    margins: isAtelier ? 24 : 22
 
     onNavigationActivateRequested: {
         buttons.focusOnFirst()
@@ -72,6 +76,7 @@ StyledDialogView {
 
         Column {
             Layout.alignment: Qt.AlignTop
+            Layout.topMargin: root.isAtelier && root.titleBarMerged ? 14 : 0
 
             spacing: 8
 

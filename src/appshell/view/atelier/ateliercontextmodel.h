@@ -21,12 +21,17 @@
  */
 #pragma once
 
+#include <string>
+#include <unordered_map>
+
 #include <QObject>
+#include <QVariantMap>
 
 #include "async/asyncable.h"
 #include "modularity/ioc.h"
 
 #include "context/iglobalcontext.h"
+#include "engraving/iengravingfontsprovider.h"
 #include "iglobalconfiguration.h"
 
 namespace mu::appshell {
@@ -44,28 +49,48 @@ class AtelierContextModel : public QObject, public muse::Injectable, public muse
     //! NOTE Empty for the full score
     Q_PROPERTY(QString partName READ partName NOTIFY notationChanged)
 
+    //! NOTE Qt font family of the active score's SMuFL engraving font
+    Q_PROPERTY(QString musicFontFamily READ musicFontFamily NOTIFY musicFontChanged)
+
     Q_PROPERTY(bool devModeEnabled READ devModeEnabled CONSTANT)
 
     muse::Inject<context::IGlobalContext> globalContext = { this };
     muse::Inject<muse::IGlobalConfiguration> globalConfiguration = { this };
+    muse::Inject<engraving::IEngravingFontsProvider> engravingFonts = { this };
 
 public:
     explicit AtelierContextModel(QObject* parent = nullptr);
 
     Q_INVOKABLE void load();
+    Q_INVOKABLE QString musicGlyph(const QString& actionOrSymName) const;
+    Q_INVOKABLE QVariantMap musicGlyphMetrics(const QString& actionOrSymName, qreal boxWidth, qreal boxHeight) const;
+    Q_INVOKABLE QVariantMap tempoNoteDisplay(const QString& rawNoteSymbol) const;
 
     bool hasProject() const;
     QString projectTitle() const;
     bool isProjectModified() const;
     QString partName() const;
+    QString musicFontFamily() const;
     bool devModeEnabled() const;
 
 signals:
     void projectChanged();
     void projectModifiedChanged();
     void notationChanged();
+    void musicFontChanged();
 
 private:
     void listenProject();
+    void listenNotation();
+    void updateMusicFont();
+
+    engraving::IEngravingFontPtr currentEngravingFont() const;
+    QString resolveQtFontFamily(const engraving::IEngravingFontPtr& font) const;
+
+    muse::async::Asyncable m_projectReceiver;
+    muse::async::Asyncable m_notationReceiver;
+    std::string m_musicFontName;
+    QString m_musicFontFamily;
+    mutable std::unordered_map<std::string, QString> m_resolvedQtFamilies;
 };
 }

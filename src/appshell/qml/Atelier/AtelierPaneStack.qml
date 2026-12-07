@@ -26,9 +26,9 @@ import Muse.UiComponents 1.0
 import MuseScore.AppShell 1.0
 import MuseScore.Atelier 1.0
 
-//! NOTE: a zone of the window which shows one of several panels.
-//! The open panels of the zone share it: if there is more than one, their titles are shown as tabs above them.
-//! The entries are { "name", "title", "component", "size" (preferred height of a drawer) }
+//! NOTE: a transparent zone inside a floating AtGlassSurface which shows one of several panels.
+//! When more than one panel is open (or alwaysShowTabs is true), an inner sliding-thumb pill bar
+//! switches between them. Entries are { "name", "title", "component", "size" }.
 Item {
     id: root
 
@@ -39,6 +39,10 @@ Item {
 
     //! NOTE: tabs are always shown (with the close button), even for a single panel
     property bool alwaysShowTabs: false
+
+    property NavigationPanel tabsNavigationPanel: null
+    property int tabsNavigationRow: -1
+    property int tabsNavigationOrderStart: 0
 
     readonly property var openEntries: {
         var result = []
@@ -63,6 +67,7 @@ Item {
         return openEntries.length > 0 ? openEntries[0] : null
     }
 
+    readonly property Component currentComponent: Boolean(currentEntry) ? currentEntry.component : null
     readonly property real preferredSize: Boolean(currentEntry) && Boolean(currentEntry.size) ? currentEntry.size : 200
     readonly property real contentY: tabs.visible ? tabs.height : 0
     readonly property alias currentItem: contentLoader.item
@@ -89,6 +94,10 @@ Item {
         model: root.openEntries
         currentName: Boolean(root.currentEntry) ? root.currentEntry.name : ""
 
+        navigationPanel: root.tabsNavigationPanel
+        navigationRow: root.tabsNavigationRow
+        navigationOrderStart: root.tabsNavigationOrderStart
+
         onActivated: function(name) {
             root.currentName = name
         }
@@ -103,8 +112,11 @@ Item {
 
         anchors.fill: parent
         anchors.topMargin: root.contentY
+        clip: true
 
-        active: root.visible && Boolean(root.currentEntry)
-        sourceComponent: Boolean(root.currentEntry) ? root.currentEntry.component : null
+        // Bind to boolean hasOpenPanels + stable Component ref (not currentEntry object)
+        // so synchronous resizeRequested -> mixerHeight -> entries updates never loop on active.
+        active: root.visible && root.hasOpenPanels
+        sourceComponent: root.currentComponent
     }
 }

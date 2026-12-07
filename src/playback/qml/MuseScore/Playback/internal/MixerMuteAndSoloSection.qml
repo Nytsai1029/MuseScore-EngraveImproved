@@ -25,6 +25,7 @@ import Muse.Ui 1.0
 import Muse.UiComponents 1.0
 import Muse.Audio 1.0
 import MuseScore.Playback 1.0
+import MuseScore.Atelier 1.0
 
 MixerPanelSection {
     id: root
@@ -45,6 +46,7 @@ MixerPanelSection {
             FlatToggleButton {
                 id: muteButton
 
+                visible: !root.atelierStyle
                 height: 20
                 width: 20
 
@@ -52,7 +54,7 @@ MixerPanelSection {
                 checked: channelItem.muted
 
                 // TODO: not use `enabled` for this, but present visually in some other way
-                enabled: !(channelItem.muted && channelItem.forceMute)
+                enabled: !root.atelierStyle && !(channelItem.muted && channelItem.forceMute)
 
                 navigation.name: "MuteButton"
                 navigation.panel: channelItem.panel
@@ -69,6 +71,36 @@ MixerPanelSection {
                 }
             }
 
+            FlatButton {
+                id: atelierMuteButton
+
+                visible: root.atelierStyle
+                height: 22
+                width: 24
+                minWidth: 0
+                margins: 0
+                backgroundRadius: 6
+
+                icon: IconCode.MUTE
+                accentButton: channelItem.muted
+
+                enabled: root.atelierStyle && !(channelItem.muted && channelItem.forceMute)
+
+                navigation.name: "MuteButton"
+                navigation.panel: channelItem.panel
+                navigation.row: root.navigationRowStart
+                navigation.accessible.name: content.accessibleName + " " + qsTrc("playback", "Mute")
+                navigation.onActiveChanged: {
+                    if (navigation.active) {
+                        root.navigateControlIndexChanged({row: navigation.row, column: navigation.column})
+                    }
+                }
+
+                onClicked: {
+                    channelItem.muted = !channelItem.muted
+                }
+            }
+
             FlatToggleButton {
                 id: soloButton
 
@@ -78,8 +110,8 @@ MixerPanelSection {
                 icon: IconCode.SOLO
                 checked: channelItem.solo
 
-                enabled: channelItem.type !== MixerChannelItem.Aux && (!channelItem.muted || channelItem.forceMute)
-                visible: channelItem.type !== MixerChannelItem.Master && channelItem.type !== MixerChannelItem.Metronome
+                enabled: !root.atelierStyle && channelItem.type !== MixerChannelItem.Aux && (!channelItem.muted || channelItem.forceMute)
+                visible: !root.atelierStyle && channelItem.type !== MixerChannelItem.Master && channelItem.type !== MixerChannelItem.Metronome
 
                 navigation.name: "SoloButton"
                 navigation.panel: channelItem.panel
@@ -92,6 +124,36 @@ MixerPanelSection {
                 }
 
                 onToggled: {
+                    channelItem.solo = !channelItem.solo
+                }
+            }
+
+            FlatButton {
+                id: atelierSoloButton
+
+                height: 22
+                width: 24
+                minWidth: 0
+                margins: 0
+                backgroundRadius: 6
+
+                icon: IconCode.SOLO
+                accentButton: channelItem.solo
+
+                enabled: root.atelierStyle && channelItem.type !== MixerChannelItem.Aux && (!channelItem.muted || channelItem.forceMute)
+                visible: root.atelierStyle && channelItem.type !== MixerChannelItem.Master && channelItem.type !== MixerChannelItem.Metronome
+
+                navigation.name: "SoloButton"
+                navigation.panel: channelItem.panel
+                navigation.row: root.navigationRowStart + 1
+                navigation.accessible.name: content.accessibleName + " " + qsTrc("playback", "Solo")
+                navigation.onActiveChanged: {
+                    if (navigation.active) {
+                        root.navigateControlIndexChanged({row: navigation.row, column: navigation.column})
+                    }
+                }
+
+                onClicked: {
                     channelItem.solo = !channelItem.solo
                 }
             }

@@ -62,7 +62,9 @@ PreferencesPage {
             }
         }
 
-        SeparatorLine { }
+        SeparatorLine {
+            visible: !root.atelierStyle
+        }
 
         ScrollPagesSection {
             orientation: preferencesModel.scrollPagesOrientation
@@ -80,7 +82,9 @@ PreferencesPage {
             }
         }
 
-        SeparatorLine { }
+        SeparatorLine {
+            visible: !root.atelierStyle
+        }
 
         MiscellaneousSection {
             selectionProximity: preferencesModel.selectionProximity

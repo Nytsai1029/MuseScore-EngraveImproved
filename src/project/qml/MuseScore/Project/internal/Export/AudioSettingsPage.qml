@@ -25,6 +25,7 @@ import QtQuick.Layouts 1.15
 import Muse.UiComponents 1.0
 import Muse.Ui 1.0
 import MuseScore.Project 1.0
+import MuseScore.Atelier 1.0
 
 ExportSettingsPage {
     id: root
@@ -85,6 +86,8 @@ ExportSettingsPage {
     StyledTextLabel {
         width: parent.width
         text: qsTrc("project/export", "Each selected part will be exported as a separate audio file.")
+        font: root.switchStyle ? AtStyle.font(11) : ui.theme.bodyFont
+        color: root.switchStyle ? AtStyle.text3 : ui.theme.fontPrimaryColor
         horizontalAlignment: Text.AlignLeft
         wrapMode: Text.WordWrap
     }

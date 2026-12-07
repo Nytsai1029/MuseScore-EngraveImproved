@@ -19,7 +19,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
-import QtQuick 2.9
+import QtQuick 2.15
 import QtQuick.Layouts 1.3
 
 import Muse.Ui 1.0
@@ -30,11 +30,21 @@ Rectangle {
     property int orientation: prv.parentIsHorizontal ? Qt.Vertical : Qt.Horizontal
     property int thickness: 1
 
-    color: ui.theme.strokeColor
+    color: {
+        if (!prv.isAtelier) {
+            return ui.theme.strokeColor
+        }
+        if (prv.isAtelierHighContrast) {
+            return ui.theme.isDark ? Qt.rgba(1, 1, 1, 0.45) : Qt.rgba(0, 0, 0, 0.35)
+        }
+        return ui.theme.isDark ? Qt.rgba(1, 1, 1, 0.09) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.08)
+    }
 
     QtObject {
         id: prv
 
+        readonly property bool isAtelier: ui.theme.skin === "atelier"
+        readonly property bool isAtelierHighContrast: isAtelier && (ui.theme.isHighContrast || ui.theme.increaseContrast)
         readonly property bool parentIsHorizontal: root.parent instanceof Row || root.parent instanceof RowLayout
         readonly property bool parentIsLayout: root.parent instanceof ColumnLayout || root.parent instanceof RowLayout || root.parent instanceof GridLayout
         readonly property bool parentIsLoader: root.parent instanceof Loader

@@ -106,6 +106,7 @@ Flow {
 
                 music: Boolean(root.musicInfo) ? root.musicInfo.music : ""
                 overrides: tile.tileOverrides
+                sessionOverrides: root.optionsModel.pendingOverrides
                 systemWidth: Boolean(root.musicInfo) ? root.musicInfo.systemWidth : 0
                 showsPage: Boolean(root.musicInfo) && root.musicInfo.showsPage
 

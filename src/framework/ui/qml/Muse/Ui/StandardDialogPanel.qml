@@ -47,6 +47,75 @@ Row {
 
     signal clicked(int buttonId, bool showAgain)
 
+    QtObject {
+        id: atelierPrv
+
+        readonly property bool isAtelier: ui.theme.skin === "atelier"
+        readonly property bool isAtelierDark: isAtelier && ui.theme.isDark
+        readonly property bool isAtelierHighContrast: isAtelier && (ui.theme.isHighContrast || ui.theme.increaseContrast)
+
+        readonly property font titleFont: Qt.font({
+            family: ui.theme.bodyFont.family,
+            pixelSize: 15,
+            weight: Font.DemiBold
+        })
+        readonly property font bodyFont: Qt.font({
+            family: ui.theme.bodyFont.family,
+            pixelSize: 13,
+            weight: Font.Normal
+        })
+
+        readonly property color primaryTextColor: isAtelierHighContrast
+                                                  ? (isAtelierDark ? "#FFFFFF" : "#000000")
+                                                  : (isAtelierDark
+                                                     ? Qt.rgba(248 / 255, 249 / 255, 252 / 255, 0.94)
+                                                     : Qt.rgba(18 / 255, 20 / 255, 26 / 255, 0.90))
+        readonly property color secondaryTextColor: isAtelierHighContrast
+                                                    ? (isAtelierDark ? "#E8EAF2" : "#1D1F26")
+                                                    : (isAtelierDark
+                                                       ? Qt.rgba(235 / 255, 237 / 255, 245 / 255, 0.78)
+                                                       : Qt.rgba(18 / 255, 20 / 255, 26 / 255, 0.68))
+
+        readonly property color iconAccentColor: {
+            switch (root.type) {
+            case "ERROR":
+                return isAtelierDark ? "#FF5B4F" : "#D9381E"
+            case "WARNING":
+                return isAtelierDark ? "#FF9F0A" : "#B25000"
+            default:
+                return ui.theme.accentColor
+            }
+        }
+
+        readonly property color iconBadgeBg: {
+            if (isAtelierHighContrast) {
+                return isAtelierDark ? "#111318" : "#FFFFFF"
+            }
+            return ui.colorWithAlphaF(iconAccentColor, isAtelierDark ? 0.18 : 0.12)
+        }
+
+        readonly property color iconBadgeBorder: {
+            if (isAtelierHighContrast) {
+                return isAtelierDark ? "#FFFFFF" : "#000000"
+            }
+            return ui.colorWithAlphaF(iconAccentColor, isAtelierDark ? 0.34 : 0.22)
+        }
+
+        function applyAtelierPillButtons() {
+            if (!isAtelier) {
+                return
+            }
+            for (var i = 0; i < buttons.count; ++i) {
+                var item = buttons.itemAt(i)
+                if (item && !Boolean(item.isSeparator) && item.backgroundRadius !== undefined) {
+                    item.backgroundRadius = Qt.binding((function(btn) {
+                        return function() { return btn.height / 2 }
+                    })(item))
+                }
+            }
+        }
+    }
+
     onCustomButtonsChanged: {
         if (!root.customButtons) {
             return
@@ -63,6 +132,8 @@ Row {
                 root.clicked(buttonId, !dontShowAgainCheckBox.checked)
             })
         }
+
+        atelierPrv.applyAtelierPillButtons()
     }
 
     function focusOnFirst() {
@@ -141,19 +212,32 @@ Row {
         }
     }
 
-    spacing: 27
+    spacing: atelierPrv.isAtelier ? 20 : 27
 
-    StyledIconLabel {
-        id: icon
+    Rectangle {
+        id: iconBadge
 
         anchors.top: parent.top
         width: 48
         height: 48
+        radius: atelierPrv.isAtelier ? 14 : 0
+        color: atelierPrv.isAtelier ? atelierPrv.iconBadgeBg : "transparent"
+        border.width: atelierPrv.isAtelier ? (atelierPrv.isAtelierHighContrast ? 1.5 : 1) : 0
+        border.color: atelierPrv.isAtelier ? atelierPrv.iconBadgeBorder : "transparent"
 
-        font.pixelSize: 48
-        iconCode: root.standardIcon(root.type)
+        visible: root.withIcon && !icon.isEmpty
 
-        visible: root.withIcon && !isEmpty
+        StyledIconLabel {
+            id: icon
+
+            anchors.centerIn: parent
+            width: atelierPrv.isAtelier ? 28 : 48
+            height: atelierPrv.isAtelier ? 28 : 48
+
+            font.pixelSize: atelierPrv.isAtelier ? 26 : 48
+            color: atelierPrv.isAtelier ? atelierPrv.iconAccentColor : ui.theme.fontPrimaryColor
+            iconCode: root.standardIcon(root.type)
+        }
     }
 
     Column {
@@ -168,18 +252,19 @@ Row {
         // But if the buttons need more space, then the dialog becomes as wide as necessary
         width: Math.max(buttons.implicitWidth, textsImplicitWidthBounded)
 
-        spacing: 18
+        spacing: atelierPrv.isAtelier ? 20 : 18
 
         Column {
             width: parent.width
             height: Math.max(implicitHeight, 32)
-            spacing: 18
+            spacing: atelierPrv.isAtelier ? 10 : 18
 
             StyledTextLabel {
                 id: titleLabel
                 width: parent.width
 
-                font: ui.theme.largeBodyBoldFont
+                font: atelierPrv.isAtelier ? atelierPrv.titleFont : ui.theme.largeBodyBoldFont
+                color: atelierPrv.isAtelier ? atelierPrv.primaryTextColor : ui.theme.fontPrimaryColor
                 horizontalAlignment: Text.AlignLeft
                 wrapMode: Text.Wrap
 
@@ -190,6 +275,11 @@ Row {
                 id: textLabel
                 width: parent.width
 
+                font: atelierPrv.isAtelier ? atelierPrv.bodyFont : ui.theme.bodyFont
+                color: atelierPrv.isAtelier
+                       ? (titleLabel.visible ? atelierPrv.secondaryTextColor : atelierPrv.primaryTextColor)
+                       : ui.theme.fontPrimaryColor
+                lineHeight: atelierPrv.isAtelier ? 1.35 : 1.0
                 horizontalAlignment: Text.AlignLeft
                 wrapMode: Text.Wrap
 
@@ -223,6 +313,9 @@ Row {
 
             navigationPanel: navPanel
             isAccessibilityDisabledWhenInit: true
+
+            onCountChanged: atelierPrv.applyAtelierPillButtons()
+            Component.onCompleted: atelierPrv.applyAtelierPillButtons()
 
             onStandardButtonClicked: function(buttonId) {
                 root.clicked(buttonId, !dontShowAgainCheckBox.checked)

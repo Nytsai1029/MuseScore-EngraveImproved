@@ -109,6 +109,9 @@ class PopupView : public QObject, public QQmlParserStatus, public Injectable, pu
     Q_PROPERTY(bool alwaysOnTop READ alwaysOnTop WRITE setAlwaysOnTop NOTIFY alwaysOnTopChanged)
     Q_PROPERTY(QVariantMap ret READ ret WRITE setRet NOTIFY retChanged)
 
+    Q_PROPERTY(bool nativeGlassActive READ nativeGlassActive NOTIFY nativeGlassActiveChanged)
+    Q_PROPERTY(bool enableNativeGlass READ enableNativeGlass WRITE setEnableNativeGlass NOTIFY enableNativeGlassChanged)
+
 public:
     Inject<ui::IMainWindow> mainWindow = { this };
     Inject<ui::IUiConfiguration> uiConfiguration = { this };
@@ -175,6 +178,7 @@ public:
     Q_INVOKABLE void toggleOpened();
 
     Q_INVOKABLE QRectF anchorGeometry() const;
+    Q_INVOKABLE void setNativeGlassRegion(qreal x, qreal y, qreal width, qreal height, qreal radius, qreal opacity = 1.0);
 
     OpenPolicies openPolicies() const;
     ClosePolicies closePolicies() const;
@@ -204,6 +208,10 @@ public:
 
     bool isContentReady() const;
     void setIsContentReady(bool ready);
+
+    bool nativeGlassActive() const;
+    bool enableNativeGlass() const;
+    void setEnableNativeGlass(bool enable);
 
 public slots:
     void setParentItem(QQuickItem* parent);
@@ -273,6 +281,9 @@ signals:
 
     void isContentReadyChanged();
 
+    void nativeGlassActiveChanged();
+    void enableNativeGlassChanged();
+
 protected:
     virtual bool isDialog() const;
     void classBegin() override;
@@ -311,6 +322,11 @@ protected:
     void activateNavigationParentControl();
 
     QQmlEngine* engine() const;
+
+    bool isAtelierSkin() const;
+    virtual ui::WindowChromeConfig resolveWindowChromeConfig() const;
+    virtual void onWindowChromeMetricsChanged();
+    void syncWindowChromeConfig();
 
     IPopupWindow* m_window = nullptr;
 
@@ -352,5 +368,12 @@ protected:
 
     PopupViewCloseController* m_closeController = nullptr;
     bool m_forceClosed = false;
+
+    bool m_enableNativeGlass = true;
+    bool m_lastNativeGlassActive = false;
+    bool m_hasPendingGlassRegion = false;
+    QRectF m_pendingGlassRect;
+    qreal m_pendingGlassRadius = 14.0;
+    qreal m_pendingGlassOpacity = 1.0;
 };
 }

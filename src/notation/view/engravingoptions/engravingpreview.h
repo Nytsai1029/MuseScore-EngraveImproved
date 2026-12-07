@@ -58,6 +58,10 @@ class EngravingPreview : public QQuickPaintedItem, public muse::Injectable, publ
     //! NOTE Style values by their names, as the dialog has them, which the picture sets whatever the score has
     Q_PROPERTY(QVariantMap overrides READ overrides WRITE setOverrides NOTIFY overridesChanged)
 
+    //! NOTE Buffered style edits from EngravingOptionsModel when liveScoreSync is paused;
+    //! applied under `overrides` so page-specific musicStyle overrides still win
+    Q_PROPERTY(QVariantMap sessionOverrides READ sessionOverrides WRITE setSessionOverrides NOTIFY sessionOverridesChanged)
+
     //! NOTE The width of the systems in staff spaces, for music which shows the end of a system.
     //! Not positive: each system is as wide as its music needs
     Q_PROPERTY(double systemWidth READ systemWidth WRITE setSystemWidth NOTIFY systemWidthChanged)
@@ -136,6 +140,9 @@ public:
     QVariantMap overrides() const;
     void setOverrides(const QVariantMap& overrides);
 
+    QVariantMap sessionOverrides() const;
+    void setSessionOverrides(const QVariantMap& overrides);
+
     double systemWidth() const;
     void setSystemWidth(double widthSp);
 
@@ -202,6 +209,7 @@ public:
 signals:
     void musicChanged();
     void overridesChanged();
+    void sessionOverridesChanged();
     void systemWidthChanged();
     void showsPageChanged();
     void zoomChanged();
@@ -278,6 +286,7 @@ private:
 
     QString m_music;
     QVariantMap m_overrides;
+    QVariantMap m_sessionOverrides;
     double m_systemWidth = 0.0;
     bool m_showsPage = false;
     double m_zoom = 1.0;

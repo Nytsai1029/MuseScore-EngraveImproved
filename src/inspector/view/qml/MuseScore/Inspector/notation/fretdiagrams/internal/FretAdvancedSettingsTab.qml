@@ -46,15 +46,11 @@ FocusableItem {
 
         spacing: 12
 
-        Item {
-            height: childrenRect.height
-            width: parent.width
+        InspectorAdaptiveRow {
+            collapseThreshold: 216
 
-            SpinBoxPropertyView {
+            first: SpinBoxPropertyView {
                 id: scaleSection
-                anchors.left: parent.left
-                anchors.right: parent.horizontalCenter
-                anchors.rightMargin: 2
 
                 titleText: qsTrc("inspector", "Scale")
                 propertyItem: root.model ? root.model.scale : null
@@ -71,11 +67,8 @@ FocusableItem {
                 navigationRowStart: root.navigationRowStart
             }
 
-            SpinBoxPropertyView {
+            second: SpinBoxPropertyView {
                 id: stringsSection
-                anchors.left: parent.horizontalCenter
-                anchors.leftMargin: 2
-                anchors.right: parent.right
 
                 titleText: qsTrc("inspector", "Strings")
                 propertyItem: root.model ? root.model.stringsCount : null
@@ -91,15 +84,11 @@ FocusableItem {
             }
         }
 
-        Item {
-            height: childrenRect.height
-            width: parent.width
+        InspectorAdaptiveRow {
+            collapseThreshold: 216
 
-            SpinBoxPropertyView {
+            first: SpinBoxPropertyView {
                 id: visibleFrets
-                anchors.left: parent.left
-                anchors.right: parent.horizontalCenter
-                anchors.rightMargin: 2
 
                 titleText: qsTrc("inspector", "Visible frets")
                 propertyItem: root.model ? root.model.fretsCount : null
@@ -114,11 +103,8 @@ FocusableItem {
                 navigationRowStart: stringsSection.navigationRowEnd + 1
             }
 
-            SpinBoxPropertyView {
+            second: SpinBoxPropertyView {
                 id: fretNumber
-                anchors.left: parent.horizontalCenter
-                anchors.leftMargin: 2
-                anchors.right: parent.right
 
                 titleText: qsTrc("inspector", "Fret number")
                 propertyItem: root.model ? root.model.fretNumber : null
@@ -136,9 +122,6 @@ FocusableItem {
 
         PropertyCheckBox {
             id: multipleDotsCheckbox
-            anchors.left: parent.left
-            anchors.right: parent.horizontalCenter
-            anchors.rightMargin: 2
 
             text: qsTrc("inspector", "Show nut")
             propertyItem: root.model ? root.model.isNutVisible : false

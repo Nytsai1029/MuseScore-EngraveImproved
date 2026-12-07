@@ -44,15 +44,25 @@ Column {
     }
 
     Item {
-        height: childrenRect.height
+        id: dimensionsBox
+
+        readonly property bool isStacked: width > 0 && width < 248
+        readonly property int lockGap: 6
+        readonly property real halfFieldWidth: Math.max(0, Math.floor((width - lockButton.width - 2 * lockGap) / 2))
+
+        height: isStacked
+                ? (heightControl.height + 10 + imageWidthSection.height)
+                : Math.max(heightControl.height, imageWidthSection.height)
         width: parent.width
 
         SpinBoxPropertyView {
             id: heightControl
 
-            anchors.left: parent.left
-            anchors.right: lockButton.left
-            anchors.rightMargin: 6
+            x: 0
+            y: 0
+            width: dimensionsBox.isStacked
+                   ? Math.max(0, dimensionsBox.width - lockButton.width - dimensionsBox.lockGap)
+                   : dimensionsBox.halfFieldWidth
 
             titleText: qsTrc("inspector", "Image height")
             propertyItem: root.model ? root.model.height : null
@@ -67,12 +77,15 @@ Column {
         FlatToggleButton {
             id: lockButton
 
-            anchors.horizontalCenter: parent.horizontalCenter
-
             height: 20
             width: 20
 
-            y: heightControl.spinBox.y + (heightControl.spinBox.height - height) / 2
+            x: dimensionsBox.isStacked
+               ? Math.max(0, dimensionsBox.width - width)
+               : (dimensionsBox.halfFieldWidth + dimensionsBox.lockGap)
+            y: dimensionsBox.isStacked
+               ? Math.round((dimensionsBox.height - height) / 2)
+               : (heightControl.spinBox.y + (heightControl.spinBox.height - height) / 2)
 
             icon: checked ? IconCode.LOCK_CLOSED : IconCode.LOCK_OPEN
 
@@ -89,15 +102,18 @@ Column {
 
         SpinBoxPropertyView {
             id: imageWidthSection
-            anchors.left: lockButton.right
-            anchors.leftMargin: 6
-            anchors.right: parent.right
+
+            x: dimensionsBox.isStacked ? 0 : (lockButton.x + lockButton.width + dimensionsBox.lockGap)
+            y: dimensionsBox.isStacked ? (heightControl.height + 10) : 0
+            width: dimensionsBox.isStacked
+                   ? Math.max(0, dimensionsBox.width - lockButton.width - dimensionsBox.lockGap)
+                   : Math.max(0, dimensionsBox.width - x)
 
             titleText: qsTrc("inspector", "Image width")
             propertyItem: root.model ? root.model.width : null
 
             icon: IconCode.HORIZONTAL
-            iconMode: IncrementalPropertyControl.Right
+            iconMode: dimensionsBox.isStacked ? IncrementalPropertyControl.Left : IncrementalPropertyControl.Right
             measureUnitsSymbol: staffSpaceUnitsCheckbox.checked ? qsTrc("global", "sp") : qsTrc("global", "mm")
 
             navigationPanel: root.navigationPanel

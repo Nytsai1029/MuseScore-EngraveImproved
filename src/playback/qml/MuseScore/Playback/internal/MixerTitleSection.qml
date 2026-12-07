@@ -25,68 +25,89 @@ import Muse.Ui 1.0
 import Muse.UiComponents 1.0
 import Muse.Audio 1.0
 import MuseScore.Playback 1.0
+import MuseScore.Atelier 1.0
 
 MixerPanelSection {
     id: root
 
     headerTitle: qsTrc("playback", "Name")
 
-    Rectangle {
+    Item {
         width: root.channelItemWidth
-        height: 22
+        height: root.atelierStyle ? 26 : 22
 
-        function resolveLabelColor() {
-            switch(channelItem.type) {
-            case MixerChannelItem.PrimaryInstrument:
-            case MixerChannelItem.SecondaryInstrument:
-                return ui.theme.accentColor
-            case MixerChannelItem.Aux:
-                return "#63D47B"
-            case MixerChannelItem.Master:
-                return "#F87BDC"
-            }
-
-            return ui.theme.accentColor
-        }
-
-        function resolveLabelColorOpacity() {
-            if (channelItem.type === MixerChannelItem.SecondaryInstrument) {
-                return 0.25
-            }
-
-            return 0.5
-        }
-
-        readonly property color labelColor: resolveLabelColor()
-
-        color: Utils.colorWithAlpha(labelColor, resolveLabelColorOpacity())
-        border.color: labelColor
-        border.width: 1
-
-        StyledTextLabel {
-            id: textLabel
-            anchors.centerIn: parent
-
-            font: ui.theme.bodyBoldFont
-
-            readonly property int margin: -8
-            width: margin + parent.width + margin
-
-            text: channelItem.title
-        }
-
-        MouseArea {
-            id: mouseArea
+        Rectangle {
             anchors.fill: parent
+            anchors.leftMargin: root.atelierStyle ? 6 : 0
+            anchors.rightMargin: root.atelierStyle ? 6 : 0
+            anchors.topMargin: root.atelierStyle ? 2 : 0
+            anchors.bottomMargin: root.atelierStyle ? 2 : 0
 
-            enabled: parent.enabled
-            hoverEnabled: true
+            function resolveLabelColor() {
+                switch(channelItem.type) {
+                case MixerChannelItem.PrimaryInstrument:
+                case MixerChannelItem.SecondaryInstrument:
+                    return root.atelierStyle ? AtStyle.accent : ui.theme.accentColor
+                case MixerChannelItem.Aux:
+                    return root.atelierStyle ? AtStyle.success : "#63D47B"
+                case MixerChannelItem.Master:
+                    return root.atelierStyle ? (AtStyle.dark ? "#FF5CA8" : "#D63384") : "#F87BDC"
+                }
 
-            onContainsMouseChanged: {
-                if (mouseArea.containsMouse && textLabel.truncated) {
-                    ui.tooltip.show(mouseArea, channelItem.title)
-                } else {
-                    ui.tooltip.hide(mouseArea)
+                return root.atelierStyle ? AtStyle.accent : ui.theme.accentColor
+            }
+
+            function resolveLabelColorOpacity() {
+                if (root.atelierStyle) {
+                    if (channelItem.type === MixerChannelItem.SecondaryInstrument) {
+                        return AtStyle.dark ? 0.16 : 0.10
+                    }
+
+                    return AtStyle.dark ? 0.28 : 0.16
+                }
+
+                if (channelItem.type === MixerChannelItem.SecondaryInstrument) {
+                    return 0.25
+                }
+
+                return 0.5
+            }
+
+            readonly property color labelColor: resolveLabelColor()
+
+            radius: root.atelierStyle ? 6 : 0
+            color: Utils.colorWithAlpha(labelColor, resolveLabelColorOpacity())
+            border.color: root.atelierStyle
+                          ? Utils.colorWithAlpha(labelColor, AtStyle.highContrastEffective ? 1.0 : (AtStyle.dark ? 0.48 : 0.34))
+                          : labelColor
+            border.width: 1
+
+            StyledTextLabel {
+                id: textLabel
+                anchors.centerIn: parent
+
+                font: root.atelierStyle ? AtStyle.font(11, Font.DemiBold) : ui.theme.bodyBoldFont
+                color: root.atelierStyle ? AtStyle.text : ui.theme.fontPrimaryColor
+
+                readonly property int margin: root.atelierStyle ? -6 : -8
+                width: margin + parent.width + margin
+
+                text: channelItem.title
+            }
+
+            MouseArea {
+                id: mouseArea
+                anchors.fill: parent
+
+                enabled: parent.enabled
+                hoverEnabled: true
+
+                onContainsMouseChanged: {
+                    if (mouseArea.containsMouse && textLabel.truncated) {
+                        ui.tooltip.show(mouseArea, channelItem.title)
+                    } else {
+                        ui.tooltip.hide(mouseArea)
+                    }
                 }
             }
         }

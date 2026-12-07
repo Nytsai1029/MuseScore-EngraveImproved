@@ -34,6 +34,8 @@ TextInputField {
 
     width: 220
 
+    background.radius: ui.theme.skin === "atelier" ? height / 2 : ui.theme.controlRadius
+
     hint: qsTrc("ui", "Search")
     hintIcon: IconCode.SEARCH
 

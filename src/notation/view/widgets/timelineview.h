@@ -42,17 +42,23 @@ class TimelineView : public muse::uicomponents::WidgetView, public muse::Injecta
 public:
     explicit TimelineView(QQuickItem* parent = nullptr);
 
+protected:
+    void geometryChange(const QRectF& newGeometry, const QRectF& oldGeometry) override;
+    bool eventFilter(QObject* watched, QEvent* event) override;
+
 private slots:
     void doDraw();
 
 private:
-
+    void scheduleDraw();
+    void installWidgetEventFilters(QWidget* rootWidget);
     void paint(QPainter* painter) override;
     void componentComplete() override;
 
     qreal m_dpr = 1.0; // device pixel ratio
     QImage m_image;
     QTimer m_drawTimer;
+    bool m_dirty = true;
 };
 }
 

@@ -26,6 +26,7 @@ import Muse.Ui 1.0
 import Muse.UiComponents 1.0
 
 import MuseScore.InstrumentsScene 1.0
+import MuseScore.Atelier 1.0
 
 RowLayout {
     id: root
@@ -46,7 +47,9 @@ RowLayout {
     signal moveDownRequested()
     signal removingRequested()
 
-    spacing: 6
+    readonly property bool atelierStyle: ui.theme.skin === "atelier"
+
+    spacing: atelierStyle ? 4 : 6
 
     focus: true
 

@@ -25,11 +25,17 @@
 
 #include <QWidget>
 
-class QSvgRenderer;
+#include "modularity/ioc.h"
+#include "ui/iuiconfiguration.h"
 
 namespace mu::appshell {
-class SplashScreen : public QWidget
+class LoadingScreenView;
+class NewInstanceLoadingScreenView;
+
+class SplashScreen : public QWidget, public muse::Injectable
 {
+    muse::Inject<muse::ui::IUiConfiguration> uiConfiguration = { this };
+
 public:
     enum SplashScreenType {
         Default,
@@ -37,14 +43,25 @@ public:
     };
 
     explicit SplashScreen(SplashScreenType type, bool forNewScore = false, const QString& openingFileName = QString());
+    ~SplashScreen() override;
 
 private:
     bool event(QEvent* event) override;
+    void showEvent(QShowEvent* event) override;
+    void hideEvent(QHideEvent* event) override;
     void repaint();
     void draw(QPainter* painter);
     void setSize(const QSize& size);
+    void applyAtelierChrome();
+    void clearAtelierChrome();
+
+    SplashScreenType m_type = Default;
+    bool m_isAtelier = false;
+    bool m_chromeApplied = false;
 
     QWidget* m_view = nullptr;
+    LoadingScreenView* m_loadingView = nullptr;
+    NewInstanceLoadingScreenView* m_newInstanceView = nullptr;
 };
 }
 

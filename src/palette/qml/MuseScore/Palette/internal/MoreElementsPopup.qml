@@ -26,6 +26,7 @@ import QtQuick.Layouts 1.12
 import QtQml.Models 2.2
 
 import MuseScore.Palette 1.0
+import MuseScore.Atelier 1.0
 import Muse.UiComponents 1.0
 import Muse.Ui 1.0
 
@@ -33,6 +34,8 @@ import "utils.js" as Utils
 
 StyledPopupView {
     id: root
+
+    readonly property bool isAtelier: ui.theme.skin === "atelier"
 
     property var poolPalette : null
     property var poolPaletteRootIndex: null
@@ -199,9 +202,11 @@ StyledPopupView {
             width: parent.width
             height: childrenRect.height
 
-            color: ui.theme.backgroundPrimaryColor
-            border.color: ui.theme.strokeColor
+            radius: root.isAtelier ? 8 : 0
+            color: root.isAtelier ? AtStyle.cell : ui.theme.backgroundPrimaryColor
+            border.color: root.isAtelier ? AtStyle.dividerHairline : ui.theme.strokeColor
             border.width: 1
+            clip: root.isAtelier
 
             readonly property int availableHeight: root.maxHeight
                                                    - addToPaletteButton.height

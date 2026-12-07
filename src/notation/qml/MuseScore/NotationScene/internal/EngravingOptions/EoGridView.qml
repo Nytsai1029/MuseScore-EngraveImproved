@@ -220,13 +220,13 @@ FocusScope {
     FontMetrics {
         id: rowTitleMetrics
 
-        font: AtStyle.font(12.5)
+        font: AtStyle.font(12)
     }
 
     FontMetrics {
         id: columnTitleMetrics
 
-        font: AtStyle.font(11.5, Font.Medium)
+        font: AtStyle.font(11, Font.Medium)
     }
 
     Column {
@@ -259,7 +259,7 @@ FocusScope {
 
                 visible: Boolean(root.grid.hint)
                 text: root.grid.hint
-                font: AtStyle.font(11.5)
+                font: AtStyle.font(12)
                 color: AtStyle.text3
             }
         }
@@ -288,7 +288,7 @@ FocusScope {
 
                         visible: Boolean(root.grid.cornerTitle)
                         text: root.grid.cornerTitle
-                        font: AtStyle.font(11.5, Font.Medium)
+                        font: AtStyle.font(11, Font.Medium)
                         color: AtStyle.text3
                         elide: Text.ElideRight
                     }
@@ -309,7 +309,7 @@ FocusScope {
 
                             visible: index < root.grid.rowTitles.length
                             text: index < root.grid.rowTitles.length ? root.grid.rowTitles[index] : ""
-                            font: AtStyle.font(12.5)
+                            font: AtStyle.font(12)
                             wrapMode: Text.WordWrap
                         }
                     }
@@ -437,9 +437,9 @@ FocusScope {
                                         anchors.topMargin: 1
                                         anchors.bottomMargin: 1
 
-                                        radius: 5
+                                        radius: AtStyle.controlRadius
                                         color: cellItem.isActive ? AtStyle.cell
-                                                                 : (cellHover.hovered ? AtStyle.hover : "transparent")
+                                                                 : (cellHover.hovered ? AtStyle.controlHover : "transparent")
                                         border.width: cellItem.isActive ? 1.5 : 0
                                         border.color: AtStyle.accent
                                         visible: cellItem.isActive || cellHover.hovered

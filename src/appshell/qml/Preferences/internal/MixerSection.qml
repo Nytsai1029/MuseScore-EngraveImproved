@@ -27,23 +27,24 @@ import Muse.UiComponents 1.0
 BaseSection {
     id: root
 
+    sectionKey: "mixer"
     title: qsTrc("appshell/preferences", "Mixer")
 
     property alias muteHiddenInstruments: muteHiddenInstrumentsCheckBox.checked
 
     signal muteHiddenInstrumentsChangeRequested(bool mute)
 
-    CheckBox {
+    PrefSwitchRow {
         id: muteHiddenInstrumentsCheckBox
 
         width: parent.width
 
         text: qsTrc("appshell/preferences", "Toggle track mute by showing/hiding instruments in the Layout panel")
 
-        navigation.name: "MuteHiddenInstrumentsCheckbox"
-        navigation.panel: root.navigation
+        navigationName: "MuteHiddenInstrumentsCheckbox"
+        navigationPanel: root.navigation
 
-        onClicked: {
+        onToggled: {
             root.muteHiddenInstrumentsChangeRequested(!checked)
         }
     }

@@ -28,9 +28,13 @@ import Muse.UiComponents 1.0
 StyledDialogView {
     id: root
 
+    readonly property bool isAtelier: ui.theme.skin === "atelier"
+
+    chromeMode: isAtelier ? StyledDialogView.Alert : StyledDialogView.Standard
+
     contentWidth: content.implicitWidth
     contentHeight: content.implicitHeight
-    margins: 16
+    margins: isAtelier ? 20 : 16
 
     modal: true
 

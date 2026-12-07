@@ -97,6 +97,7 @@ Item {
                 visible: root.model ? root.model.showFingerings.value : false
                 width: parent.width
                 columns: 6
+                columnSpacing: 4
                 rowSpacing: 12
 
                 Repeater {
@@ -118,7 +119,8 @@ Item {
                         property int string: repeater.count - index - 1
                         property string finger: root.model ? root.model.fingerings[string] : 0
 
-                        Layout.preferredWidth: 40
+                        Layout.fillWidth: true
+                        Layout.minimumWidth: 24
                         spacing: 8
 
                         Rectangle {
@@ -141,6 +143,8 @@ Item {
                         TextInputField {
                             id: fingerInput
 
+                            width: parent.width
+                            textSidePadding: 2
                             textHorizontalAlignment: Qt.AlignHCenter
                             indeterminateText: '-'
                             isIndeterminate: {

@@ -40,6 +40,13 @@ Item {
     property var session: null
     property NavigationPanel navigationPanel: null
     property string subPageCode: ""
+    property int topInset: 0
+    property int bottomInset: 0
+
+    readonly property bool isScrolled: styleList.contentY > 4 || valuesFlickable.contentY > 4
+    readonly property bool isActivelyScrolling: styleList.moving || styleList.dragging
+                                                || valuesFlickable.moving || valuesFlickable.dragging
+    readonly property real scrollPosition: styleList.contentY + valuesFlickable.contentY
 
     readonly property var styles: {
         //! NOTE: the names of the user styles are values of the style
@@ -347,6 +354,7 @@ Item {
 
         anchors.left: parent.left
         anchors.top: parent.top
+        anchors.topMargin: root.topInset
         width: styleList.width
         height: 40
 
@@ -373,7 +381,7 @@ Item {
             anchors.right: parent.right
             anchors.bottom: parent.bottom
             height: 1
-            color: AtStyle.stroke
+            color: AtStyle.dividerHairline
         }
     }
 
@@ -386,7 +394,7 @@ Item {
         width: 196
 
         contentWidth: width
-        contentHeight: styleColumn.height + 24
+        contentHeight: styleColumn.height + root.bottomInset + 24
 
         Column {
             id: styleColumn
@@ -413,19 +421,20 @@ Item {
                     isClickOnKeyNavTriggered: true
 
                     backgroundItem: Rectangle {
-                        radius: 7
+                        radius: AtStyle.controlRadius
                         color: {
                             if (styleLine.isCurrent) {
                                 return AtStyle.soft
                             }
                             if (styleLine.mouseArea.pressed) {
-                                return AtStyle.pressed
+                                return AtStyle.controlPressed
                             }
-                            return styleLine.mouseArea.containsMouse ? AtStyle.hover : "transparent"
+                            return styleLine.mouseArea.containsMouse ? AtStyle.controlHover : "transparent"
                         }
 
                         NavigationFocusBorder {
                             navigationCtrl: styleLine.navigation
+                            border.color: AtStyle.focusRing
                         }
                     }
 
@@ -444,7 +453,7 @@ Item {
                         horizontalAlignment: Text.AlignLeft
                         text: modelData.name
                         font: AtStyle.font(13, styleLine.isCurrent ? Font.DemiBold : Font.Normal)
-                        color: styleLine.isCurrent ? AtStyle.text : AtStyle.text2
+                        color: styleLine.isCurrent ? AtStyle.ink : AtStyle.text2
                     }
 
                     Rectangle {
@@ -496,10 +505,12 @@ Item {
 
         anchors.left: styleList.right
         anchors.top: parent.top
+        anchors.topMargin: root.topInset
         anchors.bottom: parent.bottom
+        anchors.bottomMargin: root.bottomInset
         width: 1
 
-        color: AtStyle.stroke
+        color: AtStyle.dividerHairline
     }
 
     // ----- the values of the chosen style -----
@@ -513,23 +524,24 @@ Item {
         anchors.bottom: parent.bottom
 
         contentWidth: width
-        contentHeight: valueColumn.y + valueColumn.height + 32
+        contentHeight: valueColumn.y + valueColumn.height + root.bottomInset + 24
 
         Column {
             id: valueColumn
 
             x: 20
-            y: 20
-            width: Math.min(parent.width - 40, 720)
+            y: root.topInset + 10
+            width: Math.min(Math.max(0, parent.width - 40), 720)
 
-            spacing: 6
+            spacing: 10
 
             Item {
                 width: parent.width
-                height: 30
+                height: 28
 
                 StyledTextLabel {
                     anchors.left: parent.left
+                    anchors.leftMargin: 4
                     anchors.right: resetStyleButton.left
                     anchors.rightMargin: 12
                     anchors.verticalCenter: parent.verticalCenter
@@ -537,6 +549,7 @@ Item {
 
                     text: Boolean(root.currentStyle) ? root.currentStyle.name : ""
                     font: AtStyle.font(15, Font.DemiBold)
+                    color: AtStyle.text
                 }
 
                 AtToolButton {
@@ -545,6 +558,7 @@ Item {
                     anchors.right: parent.right
                     anchors.verticalCenter: parent.verticalCenter
                     height: 24
+                    pill: true
 
                     visible: root.modifiedCount > 0
 
@@ -565,27 +579,55 @@ Item {
 
             Rectangle {
                 width: parent.width
-                height: 1
-                color: AtStyle.stroke
-            }
+                height: styleOptionsColumn.implicitHeight + 12
+                visible: root.options.length > 0
 
-            Repeater {
-                model: root.options
+                radius: 12
+                color: AtStyle.cardSurface
+                border.width: 1
+                border.color: AtStyle.cardBorder
 
-                //! NOTE: the view has required properties, so the model's are declared too
-                delegate: EoOptionView {
-                    required property var modelData
-                    required property int index
+                Column {
+                    id: styleOptionsColumn
 
-                    width: valueColumn.width
+                    x: 8
+                    y: 6
+                    width: parent.width - 16
+                    spacing: 0
 
-                    option: modelData
-                    page: root.page
-                    session: root.session
-                    optionsModel: root.optionsModel
+                    Repeater {
+                        model: root.options
 
-                    navigationPanel: root.navigationPanel
-                    navigationRow: 20 + index * 50
+                        delegate: Column {
+                            required property var modelData
+                            required property int index
+
+                            width: styleOptionsColumn.width
+                            spacing: 0
+
+                            Rectangle {
+                                anchors.left: parent.left
+                                anchors.right: parent.right
+                                anchors.leftMargin: 8
+                                anchors.rightMargin: 8
+                                height: 1
+                                visible: index > 0
+                                color: AtStyle.dividerHairline
+                            }
+
+                            EoOptionView {
+                                width: parent.width
+
+                                option: modelData
+                                page: root.page
+                                session: root.session
+                                optionsModel: root.optionsModel
+
+                                navigationPanel: root.navigationPanel
+                                navigationRow: 20 + index * 50
+                            }
+                        }
+                    }
                 }
             }
         }

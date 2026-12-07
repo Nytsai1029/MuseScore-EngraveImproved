@@ -24,17 +24,23 @@
 
 #include <QAbstractItemView>
 #include <QApplication>
+#include <QDialog>
+#include <QEvent>
 #include <QGroupBox>
+#include <QLineEdit>
 #include <QMenu>
+#include <QPainterPath>
 #include <QPalette>
+#include <QPointer>
 #include <QStyleFactory>
 #include <QStyleOption>
-#include <QToolBar>
 #include <QTextEdit>
-#include <QLineEdit>
+#include <QToolBar>
 #include <QVariant>
+#include <QWindow>
 
 #include <math.h>
+#include <memory>
 
 #include "log.h"
 
@@ -48,6 +54,111 @@ static const qreal DEFAULT_CONTROL_HEIGHT = 30.0;
 static const qreal DEFAULT_CONTROL_RADIUS = 3.0;
 
 static const int GROUP_BOX_LABEL_SPACING = 2;
+
+static bool isAtelierTheme(const ThemeApi* theme)
+{
+    return theme && theme->configuration() && theme->configuration()->currentSkin() == "atelier";
+}
+
+static WindowChromeConfig buildWidgetDialogChromeConfig(const IUiConfiguration& config)
+{
+    WindowChromeConfig chromeConfig;
+    chromeConfig.mode = WindowChromeMode::WidgetDialog;
+    chromeConfig.resizable = true;
+    chromeConfig.closable = true;
+    chromeConfig.enableNativeGlass = false;
+    chromeConfig.isDark = config.isDarkMode();
+    chromeConfig.isTinted = (config.glassAppearance().val == "tinted");
+    chromeConfig.reduceTransparency = config.isReduceTransparency();
+    chromeConfig.highContrast = config.isHighContrast();
+    return chromeConfig;
+}
+
+static QColor atelierHomeSurfaceColor(const ThemeApi* theme)
+{
+    if (theme->isHighContrast()) {
+        return theme->isDark() ? QColor(0, 0, 0) : QColor(255, 255, 255);
+    }
+    return theme->isDark() ? QColor(24, 25, 29) : QColor(245, 246, 249);
+}
+
+static QColor atelierCardSurfaceColor(const ThemeApi* theme)
+{
+    if (theme->isHighContrast()) {
+        return theme->isDark() ? QColor(10, 11, 14) : QColor(255, 255, 255);
+    }
+    return theme->isDark() ? QColor(34, 36, 42) : QColor(255, 255, 255);
+}
+
+static QColor atelierCardBorderColor(const ThemeApi* theme)
+{
+    if (theme->isHighContrast() || theme->increaseContrast()) {
+        return theme->isDark() ? QColor(255, 255, 255) : QColor(0, 0, 0);
+    }
+    return theme->isDark() ? QColor(255, 255, 255, 26) : QColor(15, 23, 42, 20);
+}
+
+static QColor atelierControlBorderColor(const ThemeApi* theme, bool hovered = false)
+{
+    if (theme->isHighContrast() || theme->increaseContrast()) {
+        return theme->isDark() ? QColor(255, 255, 255) : QColor(0, 0, 0);
+    }
+    if (theme->isDark()) {
+        return QColor(255, 255, 255, hovered ? 56 : 33);
+    }
+    return QColor(15, 23, 42, hovered ? 56 : 36);
+}
+
+static void drawTopSpecularHighlight(QPainter* painter, const QRectF& rect, qreal radius, bool dark)
+{
+    if (!painter || rect.width() < 8.0 || rect.height() < 6.0) {
+        return;
+    }
+
+    painter->save();
+    QPainterPath clipPath;
+    const QRectF inner = rect.adjusted(1.0, 1.0, -1.0, -1.0);
+    const qreal innerRadius = qMax<qreal>(0.0, radius - 1.0);
+    clipPath.addRoundedRect(inner, innerRadius, innerRadius);
+    painter->setClipPath(clipPath);
+    painter->setPen(QPen(dark ? QColor(255, 255, 255, 38) : QColor(255, 255, 255, 216), 1.0));
+    painter->drawLine(QPointF(inner.left() + innerRadius * 0.5, inner.top() + 0.5),
+                      QPointF(inner.right() - innerRadius * 0.5, inner.top() + 0.5));
+    painter->restore();
+}
+
+class AtelierDialogChromeFilter : public QObject
+{
+public:
+    AtelierDialogChromeFilter(QDialog* dialog, std::shared_ptr<IUiConfiguration> config)
+        : QObject(dialog), m_dialog(dialog), m_config(std::move(config))
+    {
+    }
+
+    bool eventFilter(QObject* watched, QEvent* event) override
+    {
+        if (watched == m_dialog) {
+            if (event->type() == QEvent::Show) {
+                if (auto cfg = m_config.lock()) {
+                    if (cfg->currentSkin() == "atelier" && m_dialog && m_dialog->windowHandle()) {
+                        cfg->applyWindowChrome(m_dialog->windowHandle(), buildWidgetDialogChromeConfig(*cfg));
+                    }
+                }
+            } else if (event->type() == QEvent::Destroy) {
+                if (auto cfg = m_config.lock()) {
+                    if (m_dialog && m_dialog->windowHandle()) {
+                        cfg->clearWindowChrome(m_dialog->windowHandle());
+                    }
+                }
+            }
+        }
+        return QObject::eventFilter(watched, event);
+    }
+
+private:
+    QPointer<QDialog> m_dialog;
+    std::weak_ptr<IUiConfiguration> m_config;
+};
 
 //! In QML, a border is drawn _inside_ a rectangle.
 //! In C++, a border would normally be drawn half inside the rectangle, half outside.
@@ -107,6 +218,14 @@ void ThemeApi::init()
 {
     configuration()->currentThemeChanged().onNotify(this, [this]() {
         update();
+    });
+
+    configuration()->accessibilityChanged().onNotify(this, [this]() {
+        emit accessibilityChanged();
+    });
+
+    configuration()->glassAppearance().notification.onNotify(this, [this]() {
+        emit glassAppearanceChanged();
     });
 
     initThemeValues();
@@ -174,6 +293,32 @@ QString ThemeApi::skin() const
 bool ThemeApi::isDark() const
 {
     return configuration()->isDarkMode();
+}
+
+bool ThemeApi::isHighContrast() const
+{
+    return configuration()->isHighContrast();
+}
+
+bool ThemeApi::reduceTransparency() const
+{
+    return configuration()->isReduceTransparency();
+}
+
+bool ThemeApi::increaseContrast() const
+{
+    return configuration()->isIncreaseContrast();
+}
+
+bool ThemeApi::reduceMotion() const
+{
+    return configuration()->isReduceMotion();
+}
+
+QString ThemeApi::glassAppearance() const
+{
+    const std::string appearance = configuration()->glassAppearance().val;
+    return appearance.empty() ? QStringLiteral("standard") : QString::fromStdString(appearance);
 }
 
 QColor ThemeApi::backgroundPrimaryColor() const
@@ -515,31 +660,48 @@ void ThemeApi::calculateDefaultButtonSize()
 
 void ThemeApi::setupWidgetTheme()
 {
+    const bool isAtelier = isAtelierTheme(this);
+
     QColor fontPrimaryColorDisabled = fontPrimaryColor();
     fontPrimaryColorDisabled.setAlphaF(itemOpacityDisabled());
 
     QColor linkColorDisabled = linkColor();
     linkColorDisabled.setAlphaF(itemOpacityDisabled());
 
-    QColor backgroundPrimaryColorDisabled = backgroundPrimaryColor();
-    backgroundPrimaryColorDisabled.setAlphaF(itemOpacityDisabled());
+    QColor windowColor = isAtelier ? atelierHomeSurfaceColor(this) : backgroundPrimaryColor();
+    QColor windowColorDisabled = windowColor;
+    windowColorDisabled.setAlphaF(itemOpacityDisabled());
 
-    QColor backgroundSecondaryColorDisabled = backgroundSecondaryColor();
-    backgroundSecondaryColorDisabled.setAlphaF(itemOpacityDisabled());
+    QColor baseColor = isAtelier ? atelierCardSurfaceColor(this) : backgroundSecondaryColor();
+    QColor baseColorDisabled = baseColor;
+    baseColorDisabled.setAlphaF(itemOpacityDisabled());
+
+    QColor alternateBaseColor = isAtelier
+                                ? (isHighContrast() ? baseColor : (isDark() ? QColor(28, 30, 36) : QColor(240, 242, 247)))
+                                : backgroundSecondaryColor();
+    QColor alternateBaseColorDisabled = alternateBaseColor;
+    alternateBaseColorDisabled.setAlphaF(itemOpacityDisabled());
 
     QColor buttonColorDisabled = buttonColor();
     buttonColorDisabled.setAlphaF(itemOpacityDisabled());
 
+    QColor placeholderColor = isAtelier ? fontSecondaryColor() : fontPrimaryColor();
+    if (isAtelier) {
+        placeholderColor.setAlphaF(0.65);
+    }
+    QColor placeholderColorDisabled = placeholderColor;
+    placeholderColorDisabled.setAlphaF(itemOpacityDisabled());
+
     QPalette palette(QApplication::palette());
-    palette.setColor(QPalette::Window, backgroundPrimaryColor());
-    palette.setColor(QPalette::Disabled, QPalette::Window, backgroundPrimaryColorDisabled);
+    palette.setColor(QPalette::Window, windowColor);
+    palette.setColor(QPalette::Disabled, QPalette::Window, windowColorDisabled);
     palette.setColor(QPalette::WindowText, fontPrimaryColor());
     palette.setColor(QPalette::Disabled, QPalette::WindowText, fontPrimaryColorDisabled);
 
-    palette.setColor(QPalette::Base, backgroundSecondaryColor());
-    palette.setColor(QPalette::Disabled, QPalette::Base, backgroundSecondaryColorDisabled);
-    palette.setColor(QPalette::AlternateBase, backgroundSecondaryColor());
-    palette.setColor(QPalette::Disabled, QPalette::AlternateBase, backgroundSecondaryColorDisabled);
+    palette.setColor(QPalette::Base, baseColor);
+    palette.setColor(QPalette::Disabled, QPalette::Base, baseColorDisabled);
+    palette.setColor(QPalette::AlternateBase, alternateBaseColor);
+    palette.setColor(QPalette::Disabled, QPalette::AlternateBase, alternateBaseColorDisabled);
 
     palette.setColor(QPalette::Text, fontPrimaryColor());
     palette.setColor(QPalette::Disabled, QPalette::Text, fontPrimaryColorDisabled);
@@ -556,10 +718,10 @@ void ThemeApi::setupWidgetTheme()
     palette.setColor(QPalette::ToolTipText, fontPrimaryColor());
 
     palette.setColor(QPalette::Highlight, accentColor());
-    palette.setColor(QPalette::HighlightedText, fontPrimaryColor());
+    palette.setColor(QPalette::HighlightedText, isAtelier ? QColor(255, 255, 255) : fontPrimaryColor());
 
-    palette.setColor(QPalette::PlaceholderText, fontPrimaryColor());
-    palette.setColor(QPalette::Disabled, QPalette::PlaceholderText, fontPrimaryColorDisabled);
+    palette.setColor(QPalette::PlaceholderText, placeholderColor);
+    palette.setColor(QPalette::Disabled, QPalette::PlaceholderText, placeholderColorDisabled);
 
     m_style = new ProxyStyle(this);
     QApplication::setStyle(m_style);
@@ -568,6 +730,17 @@ void ThemeApi::setupWidgetTheme()
     QString styleSheet = QString("* { font: %1px \"%2\" } ")
                          .arg(QString::number(bodyFont().pixelSize()), bodyFont().family());
     qApp->setStyleSheet(styleSheet);
+
+    if (isAtelier && configuration()) {
+        const WindowChromeConfig chromeConfig = buildWidgetDialogChromeConfig(*configuration());
+        for (QWidget* topLevel : QApplication::topLevelWidgets()) {
+            if (QDialog* dialog = qobject_cast<QDialog*>(topLevel)) {
+                if (dialog->isVisible() && dialog->windowHandle()) {
+                    configuration()->applyWindowChrome(dialog->windowHandle(), chromeConfig);
+                }
+            }
+        }
+    }
 }
 
 void ThemeApi::notifyAboutThemeChanged()
@@ -594,6 +767,20 @@ void ProxyStyle::polish(QWidget* widget)
         // Make hovering work
         widget->setMouseTracking(true);
         widget->setAttribute(Qt::WA_Hover, true);
+    }
+
+    if (isAtelierTheme(m_theme)) {
+        if (QDialog* dialog = qobject_cast<QDialog*>(widget)) {
+            static const char* CHROME_FILTER_PROP = "_atelierDialogChromeInstalled";
+            if (!dialog->property(CHROME_FILTER_PROP).toBool()) {
+                dialog->setProperty(CHROME_FILTER_PROP, true);
+                dialog->installEventFilter(new AtelierDialogChromeFilter(dialog, m_theme->configuration()));
+            }
+            if (dialog->isVisible() && dialog->windowHandle()) {
+                m_theme->configuration()->applyWindowChrome(dialog->windowHandle(),
+                                                            buildWidgetDialogChromeConfig(*m_theme->configuration()));
+            }
+        }
     }
 }
 
@@ -641,9 +828,12 @@ void ProxyStyle::drawPrimitive(QStyle::PrimitiveElement element, const QStyleOpt
         const bool flat = (buttonOption && buttonOption->features & QStyleOptionButton::Flat)
                           && !(option->state & State_On);
         if (flat && styleState.focused) {
+            const bool isAtelier = isAtelierTheme(m_theme);
+            const qreal radius = isAtelier ? m_theme->controlRadius() : DEFAULT_RADIUS;
+            const QColor focusCol = isAtelier ? m_theme->focusColor() : m_theme->fontPrimaryColor();
             // For other buttons, this is done in `drawButtonBackground`, but that is not called for flat buttons
-            drawRoundedRect(painter, option->rect, DEFAULT_RADIUS, NO_FILL,
-                            QPen(m_theme->fontPrimaryColor(), m_theme->navCtrlBorderWidth()));
+            drawRoundedRect(painter, option->rect, radius, NO_FILL,
+                            QPen(focusCol, m_theme->navCtrlBorderWidth()));
         }
     } break;
 
@@ -703,21 +893,42 @@ void ProxyStyle::drawPrimitive(QStyle::PrimitiveElement element, const QStyleOpt
 
     // GroupBox
     case QStyle::PE_FrameGroupBox: {
-        drawRoundedRect(painter, option->rect, DEFAULT_RADIUS, QBrush(QColor::fromRgba(0x03000000)),
-                        QPen(m_theme->strokeColor(), fmax(m_theme->borderWidth(), 1.0)));
+        if (isAtelierTheme(m_theme)) {
+            drawRoundedRect(painter, option->rect, 12.0, QBrush(atelierCardSurfaceColor(m_theme)),
+                            QPen(atelierCardBorderColor(m_theme), 1.0));
+        } else {
+            drawRoundedRect(painter, option->rect, DEFAULT_RADIUS, QBrush(QColor::fromRgba(0x03000000)),
+                            QPen(m_theme->strokeColor(), fmax(m_theme->borderWidth(), 1.0)));
+        }
     } break;
 
     // Menu
     case QStyle::PE_PanelMenu: {
-        drawRoundedRect(painter, option->rect, 1, m_theme->backgroundPrimaryColor(), QPen(m_theme->strokeColor(), m_theme->borderWidth()));
+        if (isAtelierTheme(m_theme)) {
+            drawRoundedRect(painter, option->rect, 10.0, m_theme->popupBackgroundColor(),
+                            QPen(atelierCardBorderColor(m_theme), 1.0));
+        } else {
+            drawRoundedRect(painter, option->rect, 1, m_theme->backgroundPrimaryColor(),
+                            QPen(m_theme->strokeColor(), m_theme->borderWidth()));
+        }
     } break;
     case QStyle::PE_FrameMenu: {
-        drawRoundedRect(painter, option->rect, 1, NO_FILL, QPen(m_theme->strokeColor(), m_theme->borderWidth()));
+        if (isAtelierTheme(m_theme)) {
+            drawRoundedRect(painter, option->rect, 10.0, NO_FILL, QPen(atelierCardBorderColor(m_theme), 1.0));
+        } else {
+            drawRoundedRect(painter, option->rect, 1, NO_FILL, QPen(m_theme->strokeColor(), m_theme->borderWidth()));
+        }
     } break;
 
     case QStyle::PE_Frame: {
         if (qobject_cast<const QTextEdit*>(widget) != nullptr) {
-            if (styleState.enabled) {
+            if (isAtelierTheme(m_theme)) {
+                QColor penBorderColor = atelierControlBorderColor(m_theme, styleState.hovered);
+                if (!styleState.enabled) {
+                    penBorderColor.setAlphaF(penBorderColor.alphaF() * m_theme->itemOpacityDisabled());
+                }
+                drawRoundedRect(painter, option->rect, m_theme->controlRadius(), NO_FILL, QPen(penBorderColor, 1.0));
+            } else if (styleState.enabled) {
                 drawRoundedRect(painter, option->rect, DEFAULT_RADIUS, NO_FILL, QPen(m_theme->strokeColor(), m_theme->borderWidth()));
             } else {
                 QColor penBorderColor = m_theme->strokeColor();
@@ -766,8 +977,11 @@ void ProxyStyle::drawComplexControl(QStyle::ComplexControl control, const QStyle
 
         QRect spinBoxFrame = QProxyStyle::subControlRect(CC_SpinBox, option, SC_SpinBoxFrame, widget);
         if (styleState.focused) {
-            drawRoundedRect(painter, spinBoxFrame, DEFAULT_RADIUS, NO_FILL,
-                            QPen(m_theme->fontPrimaryColor(), m_theme->navCtrlBorderWidth()));
+            const bool isAtelier = isAtelierTheme(m_theme);
+            const qreal radius = isAtelier ? m_theme->controlRadius() : DEFAULT_RADIUS;
+            const QColor focusCol = isAtelier ? m_theme->focusColor() : m_theme->fontPrimaryColor();
+            drawRoundedRect(painter, spinBoxFrame, radius, NO_FILL,
+                            QPen(focusCol, m_theme->navCtrlBorderWidth()));
         }
     } break;
 
@@ -878,6 +1092,10 @@ QSize ProxyStyle::sizeFromContents(QStyle::ContentsType type, const QStyleOption
     //! NOTE These calculations are based on the implementation in QML.
     switch (type) {
     case CT_PushButton:
+        if (isAtelierTheme(m_theme)) {
+            return QSize(std::max(contentsSize.width() + 28, 92),
+                         std::max(contentsSize.height() + 12, 28));
+        }
         return QSize(std::max(contentsSize.width() + 32, 132),
                      contentsSize.height() + 14);
     case CT_ToolButton:
@@ -969,6 +1187,77 @@ int ProxyStyle::styleHint(QStyle::StyleHint hint, const QStyleOption* option, co
 void ProxyStyle::drawButtonBackground(QPainter* painter, const QRect& rect, const StyleState& styleState, bool accentButton, bool flat,
                                       const QColor& defaultBackground) const
 {
+    if (isAtelierTheme(m_theme)) {
+        const qreal radius = m_theme->controlRadius();
+        const bool dark = m_theme->isDark();
+        const bool highContrast = m_theme->isHighContrast() || m_theme->increaseContrast();
+
+        QColor fillColor(Qt::transparent);
+        QColor borderColor(Qt::transparent);
+        qreal borderWidth = 0.0;
+        bool drawSpecular = false;
+
+        if (accentButton) {
+            if (dark) {
+                fillColor = styleState.pressed ? m_theme->accentColor().darker(124)
+                            : styleState.hovered ? m_theme->accentColor()
+                            : m_theme->accentColor().darker(112);
+                borderColor = QColor(255, 255, 255, 42);
+                borderWidth = 1.0;
+                drawSpecular = styleState.enabled && !highContrast;
+            } else {
+                fillColor = m_theme->accentColor();
+                fillColor.setAlphaF(styleState.pressed ? 0.30 : styleState.hovered ? 0.22 : 0.14);
+                borderColor = m_theme->accentColor();
+                borderColor.setAlphaF(styleState.pressed ? 0.65 : styleState.hovered ? 0.55 : 0.45);
+                borderWidth = 1.0;
+                drawSpecular = styleState.enabled && !highContrast;
+            }
+
+            if (!styleState.enabled) {
+                fillColor.setAlphaF(fillColor.alphaF() * m_theme->itemOpacityDisabled());
+                borderColor.setAlphaF(borderColor.alphaF() * m_theme->itemOpacityDisabled());
+            }
+        } else if (flat) {
+            if (styleState.enabled && (styleState.hovered || styleState.pressed)) {
+                fillColor = dark
+                            ? QColor(255, 255, 255, styleState.pressed ? 44 : 28)
+                            : QColor(15, 23, 42, styleState.pressed ? 30 : 18);
+            }
+        } else {
+            if (dark) {
+                fillColor = styleState.pressed ? QColor(255, 255, 255, 52)
+                            : styleState.hovered ? QColor(255, 255, 255, 36)
+                            : QColor(255, 255, 255, 21);
+            } else {
+                fillColor = styleState.pressed ? QColor(230, 234, 242)
+                            : styleState.hovered ? QColor(242, 244, 249)
+                            : QColor(255, 255, 255);
+            }
+            borderColor = atelierControlBorderColor(m_theme, styleState.hovered || styleState.pressed);
+            borderWidth = highContrast ? 1.5 : 1.0;
+            drawSpecular = styleState.enabled && !highContrast;
+
+            if (!styleState.enabled) {
+                fillColor.setAlphaF(fillColor.alphaF() * m_theme->itemOpacityDisabled());
+                borderColor.setAlphaF(borderColor.alphaF() * m_theme->itemOpacityDisabled());
+            }
+        }
+
+        drawRoundedRect(painter, rect, radius, fillColor,
+                        borderWidth > 0.0 ? QPen(borderColor, borderWidth) : NO_BORDER);
+
+        if (drawSpecular) {
+            drawTopSpecularHighlight(painter, rect, radius, dark);
+        }
+
+        if (styleState.focused) {
+            drawRoundedRect(painter, rect, radius, NO_FILL,
+                            QPen(m_theme->focusColor(), m_theme->navCtrlBorderWidth()));
+        }
+        return;
+    }
+
     QColor backgroundColor(accentButton ? m_theme->accentColor() : defaultBackground);
 
     if (styleState.enabled) {
@@ -1001,6 +1290,60 @@ void ProxyStyle::drawButtonBackground(QPainter* painter, const QRect& rect, cons
 void ProxyStyle::drawCheckboxIndicator(QPainter* painter, const QRect& rect, const StyleState& styleState, bool checked, bool indeterminate,
                                        bool inMenu) const
 {
+    if (isAtelierTheme(m_theme)) {
+        const QRect boxRect = rect.adjusted(1, 1, -1, -1);
+        const qreal borderRadius = 5.0;
+        const bool active = checked || indeterminate;
+
+        if (!inMenu) {
+            QColor fillColor;
+            QColor borderColor(Qt::transparent);
+            qreal borderWidth = 0.0;
+
+            if (active) {
+                fillColor = styleState.pressed ? m_theme->accentColor().darker(118)
+                            : styleState.hovered ? m_theme->accentColor().lighter(108)
+                            : m_theme->accentColor();
+                if (!styleState.enabled) {
+                    fillColor.setAlphaF(m_theme->itemOpacityDisabled());
+                }
+            } else {
+                fillColor = m_theme->isDark()
+                            ? QColor(255, 255, 255, styleState.pressed ? 34 : styleState.hovered ? 24 : 15)
+                            : (styleState.pressed ? QColor(232, 236, 244)
+                               : styleState.hovered ? QColor(244, 246, 251)
+                               : QColor(255, 255, 255));
+                borderColor = atelierControlBorderColor(m_theme, styleState.hovered || styleState.pressed);
+                borderWidth = (m_theme->isHighContrast() || m_theme->increaseContrast()) ? 1.5 : 1.0;
+
+                if (!styleState.enabled) {
+                    fillColor.setAlphaF(fillColor.alphaF() * m_theme->itemOpacityDisabled());
+                    borderColor.setAlphaF(borderColor.alphaF() * m_theme->itemOpacityDisabled());
+                }
+            }
+
+            drawRoundedRect(painter, boxRect, borderRadius, fillColor,
+                            borderWidth > 0.0 ? QPen(borderColor, borderWidth) : NO_BORDER);
+        }
+
+        if (styleState.focused) {
+            drawRoundedRect(painter, rect, borderRadius + 1.0, NO_FILL,
+                            QPen(m_theme->focusColor(), m_theme->navCtrlBorderWidth()));
+        }
+
+        if (active) {
+            QColor tickColor = inMenu ? m_theme->fontPrimaryColor() : QColor(255, 255, 255);
+            if (!styleState.enabled) {
+                tickColor.setAlphaF(m_theme->itemOpacityDisabled());
+            }
+            painter->setPen(tickColor);
+            painter->setFont(m_theme->iconsFont());
+            painter->drawText(boxRect, Qt::AlignCenter,
+                              iconCodeToChar(indeterminate ? IconCode::Code::MINUS : IconCode::Code::TICK_RIGHT_ANGLE));
+        }
+        return;
+    }
+
     QColor backgroundColor = m_theme->buttonColor();
     const qreal borderRadius = 2;
 
@@ -1042,6 +1385,49 @@ void ProxyStyle::drawCheckboxIndicator(QPainter* painter, const QRect& rect, con
 
 void ProxyStyle::drawRadioButtonIndicator(QPainter* painter, const QRect& rect, const StyleState& styleState, bool selected) const
 {
+    if (isAtelierTheme(m_theme)) {
+        const QPointF center = QRectF(rect).center();
+        qreal outerRadius = 9.0;
+
+        if (styleState.focused) {
+            const QRectF focusRect(center.x() - outerRadius - 1.0, center.y() - outerRadius - 1.0,
+                                   (outerRadius + 1.0) * 2.0, (outerRadius + 1.0) * 2.0);
+            drawRoundedRect(painter, focusRect, outerRadius + 1.0, NO_FILL,
+                            QPen(m_theme->focusColor(), m_theme->navCtrlBorderWidth()));
+            outerRadius -= 1.0;
+        }
+
+        const QRectF outerRect(center.x() - outerRadius, center.y() - outerRadius, outerRadius * 2.0, outerRadius * 2.0);
+        if (selected || styleState.pressed) {
+            QColor fill = styleState.pressed ? m_theme->accentColor().darker(118)
+                          : styleState.hovered ? m_theme->accentColor().lighter(108)
+                          : m_theme->accentColor();
+            if (!styleState.enabled) {
+                fill.setAlphaF(m_theme->itemOpacityDisabled());
+            }
+            drawRoundedRect(painter, outerRect, outerRadius, fill, NO_BORDER);
+
+            const qreal innerRadius = 3.5;
+            const QRectF innerRect(center.x() - innerRadius, center.y() - innerRadius, innerRadius * 2.0, innerRadius * 2.0);
+            QColor dotColor(255, 255, 255);
+            if (!styleState.enabled) {
+                dotColor.setAlphaF(m_theme->itemOpacityDisabled());
+            }
+            drawRoundedRect(painter, innerRect, innerRadius, dotColor, NO_BORDER);
+        } else {
+            QColor fill = m_theme->isDark()
+                          ? QColor(255, 255, 255, styleState.hovered ? 24 : 15)
+                          : (styleState.hovered ? QColor(244, 246, 251) : QColor(255, 255, 255));
+            QColor border = atelierControlBorderColor(m_theme, styleState.hovered);
+            if (!styleState.enabled) {
+                fill.setAlphaF(fill.alphaF() * m_theme->itemOpacityDisabled());
+                border.setAlphaF(border.alphaF() * m_theme->itemOpacityDisabled());
+            }
+            drawRoundedRect(painter, outerRect, outerRadius, fill, QPen(border, 1.0));
+        }
+        return;
+    }
+
     QColor borderColor = m_theme->fontPrimaryColor();
     QColor backgroundColor = m_theme->textFieldColor();
 
@@ -1083,6 +1469,34 @@ void ProxyStyle::drawRadioButtonIndicator(QPainter* painter, const QRect& rect, 
 
 void ProxyStyle::drawLineEditBackground(QPainter* painter, const QRect& rect, const StyleState& styleState, bool editing) const
 {
+    if (isAtelierTheme(m_theme)) {
+        const qreal radius = m_theme->controlRadius();
+        QColor backgroundColor = m_theme->textFieldColor();
+        if (!styleState.enabled) {
+            backgroundColor.setAlphaF(m_theme->itemOpacityDisabled());
+        }
+
+        if (editing || styleState.focused) {
+            QColor glowColor = m_theme->focusColor();
+            glowColor.setAlphaF(0.20);
+            drawRoundedRect(painter, rect, radius, NO_FILL, QPen(glowColor, 2.0));
+        }
+
+        const QRectF editRect = QRectF(rect).adjusted(1.0, 1.0, -1.0, -1.0);
+        QColor borderColor = (editing || styleState.focused)
+                             ? m_theme->focusColor()
+                             : atelierControlBorderColor(m_theme, styleState.hovered);
+        if (!styleState.enabled) {
+            borderColor.setAlphaF(borderColor.alphaF() * m_theme->itemOpacityDisabled());
+        }
+
+        const qreal borderWidth = (editing || styleState.focused)
+                                  ? 1.5
+                                  : ((m_theme->isHighContrast() || m_theme->increaseContrast()) ? 1.5 : 1.0);
+        drawRoundedRect(painter, editRect, qMax<qreal>(0.0, radius - 1.0), backgroundColor, QPen(borderColor, borderWidth));
+        return;
+    }
+
     QColor backgroundColor = m_theme->textFieldColor();
     backgroundColor.setAlphaF(!styleState.enabled ? m_theme->itemOpacityDisabled() : (editing ? 1 : (styleState.hovered ? 0.6 : 1)));
 
@@ -1137,6 +1551,35 @@ void ProxyStyle::drawIndicatorIcon(QPainter* painter, const QRect& rect, const S
 
 void ProxyStyle::drawViewItemBackground(QPainter* painter, const QRect& rect, const StyleState& styleState, bool selected) const
 {
+    if (isAtelierTheme(m_theme)) {
+        const QRectF itemRect = QRectF(rect).adjusted(2.0, 1.0, -2.0, -1.0);
+        const qreal radius = 6.0;
+        QColor backgroundColor(Qt::transparent);
+
+        if (selected) {
+            backgroundColor = m_theme->isDark() ? m_theme->accentColor().darker(115) : m_theme->accentColor();
+            backgroundColor.setAlphaF(styleState.enabled ? 0.90 : 0.90 * m_theme->itemOpacityDisabled());
+        } else if (styleState.enabled && styleState.pressed) {
+            backgroundColor = m_theme->isDark() ? QColor(255, 255, 255, 36) : QColor(15, 23, 42, 26);
+        } else if (styleState.enabled && styleState.hovered) {
+            backgroundColor = m_theme->isDark() ? QColor(255, 255, 255, 20) : QColor(15, 23, 42, 14);
+        }
+
+        if (backgroundColor.alpha() > 0) {
+            drawRoundedRect(painter, itemRect, radius, backgroundColor, NO_BORDER);
+        }
+
+        if (m_theme->isHighContrast()) {
+            drawRoundedRect(painter, itemRect, radius, NO_FILL, QPen(atelierCardBorderColor(m_theme), 1.0));
+        }
+
+        if (styleState.focused) {
+            drawRoundedRect(painter, itemRect, radius, NO_FILL,
+                            QPen(m_theme->focusColor(), m_theme->navCtrlBorderWidth()));
+        }
+        return;
+    }
+
     QColor backgroundColor(Qt::transparent);
     if (selected) {
         backgroundColor = m_theme->accentColor();

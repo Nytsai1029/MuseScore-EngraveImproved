@@ -26,6 +26,7 @@ import QtQuick.Layouts 1.15
 import MuseScore.Project 1.0
 import Muse.UiComponents 1.0
 import Muse.Ui 1.0
+import MuseScore.Atelier 1.0
 
 Column {
     id: root
@@ -40,7 +41,7 @@ Column {
     //! NOTE: in the Atelier skin, the options are switches at the right side
     readonly property bool switchStyle: ui.theme.skin === "atelier"
 
-    spacing: 12
+    spacing: switchStyle ? 10 : 12
 
     Component.onCompleted: {
         pageLoader.refresh()
@@ -163,7 +164,7 @@ Column {
 
         width: parent.width
         visible: root.showSettings && count > 1
-        spacing: 12
+        spacing: switchStyle ? 10 : 12
         orientation: Qt.Vertical
 
         model: exportModel.availableUnitTypes
@@ -189,6 +190,7 @@ Column {
         anchors.bottomMargin: 24
 
         visible: root.showSettings
+        color: root.switchStyle ? AtStyle.dividerHairline : ui.theme.strokeColor
     }
 
     CheckBox {

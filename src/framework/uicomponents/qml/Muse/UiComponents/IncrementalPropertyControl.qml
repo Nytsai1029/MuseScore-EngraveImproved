@@ -49,6 +49,9 @@ Item {
     property alias navigation: textInputField.navigation
 
     readonly property int spacing: 8
+    readonly property bool isCompact: width > 0 && width < 112
+    readonly property int effectiveIconSize: isCompact ? Math.min(iconBackgroundSize, 18) : iconBackgroundSize
+    readonly property int effectiveSpacing: isCompact ? Math.min(spacing, 4) : spacing
 
     property bool canIncrease: root.wrap || root.currentValue < root.maxValue
     property var onIncrement: null
@@ -121,6 +124,22 @@ Item {
     QtObject {
         id: prv
 
+        readonly property bool isAtelier: ui.theme.skin === "atelier"
+        readonly property bool isAtelierDark: isAtelier && ui.theme.isDark
+        readonly property bool isAtelierHighContrast: isAtelier && (ui.theme.isHighContrast || ui.theme.increaseContrast)
+        readonly property font tabularBodyFont: {
+            var base = ui.theme.bodyFont
+            var f = Qt.font({
+                family: base.family,
+                pixelSize: base.pixelSize,
+                weight: base.weight
+            })
+            if (f.features !== undefined) {
+                f.features = { "tnum": 1 }
+            }
+            return f
+        }
+
         property bool isCustom: Boolean(onIncrement) && Boolean(onDecrement)
     }
 
@@ -129,11 +148,20 @@ Item {
 
         anchors.verticalCenter: parent.verticalCenter
 
-        height: root.iconBackgroundSize
-        width: root.iconBackgroundSize
+        height: root.effectiveIconSize
+        width: root.effectiveIconSize
 
-        color: ui.theme.buttonColor
-        opacity: root.enabled ? ui.theme.buttonOpacityNormal : ui.theme.itemOpacityDisabled
+        radius: prv.isAtelier ? 6 : 0
+        color: {
+            if (!prv.isAtelier) {
+                return ui.theme.buttonColor
+            }
+            if (prv.isAtelierHighContrast) {
+                return prv.isAtelierDark ? Qt.rgba(1, 1, 1, 0.14) : Qt.rgba(0, 0, 0, 0.09)
+            }
+            return prv.isAtelierDark ? Qt.rgba(1, 1, 1, 0.075) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.055)
+        }
+        opacity: root.enabled ? (prv.isAtelier ? 1.0 : ui.theme.buttonOpacityNormal) : ui.theme.itemOpacityDisabled
 
         visible: !iconImage.isEmpty
 
@@ -151,6 +179,10 @@ Item {
         anchors.top: parent.top
         anchors.bottom: parent.bottom
 
+        textSidePadding: root.isCompact ? 7 : 12
+        rightTextPadding: valueAdjustControl.width + (root.isCompact ? 3 : 6)
+
+        inputField.font: prv.isAtelier ? prv.tabularBodyFont : ui.theme.bodyFont
         currentText: ui.df.formatReal(root.currentValue ? root.currentValue : 0.0, decimals)
 
         navigation.accessible.role: MUAccessible.SpinBox
@@ -315,7 +347,7 @@ Item {
 
             PropertyChanges {
                 target: textInputField
-                anchors.leftMargin: root.spacing
+                anchors.leftMargin: root.effectiveSpacing
             }
 
             AnchorChanges {
@@ -341,7 +373,7 @@ Item {
 
             PropertyChanges {
                 target: textInputField
-                anchors.rightMargin: root.spacing
+                anchors.rightMargin: root.effectiveSpacing
             }
 
             AnchorChanges {

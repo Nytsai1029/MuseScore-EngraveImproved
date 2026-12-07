@@ -20,6 +20,7 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 import QtQuick 2.15
+import QtQuick.Layouts 1.15
 
 import Muse.Ui 1.0
 import Muse.UiComponents 1.0
@@ -28,6 +29,7 @@ import MuseScore.Preferences
 BaseSection {
     id: root
 
+    sectionKey: "programStart"
     title: qsTrc("appshell/preferences", "Program start")
 
     navigation.direction: NavigationPanel.Both
@@ -37,7 +39,7 @@ BaseSection {
     signal currentStartupModesChanged(int index)
     signal startupScorePathChanged(string path)
 
-    rowSpacing: 16
+    rowSpacing: root.atelierStyle ? 12 : 16
 
     RadioButtonGroup {
         id: startupModesBox
@@ -49,17 +51,16 @@ BaseSection {
 
         model: root.model.startupModes
 
-        delegate: Row {
-            width: parent.width
-            height: radioButton.implicitHeight
+        delegate: RowLayout {
+            width: startupModesBox.width
+            height: Math.max(radioButton.implicitHeight, filePickerLoader.active ? filePickerLoader.implicitHeight : 0)
             spacing: root.columnSpacing
 
             RoundedRadioButton {
                 id: radioButton
-                anchors.verticalCenter: parent.verticalCenter
-
-                width: filePickerLoader.active ? Math.max(implicitWidth, root.columnWidth)
-                                               : parent.width
+                Layout.alignment: Qt.AlignVCenter
+                Layout.preferredWidth: filePickerLoader.active ? Math.max(implicitWidth, root.columnWidth) : -1
+                Layout.fillWidth: !filePickerLoader.active
 
                 text: modelData.title
                 checked: modelData.value === root.model.currentStartupMode
@@ -77,12 +78,14 @@ BaseSection {
             Loader {
                 id: filePickerLoader
                 active: modelData.isStartWithScore ?? false
-                anchors.verticalCenter: parent.verticalCenter
+                visible: active
+                Layout.alignment: Qt.AlignVCenter
+                Layout.fillWidth: root.atelierStyle
 
                 sourceComponent: FilePicker {
                     enabled: radioButton.checked
 
-                    pathFieldWidth: root.columnWidth
+                    pathFieldWidth: root.atelierStyle ? 0 : root.columnWidth
                     spacing: root.columnSpacing
 
                     dialogTitle: qsTrc("appshell/preferences", "Choose starting score")

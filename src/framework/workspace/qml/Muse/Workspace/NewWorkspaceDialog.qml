@@ -31,12 +31,16 @@ import "internal"
 StyledDialogView {
     id: root
 
+    readonly property bool isAtelier: ui.theme.skin === "atelier"
+
     property string workspaceNames: ""
 
-    contentWidth: 552
-    contentHeight: 118
+    chromeMode: isAtelier ? StyledDialogView.Alert : StyledDialogView.Standard
 
-    margins: 12
+    contentWidth: 552
+    contentHeight: isAtelier ? 126 : 118
+
+    margins: isAtelier ? 20 : 12
 
     NewWorkspaceModel {
         id: workspaceModel

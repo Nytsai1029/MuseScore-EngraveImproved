@@ -1,6 +1,7 @@
 #include "guiapp.h"
 
 #include <QApplication>
+#include <QIcon>
 #include <QQmlApplicationEngine>
 #include <QQuickWindow>
 #include <QTimer>
@@ -59,6 +60,8 @@ void GuiApp::perform()
         m->setApplication(shared_from_this());
         m->registerResources();
     }
+
+    QApplication::setWindowIcon(QIcon(QStringLiteral(":/resources/appIcon.png")));
 
     for (modularity::IModuleSetup* m : m_modules) {
         m->registerExports();

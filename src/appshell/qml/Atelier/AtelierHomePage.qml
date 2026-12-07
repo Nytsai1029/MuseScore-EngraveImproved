@@ -31,12 +31,15 @@ import MuseScore.FontDesign 1.0
 
 import "../HomePage"
 
-//! NOTE: the home page: its sections in the sidebar, the chosen section beside it
+//! NOTE: Home page with pure Z0 opaque content surface and detached Z1 Liquid Glass left sidebar
 Item {
     id: root
 
     required property AtelierShellView shell
     required property AtelierContextModel context
+
+    readonly property Item backdropSourceItem: z0Backdrop
+    readonly property var glassBackdrop: Boolean(root.shell) ? root.shell.glassBackdrop : null
 
     readonly property string pageUri: "musescore://home"
 
@@ -48,7 +51,68 @@ Item {
     property string section: "scores"
     property string subSection: ""
 
+    readonly property bool isSidebarOpen: root.shell.isPanelOpen(root.pageUri, "homeMenu", root.shell.panelsRevision)
+    readonly property real sidebarInset: root.isSidebarOpen
+                                         ? (sidebarResizer.paneWidth + AtStyle.windowMargin + AtStyle.chromeGap)
+                                         : 0
+
+    property Item activeFlickable: null
+    readonly property bool backdropContinuousLive: Boolean(activeFlickable) && Boolean(activeFlickable.moving)
+
     signal pageRequested(string uri)
+
+    function markBackdropDirty(burstMs) {
+        if (root.glassBackdrop) {
+            root.glassBackdrop.markDirty(burstMs)
+        }
+    }
+
+    function findFlickable(item, depth) {
+        if (!item || depth > 3) {
+            return null
+        }
+        if (item.contentY !== undefined && item.moving !== undefined && item.flicking !== undefined) {
+            return item
+        }
+        var kids = item.children
+        if (!kids) {
+            return null
+        }
+        for (var i = 0; i < kids.length; ++i) {
+            var found = findFlickable(kids[i], depth + 1)
+            if (found) {
+                return found
+            }
+        }
+        return null
+    }
+
+    function syncActiveFlickable() {
+        root.activeFlickable = findFlickable(sectionLoader.item, 0)
+    }
+
+    onSectionChanged: markBackdropDirty(260)
+    onSubSectionChanged: markBackdropDirty(240)
+    onSidebarInsetChanged: markBackdropDirty(180)
+
+    Connections {
+        target: root.activeFlickable
+        ignoreUnknownSignals: true
+
+        function onContentYChanged() { root.markBackdropDirty(160) }
+        function onContentXChanged() { root.markBackdropDirty(160) }
+        function onContentHeightChanged() { root.markBackdropDirty(200) }
+        function onMovingChanged() { root.markBackdropDirty(160) }
+    }
+
+    Connections {
+        target: sectionLoader.item
+        ignoreUnknownSignals: true
+
+        function onSearchTextChanged() { root.markBackdropDirty(200) }
+        function onIsListViewChanged() { root.markBackdropDirty(220) }
+        function onScoresChanged() { root.markBackdropDirty(240) }
+    }
 
     function applyParams(params) {
         if (!Boolean(params) || !Boolean(params["section"])) {
@@ -95,227 +159,342 @@ Item {
         section: navSec
         order: 1
         direction: NavigationPanel.Vertical
-        enabled: root.enabled && root.visible
+        enabled: root.enabled && root.visible && root.isSidebarOpen
         accessible.name: qsTrc("appshell", "Home menu")
     }
 
-    // ---------- the sidebar ----------
+    // ---------- Z0: pure opaque content workspace ----------
 
-    Rectangle {
-        id: sidebar
+    Item {
+        id: z0Backdrop
 
-        anchors.left: parent.left
-        anchors.top: parent.top
-        anchors.bottom: parent.bottom
+        anchors.fill: parent
 
-        width: visible ? sidebarResizer.paneWidth : 0
-        visible: root.shell.isPanelOpen(root.pageUri, "homeMenu", root.shell.panelsRevision)
+        Rectangle {
+            anchors.fill: parent
+            color: AtStyle.homeSurface
+        }
 
-        color: AtStyle.island2
+        Loader {
+            id: sectionLoader
+            anchors.fill: parent
 
-        component SidebarItem: Item {
-            id: sidebarItem
+            active: root.visible
 
-            property string name: ""
-            property string title: ""
-            property int icon: IconCode.NONE
-            property string shape: ""
-            property int navigationRow: 0
+            sourceComponent: {
+                switch (root.section) {
+                case "scores": return scoresComp
+                case "extensions": return extensionsComp
+                case "fontdesign": return fontDesignComp
+                }
 
-            readonly property bool isCurrent: Boolean(name) && root.section === name
+                return scoresComp
+            }
 
-            signal clicked()
+            onLoaded: {
+                root.syncActiveFlickable()
+                root.markBackdropDirty(260)
+            }
 
-            width: parent.width
-            height: 34
+            onItemChanged: {
+                if (!item) {
+                    root.activeFlickable = null
+                }
+            }
+        }
+    }
 
-            NavigationControl {
-                id: itemNavCtrl
+    // ---------- Z1: floating macOS Tahoe Finder-style Liquid Glass sidebar ----------
 
-                name: "HomeMenu_" + (Boolean(sidebarItem.name) ? sidebarItem.name : sidebarItem.title)
-                panel: navPanel
-                row: sidebarItem.navigationRow
-                enabled: sidebarItem.enabled && sidebarItem.visible
+    Item {
+        id: z1Chrome
 
-                accessible.role: MUAccessible.ListItem
-                accessible.name: sidebarItem.title
-                accessible.selected: sidebarItem.isCurrent
+        anchors.fill: parent
+        z: 10
 
-                onTriggered: {
-                    sidebarItem.clicked()
+        AtGlassSurface {
+            id: sidebar
+
+            tier: "pane"
+            backdrop: root.glassBackdrop
+            radius: AtStyle.paneRadius
+
+            property real slideOffset: root.isSidebarOpen ? 0 : (AtStyle.reduceMotion ? 0 : -14)
+
+            Behavior on slideOffset {
+                enabled: !AtStyle.reduceMotion
+                NumberAnimation {
+                    duration: AtStyle.motionPane
+                    easing.type: Easing.OutQuart
                 }
             }
 
-            Rectangle {
-                anchors.fill: parent
+            x: AtStyle.windowMargin + slideOffset
+            y: AtStyle.toolBarHeight
+            width: sidebarResizer.paneWidth
+            height: Math.max(0, parent.height - AtStyle.toolBarHeight - AtStyle.windowMargin)
 
-                radius: 8
-                color: sidebarItem.isCurrent ? AtStyle.soft
-                                             : (itemMouseArea.pressed ? AtStyle.pressed
-                                                                      : (itemMouseArea.containsMouse ? AtStyle.hover : "transparent"))
+            opacity: root.isSidebarOpen ? 1.0 : 0.0
+            visible: opacity > 0.001
+            enabled: root.isSidebarOpen
 
-                NavigationFocusBorder {
-                    navigationCtrl: itemNavCtrl
-                }
-            }
-
-            Row {
-                x: 10
-                anchors.verticalCenter: parent.verticalCenter
-                spacing: 10
-
-                Item {
-                    anchors.verticalCenter: parent.verticalCenter
-                    width: 18
-                    height: 18
-
-                    AtIcon {
-                        anchors.centerIn: parent
-                        name: sidebarItem.shape
-                        color: sidebarItem.isCurrent ? AtStyle.ink : AtStyle.text2
-                        visible: !isEmpty
-                    }
-
-                    StyledIconLabel {
-                        anchors.centerIn: parent
-                        iconCode: sidebarItem.icon
-                        color: sidebarItem.isCurrent ? AtStyle.ink : AtStyle.text2
-                        visible: !Boolean(sidebarItem.shape)
-                    }
-                }
-
-                StyledTextLabel {
-                    anchors.verticalCenter: parent.verticalCenter
-                    text: sidebarItem.title
-                    font: AtStyle.font(13, sidebarItem.isCurrent ? Font.DemiBold : Font.Normal)
-                    color: sidebarItem.isCurrent ? AtStyle.ink : AtStyle.text
+            Behavior on opacity {
+                enabled: !AtStyle.reduceMotion
+                NumberAnimation {
+                    duration: AtStyle.motionPane
+                    easing.type: Easing.OutQuart
                 }
             }
 
             MouseArea {
-                id: itemMouseArea
-
                 anchors.fill: parent
-                hoverEnabled: true
+                acceptedButtons: Qt.AllButtons
+                onWheel: function(wheel) { wheel.accepted = true }
+            }
 
-                onClicked: {
-                    itemNavCtrl.requestActiveByInteraction()
-                    sidebarItem.clicked()
+            component SidebarItem: Item {
+                id: sidebarItem
+
+                property string name: ""
+                property string title: ""
+                property string shape: ""
+                property int navigationRow: 0
+
+                readonly property bool isCurrent: Boolean(name) && root.section === name
+
+                signal clicked()
+
+                width: parent.width
+                height: 34
+
+                NavigationControl {
+                    id: itemNavCtrl
+
+                    name: "HomeMenu_" + (Boolean(sidebarItem.name) ? sidebarItem.name : sidebarItem.title)
+                    panel: navPanel
+                    row: sidebarItem.navigationRow
+                    enabled: sidebarItem.enabled && sidebarItem.visible
+
+                    accessible.role: MUAccessible.ListItem
+                    accessible.name: sidebarItem.title
+                    accessible.selected: sidebarItem.isCurrent
+
+                    onTriggered: {
+                        sidebarItem.clicked()
+                    }
+                }
+
+                Rectangle {
+                    anchors.fill: parent
+
+                    radius: 10
+                    scale: itemMouseArea.pressed && !AtStyle.reduceMotion ? 0.975 : 1.0
+
+                    Behavior on scale {
+                        enabled: !AtStyle.reduceMotion
+                        NumberAnimation {
+                            duration: AtStyle.motionFast
+                            easing.type: Easing.OutCubic
+                        }
+                    }
+
+                    color: sidebarItem.isCurrent ? AtStyle.soft
+                                                 : (itemMouseArea.pressed ? AtStyle.controlPressed
+                                                                          : (itemMouseArea.containsMouse ? AtStyle.controlHover : "transparent"))
+
+                    Behavior on color {
+                        enabled: !AtStyle.reduceMotion
+                        ColorAnimation {
+                            duration: AtStyle.motionFast
+                            easing.type: Easing.OutCubic
+                        }
+                    }
+
+                    Rectangle {
+                        anchors.top: parent.top
+                        anchors.topMargin: 1
+                        anchors.left: parent.left
+                        anchors.right: parent.right
+                        anchors.leftMargin: 6
+                        anchors.rightMargin: 6
+
+                        height: 1
+                        visible: !AtStyle.highContrastEffective
+                        color: AtStyle.specularTop
+                        opacity: (itemMouseArea.containsMouse || sidebarItem.isCurrent) && !itemMouseArea.pressed
+                                 ? (AtStyle.dark ? 0.45 : 0.70)
+                                 : 0.0
+
+                        Behavior on opacity {
+                            enabled: !AtStyle.reduceMotion
+                            NumberAnimation { duration: AtStyle.motionFast }
+                        }
+                    }
+
+                    NavigationFocusBorder {
+                        navigationCtrl: itemNavCtrl
+                        border.color: AtStyle.focusRing
+                        border.width: AtStyle.highContrastEffective ? 2.5 : 2
+                    }
+                }
+
+                Row {
+                    x: 10
+                    anchors.verticalCenter: parent.verticalCenter
+                    spacing: 10
+
+                    scale: itemMouseArea.pressed && !AtStyle.reduceMotion ? 0.975 : 1.0
+
+                    Behavior on scale {
+                        enabled: !AtStyle.reduceMotion
+                        NumberAnimation {
+                            duration: AtStyle.motionFast
+                            easing.type: Easing.OutCubic
+                        }
+                    }
+
+                    AtIcon {
+                        anchors.verticalCenter: parent.verticalCenter
+                        width: 16
+                        height: 16
+                        name: sidebarItem.shape
+                        color: sidebarItem.isCurrent ? AtStyle.ink : AtStyle.text2
+
+                        Behavior on color {
+                            enabled: !AtStyle.reduceMotion
+                            ColorAnimation { duration: AtStyle.motionFast }
+                        }
+                    }
+
+                    StyledTextLabel {
+                        anchors.verticalCenter: parent.verticalCenter
+                        width: Math.max(0, sidebarItem.width - 42)
+                        horizontalAlignment: Text.AlignLeft
+                        elide: Text.ElideRight
+
+                        text: sidebarItem.title
+                        font: AtStyle.font(13, sidebarItem.isCurrent ? Font.DemiBold : Font.Medium)
+                        color: sidebarItem.isCurrent ? AtStyle.ink : AtStyle.text
+
+                        Behavior on color {
+                            enabled: !AtStyle.reduceMotion
+                            ColorAnimation { duration: AtStyle.motionFast }
+                        }
+                    }
+                }
+
+                MouseArea {
+                    id: itemMouseArea
+
+                    anchors.fill: parent
+                    hoverEnabled: true
+
+                    onClicked: {
+                        itemNavCtrl.requestActiveByInteraction()
+                        sidebarItem.clicked()
+                    }
+                }
+            }
+
+            Column {
+                anchors.top: parent.top
+                anchors.topMargin: 12
+                anchors.left: parent.left
+                anchors.leftMargin: 10
+                anchors.right: parent.right
+                anchors.rightMargin: 10
+
+                spacing: 3
+
+                SidebarItem {
+                    name: "scores"
+                    title: qsTrc("appshell", "Scores")
+                    shape: "scores"
+                    navigationRow: 1
+                    onClicked: root.section = name
+                }
+
+                SidebarItem {
+                    name: "fontdesign"
+                    title: qsTrc("appshell", "Font design")
+                    shape: "font"
+                    navigationRow: 2
+                    onClicked: root.section = name
+                }
+
+                SidebarItem {
+                    name: "extensions"
+                    title: qsTrc("appshell", "Plugins")
+                    shape: "plugins"
+                    navigationRow: 3
+                    onClicked: root.section = name
+                }
+            }
+
+            Column {
+                anchors.bottom: parent.bottom
+                anchors.bottomMargin: 12
+                anchors.left: parent.left
+                anchors.leftMargin: 10
+                anchors.right: parent.right
+                anchors.rightMargin: 10
+
+                spacing: 3
+
+                Rectangle {
+                    width: parent.width
+                    height: 1
+                    color: AtStyle.dividerHairline
+                }
+
+                Item {
+                    width: 1
+                    height: 5
+                }
+
+                SidebarItem {
+                    title: "DevTools"
+                    shape: "code"
+                    visible: root.context.devModeEnabled
+                    navigationRow: 10
+                    onClicked: root.pageRequested("musescore://devtools")
+                }
+
+                SidebarItem {
+                    title: qsTrc("action", "Preferences…")
+                    shape: "sliders"
+                    navigationRow: 12
+                    onClicked: actions.trigger("preference-dialog")
                 }
             }
         }
 
-        Column {
-            anchors.top: parent.top
-            anchors.topMargin: 12
-            anchors.left: parent.left
-            anchors.leftMargin: 10
-            anchors.right: parent.right
-            anchors.rightMargin: 11
+        // ---------- the edge of the sidebar: dragged, it changes the width of the sidebar ----------
 
-            spacing: 2
+        AtelierPaneResizer {
+            id: sidebarResizer
 
-            SidebarItem {
-                name: "scores"
-                title: qsTrc("appshell", "Scores")
-                icon: IconCode.MUSIC_NOTES
-                navigationRow: 1
-                onClicked: root.section = name
-            }
+            z: 20
+            shell: root.shell
+            pane: sidebar
+            edge: Qt.RightEdge
 
-            SidebarItem {
-                name: "fontdesign"
-                title: qsTrc("appshell", "Font design")
-                icon: IconCode.BRUSH
-                navigationRow: 2
-                onClicked: root.section = name
-            }
+            pageUri: root.pageUri
+            name: "leftPane"
 
-            SidebarItem {
-                name: "extensions"
-                title: qsTrc("appshell", "Plugins")
-                icon: IconCode.PLUGIN
-                navigationRow: 3
-                onClicked: root.section = name
-            }
+            defaultWidth: 228
+            minimumWidth: 180
+            maximumWidth: Math.max(minimumWidth, Math.min(340, Math.floor((root.width - 420) / 2)))
         }
-
-        Column {
-            anchors.bottom: parent.bottom
-            anchors.bottomMargin: 12
-            anchors.left: parent.left
-            anchors.leftMargin: 10
-            anchors.right: parent.right
-            anchors.rightMargin: 11
-
-            spacing: 2
-
-            SidebarItem {
-                title: "DevTools"
-                shape: "gear"
-                visible: root.context.devModeEnabled
-                navigationRow: 10
-                onClicked: root.pageRequested("musescore://devtools")
-            }
-
-            SidebarItem {
-                title: qsTrc("action", "Preferences…")
-                icon: IconCode.SETTINGS_COG
-                navigationRow: 12
-                onClicked: actions.trigger("preference-dialog")
-            }
-        }
-
-        Rectangle {
-            anchors.right: parent.right
-            width: 1
-            height: parent.height
-            color: AtStyle.stroke
-        }
-    }
-
-    // ---------- the section ----------
-
-    Loader {
-        anchors.left: sidebar.right
-        anchors.right: parent.right
-        anchors.top: parent.top
-        anchors.bottom: parent.bottom
-
-        active: root.visible
-
-        sourceComponent: {
-            switch (root.section) {
-            case "scores": return scoresComp
-            case "extensions": return extensionsComp
-            case "fontdesign": return fontDesignComp
-            }
-
-            return scoresComp
-        }
-    }
-
-    // ---------- the edge of the sidebar: dragged, it changes the width of the sidebar ----------
-
-    AtelierPaneResizer {
-        id: sidebarResizer
-
-        shell: root.shell
-        pane: sidebar
-        edge: Qt.RightEdge
-
-        pageUri: root.pageUri
-        name: "leftPane"
-
-        defaultWidth: 232
-        minimumWidth: 180
-        maximumWidth: Math.max(minimumWidth, Math.min(360, (root.width - 320) / 2))
     }
 
     Component {
         id: scoresComp
 
         AtelierScoresPage {
+            leftInset: root.sidebarInset
+            topInset: AtStyle.toolBarHeight
+
             onOpenScoreInPageRequested: function(scorePath, displayName, pageUri) {
                 root.shell.openScoreInPage(scorePath, displayName, pageUri)
             }
@@ -325,14 +504,29 @@ Item {
     Component {
         id: extensionsComp
 
-        PluginsPage {
-            section: root.subSection
+        Item {
+            PluginsPage {
+                anchors.fill: parent
+                anchors.leftMargin: root.sidebarInset
+                anchors.topMargin: AtStyle.toolBarHeight
+
+                color: AtStyle.homeSurface
+                section: root.subSection
+            }
         }
     }
 
     Component {
         id: fontDesignComp
 
-        FontDesignHomeSection {}
+        Item {
+            FontDesignHomeSection {
+                anchors.fill: parent
+                anchors.leftMargin: root.sidebarInset
+                anchors.topMargin: AtStyle.toolBarHeight
+
+                color: AtStyle.homeSurface
+            }
+        }
     }
 }

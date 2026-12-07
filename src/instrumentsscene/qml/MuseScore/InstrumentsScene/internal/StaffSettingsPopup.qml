@@ -24,11 +24,13 @@ import QtQuick 2.15
 import Muse.Ui 1.0
 import Muse.UiComponents 1.0
 import MuseScore.InstrumentsScene 1.0
+import MuseScore.Atelier 1.0
 
 StyledPopupView {
     id: root
 
     property bool needActiveFirstItem: false
+    readonly property bool atelierStyle: ui.theme.skin === "atelier"
 
     contentHeight: contentColumn.childrenRect.height
     contentWidth: 240
@@ -70,7 +72,8 @@ StyledPopupView {
                 id: typeLabel
                 width: parent.width
                 text: qsTrc("layoutpanel/staffsettingspopup", "Staff type")
-                font: ui.theme.bodyBoldFont
+                font: root.atelierStyle ? AtStyle.font(12, Font.DemiBold) : ui.theme.bodyBoldFont
+                color: root.atelierStyle ? AtStyle.text2 : ui.theme.fontPrimaryColor
                 horizontalAlignment: Text.AlignLeft
             }
 
@@ -155,6 +158,8 @@ StyledPopupView {
 
             CheckBox {
                 width: parent.width
+                showAsSwitch: root.atelierStyle
+                switchOnRight: root.atelierStyle
 
                 navigation.panel: root.navigationPanel
                 navigation.row: 20 // Should be more than a voices checkbox
@@ -169,6 +174,8 @@ StyledPopupView {
 
             CheckBox {
                 width: parent.width
+                showAsSwitch: root.atelierStyle
+                switchOnRight: root.atelierStyle
 
                 navigation.panel: root.navigationPanel
                 navigation.row: 21 // after small staff CheckBox
@@ -192,7 +199,8 @@ StyledPopupView {
             StyledTextLabel {
                 width: parent.width
                 text: qsTrc("layoutpanel/staffsettingspopup", "Hide empty staves")
-                font: ui.theme.bodyBoldFont
+                font: root.atelierStyle ? AtStyle.font(12, Font.DemiBold) : ui.theme.bodyBoldFont
+                color: root.atelierStyle ? AtStyle.text2 : ui.theme.fontPrimaryColor
                 horizontalAlignment: Text.AlignLeft
             }
 
@@ -228,6 +236,8 @@ StyledPopupView {
             CheckBox {
                 id: showIfEntireSystemEmptyCheckBox
                 width: parent.width
+                showAsSwitch: root.atelierStyle
+                switchOnRight: root.atelierStyle
 
                 navigation.panel: root.navigationPanel
                 navigation.row: 25 // after hideEmptyStavesGroup

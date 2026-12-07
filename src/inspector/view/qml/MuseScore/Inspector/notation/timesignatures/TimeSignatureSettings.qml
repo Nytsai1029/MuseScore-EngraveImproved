@@ -71,16 +71,14 @@ Column {
             }
         }
 
-        Item {
-            height: childrenRect.height
-            width: parent.width
+        InspectorAdaptiveRow {
+            collapseThreshold: 224
+            rowSpacing: 8
 
-            IncrementalPropertyControl {
+            first: IncrementalPropertyControl {
                 id: horizontalScaleControl
 
-                anchors.left: parent.left
-                anchors.right: parent.horizontalCenter
-                anchors.rightMargin: 2
+                width: parent.width
 
                 icon: IconCode.HORIZONTAL
                 isIndeterminate: root.model ? root.model.horizontalScale.isUndefined : false
@@ -102,12 +100,10 @@ Column {
                 }
             }
 
-            IncrementalPropertyControl {
+            second: IncrementalPropertyControl {
                 id: verticalScaleControl
 
-                anchors.left: parent.horizontalCenter
-                anchors.leftMargin: 2
-                anchors.right: parent.right
+                width: parent.width
 
                 icon: IconCode.VERTICAL
                 isIndeterminate: root.model ? root.model.verticalScale.isUndefined : false

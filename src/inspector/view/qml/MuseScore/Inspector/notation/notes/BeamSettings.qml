@@ -116,17 +116,13 @@ FocusableItem {
                     }
                 }
 
-                Item {
-                    height: childrenRect.height
-                    width: parent.width
-
+                InspectorAdaptiveRow {
+                    id: featheringHeightsRow
+                    collapseThreshold: 236
                     visible: root.model && root.model.isFeatheringHeightChangingAllowed
 
-                    SpinBoxPropertyView {
+                    first: SpinBoxPropertyView {
                         id: featheringLeftSection
-                        anchors.left: parent.left
-                        anchors.right: parent.horizontalCenter
-                        anchors.rightMargin: 4
 
                         titleText: qsTrc("inspector", "Feathering left")
                         propertyItem: root.model ? root.model.featheringHeightLeft : null
@@ -142,18 +138,15 @@ FocusableItem {
                         navigationRowStart: featheredBeamsButtonList.navigationRowEnd + 1
                     }
 
-                    SpinBoxPropertyView {
+                    second: SpinBoxPropertyView {
                         id: featheringRightSection
-                        anchors.left: parent.horizontalCenter
-                        anchors.leftMargin: 4
-                        anchors.right: parent.right
 
                         titleText: qsTrc("inspector", "Feathering right")
                         propertyItem: root.model ? root.model.featheringHeightRight : null
                         enabled: root.beamModesModel ? root.beamModesModel.isFeatheringAvailable : false
 
                         icon: IconCode.BEAM_FEATHERING_RIGHT_HEIGHT
-                        iconMode: IncrementalPropertyControl.Right
+                        iconMode: featheringHeightsRow.isStacked ? IncrementalPropertyControl.Left : IncrementalPropertyControl.Right
                         maxValue: 4
                         minValue: 0
                         step: 0.1
@@ -260,19 +253,30 @@ FocusableItem {
                         navigationRowEnd: beamHeightRightControl.navigation.row
 
                         Item {
-                            height: childrenRect.height
+                            id: beamHeightBox
+
+                            readonly property bool isStacked: width > 0 && width < 248
+                            readonly property int lockGap: 6
+                            readonly property real halfFieldWidth: Math.max(0, Math.floor((width - lockButton.width - 2 * lockGap) / 2))
+
+                            height: isStacked
+                                    ? (beamHeightLeftControl.height + 8 + beamHeightRightControl.height)
+                                    : Math.max(beamHeightLeftControl.height, beamHeightRightControl.height)
                             width: parent.width
 
                             IncrementalPropertyControl {
                                 id: beamHeightLeftControl
 
-                                anchors.left: parent.left
-                                anchors.right: lockButton.left
-                                anchors.rightMargin: 6
+                                x: 0
+                                y: 0
+                                width: beamHeightBox.isStacked
+                                       ? Math.max(0, beamHeightBox.width - lockButton.width - beamHeightBox.lockGap)
+                                       : beamHeightBox.halfFieldWidth
 
                                 icon: IconCode.BEAM_HEIGHT_LEFT
                                 isIndeterminate: root.model ? root.model.beamHeightLeft.isUndefined : false
-                                currentValue: root.model ? root.model.beamHeightLeft.value : 0
+                                currentValue: (root.model && !root.model.beamHeightLeft.isUndefined && root.model.beamHeightLeft.value !== undefined)
+                                              ? root.model.beamHeightLeft.value : 0
 
                                 navigation.name: "BeamHeightLeftControl"
                                 navigation.panel: root.navigationPanel
@@ -287,8 +291,12 @@ FocusableItem {
                             FlatToggleButton {
                                 id: lockButton
 
-                                anchors.horizontalCenter: parent.horizontalCenter
-                                anchors.verticalCenter: beamHeightLeftControl.verticalCenter
+                                x: beamHeightBox.isStacked
+                                   ? Math.max(0, beamHeightBox.width - width)
+                                   : (beamHeightBox.halfFieldWidth + beamHeightBox.lockGap)
+                                y: beamHeightBox.isStacked
+                                   ? Math.round((beamHeightBox.height - height) / 2)
+                                   : Math.round((beamHeightLeftControl.height - height) / 2)
 
                                 height: 20
                                 width: 20
@@ -309,14 +317,18 @@ FocusableItem {
 
                             IncrementalPropertyControl {
                                 id: beamHeightRightControl
-                                anchors.left: lockButton.right
-                                anchors.leftMargin: 6
-                                anchors.right: parent.right
+
+                                x: beamHeightBox.isStacked ? 0 : (lockButton.x + lockButton.width + beamHeightBox.lockGap)
+                                y: beamHeightBox.isStacked ? (beamHeightLeftControl.height + 8) : 0
+                                width: beamHeightBox.isStacked
+                                       ? Math.max(0, beamHeightBox.width - lockButton.width - beamHeightBox.lockGap)
+                                       : Math.max(0, beamHeightBox.width - x)
 
                                 icon: IconCode.BEAM_HEIGHT_RIGHT
-                                iconMode: IncrementalPropertyControl.Right
+                                iconMode: beamHeightBox.isStacked ? IncrementalPropertyControl.Left : IncrementalPropertyControl.Right
                                 isIndeterminate: root.model ? root.model.beamHeightRight.isUndefined : false
-                                currentValue: root.model ? root.model.beamHeightRight.value : 0
+                                currentValue: (root.model && !root.model.beamHeightRight.isUndefined && root.model.beamHeightRight.value !== undefined)
+                                              ? root.model.beamHeightRight.value : 0
 
                                 navigation.name: "BeamHeightRightControl"
                                 navigation.panel: root.navigationPanel

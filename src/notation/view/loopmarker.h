@@ -39,6 +39,7 @@ public:
     LoopMarker(LoopBoundaryType type, const muse::modularity::ContextPtr& iocCtx);
 
     void setNotation(INotationPtr notation);
+    bool visible() const { return m_visible; }
     void setVisible(bool visible);
 
     void move(muse::midi::tick_t tick);

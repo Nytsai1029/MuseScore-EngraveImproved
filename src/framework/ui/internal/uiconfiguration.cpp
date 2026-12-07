@@ -52,6 +52,9 @@ static const Settings::Key UI_CURRENT_SKIN_CODE_KEY("ui", "ui/application/curren
 static const Settings::Key UI_CURRENT_THEME_CODE_KEY("ui", "ui/application/currentThemeCode");
 static const Settings::Key UI_CUSTOM_COLORS_KEY("ui", "ui/application/customColors");
 static const Settings::Key UI_FOLLOW_SYSTEM_THEME_KEY("ui", "ui/application/followSystemTheme");
+static const Settings::Key UI_GLASS_APPEARANCE_KEY("ui", "ui/application/glassAppearance");
+static const std::string GLASS_APPEARANCE_STANDARD("standard");
+static const std::string GLASS_APPEARANCE_TINTED("tinted");
 static const Settings::Key UI_FONT_FAMILY_KEY("ui", "ui/theme/fontFamily");
 static const Settings::Key UI_FONT_SIZE_KEY("ui", "ui/theme/fontSize");
 static const Settings::Key UI_ICONS_FONT_FAMILY_KEY("ui", "ui/theme/iconsFontFamily");
@@ -133,6 +136,7 @@ void UiConfiguration::init()
     settings()->setDefaultValue(UI_CURRENT_THEME_CODE_KEY, Val(LIGHT_THEME_CODE));
     settings()->setDefaultValue(UI_CUSTOM_COLORS_KEY, Val(readLegacyCustomColors()));
     settings()->setDefaultValue(UI_FOLLOW_SYSTEM_THEME_KEY, Val(false));
+    settings()->setDefaultValue(UI_GLASS_APPEARANCE_KEY, Val(GLASS_APPEARANCE_STANDARD));
     settings()->setDefaultValue(UI_FONT_FAMILY_KEY, Val(defaultFontFamily()));
     settings()->setDefaultValue(UI_FONT_SIZE_KEY, Val(defaultFontSize()));
     settings()->setDefaultValue(UI_ICONS_FONT_FAMILY_KEY, Val("MusescoreIcon"));
@@ -168,6 +172,13 @@ void UiConfiguration::init()
         updateSystemThemeListeningStatus();
     });
 
+    settings()->valueChanged(UI_GLASS_APPEARANCE_KEY).onReceive(this, [this](const Val& val) {
+        const std::string appearance = val.toString() == GLASS_APPEARANCE_TINTED
+                                       ? GLASS_APPEARANCE_TINTED
+                                       : GLASS_APPEARANCE_STANDARD;
+        m_glassAppearance.set(appearance);
+    });
+
     settings()->valueChanged(UI_FONT_FAMILY_KEY).onReceive(this, [this](const Val&) {
         m_fontChanged.notify();
     });
@@ -195,6 +206,13 @@ void UiConfiguration::init()
 
     correctUserFontIfNeeded();
 
+    if (platformTheme()) {
+        platformTheme()->platformAccessibilityChanged().onNotify(this, [this]() {
+            m_accessibilityChanged.notify();
+        });
+        platformTheme()->startAccessibilityListening();
+    }
+
     initThemes();
 }
 
@@ -205,7 +223,10 @@ void UiConfiguration::load()
 
 void UiConfiguration::deinit()
 {
-    platformTheme()->stopListening();
+    if (platformTheme()) {
+        platformTheme()->stopListening();
+        platformTheme()->stopAccessibilityListening();
+    }
 }
 
 std::vector<SkinCode> UiConfiguration::skins() const
@@ -283,6 +304,11 @@ void UiConfiguration::onCurrentSkinChanged()
 void UiConfiguration::initThemes()
 {
     m_isFollowSystemTheme.val = settings()->value(UI_FOLLOW_SYSTEM_THEME_KEY).toBool();
+
+    const std::string storedGlassAppearance = settings()->value(UI_GLASS_APPEARANCE_KEY).toString();
+    m_glassAppearance.val = storedGlassAppearance == GLASS_APPEARANCE_TINTED
+                            ? GLASS_APPEARANCE_TINTED
+                            : GLASS_APPEARANCE_STANDARD;
 
     platformTheme()->platformThemeChanged().onNotify(this, [this]() {
         synchThemeWithSystemIfNecessary();
@@ -371,6 +397,39 @@ ValNt<bool> UiConfiguration::isFollowSystemTheme() const
 void UiConfiguration::setFollowSystemTheme(bool follow)
 {
     settings()->setSharedValue(UI_FOLLOW_SYSTEM_THEME_KEY, Val(follow));
+}
+
+bool UiConfiguration::isReduceTransparency() const
+{
+    return platformTheme() ? platformTheme()->isReduceTransparencyEnabled() : false;
+}
+
+bool UiConfiguration::isIncreaseContrast() const
+{
+    return platformTheme() ? platformTheme()->isIncreaseContrastEnabled() : false;
+}
+
+bool UiConfiguration::isReduceMotion() const
+{
+    return platformTheme() ? platformTheme()->isReduceMotionEnabled() : false;
+}
+
+async::Notification UiConfiguration::accessibilityChanged() const
+{
+    return m_accessibilityChanged;
+}
+
+ValNt<std::string> UiConfiguration::glassAppearance() const
+{
+    return m_glassAppearance;
+}
+
+void UiConfiguration::setGlassAppearance(const std::string& appearance)
+{
+    const std::string normalized = appearance == GLASS_APPEARANCE_TINTED
+                                   ? GLASS_APPEARANCE_TINTED
+                                   : GLASS_APPEARANCE_STANDARD;
+    settings()->setSharedValue(UI_GLASS_APPEARANCE_KEY, Val(normalized));
 }
 
 void UiConfiguration::updateSystemThemeListeningStatus()
@@ -896,6 +955,21 @@ bool UiConfiguration::isSystemDragSupported() const
 void UiConfiguration::applyPlatformStyle(QWindow* window)
 {
     platformTheme()->applyPlatformStyleOnWindowForTheme(window, currentThemeCodeKey());
+}
+
+WindowChromeMetrics UiConfiguration::applyWindowChrome(QWindow* window, const WindowChromeConfig& config)
+{
+    return platformTheme()->applyWindowChrome(window, config);
+}
+
+void UiConfiguration::updateNativeGlassRegion(QWindow* window, const QRectF& rectInWindow, qreal cornerRadius, qreal opacity)
+{
+    platformTheme()->updateNativeGlassRegion(window, rectInWindow, cornerRadius, opacity);
+}
+
+void UiConfiguration::clearWindowChrome(QWindow* window)
+{
+    platformTheme()->clearWindowChrome(window);
 }
 
 bool UiConfiguration::isVisible(const QString& key, bool def) const

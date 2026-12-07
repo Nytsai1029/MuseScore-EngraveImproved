@@ -49,18 +49,14 @@ FocusableItem {
 
         visible: root.model ? root.model.areSettingsAvailable : false
 
-        Item {
-            height: childrenRect.height
-            width: parent.width
+        InspectorAdaptiveRow {
+            collapseThreshold: 224
 
-            CheckBox {
+            first: CheckBox {
                 id: barreModeCheckBox
 
+                width: parent.width
                 showAsSwitch: ui.theme.skin === "dorico"
-
-                anchors.left: parent.left
-                anchors.right: parent.horizontalCenter
-                anchors.rightMargin: 2
 
                 enabled: root.model ? !root.model.isMultipleDotsModeOn : false
                 checked: root.model && enabled ? root.model.isBarreModeOn : false
@@ -73,14 +69,11 @@ FocusableItem {
                 onClicked: { root.model.isBarreModeOn = !checked }
             }
 
-            CheckBox {
+            second: CheckBox {
                 id: multipleDotsModeCheckBox
 
+                width: parent.width
                 showAsSwitch: ui.theme.skin === "dorico"
-
-                anchors.left: parent.horizontalCenter
-                anchors.leftMargin: 2
-                anchors.right: parent.right
 
                 enabled: root.model ? !root.model.isBarreModeOn : false
                 checked: root.model && enabled ? root.model.isMultipleDotsModeOn : false

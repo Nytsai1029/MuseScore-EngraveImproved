@@ -32,23 +32,44 @@ import MuseScore.Inspector 1.0
 import MuseScore.InstrumentsScene 1.0
 import MuseScore.Playback 1.0
 
-//! NOTE: the page of the score, with fixed zones: the tools of the mode in the strip, what you add on the left,
-//! the score in the middle, the properties on the right, and a drawer (mixer, keyboard, …) below the score
+//! NOTE: full-bleed Liquid Glass score studio page.
+//! Strictly separates Z0 (z0Backdrop: neutral canvas + full-bleed NotationView with safe viewport insets)
+//! from Z1 (z1Chrome: floating contextual strip, detached left/right glass panes, floating bottom drawer,
+//! detached dual status pills, and hover-pill pane resizers).
 Item {
     id: root
 
     required property AtelierShellView shell
+
+    readonly property Item backdropSourceItem: z0Backdrop
+    readonly property var glassBackdrop: Boolean(root.shell) ? root.shell.glassBackdrop : null
 
     //! NOTE: "input" (the notes and what is added to them) or "engrave" (where everything sits).
     //! The score stays where it is, the tools around it change
     property string mode: "input"
     readonly property bool isEngrave: root.mode === "engrave"
 
+    property bool modeHintDismissed: false
+
+    function markBackdropDirty(burstMs) {
+        if (root.glassBackdrop) {
+            root.glassBackdrop.markDirty(burstMs)
+        }
+    }
+
     onIsEngraveChanged: {
         //! NOTE: the preview of the selected systems is a tool of the Engrave mode
         if (!root.isEngrave && Boolean(root.notationView)) {
             root.notationView.hideLinePreview()
         }
+        markBackdropDirty(220)
+    }
+
+    Connections {
+        target: root.notationView
+        ignoreUnknownSignals: true
+
+        function onContentRevisionChanged() { root.markBackdropDirty(320) }
     }
 
     readonly property string inputUri: "musescore://notation"
@@ -141,138 +162,417 @@ Item {
         root.updateMode()
 
         Qt.callLater(pageModel.init)
+        markBackdropDirty(280)
     }
 
-    // ---------- the strip and the status bar take the whole width ----------
+    // ---------- Z0 Content Layer (100% opaque, full-bleed y = 0, never contains glass) ----------
 
     Item {
-        id: strip
+        id: z0Backdrop
 
-        anchors.top: parent.top
-        width: parent.width
-        height: !visible ? 0 : (root.isEngrave ? engraveStripLoader.height : inputStrip.height)
+        anchors.fill: parent
 
-        //! NOTE: View > Toolbars > Note input shows and hides the strip of the mode
-        visible: root.isOpen("noteInputBar")
-
-        AtelierNoteInputStrip {
-            id: inputStrip
-
-            width: parent.width
-            height: implicitHeight
-
-            visible: !root.isEngrave
-
-            navigationSection: root.noteInputKeyNavSec
+        Rectangle {
+            anchors.fill: parent
+            color: AtStyle.canvas
         }
 
         Loader {
-            id: engraveStripLoader
+            id: notationViewLoader
 
-            width: parent.width
-            height: Boolean(item) ? item.implicitHeight : 0
+            anchors.fill: parent
 
-            active: root.engraveNeeded
-            visible: root.isEngrave
+            //! NOTE: there is one view of the score at a time
+            active: root.visible
 
-            sourceComponent: AtelierEngraveStrip {
-                navigationSection: root.noteInputKeyNavSec
+            sourceComponent: NotationView {
+                id: notationView
+
+                name: "MainNotationView"
+
+                isNavigatorVisible: pageModel.isNavigatorVisible
+                isBraillePanelVisible: pageModel.isBraillePanelVisible
+                isMainView: true
+                mipmapEnabled: Boolean(root.glassBackdrop) && root.glassBackdrop.active
+
+                //! NOTE: the open parts are chosen in the toolbar
+                tabPanelAllowed: false
+
+                leftViewportInset: leftPane.isOpenState
+                                   ? (leftResizer.paneWidth + AtStyle.windowMargin + AtStyle.chromeGap)
+                                   : 0
+                rightViewportInset: rightPane.isOpenState
+                                    ? (rightResizer.paneWidth + AtStyle.windowMargin + AtStyle.chromeGap)
+                                    : 0
+                topViewportInset: AtStyle.toolBarHeight
+                                  + (strip.visible ? strip.height + AtStyle.chromeGap : AtStyle.chromeGap)
+                bottomViewportInset: (drawer.isOpenState ? drawer.targetHeight + AtStyle.chromeGap : 0)
+                                     + (statusBar.visible
+                                        ? AtStyle.statusBarHeight + AtStyle.windowMargin + AtStyle.chromeGap
+                                        : AtStyle.windowMargin)
+                deferInsetZoomUpdate: leftResizer.dragging || rightResizer.dragging
+
+                Component.onCompleted: {
+                    root.notationView = notationView.paintView
+                    root.shell.setDefaultNavigationControl(notationView.defaultNavigationControl)
+                }
+
+                Component.onDestruction: {
+                    root.notationView = null
+                    root.shell.setDefaultNavigationControl(null)
+                }
             }
         }
     }
 
-    AtelierStatusBar {
-        id: statusBar
-
-        anchors.bottom: parent.bottom
-        width: parent.width
-        height: visible ? AtStyle.statusBarHeight : 0
-
-        isEngrave: root.isEngrave
-
-        visible: root.isOpen("notationStatusBar")
-    }
-
-    // ---------- left: what you add ----------
+    // ---------- Z1 Floating Glass Chrome Layer (strict sibling of z0Backdrop) ----------
 
     Item {
-        id: leftPane
+        id: z1Chrome
 
-        anchors.left: parent.left
-        anchors.top: strip.bottom
-        anchors.bottom: statusBar.top
+        anchors.fill: parent
+        z: 10
 
-        width: visible ? leftResizer.paneWidth : 0
-        visible: root.isOpen("palettesPanel")
+        readonly property real minCenterWidth: root.width >= 1050 ? 460 : Math.max(300, root.width - 520)
+        readonly property real bothOpenMaxPaneWidth: Math.max(268,
+                                                              Math.min(520,
+                                                                       Math.floor((root.width - minCenterWidth
+                                                                                   - 2 * (AtStyle.windowMargin + AtStyle.chromeGap)) / 2)))
+        readonly property real singleOpenMaxPaneWidth: Math.max(268,
+                                                                Math.min(520,
+                                                                         Math.floor(root.width - minCenterWidth
+                                                                                    - 2 * AtStyle.windowMargin - AtStyle.chromeGap)))
 
-        PaletteLibrary {
-            anchors.fill: parent
-            anchors.rightMargin: 1
+        readonly property real leftOccupied: leftPane.isOpenState
+                                             ? (AtStyle.windowMargin + leftResizer.paneWidth + AtStyle.chromeGap)
+                                             : AtStyle.windowMargin
+        readonly property real rightOccupied: rightPane.isOpenState
+                                              ? (AtStyle.windowMargin + rightResizer.paneWidth + AtStyle.chromeGap)
+                                              : AtStyle.windowMargin
+        readonly property real centerSpanX: leftOccupied
+        readonly property real centerSpanWidth: Math.max(200, root.width - leftOccupied - rightOccupied)
 
-            visible: !root.isEngrave
+        // ----- Top floating contextual strip (centered between left & right panes) -----
 
-            navigationSection: root.keynavLeftPanelSec
-            navigationOrderStart: 1
+        Item {
+            id: strip
+
+            readonly property real maxStripWidth: Math.max(160, z1Chrome.centerSpanWidth - 16)
+
+            x: Math.round(z1Chrome.centerSpanX + (z1Chrome.centerSpanWidth - width) / 2)
+            y: AtStyle.toolBarHeight
+            z: 5
+
+            width: Math.min(maxStripWidth,
+                            root.isEngrave
+                            ? (Boolean(engraveStripLoader.item) ? engraveStripLoader.item.implicitWidth : 0)
+                            : inputStrip.implicitWidth)
+            height: !visible ? 0 : (root.isEngrave ? engraveStripLoader.height : inputStrip.height)
+
+            //! NOTE: View > Toolbars > Note input shows and hides the strip of the mode
+            visible: root.isOpen("noteInputBar")
+
+            AtelierNoteInputStrip {
+                id: inputStrip
+
+                anchors.centerIn: parent
+                maxWidth: strip.maxStripWidth
+                glassBackdrop: root.glassBackdrop
+
+                visible: !root.isEngrave
+                navigationSection: root.noteInputKeyNavSec
+            }
+
+            Loader {
+                id: engraveStripLoader
+
+                anchors.centerIn: parent
+                width: Boolean(item) ? item.implicitWidth : 0
+                height: Boolean(item) ? item.implicitHeight : 0
+
+                active: root.engraveNeeded
+                visible: root.isEngrave
+
+                sourceComponent: AtelierEngraveStrip {
+                    maxWidth: strip.maxStripWidth
+                    glassBackdrop: root.glassBackdrop
+                    navigationSection: root.noteInputKeyNavSec
+                }
+            }
         }
 
-        Loader {
-            anchors.fill: parent
-            anchors.rightMargin: 1
+        // ----- Left floating glass pane (PaletteLibrary in Input, AtelierLayoutPane in Engrave) -----
 
-            active: root.engraveNeeded
-            visible: root.isEngrave
+        AtGlassSurface {
+            id: leftPane
 
-            sourceComponent: AtelierLayoutPane {
-                notationView: root.notationView
+            readonly property bool isOpenState: root.isOpen("palettesPanel")
+            property real slideOffset: isOpenState ? 0 : (AtStyle.reduceMotion ? 0 : -14)
+
+            tier: "pane"
+            radius: AtStyle.paneRadius
+            backdrop: root.glassBackdrop
+
+            x: AtStyle.windowMargin + slideOffset
+            y: AtStyle.toolBarHeight
+            width: leftResizer.paneWidth
+            height: Math.max(0, parent.height - AtStyle.toolBarHeight - AtStyle.windowMargin)
+
+            opacity: isOpenState ? 1.0 : 0.0
+            visible: opacity > 0.001
+            enabled: isOpenState
+
+            Behavior on slideOffset {
+                enabled: !AtStyle.reduceMotion
+                NumberAnimation {
+                    duration: AtStyle.motionPane
+                    easing.type: Easing.OutQuart
+                }
+            }
+
+            Behavior on opacity {
+                enabled: !AtStyle.reduceMotion
+                NumberAnimation {
+                    duration: AtStyle.motionPane
+                    easing.type: Easing.OutQuart
+                }
+            }
+
+            MouseArea {
+                anchors.fill: parent
+                acceptedButtons: Qt.AllButtons
+                onWheel: function(wheel) { wheel.accepted = true }
+            }
+
+            PaletteLibrary {
+                anchors.fill: parent
+
+                visible: !root.isEngrave
 
                 navigationSection: root.keynavLeftPanelSec
                 navigationOrderStart: 1
             }
+
+            Loader {
+                anchors.fill: parent
+
+                active: root.engraveNeeded
+                visible: root.isEngrave
+
+                sourceComponent: AtelierLayoutPane {
+                    notationView: root.notationView
+
+                    navigationSection: root.keynavLeftPanelSec
+                    navigationOrderStart: 1
+                }
+            }
         }
 
-        Rectangle {
-            anchors.right: parent.right
-            width: 1
-            height: parent.height
-            color: AtStyle.stroke
+        // ----- Right floating glass pane (Inspector / Instruments / Selection filter / History) -----
+
+        AtGlassSurface {
+            id: rightPane
+
+            readonly property bool isOpenState: rightStack.hasOpenPanels
+            property real slideOffset: isOpenState ? 0 : (AtStyle.reduceMotion ? 0 : 14)
+
+            tier: "pane"
+            radius: AtStyle.paneRadius
+            backdrop: root.glassBackdrop
+
+            x: parent.width - AtStyle.windowMargin - width + slideOffset
+            y: AtStyle.toolBarHeight
+            width: rightResizer.paneWidth
+            height: Math.max(0, parent.height - AtStyle.toolBarHeight - AtStyle.windowMargin)
+
+            opacity: isOpenState ? 1.0 : 0.0
+            visible: opacity > 0.001
+            enabled: isOpenState
+
+            Behavior on slideOffset {
+                enabled: !AtStyle.reduceMotion
+                NumberAnimation {
+                    duration: AtStyle.motionPane
+                    easing.type: Easing.OutQuart
+                }
+            }
+
+            Behavior on opacity {
+                enabled: !AtStyle.reduceMotion
+                NumberAnimation {
+                    duration: AtStyle.motionPane
+                    easing.type: Easing.OutQuart
+                }
+            }
+
+            MouseArea {
+                anchors.fill: parent
+                acceptedButtons: Qt.AllButtons
+                onWheel: function(wheel) { wheel.accepted = true }
+            }
+
+            AtelierPaneStack {
+                id: rightStack
+
+                anchors.fill: parent
+
+                shell: root.shell
+                pageUri: root.pageUri
+
+                entries: [
+                    { name: "inspectorPanel", title: qsTrc("appshell", "Properties"), component: propertiesComp },
+                    { name: "instrumentsPanel", title: qsTrc("instruments", "Instruments"), component: instrumentsComp },
+                    { name: "selectionFiltersPanel", title: qsTrc("appshell", "Selection filter"), component: selectionFilterComp },
+                    { name: "undoHistoryPanel", title: qsTrc("notation", "History"), component: historyComp }
+                ]
+            }
         }
-    }
 
-    // ---------- right: what the selection is ----------
+        // ----- Bottom floating glass drawer (Mixer / Piano keyboard / Timeline / Percussion / Drumset) -----
 
-    Item {
-        id: rightPane
+        AtGlassSurface {
+            id: drawer
 
-        anchors.right: parent.right
-        anchors.top: strip.bottom
-        anchors.bottom: statusBar.top
+            readonly property bool isOpenState: drawerStack.hasOpenPanels
+            readonly property real bottomOffset: statusBar.visible
+                                                 ? (AtStyle.statusBarHeight + AtStyle.windowMargin + AtStyle.chromeGap)
+                                                 : AtStyle.windowMargin
+            readonly property real maxDrawerHeight: Math.max(120,
+                                                             (parent.height - AtStyle.toolBarHeight - bottomOffset
+                                                              - (strip.visible ? strip.height + AtStyle.chromeGap : 0)
+                                                              - 2 * AtStyle.chromeGap) * 0.58)
+            readonly property real targetHeight: isOpenState
+                                                 ? Math.min(drawerStack.contentY + drawerStack.preferredSize + 12,
+                                                            maxDrawerHeight)
+                                                 : 0
+            property real slideOffset: isOpenState ? 0 : (AtStyle.reduceMotion ? 0 : 14)
 
-        width: visible ? rightResizer.paneWidth : 0
-        visible: rightStack.hasOpenPanels
+            tier: "pane"
+            radius: AtStyle.paneRadius
+            backdrop: root.glassBackdrop
 
-        Rectangle {
-            width: 1
-            height: parent.height
-            color: AtStyle.stroke
+            x: z1Chrome.centerSpanX
+            width: z1Chrome.centerSpanWidth
+            height: targetHeight
+            y: parent.height - bottomOffset - height + slideOffset
+
+            opacity: isOpenState ? 1.0 : 0.0
+            visible: opacity > 0.001
+            enabled: isOpenState
+
+            Behavior on slideOffset {
+                enabled: !AtStyle.reduceMotion
+                NumberAnimation {
+                    duration: AtStyle.motionPane
+                    easing.type: Easing.OutQuart
+                }
+            }
+
+            Behavior on opacity {
+                enabled: !AtStyle.reduceMotion
+                NumberAnimation {
+                    duration: AtStyle.motionPane
+                    easing.type: Easing.OutQuart
+                }
+            }
+
+            MouseArea {
+                anchors.fill: parent
+                acceptedButtons: Qt.AllButtons
+                onWheel: function(wheel) { wheel.accepted = true }
+            }
+
+            // Centered 36x4px pill handle
+            Rectangle {
+                anchors.top: parent.top
+                anchors.topMargin: 5
+                anchors.horizontalCenter: parent.horizontalCenter
+
+                width: 36
+                height: 4
+                radius: 2
+                color: AtStyle.dark ? Qt.rgba(1, 1, 1, 0.24) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.18)
+            }
+
+            AtelierPaneStack {
+                id: drawerStack
+
+                anchors.fill: parent
+                anchors.topMargin: 10
+
+                shell: root.shell
+                pageUri: root.pageUri
+                alwaysShowTabs: true
+
+                property real mixerHeight: 368
+                property real percussionHeight: 200
+
+                entries: [
+                    { name: "mixerPanel", title: qsTrc("appshell", "Mixer"), component: mixerComp, size: drawerStack.mixerHeight },
+                    { name: "pianoKeyboardPanel", title: qsTrc("appshell", "Piano keyboard"), component: pianoKeyboardComp, size: 200 },
+                    { name: "timelinePanel", title: qsTrc("appshell", "Timeline"), component: timelineComp, size: 200 },
+                    { name: "percussionPanel", title: qsTrc("appshell", "Percussion"), component: percussionComp, size: drawerStack.percussionHeight },
+                    { name: "drumsetPanel", title: qsTrc("appshell", "Drumset tools"), component: drumsetComp, size: 64 }
+                ]
+            }
         }
 
-        AtelierPaneStack {
-            id: rightStack
+        // ----- Bottom floating dual status pills (positioned between left & right panes) -----
 
-            anchors.fill: parent
-            anchors.leftMargin: 1
+        AtelierStatusBar {
+            id: statusBar
 
+            x: z1Chrome.centerSpanX
+            width: z1Chrome.centerSpanWidth
+            anchors.bottom: parent.bottom
+            anchors.bottomMargin: AtStyle.windowMargin
+            height: visible ? AtStyle.statusBarHeight : 0
+
+            glassBackdrop: root.glassBackdrop
+            isEngrave: root.isEngrave
+
+            visible: root.isOpen("notationStatusBar")
+        }
+
+        // ----- Hover-pill pane resizers in the 8px outer gutters -----
+
+        AtelierPaneResizer {
+            id: leftResizer
+
+            z: 20
             shell: root.shell
-            pageUri: root.pageUri
+            pane: leftPane
+            edge: Qt.RightEdge
 
-            entries: [
-                { name: "inspectorPanel", title: qsTrc("appshell", "Properties"), component: propertiesComp },
-                { name: "instrumentsPanel", title: qsTrc("instruments", "Instruments"), component: instrumentsComp },
-                { name: "selectionFiltersPanel", title: qsTrc("appshell", "Selection filter"), component: selectionFilterComp },
-                { name: "undoHistoryPanel", title: qsTrc("notation", "History"), component: historyComp }
-            ]
+            //! NOTE: the panes keep their widths from one mode to the other
+            pageUri: root.inputUri
+            name: "leftPane"
+
+            defaultWidth: Math.max(296, AtStyle.libraryWidth)
+            minimumWidth: 252
+            maximumWidth: Math.max(minimumWidth,
+                                   rightPane.isOpenState ? z1Chrome.bothOpenMaxPaneWidth : z1Chrome.singleOpenMaxPaneWidth)
+        }
+
+        AtelierPaneResizer {
+            id: rightResizer
+
+            z: 20
+            shell: root.shell
+            pane: rightPane
+            edge: Qt.LeftEdge
+
+            pageUri: root.inputUri
+            name: "rightPane"
+
+            defaultWidth: Math.max(296, AtStyle.propertiesWidth)
+            minimumWidth: 268
+            maximumWidth: Math.max(minimumWidth,
+                                   leftPane.isOpenState ? z1Chrome.bothOpenMaxPaneWidth : z1Chrome.singleOpenMaxPaneWidth)
         }
     }
+
+    // ---------- Right pane tab components ----------
 
     Component {
         id: propertiesComp
@@ -286,12 +586,18 @@ Item {
 
                 width: parent.width
 
+                visible: rightStack.openEntries.length === 1 || parent.infoParts.length > 0
+                height: visible ? implicitHeight : 0
+
                 title: parent.infoParts.length > 0 ? parent.infoParts[0] : qsTrc("appshell", "Properties")
                 subtitle: parent.infoParts.length > 1 ? parent.infoParts.slice(1).join(" · ") : ""
-                separatorVisible: true
+                separatorVisible: false
+                scrolled: inspectorForm.isScrolled
             }
 
             InspectorForm {
+                id: inspectorForm
+
                 anchors.top: propertiesHeader.bottom
                 anchors.bottom: propertiesFooter.top
                 width: parent.width
@@ -305,62 +611,97 @@ Item {
                 notationView: root.notationView
             }
 
-            //! NOTE: where the other properties of the selection are
+            //! NOTE: sleek compact single-line dismissible mode-jump pill row
             Item {
                 id: propertiesFooter
 
                 anchors.bottom: parent.bottom
                 width: parent.width
-                height: Math.max(otherModeButton.height, otherModeNote.implicitHeight) + 22
+                visible: !root.modeHintDismissed
+                height: visible ? 34 : 0
 
                 Rectangle {
                     width: parent.width
                     height: 1
-                    color: AtStyle.stroke
+                    color: AtStyle.dividerHairline
                 }
 
                 StyledTextLabel {
                     id: otherModeNote
 
                     anchors.left: parent.left
-                    anchors.leftMargin: 16
-                    anchors.right: otherModeButton.left
-                    anchors.rightMargin: 10
+                    anchors.leftMargin: 12
+                    anchors.right: footerActions.left
+                    anchors.rightMargin: 6
                     anchors.verticalCenter: parent.verticalCenter
 
                     horizontalAlignment: Text.AlignLeft
-                    wrapMode: Text.WordWrap
-                    lineHeight: 1.15
+                    elide: Text.ElideRight
 
                     text: root.isEngrave ? qsTrc("appshell", "Notes, dynamics and text are entered in Input.")
                                          : qsTrc("appshell", "Offsets and ledger lines are in Engrave.")
-                    font: AtStyle.font(11.5)
-                    color: AtStyle.text2
+                    font: AtStyle.font(11)
+                    color: AtStyle.text3
                 }
 
-                AtToolButton {
-                    id: otherModeButton
+                MouseArea {
+                    anchors.fill: otherModeNote
+                    hoverEnabled: true
+                    acceptedButtons: Qt.NoButton
+
+                    onContainsMouseChanged: {
+                        if (otherModeNote.truncated && containsMouse) {
+                            ui.tooltip.show(otherModeNote, otherModeNote.text, "", "")
+                        } else {
+                            ui.tooltip.hide(otherModeNote)
+                        }
+                    }
+                }
+
+                Row {
+                    id: footerActions
 
                     anchors.right: parent.right
-                    anchors.rightMargin: 12
+                    anchors.rightMargin: 8
                     anchors.verticalCenter: parent.verticalCenter
+                    spacing: 4
 
-                    height: 26
-                    radius: 7
+                    AtOutlineButton {
+                        id: otherModeButton
 
-                    text: root.isEngrave ? qsTrc("appshell", "Input") : qsTrc("appshell", "Engrave")
-                    textFont: AtStyle.font(12, Font.DemiBold)
-                    contentColor: AtStyle.ink
+                        anchors.verticalCenter: parent.verticalCenter
+                        pill: true
+                        height: 22
 
-                    //! NOTE: it looks like a button without being hovered
-                    checked: !mouseArea.containsMouse && !mouseArea.pressed
-                    checkedStyle: "raised"
+                        text: root.isEngrave ? qsTrc("appshell", "Input") : qsTrc("appshell", "Engrave")
+                        textFont: AtStyle.font(11.5, Font.DemiBold)
 
-                    navigation.name: "OtherMode"
-                    navigation.panel: propertiesFooterNavPanel
+                        navigation.name: "OtherMode"
+                        navigation.panel: propertiesFooterNavPanel
+                        navigation.order: 1
 
-                    onClicked: {
-                        root.shell.openPage(root.isEngrave ? root.inputUri : root.engraveUri)
+                        onClicked: {
+                            root.shell.openPage(root.isEngrave ? root.inputUri : root.engraveUri)
+                        }
+                    }
+
+                    AtToolButton {
+                        anchors.verticalCenter: parent.verticalCenter
+                        pill: true
+                        width: 20
+                        height: 20
+
+                        shape: "close"
+                        contentColor: AtStyle.text3
+                        toolTipTitle: qsTrc("global", "Close")
+
+                        navigation.name: "DismissModeHint"
+                        navigation.panel: propertiesFooterNavPanel
+                        navigation.order: 2
+
+                        onClicked: {
+                            root.modeHintDismissed = true
+                        }
                     }
                 }
 
@@ -385,9 +726,12 @@ Item {
                 title: qsTrc("instruments", "Instruments")
                 visible: rightStack.openEntries.length === 1
                 height: visible ? implicitHeight : 0
+                scrolled: layoutPanel.isScrolled
             }
 
             LayoutPanel {
+                id: layoutPanel
+
                 anchors.top: instrumentsHeader.bottom
                 anchors.bottom: parent.bottom
                 width: parent.width
@@ -444,127 +788,7 @@ Item {
         }
     }
 
-    // ---------- middle: the score, and the drawer below it ----------
-
-    Item {
-        id: center
-
-        anchors.left: leftPane.right
-        anchors.right: rightPane.left
-        anchors.top: strip.bottom
-        anchors.bottom: statusBar.top
-
-        Loader {
-            id: notationViewLoader
-
-            anchors.top: parent.top
-            anchors.bottom: drawer.top
-            width: parent.width
-
-            //! NOTE: there is one view of the score at a time
-            active: root.visible
-
-            sourceComponent: NotationView {
-                id: notationView
-
-                name: "MainNotationView"
-
-                isNavigatorVisible: pageModel.isNavigatorVisible
-                isBraillePanelVisible: pageModel.isBraillePanelVisible
-                isMainView: true
-
-                //! NOTE: the open parts are chosen in the toolbar
-                tabPanelAllowed: false
-
-                Component.onCompleted: {
-                    root.notationView = notationView.paintView
-                    root.shell.setDefaultNavigationControl(notationView.defaultNavigationControl)
-                }
-
-                Component.onDestruction: {
-                    root.notationView = null
-                    root.shell.setDefaultNavigationControl(null)
-                }
-            }
-        }
-
-        Item {
-            id: drawer
-
-            anchors.bottom: parent.bottom
-            width: parent.width
-
-            visible: drawerStack.hasOpenPanels
-            height: visible ? Math.min(drawerStack.contentY + drawerStack.preferredSize, center.height * 0.6) : 0
-
-            Rectangle {
-                anchors.fill: parent
-                color: AtStyle.island
-            }
-
-            Rectangle {
-                width: parent.width
-                height: 1
-                color: AtStyle.stroke
-                z: 1
-            }
-
-            AtelierPaneStack {
-                id: drawerStack
-
-                anchors.fill: parent
-                anchors.topMargin: 1
-
-                shell: root.shell
-                pageUri: root.pageUri
-                alwaysShowTabs: true
-
-                property real mixerHeight: 368
-                property real percussionHeight: 200
-
-                entries: [
-                    { name: "mixerPanel", title: qsTrc("appshell", "Mixer"), component: mixerComp, size: drawerStack.mixerHeight },
-                    { name: "pianoKeyboardPanel", title: qsTrc("appshell", "Piano keyboard"), component: pianoKeyboardComp, size: 200 },
-                    { name: "timelinePanel", title: qsTrc("appshell", "Timeline"), component: timelineComp, size: 200 },
-                    { name: "percussionPanel", title: qsTrc("appshell", "Percussion"), component: percussionComp, size: drawerStack.percussionHeight },
-                    { name: "drumsetPanel", title: qsTrc("appshell", "Drumset tools"), component: drumsetComp, size: 64 }
-                ]
-            }
-        }
-    }
-
-    // ---------- the edges of the panes: dragged, they change the widths of the panes ----------
-
-    AtelierPaneResizer {
-        id: leftResizer
-
-        shell: root.shell
-        pane: leftPane
-        edge: Qt.RightEdge
-
-        //! NOTE: the panes keep their widths from one mode to the other
-        pageUri: root.inputUri
-        name: "leftPane"
-
-        defaultWidth: AtStyle.libraryWidth
-        minimumWidth: 240
-        maximumWidth: Math.max(minimumWidth, Math.min(520, (root.width - 320) / 2))
-    }
-
-    AtelierPaneResizer {
-        id: rightResizer
-
-        shell: root.shell
-        pane: rightPane
-        edge: Qt.LeftEdge
-
-        pageUri: root.inputUri
-        name: "rightPane"
-
-        defaultWidth: AtStyle.propertiesWidth
-        minimumWidth: 260
-        maximumWidth: Math.max(minimumWidth, Math.min(520, (root.width - 320) / 2))
-    }
+    // ---------- Drawer tab components ----------
 
     Component {
         id: mixerComp

@@ -27,9 +27,9 @@ import MuseScore.AppShell 1.0
 import MuseScore.NotationScene 1.0
 import MuseScore.Atelier 1.0
 
-//! NOTE: the status bar of the Preview mode: the page which is shown on the left;
-//! how the page is fitted in the view and the zoom on the right. The zoom is the one of the preview only
-Rectangle {
+//! NOTE: floating bottom dual glass pills of the Preview mode: page readout on the left,
+//! fit mode and tabular zoom controls on the right
+Item {
     id: root
 
     //! NOTE: a PreviewPagesModel
@@ -37,6 +37,7 @@ Rectangle {
 
     //! NOTE: the paint view of the preview (a NotationPaintView)
     property var view: null
+    property var glassBackdrop: null
 
     property NavigationSection navigationSection: NavigationSection {
         name: "NotationStatusBar"
@@ -63,8 +64,24 @@ Rectangle {
         return qsTrc("notation", "Zoom")
     }
 
+    readonly property string pageSummary: {
+        if (root.pagesModel.pageCount <= 0) {
+            return ""
+        }
+
+        //: The page which is shown, and the number of pages; e.g. "Page 2 of 5"
+        var pageText = qsTrc("appshell", "Page %1 of %2")
+            .arg(root.pagesModel.currentPageIndex + 1)
+            .arg(root.pagesModel.pageCount)
+
+        if (Boolean(root.pagesModel.paperTitle)) {
+            return pageText + " · " + root.pagesModel.paperTitle
+        }
+
+        return pageText
+    }
+
     height: AtStyle.statusBarHeight
-    color: AtStyle.island
 
     NavigationPanel {
         id: navPanel
@@ -75,129 +92,178 @@ Rectangle {
         enabled: root.enabled && root.visible
     }
 
-    Rectangle {
-        width: parent.width
-        height: 1
-        color: AtStyle.stroke
-    }
+    // ---------- left floating page-info pill ----------
 
-    StyledTextLabel {
+    AtGlassSurface {
+        id: pagePill
+
         anchors.left: parent.left
-        anchors.leftMargin: 14
-        anchors.right: controls.left
-        anchors.rightMargin: 16
         anchors.verticalCenter: parent.verticalCenter
 
-        horizontalAlignment: Text.AlignLeft
+        readonly property real maxAllowedWidth: Math.max(0, root.width - zoomPill.width - AtStyle.chromeGap)
 
-        //: The page which is shown, and the number of pages; e.g. "Page 2 of 5"
-        text: root.pagesModel.pageCount > 0 ? qsTrc("appshell", "Page %1 of %2").arg(root.pagesModel.currentPageIndex + 1)
-                                                                               .arg(root.pagesModel.pageCount)
-                                            : ""
-        font: AtStyle.font(11.5)
-        color: AtStyle.text2
-    }
+        width: Math.min(pageLabel.implicitWidth + 24, maxAllowedWidth)
+        height: AtStyle.statusBarHeight
 
-    Row {
-        id: controls
+        tier: "pill"
+        backdrop: root.glassBackdrop
+        visible: Boolean(root.pageSummary) && width >= 64
 
-        anchors.right: parent.right
-        anchors.rightMargin: 8
-        anchors.verticalCenter: parent.verticalCenter
+        MouseArea {
+            anchors.fill: parent
+            hoverEnabled: true
+            acceptedButtons: Qt.AllButtons
 
-        spacing: 2
-
-        enabled: Boolean(root.view)
-
-        AtToolButton {
-            anchors.verticalCenter: parent.verticalCenter
-            height: 22
-            radius: 6
-
-            text: root.zoomKindTitle
-            textFont: AtStyle.font(11.5)
-            hasMenuArrow: true
-
-            checked: zoomKindMenu.isMenuOpened
-            checkedStyle: "soft"
-
-            navigation.name: "ZoomKind"
-            navigation.panel: navPanel
-            navigation.order: 1
-
-            onClicked: {
-                var items = []
-                for (var i = 0; i < root.zoomKinds.length; ++i) {
-                    items.push({ id: root.zoomKinds[i].id, title: root.zoomKinds[i].title,
-                                 checkable: true, checked: root.zoomKinds[i].kind === root.zoomKind })
-                }
-
-                zoomKindMenu.toggleOpened(items)
+            onWheel: function(wheel) {
+                wheel.accepted = true
             }
 
-            StyledMenuLoader {
-                id: zoomKindMenu
-
-                onHandleMenuItem: function(itemId) {
-                    switch (itemId) {
-                    case "whole-page": root.view.zoomToWholePage(); break
-                    case "page-width": root.view.zoomToPageWidth(); break
-                    case "two-pages": root.view.zoomToTwoPages(); break
-                    }
+            onContainsMouseChanged: {
+                if (pageLabel.truncated && containsMouse) {
+                    ui.tooltip.show(pagePill, root.pageSummary, "", "")
+                } else {
+                    ui.tooltip.hide(pagePill)
                 }
-            }
-        }
-
-        AtDivider {
-            anchors.verticalCenter: parent.verticalCenter
-            lineHeight: 14
-            sideMargin: 5
-        }
-
-        AtToolButton {
-            anchors.verticalCenter: parent.verticalCenter
-            width: 22
-            height: 22
-            radius: 6
-
-            shape: "minus"
-
-            toolTipTitle: qsTrc("notation", "Zoom out")
-
-            navigation.name: "ZoomOut"
-            navigation.panel: navPanel
-            navigation.order: 2
-
-            onClicked: {
-                root.view.zoomOut()
             }
         }
 
         StyledTextLabel {
-            anchors.verticalCenter: parent.verticalCenter
-            width: 44
+            id: pageLabel
 
-            text: root.zoomPercentage + "%"
-            font: AtStyle.font(11.5)
+            anchors.verticalCenter: parent.verticalCenter
+            anchors.left: parent.left
+            anchors.leftMargin: 12
+            anchors.right: parent.right
+            anchors.rightMargin: 12
+
+            horizontalAlignment: Text.AlignLeft
+            elide: Text.ElideRight
+
+            text: root.pageSummary
+            font: AtStyle.tabularFont(11.5, Font.Medium)
             color: AtStyle.text2
         }
+    }
 
-        AtToolButton {
-            anchors.verticalCenter: parent.verticalCenter
-            width: 22
-            height: 22
-            radius: 6
+    // ---------- right floating zoom/view pill ----------
 
-            shape: "plus"
+    AtGlassSurface {
+        id: zoomPill
 
-            toolTipTitle: qsTrc("notation", "Zoom in")
+        anchors.right: parent.right
+        anchors.verticalCenter: parent.verticalCenter
 
-            navigation.name: "ZoomIn"
-            navigation.panel: navPanel
-            navigation.order: 3
+        width: Math.min(root.width, controls.implicitWidth + 6)
+        height: AtStyle.statusBarHeight
 
-            onClicked: {
-                root.view.zoomIn()
+        tier: "pill"
+        backdrop: root.glassBackdrop
+
+        MouseArea {
+            anchors.fill: parent
+            acceptedButtons: Qt.AllButtons
+            onWheel: function(wheel) { wheel.accepted = true }
+        }
+
+        Row {
+            id: controls
+
+            anchors.centerIn: parent
+            spacing: 2
+
+            enabled: Boolean(root.view)
+
+            AtToolButton {
+                anchors.verticalCenter: parent.verticalCenter
+                height: 24
+                pill: true
+
+                text: root.zoomKindTitle
+                textFont: AtStyle.font(11.5, Font.Medium)
+                hasMenuArrow: true
+
+                checked: zoomKindMenu.isMenuOpened
+                checkedStyle: "soft"
+
+                navigation.name: "ZoomKind"
+                navigation.panel: navPanel
+                navigation.order: 1
+
+                onClicked: {
+                    var items = []
+                    for (var i = 0; i < root.zoomKinds.length; ++i) {
+                        items.push({ id: root.zoomKinds[i].id, title: root.zoomKinds[i].title,
+                                     checkable: true, checked: root.zoomKinds[i].kind === root.zoomKind })
+                    }
+
+                    zoomKindMenu.toggleOpened(items)
+                }
+
+                StyledMenuLoader {
+                    id: zoomKindMenu
+
+                    onHandleMenuItem: function(itemId) {
+                        switch (itemId) {
+                        case "whole-page": root.view.zoomToWholePage(); break
+                        case "page-width": root.view.zoomToPageWidth(); break
+                        case "two-pages": root.view.zoomToTwoPages(); break
+                        }
+                    }
+                }
+            }
+
+            AtDivider {
+                anchors.verticalCenter: parent.verticalCenter
+                lineHeight: 14
+                sideMargin: 4
+            }
+
+            AtToolButton {
+                anchors.verticalCenter: parent.verticalCenter
+                width: 24
+                height: 24
+                pill: true
+
+                shape: "minus"
+
+                toolTipTitle: qsTrc("notation", "Zoom out")
+
+                navigation.name: "ZoomOut"
+                navigation.panel: navPanel
+                navigation.order: 2
+
+                onClicked: {
+                    root.view.zoomOut()
+                }
+            }
+
+            StyledTextLabel {
+                anchors.verticalCenter: parent.verticalCenter
+                width: 44
+
+                horizontalAlignment: Text.AlignHCenter
+                text: root.zoomPercentage + "%"
+                font: AtStyle.tabularFont(11.5, Font.Medium)
+                color: AtStyle.text
+            }
+
+            AtToolButton {
+                anchors.verticalCenter: parent.verticalCenter
+                width: 24
+                height: 24
+                pill: true
+
+                shape: "plus"
+
+                toolTipTitle: qsTrc("notation", "Zoom in")
+
+                navigation.name: "ZoomIn"
+                navigation.panel: navPanel
+                navigation.order: 3
+
+                onClicked: {
+                    root.view.zoomIn()
+                }
             }
         }
     }

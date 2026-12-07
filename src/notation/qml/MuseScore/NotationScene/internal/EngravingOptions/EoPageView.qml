@@ -26,7 +26,8 @@ import Muse.UiComponents 1.0
 import MuseScore.NotationScene 1.0
 import MuseScore.Atelier 1.0
 
-//! NOTE: a page of the dialog as it is shown: all its sections, which are scrolled
+//! NOTE: a page of the dialog as it is shown: all its cardified sections, scrolled cleanly
+//! behind the top translucent header and floating bottom glass footer capsule
 StyledFlickable {
     id: root
 
@@ -40,24 +41,32 @@ StyledFlickable {
 
     property NavigationPanel navigationPanel: null
 
-    //! NOTE: the section at the top of what is seen
+    property int topInset: 0
+    property int bottomInset: 0
+
+    readonly property bool isScrolled: contentY > 4
+    readonly property bool isActivelyScrolling: moving || dragging
+    readonly property real scrollPosition: contentY
+
+    //! NOTE: the section at the top of what is seen below the header
     readonly property int currentSectionIndex: {
         content.height
-        return content.sectionIndexAt(contentY + 24)
+        return content.sectionIndexAt(Math.max(0, contentY + root.topInset + 24 - content.y))
     }
 
-    readonly property int sideMargin: 28
+    readonly property int sideMargin: 24
 
     //! NOTE: the options are not stretched over a wide dialog: the title and the control stay near each other
     readonly property int maxContentWidth: 780
 
     function scrollToSection(sectionIndex) {
         var maxContentY = Math.max(0, contentHeight - height)
-        contentY = Math.min(content.sectionY(sectionIndex), maxContentY)
+        var target = content.y + content.sectionY(sectionIndex) - root.topInset - 10
+        contentY = Math.max(0, Math.min(target, maxContentY))
     }
 
     contentWidth: width
-    contentHeight: content.y + content.height + 32
+    contentHeight: content.y + content.height + root.bottomInset + 24
 
     onPageChanged: {
         contentY = 0
@@ -67,8 +76,8 @@ StyledFlickable {
         id: content
 
         x: root.sideMargin
-        y: 8
-        width: Math.min(root.width - 2 * root.sideMargin, root.maxContentWidth)
+        y: root.topInset + 8
+        width: Math.min(Math.max(0, root.width - 2 * root.sideMargin), root.maxContentWidth)
 
         page: root.page
         optionsModel: root.optionsModel

@@ -24,6 +24,7 @@ import QtQuick 2.15
 import Muse.Ui 1.0
 import Muse.UiComponents 1.0
 import MuseScore.NotationScene 1.0
+import MuseScore.Atelier 1.0
 
 Column {
     id: root
@@ -56,11 +57,27 @@ Column {
     QtObject {
         id: prv
 
-        readonly property var currentColor: root.useNotationPreview ? root.notationPreviewBackgroundColor : ui.theme.accentColor
+        readonly property bool atelierStyle: ui.theme.skin === "atelier"
+        readonly property var currentColor: root.useNotationPreview ? root.notationPreviewBackgroundColor : (atelierStyle ? AtStyle.accent : ui.theme.accentColor)
 
-        readonly property var currentOpacityNormal: root.useNotationPreview ? 0.9 : ui.theme.buttonOpacityNormal
-        readonly property var currentOpacityHover: root.useNotationPreview ? 0.7 : ui.theme.buttonOpacityHover
-        readonly property var currentOpacityHit: root.useNotationPreview ? 1.0 : ui.theme.buttonOpacityHit
+        readonly property var currentOpacityNormal: {
+            if (root.useNotationPreview) {
+                return atelierStyle ? (AtStyle.dark ? 0.90 : 0.94) : 0.9
+            }
+            return atelierStyle ? (AtStyle.dark ? 0.24 : 0.14) : ui.theme.buttonOpacityNormal
+        }
+        readonly property var currentOpacityHover: {
+            if (root.useNotationPreview) {
+                return atelierStyle ? 0.78 : 0.7
+            }
+            return atelierStyle ? (AtStyle.dark ? 0.34 : 0.22) : ui.theme.buttonOpacityHover
+        }
+        readonly property var currentOpacityHit: {
+            if (root.useNotationPreview) {
+                return 1.0
+            }
+            return atelierStyle ? (AtStyle.dark ? 0.44 : 0.30) : ui.theme.buttonOpacityHit
+        }
     }
 
     Item {
@@ -128,7 +145,8 @@ Column {
 
             wrapMode: Text.WordWrap
             maximumLineCount: 4
-            font: ui.theme.bodyBoldFont
+            font: prv.atelierStyle ? AtStyle.font(12, Font.DemiBold) : ui.theme.bodyBoldFont
+            color: prv.atelierStyle ? AtStyle.text : ui.theme.fontPrimaryColor
 
             text: Boolean(root.padModel) ? root.padModel.padName : ""
         }
@@ -172,7 +190,7 @@ Column {
         width: parent.width
         height: 1
 
-        color: root.useNotationPreview ? ui.theme.strokeColor : ui.theme.accentColor
+        color: prv.atelierStyle ? AtStyle.dividerHairline : (root.useNotationPreview ? ui.theme.strokeColor : ui.theme.accentColor)
     }
 
     RoundedRectangle {
@@ -182,7 +200,7 @@ Column {
         bottomLeftRadius: root.cornerRadius
         bottomRightRadius: root.cornerRadius
 
-        color: Utils.colorWithAlpha(ui.theme.buttonColor, ui.theme.buttonOpacityNormal)
+        color: prv.atelierStyle ? AtStyle.cell : Utils.colorWithAlpha(ui.theme.buttonColor, ui.theme.buttonOpacityNormal)
 
         MouseArea {
             id: footerMouseArea
@@ -206,8 +224,8 @@ Column {
             anchors.left: parent.left
             anchors.margins: 6
 
-            font: ui.theme.bodyFont
-            color: ui.theme.fontPrimaryColor
+            font: prv.atelierStyle ? AtStyle.tabularFont(11, Font.Medium) : ui.theme.bodyFont
+            color: prv.atelierStyle ? AtStyle.text2 : ui.theme.fontPrimaryColor
 
             text: Boolean(root.padModel) ? root.padModel.keyboardShortcut : ""
         }
@@ -218,7 +236,7 @@ Column {
             anchors.verticalCenter: parent.verticalCenter
             anchors.right: midiNoteLabel.left
 
-            color: ui.theme.fontPrimaryColor
+            color: prv.atelierStyle ? AtStyle.text2 : ui.theme.fontPrimaryColor
 
             iconCode: IconCode.SINGLE_NOTE
         }
@@ -230,8 +248,8 @@ Column {
             anchors.right: parent.right
             anchors.margins: 6
 
-            font: ui.theme.bodyFont
-            color: ui.theme.fontPrimaryColor
+            font: prv.atelierStyle ? AtStyle.tabularFont(11, Font.Medium) : ui.theme.bodyFont
+            color: prv.atelierStyle ? AtStyle.text2 : ui.theme.fontPrimaryColor
 
             text: Boolean(root.padModel) ? root.padModel.midiNote : ""
         }
@@ -250,7 +268,7 @@ Column {
                 when: footerMouseArea.containsMouse && !footerMouseArea.pressed
                 PropertyChanges {
                     target: footerArea
-                    color: Utils.colorWithAlpha(ui.theme.buttonColor, ui.theme.buttonOpacityHover)
+                    color: prv.atelierStyle ? AtStyle.controlHover : Utils.colorWithAlpha(ui.theme.buttonColor, ui.theme.buttonOpacityHover)
                 }
             },
             State {
@@ -258,7 +276,7 @@ Column {
                 when: footerMouseArea.pressed
                 PropertyChanges {
                     target: footerArea
-                    color: Utils.colorWithAlpha(ui.theme.buttonColor, ui.theme.buttonOpacityHit)
+                    color: prv.atelierStyle ? AtStyle.controlPressed : Utils.colorWithAlpha(ui.theme.buttonColor, ui.theme.buttonOpacityHit)
                 }
             }
         ]

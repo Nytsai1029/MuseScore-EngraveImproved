@@ -24,9 +24,12 @@ import QtQuick 2.15
 import Muse.Ui 1.0
 import Muse.UiComponents 1.0
 import MuseScore.Preferences 1.0
+import MuseScore.Atelier 1.0
 
 Item {
     id: root
+
+    readonly property bool atelierStyle: ui.theme.skin === "atelier"
 
     property int columnWidth: 0
 
@@ -47,6 +50,7 @@ Item {
     Column {
         id: content
 
+        width: parent.width
         spacing: 12
 
         ComboBoxWithTitle {
@@ -65,6 +69,13 @@ Item {
             }
         }
 
+        AtDivider {
+            orientation: Qt.Horizontal
+            sideMargin: 2
+            width: parent.width
+            visible: root.atelierStyle
+        }
+
         ComboBoxWithTitle {
             id: bufferSize
 
@@ -81,6 +92,13 @@ Item {
             onValueEdited: function(newIndex, newValue) {
                 apiModel.bufferSizeSelected(newValue)
             }
+        }
+
+        AtDivider {
+            orientation: Qt.Horizontal
+            sideMargin: 2
+            width: parent.width
+            visible: root.atelierStyle && sampleRate.visible
         }
 
         ComboBoxWithTitle {

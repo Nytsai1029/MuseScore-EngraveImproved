@@ -46,15 +46,11 @@ FocusableItem {
 
         spacing: 12
 
-        Item {
-            height: childrenRect.height
-            width: parent.width
+        InspectorAdaptiveRow {
+            id: hairpinToggleRow
+            collapseThreshold: ui.theme.skin === "atelier" ? 9999 : 260
 
-            PropertyCheckBox {
-                anchors.left: parent.left
-                anchors.right: parent.horizontalCenter
-                anchors.rightMargin: 2
-
+            first: PropertyCheckBox {
                 text: qsTrc("inspector", "Niente circle")
                 propertyItem: root.model ? root.model.isNienteCircleVisible : null
 
@@ -63,11 +59,7 @@ FocusableItem {
                 navigation.row: root.navigationRowStart + 1
             }
 
-            PropertyCheckBox {
-                anchors.left: parent.horizontalCenter
-                anchors.leftMargin: 2
-                anchors.right: parent.right
-
+            second: PropertyCheckBox {
                 text: qsTrc("inspector", "Allow diagonal")
                 propertyItem: root.model ? root.model.allowDiagonal : null
 
@@ -78,13 +70,14 @@ FocusableItem {
         }
 
         Item {
-            height: childrenRect.height
+            height: verticalEndsCheckBox.height
             width: parent.width
 
             PropertyCheckBox {
-                anchors.left: parent.horizontalCenter
-                anchors.leftMargin: 2
-                anchors.right: parent.right
+                id: verticalEndsCheckBox
+
+                x: hairpinToggleRow.isStacked ? 12 : (Math.floor((parent.width - 8) / 2) + 8)
+                width: Math.max(0, parent.width - x)
 
                 enabled: root.model ? Boolean(root.model.allowDiagonal.value) : false
 
@@ -109,15 +102,11 @@ FocusableItem {
 
         SeparatorLine { anchors.margins: -12 }
 
-        Item {
-            height: childrenRect.height
-            width: parent.width
+        InspectorAdaptiveRow {
+            collapseThreshold: 216
 
-            SpinBoxPropertyView {
+            first: SpinBoxPropertyView {
                 id: thicknessSection
-                anchors.left: parent.left
-                anchors.right: parent.horizontalCenter
-                anchors.rightMargin: 2
 
                 titleText: qsTrc("inspector", "Thickness")
                 propertyItem: root.model ? root.model.thickness : null
@@ -131,11 +120,8 @@ FocusableItem {
                 navigationRowStart: lineStyleSection.navigationRowEnd + 1
             }
 
-            SpinBoxPropertyView {
+            second: SpinBoxPropertyView {
                 id: heightSection
-                anchors.left: parent.horizontalCenter
-                anchors.leftMargin: 2
-                anchors.right: parent.right
 
                 titleText: qsTrc("inspector", "Height")
                 propertyItem: root.model ? root.model.height : null

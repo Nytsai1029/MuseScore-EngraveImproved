@@ -62,7 +62,9 @@ PreferencesPage {
             }
         }
 
-        SeparatorLine { }
+        SeparatorLine {
+            visible: !root.atelierStyle
+        }
 
         CharsetsSection {
             charsets: importPreferencesModel.charsets()
@@ -82,7 +84,9 @@ PreferencesPage {
             }
         }
 
-        SeparatorLine { }
+        SeparatorLine {
+            visible: !root.atelierStyle
+        }
 
         MusicXmlSection {
             importLayout: importPreferencesModel.importLayout
@@ -116,7 +120,9 @@ PreferencesPage {
             }
         }
 
-        SeparatorLine { }
+        SeparatorLine {
+            visible: !root.atelierStyle
+        }
 
         MidiSection {
             shortestNotes: importPreferencesModel.shortestNotes()
@@ -136,7 +142,9 @@ PreferencesPage {
             }
         }
 
-        SeparatorLine { }
+        SeparatorLine {
+            visible: !root.atelierStyle
+        }
 
         MeiSection {
             meiImportLayout: importPreferencesModel.meiImportLayout

@@ -60,15 +60,11 @@ Column {
         ]
     }
 
-    Item {
-        height: childrenRect.height
-        width: parent.width
+    InspectorAdaptiveRow {
+        collapseThreshold: 216
 
-        ColorSection {
+        first: ColorSection {
             id: borderColorSection
-            anchors.left: parent.left
-            anchors.right: parent.horizontalCenter
-            anchors.rightMargin: 2
 
             navigationName: "BorderColorMenu"
             navigationPanel: root.navigationPanel
@@ -81,11 +77,8 @@ Column {
             propertyItem: root.frameBorderColor
         }
 
-        ColorSection {
+        second: ColorSection {
             id: highlightColorSection
-            anchors.left: parent.horizontalCenter
-            anchors.leftMargin: 2
-            anchors.right: parent.right
 
             navigationName: "HighlightColorMenu"
             navigationPanel: root.navigationPanel
@@ -99,15 +92,11 @@ Column {
         }
     }
 
-    Item {
-        height: childrenRect.height
-        width: parent.width
+    InspectorAdaptiveRow {
+        collapseThreshold: 216
 
-        SpinBoxPropertyView {
+        first: SpinBoxPropertyView {
             id: thicknessSection
-            anchors.left: parent.left
-            anchors.right: parent.horizontalCenter
-            anchors.rightMargin: 2
 
             navigationName: "Thickness"
             navigationPanel: root.navigationPanel
@@ -124,11 +113,8 @@ Column {
             maxValue: 5
         }
 
-        SpinBoxPropertyView {
+        second: SpinBoxPropertyView {
             id: marginSection
-            anchors.left: parent.horizontalCenter
-            anchors.leftMargin: 2
-            anchors.right: parent.right
 
             navigationName: "Padding"
             navigationPanel: root.navigationPanel
@@ -148,9 +134,6 @@ Column {
 
     SpinBoxPropertyView {
         id: cornerRadiusSection
-        anchors.left: parent.left
-        anchors.right: parent.horizontalCenter
-        anchors.rightMargin: 2
 
         navigationName: "Corner radius"
         navigationPanel: root.navigationPanel

@@ -22,10 +22,12 @@
 import QtQuick 2.15
 
 import Muse.UiComponents 1.0
+import MuseScore.Atelier 1.0
 
 BaseSection {
     id: root
 
+    sectionKey: "uiFont"
     title: qsTrc("appshell/preferences", "Appearance")
 
     property alias allFonts: selectFontControl.model
@@ -49,6 +51,13 @@ BaseSection {
         onValueEdited: function(newIndex, newValue) {
             root.fontChangeRequested(newIndex)
         }
+    }
+
+    AtDivider {
+        orientation: Qt.Horizontal
+        sideMargin: 2
+        width: parent.width
+        visible: root.atelierStyle
     }
 
     IncrementalPropertyControlWithTitle {

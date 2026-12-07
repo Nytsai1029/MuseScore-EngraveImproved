@@ -54,6 +54,15 @@ RadioDelegate {
         navigation.requestActiveByInteraction()
     }
 
+    QtObject {
+        id: atelierPrv
+
+        readonly property bool isAtelier: ui.theme.skin === "atelier"
+        readonly property bool isAtelierDark: isAtelier && ui.theme.isDark
+        readonly property bool isAtelierHighContrast: isAtelier && (ui.theme.isHighContrast || ui.theme.increaseContrast)
+        readonly property int motionFast: isAtelier && !ui.theme.reduceMotion ? 110 : 0
+    }
+
     NavigationControl {
         id: navCtrl
         name: root.objectName
@@ -76,12 +85,62 @@ RadioDelegate {
         id: backgroundRect
         anchors.fill: parent
 
-        color: root.segmented ? "transparent" : ui.theme.backgroundPrimaryColor
-        opacity: ui.theme.buttonOpacityNormal
-        radius: root.segmented ? ui.theme.controlRadius : 0
+        color: {
+            if (!atelierPrv.isAtelier) {
+                return root.segmented ? "transparent" : ui.theme.backgroundPrimaryColor
+            }
+            if (root.checked) {
+                if (root.segmented) {
+                    if (atelierPrv.isAtelierHighContrast) {
+                        return atelierPrv.isAtelierDark ? "#2E323D" : "#FFFFFF"
+                    }
+                    return atelierPrv.isAtelierDark ? Qt.rgba(1, 1, 1, 0.18) : Qt.rgba(1, 1, 1, 0.94)
+                }
+                return ui.colorWithAlphaF(ui.theme.accentColor, ui.theme.accentOpacityNormal)
+            }
+            if (root.pressed) {
+                if (atelierPrv.isAtelierHighContrast) {
+                    return atelierPrv.isAtelierDark ? Qt.rgba(1, 1, 1, 0.34) : Qt.rgba(0, 0, 0, 0.24)
+                }
+                return atelierPrv.isAtelierDark ? Qt.rgba(1, 1, 1, 0.18) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.13)
+            }
+            if (root.hovered) {
+                if (atelierPrv.isAtelierHighContrast) {
+                    return atelierPrv.isAtelierDark ? Qt.rgba(1, 1, 1, 0.24) : Qt.rgba(0, 0, 0, 0.16)
+                }
+                return atelierPrv.isAtelierDark ? Qt.rgba(1, 1, 1, 0.12) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.085)
+            }
+            return "transparent"
+        }
 
-        border.color: navCtrl.highlight ? ui.theme.fontPrimaryColor : ui.theme.strokeColor
-        border.width: navCtrl.highlight ? ui.theme.navCtrlBorderWidth : ui.theme.borderWidth
+        Behavior on color {
+            enabled: atelierPrv.isAtelier && !ui.theme.reduceMotion
+            ColorAnimation {
+                duration: atelierPrv.motionFast
+                easing.type: Easing.OutCubic
+            }
+        }
+
+        opacity: atelierPrv.isAtelier ? 1.0 : ui.theme.buttonOpacityNormal
+        radius: atelierPrv.isAtelier || root.segmented ? ui.theme.controlRadius : 0
+
+        border.color: {
+            if (navCtrl.highlight) {
+                return atelierPrv.isAtelier
+                       ? ui.colorWithAlphaF(ui.theme.accentColor, atelierPrv.isAtelierHighContrast ? 1.0 : (atelierPrv.isAtelierDark ? 0.65 : 0.55))
+                       : ui.theme.fontPrimaryColor
+            }
+            if (atelierPrv.isAtelier && root.checked && root.segmented) {
+                if (atelierPrv.isAtelierHighContrast) {
+                    return atelierPrv.isAtelierDark ? "#FFFFFF" : "#000000"
+                }
+                return atelierPrv.isAtelierDark ? Qt.rgba(1, 1, 1, 0.22) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.08)
+            }
+            return ui.theme.strokeColor
+        }
+        border.width: navCtrl.highlight
+                      ? (atelierPrv.isAtelierHighContrast ? 2.5 : ui.theme.navCtrlBorderWidth)
+                      : (atelierPrv.isAtelier && root.checked && root.segmented ? 1 : ui.theme.borderWidth)
 
         Rectangle {
             id: line
@@ -131,7 +190,7 @@ RadioDelegate {
         anchors.fill: parent
         anchors.leftMargin: root.leftPadding
         anchors.rightMargin: root.rightPadding
-        anchors.bottomMargin: root.isVertical ? 2 : 0
+        anchors.bottomMargin: root.isVertical && !atelierPrv.isAtelier ? 2 : 0
 
         implicitWidth: root.leftPadding + contentRow.implicitWidth + root.rightPadding
         implicitHeight: contentRow.implicitHeight
@@ -164,7 +223,7 @@ RadioDelegate {
                 anchors.verticalCenter: parent.verticalCenter
 
                 horizontalAlignment: root.isVertical ? Text.AlignHCenter : Text.AlignLeft
-                font: root.normalStateFont
+                font: root.checked ? root.selectedStateFont : root.normalStateFont
                 text: root.title
                 width: Math.max(textMetricsNormal.advanceWidth, textMetricsSelected.advanceWidth)
 
@@ -178,7 +237,7 @@ RadioDelegate {
     states: [
         State {
             name: "HOVERED"
-            when: root.hovered && !root.checked && !root.pressed
+            when: !atelierPrv.isAtelier && root.hovered && !root.checked && !root.pressed
 
             PropertyChanges {
                 target: backgroundRect
@@ -189,7 +248,7 @@ RadioDelegate {
 
         State {
             name: "PRESSED"
-            when: root.pressed && !root.checked
+            when: !atelierPrv.isAtelier && root.pressed && !root.checked
 
             PropertyChanges {
                 target: backgroundRect
@@ -200,7 +259,7 @@ RadioDelegate {
 
         State {
             name: "SELECTED"
-            when: root.checked
+            when: !atelierPrv.isAtelier && root.checked
 
             PropertyChanges {
                 target: backgroundRect

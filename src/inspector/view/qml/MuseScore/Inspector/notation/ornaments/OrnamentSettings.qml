@@ -101,17 +101,14 @@ Column {
             intervalType.navigation.requestActive()
         }
 
-        Item {
-            width: parent.width
-            height: childrenRect.height
+        InspectorAdaptiveRow {
+            collapseThreshold: 236
+            rowSpacing: 8
 
-            StyledDropdown {
+            first: StyledDropdown {
                 id: intervalType
 
-                anchors.top: parent.top
-                anchors.left: parent.left
-                anchors.right: parent.horizontalCenter
-                anchors.rightMargin: 2
+                width: parent.width
 
                 navigation.name: interval.navigationName + " Dropdown"
                 navigation.panel: interval.navigationPanel
@@ -141,13 +138,10 @@ Column {
                 }
             }
 
-            StyledDropdown {
+            second: StyledDropdown {
                 id: intervalStep
 
-                anchors.top: parent.top
-                anchors.right: parent.right
-                anchors.left: parent.horizontalCenter
-                anchors.leftMargin: 2
+                width: parent.width
 
                 navigation.name: interval.navigationName + " Dropdown"
                 navigation.panel: interval.navigationPanel

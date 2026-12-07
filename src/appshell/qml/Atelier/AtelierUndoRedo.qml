@@ -27,13 +27,14 @@ import MuseScore.NotationScene 1.0
 
 import MuseScore.Atelier 1.0
 
+//! NOTE: concentric pill undo/redo buttons hosted inside the right toolbar glass capsule (zero nested glass).
 Row {
     id: root
 
     property NavigationPanel navigationPanel: null
     property int navigationOrderStart: 0
 
-    spacing: 1
+    spacing: 2
 
     UndoRedoToolbarModel {
         id: undoRedoModel
@@ -50,6 +51,10 @@ Row {
             readonly property var item: model.itemRole
 
             anchors.verticalCenter: parent.verticalCenter
+
+            pill: true
+            width: AtStyle.toolbarButtonSize
+            height: AtStyle.toolbarButtonSize
 
             enabled: Boolean(item) && item.enabled
 

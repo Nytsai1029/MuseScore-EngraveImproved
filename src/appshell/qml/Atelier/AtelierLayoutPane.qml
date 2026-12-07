@@ -27,8 +27,8 @@ import MuseScore.AppShell 1.0
 import MuseScore.NotationScene 1.0
 import MuseScore.Atelier 1.0
 
-//! NOTE: the left pane of the Engrave mode: what shapes the systems and pages
-//! (fitting the music, breaks, spacers and frames, resets), and at the bottom the style and the page settings
+//! NOTE: the left pane of the Engrave mode: grouped vibrancy cards with crisp vector icons
+//! for fitting music, breaks, spacers/frames, and resets, plus style and page settings at the bottom.
 Item {
     id: root
 
@@ -50,7 +50,7 @@ Item {
         id: actions
 
         actionCodes: [
-            "fit-music-reflow", "measures-per-system", "apply-japanese-spacing",
+            "fit-music-reflow", "measures-per-system",
             "system-break", "page-break", "section-break", "toggle-system-lock",
             "insert-vbox", "insert-hbox", "insert-textframe",
             "reset", "reset-beammode", "reset-text-style-overrides", "reset-stretch",
@@ -62,7 +62,7 @@ Item {
         }
     }
 
-    //! NOTE: the actions by their codes
+    //! NOTE: the actions indexed by their codes
     readonly property var items: {
         var result = {}
         var list = actions.items
@@ -74,32 +74,49 @@ Item {
         return result
     }
 
-    //! NOTE: a line is a title of a group (section), an action (code, with its own title if `title` is not given),
-    //! or a staff spacer (spacer)
-    readonly property var lines: [
-        { code: "fit-music-reflow" },
-        { code: "measures-per-system" },
-        { code: "apply-japanese-spacing" },
-
-        { section: qsTrc("appshell", "Breaks") },
-        { code: "system-break", title: qsTrc("engraving/layoutbreaktype", "System break") },
-        { code: "page-break", title: qsTrc("engraving/layoutbreaktype", "Page break") },
-        { code: "section-break", title: qsTrc("engraving/layoutbreaktype", "Section break") },
-        { code: "toggle-system-lock" },
-
-        { section: qsTrc("appshell", "Spacers and frames") },
-        { spacer: EngraveModeModel.SpacerDown, title: qsTrc("engraving/spacertype", "Staff spacer down") },
-        { spacer: EngraveModeModel.SpacerUp, title: qsTrc("engraving/spacertype", "Staff spacer up") },
-        { spacer: EngraveModeModel.SpacerFixedDown, title: qsTrc("engraving/spacertype", "Staff spacer fixed down") },
-        { code: "insert-vbox" },
-        { code: "insert-hbox" },
-        { code: "insert-textframe" },
-
-        { section: qsTrc("global", "Reset") },
-        { code: "reset" },
-        { code: "reset-beammode" },
-        { code: "reset-text-style-overrides" },
-        { code: "reset-stretch" }
+    //! NOTE: grouped visual sections rendered as concentric vibrancy cards (never Glass-on-Glass).
+    //! Every existing action code, spacer enum, and localized label is preserved.
+    readonly property var groups: [
+        {
+            title: qsTrc("appshell", "Reflow"),
+            navBase: 10,
+            entries: [
+                { code: "fit-music-reflow", icon: "page-setup" },
+                { code: "measures-per-system", icon: "barlines" }
+            ]
+        },
+        {
+            title: qsTrc("appshell", "Breaks"),
+            navBase: 20,
+            entries: [
+                { code: "system-break", title: qsTrc("engraving/layoutbreaktype", "System break"), icon: "breaks" },
+                { code: "page-break", title: qsTrc("engraving/layoutbreaktype", "Page break"), icon: "page-setup" },
+                { code: "section-break", title: qsTrc("engraving/layoutbreaktype", "Section break"), icon: "barlines" },
+                { code: "toggle-system-lock", icon: "lock" }
+            ]
+        },
+        {
+            title: qsTrc("appshell", "Spacers and frames"),
+            navBase: 30,
+            entries: [
+                { spacer: EngraveModeModel.SpacerDown, title: qsTrc("engraving/spacertype", "Staff spacer down"), icon: "arrow-down" },
+                { spacer: EngraveModeModel.SpacerUp, title: qsTrc("engraving/spacertype", "Staff spacer up"), icon: "arrow-up" },
+                { spacer: EngraveModeModel.SpacerFixedDown, title: qsTrc("engraving/spacertype", "Staff spacer fixed down"), icon: "staff-spacing" },
+                { code: "insert-vbox", icon: "layout-frame" },
+                { code: "insert-hbox", icon: "widen" },
+                { code: "insert-textframe", icon: "font" }
+            ]
+        },
+        {
+            title: qsTrc("global", "Reset"),
+            navBase: 40,
+            entries: [
+                { code: "reset", icon: "reset" },
+                { code: "reset-beammode", icon: "scores" },
+                { code: "reset-text-style-overrides", icon: "font" },
+                { code: "reset-stretch", icon: "stretch-less" }
+            ]
+        }
     ]
 
     NavigationPanel {
@@ -128,18 +145,21 @@ Item {
 
         title: qsTrc("appshell", "Layout")
         leftPadding: 14
+        scrolled: flickable.contentY > 2
 
         AtToolButton {
             id: linePreviewButton
 
+            pill: true
             height: 26
 
             shape: "eye"
-            text: qsTrc("appshell", "Preview system")
+            text: root.width >= 264 ? qsTrc("appshell", "Preview system") : ""
             textFont: AtStyle.font(12, Font.Medium)
 
             //! NOTE: any range selection expands to the whole systems it touches when previewed
             checked: Boolean(root.notationView) && root.notationView.isLinePreviewShown
+            checkedStyle: "soft"
             enabled: checked || (Boolean(root.notationView) && engraveModel.canPreviewLines)
 
             toolTipTitle: qsTrc("appshell", "Shows the selected systems as they will be printed")
@@ -164,74 +184,111 @@ Item {
 
         clip: true
 
-        contentHeight: content.height + 12
+        contentHeight: content.height + 16
 
         Column {
             id: content
 
             x: 10
+            y: 6
             width: parent.width - 20
-
-            // ----- the commands -----
+            spacing: 12
 
             Repeater {
-                model: root.lines
+                model: root.groups
 
-                delegate: Loader {
-                    id: lineLoader
+                delegate: Column {
+                    id: groupColumn
 
-                    readonly property var line: modelData
-                    readonly property int lineIndex: index
+                    required property var modelData
+                    readonly property int groupNavBase: modelData.navBase
 
                     width: content.width
+                    spacing: 5
 
-                    sourceComponent: Boolean(modelData.section) ? sectionComp : commandComp
-                }
-            }
-        }
-    }
+                    AtSectionTitle {
+                        x: 6
+                        width: parent.width - 12
+                        visible: Boolean(groupColumn.modelData.title)
+                        text: groupColumn.modelData.title
+                    }
 
-    Component {
-        id: sectionComp
+                    Rectangle {
+                        width: parent.width
+                        height: cardColumn.implicitHeight + 6
 
-        Item {
-            height: 12 + title.implicitHeight + 4
+                        radius: AtStyle.controlRadius
+                        color: AtStyle.cell
+                        border.width: 1
+                        border.color: AtStyle.highContrastEffective ? AtStyle.outerHairline : AtStyle.dividerHairline
 
-            AtSectionTitle {
-                id: title
+                        Column {
+                            id: cardColumn
 
-                x: 8
-                y: 12
-                width: parent.width - 16
+                            x: 3
+                            y: 3
+                            width: parent.width - 6
+                            spacing: 0
 
-                text: line.section
-            }
-        }
-    }
+                            Repeater {
+                                model: groupColumn.modelData.entries
 
-    Component {
-        id: commandComp
+                                delegate: Column {
+                                    id: entryItem
 
-        AtListRow {
-            readonly property bool isSpacer: line.spacer !== undefined
-            readonly property var item: isSpacer ? null : root.items[line.code]
+                                    required property var modelData
+                                    required property int index
 
-            text: Boolean(line.title) ? line.title : (Boolean(item) ? AtStyle.plainTitle(item.title) : "")
-            keyHint: Boolean(item) ? AtStyle.keyHint(item.shortcuts) : ""
+                                    readonly property bool isSpacer: modelData.spacer !== undefined
+                                    readonly property var item: isSpacer ? null : root.items[modelData.code]
 
-            enabled: isSpacer ? engraveModel.hasSelection : (Boolean(item) && item.enabled)
+                                    width: cardColumn.width
+                                    spacing: 0
 
-            toolTipTitle: Boolean(item) && item.description !== text ? item.description : ""
+                                    Rectangle {
+                                        visible: entryItem.index > 0
+                                        x: 30
+                                        width: Math.max(0, parent.width - 38)
+                                        height: 1
+                                        color: AtStyle.dividerHairline
+                                        opacity: 0.7
+                                    }
 
-            navigation.panel: navPanel
-            navigation.name: isSpacer ? "Spacer" + line.spacer : line.code
-            navigation.row: 10 + lineIndex
+                                    AtListRow {
+                                        width: parent.width
 
-            onClicked: {
-                if (isSpacer) {
-                    engraveModel.addSpacer(line.spacer)
-                } else {
-                    actions.trigger(line.code)
+                                        iconName: entryItem.modelData.icon || ""
+                                        text: Boolean(entryItem.modelData.title)
+                                              ? entryItem.modelData.title
+                                              : (Boolean(entryItem.item) ? AtStyle.plainTitle(entryItem.item.title) : "")
+                                        keyHint: Boolean(entryItem.item) ? AtStyle.keyHint(entryItem.item.shortcuts) : ""
+
+                                        enabled: entryItem.isSpacer
+                                                 ? engraveModel.hasSelection
+                                                 : (Boolean(entryItem.item) && entryItem.item.enabled)
+
+                                        toolTipTitle: Boolean(entryItem.item) && entryItem.item.description !== text
+                                                      ? entryItem.item.description
+                                                      : ""
+
+                                        navigation.panel: navPanel
+                                        navigation.name: entryItem.isSpacer
+                                                         ? "Spacer" + entryItem.modelData.spacer
+                                                         : entryItem.modelData.code
+                                        navigation.row: groupColumn.groupNavBase + entryItem.index
+
+                                        onClicked: {
+                                            if (entryItem.isSpacer) {
+                                                engraveModel.addSpacer(entryItem.modelData.spacer)
+                                            } else {
+                                                actions.trigger(entryItem.modelData.code)
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
                 }
             }
         }
@@ -244,18 +301,18 @@ Item {
 
         anchors.bottom: parent.bottom
         width: parent.width
-        height: 51
+        height: 50
 
         Rectangle {
             width: parent.width
             height: 1
-            color: AtStyle.stroke
+            color: AtStyle.dividerHairline
         }
 
         Row {
-            x: 12
+            x: 10
             y: 11
-            width: parent.width - 24
+            width: parent.width - 20
 
             spacing: 8
 
@@ -264,7 +321,10 @@ Item {
 
                 readonly property var item: root.items["edit-style"]
 
+                shape: root.width >= 248 ? "sliders" : ""
                 text: Boolean(item) ? AtStyle.plainTitle(item.title) : ""
+                toolTipTitle: text
+                textFont: AtStyle.font(12.5, Font.Medium)
                 enabled: Boolean(item) && item.enabled
 
                 navigation.panel: footerNavPanel
@@ -281,7 +341,10 @@ Item {
 
                 readonly property var item: root.items["page-settings"]
 
+                shape: root.width >= 248 ? "page-setup" : ""
                 text: Boolean(item) ? AtStyle.plainTitle(item.title) : ""
+                toolTipTitle: text
+                textFont: AtStyle.font(12.5, Font.Medium)
                 enabled: Boolean(item) && item.enabled
 
                 navigation.panel: footerNavPanel

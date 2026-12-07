@@ -28,12 +28,15 @@ import MuseScore.AppShell 1.0
 import MuseScore.Atelier 1.0
 import MuseScore.Project 1.0
 
-//! NOTE: the content of the window in the Atelier skin: one toolbar, and below it the page of the current mode.
-//! See AtelierShellView about what it keeps for the rest of the app
+//! NOTE: the content of the window in the Atelier Liquid Glass skin:
+//! full-bleed Z0 content root (starting at y = 0), a single shared dirty-driven Liquid Glass backdrop
+//! pipeline, a soft top Scroll Edge scrim, and floating Z1 toolbar capsules at the top.
 AtelierShellView {
     id: root
 
     objectName: "WindowContent"
+
+    readonly property alias glassBackdrop: sharedGlassBackdrop
 
     readonly property string pageKind: {
         switch (root.currentPageUri) {
@@ -81,12 +84,28 @@ AtelierShellView {
         return null
     }
 
+    function bumpBackdrop() {
+        sharedGlassBackdrop.layoutRevision++
+        sharedGlassBackdrop.markDirty(260)
+    }
+
+    onCurrentPageUriChanged: {
+        bumpBackdrop()
+        Qt.callLater(bumpBackdrop)
+    }
+    onCurrentPageItemChanged: {
+        bumpBackdrop()
+        Qt.callLater(bumpBackdrop)
+    }
+
     onPageLoaded: {
         interactiveProvider.onPageOpened()
 
         if (Boolean(root.Window.window)) {
             root.Window.window.opacity = 1.0
         }
+
+        Qt.callLater(bumpBackdrop)
     }
 
     function openPage(uri) {
@@ -120,11 +139,6 @@ AtelierShellView {
         }
     }
 
-    Rectangle {
-        anchors.fill: parent
-        color: AtStyle.island
-    }
-
     Binding {
         target: root.appWindow
         property: "titleBarHeight"
@@ -132,41 +146,23 @@ AtelierShellView {
         when: root.titleBarMerged
     }
 
-    AtelierToolBar {
-        id: toolBar
+    // ---------- Z0 fallback neutral canvas ----------
 
-        anchors.top: parent.top
-        width: parent.width
+    Rectangle {
+        id: fallbackBackdrop
 
-        shell: root
-        context: contextModel
-
-        pageItem: root.currentPageItem
-
-        titleBarMerged: root.titleBarMerged
-        leadingInset: root.titleBarMerged ? root.appWindow.titleBarLeftInset : 0
-        trailingInset: root.titleBarMerged ? root.appWindow.titleBarRightInset : 0
-
-        onTitleBarPressed: {
-            root.appWindow.handleTitleBarPress()
-        }
-
-        leftPaneName: Boolean(root.currentPageItem) ? root.currentPageItem.leftPaneName : ""
-        leftPaneTitle: Boolean(root.currentPageItem) ? root.currentPageItem.leftPaneTitle : ""
-        rightPaneName: Boolean(root.currentPageItem) ? root.currentPageItem.rightPaneName : ""
-        rightPaneTitle: Boolean(root.currentPageItem) ? root.currentPageItem.rightPaneTitle : ""
-
-        onPageRequested: function(uri) {
-            root.openPage(uri)
-        }
+        anchors.fill: parent
+        z: 0
+        color: AtStyle.canvas
     }
+
+    // ---------- Full-bleed page host (starts at y = 0; each page splits Z0 and Z1 siblings) ----------
 
     Item {
         id: body
 
-        anchors.top: toolBar.bottom
-        anchors.bottom: parent.bottom
-        width: parent.width
+        anchors.fill: parent
+        z: 1
 
         Loader {
             id: homeLoader
@@ -232,6 +228,75 @@ AtelierShellView {
             sourceComponent: AtelierDevToolsPage {
                 shell: root
             }
+        }
+    }
+
+    // ---------- Single shared dirty-driven Liquid Glass backdrop pipeline (sibling of Z0, zero recursion) ----------
+
+    AtGlassBackdrop {
+        id: sharedGlassBackdrop
+
+        anchors.fill: parent
+        z: 2
+
+        sourceItem: (root.currentPageItem && root.currentPageItem.backdropSourceItem)
+                    ? root.currentPageItem.backdropSourceItem
+                    : fallbackBackdrop
+        continuousLive: Boolean(root.currentPageItem) && Boolean(root.currentPageItem.backdropContinuousLive)
+    }
+
+    // ---------- Soft top Scroll Edge scrim (0-64px, non-interactive) ----------
+
+    Rectangle {
+        id: scrollEdgeScrim
+
+        anchors.top: parent.top
+        width: parent.width
+        height: 64
+        z: 15
+
+        enabled: false
+        visible: root.pageKind !== "devtools" && !AtStyle.highContrastEffective
+
+        gradient: Gradient {
+            GradientStop { position: 0.0; color: AtStyle.scrollEdgeTop }
+            GradientStop { position: 0.55; color: Utils.colorWithAlpha(AtStyle.scrollEdgeTop, AtStyle.scrollEdgeTop.a * 0.45) }
+            GradientStop { position: 0.84; color: Utils.colorWithAlpha(AtStyle.scrollEdgeTop, AtStyle.scrollEdgeTop.a * 0.06) }
+            GradientStop { position: 1.0; color: "transparent" }
+        }
+    }
+
+    // ---------- Z1 floating top capsule toolbar ----------
+
+    AtelierToolBar {
+        id: toolBar
+
+        anchors.top: parent.top
+        width: parent.width
+        height: AtStyle.toolBarHeight
+        z: 20
+
+        shell: root
+        context: contextModel
+        glassBackdrop: sharedGlassBackdrop
+
+        pageItem: root.currentPageItem
+
+        titleBarMerged: root.titleBarMerged
+        leadingInset: root.titleBarMerged ? root.appWindow.titleBarLeftInset : 0
+        trailingInset: root.titleBarMerged ? root.appWindow.titleBarRightInset : 0
+
+        onTitleBarPressed: {
+            root.appWindow.handleTitleBarPress()
+        }
+
+        leftPaneName: Boolean(root.currentPageItem) ? root.currentPageItem.leftPaneName : ""
+        leftPaneTitle: Boolean(root.currentPageItem) ? root.currentPageItem.leftPaneTitle : ""
+        rightPaneName: Boolean(root.currentPageItem) ? root.currentPageItem.rightPaneName : ""
+        rightPaneTitle: Boolean(root.currentPageItem) ? root.currentPageItem.rightPaneTitle : ""
+
+        onPageRequested: function(uri) {
+            root.openPage(uri)
         }
     }
 }

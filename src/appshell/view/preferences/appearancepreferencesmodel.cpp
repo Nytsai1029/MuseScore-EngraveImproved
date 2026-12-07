@@ -78,6 +78,10 @@ void AppearancePreferencesModel::init()
         emit currentSkinCodeChanged();
     });
 
+    uiConfiguration()->glassAppearance().notification.onNotify(this, [this]() {
+        emit glassAppearanceChanged();
+    });
+
     uiConfiguration()->isFollowSystemTheme().notification.onNotify(this, [this]() {
         emit isFollowSystemThemeChanged();
     });
@@ -156,6 +160,20 @@ void AppearancePreferencesModel::setCurrentSkinCode(const QString& skinCode)
     uiConfiguration()->setCurrentSkin(skinCode.toStdString());
 }
 
+QString AppearancePreferencesModel::glassAppearance() const
+{
+    return QString::fromStdString(uiConfiguration()->glassAppearance().val);
+}
+
+void AppearancePreferencesModel::setGlassAppearance(const QString& appearance)
+{
+    if (appearance == glassAppearance()) {
+        return;
+    }
+
+    uiConfiguration()->setGlassAppearance(appearance.toStdString());
+}
+
 bool AppearancePreferencesModel::isFollowSystemThemeAvailable() const
 {
     return uiConfiguration()->isFollowSystemThemeAvailable();
@@ -214,6 +232,7 @@ QStringList AppearancePreferencesModel::accentColors() const
 void AppearancePreferencesModel::resetAppearancePreferencesToDefault()
 {
     uiConfiguration()->resetThemes();
+    uiConfiguration()->setGlassAppearance("standard");
     uiConfiguration()->resetFonts();
     notationConfiguration()->resetBackground();
     notationConfiguration()->resetForeground();

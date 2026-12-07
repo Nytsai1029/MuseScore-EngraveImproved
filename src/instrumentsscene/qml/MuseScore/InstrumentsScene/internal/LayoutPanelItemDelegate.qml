@@ -25,6 +25,7 @@ import QtQuick.Layouts 1.15
 import Muse.Ui 1.0
 import Muse.UiComponents 1.0
 import MuseScore.InstrumentsScene 1.0
+import MuseScore.Atelier 1.0
 
 FocusableControl {
     id: root
@@ -34,6 +35,7 @@ FocusableControl {
     property var index: styleData.index
     property string filterKey
 
+    readonly property bool atelierStyle: ui.theme.skin === "atelier"
     readonly property int type: item ? item.type : LayoutPanelItemType.UNDEFINED
     readonly property bool isSelected: item && item.isSelected
     readonly property bool isSelectable: item && item.isSelectable
@@ -117,10 +119,19 @@ FocusableControl {
         }
     }
 
+    background.color: root.atelierStyle ? "transparent" : ui.theme.backgroundPrimaryColor
+    background.border.width: root.atelierStyle ? 0 : ui.theme.borderWidth
+    background.radius: root.atelierStyle ? AtStyle.controlRadius : 0
+    background.anchors.leftMargin: root.atelierStyle ? 8 : 0
+    background.anchors.rightMargin: root.atelierStyle ? 8 : 0
+    background.anchors.topMargin: root.atelierStyle ? 1 : 0
+    background.anchors.bottomMargin: root.atelierStyle ? 1 : 0
+
     StyledRectangularShadow {
         id: shadow
 
         anchors.fill: root.background
+        radius: root.background.radius
         visible: false
         z: -1
     }
@@ -234,6 +245,7 @@ FocusableControl {
 
             visible: root.settingsAvailable
             enabled: root.visible && root.settingsEnabled
+            transparent: root.atelierStyle
 
             objectName: "SettingsBtn"
             navigation.panel: visibilityControls.navigationPanel
@@ -298,8 +310,8 @@ FocusableControl {
 
             PropertyChanges {
                 target: root.background
-                color: ui.theme.buttonColor
-                opacity: ui.theme.buttonOpacityHover
+                color: root.atelierStyle ? AtStyle.controlHover : ui.theme.buttonColor
+                opacity: root.atelierStyle ? 1.0 : ui.theme.buttonOpacityHover
             }
         },
 
@@ -309,8 +321,8 @@ FocusableControl {
 
             PropertyChanges {
                 target: root.background
-                color: ui.theme.buttonColor
-                opacity: ui.theme.buttonOpacityHit
+                color: root.atelierStyle ? AtStyle.controlPressed : ui.theme.buttonColor
+                opacity: root.atelierStyle ? 1.0 : ui.theme.buttonOpacityHit
             }
         },
 
@@ -320,8 +332,8 @@ FocusableControl {
 
             PropertyChanges {
                 target: root.background
-                color: ui.theme.accentColor
-                opacity: ui.theme.accentOpacityNormal
+                color: root.atelierStyle ? AtStyle.soft : ui.theme.accentColor
+                opacity: root.atelierStyle ? 1.0 : ui.theme.accentOpacityNormal
             }
         },
 
@@ -331,8 +343,8 @@ FocusableControl {
 
             PropertyChanges {
                 target: root.background
-                color: ui.theme.accentColor
-                opacity: ui.theme.accentOpacityHover
+                color: root.atelierStyle ? Utils.colorWithAlpha(AtStyle.accent, AtStyle.dark ? 0.30 : 0.20) : ui.theme.accentColor
+                opacity: root.atelierStyle ? 1.0 : ui.theme.accentOpacityHover
             }
         },
 
@@ -342,8 +354,8 @@ FocusableControl {
 
             PropertyChanges {
                 target: root.background
-                color: ui.theme.accentColor
-                opacity: ui.theme.accentOpacityHit
+                color: root.atelierStyle ? Utils.colorWithAlpha(AtStyle.accent, AtStyle.dark ? 0.40 : 0.28) : ui.theme.accentColor
+                opacity: root.atelierStyle ? 1.0 : ui.theme.accentOpacityHit
             }
         },
 
@@ -354,7 +366,7 @@ FocusableControl {
 
             PropertyChanges {
                 target: root.background
-                color: ui.theme.textFieldColor
+                color: root.atelierStyle ? AtStyle.cell : ui.theme.textFieldColor
                 opacity: 1
             }
         },
@@ -367,7 +379,7 @@ FocusableControl {
 
             PropertyChanges {
                 target: root.background
-                color: ui.theme.textFieldColor
+                color: root.atelierStyle ? AtStyle.cell : ui.theme.textFieldColor
                 opacity: 1
             }
         }
@@ -385,7 +397,7 @@ FocusableControl {
 
             PropertyChanges {
                 target: shadow
-                visible: true
+                visible: ui.isEffectsAllowed && GraphicsInfo.api !== GraphicsInfo.Software
             }
 
             AnchorChanges {

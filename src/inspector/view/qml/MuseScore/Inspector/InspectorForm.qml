@@ -25,6 +25,7 @@ import QtQuick.Controls 2.15
 import Muse.Ui 1.0
 import Muse.UiComponents 1.0
 import MuseScore.Inspector 1.0
+import MuseScore.Atelier 1.0
 
 import "."
 import "general"
@@ -52,6 +53,9 @@ Rectangle {
     //! and the section of what is selected comes before the General section
     readonly property bool atelierStyle: ui.theme.skin === "atelier"
     readonly property int atelierSidePadding: 16
+    readonly property int atelierCardMargin: 8
+    readonly property int atelierCardPadding: 10
+    readonly property bool isScrolled: sectionList.contentY > 2
 
     function isSectionShown(sectionType) {
         switch (root.mode) {
@@ -129,7 +133,8 @@ Rectangle {
         return 2 * cardTitlePadding + Math.max(cardTitleRowHeight, titleHeight)
     }
 
-    color: root.cardStyle ? ui.theme.backgroundSecondaryColor : ui.theme.backgroundPrimaryColor
+    color: root.atelierStyle ? "transparent"
+                             : (root.cardStyle ? ui.theme.backgroundSecondaryColor : ui.theme.backgroundPrimaryColor)
 
     onVisibleChanged: {
         inspectorListModel.setInspectorVisible(root.visible)
@@ -189,10 +194,10 @@ Rectangle {
 
         orientation: root.isHorizontal ? ListView.Horizontal : ListView.Vertical
 
-        topMargin: root.isHorizontal || root.cardStyle || root.atelierStyle ? 0 : 12
+        topMargin: root.isHorizontal || root.cardStyle ? 0 : (root.atelierStyle ? 6 : 12)
         bottomMargin: root.isHorizontal || root.cardStyle ? 0 : 12
 
-        spacing: root.cardStyle ? root.cardSpacing : (root.isHorizontal || root.atelierStyle ? 0 : 12)
+        spacing: root.cardStyle ? root.cardSpacing : (root.isHorizontal ? 0 : (root.atelierStyle ? 8 : 12))
 
         function ensureContentVisible(invisibleContentHeight) {
             if (root.isHorizontal) {
@@ -207,6 +212,7 @@ Rectangle {
         }
 
         Behavior on contentY {
+            enabled: !root.atelierStyle || !AtStyle.reduceMotion
             NumberAnimation { duration: 250 }
         }
 
@@ -251,7 +257,7 @@ Rectangle {
             property var navigationPanel: _item.navigationPanel
 
             width: ListView.view.width
-            height: isShown ? _item.y + _item.height + 10 : 0
+            height: isShown ? (sectionCard.y + sectionCard.height) : 0
             visible: isShown
 
             //! NOTE: see root.showGroupFirst
@@ -264,80 +270,86 @@ Rectangle {
                 active: model.index === root.showGroupRow && Boolean(root.showGroupModel)
 
                 sourceComponent: Item {
-                    implicitHeight: showGroup.y + showGroup.height + 10
-
-                    GeneralShowGroup {
-                        id: showGroup
-
-                        x: root.atelierSidePadding
-                        y: 12
-                        width: parent.width - 2 * x
-
-                        model: root.showGroupModel
-                        mode: root.mode
-
-                        enabled: root.showGroupModel ? root.showGroupModel.areGeneralPropertiesAvailable : true
-
-                        navigationPanel: NavigationPanel {
-                            name: "Show"
-                            section: root.navigationSection
-                            direction: NavigationPanel.Vertical
-                            order: root.navigationOrderStart
-                            accessible.name: qsTrc("inspector", "Show")
-                            enabled: showGroup.enabled && showGroup.visible
-                        }
-                    }
+                    implicitHeight: showCard.height + 8
 
                     Rectangle {
-                        anchors.bottom: parent.bottom
-                        x: root.atelierSidePadding
+                        id: showCard
+
+                        x: root.atelierCardMargin
                         width: parent.width - 2 * x
-                        height: 1
+                        height: showGroup.height + 2 * root.atelierCardPadding
+                        radius: AtStyle.controlRadius
+                        color: AtStyle.cell
+                        border.width: 1
+                        border.color: AtStyle.dividerHairline
 
-                        color: ui.theme.strokeColor
+                        GeneralShowGroup {
+                            id: showGroup
+
+                            x: root.atelierCardPadding
+                            y: root.atelierCardPadding
+                            width: parent.width - 2 * x
+
+                            model: root.showGroupModel
+                            mode: root.mode
+
+                            enabled: root.showGroupModel ? root.showGroupModel.areGeneralPropertiesAvailable : true
+
+                            navigationPanel: NavigationPanel {
+                                name: "Show"
+                                section: root.navigationSection
+                                direction: NavigationPanel.Vertical
+                                order: root.navigationOrderStart
+                                accessible.name: qsTrc("inspector", "Show")
+                                enabled: showGroup.enabled && showGroup.visible
+                            }
+                        }
                     }
-                }
-            }
-
-            InspectorSectionDelegate {
-                id: _item
-
-                x: root.atelierSidePadding
-                y: showGroupLoader.height + 12
-                width: parent.width - 2 * x
-
-                sectionModel: sectionRow.sectionModel
-                mode: root.mode
-                anchorItem: root
-
-                flatHeader: true
-                headerVisible: sectionRow.hasTitle
-                titleFont.pixelSize: 11
-                titleFont.weight: Font.DemiBold
-                titleColor: ui.theme.skin === "atelier" && ui.theme.isDark ? "#BDBDC3" : "#55555A"
-                contentSpacing: 8
-
-                //! NOTE: the Show group, when it is at the top, comes first
-                navigationPanel.section: root.navigationSection
-                navigationPanel.order: root.navigationOrderStart + 1 + model.index
-
-                onEnsureContentVisibleRequested: function(invisibleContentHeight) {
-                    sectionList.ensureContentVisible(invisibleContentHeight)
-                }
-
-                onPopupOpened: function(openedPopup, visualControl) {
-                    prv.closePreviousOpenedPopup(openedPopup, visualControl)
                 }
             }
 
             Rectangle {
-                anchors.bottom: parent.bottom
-                x: root.atelierSidePadding
-                width: parent.width - 2 * x
-                height: 1
+                id: sectionCard
 
-                color: ui.theme.strokeColor
-                visible: root.hasShownSectionAfter(model.index, root.listRevision)
+                x: root.atelierCardMargin
+                y: showGroupLoader.height
+                width: parent.width - 2 * x
+                height: _item.height + 2 * root.atelierCardPadding
+                radius: AtStyle.controlRadius
+                color: AtStyle.cell
+                border.width: 1
+                border.color: AtStyle.dividerHairline
+
+                InspectorSectionDelegate {
+                    id: _item
+
+                    x: root.atelierCardPadding
+                    y: root.atelierCardPadding
+                    width: parent.width - 2 * x
+
+                    sectionModel: sectionRow.sectionModel
+                    mode: root.mode
+                    anchorItem: root
+
+                    flatHeader: true
+                    headerVisible: sectionRow.hasTitle
+                    titleFont.pixelSize: 12
+                    titleFont.weight: Font.DemiBold
+                    titleColor: AtStyle.text2
+                    contentSpacing: 8
+
+                    //! NOTE: the Show group, when it is at the top, comes first
+                    navigationPanel.section: root.navigationSection
+                    navigationPanel.order: root.navigationOrderStart + 1 + model.index
+
+                    onEnsureContentVisibleRequested: function(invisibleContentHeight) {
+                        sectionList.ensureContentVisible(invisibleContentHeight)
+                    }
+
+                    onPopupOpened: function(openedPopup, visualControl) {
+                        prv.closePreviousOpenedPopup(openedPopup, visualControl)
+                    }
+                }
             }
         }
     }

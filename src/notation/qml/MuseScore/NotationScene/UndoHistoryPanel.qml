@@ -26,6 +26,7 @@ import Muse.Ui
 import Muse.UiComponents
 
 import MuseScore.NotationScene
+import MuseScore.Atelier
 
 Item {
     id: root
@@ -33,12 +34,18 @@ Item {
     property var navigationSection: null
     property int navigationOrderStart: 0
 
+    readonly property bool atelierStyle: ui.theme.skin === "atelier"
+    readonly property bool isScrolled: listView.contentY > 2
+
     StyledListView {
         id: listView
 
         objectName: "Undo/redo history"
 
         anchors.fill: parent
+        topMargin: root.atelierStyle ? 6 : 0
+        bottomMargin: root.atelierStyle ? 8 : 0
+        spacing: root.atelierStyle ? 2 : 0
 
         currentIndex: undoHistoryModel.currentIndex
 
@@ -53,6 +60,10 @@ Item {
             id: listItem
             isSelected: ListView.isCurrentItem
 
+            x: root.atelierStyle ? 8 : 0
+            width: ListView.view ? ListView.view.width - (root.atelierStyle ? 16 : 0) : 0
+            radius: root.atelierStyle ? AtStyle.controlRadius : 0
+
             readonly property bool isRedoable: model.index > undoHistoryModel.currentIndex
 
             navigation.panel: listView.navigation
@@ -66,8 +77,8 @@ Item {
 
             RowLayout {
                 anchors.fill: parent
-                anchors.leftMargin: 12
-                anchors.rightMargin: 12
+                anchors.leftMargin: root.atelierStyle ? 10 : 12
+                anchors.rightMargin: root.atelierStyle ? 10 : 12
 
                 spacing: 6
 
@@ -79,6 +90,7 @@ Item {
                         id: checkMark
                         anchors.centerIn: parent
                         iconCode: IconCode.TICK_RIGHT_ANGLE
+                        color: root.atelierStyle ? AtStyle.ink : ui.theme.fontPrimaryColor
                         visible: listItem.ListView.isCurrentItem
                     }
                 }
@@ -89,6 +101,16 @@ Item {
 
                     text: model.text
                     font: {
+                        if (root.atelierStyle) {
+                            if (listItem.ListView.isCurrentItem) {
+                                return AtStyle.font(12, Font.DemiBold)
+                            }
+                            if (listItem.isRedoable) {
+                                return Qt.font(Object.assign({}, AtStyle.font(12), { italic: true }))
+                            }
+                            return AtStyle.font(12)
+                        }
+
                         if (listItem.ListView.isCurrentItem) {
                             return ui.theme.bodyBoldFont
                         }
@@ -100,7 +122,17 @@ Item {
                         return ui.theme.bodyFont
                     }
 
-                    opacity: listItem.isRedoable ? 0.7 : 1
+                    color: {
+                        if (!root.atelierStyle) {
+                            return ui.theme.fontPrimaryColor
+                        }
+                        if (listItem.ListView.isCurrentItem) {
+                            return AtStyle.ink
+                        }
+                        return listItem.isRedoable ? AtStyle.text3 : AtStyle.text
+                    }
+
+                    opacity: root.atelierStyle ? 1.0 : (listItem.isRedoable ? 0.7 : 1)
                 }
             }
         }

@@ -25,7 +25,7 @@ import Muse.UiComponents 1.0
 import MuseScore.Atelier 1.0
 
 //! NOTE: the hairline between two columns of the dialog which is dragged to give one of them a new
-//! width: a line of 1 px in a hit area of 9 px, with the split cursor; the accent color while it is
+//! width: a thin divider in a hit area of 9 px, with the split cursor; the accent color while it is
 //! touched, and its default width on a double click
 Item {
     id: root
@@ -39,7 +39,11 @@ Item {
     //! NOTE: the column is on the right of the handle (the preview pane): dragging left makes it wider
     property bool inverted: false
 
+    //! NOTE: false in floating Liquid Glass gutters so no resting line cuts through the window margin
+    property bool showRestingHairline: true
+
     readonly property bool isDragging: dragArea.pressed
+    readonly property bool isActive: dragArea.containsMouse || dragArea.pressed
 
     //! NOTE: the width the column takes where the pointer is
     signal moved(real width)
@@ -52,10 +56,16 @@ Item {
 
     Rectangle {
         anchors.horizontalCenter: parent.horizontalCenter
-        width: 1
+        width: root.isActive ? 2 : 1
         height: parent.height
+        radius: root.isActive ? 1 : 0
 
-        color: dragArea.containsMouse || dragArea.pressed ? AtStyle.accent : AtStyle.stroke
+        color: root.isActive ? AtStyle.accent : (root.showRestingHairline ? AtStyle.dividerHairline : "transparent")
+
+        Behavior on color {
+            enabled: !AtStyle.reduceMotion
+            ColorAnimation { duration: AtStyle.motionFast }
+        }
     }
 
     MouseArea {

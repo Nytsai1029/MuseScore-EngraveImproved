@@ -49,15 +49,11 @@ ExpandableBlank {
 
         spacing: 12
 
-        Item {
-            height: childrenRect.height
-            width: parent.width
+        InspectorAdaptiveRow {
+            collapseThreshold: 216
 
-            SpinBoxPropertyView {
+            first: SpinBoxPropertyView {
                 id: velocitySection
-                anchors.left: parent.left
-                anchors.right: parent.horizontalCenter
-                anchors.rightMargin: 2
 
                 navigationName: "Velocity"
                 navigationPanel: root.navigation.panel
@@ -72,11 +68,8 @@ ExpandableBlank {
                 minValue: 0
             }
 
-            SpinBoxPropertyView {
+            second: SpinBoxPropertyView {
                 id: velocityChangeSection
-                anchors.left: parent.horizontalCenter
-                anchors.leftMargin: 2
-                anchors.right: parent.right
 
                 navigationName: "Velocity change"
                 navigationPanel: root.navigation.panel

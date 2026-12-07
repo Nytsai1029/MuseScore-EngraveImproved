@@ -25,6 +25,7 @@ import QtQuick.Layouts 1.15
 import Muse.Ui 1.0
 import Muse.UiComponents 1.0
 import MuseScore.Inspector 1.0
+import MuseScore.Atelier 1.0
 
 Column {
     id: root
@@ -62,9 +63,11 @@ Column {
     enabled: propertyItem && propertyItem.isEnabled
     visible: propertyItem && propertyItem.isVisible
 
+    readonly property bool atelierStyle: ui.theme.skin === "atelier"
+
     width: parent.width
 
-    spacing: ui.theme.skin === "dorico" ? 4 : 8
+    spacing: atelierStyle ? 6 : (ui.theme.skin === "dorico" ? 4 : 8)
 
     //! NOTE Overridden in instances and specializations of InspectorPropertyView
     function focusOnFirst() {
@@ -94,6 +97,7 @@ Column {
 
             Layout.alignment: Qt.AlignLeft
             Layout.fillWidth: true
+            Layout.minimumWidth: 0
 
             visible: Boolean(root.titleText)
 
@@ -103,11 +107,30 @@ Column {
                 id: defaultTitleLabel
 
                 StyledTextLabel {
+                    id: defaultTitleText
+
                     width: parent.width
                     visible: !isEmpty
 
                     text: root.titleText
+                    font: root.atelierStyle ? AtStyle.font(12, Font.Medium) : ui.theme.bodyFont
+                    color: root.atelierStyle ? AtStyle.text2 : ui.theme.fontPrimaryColor
                     horizontalAlignment: Text.AlignLeft
+                    elide: Text.ElideRight
+
+                    MouseArea {
+                        anchors.fill: parent
+                        hoverEnabled: true
+                        acceptedButtons: Qt.NoButton
+
+                        onContainsMouseChanged: {
+                            if (defaultTitleText.truncated && containsMouse) {
+                                ui.tooltip.show(defaultTitleText, defaultTitleText.text, "", "")
+                            } else {
+                                ui.tooltip.hide(defaultTitleText)
+                            }
+                        }
+                    }
                 }
             }
         }

@@ -27,6 +27,7 @@ import QtQuick.Layouts
 import MuseScore.NotationScene 1.0
 import Muse.UiComponents 1.0
 import Muse.Ui 1.0
+import MuseScore.Atelier 1.0
 
 import "internal"
 
@@ -36,6 +37,8 @@ Item {
     property NavigationSection navigationSection: null
     property int navigationOrderStart: 0
 
+    readonly property bool atelierStyle: ui.theme.skin === "atelier"
+    readonly property bool isScrolled: flickable.contentY > 2
     readonly property bool isAllSelected: notesInChordModel.isAllSelected && elementsModel.isAllSelected
     readonly property bool isNoneSelected: notesInChordModel.isNoneSelected && elementsModel.isNoneSelected
 
@@ -51,7 +54,8 @@ Item {
         width: root.width
 
         contentWidth: flickable.width
-        contentHeight: contentColumn.implicitHeight
+        contentHeight: contentColumn.implicitHeight + (root.atelierStyle ? 14 : 0)
+        clip: true
 
         Component.onCompleted: {
             voicesModel.load()
@@ -62,179 +66,237 @@ Item {
         Column {
             id: contentColumn
 
-            readonly property real buttonHeight: 24
+            readonly property real buttonHeight: root.atelierStyle ? 26 : 24
+            readonly property int cardPad: root.atelierStyle ? 10 : 0
 
             anchors {
-                fill: parent
-                leftMargin: 12
-                rightMargin: 12
+                top: parent.top
+                topMargin: root.atelierStyle ? 6 : 0
+                left: parent.left
+                leftMargin: root.atelierStyle ? 8 : 12
+                right: parent.right
+                rightMargin: root.atelierStyle ? 8 : 12
             }
 
-            spacing: 10
+            spacing: root.atelierStyle ? 8 : 10
 
-            SelectionFilterSection {
-                id: voicesSection
+            Rectangle {
+                width: parent.width
+                height: voicesSection.implicitHeight + 2 * contentColumn.cardPad
+                radius: root.atelierStyle ? AtStyle.controlRadius : 0
+                color: root.atelierStyle ? AtStyle.cell : "transparent"
+                border.width: root.atelierStyle ? 1 : 0
+                border.color: root.atelierStyle ? AtStyle.dividerHairline : "transparent"
 
-                sectionTitle: qsTrc("notation", "Voices")
+                SelectionFilterSection {
+                    id: voicesSection
 
-                navigation {
-                    section: root.navigationSection
-                    order: root.navigationOrderStart + 1
-                    direction: NavigationPanel.Horizontal
-                }
+                    x: contentColumn.cardPad
+                    y: contentColumn.cardPad
+                    width: parent.width - 2 * contentColumn.cardPad
 
-                RowLayout {
-                    id: voiceButtonsRow
+                    sectionTitle: qsTrc("notation", "Voices")
 
-                    width: parent.width
-                    spacing: voicesSection.spacing
+                    navigation {
+                        section: root.navigationSection
+                        order: root.navigationOrderStart + 1
+                        direction: NavigationPanel.Horizontal
+                    }
 
-                    Repeater {
-                        model: VoicesSelectionFilterModel {
-                            id: voicesModel
-                        }
+                    RowLayout {
+                        id: voiceButtonsRow
 
-                        delegate: FlatButton {
-                            Layout.fillWidth: true
-                            Layout.preferredHeight: contentColumn.buttonHeight
+                        width: parent.width
+                        spacing: root.atelierStyle ? 6 : voicesSection.spacing
 
-                            text: model.title
+                        Repeater {
+                            model: VoicesSelectionFilterModel {
+                                id: voicesModel
+                            }
 
-                            navigation.panel: voicesSection.navigation
-                            navigation.column: model.index
+                            delegate: FlatButton {
+                                Layout.fillWidth: true
+                                Layout.preferredHeight: contentColumn.buttonHeight
+                                backgroundRadius: root.atelierStyle ? 6 : ui.theme.controlRadius
 
-                            accentButton: model.isSelected
-                            onClicked: {
-                                model.isSelected = !model.isSelected
+                                text: model.title
+
+                                navigation.panel: voicesSection.navigation
+                                navigation.column: model.index
+
+                                accentButton: model.isSelected
+                                onClicked: {
+                                    model.isSelected = !model.isSelected
+                                }
                             }
                         }
                     }
                 }
             }
 
-            SeparatorLine {}
+            SeparatorLine { visible: !root.atelierStyle }
 
-            SelectionFilterSection {
-                id: notesInChordSection
-
+            Rectangle {
+                width: parent.width
                 visible: notesInChordModel.enabled
-                sectionTitle: qsTrc("notation", "Chords")
+                height: visible ? notesInChordSection.implicitHeight + 2 * contentColumn.cardPad : 0
+                radius: root.atelierStyle ? AtStyle.controlRadius : 0
+                color: root.atelierStyle ? AtStyle.cell : "transparent"
+                border.width: root.atelierStyle ? 1 : 0
+                border.color: root.atelierStyle ? AtStyle.dividerHairline : "transparent"
 
-                navigation {
-                    section: root.navigationSection
-                    order: root.navigationOrderStart + 2
-                    direction: NavigationPanel.Vertical
-                }
+                SelectionFilterSection {
+                    id: notesInChordSection
 
-                ColumnLayout {
-                    id: notesInChordButtonsColumn
+                    x: contentColumn.cardPad
+                    y: contentColumn.cardPad
+                    width: parent.width - 2 * contentColumn.cardPad
 
-                    width: parent.width
-                    spacing: 6
+                    visible: notesInChordModel.enabled
+                    sectionTitle: qsTrc("notation", "Chords")
 
-                    Repeater {
-                        model: NotesInChordSelectionFilterModel {
-                            id: notesInChordModel
+                    navigation {
+                        section: root.navigationSection
+                        order: root.navigationOrderStart + 2
+                        direction: NavigationPanel.Vertical
+                    }
+
+                    ColumnLayout {
+                        id: notesInChordButtonsColumn
+
+                        width: parent.width
+                        spacing: 6
+
+                        Repeater {
+                            model: NotesInChordSelectionFilterModel {
+                                id: notesInChordModel
+                            }
+
+                            delegate: FlatButton {
+                                Layout.fillWidth: true
+                                Layout.preferredHeight: contentColumn.buttonHeight
+                                backgroundRadius: root.atelierStyle ? 6 : ui.theme.controlRadius
+
+                                visible: model.isAllowed
+                                text: model.title
+
+                                navigation.panel: notesInChordSection.navigation
+                                navigation.row: model.index
+
+                                accentButton: model.isSelected
+                                onClicked: {
+                                    model.isSelected = !model.isSelected
+                                }
+                            }
                         }
 
-                        delegate: FlatButton {
-                            Layout.fillWidth: true
-                            Layout.preferredHeight: contentColumn.buttonHeight
+                        RowLayout {
+                            id: singleNotesToggleRow
 
-                            visible: model.isAllowed
+                            Layout.fillWidth: true
+                            layoutDirection: root.atelierStyle ? Qt.RightToLeft : Qt.LeftToRight
+                            spacing: notesInChordSection.spacing
+
+                            ToggleButton {
+                                id: singleNotesToggle
+
+                                checked: notesInChordModel.includeSingleNotes
+
+                                navigation.name: "SingleNotesToggle"
+                                navigation.panel: notesInChordSection.navigation
+                                navigation.row: 100
+
+                                onToggled: {
+                                    notesInChordModel.includeSingleNotes = !notesInChordModel.includeSingleNotes
+                                }
+                            }
+
+                            StyledTextLabel {
+                                id: singleNotesInfo
+
+                                Layout.fillWidth: true
+
+                                horizontalAlignment: Text.AlignLeft
+                                verticalAlignment: Text.AlignVCenter
+
+                                font: root.atelierStyle ? AtStyle.font(12) : ui.theme.bodyFont
+                                color: root.atelierStyle ? AtStyle.text : ui.theme.fontPrimaryColor
+                                wrapMode: Text.Wrap
+                                text: qsTrc("notation", "Include single notes")
+                            }
+                        }
+                    }
+                }
+            }
+
+            SeparatorLine { visible: !root.atelierStyle && notesInChordModel.enabled }
+
+            Rectangle {
+                width: parent.width
+                height: notationElementsSection.implicitHeight + 2 * contentColumn.cardPad
+                radius: root.atelierStyle ? AtStyle.controlRadius : 0
+                color: root.atelierStyle ? AtStyle.cell : "transparent"
+                border.width: root.atelierStyle ? 1 : 0
+                border.color: root.atelierStyle ? AtStyle.dividerHairline : "transparent"
+
+                SelectionFilterSection {
+                    id: notationElementsSection
+
+                    x: contentColumn.cardPad
+                    y: contentColumn.cardPad
+                    width: parent.width - 2 * contentColumn.cardPad
+
+                    sectionTitle: qsTrc("notation", "Notation elements")
+
+                    navigation {
+                        section: root.navigationSection
+                        order: root.navigationOrderStart + 3
+                        direction: NavigationPanel.Vertical
+                    }
+
+                    StyledListView {
+                        width: parent.width
+                        height: contentHeight
+
+                        spacing: root.atelierStyle ? 6 : notationElementsSection.spacing
+                        clip: false
+
+                        model: ElementsSelectionFilterModel {
+                            id: elementsModel
+                        }
+
+                        interactive: false
+
+                        delegate: CheckBox {
+                            width: ListView.view.width
+
+                            showAsSwitch: root.atelierStyle
+                            switchOnRight: root.atelierStyle
+
                             text: model.title
 
-                            navigation.panel: notesInChordSection.navigation
+                            navigation.panel: notationElementsSection.navigation
                             navigation.row: model.index
 
-                            accentButton: model.isSelected
+                            checked: model.isSelected
+                            isIndeterminate: model.isIndeterminate
                             onClicked: {
-                                model.isSelected = !model.isSelected
+                                model.isSelected = !checked
                             }
-                        }
-                    }
-
-                    Row {
-                        id: singleNotesToggleRow
-
-                        height: singleNotesToggle.height
-                        width: parent.width
-
-                        spacing: notesInChordSection.spacing
-
-                        ToggleButton {
-                            id: singleNotesToggle
-
-                            checked: notesInChordModel.includeSingleNotes
-
-                            navigation.name: "SingleNotesToggle"
-                            navigation.panel: notesInChordSection.navigation
-                            navigation.row: 100
-
-                            onToggled: {
-                                notesInChordModel.includeSingleNotes = !notesInChordModel.includeSingleNotes
-                            }
-                        }
-
-                        StyledTextLabel {
-                            id: singleNotesInfo
-
-                            height: parent.height
-
-                            horizontalAlignment: Text.AlignLeft
-                            verticalAlignment: Text.AlignVCenter
-
-                            wrapMode: Text.Wrap
-                            text: qsTrc("notation", "Include single notes")
-                        }
-                    }
-
-                }
-            }
-
-            SeparatorLine { visible: notesInChordModel.enabled }
-
-            SelectionFilterSection {
-                id: notationElementsSection
-
-                sectionTitle: qsTrc("notation", "Notation elements")
-
-                navigation {
-                    section: root.navigationSection
-                    order: root.navigationOrderStart + 3
-                    direction: NavigationPanel.Vertical
-                }
-
-                StyledListView {
-                    width: parent.width
-                    height: contentHeight
-
-                    spacing: notationElementsSection.spacing
-                    clip: false
-
-                    model: ElementsSelectionFilterModel {
-                        id: elementsModel
-                    }
-
-                    interactive: false
-
-                    delegate: CheckBox {
-                        width: ListView.view.width
-
-                        text: model.title
-
-                        navigation.panel: notationElementsSection.navigation
-                        navigation.row: model.index
-
-                        checked: model.isSelected
-                        isIndeterminate: model.isIndeterminate
-                        onClicked: {
-                            model.isSelected = !checked
                         }
                     }
                 }
             }
         }
+    }
+
+    Rectangle {
+        visible: root.atelierStyle
+        anchors.bottom: clearAllSelectAllRow.top
+        anchors.left: root.left
+        anchors.right: root.right
+        height: 1
+        color: AtStyle.dividerHairline
     }
 
     Row {
@@ -247,10 +309,10 @@ Item {
             direction: NavigationPanel.Horizontal
         }
 
-        readonly property real buttonHeight: 30
+        readonly property real buttonHeight: root.atelierStyle ? 28 : 30
         readonly property real buttonWidth: (clearAllSelectAllRow.width / 2) - (clearAllSelectAllRow.spacing / 2)
 
-        topPadding: 12
+        topPadding: root.atelierStyle ? 10 : 12
 
         spacing: 8
         anchors {
@@ -268,6 +330,7 @@ Item {
 
             height: clearAllSelectAllRow.buttonHeight
             width: clearAllSelectAllRow.buttonWidth
+            backgroundRadius: root.atelierStyle ? AtStyle.controlRadius : ui.theme.controlRadius
 
             text: qsTrc("notation", "Clear all")
             enabled: !root.isNoneSelected
@@ -287,6 +350,7 @@ Item {
 
             height: clearAllSelectAllRow.buttonHeight
             width: clearAllSelectAllRow.buttonWidth
+            backgroundRadius: root.atelierStyle ? AtStyle.controlRadius : ui.theme.controlRadius
 
             text: qsTrc("notation", "Select all")
             enabled: !root.isAllSelected

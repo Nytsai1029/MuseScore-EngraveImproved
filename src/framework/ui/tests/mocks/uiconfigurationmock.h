@@ -57,6 +57,14 @@ public:
     MOCK_METHOD(ValNt<bool>, isFollowSystemTheme, (), (const, override));
     MOCK_METHOD(void, setFollowSystemTheme, (bool), (override));
 
+    MOCK_METHOD(bool, isReduceTransparency, (), (const, override));
+    MOCK_METHOD(bool, isIncreaseContrast, (), (const, override));
+    MOCK_METHOD(bool, isReduceMotion, (), (const, override));
+    MOCK_METHOD(async::Notification, accessibilityChanged, (), (const, override));
+
+    MOCK_METHOD(ValNt<std::string>, glassAppearance, (), (const, override));
+    MOCK_METHOD(void, setGlassAppearance, (const std::string&), (override));
+
     MOCK_METHOD(std::string, fontFamily, (), (const, override));
     MOCK_METHOD(void, setFontFamily, (const std::string&), (override));
     MOCK_METHOD(int, fontSize, (FontSizeType), (const, override));

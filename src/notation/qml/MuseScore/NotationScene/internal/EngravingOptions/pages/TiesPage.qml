@@ -448,6 +448,15 @@ EoPage {
             max: 2
             step: 0.05
         }
+
+        EoNumber {
+            sid: "tieMinDistance"
+            music: "c''2~ c''2"
+            title: qsTrc("notation/editstyle/slursandties", "Autoplace min. distance:")
+            hint: qsTrc("notation/engravingoptions",
+                        "Minimum automatic placement clearance around ties.")
+            step: 0.05
+        }
     }
 
     EoSection {

@@ -24,12 +24,14 @@
 
 #include "../inotationpainting.h"
 
+#include "async/asyncable.h"
 #include "modularity/ioc.h"
 #include "global/iinteractive.h"
 #include "../inotationconfiguration.h"
 #include "engraving/iengravingconfiguration.h"
 #include "engraving/rendering/iscorerenderer.h"
 #include "ui/iuiconfiguration.h"
+#include "ledgerguides.h"
 
 namespace mu::engraving {
 class Score;
@@ -38,7 +40,7 @@ class Page;
 
 namespace mu::notation {
 class Notation;
-class NotationPainting : public INotationPainting
+class NotationPainting : public INotationPainting, public muse::async::Asyncable
 {
     INJECT(INotationConfiguration, configuration)
     INJECT(engraving::IEngravingConfiguration, engravingConfiguration)
@@ -58,6 +60,8 @@ public:
     muse::SizeF pageSizeInch(const Options& opt) const override;
 
     void paintView(muse::draw::Painter* painter, const muse::RectF& frameRect, bool isPrinting) override;
+    void paintScoreOnly(muse::draw::Painter* painter, const muse::RectF& frameRect, bool isPrinting) override;
+    void paintInteraction(muse::draw::Painter* painter) override;
     void paintPdf(muse::draw::Painter* painter, const Options& opt) override;
     void paintPrint(muse::draw::Painter* painter, const Options& opt) override;
     void paintPng(muse::draw::Painter* painter, const Options& opt) override;
@@ -66,7 +70,7 @@ private:
     mu::engraving::Score* score() const;
 
     bool isPaintPageBorder() const;
-    void doPaint(muse::draw::Painter* painter, const Options& opt);
+    void doPaint(muse::draw::Painter* painter, const Options& opt, bool includeInteraction = true);
     void paintPageBorder(muse::draw::Painter* painter, const mu::engraving::Page* page) const;
     void paintPageSheet(muse::draw::Painter* painter, const engraving::Page* page, const muse::RectF& pageRect,
                         bool printPageBackground) const;
@@ -76,6 +80,7 @@ private:
     Notation* m_notation = nullptr;
 
     muse::async::Notification m_viewModeChanged;
+    mutable LedgerGuidesCache m_ledgerGuidesCache;
 };
 }
 

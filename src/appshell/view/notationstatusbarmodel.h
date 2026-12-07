@@ -110,6 +110,8 @@ private:
 
     void initAvailableViewModeList();
     void initAvailableZoomList();
+    void onZoomChanged();
+    void ensureAvailableZoomListUpToDate(bool* listStructureChanged = nullptr);
 
     muse::uicomponents::MenuItem* makeMenuItem(const muse::actions::ActionCode& actionCode);
 
@@ -135,6 +137,8 @@ private:
     muse::uicomponents::MenuItem* m_concertPitchItem = nullptr;
     muse::uicomponents::MenuItemList m_availableViewModeList;
     muse::uicomponents::MenuItemList m_availableZoomList;
+    muse::uicomponents::MenuItem* m_customZoomItem = nullptr;
+    bool m_zoomListDirty = true;
 
     std::shared_ptr<muse::uicomponents::AbstractMenuModel> m_workspacesMenuModel;
 };

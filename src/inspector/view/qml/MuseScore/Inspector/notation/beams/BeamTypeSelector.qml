@@ -25,11 +25,14 @@ import QtQuick.Controls 2.15
 import Muse.UiComponents 1.0
 import Muse.Ui 1.0
 import MuseScore.Inspector 1.0
+import MuseScore.Atelier 1.0
 
 import "../../common"
 
 InspectorPropertyView {
     id: root
+
+    readonly property bool atelierStyle: ui.theme.skin === "atelier"
 
     navigationRowEnd: navigationRowStart + gridView.count + 1 /*menu button*/
 
@@ -40,8 +43,10 @@ InspectorPropertyView {
         Rectangle {
             anchors.fill: parent
 
-            color: ui.theme.textFieldColor
-            radius: 3
+            color: root.atelierStyle ? AtStyle.field : ui.theme.textFieldColor
+            radius: root.atelierStyle ? AtStyle.controlRadius : 3
+            border.width: root.atelierStyle ? 1 : 0
+            border.color: root.atelierStyle ? AtStyle.dividerHairline : "transparent"
         }
 
         StyledGridView {
@@ -51,7 +56,7 @@ InspectorPropertyView {
 
             implicitHeight: Math.min(contentHeight, 3 * cellHeight)
 
-            readonly property int cellRadius: 2
+            readonly property int cellRadius: root.atelierStyle ? 6 : 2
 
             cellHeight: 40
             cellWidth: 40
@@ -96,9 +101,13 @@ InspectorPropertyView {
             }
 
             highlight: Rectangle {
-                color: ui.theme.accentColor
-                opacity: ui.theme.accentOpacityNormal
+                color: root.atelierStyle ? AtStyle.soft : ui.theme.accentColor
+                opacity: root.atelierStyle ? 1.0 : ui.theme.accentOpacityNormal
                 radius: gridView.cellRadius
+                border.width: root.atelierStyle ? 1 : 0
+                border.color: root.atelierStyle
+                              ? Utils.colorWithAlpha(AtStyle.accent, AtStyle.highContrastEffective ? 1.0 : (AtStyle.dark ? 0.50 : 0.35))
+                              : "transparent"
             }
 
             currentIndex: root.propertyItem && !root.propertyItem.isUndefined

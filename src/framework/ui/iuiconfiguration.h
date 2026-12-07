@@ -25,6 +25,7 @@
 #include <optional>
 
 #include <QColor>
+#include <QRectF>
 
 #include "modularity/imoduleinterface.h"
 
@@ -76,6 +77,14 @@ public:
     virtual ValNt<bool> isFollowSystemTheme() const = 0;
     virtual void setFollowSystemTheme(bool follow) = 0;
 
+    virtual bool isReduceTransparency() const = 0;
+    virtual bool isIncreaseContrast() const = 0;
+    virtual bool isReduceMotion() const = 0;
+    virtual async::Notification accessibilityChanged() const = 0;
+
+    virtual ValNt<std::string> glassAppearance() const = 0;
+    virtual void setGlassAppearance(const std::string& appearance) = 0;
+
     virtual std::string fontFamily() const = 0;
     virtual void setFontFamily(const std::string& family) = 0;
     virtual int fontSize(FontSizeType type = FontSizeType::BODY) const = 0;
@@ -119,6 +128,26 @@ public:
     virtual bool isSystemDragSupported() const = 0;
 
     virtual void applyPlatformStyle(QWindow* window) = 0;
+
+    virtual WindowChromeMetrics applyWindowChrome(QWindow* window, const WindowChromeConfig& config)
+    {
+        (void)window;
+        (void)config;
+        return {};
+    }
+
+    virtual void updateNativeGlassRegion(QWindow* window, const QRectF& rectInWindow, qreal cornerRadius, qreal opacity = 1.0)
+    {
+        (void)window;
+        (void)rectInWindow;
+        (void)cornerRadius;
+        (void)opacity;
+    }
+
+    virtual void clearWindowChrome(QWindow* window)
+    {
+        (void)window;
+    }
 
     virtual bool isVisible(const QString& key, bool def = true) const = 0;
     virtual void setIsVisible(const QString& key, bool val) = 0;

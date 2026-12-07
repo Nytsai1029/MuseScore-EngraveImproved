@@ -58,6 +58,10 @@ Item {
     QtObject {
         id: prv
 
+        readonly property bool isAtelier: ui.theme.skin === "atelier"
+        readonly property bool isAtelierDark: isAtelier && ui.theme.isDark
+        readonly property bool isAtelierHighContrast: isAtelier && (ui.theme.isHighContrast || ui.theme.increaseContrast)
+
         property real valueItemWidth: 126
         property real spacing: 4
         property real sideMargin: 30
@@ -83,9 +87,26 @@ Item {
         id: background
         anchors.fill: parent
 
-        color: ui.theme.backgroundPrimaryColor
+        radius: prv.isAtelier ? 10 : 0
+        color: {
+            if (!prv.isAtelier) {
+                return ui.theme.backgroundPrimaryColor
+            }
+            if (prv.isAtelierHighContrast) {
+                return prv.isAtelierDark ? "#0A0B0E" : "#FFFFFF"
+            }
+            return prv.isAtelierDark ? "#22242A" : "#FFFFFF"
+        }
         border.width: 1
-        border.color: ui.theme.strokeColor
+        border.color: {
+            if (!prv.isAtelier) {
+                return ui.theme.strokeColor
+            }
+            if (prv.isAtelierHighContrast) {
+                return prv.isAtelierDark ? "#FFFFFF" : "#000000"
+            }
+            return prv.isAtelierDark ? Qt.rgba(1, 1, 1, 0.10) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.08)
+        }
     }
 
     SortFilterProxyModel {
@@ -172,6 +193,15 @@ Item {
                 prv.setSorterEnabled(keySorter, false)
             }
         }
+    }
+
+    SeparatorLine {
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.leftMargin: background.border.width
+        anchors.rightMargin: background.border.width
+        anchors.bottom: header.bottom
+        visible: prv.isAtelier
     }
 
     StyledListView {

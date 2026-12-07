@@ -47,7 +47,8 @@ public:
     explicit PopupWindow_QQuickView(const muse::modularity::ContextPtr& iocCtx, QObject* parent = nullptr);
     ~PopupWindow_QQuickView();
 
-    void init(QQmlEngine* engine, bool isDialogMode, bool isFrameless) override;
+    void init(QQmlEngine* engine, bool isDialogMode, bool isFrameless,
+              const ui::WindowChromeConfig& chromeConfig = {}) override;
 
     void setContent(QQmlComponent* component, QQuickItem* item) override;
 
@@ -74,18 +75,36 @@ public:
     void setOnHidden(const std::function<void()>& callback) override;
     void setTakeFocusOnClick(bool takeFocusOnClick) override;
 
+    void setWindowChromeConfig(const ui::WindowChromeConfig& config) override;
+    ui::WindowChromeMetrics windowChromeMetrics() const override;
+    void updateNativeGlassRegion(const QRectF& rectInWindow, qreal cornerRadius, qreal opacity = 1.0) override;
+    void clearWindowChrome() override;
+
 private:
     bool eventFilter(QObject* watched, QEvent* event) override;
 
     void updateSize(const QSize& newSize);
+    void updateWindowColor();
+    void applyWindowChrome();
+    ui::WindowChromeConfig resolvedChromeConfig() const;
+    bool wantsAlphaBuffer() const;
 
     QQuickView* m_view = nullptr;
+    bool m_isDialogMode = false;
+    bool m_isFrameless = false;
     bool m_resizable = false;
     std::function<void()> m_onHidden;
     bool m_activeFocusOnParentOnClose = false;
     bool m_takeFocusOnClick = true;
 
     QWindow* m_parentWindow = nullptr;
+
+    ui::WindowChromeConfig m_chromeConfig;
+    ui::WindowChromeMetrics m_chromeMetrics;
+    bool m_hasNativeGlassRegion = false;
+    QRectF m_nativeGlassRect;
+    qreal m_nativeGlassRadius = 14.0;
+    qreal m_nativeGlassOpacity = 1.0;
 };
 }
 #endif // MUSE_UICOMPONENTS_POPUPWINDOW_QQUICKVIEW_H

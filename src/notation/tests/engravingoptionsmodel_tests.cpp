@@ -29,6 +29,7 @@
 
 #include <QQmlContext>
 #include <QQmlEngine>
+#include <QTemporaryDir>
 
 #include "modularity/ioc.h"
 
@@ -667,5 +668,107 @@ TEST_F(Notation_EngravingOptionsModelTests, textStyleSidsAndResettableModifiedCo
     EXPECT_EQ(titleModified, 1);
     EXPECT_EQ(subtitleModified, 0);
 
+    holder.destroy();
+}
+
+/**
+ * @TEST_CASE liveScoreSyncPausedBuffersAndFlushesOnResumeOrAccept
+ * @details Pausing liveScoreSync buffers edits without touching the score until resumed or accepted,
+ *          while StyleItem, modifiedCount, and pendingOverrides reflect the buffered edits immediately
+ */
+TEST_F(Notation_EngravingOptionsModelTests, liveScoreSyncPausedBuffersAndFlushesOnResumeOrAccept)
+{
+    ModelInEngine holder;
+    EngravingOptionsModel* model = holder.get();
+    model->load();
+    ASSERT_TRUE(model->isLoaded());
+    EXPECT_TRUE(model->liveScoreSync());
+
+    // [WHEN] Live score sync is paused and two values are edited
+    model->setLiveScoreSync(false);
+    StyleItem* dist = model->item("minNoteDistance");
+    StyleItem* header = model->item("showHeader");
+    ASSERT_TRUE(dist);
+    ASSERT_TRUE(header);
+
+    const bool nextHeader = !DefaultStyle::defaultStyle().styleB(Sid::showHeader);
+    dist->modifyValue(1.35);
+    header->modifyValue(nextHeader);
+
+    // [THEN] Nothing is written to the score yet, but pending state & modifiedCount reflect both edits
+    EXPECT_TRUE(m_written.empty());
+    EXPECT_EQ(model->pendingChangesCount(), 2);
+    EXPECT_DOUBLE_EQ(model->pendingOverrides().value("minNoteDistance").toDouble(), 1.35);
+    EXPECT_EQ(model->pendingOverrides().value("showHeader").toBool(), nextHeader);
+    EXPECT_EQ(model->modifiedCount({ "minNoteDistance", "showHeader" }), 2);
+
+    // [WHEN] Live score sync is resumed
+    model->setLiveScoreSync(true);
+
+    // [THEN] Buffered edits are flushed in order and pending overrides clear
+    EXPECT_EQ(model->pendingChangesCount(), 0);
+    EXPECT_TRUE(model->pendingOverrides().isEmpty());
+    ASSERT_EQ(m_written.size(), 2u);
+    EXPECT_EQ(m_written.at(0).first, Sid::minNoteDistance);
+    EXPECT_DOUBLE_EQ(m_written.at(0).second.value<Spatium>().val(), 1.35);
+    EXPECT_EQ(m_written.at(1).first, Sid::showHeader);
+    EXPECT_EQ(m_written.at(1).second.toBool(), nextHeader);
+
+    // [WHEN] Paused again and rejected
+    m_written.clear();
+    model->setLiveScoreSync(false);
+    dist->modifyValue(2.0);
+    EXPECT_EQ(model->pendingChangesCount(), 1);
+
+    EXPECT_CALL(*m_undoStack, rollbackChanges()).Times(1);
+    model->reject();
+
+    // [THEN] Pending edits are discarded without writing to the score
+    EXPECT_TRUE(m_written.empty());
+    EXPECT_EQ(model->pendingChangesCount(), 0);
+
+    holder.destroy();
+}
+
+/**
+ * @TEST_CASE sessionSafeStyleSaveAndLoad
+ * @details saveStyleToPath writes effective values (including buffered edits) and loadStyleFromPath loads them
+ *          into the active session without triggering nested undo transactions
+ */
+TEST_F(Notation_EngravingOptionsModelTests, sessionSafeStyleSaveAndLoad)
+{
+    QTemporaryDir tempDir;
+    ASSERT_TRUE(tempDir.isValid());
+    const QString stylePath = tempDir.filePath("studio-test.mss");
+
+    ModelInEngine holder;
+    EngravingOptionsModel* model = holder.get();
+
+    EXPECT_CALL(*m_undoStack, prepareChanges(_)).Times(1);
+    EXPECT_CALL(*m_undoStack, commitChanges()).Times(0);
+    EXPECT_CALL(*m_undoStack, rollbackChanges()).Times(1);
+
+    model->load();
+    ASSERT_TRUE(model->isLoaded());
+
+    // [WHEN] Editing while paused and saving to .mss
+    model->setLiveScoreSync(false);
+    StyleItem* dist = model->item("minNoteDistance");
+    ASSERT_TRUE(dist);
+    dist->modifyValue(1.42);
+    ASSERT_TRUE(model->saveStyleToPath(stylePath));
+
+    // [WHEN] Changing to another value and reloading the saved .mss while paused
+    dist->modifyValue(0.85);
+    EXPECT_DOUBLE_EQ(dist->value().toDouble(), 0.85);
+
+    ASSERT_TRUE(model->loadStyleFromPath(stylePath, true));
+    EXPECT_NEAR(dist->value().toDouble(), 1.42, 1e-4);
+
+    // [THEN] Figured bass font choices always expose at least MScoreBC
+    const QVariantList fbFonts = model->choices("figuredBassFonts");
+    EXPECT_FALSE(fbFonts.isEmpty());
+
+    model->reject();
     holder.destroy();
 }

@@ -24,14 +24,22 @@ import QtQuick.Window 2.15
 
 import Muse.Ui 1.0
 import MuseScore.AppShell 1.0
+import MuseScore.Atelier 1.0
 import MuseScore.NotationScene 1.0
 
 Window {
     id: root
 
+    readonly property bool isAtelier: ui.theme.skin === "atelier"
+    readonly property bool unifiedMacTitleBar: isAtelier && Qt.platform.os === "osx"
+
     objectName: "PublishPreviewWindow"
 
     signal closed()
+
+    flags: unifiedMacTitleBar
+           ? (Qt.Window | Qt.ExpandedClientAreaHint | Qt.NoTitleBarBackgroundHint)
+           : Qt.Window
 
     title: titleProvider.title.length > 0
            ? qsTrc("appshell", "Publish preview") + " - " + titleProvider.title
@@ -43,7 +51,7 @@ Window {
     minimumWidth: 640
     minimumHeight: 420
 
-    color: ui.theme.backgroundPrimaryColor
+    color: isAtelier ? AtStyle.canvas : ui.theme.backgroundPrimaryColor
 
     MainWindowTitleProvider {
         id: titleProvider
@@ -53,8 +61,36 @@ Window {
         }
     }
 
+    // Unified transparent macOS titlebar backing strip (click-free so native title & dragging work cleanly)
+    Rectangle {
+        id: unifiedTitleStrip
+
+        visible: root.unifiedMacTitleBar
+        anchors.top: parent.top
+        anchors.left: parent.left
+        anchors.right: parent.right
+        height: 32
+        z: 2
+
+        color: AtStyle.highContrastEffective
+               ? AtStyle.homeSurface
+               : (AtStyle.dark ? Qt.rgba(24 / 255, 25 / 255, 31 / 255, 0.88)
+                               : Qt.rgba(245 / 255, 246 / 255, 249 / 255, 0.90))
+
+        Rectangle {
+            anchors.left: parent.left
+            anchors.right: parent.right
+            anchors.bottom: parent.bottom
+            height: 1
+            color: AtStyle.dividerHairline
+        }
+    }
+
     NotationView {
-        anchors.fill: parent
+        anchors.top: unifiedTitleStrip.visible ? unifiedTitleStrip.bottom : parent.top
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.bottom: parent.bottom
 
         name: "DetachedPublishNotationView"
         publishMode: true

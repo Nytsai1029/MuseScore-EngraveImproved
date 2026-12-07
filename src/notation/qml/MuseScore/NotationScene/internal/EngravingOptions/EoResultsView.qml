@@ -49,7 +49,14 @@ StyledFlickable {
 
     property NavigationPanel navigationPanel: null
 
-    readonly property int sideMargin: 28
+    property int topInset: 0
+    property int bottomInset: 0
+
+    readonly property bool isScrolled: contentY > 4
+    readonly property bool isActivelyScrolling: moving || dragging
+    readonly property real scrollPosition: contentY
+
+    readonly property int sideMargin: 24
     readonly property int maxContentWidth: 780
 
     function scrollToPage(pageIndex) {
@@ -59,20 +66,21 @@ StyledFlickable {
         }
 
         var maxContentY = Math.max(0, contentHeight - height)
-        contentY = Math.min(pagesColumn.y + item.y - 8, maxContentY)
+        var target = pagesColumn.y + item.y - root.topInset - 10
+        contentY = Math.max(0, Math.min(target, maxContentY))
     }
 
     contentWidth: width
-    contentHeight: pagesColumn.y + pagesColumn.height + 32
+    contentHeight: pagesColumn.y + pagesColumn.height + root.bottomInset + 24
 
     Column {
         id: pagesColumn
 
         x: root.sideMargin
-        y: 8
-        width: Math.min(root.width - 2 * root.sideMargin, root.maxContentWidth)
+        y: root.topInset + 8
+        width: Math.min(Math.max(0, root.width - 2 * root.sideMargin), root.maxContentWidth)
 
-        spacing: 36
+        spacing: 28
 
         Repeater {
             id: pagesRepeater
@@ -88,34 +96,70 @@ StyledFlickable {
 
                 width: pagesColumn.width
                 visible: shownCount > 0
-                spacing: 14
+                spacing: 10
 
-                Row {
-                    spacing: 8
+                Item {
+                    width: parent.width
+                    height: Math.max(28, pageHeaderRow.implicitHeight)
 
-                    StyledTextLabel {
-                        anchors.baseline: pageTitleLabel.baseline
+                    Row {
+                        id: pageHeaderRow
 
-                        visible: Boolean(pageItem.page.group)
-                        text: pageItem.page.group
-                        font: AtStyle.font(13)
-                        color: AtStyle.text3
+                        anchors.left: parent.left
+                        anchors.right: openPageBtn.left
+                        anchors.rightMargin: 12
+                        anchors.verticalCenter: parent.verticalCenter
+                        spacing: 6
+
+                        StyledTextLabel {
+                            anchors.baseline: pageTitleLabel.baseline
+
+                            visible: Boolean(pageItem.page.group)
+                            text: pageItem.page.group
+                            font: AtStyle.font(12, Font.Medium)
+                            color: AtStyle.text3
+                        }
+
+                        StyledTextLabel {
+                            anchors.baseline: pageTitleLabel.baseline
+
+                            visible: Boolean(pageItem.page.group)
+                            text: "›"
+                            font: AtStyle.font(12)
+                            color: AtStyle.text3
+                        }
+
+                        StyledTextLabel {
+                            id: pageTitleLabel
+
+                            text: pageItem.page.title
+                            font: AtStyle.font(16, Font.DemiBold)
+                            color: AtStyle.text
+                        }
                     }
 
-                    StyledTextLabel {
-                        anchors.baseline: pageTitleLabel.baseline
+                    AtToolButton {
+                        id: openPageBtn
 
-                        visible: Boolean(pageItem.page.group)
-                        text: "›"
-                        font: AtStyle.font(13)
-                        color: AtStyle.text3
-                    }
+                        anchors.right: parent.right
+                        anchors.verticalCenter: parent.verticalCenter
+                        height: 24
+                        pill: true
 
-                    StyledTextLabel {
-                        id: pageTitleLabel
+                        text: qsTrc("notation/engravingoptions", "Open page ›")
+                        textFont: AtStyle.font(12, Font.Medium)
+                        contentColor: AtStyle.ink
 
-                        text: pageItem.page.title
-                        font: AtStyle.font(18, Font.DemiBold)
+                        navigation.panel: root.navigationPanel
+                        navigation.row: (pageItem.pageIndex + 1) * 500000 - 1
+                        navigation.column: 1
+                        navigation.name: "OpenPage_" + pageItem.page.code
+
+                        onClicked: {
+                            if (Boolean(root.session)) {
+                                root.session.openPage(pageItem.page.code, "")
+                            }
+                        }
                     }
                 }
 
@@ -139,86 +183,128 @@ StyledFlickable {
                     }
                 }
 
-                //! NOTE: matching text styles appear as clickable jump rows opening that style in Text styles
-                Column {
+                //! NOTE: matching text styles appear inside an elevated Z0 card as clickable jump rows
+                Rectangle {
                     width: parent.width
-                    spacing: 4
+                    height: textStyleMatchesColumn.implicitHeight + 12
                     visible: pageItem.page.code === "text-styles" && root.matchedTextStyles.length > 0
 
-                    Repeater {
-                        model: pageItem.page.code === "text-styles" ? root.matchedTextStyles : []
+                    radius: 12
+                    color: AtStyle.cardSurface
+                    border.width: 1
+                    border.color: AtStyle.cardBorder
 
-                        delegate: FlatButton {
-                            id: styleMatchRow
+                    Column {
+                        id: textStyleMatchesColumn
 
-                            width: parent.width
-                            height: 32
-                            transparent: true
-                            isClickOnKeyNavTriggered: true
+                        x: 8
+                        y: 6
+                        width: parent.width - 16
+                        spacing: 0
 
-                            backgroundItem: Rectangle {
-                                radius: 7
-                                color: styleMatchRow.mouseArea.pressed
-                                       ? AtStyle.pressed
-                                       : (styleMatchRow.mouseArea.containsMouse ? AtStyle.hover : AtStyle.cell)
+                        Repeater {
+                            model: pageItem.page.code === "text-styles" ? root.matchedTextStyles : []
 
-                                NavigationFocusBorder {
-                                    navigationCtrl: styleMatchRow.navigation
-                                }
-                            }
+                            delegate: Column {
+                                width: textStyleMatchesColumn.width
+                                spacing: 0
 
-                            contentItem: Item {
-                                implicitWidth: 0
-                                implicitHeight: 0
-                            }
-
-                            StyledTextLabel {
-                                anchors.left: parent.left
-                                anchors.leftMargin: 12
-                                anchors.right: styleMatchRight.left
-                                anchors.rightMargin: 8
-                                anchors.verticalCenter: parent.verticalCenter
-
-                                horizontalAlignment: Text.AlignLeft
-                                text: modelData.name
-                                font: AtStyle.font(13, Font.Medium)
-                                color: AtStyle.text
-                            }
-
-                            Row {
-                                id: styleMatchRight
-
-                                anchors.right: parent.right
-                                anchors.rightMargin: 12
-                                anchors.verticalCenter: parent.verticalCenter
-                                spacing: 8
-
-                                StyledTextLabel {
-                                    anchors.verticalCenter: parent.verticalCenter
-                                    visible: modelData.modifiedCount > 0
-                                    text: qsTrc("notation/engravingoptions", "%n changed option(s)", "",
-                                                modelData.modifiedCount)
-                                    font: AtStyle.font(11.5)
-                                    color: AtStyle.ink
+                                Rectangle {
+                                    anchors.left: parent.left
+                                    anchors.right: parent.right
+                                    anchors.leftMargin: 8
+                                    anchors.rightMargin: 8
+                                    height: 1
+                                    visible: index > 0
+                                    color: AtStyle.dividerHairline
                                 }
 
-                                StyledTextLabel {
-                                    anchors.verticalCenter: parent.verticalCenter
-                                    text: qsTrc("notation/engravingoptions", "Edit text style ›")
-                                    font: AtStyle.font(12, Font.Medium)
-                                    color: AtStyle.text2
-                                }
-                            }
+                                FlatButton {
+                                    id: styleMatchRow
 
-                            navigation.panel: root.navigationPanel
-                            navigation.row: (pageItem.pageIndex + 1) * 500000 + index
-                            navigation.column: 1
-                            navigation.name: "MatchedTextStyle_" + modelData.code
-                            navigation.accessible.name: modelData.name
+                                    width: parent.width
+                                    height: 36
+                                    transparent: true
+                                    isClickOnKeyNavTriggered: true
 
-                            onClicked: {
-                                if (Boolean(root.session)) {
-                                    root.session.openPage("text-styles", modelData.code)
+                                    backgroundItem: Rectangle {
+                                        radius: AtStyle.controlRadius
+                                        color: styleMatchRow.mouseArea.pressed
+                                               ? AtStyle.controlPressed
+                                               : (styleMatchRow.mouseArea.containsMouse ? AtStyle.controlHover : "transparent")
+
+                                        NavigationFocusBorder {
+                                            navigationCtrl: styleMatchRow.navigation
+                                            border.color: AtStyle.focusRing
+                                        }
+                                    }
+
+                                    contentItem: Item {
+                                        implicitWidth: 0
+                                        implicitHeight: 0
+                                    }
+
+                                    Rectangle {
+                                        id: styleMatchDot
+                                        anchors.left: parent.left
+                                        anchors.leftMargin: 10
+                                        anchors.verticalCenter: parent.verticalCenter
+                                        width: 6
+                                        height: 6
+                                        radius: 3
+                                        visible: modelData.modifiedCount > 0
+                                        color: AtStyle.accent
+                                    }
+
+                                    StyledTextLabel {
+                                        anchors.left: parent.left
+                                        anchors.leftMargin: modelData.modifiedCount > 0 ? 22 : 10
+                                        anchors.right: styleMatchRight.left
+                                        anchors.rightMargin: 8
+                                        anchors.verticalCenter: parent.verticalCenter
+
+                                        horizontalAlignment: Text.AlignLeft
+                                        text: modelData.name
+                                        font: AtStyle.font(13, Font.Medium)
+                                        color: AtStyle.text
+                                    }
+
+                                    Row {
+                                        id: styleMatchRight
+
+                                        anchors.right: parent.right
+                                        anchors.rightMargin: 10
+                                        anchors.verticalCenter: parent.verticalCenter
+                                        spacing: 8
+
+                                        StyledTextLabel {
+                                            anchors.verticalCenter: parent.verticalCenter
+                                            visible: modelData.modifiedCount > 0
+                                            text: qsTrc("notation/engravingoptions", "%n changed option(s)", "",
+                                                        modelData.modifiedCount)
+                                            font: AtStyle.font(12)
+                                            color: AtStyle.ink
+                                        }
+
+                                        StyledTextLabel {
+                                            anchors.verticalCenter: parent.verticalCenter
+                                            text: qsTrc("notation/engravingoptions", "Edit text style ›")
+                                            font: AtStyle.font(12, Font.Medium)
+                                            color: AtStyle.text2
+                                        }
+                                    }
+
+                                    navigation.panel: root.navigationPanel
+                                    navigation.row: (pageItem.pageIndex + 1) * 500000 + index
+                                    navigation.column: 1
+                                    navigation.name: "MatchedTextStyle_" + modelData.code
+                                    navigation.accessible.name: modelData.name
+
+                                    onClicked: {
+                                        if (Boolean(root.session)) {
+                                            root.session.openPage("text-styles", modelData.code)
+                                        }
+                                    }
                                 }
                             }
                         }

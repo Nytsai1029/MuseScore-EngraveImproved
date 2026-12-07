@@ -45,6 +45,16 @@ Item {
     property real thickness: 10
     property real padding: 4
 
+    property real leftInset: 0
+    property real rightInset: 0
+    property real topInset: 0
+    property real bottomInset: 0
+
+    readonly property real effectiveLeftInset: parent ? Math.max(0, Math.min(root.leftInset, parent.width * 0.45)) : 0
+    readonly property real effectiveRightInset: parent ? Math.max(0, Math.min(root.rightInset, parent.width * 0.45)) : 0
+    readonly property real effectiveTopInset: parent ? Math.max(0, Math.min(root.topInset, parent.height * 0.45)) : 0
+    readonly property real effectiveBottomInset: parent ? Math.max(0, Math.min(root.bottomInset, parent.height * 0.45)) : 0
+
     signal moved(real newPosition)
 
     visible: isScrollbarNeeded
@@ -52,7 +62,8 @@ Item {
     Rectangle {
         id: handle
 
-        property bool active: false
+        property bool scrollActive: false
+        readonly property bool active: scrollActive || mouseArea.containsMouse || mouseArea.pressed
 
         color: "black"
         border.color: "white"
@@ -61,14 +72,19 @@ Item {
         opacity: 0.0
         visible: false
 
+        Timer {
+            id: hideDelayTimer
+            interval: 200
+            repeat: false
+            onTriggered: handle.scrollActive = false
+        }
+
         Connections {
             target: root
 
             function onPositionChanged() {
-                handle.active = true
-                Qt.callLater(function() {
-                    handle.active = Qt.binding( function() { return mouseArea.containsMouse || mouseArea.pressed } )
-                })
+                handle.scrollActive = true
+                hideDelayTimer.restart()
             }
         }
 
@@ -89,8 +105,6 @@ Item {
             from: "active"
 
             SequentialAnimation {
-                PauseAnimation { duration: 200 }
-
                 NumberAnimation {
                     target: handle
                     property: "opacity"
@@ -178,7 +192,9 @@ Item {
 
             PropertyChanges {
                 target: root
-                anchors.rightMargin: root.thickness // avoid clash with vertical scrollbar
+                anchors.leftMargin: root.effectiveLeftInset
+                anchors.rightMargin: root.effectiveRightInset + root.thickness // avoid clash with vertical scrollbar
+                anchors.bottomMargin: root.effectiveBottomInset
                 height: root.thickness + 2 * root.padding
             }
 
@@ -204,7 +220,9 @@ Item {
 
             PropertyChanges {
                 target: root
-                anchors.bottomMargin: root.thickness // avoid clash with horizontal scrollbar
+                anchors.topMargin: root.effectiveTopInset
+                anchors.bottomMargin: root.effectiveBottomInset + root.thickness // avoid clash with horizontal scrollbar
+                anchors.rightMargin: root.effectiveRightInset
                 width: root.thickness + 2 * root.padding
             }
 

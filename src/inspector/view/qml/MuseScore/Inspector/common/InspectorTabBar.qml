@@ -21,14 +21,24 @@
  */
 import QtQuick 2.15
 
+import Muse.Ui 1.0
 import Muse.UiComponents 1.0
+import MuseScore.Atelier 1.0
 
 StyledTabBar {
     id: root
-    width: parent.width
-    spacing: 12
 
-    background: Item {
-        implicitHeight: 28
+    readonly property bool atelierStyle: ui.theme.skin === "atelier"
+
+    width: parent.width
+    spacing: atelierStyle ? 2 : 12
+    padding: atelierStyle ? 2 : 0
+
+    background: Rectangle {
+        implicitHeight: root.atelierStyle ? 30 : 28
+        radius: root.atelierStyle ? AtStyle.controlRadius : 0
+        color: root.atelierStyle ? AtStyle.controlNormal : "transparent"
+        border.width: root.atelierStyle ? 1 : 0
+        border.color: root.atelierStyle ? AtStyle.dividerHairline : "transparent"
     }
 }

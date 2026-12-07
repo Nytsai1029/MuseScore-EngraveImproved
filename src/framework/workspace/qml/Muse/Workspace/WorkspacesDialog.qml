@@ -31,8 +31,12 @@ import "internal"
 StyledDialogView {
     id: root
 
+    readonly property bool isAtelier: ui.theme.skin === "atelier"
+
+    chromeMode: isAtelier ? StyledDialogView.Alert : StyledDialogView.Standard
+
     contentWidth: 664
-    contentHeight: 558
+    contentHeight: isAtelier ? 572 : 558
     resizable: true
 
     WorkspaceListModel {
@@ -54,6 +58,7 @@ StyledDialogView {
     ColumnLayout {
         anchors.fill: parent
         anchors.margins: 24
+        anchors.topMargin: root.isAtelier && root.titleBarMerged ? 38 : 24
         spacing: 0
 
         WorkspacesTopPanel {
@@ -88,7 +93,8 @@ StyledDialogView {
         WorkspacesView {
             id: view
             Layout.fillWidth: true
-            Layout.preferredHeight: root.height - 190
+            Layout.fillHeight: root.isAtelier
+            Layout.preferredHeight: root.isAtelier ? -1 : root.height - 190
             Layout.leftMargin: -parent.anchors.leftMargin
             Layout.rightMargin: -parent.anchors.rightMargin
             leftPadding: parent.anchors.leftMargin

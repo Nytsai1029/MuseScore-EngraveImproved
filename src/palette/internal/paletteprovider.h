@@ -34,6 +34,7 @@
 #include "iinteractive.h"
 #include "ipaletteconfiguration.h"
 #include "context/iglobalcontext.h"
+#include "engraving/iengravingfontsprovider.h"
 
 namespace mu::palette {
 class AbstractPaletteController;
@@ -211,6 +212,8 @@ class PaletteProvider : public QObject, public IPaletteProvider, public muse::as
 
     INJECT(IPaletteConfiguration, configuration)
     INJECT(muse::IInteractive, interactive)
+    INJECT(context::IGlobalContext, globalContext)
+    INJECT(engraving::IEngravingFontsProvider, engravingFonts)
 
     Q_PROPERTY(QAbstractItemModel * mainPaletteModel READ mainPaletteModel NOTIFY mainPaletteChanged)
     Q_PROPERTY(mu::palette::AbstractPaletteController * mainPaletteController READ mainPaletteController NOTIFY mainPaletteChanged)
@@ -221,6 +224,7 @@ class PaletteProvider : public QObject, public IPaletteProvider, public muse::as
     Q_PROPERTY(bool isSinglePalette READ isSinglePalette NOTIFY isSinglePaletteChanged)
     Q_PROPERTY(bool isSingleClickToOpenPalette READ isSingleClickToOpenPalette NOTIFY isSingleClickToOpenPaletteChanged)
     Q_PROPERTY(bool isPaletteDragEnabled READ isPaletteDragEnabled NOTIFY isPaletteDragEnabledChanged)
+    Q_PROPERTY(int musicFontRevision READ musicFontRevision NOTIFY musicFontChanged)
 
 public:
     void init() override;
@@ -233,6 +237,9 @@ public:
     void setDefaultPaletteTree(PaletteTreePtr tree) override;
 
     muse::async::Channel<engraving::ElementPtr> addCustomItemRequested() const override;
+    muse::async::Notification paletteFontChanged() const override;
+
+    int musicFontRevision() const;
 
     Q_INVOKABLE QModelIndex poolPaletteIndex(const QModelIndex& index, mu::palette::FilterPaletteTreeModel* poolPalette) const;
     Q_INVOKABLE QModelIndex customElementsPaletteIndex(const QModelIndex& index);
@@ -276,6 +283,7 @@ signals:
     void isSinglePaletteChanged();
     void isSingleClickToOpenPaletteChanged();
     void isPaletteDragEnabledChanged();
+    void musicFontChanged();
 
 private slots:
     void notifyAboutUserPaletteChanged()
@@ -299,12 +307,23 @@ private:
     QString getPaletteFilename(bool open, const QString& name = "") const;
 
     void doResetPalette(const QModelIndex& index);
+    void listenCurrentNotation();
+    void syncPaletteScoreFont();
 
-    PaletteTreeModel* m_userPaletteModel;
-    PaletteTreeModel* m_masterPaletteModel;
-    PaletteTreeModel* m_defaultPaletteModel; // palette used by "Reset palette" action
+    PaletteTreeModel* m_userPaletteModel = nullptr;
+    PaletteTreeModel* m_masterPaletteModel = nullptr;
+    PaletteTreeModel* m_defaultPaletteModel = nullptr; // palette used by "Reset palette" action
 
     muse::async::Notification m_userPaletteChanged;
+    muse::async::Notification m_paletteFontChanged;
+
+    muse::async::Asyncable m_notationReceiver;
+    bool m_hasSyncedFont = false;
+    muse::String m_syncedSymbolFont;
+    muse::String m_syncedTextFont;
+    bool m_syncedDynamicsOverride = false;
+    muse::String m_syncedDynamicsFont;
+    int m_musicFontRevision = 0;
 
     bool m_isSearching = false;
 

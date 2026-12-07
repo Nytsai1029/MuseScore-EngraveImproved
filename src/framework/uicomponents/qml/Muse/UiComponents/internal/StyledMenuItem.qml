@@ -58,7 +58,27 @@ ListItemBlank {
 
     signal requestParentItemActive()
 
-    implicitHeight: 32
+    implicitHeight: itemPrv.isAtelierMenu ? 28 : 32
+    radius: itemPrv.isAtelierMenu ? 8 : 0
+    useCustomStates: itemPrv.isAtelierMenu
+
+    background.anchors.leftMargin: itemPrv.isAtelierMenu ? 4 : 0
+    background.anchors.rightMargin: itemPrv.isAtelierMenu ? 4 : 0
+    background.color: {
+        if (!itemPrv.isAtelierMenu) {
+            return normalColor
+        }
+        if (itemPrv.isAtelierHighlighted) {
+            if (mouseArea.pressed) {
+                return Qt.darker(ui.theme.accentColor, 1.12)
+            }
+            return ui.colorWithAlphaF(ui.theme.accentColor, itemPrv.isAtelierMenuHighContrast ? 1.0 : 0.92)
+        }
+        if (itemPrv.isSelectable && itemPrv.isSelected) {
+            return ui.colorWithAlphaF(ui.theme.accentColor, ui.theme.accentOpacityNormal)
+        }
+        return "transparent"
+    }
 
     hoverHitColor: ui.theme.accentColor
     enabled: (Boolean(modelData) && modelData.enabled !== undefined) ? Boolean(modelData.enabled) : true // default true
@@ -129,6 +149,29 @@ ListItemBlank {
         property bool isSelected: isSelectable && Boolean(root.modelData?.selected)
 
         property bool hasIcon: Boolean(modelData) && Boolean(modelData.icon) && modelData.icon !== IconCode.NONE
+
+        readonly property bool isAtelierMenu: ui.theme.skin === "atelier"
+        readonly property bool isAtelierMenuDark: isAtelierMenu && ui.theme.isDark
+        readonly property bool isAtelierMenuHighContrast: isAtelierMenu && (ui.theme.isHighContrast || ui.theme.increaseContrast)
+        readonly property bool isAtelierHighlighted: isAtelierMenu && root.enabled
+                                                     && (mouseArea.containsMouse || root.subMenuShowed || navigation.highlight)
+        readonly property color atelierHighlightFg: isAtelierMenuHighContrast && isAtelierMenuDark ? "#000000" : "#FFFFFF"
+
+        readonly property font shortcutFont: {
+            var base = ui.theme.bodyFont
+            if (!isAtelierMenu) {
+                return base
+            }
+            var f = Qt.font({
+                family: base.family,
+                pixelSize: base.pixelSize,
+                weight: base.weight
+            })
+            if (f.features !== undefined) {
+                f.features = { "tnum": 1 }
+            }
+            return f
+        }
     }
 
     function calculatedLeftPartWidth() {
@@ -176,14 +219,24 @@ ListItemBlank {
         anchors.left: parent.left
         anchors.leftMargin: 12
         anchors.right: parent.right
-        anchors.rightMargin: submenuIndicator.visible ? 6 : 12
+        anchors.rightMargin: submenuIndicator.visible ? (itemPrv.isAtelierMenu ? 10 : 6) : 12
 
-        spacing: 12
+        spacing: itemPrv.isAtelierMenu ? 8 : 12
 
         StyledIconLabel {
             id: primaryIconLabel
             Layout.alignment: Qt.AlignLeft
             Layout.preferredWidth: 16
+            color: {
+                if (itemPrv.isAtelierHighlighted) {
+                    return itemPrv.atelierHighlightFg
+                }
+                if (itemPrv.isAtelierMenu && (itemPrv.isChecked || (itemPrv.isSelectable && itemPrv.isSelected))
+                        && (root.iconAndCheckMarkMode === StyledMenuItem.ShowBoth || !itemPrv.hasIcon)) {
+                    return ui.theme.accentColor
+                }
+                return ui.theme.fontPrimaryColor
+            }
             iconCode: {
                 if (root.iconAndCheckMarkMode !== StyledMenuItem.ShowBoth && itemPrv.hasIcon) {
                     return root.modelData?.icon ?? IconCode.NONE
@@ -202,7 +255,9 @@ ListItemBlank {
             id: secondaryIconLabel
             Layout.alignment: Qt.AlignLeft
             Layout.preferredWidth: 16
-            color: root.modelData?.iconColor || ui.theme.fontPrimaryColor
+            color: itemPrv.isAtelierHighlighted
+                   ? itemPrv.atelierHighlightFg
+                   : (root.modelData?.iconColor || ui.theme.fontPrimaryColor)
             iconCode: root.modelData?.icon ?? IconCode.NONE
             visible: root.iconAndCheckMarkMode === StyledMenuItem.ShowBoth
         }
@@ -211,6 +266,7 @@ ListItemBlank {
             id: titleLabel
             Layout.fillWidth: true
             horizontalAlignment: Text.AlignLeft
+            color: itemPrv.isAtelierHighlighted ? itemPrv.atelierHighlightFg : ui.theme.fontPrimaryColor
 
             text: itemPrv.titleWithMnemonicUnderline
 
@@ -220,6 +276,20 @@ ListItemBlank {
         StyledTextLabel {
             id: shortcutsLabel
             Layout.alignment: Qt.AlignRight
+            font: itemPrv.shortcutFont
+            color: {
+                if (!itemPrv.isAtelierMenu) {
+                    return ui.theme.fontPrimaryColor
+                }
+                if (itemPrv.isAtelierHighlighted) {
+                    return ui.colorWithAlphaF(itemPrv.atelierHighlightFg, 0.85)
+                }
+                if (itemPrv.isAtelierMenuHighContrast) {
+                    return itemPrv.isAtelierMenuDark ? "#C8CCD8" : "#383C47"
+                }
+                return itemPrv.isAtelierMenuDark ? Qt.rgba(235 / 255, 237 / 255, 245 / 255, 0.56)
+                                                 : Qt.rgba(18 / 255, 20 / 255, 26 / 255, 0.48)
+            }
             text: itemPrv.shortcuts
             horizontalAlignment: Text.AlignRight
             visible: !itemPrv.hasShortcuts || (root.reserveSpaceForShortcutsOrSubmenuIndicator)
@@ -229,6 +299,9 @@ ListItemBlank {
             id: submenuIndicator
             Layout.alignment: Qt.AlignRight
             width: 16
+            color: itemPrv.isAtelierHighlighted
+                   ? itemPrv.atelierHighlightFg
+                   : (itemPrv.isAtelierMenu ? ui.colorWithAlphaF(ui.theme.fontPrimaryColor, 0.65) : ui.theme.fontPrimaryColor)
             iconCode: root.hasSubMenu ? IconCode.SMALL_ARROW_RIGHT : IconCode.NONE
             visible: !isEmpty || (root.reserveSpaceForShortcutsOrSubmenuIndicator && !shortcutsLabel.visible)
         }

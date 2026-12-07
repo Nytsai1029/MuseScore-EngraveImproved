@@ -29,9 +29,8 @@ import MuseScore.Atelier 1.0
 import "EoMusic.js" as EoMusic
 import "EoTitles.js" as EoTitles
 
-//! NOTE: the column beside the options of a page: the picture of the music which the option being edited shows,
-//! with what the option changes marked and a handle to drag its value, the situations which the picture can show,
-//! and what the option is. The option is the one under the pointer or with the focus (see EoSession)
+//! NOTE: the right live engraving preview stage: elevated crisp white paper sheet with floating
+//! glass HUD pills (Guides / Compare / Default / Reset + Zoom) and an opaque Z0 option inspector card below.
 Item {
     id: root
 
@@ -45,6 +44,12 @@ Item {
     property var dialogState: null
 
     property NavigationPanel navigationPanel: null
+
+    property int topInset: 0
+    property int bottomInset: 0
+
+    readonly property bool isActivelyScrolling: previewFlickable.moving || previewFlickable.dragging || card.isDragging
+    readonly property real scrollPosition: previewFlickable.contentY
 
     readonly property var option: session.activeOption
     readonly property var section: session.activeSection
@@ -69,8 +74,6 @@ Item {
     property bool isResizing: false
 
     //! NOTE: the zoom of the picture is the scale of the user times the fit of the picture to the paper
-    //! (so that 100 % always fills the room inside it). Music is not made smaller than readable nor larger than
-    //! sensible; of pages, one fits the width of the paper whatever its size (the others are scrolled to)
     property real userScale: 1.0
     property real frozenFit: 1.0
     readonly property bool isFitFrozen: card.isDragging || root.isResizing
@@ -95,7 +98,7 @@ Item {
     readonly property real fit: isFitFrozen ? frozenFit : liveFit
     readonly property real zoom: userScale * fit
 
-    readonly property int sideMargin: 20
+    readonly property int sideMargin: 18
 
     //! NOTE: show music variables which the current example uses; ordinary contexts remain section-scoped
     readonly property var contexts: {
@@ -113,8 +116,6 @@ Item {
         })
     }
 
-    //! NOTE: an option shown in other units than it is stored in (a percentage, quarter spaces)
-    //! is dragged in the units of the style
     readonly property real unitsPerShownUnit: EoMusic.unitsPerShownUnit(option)
 
     //! NOTE: formats a style value (in UI units) into a concise human-readable label for preview/default comparison
@@ -183,54 +184,55 @@ Item {
                                               ? formatOptionValue(card.activeProbeValue) : ""
     readonly property bool canCompareDefault: card.visible && Boolean(root.styleItem) && !root.styleItem.isDefault
     readonly property string defaultValueLabel: canCompareDefault ? formatOptionValue(root.styleItem.defaultValue) : ""
+    readonly property string currentValueLabel: {
+        root.optionsModel.revision
+        return Boolean(root.styleItem) ? formatOptionValue(root.styleItem.value) : ""
+    }
+
+    readonly property bool showsControlPointsFlag: (Boolean(root.option) && Boolean(root.option.showsControlPoints))
+                                                   || (Boolean(root.section) && Boolean(root.section.showsControlPoints))
+    readonly property bool canShowGuides: (Boolean(card.activeSid) && card.hasEffect) || showsControlPointsFlag
 
     onPageChanged: {
         userScale = 1.0
-        compareButton.keyToggled = false
-        defaultCompareButton.keyToggled = false
+        card.clearCompareToggles()
     }
 
     onOptionChanged: {
-        compareButton.keyToggled = false
-        defaultCompareButton.keyToggled = false
+        card.clearCompareToggles()
     }
 
     onEffectiveSidChanged: {
-        compareButton.keyToggled = false
-        defaultCompareButton.keyToggled = false
-    }
-
-    Rectangle {
-        anchors.left: parent.left
-        width: 1
-        height: parent.height
-
-        color: AtStyle.stroke
+        card.clearCompareToggles()
     }
 
     StyledFlickable {
+        id: previewFlickable
+
         anchors.fill: parent
-        anchors.leftMargin: 1
 
         contentWidth: width
-        contentHeight: column.y + column.height + 24
+        contentHeight: column.y + column.height + root.bottomInset + 24
 
         Column {
             id: column
 
             x: root.sideMargin
-            y: 16
-            width: parent.width - 2 * root.sideMargin
+            y: root.topInset + 10
+            width: Math.max(0, parent.width - 2 * root.sideMargin)
 
             spacing: 12
 
-            // ----- the picture -----
+            // ----- elevated live preview sheet with floating glass HUD pills -----
 
             EoPreviewCard {
                 id: card
 
                 width: parent.width
-                height: Math.min(Math.max(190, implicitHeight), Math.max(240, Math.round(root.height * 0.56)))
+                height: Math.min(Math.max(210, implicitHeight), Math.max(260, Math.round(root.height * 0.56)))
+
+                elevated: true
+                showHud: true
 
                 visible: Boolean(root.music)
                          && !(Boolean(root.option)
@@ -240,6 +242,7 @@ Item {
                 systemWidth: root.musicInfo.systemWidth
                 showsPage: root.musicInfo.showsPage
                 overrides: root.musicStyle
+                sessionOverrides: root.optionsModel.pendingOverrides
                 zoom: root.zoom
 
                 activeSid: root.effectiveSid
@@ -247,12 +250,27 @@ Item {
                 probeValue: EoMusic.probeValueOf(root.option, root.styleItem)
                 isDraggable: (Boolean(root.option) && root.option.enabled && root.option.kind === "number")
                              || root.isCurveField
-                showsHandles: root.dialogState.showsHandles
-                showsControlPoints: root.dialogState.showsHandles
-                                    && ((Boolean(root.option) && Boolean(root.option.showsControlPoints))
-                                        || (Boolean(root.section) && Boolean(root.section.showsControlPoints)))
-                showingProbed: compareButton.held
-                showingDefault: defaultCompareButton.held
+                showsHandles: Boolean(root.dialogState) && root.dialogState.showsHandles
+                showsControlPoints: Boolean(root.dialogState) && root.dialogState.showsHandles && root.showsControlPointsFlag
+                showingProbed: card.compareHeld
+                showingDefault: card.defaultHeld
+
+                userScale: root.userScale
+                canShowGuides: root.canShowGuides
+                canCompareDefault: root.canCompareDefault
+                navigationPanel: root.navigationPanel
+
+                guidesToolTip: root.showsControlPointsFlag
+                               ? qsTrc("notation/engravingoptions", "Show control points & guides")
+                               : (card.hasHandle
+                                  ? qsTrc("notation/engravingoptions", "Show guides & handle")
+                                  : qsTrc("notation/engravingoptions", "Show change guides"))
+                compareToolTip: Boolean(root.probeValueLabel)
+                                ? qsTrc("notation/engravingoptions", "Hold to preview: %1").arg(root.probeValueLabel)
+                                : qsTrc("notation/engravingoptions", "Hold to preview change")
+                defaultToolTip: Boolean(root.defaultValueLabel)
+                                ? qsTrc("notation/engravingoptions", "Hold for default: %1").arg(root.defaultValueLabel)
+                                : qsTrc("notation/engravingoptions", "Hold to compare default")
 
                 dragMinimum: root.isCurveField
                              ? root.option.activeFieldMin
@@ -269,19 +287,19 @@ Item {
 
                 dragReadoutText: isDragging ? root.formatOptionValue(dragValue) : ""
                 comparePillText: {
-                    if (defaultCompareButton.held) {
+                    if (card.defaultHeld) {
                         return Boolean(root.defaultValueLabel)
                                ? qsTrc("notation/engravingoptions", "Default: %1").arg(root.defaultValueLabel)
                                : qsTrc("notation/engravingoptions", "Default")
                     }
-                    if (compareButton.held) {
+                    if (card.compareHeld) {
                         return Boolean(root.probeValueLabel)
                                ? qsTrc("notation/engravingoptions", "Preview: %1").arg(root.probeValueLabel)
                                : qsTrc("notation/engravingoptions", "Preview")
                     }
                     return ""
                 }
-                comparePillAccent: !defaultCompareButton.held
+                comparePillAccent: !card.defaultHeld
 
                 onIsDraggingChanged: {
                     root.session.dragValue = isDragging ? dragValue : null
@@ -305,19 +323,68 @@ Item {
                 onWheelZoomRequested: function(stepDelta) {
                     root.userScale = Math.max(0.5, Math.min(3.0, Math.round((root.userScale + stepDelta) * 100) / 100))
                 }
+                onZoomInRequested: {
+                    root.userScale = Math.min(3.0, root.userScale + 0.25)
+                }
+                onZoomOutRequested: {
+                    root.userScale = Math.max(0.5, root.userScale - 0.25)
+                }
+                onZoomResetRequested: {
+                    root.userScale = 1.0
+                }
+                onToggleGuidesRequested: {
+                    if (Boolean(root.dialogState)) {
+                        root.dialogState.showsHandles = !root.dialogState.showsHandles
+                    }
+                }
+                onResetOptionRequested: {
+                    if (Boolean(root.effectiveSid)) {
+                        root.optionsModel.resetValues([root.effectiveSid])
+                    }
+                }
+            }
+
+            // ----- paused live-sync status banner -----
+
+            Rectangle {
+                width: parent.width
+                height: pausedSyncLabel.implicitHeight + 16
+                visible: !root.optionsModel.liveScoreSync && root.optionsModel.pendingChangesCount > 0
+
+                radius: 10
+                color: Utils.colorWithAlpha(AtStyle.warning, AtStyle.dark ? 0.16 : 0.12)
+                border.width: 1
+                border.color: Utils.colorWithAlpha(AtStyle.warning, AtStyle.dark ? 0.36 : 0.28)
+
+                StyledTextLabel {
+                    id: pausedSyncLabel
+
+                    anchors.left: parent.left
+                    anchors.right: parent.right
+                    anchors.verticalCenter: parent.verticalCenter
+                    anchors.margins: 10
+
+                    horizontalAlignment: Text.AlignLeft
+                    wrapMode: Text.WordWrap
+
+                    text: qsTrc("notation/engravingoptions",
+                                "Live score sync is paused — preview shows buffered edits until applied or OK.")
+                    font: AtStyle.font(12)
+                    color: AtStyle.text
+                }
             }
 
             // ----- non-visual / playback-only notice -----
 
             Rectangle {
                 width: parent.width
-                height: noPreviewLabel.implicitHeight + 32
+                height: noPreviewLabel.implicitHeight + 28
 
                 visible: !card.visible && Boolean(root.option)
-                radius: 8
-                color: AtStyle.cell
+                radius: 12
+                color: AtStyle.cardSurface
                 border.width: 1
-                border.color: AtStyle.stroke
+                border.color: AtStyle.cardBorder
 
                 StyledTextLabel {
                     id: noPreviewLabel
@@ -325,7 +392,7 @@ Item {
                     anchors.left: parent.left
                     anchors.right: parent.right
                     anchors.verticalCenter: parent.verticalCenter
-                    anchors.margins: 16
+                    anchors.margins: 14
 
                     horizontalAlignment: Text.AlignLeft
                     wrapMode: Text.WordWrap
@@ -341,350 +408,193 @@ Item {
                 }
             }
 
-            // ----- guides / handles and zoom -----
+            // ----- opaque Z0 active-option inspector & preview context card -----
 
-            Item {
+            Rectangle {
+                id: inspectorCard
+
                 width: parent.width
-                height: Math.max(28, handlesRow.visible ? handlesRow.implicitHeight : 0, zoomRow.implicitHeight)
+                height: inspectorColumn.implicitHeight + 24
+                visible: Boolean(root.option)
 
-                visible: card.visible
+                radius: 12
+                color: AtStyle.cardSurface
+                border.width: 1
+                border.color: AtStyle.cardBorder
 
-                Row {
-                    id: handlesRow
+                Column {
+                    id: inspectorColumn
 
-                    anchors.left: parent.left
-                    anchors.right: zoomRow.left
-                    anchors.rightMargin: 8
-                    anchors.verticalCenter: parent.verticalCenter
-
-                    visible: (Boolean(card.activeSid) && card.hasEffect)
-                             || (Boolean(root.option) && Boolean(root.option.showsControlPoints))
-                             || (Boolean(root.section) && Boolean(root.section.showsControlPoints))
+                    x: 14
+                    y: 12
+                    width: parent.width - 28
                     spacing: 8
 
-                    AtSwitch {
-                        id: handlesSwitch
+                    Item {
+                        width: parent.width
+                        height: Math.max(optionTitleLabel.implicitHeight, currentValBadge.visible ? currentValBadge.height : 0)
 
-                        anchors.verticalCenter: parent.verticalCenter
+                        Row {
+                            anchors.left: parent.left
+                            anchors.right: currentValBadge.visible ? currentValBadge.left : parent.right
+                            anchors.rightMargin: currentValBadge.visible ? 8 : 0
+                            anchors.verticalCenter: parent.verticalCenter
+                            spacing: 6
 
-                        checked: root.dialogState.showsHandles
+                            Rectangle {
+                                anchors.verticalCenter: parent.verticalCenter
+                                width: 6
+                                height: 6
+                                radius: 3
+                                visible: root.canCompareDefault
+                                color: AtStyle.accent
+                            }
 
-                        navigation.panel: root.navigationPanel
-                        navigation.row: 90000000
-                        navigation.column: 1
-                        navigation.name: "ShowHandles"
-                        navigation.accessible.name: handlesLabel.text
+                            StyledTextLabel {
+                                id: optionTitleLabel
 
-                        onToggled: {
-                            root.dialogState.showsHandles = !root.dialogState.showsHandles
+                                width: parent.width - (root.canCompareDefault ? 12 : 0)
+                                horizontalAlignment: Text.AlignLeft
+                                wrapMode: Text.WordWrap
+
+                                text: root.isCurveField && Boolean(root.option.activeFieldTitle)
+                                      ? root.option.activeFieldTitle
+                                      : (Boolean(root.option) ? EoTitles.plain(root.option.fullTitle) : "")
+                                font: AtStyle.font(13, Font.DemiBold)
+                                color: AtStyle.text
+                            }
+                        }
+
+                        Rectangle {
+                            id: currentValBadge
+
+                            anchors.right: parent.right
+                            anchors.verticalCenter: parent.verticalCenter
+                            visible: Boolean(root.currentValueLabel)
+                            width: currentValText.implicitWidth + 12
+                            height: 20
+                            radius: 6
+                            color: root.canCompareDefault ? AtStyle.soft : AtStyle.controlNormal
+
+                            StyledTextLabel {
+                                id: currentValText
+                                anchors.centerIn: parent
+                                text: root.currentValueLabel
+                                font: AtStyle.tabularFont(11, Font.DemiBold)
+                                color: root.canCompareDefault ? AtStyle.ink : AtStyle.text2
+                            }
                         }
                     }
 
                     StyledTextLabel {
-                        id: handlesLabel
-
-                        width: Math.max(0, handlesRow.width - handlesSwitch.width - handlesRow.spacing)
-                        anchors.verticalCenter: parent.verticalCenter
+                        width: parent.width
                         horizontalAlignment: Text.AlignLeft
                         wrapMode: Text.WordWrap
 
-                        text: (Boolean(root.option) && Boolean(root.option.showsControlPoints))
-                              || (Boolean(root.section) && Boolean(root.section.showsControlPoints))
-                              ? qsTrc("notation/engravingoptions", "Show control points & guides")
-                              : (card.hasHandle
-                                 ? qsTrc("notation/engravingoptions", "Show guides & handle")
-                                 : qsTrc("notation/engravingoptions", "Show change guides"))
+                        visible: Boolean(root.option) && Boolean(root.option.hint)
+                        text: Boolean(root.option) ? root.option.hint : ""
                         font: AtStyle.font(12)
                         color: AtStyle.text2
                     }
-                }
 
-                Row {
-                    id: zoomRow
+                    StyledTextLabel {
+                        width: parent.width
+                        horizontalAlignment: Text.AlignLeft
+                        wrapMode: Text.WordWrap
 
-                    anchors.right: parent.right
-                    anchors.verticalCenter: parent.verticalCenter
-
-                    spacing: 2
-
-                    AtToolButton {
-                        width: 24
-                        height: 24
-
-                        shape: "minus"
-                        enabled: root.userScale > 0.5
-
-                        toolTipTitle: qsTrc("notation", "Zoom out")
-
-                        navigation.panel: root.navigationPanel
-                        navigation.row: 90000000
-                        navigation.column: 2
-                        navigation.name: "PreviewZoomOut"
-
-                        onClicked: {
-                            root.userScale = Math.max(0.5, root.userScale - 0.25)
-                        }
+                        visible: card.visible && card.isValid && root.isShownByEffect && !card.hasEffect
+                        text: qsTrc("notation/engravingoptions", "This music does not show the option.")
+                        font: AtStyle.font(12)
+                        color: AtStyle.text3
                     }
 
-                    AtToolButton {
-                        height: 24
-                        width: 52
-
-                        text: Math.round(root.userScale * 100) + " %"
-                        textFont: AtStyle.font(11.5)
-                        contentColor: AtStyle.text2
-                        toolTipTitle: qsTrc("notation/engravingoptions", "Reset zoom")
-
-                        navigation.panel: root.navigationPanel
-                        navigation.row: 90000000
-                        navigation.column: 3
-                        navigation.name: "PreviewZoomReset"
-
-                        onClicked: {
-                            root.userScale = 1.0
-                        }
+                    AtDivider {
+                        width: parent.width
+                        orientation: Qt.Horizontal
+                        sideMargin: 0
+                        visible: root.contexts.length > 0
                     }
 
-                    AtToolButton {
-                        width: 24
-                        height: 24
+                    // ----- preview situation contexts -----
 
-                        shape: "plus"
-                        enabled: root.userScale < 3.0
+                    Flow {
+                        width: parent.width
+                        spacing: 12
+                        visible: root.contexts.length > 0
 
-                        toolTipTitle: qsTrc("notation", "Zoom in")
+                        Repeater {
+                            model: root.contexts
 
-                        navigation.panel: root.navigationPanel
-                        navigation.row: 90000000
-                        navigation.column: 4
-                        navigation.name: "PreviewZoomIn"
+                            delegate: Column {
+                                readonly property var contextChoices: modelData.choices
+                                readonly property int contextSegmentWidth: EoMusic.segmentWidthFor(contextChoices)
+                                readonly property int segmentedWidth: contextChoices.length > 0
+                                                                      ? contextChoices.length * (contextSegmentWidth + 2) + 2
+                                                                      : 0
+                                readonly property bool asDropdown: contextChoices.length > 3
+                                                                   || segmentedWidth > inspectorColumn.width
 
-                        onClicked: {
-                            root.userScale = Math.min(3.0, root.userScale + 0.25)
-                        }
-                    }
-                }
-            }
+                                width: asDropdown
+                                       ? Math.min(280, inspectorColumn.width)
+                                       : Math.min(inspectorColumn.width, Math.max(150, segmentedWidth))
+                                spacing: 6
 
-            StyledTextLabel {
-                width: parent.width
-                horizontalAlignment: Text.AlignLeft
-                wrapMode: Text.WordWrap
+                                StyledTextLabel {
+                                    width: parent.width
+                                    horizontalAlignment: Text.AlignLeft
+                                    wrapMode: Text.WordWrap
 
-                visible: card.visible && card.hasHandle && root.dialogState.showsHandles
-                text: qsTrc("notation/engravingoptions", "Drag the blue handle on the preview to adjust.")
-                font: AtStyle.font(11.5)
-                color: AtStyle.text3
-            }
+                                    text: modelData.title
+                                    font: AtStyle.font(12, Font.Medium)
+                                    color: AtStyle.text2
+                                }
 
-            // ----- before / after and default comparison -----
+                                AtSegmented {
+                                    visible: !parent.asDropdown
 
-            Flow {
-                width: parent.width
-                spacing: 8
-                visible: (card.visible && card.hasEffect) || root.canCompareDefault
+                                    model: modelData.choices
+                                    currentValue: modelData.value
+                                    segmentWidth: parent.contextSegmentWidth
 
-                AtOutlineButton {
-                    id: compareButton
+                                    navigationPanel: root.navigationPanel
+                                    navigationRow: 90000100 + index * 10
+                                    navigationOrderStart: 1
+                                    navigationNamePrefix: "Context_" + index
 
-                    property bool keyToggled: false
-                    readonly property bool held: (mouseArea.pressed || keyToggled) && enabled
-
-                    height: 26
-                    visible: card.visible && card.hasEffect
-                    enabled: visible && !card.isDragging
-                    checked: held
-                    isClickOnKeyNavTriggered: false
-
-                    text: Boolean(root.probeValueLabel)
-                          ? qsTrc("notation/engravingoptions", "Hold to preview: %1").arg(root.probeValueLabel)
-                          : qsTrc("notation/engravingoptions", "Hold to preview change")
-                    textFont: AtStyle.font(12, Font.Medium)
-
-                    navigation.panel: root.navigationPanel
-                    navigation.row: 90000050
-                    navigation.column: 1
-                    navigation.name: "PreviewCompare"
-
-                    navigation.onTriggered: {
-                        keyToggled = !keyToggled
-                    }
-
-                    navigation.onActiveChanged: {
-                        if (!navigation.active) {
-                            keyToggled = false
-                        }
-                    }
-
-                    onVisibleChanged: {
-                        if (!visible) {
-                            keyToggled = false
-                        }
-                    }
-                }
-
-                AtOutlineButton {
-                    id: defaultCompareButton
-
-                    property bool keyToggled: false
-                    readonly property bool held: (mouseArea.pressed || keyToggled) && enabled
-
-                    height: 26
-                    visible: root.canCompareDefault
-                    enabled: visible && !card.isDragging
-                    checked: held
-                    isClickOnKeyNavTriggered: false
-
-                    text: Boolean(root.defaultValueLabel)
-                          ? qsTrc("notation/engravingoptions", "Hold for default: %1").arg(root.defaultValueLabel)
-                          : qsTrc("notation/engravingoptions", "Hold to compare default")
-                    textFont: AtStyle.font(12, Font.Medium)
-
-                    navigation.panel: root.navigationPanel
-                    navigation.row: 90000050
-                    navigation.column: 2
-                    navigation.name: "PreviewCompareDefault"
-
-                    navigation.onTriggered: {
-                        keyToggled = !keyToggled
-                    }
-
-                    navigation.onActiveChanged: {
-                        if (!navigation.active) {
-                            keyToggled = false
-                        }
-                    }
-
-                    onVisibleChanged: {
-                        if (!visible) {
-                            keyToggled = false
-                        }
-                    }
-                }
-            }
-
-            // ----- the situations the picture can show -----
-
-            Flow {
-                width: column.width
-                spacing: 12
-                visible: root.contexts.length > 0
-
-                Repeater {
-                    model: root.contexts
-
-                    delegate: Column {
-                        readonly property var contextChoices: modelData.choices
-                        readonly property int contextSegmentWidth: EoMusic.segmentWidthFor(contextChoices)
-                        //! NOTE: matches AtSegmented.implicitWidth (outer 4 px margin + 2 px spacing between segments)
-                        readonly property int segmentedWidth: contextChoices.length > 0
-                                                              ? contextChoices.length * (contextSegmentWidth + 2) + 2
-                                                              : 0
-                        //! NOTE: a segmented control shows the situations when they fit; more than three
-                        //! or ones which do not fit are a dropdown
-                        readonly property bool asDropdown: contextChoices.length > 3 || segmentedWidth > column.width
-
-                        width: asDropdown
-                               ? Math.min(280, column.width)
-                               : Math.min(column.width, Math.max(150, segmentedWidth))
-                        spacing: 6
-
-                        StyledTextLabel {
-                            width: parent.width
-                            horizontalAlignment: Text.AlignLeft
-                            wrapMode: Text.WordWrap
-
-                            text: modelData.title
-                            font: AtStyle.font(12)
-                            color: AtStyle.text2
-                        }
-
-                        AtSegmented {
-                            visible: !parent.asDropdown
-
-                            model: modelData.choices
-                            currentValue: modelData.value
-                            segmentWidth: parent.contextSegmentWidth
-
-                            navigationPanel: root.navigationPanel
-                            navigationRow: 90000100 + index * 10
-                            navigationOrderStart: 1
-                            navigationNamePrefix: "Context_" + index
-
-                            onActivated: function(value) {
-                                modelData.value = value
-                            }
-                        }
-
-                        StyledDropdown {
-                            visible: parent.asDropdown
-                            width: parent.width
-
-                            model: modelData.choices
-                            textRole: "title"
-                            valueRole: "value"
-
-                            currentIndex: {
-                                for (var i = 0; i < modelData.choices.length; ++i) {
-                                    if (modelData.choices[i].value === modelData.value) {
-                                        return i
+                                    onActivated: function(value) {
+                                        modelData.value = value
                                     }
                                 }
-                                return -1
-                            }
 
-                            navigation.panel: root.navigationPanel
-                            navigation.row: 90000100 + index * 10
-                            navigation.column: 1
-                            navigation.name: "Context_" + index
+                                StyledDropdown {
+                                    visible: parent.asDropdown
+                                    width: parent.width
 
-                            onActivated: function(index, value) {
-                                modelData.value = value
+                                    model: modelData.choices
+                                    textRole: "title"
+                                    valueRole: "value"
+
+                                    currentIndex: {
+                                        for (var i = 0; i < modelData.choices.length; ++i) {
+                                            if (modelData.choices[i].value === modelData.value) {
+                                                return i
+                                            }
+                                        }
+                                        return -1
+                                    }
+
+                                    navigation.panel: root.navigationPanel
+                                    navigation.row: 90000100 + index * 10
+                                    navigation.column: 1
+                                    navigation.name: "Context_" + index
+
+                                    onActivated: function(index, value) {
+                                        modelData.value = value
+                                    }
+                                }
                             }
                         }
                     }
-                }
-            }
-
-            // ----- the option -----
-
-            Column {
-                width: parent.width
-                spacing: 4
-
-                visible: Boolean(root.option)
-
-                StyledTextLabel {
-                    width: parent.width
-                    horizontalAlignment: Text.AlignLeft
-                    wrapMode: Text.WordWrap
-
-                    text: root.isCurveField && Boolean(root.option.activeFieldTitle)
-                          ? root.option.activeFieldTitle
-                          : (Boolean(root.option) ? EoTitles.plain(root.option.fullTitle) : "")
-                    font: AtStyle.font(13, Font.Medium)
-                }
-
-                StyledTextLabel {
-                    width: parent.width
-                    horizontalAlignment: Text.AlignLeft
-                    wrapMode: Text.WordWrap
-
-                    visible: Boolean(root.option) && Boolean(root.option.hint)
-                    text: Boolean(root.option) ? root.option.hint : ""
-                    font: AtStyle.font(12)
-                    color: AtStyle.text2
-                }
-
-                StyledTextLabel {
-                    width: parent.width
-                    horizontalAlignment: Text.AlignLeft
-                    wrapMode: Text.WordWrap
-
-                    visible: card.visible && card.isValid && root.isShownByEffect && !card.hasEffect
-                    text: qsTrc("notation/engravingoptions", "This music does not show the option.")
-                    font: AtStyle.font(12)
-                    color: AtStyle.text3
                 }
             }
         }

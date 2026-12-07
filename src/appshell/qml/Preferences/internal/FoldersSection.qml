@@ -24,10 +24,12 @@ import QtQuick.Layouts 1.15
 
 import Muse.Ui 1.0
 import Muse.UiComponents 1.0
+import MuseScore.Atelier 1.0
 
 BaseSection {
     id: root
 
+    sectionKey: "folders"
     title: qsTrc("appshell/preferences", "Folders")
 
     navigation.direction: NavigationPanel.Both
@@ -40,37 +42,50 @@ BaseSection {
         width: parent.width
         height: contentHeight
 
-        spacing: 4
+        spacing: root.atelierStyle ? 0 : 4
         interactive: false
 
-        delegate: RowLayout {
+        delegate: Column {
             width: ListView.view.width
-            height: 30
 
-            spacing: root.columnSpacing
-
-            StyledTextLabel {
-                id: titleLabel
-                Layout.preferredWidth: root.columnWidth
-                text: model.title + ":"
-                horizontalAlignment: Text.AlignLeft
+            Rectangle {
+                width: parent.width
+                height: 1
+                visible: root.atelierStyle && model.index > 0
+                color: AtStyle.dividerHairline
             }
 
-            FilePicker {
-                Layout.fillWidth: true
+            RowLayout {
+                width: parent.width
+                height: root.atelierStyle ? 42 : 30
 
-                pickerType: model.isMultiDirectories ? FilePicker.PickerType.MultipleDirectories : FilePicker.PickerType.Directory
-                dialogTitle: qsTrc("appshell/preferences", "Choose %1 folder").arg(model.title)
-                dir: model.dir
+                spacing: root.columnSpacing
 
-                path: model.path
+                StyledTextLabel {
+                    id: titleLabel
+                    Layout.preferredWidth: root.columnWidth
+                    text: model.title + ":"
+                    horizontalAlignment: Text.AlignLeft
+                    font: root.atelierStyle ? AtStyle.font(13, Font.Normal) : ui.theme.bodyFont
+                    color: root.atelierStyle ? AtStyle.text : ui.theme.fontPrimaryColor
+                }
 
-                navigation: root.navigation
-                navigationRowOrderStart: model.index
-                pathFieldTitle: titleLabel.text
+                FilePicker {
+                    Layout.fillWidth: true
 
-                onPathEdited: function(newPath) {
-                    model.path = newPath
+                    pickerType: model.isMultiDirectories ? FilePicker.PickerType.MultipleDirectories : FilePicker.PickerType.Directory
+                    dialogTitle: qsTrc("appshell/preferences", "Choose %1 folder").arg(model.title)
+                    dir: model.dir
+
+                    path: model.path
+
+                    navigation: root.navigation
+                    navigationRowOrderStart: model.index
+                    pathFieldTitle: titleLabel.text
+
+                    onPathEdited: function(newPath) {
+                        model.path = newPath
+                    }
                 }
             }
         }

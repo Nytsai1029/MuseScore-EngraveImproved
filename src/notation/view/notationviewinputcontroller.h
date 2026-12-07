@@ -54,6 +54,7 @@ public:
 
     virtual qreal width() const = 0;
     virtual qreal height() const = 0;
+    virtual muse::RectF safeViewRect() const { return muse::RectF(0.0, 0.0, width(), height()); }
 
     virtual muse::PointF viewportTopLeft() const = 0;
 

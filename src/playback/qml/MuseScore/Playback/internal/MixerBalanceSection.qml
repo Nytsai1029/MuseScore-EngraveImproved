@@ -24,6 +24,7 @@ import QtQuick 2.15
 import Muse.Ui 1.0
 import Muse.UiComponents 1.0
 import Muse.Audio 1.0
+import MuseScore.Atelier 1.0
 
 MixerPanelSection {
     id: root
@@ -78,7 +79,8 @@ MixerPanelSection {
 
                 textHorizontalAlignment: Qt.AlignHCenter
                 textSidePadding: 0
-                background.radius: 2
+                background.radius: root.atelierStyle ? 6 : 2
+                inputField.font: root.atelierStyle ? AtStyle.tabularFont(11, Font.Medium) : ui.theme.bodyFont
 
                 navigation.panel: channelItem.panel
                 navigation.row: root.navigationRowStart + 1

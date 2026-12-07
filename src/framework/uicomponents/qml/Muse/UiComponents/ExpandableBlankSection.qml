@@ -48,6 +48,43 @@ FocusScope {
     implicitWidth: expandSectionRow.implicitWidth
     implicitHeight: expandSectionRow.implicitHeight
 
+    QtObject {
+        id: atelierPrv
+
+        readonly property bool isAtelier: ui.theme.skin === "atelier"
+        readonly property bool isAtelierDark: isAtelier && ui.theme.isDark
+        readonly property bool isAtelierHighContrast: isAtelier && (ui.theme.isHighContrast || ui.theme.increaseContrast)
+        readonly property int motionFast: isAtelier && !ui.theme.reduceMotion ? 110 : 0
+    }
+
+    Rectangle {
+        anchors.fill: parent
+        anchors.leftMargin: -4
+        anchors.rightMargin: -4
+        anchors.topMargin: -2
+        anchors.bottomMargin: -2
+        visible: atelierPrv.isAtelier && !root.flat
+        radius: 6
+        color: {
+            if (mouseArea.pressed && root.enabled) {
+                return atelierPrv.isAtelierHighContrast
+                       ? (atelierPrv.isAtelierDark ? Qt.rgba(1, 1, 1, 0.30) : Qt.rgba(0, 0, 0, 0.20))
+                       : (atelierPrv.isAtelierDark ? Qt.rgba(1, 1, 1, 0.15) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.11))
+            }
+            if (mouseArea.containsMouse && root.enabled) {
+                return atelierPrv.isAtelierHighContrast
+                       ? (atelierPrv.isAtelierDark ? Qt.rgba(1, 1, 1, 0.20) : Qt.rgba(0, 0, 0, 0.14))
+                       : (atelierPrv.isAtelierDark ? Qt.rgba(1, 1, 1, 0.09) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.065))
+            }
+            return "transparent"
+        }
+
+        Behavior on color {
+            enabled: atelierPrv.isAtelier && !ui.theme.reduceMotion
+            ColorAnimation { duration: atelierPrv.motionFast }
+        }
+    }
+
     NavigationControl {
         id: navCtrl
         name: root.title
@@ -99,13 +136,14 @@ FocusScope {
                 anchors.centerIn: parent
 
                 rotation: root.isExpanded ? 0 : -90
+                opacity: atelierPrv.isAtelier ? (mouseArea.containsMouse ? 1.0 : 0.65) : 1.0
 
                 iconCode: IconCode.SMALL_ARROW_DOWN
 
                 Behavior on rotation {
                     NumberAnimation {
-                        easing.type: Easing.OutQuad
-                        duration: 50
+                        easing.type: atelierPrv.isAtelier ? Easing.OutCubic : Easing.OutQuad
+                        duration: atelierPrv.isAtelier ? atelierPrv.motionFast : 50
                     }
                 }
             }
