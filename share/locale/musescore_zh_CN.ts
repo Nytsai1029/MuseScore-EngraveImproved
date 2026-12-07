@@ -3195,7 +3195,7 @@ space unit</extracomment>
     <message>
         <location filename="../../src/notation/view/widgets/editstyle.ui" line="5504"/>
         <source>Shorten ledger lines that would touch their neighbours</source>
-        <translation>缩短会与相邻加线相碰的加线</translation>
+        <translation>缩短会与相邻元素相碰的加线</translation>
     </message>
     <message>
         <location filename="../../src/notation/view/widgets/editstyle.ui" line="5121"/>
@@ -45639,14 +45639,44 @@ The score will be saved as:
         <translation>“缩短后加线之间的间隙”即按此间隙的比例计算。音符间距并不考虑加线，因此单改此值不会把音符拉开。</translation>
     </message>
     <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="59"/>
+        <source>In tightly spaced music ledger lines are shortened on the sides that would touch neighbouring ledger lines, noteheads or stems, according to the options below; only the part that sticks out past the notehead is taken away.</source>
+        <translation>音符排得很密时，按下方选项缩短会碰触相邻加线、符头或符干一侧的加线；只削去伸出符头之外的部分。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="69"/>
+        <source>Avoid neighbouring ledger lines</source>
+        <translation>避让相邻加线</translation>
+    </message>
+    <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="70"/>
-        <source>In tightly spaced music the ledger lines of neighbouring notes are shortened on the sides which face each other; only the part that sticks out past the notehead is taken away.</source>
-        <translation>音符排得很密时，相邻音符的加线在彼此相对的一侧缩短；只削去伸出符头之外的部分。</translation>
+        <source>Shorten ledger lines on the sides that face neighbouring ledger lines at the same height. Only with ‘Shorten ledger lines that would touch their neighbours’ on.</source>
+        <translation>缩短与同一高度相邻加线相对一侧的加线伸出部分。仅在开启“缩短会与相邻元素相碰的加线”时有效。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="80"/>
+        <source>Avoid neighbouring noteheads</source>
+        <translation>避让相邻符头</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="81"/>
+        <source>Shorten ledger lines that would touch the notehead of another chord or voice at that height; noteheads of the same chord are left alone.</source>
+        <translation>缩短会碰触同一高度其他和弦或声部符头的加线伸出部分；同一和弦自身的符头不受影响。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="91"/>
+        <source>Avoid neighbouring stems</source>
+        <translation>避让相邻符干</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="92"/>
+        <source>Shorten ledger lines that would touch the stem of another chord or voice passing through that height; the chord’s own stem is left alone.</source>
+        <translation>缩短会碰触穿过该高度的其他和弦或声部符干的加线伸出部分；该和弦自身的符干不受影响。</translation>
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="80"/>
         <source>As a fraction of ‘Standard gap between neighbouring ledger lines’: 0.5 leaves half of that gap between two shortened lines. Only with ‘Shorten ledger lines that would touch their neighbours’ on.</source>
-        <translation>以“相邻加线之间的标准间隙”的比例表示：0.5 即在两条缩短后的加线之间留出该间隙的一半。仅在开启“缩短会与相邻加线相碰的加线”时有效。</translation>
+        <translation>以“相邻加线之间的标准间隙”的比例表示：0.5 即在两条缩短后的加线之间留出该间隙的一半。仅在开启“缩短会与相邻元素相碰的加线”时有效。</translation>
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="91"/>

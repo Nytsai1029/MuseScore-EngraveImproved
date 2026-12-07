@@ -58,6 +58,7 @@
 #include "dom/score.h"
 #include "dom/segment.h"
 #include "dom/staff.h"
+#include "dom/stafflines.h"
 #include "dom/stem.h"
 #include "dom/stemslash.h"
 #include "dom/system.h"
@@ -1470,18 +1471,24 @@ void ChordLayout::updateLedgerLines(Chord* item, LayoutContext& ctx)
 //---------------------------------------------------------
 //   cutTouchingLedgerLines
 //    Sid::ledgerLineAutoCut. Horizontal spacing does not count ledger lines, so in tight spacing the
-//    lines of neighbouring notes run into each other. Here, once the notes have their final positions,
-//    such neighbours are shortened on their facing sides until they are a minimum gap apart.
-//    Only the part reaching past the noteheads is cut, and the user's length offsets stay on top.
+//    lines of neighbouring notes run into each other or into neighbouring noteheads and stems. Here,
+//    once the notes and stems have their final positions, such ledger lines are shortened on the
+//    facing side until they are a minimum gap apart. Only the part reaching past the noteheads is
+//    cut, and the user's length offsets stay on top.
+//
+//    Three switches choose which neighbours (from other chords on the same visual staff) to avoid:
+//    - Sid::ledgerLineAutoCutAvoidLedgerLines: neighbouring ledger lines at the same line height;
+//    - Sid::ledgerLineAutoCutAvoidNoteheads: noteheads of other chords overlapping the line vertically;
+//    - Sid::ledgerLineAutoCutAvoidStems: stems of other chords overlapping the line vertically.
 //
 //    Three style values set how far the cut goes:
 //    - Sid::ledgerLineAutoCutGapRatio: the gap, as a fraction of the padding that spacing keeps between
 //      two ledger lines;
 //    - Sid::ledgerLineAutoCutMinGap: a lower limit of the gap, as a distance. The gap is the larger of
-//      the two, times the mean size (mag) of the two chords. 0: the ratio alone decides;
+//      the two, times the mean size (mag) of the two items. 0: the ratio alone decides;
 //    - Sid::ledgerLineAutoCutMinExtension: what a shortened line keeps past its noteheads on a cut side
 //      at least, times the size of its chord - or its whole extension, if that is less. It comes before
-//      the gap: where the noteheads are too close for both, the lines end up closer than the gap.
+//      the gap: where the neighbours are too close for both, the gap ends up smaller.
 //      0: a line may be cut down to the width of its noteheads.
 //---------------------------------------------------------
 
@@ -1509,33 +1516,134 @@ void ChordLayout::cutTouchingLedgerLines(const std::vector<Chord*>& chords, cons
         return;
     }
 
+    const bool avoidLedgerLines = ctx.conf().styleB(Sid::ledgerLineAutoCutAvoidLedgerLines);
+    const bool avoidNoteheads = ctx.conf().styleB(Sid::ledgerLineAutoCutAvoidNoteheads);
+    const bool avoidStems = ctx.conf().styleB(Sid::ledgerLineAutoCutAvoidStems);
+    const bool avoidAny = avoidLedgerLines || avoidNoteheads || avoidStems;
+
     struct Candidate {
         LedgerLine* line = nullptr;
-        // extent at the automatic length (no cut, no user offsets), in page coordinates
+        const Chord* chord = nullptr;
+        // extent at the automatic length (no cut, no user offsets), in page X and visual-staff Y
         double left = 0.0;
         double right = 0.0;
+        double top = 0.0;
+        double bottom = 0.0;
         double extension = 0.0;
         double mag = 1.0;
     };
 
+    struct Obstacle {
+        const Chord* chord = nullptr;
+        double left = 0.0;
+        double right = 0.0;
+        double top = 0.0;
+        double bottom = 0.0;
+        double mag = 1.0;
+    };
+
+    struct StaffObstacles {
+        std::vector<Obstacle> items;
+        double maxWidth = 0.0;
+        double maxMag = 0.0;
+    };
+
     // Only lines at the same height of the same staff can run into each other
     std::map<std::pair<staff_idx_t, int>, std::vector<Candidate> > rows;
+    // Obstacles are kept in visual-staff-local Y because SystemLayout::layout2 runs after this pass
+    std::map<staff_idx_t, StaffObstacles> obstaclesByStaff;
 
-    auto collect = [&rows](const Chord* chord) {
+    auto chordStaffY = [](const Chord* chord, staff_idx_t vStaffIdx) {
+        double y = chord->y();
+        if (chord->isGrace()) {
+            return y + chord->staffOffsetY();
+        }
+        Measure* measure = chord->measure();
+        if (measure && measure->staffLines(vStaffIdx)) {
+            return y + measure->staffLines(vStaffIdx)->y();
+        }
+        return y + chord->staffOffsetY();
+    };
+
+    auto addObstacle = [&obstaclesByStaff](staff_idx_t staffIdx, const Obstacle& obs) {
+        StaffObstacles& staffObs = obstaclesByStaff[staffIdx];
+        staffObs.items.push_back(obs);
+        staffObs.maxWidth = std::max(staffObs.maxWidth, obs.right - obs.left);
+        staffObs.maxMag = std::max(staffObs.maxMag, obs.mag);
+    };
+
+    auto collect = [&](const Chord* chord) {
         for (LedgerLine* line : chord->ledgerLines()) {
             if (line->line() == LedgerLine::NO_LINE || !line->visible()) {
                 continue;
             }
             setLedgerLineCut(line, 0.0, 0.0); // start again from the uncut line
+            if (!avoidAny) {
+                continue;
+            }
             const LedgerLine::LayoutData* ldata = line->ldata();
             const double x = line->pageX();
+            const double halfW = ldata->lineWidth * 0.5;
             Candidate candidate;
             candidate.line = line;
+            candidate.chord = chord;
             candidate.left = x + ldata->userExtensionLeft;
             candidate.right = x + line->len() - ldata->userExtensionRight;
+            candidate.top = line->y() - halfW;
+            candidate.bottom = line->y() + halfW;
             candidate.extension = ldata->defaultExtension;
             candidate.mag = chord->mag();
             rows[{ line->staffIdx(), line->line() }].push_back(candidate);
+        }
+
+        if ((!avoidNoteheads && !avoidStems) || chord->crossMeasure() == CrossMeasure::SECOND) {
+            return;
+        }
+
+        const staff_idx_t vStaffIdx = chord->vStaffIdx();
+        const double baseY = chordStaffY(chord, vStaffIdx);
+
+        if (avoidNoteheads) {
+            for (const Note* note : chord->notes()) {
+                if (!note->visible() || note->hidden()) {
+                    continue;
+                }
+                const RectF bbox = note->ldata()->bbox();
+                if (bbox.isEmpty()) {
+                    continue;
+                }
+                const double noteX = note->pageX();
+                const double noteY = baseY + note->y();
+                addObstacle(vStaffIdx, Obstacle {
+                    chord,
+                    noteX + bbox.left(),
+                    noteX + bbox.right(),
+                    noteY + bbox.top(),
+                    noteY + bbox.bottom(),
+                    note->mag()
+                });
+            }
+        }
+
+        if (avoidStems) {
+            const Stem* stem = chord->stem();
+            if (stem && stem->visible()) {
+                // Use the drawn stem line rather than bbox, which includes beamCorrection phantom extent
+                const LineF stemLine = stem->ldata()->line;
+                const double halfW = stem->lineWidthMag() * 0.5;
+                if (!muse::RealIsEqual(stemLine.p1().y(), stemLine.p2().y()) && halfW > 0.0) {
+                    const double stemX = stem->pageX();
+                    const double stemY = baseY + stem->y();
+                    addObstacle(vStaffIdx, Obstacle {
+                        chord,
+                        stemX + std::min(stemLine.p1().x(), stemLine.p2().x()) - halfW,
+                        stemX + std::max(stemLine.p1().x(), stemLine.p2().x()) + halfW,
+                        stemY + std::min(stemLine.p1().y(), stemLine.p2().y()),
+                        stemY + std::max(stemLine.p1().y(), stemLine.p2().y()),
+                        chord->mag()
+                    });
+                }
+            }
         }
     };
 
@@ -1544,6 +1652,17 @@ void ChordLayout::cutTouchingLedgerLines(const std::vector<Chord*>& chords, cons
         for (const Chord* grace : chord->graceNotes()) {
             collect(grace);
         }
+    }
+
+    if (!avoidAny) {
+        return;
+    }
+
+    for (auto& entry : obstaclesByStaff) {
+        std::vector<Obstacle>& items = entry.second.items;
+        std::sort(items.begin(), items.end(), [](const Obstacle& a, const Obstacle& b) {
+            return a.left < b.left;
+        });
     }
 
     // Shortened lines may come closer than spacing would leave them: half of that padding,
@@ -1565,6 +1684,7 @@ void ChordLayout::cutTouchingLedgerLines(const std::vector<Chord*>& chords, cons
     };
 
     for (auto& row : rows) {
+        const staff_idx_t rowStaffIdx = row.first.first;
         std::vector<Candidate>& candidates = row.second;
         std::sort(candidates.begin(), candidates.end(), [](const Candidate& a, const Candidate& b) {
             return a.left < b.left;
@@ -1574,28 +1694,71 @@ void ChordLayout::cutTouchingLedgerLines(const std::vector<Chord*>& chords, cons
         std::vector<double> cutLeft(n, 0.0);
         std::vector<double> cutRight(n, 0.0);
 
-        for (size_t i = 0; i + 1 < n; ++i) {
-            const Candidate& a = candidates[i];
-            const double aHeadsRight = a.right - a.extension;
+        if (avoidLedgerLines) {
+            for (size_t i = 0; i + 1 < n; ++i) {
+                const Candidate& a = candidates[i];
+                const double aHeadsRight = a.right - a.extension;
 
-            for (size_t j = i + 1; j < n; ++j) {
-                const Candidate& b = candidates[j];
-                const double bHeadsLeft = b.left + b.extension;
-                if (bHeadsLeft < aHeadsRight) {
-                    // noteheads at the same place (another voice): the two lines are one line to the eye
-                    continue;
-                }
+                for (size_t j = i + 1; j < n; ++j) {
+                    const Candidate& b = candidates[j];
+                    const double bHeadsLeft = b.left + b.extension;
+                    if (bHeadsLeft < aHeadsRight) {
+                        // noteheads at the same place (another voice): the two lines are one line to the eye
+                        continue;
+                    }
 
-                const double minGap = shortenedLinesGap * (a.mag + b.mag) * 0.5;
-                if (b.left - a.right < minGap) {
-                    // the room left between the noteheads, less the gap, is shared in proportion to the extensions
-                    const double extensions = a.extension + b.extension;
-                    const double room = std::max(bHeadsLeft - aHeadsRight - minGap, 0.0);
-                    const double kept = extensions > 0.0 ? std::min(room / extensions, 1.0) : 1.0;
-                    cutRight[i] = std::max(cutRight[i], a.extension * (1.0 - keptShare(a, kept)));
-                    cutLeft[j] = std::max(cutLeft[j], b.extension * (1.0 - keptShare(b, kept)));
+                    const double minGap = shortenedLinesGap * (a.mag + b.mag) * 0.5;
+                    if (b.left - a.right < minGap) {
+                        // the room left between the noteheads, less the gap, is shared in proportion to the extensions
+                        const double extensions = a.extension + b.extension;
+                        const double room = std::max(bHeadsLeft - aHeadsRight - minGap, 0.0);
+                        const double kept = extensions > 0.0 ? std::min(room / extensions, 1.0) : 1.0;
+                        cutRight[i] = std::max(cutRight[i], a.extension * (1.0 - keptShare(a, kept)));
+                        cutLeft[j] = std::max(cutLeft[j], b.extension * (1.0 - keptShare(b, kept)));
+                    }
+                    break;
                 }
-                break;
+            }
+        }
+
+        if (avoidNoteheads || avoidStems) {
+            const auto obsIt = obstaclesByStaff.find(rowStaffIdx);
+            if (obsIt != obstaclesByStaff.end() && !obsIt->second.items.empty()) {
+                const StaffObstacles& staffObs = obsIt->second;
+
+                for (size_t i = 0; i < n; ++i) {
+                    const Candidate& c = candidates[i];
+                    const double cHeadsLeft = c.left + c.extension;
+                    const double cHeadsRight = c.right - c.extension;
+                    const double cHeadsCenter = 0.5 * (cHeadsLeft + cHeadsRight);
+                    const double maxGap = shortenedLinesGap * (c.mag + staffObs.maxMag) * 0.5;
+                    const double minLeft = c.left - maxGap - staffObs.maxWidth;
+                    const double maxLeft = c.right + maxGap;
+
+                    auto it = std::lower_bound(staffObs.items.begin(), staffObs.items.end(), minLeft,
+                                               [](const Obstacle& obs, double x) { return obs.left < x; });
+                    for (; it != staffObs.items.end() && it->left < maxLeft; ++it) {
+                        const Obstacle& obs = *it;
+                        if (obs.chord == c.chord || obs.bottom <= c.top || obs.top >= c.bottom) {
+                            continue;
+                        }
+
+                        const double minGap = shortenedLinesGap * (c.mag + obs.mag) * 0.5;
+                        if (obs.left >= cHeadsRight || (obs.left > cHeadsCenter && obs.right > cHeadsRight)) {
+                            if (obs.left - c.right < minGap) {
+                                const double room = std::max(obs.left - cHeadsRight - minGap, 0.0);
+                                const double kept = c.extension > 0.0 ? std::min(room / c.extension, 1.0) : 1.0;
+                                cutRight[i] = std::max(cutRight[i], c.extension * (1.0 - keptShare(c, kept)));
+                            }
+                        } else if (obs.right <= cHeadsLeft || (obs.right < cHeadsCenter && obs.left < cHeadsLeft)) {
+                            if (c.left - obs.right < minGap) {
+                                const double room = std::max(cHeadsLeft - obs.right - minGap, 0.0);
+                                const double kept = c.extension > 0.0 ? std::min(room / c.extension, 1.0) : 1.0;
+                                cutLeft[i] = std::max(cutLeft[i], c.extension * (1.0 - keptShare(c, kept)));
+                            }
+                        }
+                    }
+                }
             }
         }
 
