@@ -21,7 +21,12 @@
  */
 #include <gtest/gtest.h>
 
+#include <algorithm>
+#include <cmath>
+#include <limits>
+
 #include <QPainterPath>
+#include <QPolygonF>
 
 #include "fontdesign/internal/project/curvefitter.h"
 #include "fontdesign/internal/project/glyphoutline.h"
@@ -42,33 +47,45 @@ int countType(const GlyphOutline::Contour& c, GlyphOutline::PointType type)
     return count;
 }
 
-//! 拟合结果对参考路径的最大采样偏差（字体单位）
+double pointToSegmentDistance(const QPointF& p, const QPointF& a, const QPointF& b)
+{
+    const double dx = b.x() - a.x();
+    const double dy = b.y() - a.y();
+    const double lenSq = dx * dx + dy * dy;
+    if (lenSq <= 0.0) {
+        return std::hypot(p.x() - a.x(), p.y() - a.y());
+    }
+
+    const double t = std::clamp(((p.x() - a.x()) * dx + (p.y() - a.y()) * dy) / lenSq, 0.0, 1.0);
+    const double projX = a.x() + t * dx;
+    const double projY = a.y() + t * dy;
+    return std::hypot(p.x() - projX, p.y() - projY);
+}
+
+//! 拟合结果对参考路径边界的最大采样偏差（字体单位）
 double maxDeviation(const GlyphOutline::Contour& fitted, const QPainterPath& reference)
 {
+    const QList<QPolygonF> polys = reference.toSubpathPolygons();
+    const std::vector<PointF> samples = outlinegeom::sampleContour(fitted);
+    if (polys.isEmpty() || samples.empty()) {
+        return std::numeric_limits<double>::infinity();
+    }
+
     double maxDist = 0.0;
-    for (const PointF& sample : outlinegeom::sampleContour(fitted)) {
-        //! 用点到路径的粗略距离：多方向探测最近边界
+    for (const PointF& sample : samples) {
         const QPointF p(sample.x(), sample.y());
-        double best = 1e9;
-        for (double probe = 0.0; probe <= 8.0; probe += 0.5) {
-            if (reference.contains(QRectF(p.x() - probe, p.y() - probe, 2 * probe, 2 * probe).center())
-                != reference.contains(p)) {
-                break;
+        double best = std::numeric_limits<double>::infinity();
+        for (const QPolygonF& poly : polys) {
+            if (poly.size() < 2) {
+                continue;
             }
-            // 找到边界的保守下界：以 probe 为半径的方形完全同侧则距离 > probe
-            const bool allSame = reference.contains(QPointF(p.x() + probe, p.y()))
-                                 == reference.contains(p)
-                                 && reference.contains(QPointF(p.x() - probe, p.y())) == reference.contains(p)
-                                 && reference.contains(QPointF(p.x(), p.y() + probe)) == reference.contains(p)
-                                 && reference.contains(QPointF(p.x(), p.y() - probe)) == reference.contains(p);
-            if (!allSame) {
-                best = probe;
-                break;
+            for (int i = 0; i < poly.size(); ++i) {
+                const QPointF& a = poly.at(i);
+                const QPointF& b = poly.at((i + 1) % poly.size());
+                best = std::min(best, pointToSegmentDistance(p, a, b));
             }
         }
-        if (best < 1e9) {
-            maxDist = std::max(maxDist, best);
-        }
+        maxDist = std::max(maxDist, best);
     }
     return maxDist;
 }
@@ -128,4 +145,20 @@ TEST(FontDesign_CurveFitterTests, RectangleUnionStaysPolygonal)
     EXPECT_EQ(countType(fitted.contours()[0], GlyphOutline::PointType::Control), 0)
         << "straight edges should stay straight";
     EXPECT_EQ(countType(fitted.contours()[0], GlyphOutline::PointType::OnCurve), 8);
+}
+
+TEST(FontDesign_CurveFitterTests, MaxDeviationDetectsShiftedContour)
+{
+    GlyphOutline::Contour rect = GlyphOutline::rectContour(RectF(0, 0, 300, 200));
+    QPainterPath ref;
+    ref.setFillRule(Qt::WindingFill);
+    outlinegeom::appendContourToQPath(ref, rect);
+
+    EXPECT_LE(maxDeviation(rect, ref), 1e-6);
+
+    GlyphOutline::Contour shifted = rect;
+    for (GlyphOutline::Point& pt : shifted.points) {
+        pt.pos = PointF(pt.pos.x() + 20.0, pt.pos.y());
+    }
+    EXPECT_GT(maxDeviation(shifted, ref), 15.0);
 }
