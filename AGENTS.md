@@ -23,8 +23,11 @@ behavior; never revert unrelated working-tree changes.
 ## Build, run, test
 
 Unity builds are **ON by default** (`MUSE_COMPILE_USE_UNITY`), so a one-line change recompiles a whole unity
-chunk. Build trees: `build.debug` (compiled), `build.install` (installed bundle). If `build.debug/` does not
-exist, run `./ninja_build.sh -t installdebug` first (a full build — long).
+chunk (except `engraving`, which sets `MODULE_USE_UNITY OFF` for fast single-file iteration). Debug builds
+default to `MUSESCORE_DEBUG_INFO=line-tables` (`-gline-tables-only` / `-g1`, preserving stack traces and line
+numbers while cutting `build.debug/` size by ~75%); pass `MUSESCORE_DEBUG_INFO=full` when full `lldb` local
+variable inspection is needed. Build trees: `build.debug` (compiled), `build.install` (installed bundle). If
+`build.debug/` does not exist, run `./ninja_build.sh -t installdebug` first (a full build — long).
 
 ```bash
 ./ninja_build.sh -t debug          # configure + build Debug into build.debug/
@@ -51,13 +54,14 @@ of the real user is touched (Atelier skin, zh_CN, dark by default; `UITEST_SKIN`
 `tmp/uitest/<script>/` (`app.log` has the QML errors). Give it a score in the current format: an older file stops
 at the migration dialog. Shadows and other shader effects are not drawn (software renderer).
 
-Unit tests (GoogleTest) are off in `ninja_build.sh` by default. The script's env var
-`MUSESCORE_BUILD_UNIT_TESTS` maps to the CMake option `MUSE_ENABLE_UNIT_TESTS`:
+Unit tests (GoogleTest / Qt Test) are registered in `build.debug` by default (`MUSESCORE_BUILD_UNIT_TESTS=ON`)
+but excluded from `ALL` (`MUSESCORE_UNIT_TESTS_EXCLUDE_FROM_ALL=ON`), so `ninja -C build.debug` and
+`ninja -C build.debug install` only build `mscore` + `translations`. Build suites on demand:
 
 ```bash
-MUSESCORE_BUILD_UNIT_TESTS=ON ./ninja_build.sh -t debug
-ctest --test-dir build.debug                                            # all suites
-build.debug/.../engraving_tests --gtest_filter='Engraving_BeamTests.*'  # one suite/case
+ninja -C build.debug engraving_tests                                    # build one suite on demand
+build.debug/.../engraving_tests --gtest_filter='Engraving_BeamTests.*'  # run one suite/case
+ninja -C build.debug unit_tests && ctest --test-dir build.debug         # build + run all suites
 ```
 
 - Each module's tests build into a `<module>_tests` target (e.g. `engraving_tests`), live in

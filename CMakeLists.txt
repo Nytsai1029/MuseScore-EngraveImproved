@@ -196,6 +196,7 @@ endif(MUE_DOWNLOAD_SOUNDFONT)
 ###########################################
 if (MUSE_ENABLE_UNIT_TESTS)
     enable_testing()
+    add_custom_target(unit_tests)
     message(STATUS "Enabled testing")
 endif()
 
