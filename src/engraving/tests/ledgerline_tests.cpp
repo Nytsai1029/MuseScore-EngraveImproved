@@ -24,7 +24,6 @@
 
 #include <algorithm>
 #include <filesystem>
-#include <fstream>
 #include <limits>
 #include <map>
 #include <set>
@@ -796,54 +795,6 @@ TEST_F(Engraving_LedgerLineTests, legacyOffsetsLandOnTheirStaffLine)
     delete score;
 }
 
-static MasterScore* readInlineScore(const char* fileName, const std::string& measuresXml)
-{
-    const std::string xml
-        = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
-          "<museScore version=\"4.60\">\n"
-          "  <Score>\n"
-          "    <Division>480</Division>\n"
-          "    <Style><Spatium>1.75</Spatium></Style>\n"
-          "    <Part>\n"
-          "      <Staff id=\"1\"><StaffType group=\"pitched\"><name>stdNormal</name></StaffType></Staff>\n"
-          "      <trackName>Piano</trackName>\n"
-          "      <Instrument><trackName>Piano</trackName><Channel><program value=\"0\"/></Channel></Instrument>\n"
-          "    </Part>\n"
-          "    <Staff id=\"1\">\n"
-          + measuresXml
-          + "    </Staff>\n"
-            "  </Score>\n"
-            "</museScore>\n";
-
-    const std::filesystem::path path = std::filesystem::temp_directory_path() / fileName;
-    {
-        std::ofstream out(path, std::ios::binary | std::ios::trunc);
-        out << xml;
-    }
-    MasterScore* score = ScoreRW::readScore(String::fromStdString(path.string()), true);
-    std::error_code ec;
-    std::filesystem::remove(path, ec);
-    return score;
-}
-
-static std::string chordXml(const char* dur, const std::vector<std::pair<int, int> >& pitchTpc,
-                            const char* stemDir = nullptr)
-{
-    std::string out = "<Chord><durationType>";
-    out += dur;
-    out += "</durationType>";
-    if (stemDir) {
-        out += "<StemDirection>";
-        out += stemDir;
-        out += "</StemDirection>";
-    }
-    for (const auto& [pitch, tpc] : pitchTpc) {
-        out += "<Note><pitch>" + std::to_string(pitch) + "</pitch><tpc>" + std::to_string(tpc) + "</tpc></Note>";
-    }
-    out += "</Chord>";
-    return out;
-}
-
 static std::vector<Chord*> measureVoiceChords(Measure* measure, track_idx_t track = 0)
 {
     std::vector<Chord*> result;
@@ -902,42 +853,10 @@ TEST_F(Engraving_LedgerLineTests, autoCutAvoidsNeighbouringNoteheads)
 {
     // Treble clef: F5(77)=line 0, G5(79)=line -1, A5(81)=line -2; D4(62)=line 9, C4(60)=line 10
     // M1: beat 1 has two-voice offset (V1 A5 left, V2 G5 right); beat 2 has shared-column unison (V1 A5, V2 A5)
-    std::string m1 = "<Measure><voice><TimeSig><sigN>4</sigN><sigD>4</sigD></TimeSig>"
-                     + chordXml("quarter", { { 81, 17 } })
-                     + chordXml("quarter", { { 81, 17 } })
-                     + "<Rest><durationType>half</durationType></Rest></voice>"
-                       "<voice>"
-                     + chordXml("quarter", { { 79, 15 } })
-                     + chordXml("quarter", { { 81, 17 } })
-                     + "<Rest><durationType>half</durationType></Rest></voice></Measure>";
-
     // M2: tight 32nd notes alternating space note and ledger-line note above (G5/A5) and below (D4/C4) the staff
-    std::string m2 = "<Measure><voice>";
-    for (int i = 0; i < 8; ++i) {
-        m2 += chordXml("32nd", { { 79, 15 } }, "down");
-        m2 += chordXml("32nd", { { 81, 17 } }, "down");
-    }
-    for (int i = 0; i < 8; ++i) {
-        m2 += chordXml("32nd", { { 62, 16 } }, "up");
-        m2 += chordXml("32nd", { { 60, 14 } }, "up");
-    }
-    m2 += "</voice></Measure>";
-
     // M3: tight 32nd notes with F5 (line 0, no vertical overlap with line -2) and A5 (line -2)
-    std::string m3 = "<Measure><voice>";
-    for (int i = 0; i < 16; ++i) {
-        m3 += chordXml("32nd", { { 77, 13 } }, "down");
-        m3 += chordXml("32nd", { { 81, 17 } }, "down");
-    }
-    m3 += "</voice></Measure>";
-
     // M4: same-chord seconds <G5 A5> with stem down and stem up (own notehead must not trigger cutting)
-    std::string m4 = "<Measure><voice>"
-                     + chordXml("quarter", { { 79, 15 }, { 81, 17 } }, "down")
-                     + chordXml("quarter", { { 79, 15 }, { 81, 17 } }, "up")
-                     + "<Rest><durationType>half</durationType></Rest></voice></Measure>";
-
-    MasterScore* score = readInlineScore("musescore-ledgerAutoCut-noteheads.mscx", m1 + m2 + m3 + m4);
+    MasterScore* score = ScoreRW::readScore(LEDGERLINE_DATA_DIR + u"autoCutAvoidsNoteheads.mscx");
     ASSERT_TRUE(score);
     // Narrow printable width so 32nd-note measures are tightly spaced enough for ledger lines to reach adjacent noteheads
     score->style().set(Sid::pagePrintableWidth, 4.2);
@@ -1092,32 +1011,10 @@ TEST_F(Engraving_LedgerLineTests, autoCutAvoidsNeighbouringStems)
 {
     // Treble clef: F5(77)=line 0, C6(84)=line -4 (ledger lines -2 and -4); B4(71)=line 4, C4(60)=line 10
     // M1: above staff — F5 (line 0, stem up crosses lines -2 and -4) beamed with C6 (line -4, stem up)
-    std::string m1 = "<Measure><voice><TimeSig><sigN>4</sigN><sigD>4</sigD></TimeSig>";
-    for (int i = 0; i < 16; ++i) {
-        m1 += chordXml("32nd", { { 77, 13 } }, "up");
-        m1 += chordXml("32nd", { { 84, 14 } }, "up");
-    }
-    m1 += "</voice></Measure>";
-
     // M2: below staff — B4 (line 4, stem down crosses line 10) beamed with C4 (line 10, stem down)
-    std::string m2 = "<Measure><voice>";
-    for (int i = 0; i < 16; ++i) {
-        m2 += chordXml("32nd", { { 71, 19 } }, "down");
-        m2 += chordXml("32nd", { { 60, 14 } }, "down");
-    }
-    m2 += "</voice></Measure>";
-
     // M3: negative cases — F5 with stem DOWN (stem starts at line 0 and goes down, never reaching -2/-4)
     // next to C6, plus single chord <F5 C6> with its own stem UP
-    std::string m3 = "<Measure><voice>";
-    for (int i = 0; i < 8; ++i) {
-        m3 += chordXml("32nd", { { 77, 13 } }, "down");
-        m3 += chordXml("32nd", { { 84, 14 } }, "down");
-    }
-    m3 += chordXml("quarter", { { 77, 13 }, { 84, 14 } }, "up");
-    m3 += "<Rest><durationType>quarter</durationType></Rest></voice></Measure>";
-
-    MasterScore* score = readInlineScore("musescore-ledgerAutoCut-stems.mscx", m1 + m2 + m3);
+    MasterScore* score = ScoreRW::readScore(LEDGERLINE_DATA_DIR + u"autoCutAvoidsStems.mscx");
     ASSERT_TRUE(score);
     // Narrow printable width so 32nd-note measures are tightly spaced enough for ledger lines to reach adjacent stems
     score->style().set(Sid::pagePrintableWidth, 4.2);
