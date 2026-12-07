@@ -23,21 +23,27 @@ import QtQuick 2.15
 
 import Muse.Ui 1.0
 import Muse.UiComponents 1.0
+import MuseScore.AppShell 1.0
 import MuseScore.NotationScene 1.0
 import MuseScore.Atelier 1.0
 
-//! NOTE: the tool strip of the Input mode. It has the buttons of the note input toolbar (the same ones, as the user
-//! has customized them), in groups, with the key of each button written below it.
-//! The note input methods are one button which shows the method in use
-Rectangle {
+//! NOTE: floating contextual Liquid Glass island for the Input mode.
+//! Outer non-scrolling AtGlassSurface preserves crisp specular rims while the inner Flickable
+//! scrolls gracefully on narrow windows without overflowing.
+Item {
     id: root
 
-    property NavigationSection navigationSection: null
+    property var glassBackdrop: null
+    property real maxWidth: 960
 
+    property NavigationSection navigationSection: null
     property bool keyHintsVisible: true
 
-    implicitHeight: strip.height + 9
-    color: AtStyle.island
+    implicitWidth: Math.min(root.maxWidth, contentRow.implicitWidth + 16)
+    implicitHeight: contentRow.implicitHeight + 10
+
+    width: implicitWidth
+    height: implicitHeight
 
     property NavigationPanel navigationPanel: NavigationPanel {
         name: "NoteInputBar"
@@ -51,8 +57,13 @@ Rectangle {
         id: noteInputModel
     }
 
+    AtelierContextModel {
+        id: contextModel
+    }
+
     Component.onCompleted: {
         noteInputModel.load()
+        contextModel.load()
     }
 
     QtObject {
@@ -66,320 +77,513 @@ Rectangle {
         }
     }
 
-    Row {
-        id: strip
+    AtGlassSurface {
+        id: glassShell
 
-        anchors.horizontalCenter: parent.horizontalCenter
-        y: 5
+        anchors.fill: parent
 
-        spacing: 1
+        tier: "strip"
+        radius: AtStyle.stripRadius
+        backdrop: root.glassBackdrop
 
-        enabled: noteInputModel.isInputAllowed
+        //! NOTE: absorbs clicks/wheels over padding and offers the toolbar customize menu on right-click
+        MouseArea {
+            anchors.fill: parent
+            acceptedButtons: Qt.AllButtons
 
-        // ----- the note input method -----
-
-        Item {
-            id: methodButton
-
-            readonly property var methodItems: {
-                var result = []
-                for (var i = 0; i < methodsRepeater.count; ++i) {
-                    var obj = methodsRepeater.itemAt(i)
-                    if (Boolean(obj) && prv.isMethod(obj.item)) {
-                        result.push(obj.item)
-                    }
-                }
-                return result
-            }
-
-            readonly property var checkedItem: {
-                for (var i = 0; i < methodItems.length; ++i) {
-                    if (methodItems[i].checked) {
-                        return methodItems[i]
-                    }
-                }
-                return null
-            }
-
-            readonly property var currentItem: {
-                if (Boolean(checkedItem)) {
-                    return checkedItem
-                }
-
-                for (var i = 0; i < methodItems.length; ++i) {
-                    if (methodItems[i].id === prv.lastMethodId) {
-                        return methodItems[i]
-                    }
-                }
-
-                return methodItems.length > 0 ? methodItems[0] : null
-            }
-
-            onCheckedItemChanged: {
-                if (Boolean(checkedItem)) {
-                    prv.lastMethodId = checkedItem.id
+            onClicked: function(mouse) {
+                if (mouse.button === Qt.RightButton) {
+                    stripMenu.show(Qt.point(mouse.x, mouse.y))
                 }
             }
 
-            visible: methodItems.length > 0
-
-            width: visible ? pill.width + 17 : 0
-            height: 32 + (root.keyHintsVisible ? 12 : 0)
-
-            //! NOTE: only to read the items of the model
-            Repeater {
-                id: methodsRepeater
-
-                model: noteInputModel
-
-                delegate: Item {
-                    readonly property var item: model.itemRole
-                    readonly property string section: model.section
-                    visible: false
+            onWheel: function(wheel) {
+                if (flickable.contentWidth > flickable.width) {
+                    var delta = Math.abs(wheel.angleDelta.x) > Math.abs(wheel.angleDelta.y)
+                                ? wheel.angleDelta.x
+                                : wheel.angleDelta.y
+                    var maxScroll = Math.max(0, flickable.contentWidth - flickable.width)
+                    flickable.contentX = Math.max(0, Math.min(maxScroll, flickable.contentX - delta * 0.5))
                 }
+                wheel.accepted = true
             }
 
-            Rectangle {
-                id: pill
+            ContextMenuLoader {
+                id: stripMenu
 
-                readonly property bool isOn: Boolean(methodButton.checkedItem)
-                readonly property color contentColor: isOn ? "#FFFFFF" : AtStyle.text
+                items: [
+                    { id: "customize", title: qsTrc("notation", "Customize toolbar") }
+                ]
 
-                width: pillRow.width + 19
-                height: 32
-
-                radius: 8
-                color: isOn ? AtStyle.accent
-                            : (pillMouseArea.pressed ? AtStyle.pressed
-                                                     : (pillMouseArea.containsMouse ? AtStyle.hover : AtStyle.button))
-
-                NavigationControl {
-                    id: pillNavCtrl
-
-                    name: "NoteInputMethod"
-                    panel: root.navigationPanel
-                    order: 0
-                    enabled: strip.enabled && root.visible
-
-                    accessible.role: MUAccessible.Button
-                    accessible.name: Boolean(methodButton.currentItem) ? methodButton.currentItem.title : ""
-
-                    onTriggered: {
-                        pill.toggle()
+                onHandleMenuItem: function(itemId) {
+                    if (itemId === "customize") {
+                        customizePopup.toggleOpened()
                     }
                 }
+            }
+        }
 
-                NavigationFocusBorder {
-                    navigationCtrl: pillNavCtrl
-                }
+        readonly property bool isOverflowing: contentRow.implicitWidth + 16 > width + 1
 
-                function toggle() {
-                    if (Boolean(methodButton.currentItem)) {
-                        Qt.callLater(noteInputModel.handleMenuItem, methodButton.currentItem.id)
+        Flickable {
+            id: flickable
+
+            anchors.fill: parent
+            anchors.leftMargin: glassShell.isOverflowing ? 28 : 8
+            anchors.rightMargin: glassShell.isOverflowing ? 28 : 8
+            anchors.topMargin: 5
+            anchors.bottomMargin: 5
+
+            contentWidth: contentRow.implicitWidth
+            contentHeight: contentRow.implicitHeight
+            interactive: glassShell.isOverflowing
+            flickableDirection: Flickable.HorizontalFlick
+            boundsBehavior: Flickable.StopAtBounds
+            clip: true
+
+            Row {
+                id: contentRow
+
+                spacing: 2
+                enabled: noteInputModel.isInputAllowed
+
+                // ----- the note input method (Accent Liquid Glass toggle capsule) -----
+
+                Item {
+                    id: methodButton
+
+                    readonly property var methodItems: {
+                        var result = []
+                        for (var i = 0; i < methodsRepeater.count; ++i) {
+                            var obj = methodsRepeater.itemAt(i)
+                            if (Boolean(obj) && prv.isMethod(obj.item)) {
+                                result.push(obj.item)
+                            }
+                        }
+                        return result
                     }
-                }
 
-                //! NOTE: not in the handler of the click itself, otherwise the same click closes the menu
-                function openMethodsMenu() {
-                    Qt.callLater(methodsMenu.toggleOpened, methodButton.methodItems)
-                }
+                    readonly property var checkedItem: {
+                        for (var i = 0; i < methodItems.length; ++i) {
+                            if (methodItems[i].checked) {
+                                return methodItems[i]
+                            }
+                        }
+                        return null
+                    }
 
-                Row {
-                    id: pillRow
+                    readonly property var currentItem: {
+                        if (Boolean(checkedItem)) {
+                            return checkedItem
+                        }
 
-                    x: 10
-                    anchors.verticalCenter: parent.verticalCenter
-                    spacing: 6
+                        for (var i = 0; i < methodItems.length; ++i) {
+                            if (methodItems[i].id === prv.lastMethodId) {
+                                return methodItems[i]
+                            }
+                        }
 
-                    AtIcon {
-                        anchors.verticalCenter: parent.verticalCenter
-                        name: "pencil"
-                        color: pill.contentColor
+                        return methodItems.length > 0 ? methodItems[0] : null
+                    }
+
+                    onCheckedItemChanged: {
+                        if (Boolean(checkedItem)) {
+                            prv.lastMethodId = checkedItem.id
+                        }
+                    }
+
+                    visible: methodItems.length > 0
+
+                    width: visible ? pill.width + methodDivider.implicitWidth + 2 : 0
+                    height: 32 + (root.keyHintsVisible ? 13 : 0)
+
+                    //! NOTE: only to read the items of the model
+                    Repeater {
+                        id: methodsRepeater
+
+                        model: noteInputModel
+
+                        delegate: Item {
+                            readonly property var item: model.itemRole
+                            readonly property string section: model.section
+                            visible: false
+                        }
+                    }
+
+                    Rectangle {
+                        id: pill
+
+                        readonly property bool isOn: Boolean(methodButton.checkedItem)
+                        readonly property color contentColor: isOn ? "#FFFFFF" : AtStyle.text
+
+                        width: pillRow.implicitWidth + 22
+                        height: 32
+
+                        radius: height / 2
+                        color: isOn ? AtStyle.accent
+                                    : (pillMouseArea.pressed ? AtStyle.controlPressed
+                                                             : (pillMouseArea.containsMouse ? AtStyle.controlHover : AtStyle.controlNormal))
+
+                        border.width: isOn || AtStyle.highContrastEffective ? 1 : 0
+                        border.color: isOn
+                                      ? (AtStyle.highContrastEffective ? AtStyle.accent : Qt.rgba(1, 1, 1, AtStyle.dark ? 0.24 : 0.30))
+                                      : AtStyle.outerHairline
+
+                        scale: pillMouseArea.pressed && contentRow.enabled && !AtStyle.reduceMotion ? 0.965 : 1.0
+
+                        Behavior on scale {
+                            enabled: !AtStyle.reduceMotion
+                            NumberAnimation {
+                                duration: AtStyle.motionFast
+                                easing.type: Easing.OutCubic
+                            }
+                        }
+
+                        Behavior on color {
+                            enabled: !AtStyle.reduceMotion
+                            ColorAnimation {
+                                duration: AtStyle.motionFast
+                                easing.type: Easing.OutCubic
+                            }
+                        }
+
+                        Rectangle {
+                            anchors.fill: parent
+                            radius: parent.radius
+                            opacity: pill.isOn ? 1.0 : 0.0
+                            visible: opacity > 0.001
+
+                            Behavior on opacity {
+                                enabled: !AtStyle.reduceMotion
+                                NumberAnimation {
+                                    duration: AtStyle.motionFast
+                                    easing.type: Easing.OutCubic
+                                }
+                            }
+
+                            gradient: Gradient {
+                                GradientStop { position: 0.0; color: AtStyle.accentGlassTop }
+                                GradientStop { position: 1.0; color: AtStyle.accentGlassBottom }
+                            }
+                        }
+
+                        Rectangle {
+                            anchors.top: parent.top
+                            anchors.topMargin: 1
+                            anchors.left: parent.left
+                            anchors.right: parent.right
+                            anchors.leftMargin: 8
+                            anchors.rightMargin: 8
+
+                            height: 1
+                            visible: !AtStyle.highContrastEffective
+                            color: AtStyle.specularTop
+                            opacity: pill.isOn
+                                     ? (pillMouseArea.containsMouse ? 0.72 : 0.48)
+                                     : (pillMouseArea.containsMouse && !pillMouseArea.pressed
+                                        ? (AtStyle.dark ? 0.48 : 0.70)
+                                        : 0.0)
+
+                            Behavior on opacity {
+                                enabled: !AtStyle.reduceMotion
+                                NumberAnimation { duration: AtStyle.motionFast }
+                            }
+                        }
+
+                        NavigationControl {
+                            id: pillNavCtrl
+
+                            name: "NoteInputMethod"
+                            panel: root.navigationPanel
+                            order: 0
+                            enabled: contentRow.enabled && root.visible
+
+                            accessible.role: MUAccessible.Button
+                            accessible.name: Boolean(methodButton.currentItem) ? methodButton.currentItem.title : ""
+
+                            onTriggered: {
+                                pill.toggle()
+                            }
+                        }
+
+                        NavigationFocusBorder {
+                            navigationCtrl: pillNavCtrl
+                            border.color: AtStyle.focusRing
+                            border.width: AtStyle.highContrastEffective ? 2.5 : 2
+                        }
+
+                        function toggle() {
+                            if (Boolean(methodButton.currentItem)) {
+                                Qt.callLater(noteInputModel.handleMenuItem, methodButton.currentItem.id)
+                            }
+                        }
+
+                        //! NOTE: not in the handler of the click itself, otherwise the same click closes the menu
+                        function openMethodsMenu() {
+                            Qt.callLater(methodsMenu.toggleOpened, methodButton.methodItems)
+                        }
+
+                        Row {
+                            id: pillRow
+
+                            anchors.centerIn: parent
+                            spacing: 6
+
+                            AtIcon {
+                                anchors.verticalCenter: parent.verticalCenter
+                                width: 15
+                                height: 15
+                                name: "pencil"
+                                color: pill.contentColor
+                            }
+
+                            StyledTextLabel {
+                                anchors.verticalCenter: parent.verticalCenter
+                                text: Boolean(methodButton.currentItem) ? methodButton.currentItem.title : ""
+                                font: AtStyle.font(12.5, Font.DemiBold)
+                                color: pill.contentColor
+                            }
+
+                            AtIcon {
+                                anchors.verticalCenter: parent.verticalCenter
+                                width: 12
+                                height: 12
+                                name: "chevron-down"
+                                color: pill.contentColor
+                                visible: methodButton.methodItems.length > 1
+                            }
+                        }
+
+                        MouseArea {
+                            id: pillMouseArea
+
+                            anchors.fill: parent
+                            hoverEnabled: true
+
+                            onClicked: function(mouse) {
+                                pillNavCtrl.requestActiveByInteraction()
+
+                                //! NOTE: the arrow at the end opens the list of the methods
+                                if (methodButton.methodItems.length > 1 && mouse.x > pill.width - 28) {
+                                    pill.openMethodsMenu()
+                                    return
+                                }
+
+                                pill.toggle()
+                            }
+
+                            onPressAndHold: {
+                                if (methodButton.methodItems.length > 1) {
+                                    pill.openMethodsMenu()
+                                }
+                            }
+
+                            onPressed: {
+                                ui.tooltip.hide(pill, true)
+                            }
+
+                            onContainsMouseChanged: {
+                                if (!Boolean(methodButton.currentItem)) {
+                                    return
+                                }
+
+                                if (containsMouse) {
+                                    ui.tooltip.show(pill, methodButton.currentItem.title, methodButton.currentItem.description,
+                                                    methodButton.currentItem.shortcuts)
+                                } else {
+                                    ui.tooltip.hide(pill)
+                                }
+                            }
+                        }
+
+                        StyledMenuLoader {
+                            id: methodsMenu
+
+                            onHandleMenuItem: function(itemId) {
+                                prv.lastMethodId = itemId
+                                noteInputModel.handleMenuItem(itemId)
+                            }
+                        }
                     }
 
                     StyledTextLabel {
-                        anchors.verticalCenter: parent.verticalCenter
-                        text: Boolean(methodButton.currentItem) ? methodButton.currentItem.title : ""
-                        font: AtStyle.font(12.5, Font.DemiBold)
-                        color: pill.contentColor
-                    }
-
-                    AtIcon {
-                        anchors.verticalCenter: parent.verticalCenter
-                        width: 12
+                        x: 0
+                        y: 33
+                        width: pill.width
                         height: 12
-                        name: "chevron-down"
-                        color: pill.contentColor
-                        visible: methodButton.methodItems.length > 1
+
+                        visible: root.keyHintsVisible
+                        horizontalAlignment: Text.AlignHCenter
+                        verticalAlignment: Text.AlignVCenter
+                        text: Boolean(methodButton.currentItem) ? AtStyle.keyHint(methodButton.currentItem.shortcuts) : ""
+                        font: AtStyle.font(9.5, Font.Medium)
+                        color: AtStyle.text3
+                    }
+
+                    AtDivider {
+                        id: methodDivider
+
+                        x: pill.width + 2
+                        y: 5
+                        lineHeight: 22
+                        sideMargin: 6
                     }
                 }
 
-                MouseArea {
-                    id: pillMouseArea
+                // ----- the tools, in the groups of the toolbar -----
 
-                    anchors.fill: parent
-                    hoverEnabled: true
+                Repeater {
+                    model: noteInputModel
 
-                    onClicked: function(mouse) {
-                        pillNavCtrl.requestActiveByInteraction()
+                    delegate: Row {
+                        id: cell
 
-                        //! NOTE: the arrow at the end opens the list of the methods
-                        if (methodButton.methodItems.length > 1 && mouse.x > pill.width - 26) {
-                            pill.openMethodsMenu()
-                            return
+                        readonly property var item: model.itemRole
+                        readonly property bool isMethod: prv.isMethod(item)
+                        readonly property bool startsGroup: model.index > 0 && !isMethod && model.section !== cell.previousSection
+                        readonly property string previousSection: {
+                            //! NOTE: the methods are not shown here, so the group after them does not start with a divider
+                            for (var i = model.index - 1; i >= 0; --i) {
+                                var prev = methodsRepeater.itemAt(i)
+                                if (Boolean(prev) && !prv.isMethod(prev.item)) {
+                                    return prev.section
+                                }
+                            }
+                            return model.section
                         }
 
-                        pill.toggle()
-                    }
+                        visible: !isMethod
+                        spacing: 0
 
-                    onPressAndHold: {
-                        if (methodButton.methodItems.length > 1) {
-                            pill.openMethodsMenu()
-                        }
-                    }
-
-                    onPressed: {
-                        ui.tooltip.hide(pill, true)
-                    }
-
-                    onContainsMouseChanged: {
-                        if (!Boolean(methodButton.currentItem)) {
-                            return
+                        AtDivider {
+                            y: 5
+                            lineHeight: 22
+                            sideMargin: 6
+                            visible: cell.startsGroup
                         }
 
-                        if (containsMouse) {
-                            ui.tooltip.show(pill, methodButton.currentItem.title, methodButton.currentItem.description,
-                                            methodButton.currentItem.shortcuts)
-                        } else {
-                            ui.tooltip.hide(pill)
-                        }
-                    }
-                }
+                        AtStripButton {
+                            id: btn
 
-                StyledMenuLoader {
-                    id: methodsMenu
+                            readonly property bool hasMenu: Boolean(cell.item) && cell.item.subitems.length !== 0
+                            readonly property string actionCode: Boolean(cell.item) ? cell.item.code : ""
+                            readonly property var glyphMetrics: contextModel.musicFontFamily.length > 0
+                                                                ? contextModel.musicGlyphMetrics(btn.actionCode, btn.buttonWidth, btn.buttonHeight)
+                                                                : ({ valid: false })
+                            readonly property bool hasMusicGlyph: Boolean(btn.glyphMetrics && btn.glyphMetrics.valid)
 
-                    onHandleMenuItem: function(itemId) {
-                        prv.lastMethodId = itemId
-                        noteInputModel.handleMenuItem(itemId)
-                    }
-                }
-            }
+                            radius: 12
+                            checkedStyle: "soft"
 
-            StyledTextLabel {
-                x: 0
-                y: 33
-                width: pill.width
-                height: 11
+                            keyHintsVisible: root.keyHintsVisible
+                            keyHint: Boolean(cell.item) ? AtStyle.keyHint(cell.item.shortcuts) : ""
 
-                visible: root.keyHintsVisible
-                text: Boolean(methodButton.currentItem) ? AtStyle.keyHint(methodButton.currentItem.shortcuts) : ""
-                font: AtStyle.font(9, Font.Medium)
-                color: AtStyle.text3
-            }
+                            icon: btn.hasMusicGlyph ? IconCode.NONE : (Boolean(cell.item) ? cell.item.icon : IconCode.NONE)
+                            hasMenuArrow: btn.hasMenu && Boolean(cell.item) && cell.item.code === "add"
 
-            AtDivider {
-                x: pill.width + 2
-                y: 5
-                lineHeight: 22
-                sideMargin: 7
-            }
-        }
+                            checked: (Boolean(cell.item) && cell.item.checked) || menuLoader.isMenuOpened
 
-        // ----- the tools, in the groups of the toolbar -----
+                            toolTipTitle: Boolean(cell.item) ? cell.item.title : ""
+                            toolTipDescription: Boolean(cell.item) ? cell.item.description : ""
+                            toolTipShortcut: Boolean(cell.item) ? cell.item.shortcuts : ""
 
-        Repeater {
-            model: noteInputModel
+                            navigation.panel: root.navigationPanel
+                            navigation.name: Boolean(cell.item) ? cell.item.id : ""
+                            navigation.order: model.index + 1
 
-            delegate: Row {
-                id: cell
+                            onClicked: {
+                                if (btn.hasMenu) {
+                                    menuLoader.toggleOpened(cell.item.subitems)
+                                } else {
+                                    Qt.callLater(noteInputModel.handleMenuItem, cell.item.id)
+                                }
+                            }
 
-                readonly property var item: model.itemRole
-                readonly property bool isMethod: prv.isMethod(item)
-                readonly property bool startsGroup: model.index > 0 && !isMethod && model.section !== cell.previousSection
-                readonly property string previousSection: {
-                    //! NOTE: the methods are not shown here, so the group after them does not start with a divider
-                    for (var i = model.index - 1; i >= 0; --i) {
-                        var prev = methodsRepeater.itemAt(i)
-                        if (Boolean(prev) && !prv.isMethod(prev.item)) {
-                            return prev.section
-                        }
-                    }
-                    return model.section
-                }
+                            Item {
+                                x: btn.button.x
+                                y: btn.button.y
+                                width: btn.button.width
+                                height: btn.button.height
+                                visible: btn.hasMusicGlyph
+                                z: 1
 
-                visible: !isMethod
-                spacing: 0
+                                scale: btn.button.mouseArea.pressed && btn.enabled && !AtStyle.reduceMotion ? 0.965 : 1.0
 
-                AtDivider {
-                    y: 5
-                    lineHeight: 22
-                    sideMargin: 7
-                    visible: cell.startsGroup
-                }
+                                Behavior on scale {
+                                    enabled: !AtStyle.reduceMotion
+                                    NumberAnimation {
+                                        duration: AtStyle.motionFast
+                                        easing.type: Easing.OutCubic
+                                    }
+                                }
 
-                AtStripButton {
-                    id: btn
+                                Text {
+                                    text: btn.hasMusicGlyph ? btn.glyphMetrics.glyph : ""
+                                    font.family: contextModel.musicFontFamily
+                                    font.pixelSize: btn.hasMusicGlyph ? btn.glyphMetrics.pixelSize : 16
+                                    font.letterSpacing: btn.hasMusicGlyph ? btn.glyphMetrics.letterSpacing : 0
+                                    color: btn.button.effectiveContentColor
+                                    horizontalAlignment: Text.AlignLeft
+                                    verticalAlignment: Text.AlignTop
+                                    elide: Text.ElideNone
+                                    textFormat: Text.PlainText
 
-                    readonly property bool hasMenu: Boolean(cell.item) && cell.item.subitems.length !== 0
+                                    x: btn.hasMusicGlyph ? Math.round(parent.width / 2 - btn.glyphMetrics.inkCenterX) : 0
+                                    y: btn.hasMusicGlyph ? Math.round(parent.height / 2 - baselineOffset - btn.glyphMetrics.inkCenterY) : 0
 
-                    keyHintsVisible: root.keyHintsVisible
-                    keyHint: Boolean(cell.item) ? AtStyle.keyHint(cell.item.shortcuts) : ""
+                                    Behavior on color {
+                                        enabled: !AtStyle.reduceMotion
+                                        ColorAnimation { duration: AtStyle.motionFast }
+                                    }
+                                }
+                            }
 
-                    icon: Boolean(cell.item) ? cell.item.icon : IconCode.NONE
-                    hasMenuArrow: btn.hasMenu && Boolean(cell.item) && cell.item.code === "add"
+                            StyledMenuLoader {
+                                id: menuLoader
 
-                    checked: (Boolean(cell.item) && cell.item.checked) || menuLoader.isMenuOpened
-
-                    toolTipTitle: Boolean(cell.item) ? cell.item.title : ""
-                    toolTipDescription: Boolean(cell.item) ? cell.item.description : ""
-                    toolTipShortcut: Boolean(cell.item) ? cell.item.shortcuts : ""
-
-                    navigation.panel: root.navigationPanel
-                    navigation.name: Boolean(cell.item) ? cell.item.id : ""
-                    navigation.order: model.index + 1
-
-                    onClicked: {
-                        if (btn.hasMenu) {
-                            menuLoader.toggleOpened(cell.item.subitems)
-                        } else {
-                            Qt.callLater(noteInputModel.handleMenuItem, cell.item.id)
-                        }
-                    }
-
-                    StyledMenuLoader {
-                        id: menuLoader
-
-                        onHandleMenuItem: function(itemId) {
-                            noteInputModel.handleMenuItem(itemId)
+                                onHandleMenuItem: function(itemId) {
+                                    noteInputModel.handleMenuItem(itemId)
+                                }
+                            }
                         }
                     }
                 }
             }
         }
-    }
 
-    //! NOTE: the buttons of the strip are chosen in the same popup as in the other skins
-    MouseArea {
-        anchors.fill: parent
-        z: -1
-        acceptedButtons: Qt.RightButton
+        // Dedicated overflow scroll cues in reserved gutters when constrained on narrow windows
+        AtToolButton {
+            anchors.left: parent.left
+            anchors.leftMargin: 4
+            y: 10
 
-        onClicked: function(mouse) {
-            stripMenu.show(Qt.point(mouse.x, mouse.y))
+            pill: true
+            width: 22
+            height: 22
+            shape: "chevron-left"
+            visible: glassShell.isOverflowing
+            enabled: flickable.contentX > 1
+
+            onClicked: {
+                flickable.contentX = Math.max(0, flickable.contentX - 160)
+            }
         }
 
-        ContextMenuLoader {
-            id: stripMenu
+        AtToolButton {
+            anchors.right: parent.right
+            anchors.rightMargin: 4
+            y: 10
 
-            items: [
-                { id: "customize", title: qsTrc("notation", "Customize toolbar") }
-            ]
+            pill: true
+            width: 22
+            height: 22
+            shape: "chevron-right"
+            visible: glassShell.isOverflowing
+            enabled: flickable.contentX < flickable.contentWidth - flickable.width - 1
 
-            onHandleMenuItem: function(itemId) {
-                if (itemId === "customize") {
-                    customizePopup.toggleOpened()
-                }
+            onClicked: {
+                var maxScroll = Math.max(0, flickable.contentWidth - flickable.width)
+                flickable.contentX = Math.min(maxScroll, flickable.contentX + 160)
             }
         }
     }
@@ -387,7 +591,7 @@ Rectangle {
     Item {
         id: customizeAnchor
         anchors.right: parent.right
-        anchors.rightMargin: 40
+        anchors.rightMargin: 24
         anchors.bottom: parent.bottom
         width: 1
         height: 1
@@ -396,12 +600,5 @@ Rectangle {
             id: customizePopup
             anchorItem: ui.rootItem
         }
-    }
-
-    Rectangle {
-        anchors.bottom: parent.bottom
-        width: parent.width
-        height: 1
-        color: AtStyle.stroke
     }
 }

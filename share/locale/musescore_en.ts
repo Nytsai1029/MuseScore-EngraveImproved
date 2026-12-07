@@ -1687,7 +1687,7 @@
 <context>
     <name>EditStyleBase</name>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FiguredBassPage.qml" line="43"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FiguredBassPage.qml" line="52"/>
         <location filename="../../src/notation/view/widgets/editstyle.ui" line="14"/>
         <location filename="../../src/notation/view/widgets/editstyle.ui" line="12767"/>
         <location filename="../../src/notation/view/widgets/editstyle.ui" line="12770"/>
@@ -1944,7 +1944,7 @@
         <translation type="unfinished">Tablature</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="342"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="349"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TextStylesPage.qml" line="32"/>
         <location filename="../../src/notation/view/widgets/editstyle.ui" line="236"/>
         <source>Text styles</source>
@@ -2485,6 +2485,7 @@ space unit</extracomment>
         <translation type="unfinished">Reset &apos;Min. vertical distance&apos; value</translation>
     </message>
     <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ScorePage.qml" line="404"/>
         <location filename="../../src/notation/view/widgets/editstyle.ui" line="953"/>
         <source>Vertical align range:</source>
         <translation type="unfinished">Vertical align range:</translation>
@@ -2709,6 +2710,7 @@ space unit</extracomment>
         <translation type="unfinished">Padding</translation>
     </message>
     <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="937"/>
         <location filename="../../src/notation/view/widgets/editstyle.ui" line="2223"/>
         <source>Barline to grace note:</source>
         <translation type="unfinished">Barline to grace note:</translation>
@@ -3708,7 +3710,7 @@ space unit</extracomment>
         <translation type="unfinished">Center between staves on multi-staff instruments</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FiguredBassPage.qml" line="78"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FiguredBassPage.qml" line="87"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="261"/>
         <location filename="../../src/notation/view/widgets/editstyle.ui" line="6193"/>
         <location filename="../../src/notation/view/widgets/editstyle.ui" line="12726"/>
@@ -4173,7 +4175,7 @@ space unit</extracomment>
         <translation type="unfinished">Default positions of dynamics and hairpins</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="164"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="171"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/DynamicsHairpinsPage.qml" line="43"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FingeringPage.qml" line="116"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FretboardDiagramsPage.qml" line="42"/>
@@ -4188,7 +4190,8 @@ space unit</extracomment>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TempoTextPage.qml" line="151"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TextLinePage.qml" line="42"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TextLinePage.qml" line="155"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TrillPage.qml" line="118"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TrillPage.qml" line="42"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TrillPage.qml" line="129"/>
         <location filename="../../src/notation/view/widgets/editstyle.ui" line="7595"/>
         <location filename="../../src/notation/view/widgets/editstyle.ui" line="8775"/>
         <location filename="../../src/notation/view/widgets/editstyle.ui" line="9004"/>
@@ -4321,8 +4324,9 @@ space unit</extracomment>
         <translation type="unfinished">Override score font</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="102"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="109"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/DynamicsHairpinsPage.qml" line="93"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FiguredBassPage.qml" line="43"/>
         <location filename="../../src/notation/view/widgets/editstyle.ui" line="7832"/>
         <location filename="../../src/notation/view/widgets/editstyle.ui" line="12706"/>
         <location filename="../../src/notation/view/widgets/editstyle.ui" line="13812"/>
@@ -4668,7 +4672,7 @@ space unit</extracomment>
         <translation type="unfinished">Prefer closeness to notehead (combined articulations may become separated)</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TrillPage.qml" line="72"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TrillPage.qml" line="83"/>
         <location filename="../../src/notation/view/widgets/editstyle.ui" line="10638"/>
         <source>Trill cue note</source>
         <translation type="unfinished">Trill cue note</translation>
@@ -4908,7 +4912,7 @@ followed by dashes</translation>
         <translation type="unfinished">Reset &apos;Snap to dynamics&apos; value</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="104"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="111"/>
         <location filename="../../src/notation/view/widgets/editstyle.ui" line="12590"/>
         <location filename="../../src/notation/view/widgets/editstyle.ui" line="13989"/>
         <source>Size:</source>
@@ -4931,13 +4935,13 @@ followed by dashes</translation>
         <translation type="unfinished">of font height</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FiguredBassPage.qml" line="90"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FiguredBassPage.qml" line="99"/>
         <location filename="../../src/notation/view/widgets/editstyle.ui" line="12671"/>
         <source>Line height:</source>
         <translation type="unfinished">Line height:</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FiguredBassPage.qml" line="55"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FiguredBassPage.qml" line="64"/>
         <location filename="../../src/notation/view/widgets/editstyle.ui" line="12741"/>
         <location filename="../../src/notation/view/widgets/editstyle.ui" line="12744"/>
         <source>Alignment</source>
@@ -5111,7 +5115,7 @@ followed by dashes</translation>
         <translation type="unfinished">Edit text style</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="137"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="144"/>
         <location filename="../../src/notation/view/widgets/editstyle.ui" line="13568"/>
         <source>Frame:</source>
         <translation type="unfinished">Frame:</translation>
@@ -5127,7 +5131,7 @@ followed by dashes</translation>
         <translation type="unfinished">Reset &apos;Frame&apos; value</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="146"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="153"/>
         <location filename="../../src/notation/view/widgets/editstyle.ui" line="13628"/>
         <source>Thickness:</source>
         <translation type="unfinished">Thickness:</translation>
@@ -5144,13 +5148,13 @@ followed by dashes</translation>
         <translation type="unfinished">Reset &apos;Border&apos; value</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="143"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="150"/>
         <location filename="../../src/notation/view/widgets/editstyle.ui" line="13674"/>
         <source>Padding:</source>
         <translation type="unfinished">Padding:</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="149"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="156"/>
         <location filename="../../src/notation/view/widgets/editstyle.ui" line="13684"/>
         <source>Corner radius:</source>
         <translation type="unfinished">Corner radius:</translation>
@@ -5161,7 +5165,7 @@ followed by dashes</translation>
         <translation type="unfinished">Reset &apos;Padding&apos; value</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="154"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="161"/>
         <location filename="../../src/notation/view/widgets/editstyle.ui" line="13737"/>
         <source>Border:</source>
         <translation type="unfinished">Border:</translation>
@@ -5192,7 +5196,7 @@ followed by dashes</translation>
         <translation type="unfinished">Reset &apos;Color&apos; value</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="126"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="133"/>
         <location filename="../../src/notation/view/widgets/editstyle.ui" line="13848"/>
         <source>Color:</source>
         <translation type="unfinished">Color:</translation>
@@ -5203,7 +5207,7 @@ followed by dashes</translation>
         <translation type="unfinished">Reset &apos;Font size&apos; value</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="124"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="131"/>
         <location filename="../../src/notation/view/widgets/editstyle.ui" line="13877"/>
         <source>Style:</source>
         <translation type="unfinished">Style:</translation>
@@ -5214,13 +5218,13 @@ followed by dashes</translation>
         <translation type="unfinished">Reset &apos;Follow staff size&apos; value</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="133"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="140"/>
         <location filename="../../src/notation/view/widgets/editstyle.ui" line="13903"/>
         <source>Offset:</source>
         <translation type="unfinished">Offset:</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="119"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="126"/>
         <location filename="../../src/notation/view/widgets/editstyle.ui" line="13913"/>
         <source>Follow staff size</source>
         <translation type="unfinished">Follow staff size</translation>
@@ -5241,25 +5245,25 @@ followed by dashes</translation>
         <translation type="unfinished">Reset &apos;Offset&apos; values</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="128"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="135"/>
         <location filename="../../src/notation/view/widgets/editstyle.ui" line="13959"/>
         <source>Align:</source>
         <translation type="unfinished">Align:</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="208"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="215"/>
         <location filename="../../src/notation/view/widgets/editstyle.ui" line="13969"/>
         <source>Name:</source>
         <translation type="unfinished">Name:</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="108"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="115"/>
         <location filename="../../src/notation/view/widgets/editstyle.ui" line="14002"/>
         <source>li</source>
         <translation type="unfinished">li</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="107"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="114"/>
         <location filename="../../src/notation/view/widgets/editstyle.ui" line="14015"/>
         <source>Line spacing:</source>
         <translation type="unfinished">Line spacing:</translation>
@@ -5270,7 +5274,7 @@ followed by dashes</translation>
         <translation type="unfinished">Reset &apos;Line spacing&apos; value</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="113"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="120"/>
         <location filename="../../src/notation/view/widgets/editstyle.ui" line="14038"/>
         <source>Letter spacing:</source>
         <translation type="unfinished">Letter spacing:</translation>
@@ -5281,7 +5285,7 @@ followed by dashes</translation>
         <translation type="unfinished">Reset &apos;Letter spacing&apos; value</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="248"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="255"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="67"/>
         <location filename="../../src/notation/view/widgets/editstyle.ui" line="14080"/>
         <source>Use musical symbols font for tuplet numbers</source>
@@ -5293,7 +5297,7 @@ followed by dashes</translation>
         <translation type="unfinished">Reset &apos;Use musical symbols font for tuplet numbers&apos; value</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="158"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="165"/>
         <location filename="../../src/notation/view/widgets/editstyle.ui" line="14102"/>
         <source>Musical symbols scale:</source>
         <translation type="unfinished">Musical symbols scale:</translation>
@@ -6929,7 +6933,7 @@ followed by dashes</translation>
         <translation type="unfinished">&amp;Preferences</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierHomePage.qml" line="262"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierHomePage.qml" line="464"/>
         <location filename="../../src/appshell/internal/applicationuiactions.cpp" line="236"/>
         <source>Preferences…</source>
         <translation type="unfinished">Preferences…</translation>
@@ -10986,27 +10990,27 @@ followed by dashes</translation>
 <context>
     <name>appshell</name>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierHomePage.qml" line="44"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierHomePage.qml" line="47"/>
         <source>Sidebar</source>
         <translation type="unfinished">Sidebar</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierHomePage.qml" line="99"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierHomePage.qml" line="163"/>
         <location filename="../../src/appshell/qml/HomePage/HomeMenu.qml" line="52"/>
         <source>Home menu</source>
         <translation type="unfinished">Home menu</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierHomePage.qml" line="220"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierHomePage.qml" line="411"/>
         <location filename="../../src/appshell/qml/HomePage/HomeMenu.qml" line="71"/>
         <source>Scores</source>
         <translation type="unfinished">Scores</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierHomePage.qml" line="236"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierHomePage.qml" line="427"/>
         <location filename="../../src/appshell/qml/HomePage/HomeMenu.qml" line="72"/>
-        <location filename="../../src/appshell/qml/HomePage/PluginsPage.qml" line="73"/>
-        <location filename="../../src/appshell/qml/HomePage/PluginsPage.qml" line="97"/>
+        <location filename="../../src/appshell/qml/HomePage/PluginsPage.qml" line="76"/>
+        <location filename="../../src/appshell/qml/HomePage/PluginsPage.qml" line="100"/>
         <source>Plugins</source>
         <translation type="unfinished">Plugins</translation>
     </message>
@@ -11024,63 +11028,63 @@ followed by dashes</translation>
         <translation type="unfinished">Account</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="50"/>
-        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="52"/>
-        <location filename="../../src/appshell/qml/Atelier/AtelierHomePage.qml" line="228"/>
-        <location filename="../../src/appshell/qml/Atelier/AtelierToolBar.qml" line="253"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="63"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="65"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierHomePage.qml" line="419"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierToolBar.qml" line="112"/>
         <location filename="../../src/appshell/qml/HomePage/HomeMenu.qml" line="73"/>
         <location filename="../../src/appshell/view/internal/maintoolbarmodel.cpp" line="94"/>
         <source>Font design</source>
         <translation type="unfinished">Font design</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/HomePage/PluginsPage.qml" line="110"/>
+        <location filename="../../src/appshell/qml/HomePage/PluginsPage.qml" line="114"/>
         <source>Plugins search</source>
         <translation type="unfinished">Plugins search</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/HomePage/PluginsPage.qml" line="129"/>
+        <location filename="../../src/appshell/qml/HomePage/PluginsPage.qml" line="134"/>
         <source>Category:</source>
         <translation type="unfinished">Category:</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/HomePage/PluginsPage.qml" line="137"/>
+        <location filename="../../src/appshell/qml/HomePage/PluginsPage.qml" line="142"/>
         <source>All</source>
         <extracomment>The title of an option to display the plugins from all categories.</extracomment>
         <translation type="unfinished">All</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierToolBar.qml" line="98"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierToolBar.qml" line="136"/>
         <source>Hide %1</source>
         <translation type="unfinished">Hide %1</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierToolBar.qml" line="98"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierToolBar.qml" line="136"/>
         <source>Show %1</source>
         <translation type="unfinished">Show %1</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierToolBar.qml" line="107"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierToolBar.qml" line="145"/>
         <location filename="../../src/appshell/qml/MainToolBar.qml" line="92"/>
         <location filename="../../src/appshell/qml/WindowContent.qml" line="66"/>
         <source>Main toolbar</source>
         <translation type="unfinished">Main toolbar</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierToolBar.qml" line="310"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierToolBar.qml" line="465"/>
         <source>Manage parts…</source>
         <translation type="unfinished">Manage parts…</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="351"/>
-        <location filename="../../src/appshell/qml/Atelier/AtelierToolBar.qml" line="346"/>
-        <location filename="../../src/project/qml/MuseScore/Project/AtelierScoresPage.qml" line="419"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="676"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierToolBar.qml" line="525"/>
+        <location filename="../../src/project/qml/MuseScore/Project/AtelierScoresPage.qml" line="468"/>
         <source>Input</source>
         <translation type="unfinished">Input</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierToolBar.qml" line="348"/>
-        <location filename="../../src/project/qml/MuseScore/Project/AtelierScoresPage.qml" line="448"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierToolBar.qml" line="527"/>
+        <location filename="../../src/project/qml/MuseScore/Project/AtelierScoresPage.qml" line="499"/>
         <source>Preview</source>
         <translation type="unfinished">Preview</translation>
     </message>
@@ -11122,22 +11126,27 @@ followed by dashes</translation>
         <translation type="unfinished">Palettes</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierLayoutPane.qml" line="84"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierLayoutPane.qml" line="81"/>
+        <source>Reflow</source>
+        <translation type="unfinished">Reflow</translation>
+    </message>
+    <message>
+        <location filename="../../src/appshell/qml/Atelier/AtelierLayoutPane.qml" line="89"/>
         <source>Breaks</source>
         <translation type="unfinished">Breaks</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierLayoutPane.qml" line="90"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierLayoutPane.qml" line="99"/>
         <source>Spacers and frames</source>
         <translation type="unfinished">Spacers and frames</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierLayoutPane.qml" line="145"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierLayoutPane.qml" line="165"/>
         <source>Shows the selected systems as they will be printed</source>
         <translation type="unfinished">Shows the selected systems as they will be printed</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierLayoutPane.qml" line="146"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierLayoutPane.qml" line="166"/>
         <source>Select one or more measures first</source>
         <translation type="unfinished">Select one or more measures first</translation>
     </message>
@@ -11146,16 +11155,16 @@ followed by dashes</translation>
         <translation type="unfinished">Style</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierLayoutPane.qml" line="112"/>
         <location filename="../../src/appshell/qml/Atelier/AtelierLayoutPane.qml" line="129"/>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="83"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierLayoutPane.qml" line="146"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="104"/>
         <location filename="../../src/appshell/qml/NotationPage/NotationPage.qml" line="330"/>
         <location filename="../../src/appshell_web/qml/NotationFrame.qml" line="65"/>
         <source>Layout</source>
         <translation type="unfinished">Layout</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierLayoutPane.qml" line="138"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierLayoutPane.qml" line="157"/>
         <source>Preview system</source>
         <translation type="unfinished">Preview system</translation>
     </message>
@@ -11164,18 +11173,18 @@ followed by dashes</translation>
         <translation type="unfinished">Shows the systems which are selected whole as they will be printed</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="41"/>
-        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="546"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="43"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="600"/>
         <location filename="../../src/appshell/qml/FontDesignPage/FontDesignPage.qml" line="40"/>
         <source>Glyphs</source>
         <translation type="unfinished">Glyphs</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="43"/>
-        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="590"/>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="85"/>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="269"/>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="289"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="45"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="659"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="106"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="423"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="592"/>
         <location filename="../../src/appshell/qml/FontDesignPage/FontDesignPage.qml" line="56"/>
         <location filename="../../src/appshell/qml/NotationPage/NotationPage.qml" line="365"/>
         <location filename="../../src/appshell_web/qml/NotationFrame.qml" line="68"/>
@@ -11183,35 +11192,35 @@ followed by dashes</translation>
         <translation type="unfinished">Properties</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="253"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="322"/>
         <source>Font design tools</source>
         <translation type="unfinished">Font design tools</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="503"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="721"/>
         <source>Fit</source>
         <extracomment>A button which fits the glyph to the view</extracomment>
         <translation type="unfinished">Fit</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="83"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="104"/>
         <source>Library</source>
         <translation type="unfinished">Library</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="271"/>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="408"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="425"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="752"/>
         <location filename="../../src/appshell/qml/NotationPage/NotationPage.qml" line="396"/>
         <source>Selection filter</source>
         <translation type="unfinished">Selection filter</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="335"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="641"/>
         <source>Notes, dynamics and text are entered in Input.</source>
         <translation type="unfinished">Notes, dynamics and text are entered in Input.</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="336"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="642"/>
         <source>Offsets and ledger lines are in Engrave.</source>
         <translation type="unfinished">Offsets and ledger lines are in Engrave.</translation>
     </message>
@@ -11220,40 +11229,40 @@ followed by dashes</translation>
         <translation type="unfinished">Stem, beam, ledger lines and offsets are in Engrave.</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="351"/>
-        <location filename="../../src/appshell/qml/Atelier/AtelierToolBar.qml" line="347"/>
-        <location filename="../../src/project/qml/MuseScore/Project/AtelierScoresPage.qml" line="434"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="676"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierToolBar.qml" line="526"/>
+        <location filename="../../src/project/qml/MuseScore/Project/AtelierScoresPage.qml" line="484"/>
         <source>Engrave</source>
         <translation type="unfinished">Engrave</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierPreviewPage.qml" line="322"/>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="526"/>
-        <location filename="../../src/appshell/qml/Atelier/AtelierToolBar.qml" line="481"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierPreviewPage.qml" line="425"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="511"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierToolBar.qml" line="848"/>
         <location filename="../../src/appshell/qml/NotationPage/NotationPage.qml" line="457"/>
         <source>Mixer</source>
         <translation type="unfinished">Mixer</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="527"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="512"/>
         <location filename="../../src/appshell/qml/NotationPage/NotationPage.qml" line="510"/>
         <source>Piano keyboard</source>
         <translation type="unfinished">Piano keyboard</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="528"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="513"/>
         <location filename="../../src/appshell/qml/NotationPage/NotationPage.qml" line="544"/>
         <source>Timeline</source>
         <translation type="unfinished">Timeline</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="530"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="515"/>
         <location filename="../../src/appshell/qml/NotationPage/NotationPage.qml" line="574"/>
         <source>Drumset tools</source>
         <translation type="unfinished">Drumset tools</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="529"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="514"/>
         <location filename="../../src/appshell/qml/NotationPage/NotationPage.qml" line="600"/>
         <source>Percussion</source>
         <translation type="unfinished">Percussion</translation>
@@ -11272,7 +11281,7 @@ followed by dashes</translation>
         <translation type="unfinished">MuseScore Studio</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/MidiDevicesSection.qml" line="79"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/MidiDevicesSection.qml" line="96"/>
         <source>Produce MIDI 2.0 output if supported by the receiver</source>
         <translation type="unfinished">Produce MIDI 2.0 output if supported by the receiver</translation>
     </message>
@@ -11349,8 +11358,8 @@ This action will not delete any of your scores.</translation>
         <translation type="unfinished">Do you want to restore the session?</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierToolBar.qml" line="214"/>
-        <location filename="../../src/appshell/qml/Atelier/AtelierToolBar.qml" line="245"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierToolBar.qml" line="104"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierToolBar.qml" line="294"/>
         <location filename="../../src/appshell/view/internal/maintoolbarmodel.cpp" line="91"/>
         <source>Home</source>
         <translation type="unfinished">Home</translation>
@@ -11371,27 +11380,27 @@ This action will not delete any of your scores.</translation>
         <translation type="unfinished">DevTools</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/view/internal/splashscreen/loadingscreenview.cpp" line="55"/>
+        <location filename="../../src/appshell/view/internal/splashscreen/loadingscreenview.cpp" line="112"/>
         <source>Loading…‎</source>
         <translation type="unfinished">Loading…‎</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/view/internal/splashscreen/loadingscreenview.cpp" line="100"/>
+        <location filename="../../src/appshell/view/internal/splashscreen/loadingscreenview.cpp" line="211"/>
         <source>Version %1</source>
         <translation type="unfinished">Version %1</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/view/internal/splashscreen/newinstanceloadingscreenview.cpp" line="40"/>
+        <location filename="../../src/appshell/view/internal/splashscreen/newinstanceloadingscreenview.cpp" line="93"/>
         <source>Loading new score…‎</source>
         <translation type="unfinished">Loading new score…‎</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/view/internal/splashscreen/newinstanceloadingscreenview.cpp" line="44"/>
+        <location filename="../../src/appshell/view/internal/splashscreen/newinstanceloadingscreenview.cpp" line="97"/>
         <source>Loading “%1”…‎</source>
         <translation type="unfinished">Loading “%1”…‎</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/view/internal/splashscreen/newinstanceloadingscreenview.cpp" line="50"/>
+        <location filename="../../src/appshell/view/internal/splashscreen/newinstanceloadingscreenview.cpp" line="103"/>
         <source>Loading score…‎</source>
         <translation type="unfinished">Loading score…‎</translation>
     </message>
@@ -11415,87 +11424,93 @@ This action cannot be undone.</translation>
         <translation type="unfinished">Reset preferences</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/PublishPage/PublishPreviewWindow.qml" line="37"/>
-        <location filename="../../src/appshell/qml/PublishPage/PublishPreviewWindow.qml" line="38"/>
+        <location filename="../../src/appshell/qml/PublishPage/PublishPreviewWindow.qml" line="45"/>
+        <location filename="../../src/appshell/qml/PublishPage/PublishPreviewWindow.qml" line="46"/>
         <source>Publish preview</source>
         <translation type="unfinished">Publish preview</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="47"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="54"/>
         <source>Engrave tools</source>
         <translation type="unfinished">Engrave tools</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="150"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="200"/>
         <source>Nudge left</source>
         <translation type="unfinished">Nudge left</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="168"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="219"/>
         <source>Nudge up</source>
         <translation type="unfinished">Nudge up</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="186"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="238"/>
         <source>Nudge down</source>
         <translation type="unfinished">Nudge down</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="204"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="257"/>
         <source>Nudge right</source>
         <translation type="unfinished">Nudge right</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="229"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="281"/>
         <source>Space before note −</source>
         <translation type="unfinished">Space before note −</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="247"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="300"/>
         <source>Space before note +</source>
         <translation type="unfinished">Space before note +</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="299"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="383"/>
         <source>Step %1 sp</source>
-        <extracomment>%1 is a distance in staff spaces, e.g. 0.1</extracomment>
         <translation type="unfinished">Step %1 sp</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="300"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="384"/>
         <source>Press [ or ] to switch step</source>
         <translation type="unfinished">Press [ or ] to switch step</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="432"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="485"/>
         <source>Snap dragged elements to the canvas grid</source>
         <translation type="unfinished">Snap dragged elements to the canvas grid</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="485"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="506"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="507"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="514"/>
+        <source>Overlays</source>
+        <translation type="unfinished">Overlays</translation>
+    </message>
+    <message>
+        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="581"/>
         <source>Margins</source>
         <translation type="unfinished">Margins</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="499"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="601"/>
         <source>Ledger guides</source>
         <translation type="unfinished">Ledger guides</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="502"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="607"/>
         <source>Show guide lines at the ledger line positions above and below each staff</source>
         <translation type="unfinished">Show guide lines at the ledger line positions above and below each staff</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierPagesPane.qml" line="51"/>
-        <location filename="../../src/appshell/qml/Atelier/AtelierPagesPane.qml" line="77"/>
-        <location filename="../../src/appshell/qml/Atelier/AtelierPreviewPage.qml" line="47"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierPagesPane.qml" line="50"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierPagesPane.qml" line="76"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierPreviewPage.qml" line="49"/>
         <source>Pages</source>
         <translation type="unfinished">Pages</translation>
     </message>
     <message numerus="yes">
-        <location filename="../../src/appshell/qml/Atelier/AtelierPagesPane.qml" line="85"/>
-        <location filename="../../src/appshell/qml/Atelier/AtelierPreviewPage.qml" line="235"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierPagesPane.qml" line="94"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierPreviewPage.qml" line="360"/>
         <source>%n page(s)</source>
         <extracomment>The number of pages of the score
 ----------
@@ -11506,44 +11521,44 @@ The name of the score and the number of its pages, e.g. &quot;Träumerei · 2 pa
         </translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierPagesPane.qml" line="138"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierPagesPane.qml" line="159"/>
         <source>Page %1</source>
         <extracomment>The number of a page of the score</extracomment>
         <translation type="unfinished">Page %1</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierPagesPane.qml" line="202"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierPagesPane.qml" line="256"/>
         <source>Page</source>
         <translation type="unfinished">Page</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierPagesPane.qml" line="212"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierPagesPane.qml" line="282"/>
         <source>Paper</source>
         <translation type="unfinished">Paper</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierPagesPane.qml" line="213"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierPagesPane.qml" line="283"/>
         <source>Printable width</source>
         <translation type="unfinished">Printable width</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierPagesPane.qml" line="214"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierPagesPane.qml" line="284"/>
         <source>Staff space</source>
         <translation type="unfinished">Staff space</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierPreviewStatusBar.qml" line="94"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierPreviewStatusBar.qml" line="73"/>
         <source>Page %1 of %2</source>
         <extracomment>The page which is shown, and the number of pages; e.g. &quot;Page 2 of 5&quot;</extracomment>
         <translation type="unfinished">Page %1 of %2</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierPreviewStrip.qml" line="129"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierPreviewStrip.qml" line="167"/>
         <source>Separate window</source>
         <translation type="unfinished">Separate window</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierPreviewStrip.qml" line="133"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierPreviewStrip.qml" line="171"/>
         <source>Show the preview as a separate window</source>
         <translation type="unfinished">Show the preview as a separate window</translation>
     </message>
@@ -11553,13 +11568,13 @@ The name of the score and the number of its pages, e.g. &quot;Träumerei · 2 pa
         <translation type="unfinished">Show as separate window</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierStatusBar.qml" line="113"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierStatusBar.qml" line="451"/>
         <source>Nudge %1 sp · ⌘ 1 sp · ⇧ 0.25 sp</source>
         <extracomment>%1 is the current Engrave nudge step in staff spaces (e.g. 0.1)</extracomment>
         <translation type="unfinished">Nudge %1 sp · ⌘ 1 sp · ⇧ 0.25 sp</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierStatusBar.qml" line="114"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierStatusBar.qml" line="452"/>
         <source>Nudge %1 sp · Ctrl 1 sp · Shift 0.25 sp</source>
         <translation type="unfinished">Nudge %1 sp · Ctrl 1 sp · Shift 0.25 sp</translation>
     </message>
@@ -11567,38 +11582,38 @@ The name of the score and the number of its pages, e.g. &quot;Träumerei · 2 pa
 <context>
     <name>appshell/about</name>
     <message>
-        <location filename="../../src/appshell/qml/AboutDialog.qml" line="33"/>
+        <location filename="../../src/appshell/qml/AboutDialog.qml" line="37"/>
         <source>About MuseScore Studio</source>
         <translation type="unfinished">About MuseScore Studio</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/AboutDialog.qml" line="85"/>
+        <location filename="../../src/appshell/qml/AboutDialog.qml" line="148"/>
         <source>Version:</source>
         <translation type="unfinished">Version:</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/AboutDialog.qml" line="95"/>
+        <location filename="../../src/appshell/qml/AboutDialog.qml" line="159"/>
         <source>Revision:</source>
         <translation type="unfinished">Revision:</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/AboutDialog.qml" line="115"/>
+        <location filename="../../src/appshell/qml/AboutDialog.qml" line="183"/>
         <source>Visit %1 for new versions and more information.</source>
         <extracomment>%1 will be a link to the MuseScore website</extracomment>
         <translation type="unfinished">Visit %1 for new versions and more information.</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/AboutDialog.qml" line="118"/>
+        <location filename="../../src/appshell/qml/AboutDialog.qml" line="186"/>
         <source>Get &lt;a href=&quot;%1&quot;&gt;help&lt;/a&gt; with the program or &lt;a href=&quot;%2&quot;&gt;contribute&lt;/a&gt; to its development.</source>
         <translation type="unfinished">Get &lt;a href=&quot;%1&quot;&gt;help&lt;/a&gt; with the program or &lt;a href=&quot;%2&quot;&gt;contribute&lt;/a&gt; to its development.</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/AboutDialog.qml" line="131"/>
+        <location filename="../../src/appshell/qml/AboutDialog.qml" line="200"/>
         <source>For privacy information, see our &lt;a href=&quot;%1&quot;&gt;privacy policy&lt;/a&gt;.</source>
         <translation type="unfinished">For privacy information, see our &lt;a href=&quot;%1&quot;&gt;privacy policy&lt;/a&gt;.</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/AboutDialog.qml" line="140"/>
+        <location filename="../../src/appshell/qml/AboutDialog.qml" line="210"/>
         <source>Copyright © 1999-2025 MuseScore Limited.
 Published under the &lt;a href=&quot;%1&quot;&gt;GNU General Public License version 3&lt;/a&gt;.</source>
         <translation type="unfinished">Copyright © 1999-2025 MuseScore Limited.
@@ -11955,60 +11970,100 @@ Published under the &lt;a href=&quot;%1&quot;&gt;GNU General Public License vers
 <context>
     <name>appshell/preferences</name>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/AdvancedPreferencesPage.qml" line="67"/>
+        <location filename="../../src/appshell/qml/Preferences/AdvancedPreferencesPage.qml" line="121"/>
         <source>Preference</source>
         <translation type="unfinished">Preference</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/AdvancedPreferencesPage.qml" line="69"/>
+        <location filename="../../src/appshell/qml/Preferences/AdvancedPreferencesPage.qml" line="123"/>
         <source>Value</source>
         <translation type="unfinished">Value</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/AppearancePreferencesPage.qml" line="172"/>
+        <location filename="../../src/appshell/qml/Preferences/AppearancePreferencesPage.qml" line="188"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="314"/>
+        <source>Score canvas &amp; paper</source>
+        <translation type="unfinished">Score canvas &amp; paper</translation>
+    </message>
+    <message>
+        <location filename="../../src/appshell/qml/Preferences/AppearancePreferencesPage.qml" line="224"/>
+        <location filename="../../src/appshell/qml/Preferences/AppearancePreferencesPage.qml" line="439"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="294"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="295"/>
         <source>Background</source>
         <translation type="unfinished">Background</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/AppearancePreferencesPage.qml" line="173"/>
+        <location filename="../../src/appshell/qml/Preferences/AppearancePreferencesPage.qml" line="244"/>
+        <location filename="../../src/appshell/qml/Preferences/AppearancePreferencesPage.qml" line="325"/>
+        <source>Color</source>
+        <translation type="unfinished">Color</translation>
+    </message>
+    <message>
+        <location filename="../../src/appshell/qml/Preferences/AppearancePreferencesPage.qml" line="245"/>
+        <location filename="../../src/appshell/qml/Preferences/AppearancePreferencesPage.qml" line="326"/>
+        <source>Wallpaper</source>
+        <translation type="unfinished">Wallpaper</translation>
+    </message>
+    <message>
+        <location filename="../../src/appshell/qml/Preferences/AppearancePreferencesPage.qml" line="276"/>
+        <location filename="../../src/appshell/qml/Preferences/AppearancePreferencesPage.qml" line="440"/>
         <source>Choose background wallpaper</source>
         <translation type="unfinished">Choose background wallpaper</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/AppearancePreferencesPage.qml" line="212"/>
+        <location filename="../../src/appshell/qml/Preferences/AppearancePreferencesPage.qml" line="305"/>
+        <location filename="../../src/appshell/qml/Preferences/AppearancePreferencesPage.qml" line="480"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="304"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="305"/>
         <source>Paper</source>
         <translation type="unfinished">Paper</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/AppearancePreferencesPage.qml" line="213"/>
+        <location filename="../../src/appshell/qml/Preferences/AppearancePreferencesPage.qml" line="357"/>
+        <location filename="../../src/appshell/qml/Preferences/AppearancePreferencesPage.qml" line="481"/>
         <source>Choose notepaper</source>
         <translation type="unfinished">Choose notepaper</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/AccentColorsSection.qml" line="63"/>
-        <location filename="../../src/appshell/qml/Preferences/internal/UiColorsSection.qml" line="47"/>
+        <location filename="../../src/appshell/qml/Preferences/AppearancePreferencesPage.qml" line="401"/>
+        <source>Restore default themes, glass style, fonts, and score canvas</source>
+        <translation type="unfinished">Restore default themes, glass style, fonts, and score canvas</translation>
+    </message>
+    <message>
+        <location filename="../../src/appshell/qml/Preferences/internal/AccentColorsSection.qml" line="77"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="255"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/UiColorsSection.qml" line="49"/>
         <source>Accent color:</source>
         <translation type="unfinished">Accent color:</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/AdvancedTopSection.qml" line="44"/>
-        <location filename="../../src/appshell/qml/Preferences/internal/ThemeAdditionalOptionsSection.qml" line="50"/>
+        <location filename="../../src/appshell/qml/Preferences/AppearancePreferencesPage.qml" line="400"/>
+        <location filename="../../src/appshell/qml/Preferences/AppearancePreferencesPage.qml" line="406"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/AdvancedTopSection.qml" line="58"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/AdvancedTopSection.qml" line="78"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/ThemeAdditionalOptionsSection.qml" line="64"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/ThemeAdditionalOptionsSection.qml" line="83"/>
         <source>Reset to default</source>
         <translation type="unfinished">Reset to default</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/AdvancedTopSection.qml" line="67"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/AdvancedTopSection.qml" line="102"/>
         <source>Search advanced</source>
         <extracomment>Search advanced preferences</extracomment>
         <translation type="unfinished">Search advanced</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/AudioApiSection.qml" line="29"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/AudioApiSection.qml" line="32"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="494"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="505"/>
         <source>Audio</source>
         <translation type="unfinished">Audio</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/AudioApiSection.qml" line="44"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/AudioApiSection.qml" line="68"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/AudioApiSection.qml" line="102"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/AudioApiSection.qml" line="152"/>
         <source>Audio API:</source>
         <translation type="unfinished">Audio API:</translation>
     </message>
@@ -12035,103 +12090,133 @@ Published under the &lt;a href=&quot;%1&quot;&gt;GNU General Public License vers
         <translation type="unfinished">Update checking requires network access. In order to protect your privacy, MuseScore Studio does not store any personal information. See our &lt;a href=&quot;%1&quot;&gt;privacy policy&lt;/a&gt; for more info.</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/AutoSaveSection.qml" line="30"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/AutoSaveSection.qml" line="32"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/AutoSaveSection.qml" line="105"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="378"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="379"/>
         <source>Auto save</source>
         <translation type="unfinished">Auto save</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/AutoSaveSection.qml" line="49"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/AutoSaveSection.qml" line="56"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/AutoSaveSection.qml" line="125"/>
         <source>Auto save every:</source>
         <translation type="unfinished">Auto save every:</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/BrailleAdvancedSection.qml" line="29"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/AutoSaveSection.qml" line="106"/>
+        <source>Periodically back up open scores while you work</source>
+        <translation type="unfinished">Periodically back up open scores while you work</translation>
+    </message>
+    <message>
+        <location filename="../../src/appshell/qml/Preferences/internal/BrailleAdvancedSection.qml" line="31"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="689"/>
         <source>Advanced options</source>
         <translation type="unfinished">Advanced options</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/BrailleAdvancedSection.qml" line="41"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/BrailleAdvancedSection.qml" line="43"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="690"/>
         <source>Braille table for lyrics:</source>
         <translation type="unfinished">Braille table for lyrics:</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/BrailleAdvancedSection.qml" line="57"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/BrailleAdvancedSection.qml" line="66"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="690"/>
         <source>Interval direction:</source>
         <translation type="unfinished">Interval direction:</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/BrailleSection.qml" line="31"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/BrailleSection.qml" line="32"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="679"/>
         <source>Enable/disable</source>
         <translation type="unfinished">Enable/disable</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/BrailleSection.qml" line="40"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/BrailleSection.qml" line="41"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="680"/>
         <source>Show braille panel</source>
         <translation type="unfinished">Show braille panel</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/CharsetsSection.qml" line="29"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/CharsetsSection.qml" line="30"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="591"/>
         <source>Character set used when importing binary files</source>
         <translation type="unfinished">Character set used when importing binary files</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/CharsetsSection.qml" line="37"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/CharsetsSection.qml" line="38"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="592"/>
         <source>Overture import character set:</source>
         <translation type="unfinished">Overture import character set:</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/ColorAndWallpaperSection.qml" line="62"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/ColorAndWallpaperSection.qml" line="63"/>
         <source>Color:</source>
         <translation type="unfinished">Color:</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/ColorAndWallpaperSection.qml" line="95"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/ColorAndWallpaperSection.qml" line="96"/>
         <source>Wallpaper:</source>
         <translation type="unfinished">Wallpaper:</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/CommonAudioApiConfiguration.qml" line="53"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/CommonAudioApiConfiguration.qml" line="57"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="495"/>
         <source>Audio device:</source>
         <translation type="unfinished">Audio device:</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/CommonAudioApiConfiguration.qml" line="71"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/CommonAudioApiConfiguration.qml" line="82"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="506"/>
         <source>Buffer size:</source>
         <translation type="unfinished">Buffer size:</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/CommonAudioApiConfiguration.qml" line="89"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/CommonAudioApiConfiguration.qml" line="107"/>
         <source>Sample rate:</source>
         <translation type="unfinished">Sample rate:</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/DefaultFilesSection.qml" line="31"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/DefaultFilesSection.qml" line="33"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="482"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="483"/>
         <source>Default files</source>
         <translation type="unfinished">Default files</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/FoldersSection.qml" line="31"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/DefaultFilesSection.qml" line="47"/>
+        <source>Applied automatically when creating new scores.</source>
+        <translation type="unfinished">Applied automatically when creating new scores.</translation>
+    </message>
+    <message>
+        <location filename="../../src/appshell/qml/Preferences/internal/FoldersSection.qml" line="33"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="171"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="645"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="655"/>
         <location filename="../../src/appshell/view/preferences/preferencesmodel.cpp" line="194"/>
         <source>Folders</source>
         <translation type="unfinished">Folders</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/FoldersSection.qml" line="63"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/FoldersSection.qml" line="77"/>
         <source>Choose %1 folder</source>
         <translation type="unfinished">Choose %1 folder</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/ImportStyleSection.qml" line="30"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/ImportStyleSection.qml" line="32"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="581"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="582"/>
         <source>Style used for import</source>
         <translation type="unfinished">Style used for import</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/ImportStyleSection.qml" line="56"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/ImportStyleSection.qml" line="58"/>
         <source>Built-in style</source>
         <translation type="unfinished">Built-in style</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/ImportStyleSection.qml" line="80"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/ImportStyleSection.qml" line="82"/>
         <source>Use style file:</source>
         <translation type="unfinished">Use style file:</translation>
     </message>
@@ -12141,311 +12226,368 @@ Published under the &lt;a href=&quot;%1&quot;&gt;GNU General Public License vers
         <translation type="unfinished">Keyboard layout</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/LanguagesSection.qml" line="30"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/LanguagesSection.qml" line="32"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="182"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="183"/>
         <source>Languages</source>
         <translation type="unfinished">Languages</translation>
+    </message>
+    <message>
+        <location filename="../../src/appshell/qml/Preferences/internal/LanguagesSection.qml" line="89"/>
+        <source>Interface language</source>
+        <translation type="unfinished">Interface language</translation>
     </message>
     <message>
         <source>Check for language updates</source>
         <translation type="unfinished">Check for language updates</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/AudioApiSection.qml" line="76"/>
-        <location filename="../../src/appshell/qml/Preferences/internal/LanguagesSection.qml" line="69"/>
-        <location filename="../../src/appshell/qml/Preferences/internal/SkinSection.qml" line="258"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/AudioApiSection.qml" line="88"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/AudioApiSection.qml" line="133"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/LanguagesSection.qml" line="76"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/LanguagesSection.qml" line="121"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/SkinSection.qml" line="639"/>
         <source>Restart required</source>
         <translation type="unfinished">Restart required</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/MeiSection.qml" line="30"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/MeiSection.qml" line="31"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="621"/>
         <source>MEI</source>
         <extracomment>MEI refers to a file format that can be imported and exported in MuseScore. It stands for Music Encoding Initiative.</extracomment>
         <translation type="unfinished">MEI</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/MeiSection.qml" line="40"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/MeiSection.qml" line="41"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="622"/>
         <source>Import MEI layout</source>
         <translation type="unfinished">Import MEI layout</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/MidiDevicesSection.qml" line="42"/>
-        <location filename="../../src/appshell/qml/Preferences/internal/MidiSection.qml" line="29"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/MidiDevicesSection.qml" line="44"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/MidiSection.qml" line="30"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="515"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="611"/>
         <source>MIDI</source>
         <translation type="unfinished">MIDI</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/MidiDevicesSection.qml" line="47"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/MidiDevicesSection.qml" line="49"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="516"/>
         <source>MIDI input:</source>
         <translation type="unfinished">MIDI input:</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/MidiDevicesSection.qml" line="63"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/MidiDevicesSection.qml" line="72"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="516"/>
         <source>MIDI output:</source>
         <translation type="unfinished">MIDI output:</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/MidiSection.qml" line="39"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/MidiSection.qml" line="40"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="612"/>
         <source>Shortest note:</source>
         <translation type="unfinished">Shortest note:</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/MiscellaneousSection.qml" line="30"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/MiscellaneousSection.qml" line="31"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="366"/>
         <source>Miscellaneous</source>
         <translation type="unfinished">Miscellaneous</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/MiscellaneousSection.qml" line="39"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/MiscellaneousSection.qml" line="40"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="367"/>
         <source>Proximity for selecting elements:</source>
         <translation type="unfinished">Proximity for selecting elements:</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/MixerSection.qml" line="30"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/MixerSection.qml" line="31"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="525"/>
         <source>Mixer</source>
         <translation type="unfinished">Mixer</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/MixerSection.qml" line="41"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/MixerSection.qml" line="42"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="526"/>
         <source>Toggle track mute by showing/hiding instruments in the Layout panel</source>
         <translation type="unfinished">Toggle track mute by showing/hiding instruments in the Layout panel</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/MusicXmlSection.qml" line="29"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/MusicXmlSection.qml" line="32"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="601"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="602"/>
         <source>MusicXML</source>
         <translation type="unfinished">MusicXML</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/MusicXmlSection.qml" line="45"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/MusicXmlSection.qml" line="48"/>
         <source>Import layout</source>
         <translation type="unfinished">Import layout</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/MusicXmlSection.qml" line="60"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/MusicXmlSection.qml" line="70"/>
         <source>Import system and page breaks</source>
         <translation type="unfinished">Import system and page breaks</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/MusicXmlSection.qml" line="75"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/MusicXmlSection.qml" line="92"/>
         <source>Apply default typeface (Edwin) to imported scores</source>
         <translation type="unfinished">Apply default typeface (Edwin) to imported scores</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/MusicXmlSection.qml" line="90"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/MusicXmlSection.qml" line="114"/>
         <source>Infer text type based on content where possible</source>
         <translation type="unfinished">Infer text type based on content where possible</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/NoteInput/FretboardDiagramsSection.qml" line="35"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/NoteInput/FretboardDiagramsSection.qml" line="36"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="460"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="461"/>
         <source>Fretboard diagrams</source>
         <translation type="unfinished">Fretboard diagrams</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/NoteInput/FretboardDiagramsSection.qml" line="41"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/NoteInput/FretboardDiagramsSection.qml" line="42"/>
         <source>Never autofill fretboard diagrams when changing chord symbols</source>
         <translation type="unfinished">Never autofill fretboard diagrams when changing chord symbols</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/NoteInput/MidiInputSection.qml" line="33"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/NoteInput/MidiInputSection.qml" line="35"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="420"/>
         <source>MIDI devices</source>
         <translation type="unfinished">MIDI devices</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/NoteInput/MidiInputSection.qml" line="72"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/NoteInput/MidiInputSection.qml" line="81"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/NoteInput/MidiInputSection.qml" line="94"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="421"/>
         <source>Enable MIDI input</source>
         <translation type="unfinished">Enable MIDI input</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/NoteInput/MidiInputSection.qml" line="81"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/NoteInput/MidiInputSection.qml" line="119"/>
         <source>When pressing a key, begin note input at the selected measure, note, or rest</source>
         <translation type="unfinished">When pressing a key, begin note input at the selected measure, note, or rest</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/NoteInput/MidiInputSection.qml" line="96"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/NoteInput/MidiInputSection.qml" line="141"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="430"/>
         <source>Real-time input modes</source>
         <translation type="unfinished">Real-time input modes</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/NoteInput/MidiInputSection.qml" line="109"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/NoteInput/MidiInputSection.qml" line="154"/>
         <source>Advance to next note on key release</source>
         <translation type="unfinished">Advance to next note on key release</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/NoteInput/MidiInputSection.qml" line="126"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/NoteInput/MidiInputSection.qml" line="177"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="431"/>
         <source>Delay between notes:</source>
         <translation type="unfinished">Delay between notes:</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/NoteInput/NoteColorsSection.qml" line="37"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/NoteInput/NoteColorsSection.qml" line="41"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="470"/>
         <source>Note colors</source>
         <translation type="unfinished">Note colors</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/NoteInput/NoteColorsSection.qml" line="43"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/NoteInput/NoteColorsSection.qml" line="47"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="471"/>
         <source>Color notes outside of usable pitch range</source>
         <translation type="unfinished">Color notes outside of usable pitch range</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/NoteInput/NoteColorsSection.qml" line="58"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/NoteInput/NoteColorsSection.qml" line="69"/>
         <source>Color guitar bends and hammer-ons/pull-offs outside of playable range</source>
         <translation type="unfinished">Color guitar bends and hammer-ons/pull-offs outside of playable range</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/NoteInput/NoteInputSection.qml" line="33"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/NoteInput/NoteInputSection.qml" line="35"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="164"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="390"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="400"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="410"/>
         <location filename="../../src/appshell/view/preferences/preferencesmodel.cpp" line="173"/>
         <source>Note input</source>
         <translation type="unfinished">Note input</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/NoteInput/NoteInputSection.qml" line="48"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/NoteInput/NoteInputSection.qml" line="72"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/NoteInput/NoteInputSection.qml" line="136"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="391"/>
         <source>Default input mode:</source>
         <translation type="unfinished">Default input mode:</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/NoteInput/NoteInputSection.qml" line="62"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/NoteInput/NoteInputSection.qml" line="86"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/NoteInput/NoteInputSection.qml" line="174"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="401"/>
         <source>Apply accidentals, augmentation dots, and articulations:</source>
         <translation type="unfinished">Apply accidentals, augmentation dots, and articulations:</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/NoteInput/NoteInputSection.qml" line="69"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/NoteInput/NoteInputSection.qml" line="93"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/NoteInput/NoteInputSection.qml" line="191"/>
         <source>To next note entered</source>
         <translation type="unfinished">To next note entered</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/NoteInput/NoteInputSection.qml" line="70"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/NoteInput/NoteInputSection.qml" line="94"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/NoteInput/NoteInputSection.qml" line="192"/>
         <source>To previous note entered</source>
         <translation type="unfinished">To previous note entered</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/NoteInput/NoteInputSection.qml" line="81"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/NoteInput/NoteInputSection.qml" line="105"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/NoteInput/NoteInputSection.qml" line="208"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="411"/>
         <source>Input by duration mode cursor:</source>
         <translation type="unfinished">Input by duration mode cursor:</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/NoteInput/NoteInputSection.qml" line="88"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/NoteInput/NoteInputSection.qml" line="112"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/NoteInput/NoteInputSection.qml" line="224"/>
         <source>Above staff</source>
         <translation type="unfinished">Above staff</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/NoteInput/NoteInputSection.qml" line="89"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/NoteInput/NoteInputSection.qml" line="113"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/NoteInput/NoteInputSection.qml" line="225"/>
         <source>On staff</source>
         <translation type="unfinished">On staff</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/NoteInput/NotePreviewSection.qml" line="53"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/NoteInput/NotePreviewSection.qml" line="57"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="440"/>
         <source>Note preview</source>
         <translation type="unfinished">Note preview</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/NoteInput/NotePreviewSection.qml" line="82"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/NoteInput/NotePreviewSection.qml" line="93"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/NoteInput/NotePreviewSection.qml" line="106"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="441"/>
         <source>Hear playback when adding, editing, and selecting notes</source>
         <translation type="unfinished">Hear playback when adding, editing, and selecting notes</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/NoteInput/NotePreviewSection.qml" line="89"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/NoteInput/NotePreviewSection.qml" line="129"/>
         <source>Playback duration:</source>
         <translation type="unfinished">Playback duration:</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/NoteInput/NotePreviewSection.qml" line="112"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/NoteInput/NotePreviewSection.qml" line="159"/>
         <source>Play chord when editing</source>
         <translation type="unfinished">Play chord when editing</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/NoteInput/NotePreviewSection.qml" line="129"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/NoteInput/NotePreviewSection.qml" line="182"/>
         <source>Play chord symbols and Nashville numbers</source>
         <translation type="unfinished">Play chord symbols and Nashville numbers</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/NoteInput/NotePreviewSection.qml" line="146"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/NoteInput/NotePreviewSection.qml" line="205"/>
         <source>Play when setting pitch (input by duration mode only)</source>
         <translation type="unfinished">Play when setting pitch (input by duration mode only)</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/NoteInput/NotePreviewSection.qml" line="163"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/NoteInput/NotePreviewSection.qml" line="228"/>
         <source>Play preview notes with score dynamics</source>
         <translation type="unfinished">Play preview notes with score dynamics</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/NoteInput/NotePreviewSection.qml" line="180"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/NoteInput/NotePreviewSection.qml" line="251"/>
         <source>Play MIDI input</source>
         <translation type="unfinished">Play MIDI input</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/NoteInput/NotePreviewSection.qml" line="195"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/NoteInput/NotePreviewSection.qml" line="273"/>
         <source>Play MIDI notes with velocity and duration during note input</source>
         <translation type="unfinished">Play MIDI notes with velocity and duration during note input</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/NoteInput/VoiceAssignmentSection.qml" line="35"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/NoteInput/VoiceAssignmentSection.qml" line="38"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="450"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="451"/>
         <source>Voice assignment</source>
         <translation type="unfinished">Voice assignment</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/NoteInput/VoiceAssignmentSection.qml" line="39"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/NoteInput/VoiceAssignmentSection.qml" line="42"/>
         <source>When entered, dynamics and hairpins should affect:</source>
         <translation type="unfinished">When entered, dynamics and hairpins should affect:</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/NoteInput/VoiceAssignmentSection.qml" line="46"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/NoteInput/VoiceAssignmentSection.qml" line="62"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/NoteInput/VoiceAssignmentSection.qml" line="112"/>
         <source>All voices on the instrument</source>
         <translation type="unfinished">All voices on the instrument</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/NoteInput/VoiceAssignmentSection.qml" line="62"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/NoteInput/VoiceAssignmentSection.qml" line="78"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/NoteInput/VoiceAssignmentSection.qml" line="113"/>
         <source>Only the voice they are applied to</source>
         <translation type="unfinished">Only the voice they are applied to</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/OnlineSoundsSection.qml" line="30"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/OnlineSoundsSection.qml" line="32"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="535"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="536"/>
         <source>Online sounds</source>
         <translation type="unfinished">Online sounds</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/OnlineSoundsSection.qml" line="53"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/OnlineSoundsSection.qml" line="54"/>
         <source>Show error dialog when online sounds cannot be processed</source>
         <translation type="unfinished">Show error dialog when online sounds cannot be processed</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/OnlineSoundsSection.qml" line="69"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/OnlineSoundsSection.qml" line="77"/>
         <source>Automatically process online sounds in the background</source>
         <translation type="unfinished">Automatically process online sounds in the background</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/OnlineSoundsSection.qml" line="103"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/OnlineSoundsSection.qml" line="129"/>
         <source>To process online sounds, press ‘Process online sounds’ in the status bar at the bottom of the app window</source>
         <translation type="unfinished">To process online sounds, press ‘Process online sounds’ in the status bar at the bottom of the app window</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/OnlineSoundsSection.qml" line="115"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/OnlineSoundsSection.qml" line="150"/>
         <source>Show processing visualization:</source>
         <translation type="unfinished">Show processing visualization:</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/OnlineSoundsSection.qml" line="125"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/OnlineSoundsSection.qml" line="160"/>
         <source>Always</source>
         <translation type="unfinished">Always</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/OnlineSoundsSection.qml" line="128"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/OnlineSoundsSection.qml" line="163"/>
         <source>Only if processing is unfinished during playback</source>
         <translation type="unfinished">Only if processing is unfinished during playback</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/OnlineSoundsSection.qml" line="131"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/OnlineSoundsSection.qml" line="166"/>
         <source>Never</source>
         <translation type="unfinished">Never</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesButtonsPanel.qml" line="50"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesButtonsPanel.qml" line="82"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesButtonsPanel.qml" line="345"/>
         <source>Reset preferences</source>
         <translation type="unfinished">Reset preferences</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/ProgramStartSection.qml" line="31"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="192"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="193"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/ProgramStartSection.qml" line="33"/>
         <source>Program start</source>
         <translation type="unfinished">Program start</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/ProgramStartSection.qml" line="88"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/ProgramStartSection.qml" line="91"/>
         <source>Choose starting score</source>
         <translation type="unfinished">Choose starting score</translation>
     </message>
@@ -12476,83 +12618,116 @@ Published under the &lt;a href=&quot;%1&quot;&gt;GNU General Public License vers
         <translation type="unfinished">Generate MP3 audio for private cloud scores</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/ScrollPagesSection.qml" line="30"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="346"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="347"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="356"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/ScrollPagesSection.qml" line="33"/>
         <source>Scroll pages</source>
         <translation type="unfinished">Scroll pages</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/ScrollPagesSection.qml" line="48"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/ScrollPagesSection.qml" line="57"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/ScrollPagesSection.qml" line="106"/>
         <source>Horizontal</source>
         <translation type="unfinished">Horizontal</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/ScrollPagesSection.qml" line="49"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/ScrollPagesSection.qml" line="58"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/ScrollPagesSection.qml" line="111"/>
         <source>Vertical</source>
         <translation type="unfinished">Vertical</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/ScrollPagesSection.qml" line="80"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/ScrollPagesSection.qml" line="107"/>
+        <source>Pages flow left to right</source>
+        <translation type="unfinished">Pages flow left to right</translation>
+    </message>
+    <message>
+        <location filename="../../src/appshell/qml/Preferences/internal/ScrollPagesSection.qml" line="112"/>
+        <source>Pages flow top to bottom</source>
+        <translation type="unfinished">Pages flow top to bottom</translation>
+    </message>
+    <message>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="357"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/ScrollPagesSection.qml" line="397"/>
         <source>Limit scroll area to page borders</source>
         <translation type="unfinished">Limit scroll area to page borders</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/ThemeAdditionalOptionsSection.qml" line="38"/>
+        <location filename="../../src/appshell/qml/Preferences/AppearancePreferencesPage.qml" line="381"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="315"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/ScoreCanvasPreview.qml" line="339"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/ThemeAdditionalOptionsSection.qml" line="41"/>
         <source>Invert score</source>
         <translation type="unfinished">Invert score</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/ThemesSection.qml" line="32"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/ThemesSection.qml" line="34"/>
         <source>High contrast themes</source>
         <translation type="unfinished">High contrast themes</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/ThemesSection.qml" line="32"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="224"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="225"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="234"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="244"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="254"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/ThemesSection.qml" line="34"/>
         <source>Themes</source>
         <translation type="unfinished">Themes</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/ThemesSection.qml" line="78"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="235"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/ThemesSection.qml" line="361"/>
         <source>Follow system theme</source>
         <translation type="unfinished">Follow system theme</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/ThemesSection.qml" line="93"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="245"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/ThemesSection.qml" line="383"/>
         <source>Enable high-contrast</source>
         <translation type="unfinished">Enable high-contrast</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/UiColorsSection.qml" line="32"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="264"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="265"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/UiColorsSection.qml" line="34"/>
         <source>UI colors</source>
         <translation type="unfinished">UI colors</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/UiColorsSection.qml" line="48"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/UiColorsSection.qml" line="50"/>
         <source>Text and icons:</source>
         <translation type="unfinished">Text and icons:</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/UiColorsSection.qml" line="49"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/UiColorsSection.qml" line="51"/>
         <source>Disabled text:</source>
         <translation type="unfinished">Disabled text:</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/UiColorsSection.qml" line="50"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/UiColorsSection.qml" line="52"/>
         <source>Border color:</source>
         <translation type="unfinished">Border color:</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/UiFontSection.qml" line="29"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="161"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="274"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="284"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/UiFontSection.qml" line="31"/>
         <location filename="../../src/appshell/view/preferences/preferencesmodel.cpp" line="164"/>
         <source>Appearance</source>
         <translation type="unfinished">Appearance</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/UiFontSection.qml" line="42"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="275"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/UiFontSection.qml" line="44"/>
         <source>Font face:</source>
         <translation type="unfinished">Font face:</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/UiFontSection.qml" line="57"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="285"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/UiFontSection.qml" line="66"/>
         <source>Body text size:</source>
         <translation type="unfinished">Body text size:</translation>
     </message>
@@ -12565,29 +12740,42 @@ Published under the &lt;a href=&quot;%1&quot;&gt;GNU General Public License vers
         <translation type="unfinished">Show welcome screen when MuseScore Studio launches</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/ZoomSection.qml" line="30"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="326"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="336"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/ZoomSection.qml" line="32"/>
         <source>Zoom</source>
         <translation type="unfinished">Zoom</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/ZoomSection.qml" line="48"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="327"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/ZoomSection.qml" line="57"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/ZoomSection.qml" line="109"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/ZoomSection.qml" line="130"/>
         <source>Default zoom:</source>
         <translation type="unfinished">Default zoom:</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/ZoomSection.qml" line="94"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="337"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/ZoomSection.qml" line="174"/>
         <source>Mouse zoom precision:</source>
         <translation type="unfinished">Mouse zoom precision:</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/PercussionPreferencesPage.qml" line="139"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="569"/>
+        <location filename="../../src/appshell/qml/Preferences/PercussionPreferencesPage.qml" line="153"/>
         <source>Legacy panel</source>
         <translation type="unfinished">Legacy panel</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/PreferencesDialog.qml" line="34"/>
+        <location filename="../../src/appshell/qml/Preferences/PreferencesDialog.qml" line="42"/>
         <source>Preferences</source>
         <translation type="unfinished">Preferences</translation>
+    </message>
+    <message>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesMenu.qml" line="293"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesMenu.qml" line="353"/>
+        <source>Search settings…</source>
+        <translation type="unfinished">Search settings…</translation>
     </message>
     <message>
         <location filename="../../src/appshell/view/preferences/appearancepreferencesmodel.cpp" line="45"/>
@@ -12623,18 +12811,18 @@ Published under the &lt;a href=&quot;%1&quot;&gt;GNU General Public License vers
         <translation type="unfinished">Input, Engrave and Preview modes</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/view/preferences/appearancepreferencesmodel.cpp" line="146"/>
+        <location filename="../../src/appshell/view/preferences/appearancepreferencesmodel.cpp" line="150"/>
         <source>%1 is used the next time MuseScore Studio starts.</source>
         <extracomment>%1 is the name of a look of the user interface, e.g. &quot;Atelier&quot;</extracomment>
         <translation type="unfinished">%1 is used the next time MuseScore Studio starts.</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/view/preferences/appearancepreferencesmodel.cpp" line="249"/>
+        <location filename="../../src/appshell/view/preferences/appearancepreferencesmodel.cpp" line="268"/>
         <source>Images</source>
         <translation type="unfinished">Images</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/view/preferences/appearancepreferencesmodel.cpp" line="250"/>
+        <location filename="../../src/appshell/view/preferences/appearancepreferencesmodel.cpp" line="269"/>
         <location filename="../../src/appshell/view/preferences/generalpreferencesmodel.cpp" line="220"/>
         <source>All</source>
         <translation type="unfinished">All</translation>
@@ -12658,16 +12846,19 @@ Published under the &lt;a href=&quot;%1&quot;&gt;GNU General Public License vers
         <translation type="unfinished">Down</translation>
     </message>
     <message>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="646"/>
         <location filename="../../src/appshell/view/preferences/folderspreferencesmodel.cpp" line="91"/>
         <source>Scores</source>
         <translation type="unfinished">Scores</translation>
     </message>
     <message>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="646"/>
         <location filename="../../src/appshell/view/preferences/folderspreferencesmodel.cpp" line="95"/>
         <source>Styles</source>
         <translation type="unfinished">Styles</translation>
     </message>
     <message>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="646"/>
         <location filename="../../src/appshell/view/preferences/folderspreferencesmodel.cpp" line="99"/>
         <source>Templates</source>
         <translation type="unfinished">Templates</translation>
@@ -12678,16 +12869,19 @@ Published under the &lt;a href=&quot;%1&quot;&gt;GNU General Public License vers
         <translation type="unfinished">Plugins</translation>
     </message>
     <message>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="656"/>
         <location filename="../../src/appshell/view/preferences/folderspreferencesmodel.cpp" line="107"/>
         <source>SoundFonts</source>
         <translation type="unfinished">SoundFonts</translation>
     </message>
     <message>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="656"/>
         <location filename="../../src/appshell/view/preferences/folderspreferencesmodel.cpp" line="112"/>
         <source>Musical symbol fonts</source>
         <translation type="unfinished">Musical symbol fonts</translation>
     </message>
     <message>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="656"/>
         <location filename="../../src/appshell/view/preferences/folderspreferencesmodel.cpp" line="118"/>
         <source>VST3</source>
         <translation type="unfinished">VST3</translation>
@@ -12783,11 +12977,13 @@ Published under the &lt;a href=&quot;%1&quot;&gt;GNU General Public License vers
         <translation type="unfinished">Choose default style for imports</translation>
     </message>
     <message>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="160"/>
         <location filename="../../src/appshell/view/preferences/preferencesmodel.cpp" line="161"/>
         <source>General</source>
         <translation type="unfinished">General</translation>
     </message>
     <message>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="162"/>
         <location filename="../../src/appshell/view/preferences/preferencesmodel.cpp" line="167"/>
         <source>Canvas</source>
         <translation type="unfinished">Canvas</translation>
@@ -12797,36 +12993,63 @@ Published under the &lt;a href=&quot;%1&quot;&gt;GNU General Public License vers
         <translation type="unfinished">Save &amp; publish</translation>
     </message>
     <message>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="35"/>
+        <source>General &amp; Appearance</source>
+        <translation type="unfinished">General &amp; Appearance</translation>
+    </message>
+    <message>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="40"/>
+        <source>Score &amp; Input</source>
+        <translation type="unfinished">Score &amp; Input</translation>
+    </message>
+    <message>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="45"/>
+        <source>Audio &amp; Hardware</source>
+        <translation type="unfinished">Audio &amp; Hardware</translation>
+    </message>
+    <message>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="50"/>
+        <source>Workflow &amp; Advanced</source>
+        <translation type="unfinished">Workflow &amp; Advanced</translation>
+    </message>
+    <message>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="163"/>
         <location filename="../../src/appshell/view/preferences/preferencesmodel.cpp" line="170"/>
         <source>Save</source>
         <translation type="unfinished">Save</translation>
     </message>
     <message>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="165"/>
         <location filename="../../src/appshell/view/preferences/preferencesmodel.cpp" line="176"/>
         <source>Score</source>
         <translation type="unfinished">Score</translation>
     </message>
     <message>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="166"/>
         <location filename="../../src/appshell/view/preferences/preferencesmodel.cpp" line="179"/>
         <source>Audio &amp; MIDI</source>
         <translation type="unfinished">Audio &amp; MIDI</translation>
     </message>
     <message>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="167"/>
         <location filename="../../src/appshell/view/preferences/preferencesmodel.cpp" line="182"/>
         <source>MIDI mappings</source>
         <translation type="unfinished">MIDI mappings</translation>
     </message>
     <message>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="168"/>
         <location filename="../../src/appshell/view/preferences/preferencesmodel.cpp" line="185"/>
         <source>Percussion</source>
         <translation type="unfinished">Percussion</translation>
     </message>
     <message>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="169"/>
         <location filename="../../src/appshell/view/preferences/preferencesmodel.cpp" line="188"/>
         <source>Import</source>
         <translation type="unfinished">Import</translation>
     </message>
     <message>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="170"/>
         <location filename="../../src/appshell/view/preferences/preferencesmodel.cpp" line="191"/>
         <source>Shortcuts</source>
         <translation type="unfinished">Shortcuts</translation>
@@ -12836,11 +13059,13 @@ Published under the &lt;a href=&quot;%1&quot;&gt;GNU General Public License vers
         <translation type="unfinished">Update</translation>
     </message>
     <message>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="172"/>
         <location filename="../../src/appshell/view/preferences/preferencesmodel.cpp" line="197"/>
         <source>Advanced</source>
         <translation type="unfinished">Advanced</translation>
     </message>
     <message>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="173"/>
         <location filename="../../src/appshell/view/preferences/preferencesmodel.cpp" line="200"/>
         <source>Braille</source>
         <translation type="unfinished">Braille</translation>
@@ -12886,19 +13111,85 @@ Published under the &lt;a href=&quot;%1&quot;&gt;GNU General Public License vers
         <translation type="unfinished">Choose default style for parts</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/SkinSection.qml" line="32"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="204"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="205"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="214"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/SkinSection.qml" line="35"/>
         <source>Interface skin</source>
         <translation type="unfinished">Interface skin</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/SkinSection.qml" line="54"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/SkinSection.qml" line="64"/>
         <source>How the window is arranged. Themes and accent color apply to every skin.</source>
         <translation type="unfinished">How the window is arranged. Themes and accent color apply to every skin.</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/SkinSection.qml" line="272"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="215"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/SkinSection.qml" line="439"/>
+        <source>Glass appearance</source>
+        <translation type="unfinished">Glass appearance</translation>
+    </message>
+    <message>
+        <location filename="../../src/appshell/qml/Preferences/internal/SkinSection.qml" line="475"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/SkinSection.qml" line="513"/>
+        <source>Standard</source>
+        <translation type="unfinished">Standard</translation>
+    </message>
+    <message>
+        <location filename="../../src/appshell/qml/Preferences/internal/SkinSection.qml" line="476"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/SkinSection.qml" line="514"/>
+        <source>Tinted</source>
+        <translation type="unfinished">Tinted</translation>
+    </message>
+    <message>
+        <location filename="../../src/appshell/qml/Preferences/internal/SkinSection.qml" line="653"/>
         <source>Restart now</source>
         <translation type="unfinished">Restart now</translation>
+    </message>
+    <message>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchResults.qml" line="110"/>
+        <source>No matching settings</source>
+        <translation type="unfinished">No matching settings</translation>
+    </message>
+    <message>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchResults.qml" line="120"/>
+        <source>Try a different keyword, or search directly in Shortcuts or Advanced settings below.</source>
+        <translation type="unfinished">Try a different keyword, or search directly in Shortcuts or Advanced settings below.</translation>
+    </message>
+    <message>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchResults.qml" line="335"/>
+        <source>More search options</source>
+        <translation type="unfinished">More search options</translation>
+    </message>
+    <message>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchResults.qml" line="389"/>
+        <source>Search in Shortcuts for “%1”</source>
+        <translation type="unfinished">Search in Shortcuts for “%1”</translation>
+    </message>
+    <message>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchResults.qml" line="390"/>
+        <source>Search in Advanced settings for “%1”</source>
+        <translation type="unfinished">Search in Advanced settings for “%1”</translation>
+    </message>
+    <message>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchResults.qml" line="392"/>
+        <source>Filter all keyboard shortcuts by this term</source>
+        <translation type="unfinished">Filter all keyboard shortcuts by this term</translation>
+    </message>
+    <message>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchResults.qml" line="393"/>
+        <source>Filter internal configuration keys by this term</source>
+        <translation type="unfinished">Filter internal configuration keys by this term</translation>
+    </message>
+    <message>
+        <location filename="../../src/appshell/qml/Preferences/internal/ScoreCanvasPreview.qml" line="294"/>
+        <source>Live preview</source>
+        <translation type="unfinished">Live preview</translation>
+    </message>
+    <message>
+        <location filename="../../src/appshell/qml/Preferences/PreferencesDialog.qml" line="94"/>
+        <source>Search results</source>
+        <translation type="unfinished">Search results</translation>
     </message>
 </context>
 <context>
@@ -13094,7 +13385,7 @@ Published under the &lt;a href=&quot;%1&quot;&gt;GNU General Public License vers
     <message>
         <location filename="../../src/framework/cloud/qml/Muse/Cloud/CloudScoresView.qml" line="185"/>
         <location filename="../../src/framework/cloud/qml/Muse/Cloud/internal/CloudItem.qml" line="189"/>
-        <location filename="../../src/framework/cloud/qml/Muse/Cloud/RequireAuthorizationDialog.qml" line="74"/>
+        <location filename="../../src/framework/cloud/qml/Muse/Cloud/RequireAuthorizationDialog.qml" line="78"/>
         <source>Create account</source>
         <translation type="unfinished">Create account</translation>
     </message>
@@ -13121,12 +13412,12 @@ Published under the &lt;a href=&quot;%1&quot;&gt;GNU General Public License vers
         <translation type="unfinished">Sign out</translation>
     </message>
     <message>
-        <location filename="../../src/framework/cloud/qml/Muse/Cloud/RequireAuthorizationDialog.qml" line="68"/>
+        <location filename="../../src/framework/cloud/qml/Muse/Cloud/RequireAuthorizationDialog.qml" line="72"/>
         <source>You are not signed in</source>
         <translation type="unfinished">You are not signed in</translation>
     </message>
     <message>
-        <location filename="../../src/framework/cloud/qml/Muse/Cloud/RequireAuthorizationDialog.qml" line="77"/>
+        <location filename="../../src/framework/cloud/qml/Muse/Cloud/RequireAuthorizationDialog.qml" line="81"/>
         <source>Log in</source>
         <translation type="unfinished">Log in</translation>
     </message>
@@ -13242,7 +13533,7 @@ Fret %1 on strings %2</source>
 Fret %1 on strings %2</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierToolBar.qml" line="292"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierToolBar.qml" line="443"/>
         <location filename="../../src/engraving/dom/check.cpp" line="145"/>
         <source>Full score</source>
         <translation type="unfinished">Full score</translation>
@@ -13398,39 +13689,39 @@ Fret %1 on strings %2</translation>
         <translation type="unfinished">String number</translation>
     </message>
     <message>
-        <location filename="../../src/engraving/dom/fret.cpp" line="1227"/>
-        <location filename="../../src/engraving/dom/fret.cpp" line="1328"/>
+        <location filename="../../src/engraving/dom/fret.cpp" line="1282"/>
+        <location filename="../../src/engraving/dom/fret.cpp" line="1383"/>
         <source>with chord symbol %1</source>
         <translation type="unfinished">with chord symbol %1</translation>
     </message>
     <message>
-        <location filename="../../src/engraving/dom/fret.cpp" line="1229"/>
-        <location filename="../../src/engraving/dom/fret.cpp" line="1329"/>
+        <location filename="../../src/engraving/dom/fret.cpp" line="1284"/>
+        <location filename="../../src/engraving/dom/fret.cpp" line="1384"/>
         <source>without chord symbol</source>
         <translation type="unfinished">without chord symbol</translation>
     </message>
     <message>
-        <location filename="../../src/engraving/dom/fret.cpp" line="1242"/>
+        <location filename="../../src/engraving/dom/fret.cpp" line="1297"/>
         <source>string %1</source>
         <translation type="unfinished">string %1</translation>
     </message>
     <message>
-        <location filename="../../src/engraving/dom/fret.cpp" line="1248"/>
+        <location filename="../../src/engraving/dom/fret.cpp" line="1303"/>
         <source>circle marker</source>
         <translation type="unfinished">circle marker</translation>
     </message>
     <message>
-        <location filename="../../src/engraving/dom/fret.cpp" line="1251"/>
+        <location filename="../../src/engraving/dom/fret.cpp" line="1306"/>
         <source>cross marker</source>
         <translation type="unfinished">cross marker</translation>
     </message>
     <message>
-        <location filename="../../src/engraving/dom/fret.cpp" line="1283"/>
+        <location filename="../../src/engraving/dom/fret.cpp" line="1338"/>
         <source>%1 and %2</source>
         <translation type="unfinished">%1 and %2</translation>
     </message>
     <message numerus="yes">
-        <location filename="../../src/engraving/dom/fret.cpp" line="1291"/>
+        <location filename="../../src/engraving/dom/fret.cpp" line="1346"/>
         <source>%n dot(s) on fret(s) %1</source>
         <extracomment>Omit the &quot;%n &quot; for the singular translation (and the &quot;(s)&quot; too)</extracomment>
         <translation type="unfinished">
@@ -13439,37 +13730,37 @@ Fret %1 on strings %2</translation>
         </translation>
     </message>
     <message>
-        <location filename="../../src/engraving/dom/fret.cpp" line="1303"/>
+        <location filename="../../src/engraving/dom/fret.cpp" line="1358"/>
         <source>fret %1</source>
         <translation type="unfinished">fret %1</translation>
     </message>
     <message>
-        <location filename="../../src/engraving/dom/fret.cpp" line="1307"/>
+        <location filename="../../src/engraving/dom/fret.cpp" line="1362"/>
         <source>barré %1</source>
         <translation type="unfinished">barré %1</translation>
     </message>
     <message>
-        <location filename="../../src/engraving/dom/fret.cpp" line="1309"/>
+        <location filename="../../src/engraving/dom/fret.cpp" line="1364"/>
         <source>beginning string %1</source>
         <translation type="unfinished">beginning string %1</translation>
     </message>
     <message>
-        <location filename="../../src/engraving/dom/fret.cpp" line="1312"/>
+        <location filename="../../src/engraving/dom/fret.cpp" line="1367"/>
         <source>and ending string %1</source>
         <translation type="unfinished">and ending string %1</translation>
     </message>
     <message>
-        <location filename="../../src/engraving/dom/fret.cpp" line="1315"/>
+        <location filename="../../src/engraving/dom/fret.cpp" line="1370"/>
         <source>partial barré %1 %2 %3</source>
         <translation type="unfinished">partial barré %1 %2 %3</translation>
     </message>
     <message>
-        <location filename="../../src/engraving/dom/fret.cpp" line="1324"/>
+        <location filename="../../src/engraving/dom/fret.cpp" line="1379"/>
         <source>no content</source>
         <translation type="unfinished">no content</translation>
     </message>
     <message numerus="yes">
-        <location filename="../../src/engraving/dom/fret.cpp" line="1333"/>
+        <location filename="../../src/engraving/dom/fret.cpp" line="1388"/>
         <source>%n string(s) total</source>
         <translation type="unfinished">
             <numerusform>%n string(s) total</numerusform>
@@ -13655,37 +13946,37 @@ Fret %1 on strings %2</translation>
         <translation type="unfinished">Annotations:</translation>
     </message>
     <message>
-        <location filename="../../src/engraving/dom/spanner.cpp" line="1650"/>
+        <location filename="../../src/engraving/dom/spanner.cpp" line="1655"/>
         <location filename="../../src/notation/internal/notationaccessibility.cpp" line="159"/>
         <source>Start measure: %1</source>
         <translation type="unfinished">Start measure: %1</translation>
     </message>
     <message>
-        <location filename="../../src/engraving/dom/spanner.cpp" line="1653"/>
+        <location filename="../../src/engraving/dom/spanner.cpp" line="1658"/>
         <location filename="../../src/notation/internal/notationaccessibility.cpp" line="161"/>
         <source>Start displayed measure: %1</source>
         <translation type="unfinished">Start displayed measure: %1</translation>
     </message>
     <message>
-        <location filename="../../src/engraving/dom/spanner.cpp" line="1656"/>
+        <location filename="../../src/engraving/dom/spanner.cpp" line="1661"/>
         <location filename="../../src/notation/internal/notationaccessibility.cpp" line="163"/>
         <source>Start beat: %1</source>
         <translation type="unfinished">Start beat: %1</translation>
     </message>
     <message>
-        <location filename="../../src/engraving/dom/spanner.cpp" line="1663"/>
+        <location filename="../../src/engraving/dom/spanner.cpp" line="1668"/>
         <location filename="../../src/notation/internal/notationaccessibility.cpp" line="166"/>
         <source>End measure: %1</source>
         <translation type="unfinished">End measure: %1</translation>
     </message>
     <message>
-        <location filename="../../src/engraving/dom/spanner.cpp" line="1666"/>
+        <location filename="../../src/engraving/dom/spanner.cpp" line="1671"/>
         <location filename="../../src/notation/internal/notationaccessibility.cpp" line="168"/>
         <source>End displayed measure: %1</source>
         <translation type="unfinished">End displayed measure: %1</translation>
     </message>
     <message>
-        <location filename="../../src/engraving/dom/spanner.cpp" line="1669"/>
+        <location filename="../../src/engraving/dom/spanner.cpp" line="1674"/>
         <location filename="../../src/notation/internal/notationaccessibility.cpp" line="170"/>
         <source>End beat: %1</source>
         <translation type="unfinished">End beat: %1</translation>
@@ -13974,42 +14265,42 @@ Fret %1 on strings %2</translation>
         <translation type="unfinished">File “%1” is critically corrupted and cannot be processed.</translation>
     </message>
     <message>
-        <location filename="../../src/engraving/internal/engravingconfiguration.cpp" line="98"/>
+        <location filename="../../src/engraving/internal/engravingconfiguration.cpp" line="100"/>
         <source>Voice %1 color</source>
         <translation type="unfinished">Voice %1 color</translation>
     </message>
     <message>
-        <location filename="../../src/engraving/internal/engravingconfiguration.cpp" line="112"/>
+        <location filename="../../src/engraving/internal/engravingconfiguration.cpp" line="114"/>
         <source>All voices color</source>
         <translation type="unfinished">All voices color</translation>
     </message>
     <message>
-        <location filename="../../src/engraving/internal/engravingconfiguration.cpp" line="133"/>
+        <location filename="../../src/engraving/internal/engravingconfiguration.cpp" line="135"/>
         <source>Frame color</source>
         <translation type="unfinished">Frame color</translation>
     </message>
     <message>
-        <location filename="../../src/engraving/internal/engravingconfiguration.cpp" line="140"/>
+        <location filename="../../src/engraving/internal/engravingconfiguration.cpp" line="144"/>
         <source>Score grey color</source>
         <translation type="unfinished">Score grey color</translation>
     </message>
     <message>
-        <location filename="../../src/engraving/internal/engravingconfiguration.cpp" line="144"/>
+        <location filename="../../src/engraving/internal/engravingconfiguration.cpp" line="152"/>
         <source>Formatting color</source>
         <translation type="unfinished">Formatting color</translation>
     </message>
     <message>
-        <location filename="../../src/engraving/internal/engravingconfiguration.cpp" line="151"/>
+        <location filename="../../src/engraving/internal/engravingconfiguration.cpp" line="161"/>
         <source>Invisible color</source>
         <translation type="unfinished">Invisible color</translation>
     </message>
     <message>
-        <location filename="../../src/engraving/internal/engravingconfiguration.cpp" line="158"/>
+        <location filename="../../src/engraving/internal/engravingconfiguration.cpp" line="170"/>
         <source>Desynchronized color</source>
         <translation type="unfinished">Desynchronized color</translation>
     </message>
     <message>
-        <location filename="../../src/engraving/internal/engravingconfiguration.cpp" line="165"/>
+        <location filename="../../src/engraving/internal/engravingconfiguration.cpp" line="179"/>
         <source>Do not save EIDs</source>
         <translation type="unfinished">Do not save EIDs</translation>
     </message>
@@ -18865,19 +19156,19 @@ Fret %1 on strings %2</translation>
 <context>
     <name>engraving/layoutbreaktype</name>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierLayoutPane.qml" line="85"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierLayoutPane.qml" line="92"/>
         <location filename="../../src/engraving/types/typesconv.cpp" line="2304"/>
         <source>System break</source>
         <translation type="unfinished">System break</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierLayoutPane.qml" line="86"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierLayoutPane.qml" line="93"/>
         <location filename="../../src/engraving/types/typesconv.cpp" line="2305"/>
         <source>Page break</source>
         <translation type="unfinished">Page break</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierLayoutPane.qml" line="87"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierLayoutPane.qml" line="94"/>
         <location filename="../../src/engraving/types/typesconv.cpp" line="2306"/>
         <source>Section break</source>
         <translation type="unfinished">Section break</translation>
@@ -21505,19 +21796,19 @@ Fret %1 on strings %2</translation>
 <context>
     <name>engraving/spacertype</name>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierLayoutPane.qml" line="92"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierLayoutPane.qml" line="103"/>
         <location filename="../../src/engraving/dom/spacer.cpp" line="176"/>
         <source>Staff spacer up</source>
         <translation type="unfinished">Staff spacer up</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierLayoutPane.qml" line="91"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierLayoutPane.qml" line="102"/>
         <location filename="../../src/engraving/dom/spacer.cpp" line="178"/>
         <source>Staff spacer down</source>
         <translation type="unfinished">Staff spacer down</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierLayoutPane.qml" line="93"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierLayoutPane.qml" line="104"/>
         <location filename="../../src/engraving/dom/spacer.cpp" line="180"/>
         <source>Staff spacer fixed down</source>
         <translation type="unfinished">Staff spacer fixed down</translation>
@@ -23870,7 +24161,8 @@ Fret %1 on strings %2</translation>
 <context>
     <name>extensions</name>
     <message>
-        <location filename="../../src/appshell/qml/HomePage/PluginsPage.qml" line="162"/>
+        <location filename="../../src/appshell/qml/HomePage/PluginsPage.qml" line="168"/>
+        <location filename="../../src/appshell/qml/HomePage/PluginsPage.qml" line="188"/>
         <source>Reload plugins</source>
         <translation type="unfinished">Reload plugins</translation>
     </message>
@@ -24025,71 +24317,71 @@ Fret %1 on strings %2</translation>
 <context>
     <name>fontdesign</name>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="187"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="218"/>
         <source>Save</source>
         <translation type="unfinished">Save</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="201"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="234"/>
         <source>Export…</source>
         <translation type="unfinished">Export…</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="223"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="257"/>
         <source>Install</source>
         <translation type="unfinished">Install</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="190"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="222"/>
         <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignCentral.qml" line="76"/>
         <source>Save font</source>
         <translation type="unfinished">Save font</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="204"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="238"/>
         <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignCentral.qml" line="88"/>
         <source>Export font as…</source>
         <translation type="unfinished">Export font as…</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="226"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="260"/>
         <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignCentral.qml" line="99"/>
         <source>Install to MuseScore music fonts folder</source>
         <translation type="unfinished">Install to MuseScore music fonts folder</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="145"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="170"/>
         <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignCentral.qml" line="115"/>
         <source>Undo</source>
         <translation type="unfinished">Undo</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="159"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="185"/>
         <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignCentral.qml" line="127"/>
         <source>Redo</source>
         <translation type="unfinished">Redo</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="420"/>
-        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="506"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="520"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="725"/>
         <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignCentral.qml" line="144"/>
         <source>Fit glyph to view</source>
         <translation type="unfinished">Fit glyph to view</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="401"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="500"/>
         <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignCentral.qml" line="156"/>
         <source>Import reference image (Alt+drag to move, Alt+wheel to scale)</source>
         <translation type="unfinished">Import reference image (Alt+drag to move, Alt+wheel to scale)</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="438"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="539"/>
         <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignCentral.qml" line="167"/>
         <source>Add glyph from another font…</source>
         <translation type="unfinished">Add glyph from another font…</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="177"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="207"/>
         <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignCentral.qml" line="178"/>
         <source>Check font (SMuFL validation)</source>
         <translation type="unfinished">Check font (SMuFL validation)</translation>
@@ -24105,89 +24397,89 @@ Fret %1 on strings %2</translation>
         <translation type="unfinished">Show/hide the properties panel</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="93"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="117"/>
         <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignCentral.qml" line="255"/>
         <source>Select / move (V)</source>
         <translation type="unfinished">Select / move (V)</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="94"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="118"/>
         <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignCentral.qml" line="256"/>
         <source>Edit nodes (A)</source>
         <translation type="unfinished">Edit nodes (A)</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="95"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="119"/>
         <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignCentral.qml" line="257"/>
         <source>Pen — straight (P)</source>
         <translation type="unfinished">Pen — straight (P)</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="96"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="120"/>
         <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignCentral.qml" line="258"/>
         <source>Pen — curve (C)</source>
         <translation type="unfinished">Pen — curve (C)</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="97"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="121"/>
         <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignCentral.qml" line="259"/>
         <source>Rectangle (R)</source>
         <translation type="unfinished">Rectangle (R)</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="98"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="122"/>
         <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignCentral.qml" line="260"/>
         <source>Ellipse (E)</source>
         <translation type="unfinished">Ellipse (E)</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="174"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="203"/>
         <source>Check font</source>
         <translation type="unfinished">Check font</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="290"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="388"/>
         <source>Snap</source>
         <translation type="unfinished">Snap</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="293"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="391"/>
         <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignCentral.qml" line="294"/>
         <source>Snap to units, staff lines and advance</source>
         <translation type="unfinished">Snap to units, staff lines and advance</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="314"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="412"/>
         <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignCentral.qml" line="317"/>
         <source>Union — merge selected contours, or all when nothing is selected</source>
         <translation type="unfinished">Union — merge selected contours, or all when nothing is selected</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="325"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="423"/>
         <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignCentral.qml" line="335"/>
         <source>Subtract — cut the selected contours out of the rest</source>
         <translation type="unfinished">Subtract — cut the selected contours out of the rest</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="336"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="434"/>
         <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignCentral.qml" line="353"/>
         <source>Intersect — keep the overlap of the selected contours and the rest</source>
         <translation type="unfinished">Intersect — keep the overlap of the selected contours and the rest</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="353"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="451"/>
         <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignCentral.qml" line="376"/>
         <source>Flip horizontally</source>
         <translation type="unfinished">Flip horizontally</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="364"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="462"/>
         <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignCentral.qml" line="394"/>
         <source>Flip vertically</source>
         <translation type="unfinished">Flip vertically</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="375"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="473"/>
         <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignCentral.qml" line="412"/>
         <source>Correct path directions — make nested contours punch holes</source>
         <translation type="unfinished">Correct path directions — make nested contours punch holes</translation>
@@ -24226,13 +24518,13 @@ Fret %1 on strings %2</translation>
     </message>
     <message>
         <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignCentral.qml" line="552"/>
-        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignHomeSection.qml" line="102"/>
+        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignHomeSection.qml" line="168"/>
         <source>New font…</source>
         <translation type="unfinished">New font…</translation>
     </message>
     <message>
         <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignCentral.qml" line="561"/>
-        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignHomeSection.qml" line="111"/>
+        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignHomeSection.qml" line="178"/>
         <source>Open font…</source>
         <translation type="unfinished">Open font…</translation>
     </message>
@@ -24242,282 +24534,282 @@ Fret %1 on strings %2</translation>
         <translation type="unfinished">Go to font design home</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignHomeSection.qml" line="82"/>
+        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignHomeSection.qml" line="145"/>
         <source>Font design</source>
         <translation type="unfinished">Font design</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignHomeSection.qml" line="91"/>
+        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignHomeSection.qml" line="155"/>
         <source>Design SMuFL music fonts: open an existing font, edit glyphs and metadata, and try the result directly in your scores.</source>
         <translation type="unfinished">Design SMuFL music fonts: open an existing font, edit glyphs and metadata, and try the result directly in your scores.</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignHomeSection.qml" line="119"/>
+        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignHomeSection.qml" line="187"/>
         <source>Open font design workspace</source>
         <translation type="unfinished">Open font design workspace</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignHomeSection.qml" line="132"/>
+        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignHomeSection.qml" line="202"/>
         <source>Recent fonts</source>
         <translation type="unfinished">Recent fonts</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignHomeSection.qml" line="168"/>
+        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignHomeSection.qml" line="241"/>
         <source>Installed music fonts</source>
         <translation type="unfinished">Installed music fonts</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignHomeSection.qml" line="182"/>
+        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignHomeSection.qml" line="258"/>
         <source>Refresh</source>
         <translation type="unfinished">Refresh</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignHomeSection.qml" line="196"/>
+        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignHomeSection.qml" line="294"/>
         <source>No fonts installed yet. Use “Install” in the font design editor to make a font available to MuseScore.</source>
         <translation type="unfinished">No fonts installed yet. Use “Install” in the font design editor to make a font available to MuseScore.</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignHomeSection.qml" line="231"/>
+        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignHomeSection.qml" line="336"/>
         <source>No metadata</source>
         <translation type="unfinished">No metadata</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignHomeSection.qml" line="241"/>
+        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignHomeSection.qml" line="348"/>
         <source>Open</source>
         <translation type="unfinished">Open</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignHomeSection.qml" line="243"/>
+        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignHomeSection.qml" line="351"/>
         <source>Open in the font design editor</source>
         <translation type="unfinished">Open in the font design editor</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignHomeSection.qml" line="251"/>
+        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignHomeSection.qml" line="359"/>
         <location filename="../../src/fontdesign/view/fontdesignpagemodel.cpp" line="344"/>
         <location filename="../../src/fontdesign/view/projectspagemodel.cpp" line="87"/>
         <source>New window</source>
         <translation type="unfinished">New window</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignHomeSection.qml" line="253"/>
+        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignHomeSection.qml" line="362"/>
         <source>Open in a new window</source>
         <translation type="unfinished">Open in a new window</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignHomeSection.qml" line="261"/>
+        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignHomeSection.qml" line="370"/>
         <source>Reveal</source>
         <translation type="unfinished">Reveal</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignHomeSection.qml" line="263"/>
+        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignHomeSection.qml" line="373"/>
         <source>Show the font file in the file manager</source>
         <translation type="unfinished">Show the font file in the file manager</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignHomeSection.qml" line="271"/>
+        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignHomeSection.qml" line="381"/>
         <source>Uninstall</source>
         <translation type="unfinished">Uninstall</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignHomeSection.qml" line="273"/>
+        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignHomeSection.qml" line="384"/>
         <source>Move the installed font folder to the trash</source>
         <translation type="unfinished">Move the installed font folder to the trash</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="46"/>
+        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="78"/>
         <source>sp</source>
         <translation type="unfinished">sp</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="109"/>
+        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="148"/>
         <source>Font</source>
         <translation type="unfinished">Font</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="119"/>
-        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="247"/>
+        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="160"/>
+        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="295"/>
         <source>Name</source>
         <translation type="unfinished">Name</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="135"/>
+        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="176"/>
         <source>Version</source>
         <translation type="unfinished">Version</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="155"/>
+        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="196"/>
         <source>Text font family</source>
         <translation type="unfinished">Text font family</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="171"/>
+        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="212"/>
         <source>Design size (dpt)</source>
         <translation type="unfinished">Design size (dpt)</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="191"/>
+        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="232"/>
         <source>Size range (dpt)</source>
         <translation type="unfinished">Size range (dpt)</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="224"/>
+        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="265"/>
         <source>Units per em</source>
         <translation type="unfinished">Units per em</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="237"/>
-        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="770"/>
+        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="283"/>
+        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="855"/>
         <source>Glyph</source>
         <translation type="unfinished">Glyph</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="261"/>
+        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="311"/>
         <source>Advance</source>
         <translation type="unfinished">Advance</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="276"/>
+        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="326"/>
         <source>Bounding box</source>
         <translation type="unfinished">Bounding box</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="291"/>
+        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="343"/>
         <source>Classes</source>
         <translation type="unfinished">Classes</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="307"/>
+        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="364"/>
         <source>Anchors</source>
         <translation type="unfinished">Anchors</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="369"/>
+        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="428"/>
         <source>No anchors</source>
         <translation type="unfinished">No anchors</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="388"/>
+        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="447"/>
         <source>Add anchor…</source>
         <translation type="unfinished">Add anchor…</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="402"/>
+        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="464"/>
         <source>Engraving defaults</source>
         <translation type="unfinished">Engraving defaults</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="443"/>
+        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="510"/>
         <source>Alternates</source>
         <translation type="unfinished">Alternates</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="465"/>
+        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="535"/>
         <source>Base glyph</source>
         <translation type="unfinished">Base glyph</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="470"/>
+        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="540"/>
         <source>Alternate name</source>
         <translation type="unfinished">Alternate name</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="473"/>
-        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="554"/>
-        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="638"/>
+        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="543"/>
+        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="629"/>
+        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="718"/>
         <source>Add</source>
         <translation type="unfinished">Add</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="518"/>
-        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="585"/>
-        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="669"/>
-        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="779"/>
+        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="588"/>
+        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="660"/>
+        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="749"/>
+        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="864"/>
         <source>PUA</source>
         <translation type="unfinished">PUA</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="529"/>
+        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="601"/>
         <source>Ligatures</source>
         <translation type="unfinished">Ligatures</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="551"/>
+        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="626"/>
         <source>Ligature name</source>
         <translation type="unfinished">Ligature name</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="597"/>
+        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="672"/>
         <source>Components (comma-separated)</source>
         <translation type="unfinished">Components (comma-separated)</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="603"/>
-        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="687"/>
+        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="678"/>
+        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="767"/>
         <source>Description</source>
         <translation type="unfinished">Description</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="613"/>
+        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="690"/>
         <source>Optional glyphs</source>
         <translation type="unfinished">Optional glyphs</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="635"/>
+        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="715"/>
         <source>Optional glyph name</source>
         <translation type="unfinished">Optional glyph name</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="681"/>
+        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="761"/>
         <source>Classes (comma-separated)</source>
         <translation type="unfinished">Classes (comma-separated)</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="697"/>
+        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="779"/>
         <source>Sets</source>
         <translation type="unfinished">Sets</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="719"/>
+        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="804"/>
         <source>Set id (e.g. ss01)</source>
         <translation type="unfinished">Set id (e.g. ss01)</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="722"/>
+        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="807"/>
         <source>Add set</source>
         <translation type="unfinished">Add set</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="734"/>
+        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="819"/>
         <source>Set id</source>
         <translation type="unfinished">Set id</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="739"/>
+        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="824"/>
         <source>Glyph name</source>
         <translation type="unfinished">Glyph name</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="742"/>
+        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="827"/>
         <source>Add glyph</source>
         <translation type="unfinished">Add glyph</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="794"/>
+        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="879"/>
         <source>alternateFor</source>
         <translation type="unfinished">alternateFor</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="800"/>
+        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="885"/>
         <source>Set type</source>
         <translation type="unfinished">Set type</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="807"/>
+        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignInspectorPanel.qml" line="892"/>
         <source>Set description</source>
         <translation type="unfinished">Set description</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/GlyphBrowserPanel.qml" line="62"/>
+        <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/GlyphBrowserPanel.qml" line="65"/>
         <source>Name or U+XXXX</source>
         <translation type="unfinished">Name or U+XXXX</translation>
     </message>
@@ -25306,49 +25598,54 @@ Fret %1 on strings %2</translation>
 <context>
     <name>global</name>
     <message>
-        <location filename="../../src/appshell/qml/AboutDialog.qml" line="157"/>
+        <location filename="../../src/appshell/qml/AboutDialog.qml" line="229"/>
+        <location filename="../../src/appshell/qml/AboutDialog.qml" line="320"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesButtonsPanel.qml" line="360"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesButtonsPanel.qml" line="378"/>
         <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/InstrumentsDialog.qml" line="112"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoFooter.qml" line="144"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/SelectMeasuresCountDialog.qml" line="107"/>
-        <location filename="../../src/playback/qml/MuseScore/Playback/SoundProfilesDialog.qml" line="255"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/AtelierPageSettingsDialog.qml" line="1161"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoFooter.qml" line="238"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/SelectMeasuresCountDialog.qml" line="111"/>
+        <location filename="../../src/playback/qml/MuseScore/Playback/SoundProfilesDialog.qml" line="289"/>
         <location filename="../../src/framework/global/internal/interactive.cpp" line="56"/>
         <source>OK</source>
         <translation type="unfinished">OK</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/FirstLaunchSetup/FirstLaunchSetupDialog.qml" line="125"/>
-        <location filename="../../src/project/qml/MuseScore/Project/NewScoreDialog.qml" line="156"/>
+        <location filename="../../src/project/qml/MuseScore/Project/NewScoreDialog.qml" line="173"/>
         <source>Back</source>
         <translation type="unfinished">Back</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/FirstLaunchSetup/FirstLaunchSetupDialog.qml" line="181"/>
-        <location filename="../../src/project/qml/MuseScore/Project/NewScoreDialog.qml" line="167"/>
+        <location filename="../../src/project/qml/MuseScore/Project/NewScoreDialog.qml" line="184"/>
         <source>Next</source>
         <translation type="unfinished">Next</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/AutoSaveSection.qml" line="73"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/AutoSaveSection.qml" line="79"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/AutoSaveSection.qml" line="135"/>
         <source>min</source>
         <comment>abbreviation of minutes</comment>
         <translation type="unfinished">min</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/MiscellaneousSection.qml" line="47"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/MiscellaneousSection.qml" line="48"/>
         <source>px</source>
         <comment>abbreviation of pixels</comment>
         <translation type="unfinished">px</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/NoteInput/MidiInputSection.qml" line="133"/>
-        <location filename="../../src/appshell/qml/Preferences/internal/NoteInput/NotePreviewSection.qml" line="97"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/NoteInput/MidiInputSection.qml" line="184"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/NoteInput/NotePreviewSection.qml" line="137"/>
         <source>ms</source>
         <extracomment>Abbreviation of &quot;milliseconds&quot;</extracomment>
         <translation type="unfinished">ms</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/internal/UiFontSection.qml" line="65"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/TextInspectorView.qml" line="150"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/UiFontSection.qml" line="74"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/TextInspectorView.qml" line="151"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/textstylepopup/TextStylePopup.qml" line="131"/>
         <source>pt</source>
         <extracomment>Abbreviation of &quot;points&quot;, used to specify a font size</extracomment>
@@ -25363,7 +25660,7 @@ Fret %1 on strings %2</translation>
     </message>
     <message>
         <location filename="../../src/framework/cloud/qml/Muse/Cloud/internal/CloudScoresListView.qml" line="210"/>
-        <location filename="../../src/project/qml/MuseScore/Project/AtelierScoresPage.qml" line="538"/>
+        <location filename="../../src/project/qml/MuseScore/Project/AtelierScoresPage.qml" line="591"/>
         <location filename="../../src/project/qml/MuseScore/Project/internal/ScoresPage/RecentScoresView.qml" line="145"/>
         <source>Size</source>
         <comment>file size</comment>
@@ -25376,13 +25673,15 @@ Fret %1 on strings %2</translation>
         <translation type="unfinished">Unknown</translation>
     </message>
     <message>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesButtonsPanel.qml" line="368"/>
         <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/AddGlyphFromFontDialog.qml" line="282"/>
         <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/NewFontDialog.qml" line="188"/>
-        <location filename="../../src/framework/cloud/qml/Muse/Cloud/RequireAuthorizationDialog.qml" line="71"/>
-        <location filename="../../src/framework/ui/qml/Muse/Ui/internal/ProgressDialog.qml" line="98"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoFooter.qml" line="128"/>
+        <location filename="../../src/framework/cloud/qml/Muse/Cloud/RequireAuthorizationDialog.qml" line="75"/>
+        <location filename="../../src/framework/ui/qml/Muse/Ui/internal/ProgressDialog.qml" line="137"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/AtelierPageSettingsDialog.qml" line="1080"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoFooter.qml" line="218"/>
         <location filename="../../src/palette/qml/MuseScore/Palette/internal/CreateCustomPalettePopup.qml" line="86"/>
-        <location filename="../../src/project/qml/MuseScore/Project/NewScoreDialog.qml" line="146"/>
+        <location filename="../../src/project/qml/MuseScore/Project/NewScoreDialog.qml" line="163"/>
         <location filename="../../src/framework/global/internal/interactive.cpp" line="69"/>
         <source>Cancel</source>
         <translation type="unfinished">Cancel</translation>
@@ -25397,8 +25696,8 @@ Fret %1 on strings %2</translation>
         <location filename="../../src/framework/shortcuts/qml/Muse/Shortcuts/EditShortcutDialogContent.qml" line="143"/>
         <location filename="../../src/framework/shortcuts/qml/Muse/Shortcuts/internal/MidiMappingBottomPanel.qml" line="69"/>
         <location filename="../../src/framework/shortcuts/qml/Muse/Shortcuts/internal/ShortcutsTopPanel.qml" line="79"/>
-        <location filename="../../src/framework/uicomponents/qml/Muse/UiComponents/TextInputField.qml" line="282"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/fretdiagrams/FretDiagramSettings.qml" line="178"/>
+        <location filename="../../src/framework/uicomponents/qml/Muse/UiComponents/TextInputField.qml" line="374"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/fretdiagrams/FretDiagramSettings.qml" line="182"/>
         <source>Clear</source>
         <translation type="unfinished">Clear</translation>
     </message>
@@ -25428,28 +25727,28 @@ Fret %1 on strings %2</translation>
         <translation type="unfinished">Show details</translation>
     </message>
     <message>
-        <location filename="../../src/framework/ui/qml/Muse/Ui/StandardDialogPanel.qml" line="92"/>
+        <location filename="../../src/framework/ui/qml/Muse/Ui/StandardDialogPanel.qml" line="163"/>
         <source>Question</source>
         <translation type="unfinished">Question</translation>
     </message>
     <message>
-        <location filename="../../src/framework/ui/qml/Muse/Ui/StandardDialogPanel.qml" line="93"/>
-        <location filename="../../src/framework/ui/qml/Muse/Ui/StandardDialogPanel.qml" line="98"/>
+        <location filename="../../src/framework/ui/qml/Muse/Ui/StandardDialogPanel.qml" line="164"/>
+        <location filename="../../src/framework/ui/qml/Muse/Ui/StandardDialogPanel.qml" line="169"/>
         <source>Information</source>
         <translation type="unfinished">Information</translation>
     </message>
     <message>
-        <location filename="../../src/framework/ui/qml/Muse/Ui/StandardDialogPanel.qml" line="94"/>
+        <location filename="../../src/framework/ui/qml/Muse/Ui/StandardDialogPanel.qml" line="165"/>
         <source>Warning</source>
         <translation type="unfinished">Warning</translation>
     </message>
     <message>
-        <location filename="../../src/framework/ui/qml/Muse/Ui/StandardDialogPanel.qml" line="95"/>
+        <location filename="../../src/framework/ui/qml/Muse/Ui/StandardDialogPanel.qml" line="166"/>
         <source>Error</source>
         <translation type="unfinished">Error</translation>
     </message>
     <message>
-        <location filename="../../src/framework/ui/qml/Muse/Ui/StandardDialogPanel.qml" line="204"/>
+        <location filename="../../src/framework/ui/qml/Muse/Ui/StandardDialogPanel.qml" line="294"/>
         <source>Don’t show this message again</source>
         <translation type="unfinished">Don’t show this message again</translation>
     </message>
@@ -25459,12 +25758,13 @@ Fret %1 on strings %2</translation>
         <translation type="unfinished">Delete</translation>
     </message>
     <message>
-        <location filename="../../src/commonscene/qml/MuseScore/Atelier/AtTabs.qml" line="70"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="696"/>
+        <location filename="../../src/commonscene/qml/MuseScore/Atelier/AtTabs.qml" line="361"/>
         <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontLintDialog.qml" line="171"/>
-        <location filename="../../src/framework/uicomponents/qml/Muse/UiComponents/PopupPanel.qml" line="160"/>
+        <location filename="../../src/framework/uicomponents/qml/Muse/UiComponents/PopupPanel.qml" line="258"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/NotationSwitchButton.qml" line="75"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PartsBottomPanel.qml" line="52"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/PartsDialog.qml" line="101"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/PartsDialog.qml" line="118"/>
         <location filename="../../src/framework/global/internal/interactive.cpp" line="68"/>
         <source>Close</source>
         <translation type="unfinished">Close</translation>
@@ -25513,26 +25813,26 @@ Fret %1 on strings %2</translation>
         <translation type="unfinished">percent</translation>
     </message>
     <message>
-        <location filename="../../src/framework/uicomponents/qml/Muse/UiComponents/VisibilityControls.qml" line="104"/>
+        <location filename="../../src/framework/uicomponents/qml/Muse/UiComponents/VisibilityControls.qml" line="105"/>
         <location filename="../../src/palette/qml/MuseScore/Palette/internal/TreePaletteHeader.qml" line="81"/>
         <source>Collapse</source>
         <extracomment>Collapse a tree item</extracomment>
         <translation type="unfinished">Collapse</translation>
     </message>
     <message>
-        <location filename="../../src/framework/uicomponents/qml/Muse/UiComponents/VisibilityControls.qml" line="106"/>
+        <location filename="../../src/framework/uicomponents/qml/Muse/UiComponents/VisibilityControls.qml" line="107"/>
         <location filename="../../src/palette/qml/MuseScore/Palette/internal/TreePaletteHeader.qml" line="83"/>
         <source>Expand</source>
         <extracomment>Expand a tree item</extracomment>
         <translation type="unfinished">Expand</translation>
     </message>
     <message>
-        <location filename="../../src/framework/workspace/qml/Muse/Workspace/NewWorkspaceDialog.qml" line="116"/>
+        <location filename="../../src/framework/workspace/qml/Muse/Workspace/NewWorkspaceDialog.qml" line="120"/>
         <source>Create</source>
         <translation type="unfinished">Create</translation>
     </message>
     <message>
-        <location filename="../../src/framework/workspace/qml/Muse/Workspace/WorkspacesDialog.qml" line="113"/>
+        <location filename="../../src/framework/workspace/qml/Muse/Workspace/WorkspacesDialog.qml" line="119"/>
         <source>Select</source>
         <translation type="unfinished">Select</translation>
     </message>
@@ -25736,23 +26036,23 @@ Fret %1 on strings %2</translation>
         <translation type="unfinished">B♯♯</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="336"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/internal/FretFrameGapsSection.qml" line="57"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/internal/FretFrameGapsSection.qml" line="73"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/internal/VerticalGapsSection.qml" line="68"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/internal/VerticalGapsSection.qml" line="86"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/internal/VerticalGapsSection.qml" line="114"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/internal/VerticalGapsSection.qml" line="132"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/images/ImageSettings.qml" line="61"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/images/ImageSettings.qml" line="101"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="371"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/internal/FretFrameGapsSection.qml" line="53"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/internal/FretFrameGapsSection.qml" line="66"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/internal/VerticalGapsSection.qml" line="67"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/internal/VerticalGapsSection.qml" line="81"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/internal/VerticalGapsSection.qml" line="108"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/internal/VerticalGapsSection.qml" line="122"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/images/ImageSettings.qml" line="71"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/images/ImageSettings.qml" line="117"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/measurerepeats/MeasureRepeatSettings.qml" line="57"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/mmrests/MMRestSettings.qml" line="68"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/notes/StemSettings.qml" line="106"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/parentheses/ParenthesisSettings.qml" line="56"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/parentheses/ParenthesisSettings.qml" line="73"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/stafftype/StaffTypeSettings.qml" line="69"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/EditGridSizeDialog.qml" line="90"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/EditGridSizeDialog.qml" line="131"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/stafftype/StaffTypeSettings.qml" line="65"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/EditGridSizeDialog.qml" line="94"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/EditGridSizeDialog.qml" line="135"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EditStyle/AccidentalsPage.qml" line="56"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EditStyle/AccidentalsPage.qml" line="70"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EditStyle/AccidentalsPage.qml" line="110"/>
@@ -25804,12 +26104,12 @@ Fret %1 on strings %2</translation>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/editors/EoCurveSetEditor.qml" line="635"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/editors/EoNumberEditor.qml" line="95"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/editors/EoOffsetEditor.qml" line="79"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoAllValuesView.qml" line="281"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="162"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="169"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="144"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="147"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="234"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoAllValuesView.qml" line="314"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="163"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="170"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="151"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="154"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="241"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BarlinesPage.qml" line="187"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BarlinesPage.qml" line="199"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="163"/>
@@ -25843,10 +26143,11 @@ Fret %1 on strings %2</translation>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="652"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="663"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="674"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="691"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="751"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="770"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FiguredBassPage.qml" line="85"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="690"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="706"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="766"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="785"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FiguredBassPage.qml" line="94"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/LyricsPage.qml" line="124"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/LyricsPage.qml" line="137"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RepeatsPage.qml" line="48"/>
@@ -25867,22 +26168,25 @@ Fret %1 on strings %2</translation>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SystemPage.qml" line="265"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SystemPage.qml" line="276"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/VoltasPage.qml" line="51"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PageSettings/StaffScaleGauge.qml" line="231"/>
         <location filename="../../src/palette/qml/MuseScore/Palette/PaletteCellPropertiesDialog.qml" line="105"/>
         <location filename="../../src/palette/qml/MuseScore/Palette/PaletteCellPropertiesDialog.qml" line="121"/>
-        <location filename="../../src/palette/qml/MuseScore/Palette/PalettePropertiesDialog.qml" line="131"/>
+        <location filename="../../src/palette/qml/MuseScore/Palette/PalettePropertiesDialog.qml" line="137"/>
         <location filename="../../src/notation/view/widgets/editstyle.cpp" line="2771"/>
         <source>sp</source>
         <extracomment>Abbreviation of &quot;spatium&quot;</extracomment>
         <translation type="unfinished">sp</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/internal/HorizontalMarginsSection.qml" line="53"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/internal/HorizontalMarginsSection.qml" line="69"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/internal/VerticalMarginsSection.qml" line="53"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/internal/VerticalMarginsSection.qml" line="69"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/images/ImageSettings.qml" line="61"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/images/ImageSettings.qml" line="101"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="234"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/internal/HorizontalMarginsSection.qml" line="49"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/internal/HorizontalMarginsSection.qml" line="62"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/internal/VerticalMarginsSection.qml" line="49"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/internal/VerticalMarginsSection.qml" line="62"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/images/ImageSettings.qml" line="71"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/images/ImageSettings.qml" line="117"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/AtelierPageSettingsDialog.qml" line="378"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="241"/>
+        <location filename="../../src/notation/view/pagesettingsmodel.cpp" line="282"/>
         <location filename="../../src/notation/view/widgets/editstyle.cpp" line="2771"/>
         <location filename="../../src/notation/view/widgets/pagesettings.cpp" line="166"/>
         <source>mm</source>
@@ -25895,7 +26199,7 @@ Fret %1 on strings %2</translation>
         <translation type="unfinished">s</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/TextSettings.qml" line="173"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/TextSettings.qml" line="172"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/textstylepopup/TextStylePopup.qml" line="389"/>
         <source>li</source>
         <extracomment>Stands for &quot;Lines&quot;. Used for text line spacing controls, for example.</extracomment>
@@ -25903,30 +26207,30 @@ Fret %1 on strings %2</translation>
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PartsBottomPanel.qml" line="66"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/PartsDialog.qml" line="112"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/PartsDialog.qml" line="129"/>
         <source>Open all</source>
         <translation type="unfinished">Open all</translation>
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PartsBottomPanel.qml" line="78"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/PartsDialog.qml" line="123"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/PartsDialog.qml" line="140"/>
         <source>Open selected</source>
         <translation type="unfinished">Open selected</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/PercussionPanelPadSwapDialog.qml" line="187"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/PercussionPanelPadSwapDialog.qml" line="191"/>
         <source>Remember my choice</source>
         <translation type="unfinished">Remember my choice</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/PercussionPanelPadSwapDialog.qml" line="203"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/PercussionPanelPadSwapDialog.qml" line="207"/>
         <source>This setting can be changed at any time in Preferences</source>
         <translation type="unfinished">This setting can be changed at any time in Preferences</translation>
     </message>
     <message>
-        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="470"/>
+        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="677"/>
         <location filename="../../src/palette/qml/MuseScore/Palette/PalettesPanel.qml" line="136"/>
-        <location filename="../../src/project/qml/MuseScore/Project/AtelierScoresPage.qml" line="498"/>
+        <location filename="../../src/project/qml/MuseScore/Project/AtelierScoresPage.qml" line="550"/>
         <location filename="../../src/project/qml/MuseScore/Project/internal/NewScore/TitleListView.qml" line="123"/>
         <location filename="../../src/project/qml/MuseScore/Project/internal/ScoresPage/ScoreGridItem.qml" line="231"/>
         <location filename="../../src/project/qml/MuseScore/Project/ScoresGridView.qml" line="200"/>
@@ -25961,18 +26265,18 @@ Fret %1 on strings %2</translation>
     </message>
     <message>
         <location filename="../../src/project/qml/MuseScore/Project/internal/Export/PdfSettingsPage.qml" line="51"/>
-        <location filename="../../src/project/qml/MuseScore/Project/internal/Export/PngSettingsPage.qml" line="50"/>
+        <location filename="../../src/project/qml/MuseScore/Project/internal/Export/PngSettingsPage.qml" line="52"/>
         <source>dpi</source>
         <extracomment>Dots per inch</extracomment>
         <translation type="unfinished">dpi</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/MuseScore/Project/MigrationDialog.qml" line="122"/>
+        <location filename="../../src/project/qml/MuseScore/Project/MigrationDialog.qml" line="125"/>
         <source>Don’t ask again</source>
         <translation type="unfinished">Don’t ask again</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/MuseScore/Project/NewScoreDialog.qml" line="179"/>
+        <location filename="../../src/project/qml/MuseScore/Project/NewScoreDialog.qml" line="196"/>
         <source>Done</source>
         <translation type="unfinished">Done</translation>
     </message>
@@ -26133,7 +26437,7 @@ Fret %1 on strings %2</translation>
         <translation type="unfinished">Apply</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierLayoutPane.qml" line="98"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierLayoutPane.qml" line="111"/>
         <location filename="../../src/framework/global/internal/interactive.cpp" line="73"/>
         <source>Reset</source>
         <translation type="unfinished">Reset</translation>
@@ -26144,6 +26448,8 @@ Fret %1 on strings %2</translation>
         <translation type="unfinished">Continue</translation>
     </message>
     <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/AtelierPageSettingsDialog.qml" line="379"/>
+        <location filename="../../src/notation/view/pagesettingsmodel.cpp" line="283"/>
         <location filename="../../src/notation/view/widgets/pagesettings.cpp" line="170"/>
         <source>in</source>
         <comment>abbreviation of inch</comment>
@@ -26504,24 +26810,24 @@ pickup measure</translation>
 <context>
     <name>inspector</name>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/common/ColorSection.qml" line="34"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/common/ColorSection.qml" line="35"/>
         <source>Color</source>
         <translation type="unfinished">Color</translation>
     </message>
     <message>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/common/DirectionSection.qml" line="34"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/ambituses/AmbitusSettings.qml" line="203"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/ambituses/AmbitusSettings.qml" line="185"/>
         <source>Direction</source>
         <translation type="unfinished">Direction</translation>
     </message>
     <message>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/common/DirectionSection.qml" line="46"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/common/DirectionSection.qml" line="60"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/common/VoicesAndPositionSection.qml" line="175"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/common/VoicesAndPositionSection.qml" line="195"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/ambituses/AmbitusSettings.qml" line="210"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/common/VoicesAndPositionSection.qml" line="176"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/common/VoicesAndPositionSection.qml" line="196"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/ambituses/AmbitusSettings.qml" line="192"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/articulations/ArticulationSettings.qml" line="59"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/beams/BeamTypeSelector.qml" line="60"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/beams/BeamTypeSelector.qml" line="65"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/bends/BendSettings.qml" line="54"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/bends/BendSettings.qml" line="73"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/chordsymbols/ChordSymbolSettings.qml" line="74"/>
@@ -26531,10 +26837,10 @@ pickup measure</translation>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/notes/HeadSettings.qml" line="108"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/notes/HeadSettings.qml" line="233"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/notes/internal/NoteheadTypeSelector.qml" line="39"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/ornaments/OrnamentSettings.qml" line="205"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/ornaments/OrnamentSettings.qml" line="231"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/ornaments/OrnamentSettings.qml" line="199"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/ornaments/OrnamentSettings.qml" line="225"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/playcounttext/PlayCountSettings.qml" line="67"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/stafftype/StaffTypeSettings.qml" line="190"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/stafftype/StaffTypeSettings.qml" line="173"/>
         <location filename="../../src/inspector/models/notation/notes/noteheads/noteheadsettingsmodel.cpp" line="341"/>
         <location filename="../../src/inspector/models/notation/tuplets/tupletsettingsmodel.cpp" line="90"/>
         <source>Auto</source>
@@ -26554,15 +26860,15 @@ pickup measure</translation>
     </message>
     <message>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/common/DirectionSection.qml" line="61"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/ambituses/AmbitusSettings.qml" line="211"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/notes/BeamSettings.qml" line="280"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/ambituses/AmbitusSettings.qml" line="193"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/notes/BeamSettings.qml" line="284"/>
         <source>Left</source>
         <translation type="unfinished">Left</translation>
     </message>
     <message>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/common/DirectionSection.qml" line="62"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/ambituses/AmbitusSettings.qml" line="212"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/notes/BeamSettings.qml" line="324"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/ambituses/AmbitusSettings.qml" line="194"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/notes/BeamSettings.qml" line="336"/>
         <source>Right</source>
         <translation type="unfinished">Right</translation>
     </message>
@@ -26594,42 +26900,42 @@ pickup measure</translation>
         <translation type="unfinished">Circle</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/common/FrameSettings.qml" line="80"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/common/FrameSettings.qml" line="76"/>
         <source>Border</source>
         <translation type="unfinished">Border</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/common/FrameSettings.qml" line="97"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/common/FrameSettings.qml" line="90"/>
         <source>Fill color</source>
         <translation type="unfinished">Fill color</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/common/FrameSettings.qml" line="119"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/lines/internal/HairpinStyleSettings.qml" line="122"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/common/FrameSettings.qml" line="108"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/lines/internal/HairpinStyleSettings.qml" line="111"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/lines/internal/LineStyleSection.qml" line="60"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/notes/StemSettings.qml" line="199"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/symbols/SymbolSettings.qml" line="164"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/symbols/SymbolSettings.qml" line="266"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/notes/StemSettings.qml" line="195"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/symbols/SymbolSettings.qml" line="148"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/symbols/SymbolSettings.qml" line="234"/>
         <source>Thickness</source>
         <translation type="unfinished">Thickness</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/common/FrameSettings.qml" line="140"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/common/FrameSettings.qml" line="126"/>
         <source>Padding</source>
         <translation type="unfinished">Padding</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/common/FrameSettings.qml" line="162"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/common/FrameSettings.qml" line="145"/>
         <source>Corner radius</source>
         <translation type="unfinished">Corner radius</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/common/InspectorPropertyView.qml" line="129"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/common/InspectorPropertyView.qml" line="152"/>
         <source>Reset “%1” to default value</source>
         <translation type="unfinished">Reset “%1” to default value</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/common/InspectorPropertyView.qml" line="130"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/common/InspectorPropertyView.qml" line="153"/>
         <source>Reset property to default value</source>
         <translation type="unfinished">Reset property to default value</translation>
     </message>
@@ -26638,24 +26944,24 @@ pickup measure</translation>
         <translation type="unfinished">Menu</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/common/InspectorPropertyView.qml" line="152"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/common/InspectorPropertyView.qml" line="175"/>
         <source>Menu for “%1”</source>
         <extracomment>%1 is replaced with the name of the property</extracomment>
         <translation type="unfinished">Menu for “%1”</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/common/InspectorPropertyView.qml" line="157"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/common/InspectorPropertyView.qml" line="180"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/common/PropertyResetButton.qml" line="35"/>
         <source>Reset</source>
         <translation type="unfinished">Reset</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/common/InspectorPropertyView.qml" line="160"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/common/InspectorPropertyView.qml" line="183"/>
         <source>Save as default style for this score</source>
         <translation type="unfinished">Save as default style for this score</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/common/InspectorPropertyView.qml" line="162"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/common/InspectorPropertyView.qml" line="185"/>
         <source>This is set as the default style for this score</source>
         <translation type="unfinished">This is set as the default style for this score</translation>
     </message>
@@ -26664,27 +26970,27 @@ pickup measure</translation>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/lines/internal/LineTextSettingsTab.qml" line="61"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/lines/internal/LineTextSettingsTab.qml" line="81"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/lines/internal/LineTextSettingsTab.qml" line="101"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/stafftype/StaffTypeSettings.qml" line="66"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/stafftype/StaffTypeSettings.qml" line="62"/>
         <source>Offset</source>
         <translation type="unfinished">Offset</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/common/OffsetSection.qml" line="56"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/fretdiagrams/internal/FretAdvancedSettingsTab.qml" line="158"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/timesignatures/TimeSignatureSettings.qml" line="98"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/common/OffsetSection.qml" line="55"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/fretdiagrams/internal/FretAdvancedSettingsTab.qml" line="141"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/timesignatures/TimeSignatureSettings.qml" line="96"/>
         <source>Horizontal</source>
         <translation type="unfinished">Horizontal</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/common/OffsetSection.qml" line="78"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/fretdiagrams/internal/FretAdvancedSettingsTab.qml" line="157"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/timesignatures/TimeSignatureSettings.qml" line="125"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/common/OffsetSection.qml" line="77"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/fretdiagrams/internal/FretAdvancedSettingsTab.qml" line="140"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/timesignatures/TimeSignatureSettings.qml" line="121"/>
         <source>Vertical</source>
         <translation type="unfinished">Vertical</translation>
     </message>
     <message>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/common/PlacementSection.qml" line="31"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/common/VoicesAndPositionSection.qml" line="167"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/common/VoicesAndPositionSection.qml" line="168"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/general/GeneralModeView.qml" line="108"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/lines/GradualTempoChangeSettings.qml" line="53"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/lines/HairpinLineSettings.qml" line="53"/>
@@ -26694,25 +27000,25 @@ pickup measure</translation>
     </message>
     <message>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/common/PlacementSection.qml" line="34"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/common/VoicesAndPositionSection.qml" line="176"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/common/VoicesAndPositionSection.qml" line="177"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/articulations/ArticulationSettings.qml" line="60"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/bends/BendSettings.qml" line="55"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/internal/VerticalGapsSection.qml" line="64"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/internal/VerticalGapsSection.qml" line="110"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/internal/VerticalGapsSection.qml" line="63"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/internal/VerticalGapsSection.qml" line="104"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/lines/SlurAndTieSettings.qml" line="83"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/ornaments/OrnamentSettings.qml" line="232"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/ornaments/OrnamentSettings.qml" line="226"/>
         <source>Above</source>
         <translation type="unfinished">Above</translation>
     </message>
     <message>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/common/PlacementSection.qml" line="35"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/common/VoicesAndPositionSection.qml" line="177"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/common/VoicesAndPositionSection.qml" line="178"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/articulations/ArticulationSettings.qml" line="61"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/bends/BendSettings.qml" line="56"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/internal/VerticalGapsSection.qml" line="82"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/internal/VerticalGapsSection.qml" line="128"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/internal/VerticalGapsSection.qml" line="77"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/internal/VerticalGapsSection.qml" line="118"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/lines/SlurAndTieSettings.qml" line="84"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/ornaments/OrnamentSettings.qml" line="233"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/ornaments/OrnamentSettings.qml" line="227"/>
         <source>Below</source>
         <translation type="unfinished">Below</translation>
     </message>
@@ -26722,36 +27028,36 @@ pickup measure</translation>
         <translation type="unfinished">Voice assignment</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/common/VoicesAndPositionSection.qml" line="71"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/common/VoicesAndPositionSection.qml" line="72"/>
         <source>All</source>
         <translation type="unfinished">All</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/common/VoicesAndPositionSection.qml" line="106"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/common/VoicesAndPositionSection.qml" line="107"/>
         <source>All voices on instrument</source>
         <translation type="unfinished">All voices on instrument</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/common/VoicesAndPositionSection.qml" line="112"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/common/VoicesAndPositionSection.qml" line="113"/>
         <source>All voices on this staff only</source>
         <translation type="unfinished">All voices on this staff only</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/common/VoicesAndPositionSection.qml" line="187"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/common/VoicesAndPositionSection.qml" line="188"/>
         <source>Center between staves</source>
         <translation type="unfinished">Center between staves</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/common/VoicesAndPositionSection.qml" line="196"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/common/VoicesAndPositionSection.qml" line="197"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/notes/HeadSettings.qml" line="234"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/ornaments/OrnamentSettings.qml" line="206"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/ornaments/OrnamentSettings.qml" line="200"/>
         <source>On</source>
         <translation type="unfinished">On</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/common/VoicesAndPositionSection.qml" line="197"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/common/VoicesAndPositionSection.qml" line="198"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/notes/HeadSettings.qml" line="235"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/ornaments/OrnamentSettings.qml" line="207"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/ornaments/OrnamentSettings.qml" line="201"/>
         <source>Off</source>
         <translation type="unfinished">Off</translation>
     </message>
@@ -26771,7 +27077,7 @@ pickup measure</translation>
         <translation type="unfinished">Show empty staves</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="429"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="482"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/general/appearance/internal/AppearanceOffsetSection.qml" line="69"/>
         <source>Snap to grid</source>
         <translation type="unfinished">Snap to grid</translation>
@@ -26812,12 +27118,12 @@ pickup measure</translation>
         <translation type="unfinished">To back</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/general/appearance/internal/HorizontalSpacingSection.qml" line="58"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/general/appearance/internal/HorizontalSpacingSection.qml" line="53"/>
         <source>Leading space</source>
         <translation type="unfinished">Leading space</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/general/appearance/internal/HorizontalSpacingSection.qml" line="74"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/general/appearance/internal/HorizontalSpacingSection.qml" line="66"/>
         <source>Measure width</source>
         <translation type="unfinished">Measure width</translation>
     </message>
@@ -26840,7 +27146,7 @@ pickup measure</translation>
         <translation type="unfinished">Cue size</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="397"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="461"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/general/GeneralInspectorView.qml" line="112"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/general/GeneralModeView.qml" line="139"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/general/GeneralShowGroup.qml" line="88"/>
@@ -26871,42 +27177,42 @@ pickup measure</translation>
         <translation type="unfinished">Spread delay</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/general/playback/internal/DynamicsExpandableBlank.qml" line="66"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/general/playback/internal/NoteExpandableBlank.qml" line="64"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/general/playback/internal/DynamicsExpandableBlank.qml" line="62"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/general/playback/internal/NoteExpandableBlank.qml" line="60"/>
         <source>Velocity</source>
         <translation type="unfinished">Velocity</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/general/playback/internal/DynamicsExpandableBlank.qml" line="85"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/general/playback/internal/DynamicsExpandableBlank.qml" line="78"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/general/playback/internal/HairpinsExpandableBlank.qml" line="57"/>
         <source>Velocity change</source>
         <translation type="unfinished">Velocity change</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/general/playback/internal/DynamicsExpandableBlank.qml" line="97"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/general/playback/internal/DynamicsExpandableBlank.qml" line="90"/>
         <source>Change speed</source>
         <translation type="unfinished">Change speed</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/general/playback/internal/DynamicsExpandableBlank.qml" line="105"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/general/playback/internal/DynamicsExpandableBlank.qml" line="98"/>
         <source>Slow</source>
         <comment>velocity change speed</comment>
         <translation type="unfinished">Slow</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/general/playback/internal/DynamicsExpandableBlank.qml" line="106"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/general/playback/internal/DynamicsExpandableBlank.qml" line="99"/>
         <source>Normal</source>
         <comment>velocity change speed</comment>
         <translation type="unfinished">Normal</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/general/playback/internal/DynamicsExpandableBlank.qml" line="107"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/general/playback/internal/DynamicsExpandableBlank.qml" line="100"/>
         <source>Fast</source>
         <comment>velocity change speed</comment>
         <translation type="unfinished">Fast</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/general/playback/internal/FermataExpandableBlank.qml" line="51"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/general/playback/internal/FermataExpandableBlank.qml" line="49"/>
         <source>Time stretch</source>
         <translation type="unfinished">Time stretch</translation>
     </message>
@@ -26916,7 +27222,7 @@ pickup measure</translation>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/lines/HairpinLineSettings.qml" line="61"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/lines/LineSettings.qml" line="53"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/lines/SlurAndTieSettings.qml" line="63"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/TextInspectorView.qml" line="76"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/TextInspectorView.qml" line="80"/>
         <source>Style</source>
         <translation type="unfinished">Style</translation>
     </message>
@@ -26994,12 +27300,12 @@ pickup measure</translation>
         <translation type="unfinished">Ease in and out</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/general/playback/internal/NoteExpandableBlank.qml" line="83"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/general/playback/internal/NoteExpandableBlank.qml" line="76"/>
         <source>Tuning (cents)</source>
         <translation type="unfinished">Tuning (cents)</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/general/playback/internal/PausesExpandableBlank.qml" line="51"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/general/playback/internal/PausesExpandableBlank.qml" line="49"/>
         <source>Pause time</source>
         <translation type="unfinished">Pause time</translation>
     </message>
@@ -27129,52 +27435,52 @@ pickup measure</translation>
         <translation type="unfinished">Horizontal order</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/ambituses/AmbitusSettings.qml" line="95"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/ambituses/AmbitusSettings.qml" line="94"/>
         <source>Top note</source>
         <translation type="unfinished">Top note</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/ambituses/AmbitusSettings.qml" line="135"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/ambituses/AmbitusSettings.qml" line="125"/>
         <source>Bottom note</source>
         <translation type="unfinished">Bottom note</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/ambituses/AmbitusSettings.qml" line="171"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/ambituses/AmbitusSettings.qml" line="153"/>
         <source>Update to match the notes on the staff</source>
         <translation type="unfinished">Update to match the notes on the staff</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/ambituses/AmbitusSettings.qml" line="188"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/barlines/BarlineSettings.qml" line="123"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/ambituses/AmbitusSettings.qml" line="170"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/barlines/BarlineSettings.qml" line="120"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/dynamics/DynamicsSettings.qml" line="101"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/notes/BeamSettings.qml" line="239"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/notes/BeamSettings.qml" line="232"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/notes/HeadSettings.qml" line="153"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/notes/StemSettings.qml" line="176"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/TextInspectorView.qml" line="331"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/TextInspectorView.qml" line="350"/>
         <source>Show less</source>
         <translation type="unfinished">Show less</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/ambituses/AmbitusSettings.qml" line="188"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/barlines/BarlineSettings.qml" line="123"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/ambituses/AmbitusSettings.qml" line="170"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/barlines/BarlineSettings.qml" line="120"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/dynamics/DynamicsSettings.qml" line="101"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/notes/BeamSettings.qml" line="239"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/notes/BeamSettings.qml" line="232"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/notes/HeadSettings.qml" line="153"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/notes/StemSettings.qml" line="176"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/TextInspectorView.qml" line="331"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/TextInspectorView.qml" line="350"/>
         <source>Show more</source>
         <translation type="unfinished">Show more</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/ambituses/AmbitusSettings.qml" line="237"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/tremolobars/TremoloBarSettings.qml" line="114"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/ambituses/AmbitusSettings.qml" line="215"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/tremolobars/TremoloBarSettings.qml" line="110"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/tuplets/TupletSettings.qml" line="82"/>
         <source>Line thickness</source>
         <translation type="unfinished">Line thickness</translation>
     </message>
     <message>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/articulations/ArticulationSettings.qml" line="52"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/ornaments/OrnamentSettings.qml" line="224"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/ornaments/OrnamentSettings.qml" line="218"/>
         <source>Placement</source>
         <translation type="unfinished">Placement</translation>
     </message>
@@ -27246,84 +27552,84 @@ pickup measure</translation>
         <translation type="unfinished">Repeat style</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/barlines/BarlineSettings.qml" line="104"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/barlines/BarlineSettings.qml" line="101"/>
         <source>Play count</source>
         <translation type="unfinished">Play count</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/barlines/BarlineSettings.qml" line="143"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/barlines/BarlineSettings.qml" line="140"/>
         <source>Span to next staff</source>
         <translation type="unfinished">Span to next staff</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/barlines/BarlineSettings.qml" line="157"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/barlines/BarlineSettings.qml" line="150"/>
         <source>Span from</source>
         <translation type="unfinished">Span from</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/barlines/BarlineSettings.qml" line="176"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/barlines/BarlineSettings.qml" line="166"/>
         <source>Span to</source>
         <translation type="unfinished">Span to</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/barlines/BarlineSettings.qml" line="194"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/barlines/BarlineSettings.qml" line="184"/>
         <source>Set as staff default</source>
         <translation type="unfinished">Set as staff default</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/barlines/BarlineSettings.qml" line="217"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/barlines/BarlineSettings.qml" line="207"/>
         <source>Span presets</source>
         <translation type="unfinished">Span presets</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/barlines/BarlineSettings.qml" line="226"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/ornaments/OrnamentSettings.qml" line="188"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/barlines/BarlineSettings.qml" line="216"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/ornaments/OrnamentSettings.qml" line="182"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/tremolos/TremoloSettings.qml" line="62"/>
         <source>Default</source>
         <translation type="unfinished">Default</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/barlines/BarlineSettings.qml" line="238"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/barlines/BarlineSettings.qml" line="228"/>
         <source>Tick 1</source>
         <translation type="unfinished">Tick 1</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/barlines/BarlineSettings.qml" line="250"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/barlines/BarlineSettings.qml" line="240"/>
         <source>Tick 2</source>
         <translation type="unfinished">Tick 2</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/barlines/BarlineSettings.qml" line="267"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/barlines/BarlineSettings.qml" line="257"/>
         <source>Short 1</source>
         <translation type="unfinished">Short 1</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/barlines/BarlineSettings.qml" line="279"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/barlines/BarlineSettings.qml" line="269"/>
         <source>Short 2</source>
         <translation type="unfinished">Short 2</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/beams/BeamTypeSelector.qml" line="61"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/beams/BeamTypeSelector.qml" line="66"/>
         <source>No beam</source>
         <translation type="unfinished">No beam</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/beams/BeamTypeSelector.qml" line="62"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/beams/BeamTypeSelector.qml" line="67"/>
         <source>Break beam left</source>
         <translation type="unfinished">Break beam left</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/beams/BeamTypeSelector.qml" line="63"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/beams/BeamTypeSelector.qml" line="68"/>
         <source>Break inner beams (8th)</source>
         <translation type="unfinished">Break inner beams (8th)</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/beams/BeamTypeSelector.qml" line="64"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/beams/BeamTypeSelector.qml" line="69"/>
         <source>Break inner beams (16th)</source>
         <translation type="unfinished">Break inner beams (16th)</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/beams/BeamTypeSelector.qml" line="65"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/beams/BeamTypeSelector.qml" line="70"/>
         <source>Join beams</source>
         <translation type="unfinished">Join beams</translation>
     </message>
@@ -27333,9 +27639,9 @@ pickup measure</translation>
         <translation type="unfinished">Hold line</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="460"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="552"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/general/GeneralShowGroup.qml" line="56"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/InspectorForm.qml" line="286"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/InspectorForm.qml" line="303"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/bends/BendSettings.qml" line="74"/>
         <location filename="../../src/inspector/models/score/scoredisplaysettingsmodel.cpp" line="34"/>
         <source>Show</source>
@@ -27358,17 +27664,17 @@ pickup measure</translation>
         <translation type="unfinished">Press Enter to start editing</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/brackets/BracketSettings.qml" line="58"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/brackets/BracketSettings.qml" line="53"/>
         <source>Column</source>
         <translation type="unfinished">Column</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/brackets/BracketSettings.qml" line="76"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/brackets/BracketSettings.qml" line="67"/>
         <source>Span</source>
         <translation type="unfinished">Span</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/brackets/BracketSettings.qml" line="93"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/brackets/BracketSettings.qml" line="84"/>
         <source>You have multiple brackets selected. Select a single bracket to edit its settings.</source>
         <translation type="unfinished">You have multiple brackets selected. Select a single bracket to edit its settings.</translation>
     </message>
@@ -27444,7 +27750,7 @@ pickup measure</translation>
     </message>
     <message>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/chordsymbols/ChordSymbolSettings.qml" line="102"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/fretdiagrams/internal/FretAdvancedSettingsTab.qml" line="176"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/fretdiagrams/internal/FretAdvancedSettingsTab.qml" line="159"/>
         <source>Exclude from vertical alignment</source>
         <translation type="unfinished">Exclude from vertical alignment</translation>
     </message>
@@ -27454,22 +27760,22 @@ pickup measure</translation>
         <translation type="unfinished">Do not stack modifiers</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/chordsymbols/ChordSymbolSettings.qml" line="136"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/chordsymbols/ChordSymbolSettings.qml" line="131"/>
         <source>Bass note scale</source>
         <translation type="unfinished">Bass note scale</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/chordsymbols/ChordSymbolSettings.qml" line="182"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/chordsymbols/ChordSymbolSettings.qml" line="172"/>
         <source>Align left edge of text to notehead</source>
         <translation type="unfinished">Align left edge of text to notehead</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/chordsymbols/ChordSymbolSettings.qml" line="187"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/chordsymbols/ChordSymbolSettings.qml" line="177"/>
         <source>Align horizontal center of text to notehead</source>
         <translation type="unfinished">Align horizontal center of text to notehead</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/chordsymbols/ChordSymbolSettings.qml" line="192"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/chordsymbols/ChordSymbolSettings.qml" line="182"/>
         <source>Align right edge of text to notehead</source>
         <translation type="unfinished">Align right edge of text to notehead</translation>
     </message>
@@ -27478,7 +27784,7 @@ pickup measure</translation>
         <translation type="unfinished">Alignment to notehead</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/chordsymbols/ChordSymbolSettings.qml" line="206"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/chordsymbols/ChordSymbolSettings.qml" line="196"/>
         <source>Add fretboard diagram</source>
         <translation type="unfinished">Add fretboard diagram</translation>
     </message>
@@ -27506,11 +27812,11 @@ pickup measure</translation>
     </message>
     <message>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/dynamics/DynamicsSettings.qml" line="57"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/fretdiagrams/internal/FretAdvancedSettingsTab.qml" line="59"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/stafftype/StaffTypeSettings.qml" line="85"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/symbols/SymbolSettings.qml" line="62"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/fretdiagrams/internal/FretAdvancedSettingsTab.qml" line="55"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/stafftype/StaffTypeSettings.qml" line="78"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/symbols/SymbolSettings.qml" line="57"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/timesignatures/TimeSignatureSettings.qml" line="50"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/tremolobars/TremoloBarSettings.qml" line="131"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/tremolobars/TremoloBarSettings.qml" line="123"/>
         <source>Scale</source>
         <translation type="unfinished">Scale</translation>
     </message>
@@ -27524,7 +27830,7 @@ pickup measure</translation>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/dynamics/DynamicsSettings.qml" line="85"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/expressions/ExpressionsSettings.qml" line="80"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/lines/internal/LineTextSettingsTab.qml" line="132"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/TextSettings.qml" line="131"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/TextSettings.qml" line="129"/>
         <source>Mask barlines</source>
         <translation type="unfinished">Mask barlines</translation>
     </message>
@@ -27574,63 +27880,63 @@ pickup measure</translation>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/internal/FretFrameSettingsTab.qml" line="49"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/TextFrameSettings.qml" line="54"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/VerticalFrameSettings.qml" line="55"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/TextSettings.qml" line="81"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/TextSettings.qml" line="79"/>
         <source>Scale with staff size</source>
         <translation type="unfinished">Scale with staff size</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/HorizontalFrameSettings.qml" line="65"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/HorizontalFrameSettings.qml" line="63"/>
         <source>Width</source>
         <translation type="unfinished">Width</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/HorizontalFrameSettings.qml" line="86"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/HorizontalFrameSettings.qml" line="84"/>
         <source>Display brackets, clefs and key signatures in the next measure</source>
         <translation type="unfinished">Display brackets, clefs and key signatures in the next measure</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/chordsymbols/ChordSymbolSettings.qml" line="169"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/chordsymbols/ChordSymbolSettings.qml" line="160"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/internal/FretFrameAlignmentSection.qml" line="33"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/TextInspectorView.qml" line="162"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/TextInspectorView.qml" line="163"/>
         <source>Alignment</source>
         <translation type="unfinished">Alignment</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/chordsymbols/ChordSymbolSettings.qml" line="181"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/internal/FretFrameAlignmentSection.qml" line="58"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/TextInspectorView.qml" line="208"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/chordsymbols/ChordSymbolSettings.qml" line="171"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/internal/FretFrameAlignmentSection.qml" line="59"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/TextInspectorView.qml" line="218"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/textstylepopup/TextStylePopup.qml" line="277"/>
         <source>Align left</source>
         <translation type="unfinished">Align left</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/internal/FretFrameAlignmentSection.qml" line="59"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/internal/FretFrameAlignmentSection.qml" line="60"/>
         <source>Align left edge of legend to reference point</source>
         <translation type="unfinished">Align left edge of legend to reference point</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/chordsymbols/ChordSymbolSettings.qml" line="186"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/internal/FretFrameAlignmentSection.qml" line="64"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/TextInspectorView.qml" line="214"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/chordsymbols/ChordSymbolSettings.qml" line="176"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/internal/FretFrameAlignmentSection.qml" line="65"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/TextInspectorView.qml" line="224"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/textstylepopup/TextStylePopup.qml" line="283"/>
         <source>Align center</source>
         <translation type="unfinished">Align center</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/internal/FretFrameAlignmentSection.qml" line="65"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/internal/FretFrameAlignmentSection.qml" line="66"/>
         <source>Align horizontal center of legend to reference point</source>
         <translation type="unfinished">Align horizontal center of legend to reference point</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/chordsymbols/ChordSymbolSettings.qml" line="191"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/internal/FretFrameAlignmentSection.qml" line="70"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/TextInspectorView.qml" line="220"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/chordsymbols/ChordSymbolSettings.qml" line="181"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/internal/FretFrameAlignmentSection.qml" line="71"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/TextInspectorView.qml" line="230"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/textstylepopup/TextStylePopup.qml" line="289"/>
         <source>Align right</source>
         <translation type="unfinished">Align right</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/internal/FretFrameAlignmentSection.qml" line="71"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/internal/FretFrameAlignmentSection.qml" line="72"/>
         <source>Align right edge of legend to reference point</source>
         <translation type="unfinished">Align right edge of legend to reference point</translation>
     </message>
@@ -27650,95 +27956,95 @@ pickup measure</translation>
         <translation type="unfinished">Reset chord list</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/internal/FretFrameGapsSection.qml" line="53"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/internal/FretFrameGapsSection.qml" line="49"/>
         <source>Column gap</source>
         <translation type="unfinished">Column gap</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/internal/FretFrameGapsSection.qml" line="69"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/internal/FretFrameGapsSection.qml" line="62"/>
         <source>Row gap</source>
         <translation type="unfinished">Row gap</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/internal/FretFrameScalesSection.qml" line="53"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/internal/FretFrameScalesSection.qml" line="49"/>
         <source>Text scale</source>
         <translation type="unfinished">Text scale</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/internal/FretFrameScalesSection.qml" line="72"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/internal/FretFrameScalesSection.qml" line="65"/>
         <source>Diagram scale</source>
         <translation type="unfinished">Diagram scale</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/internal/FretFrameSettingsTab.qml" line="85"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/internal/FretFrameSettingsTab.qml" line="81"/>
         <source>Chords per row</source>
         <translation type="unfinished">Chords per row</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/internal/HorizontalGapsSection.qml" line="49"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/internal/HorizontalGapsSection.qml" line="45"/>
         <source>Left gap</source>
         <translation type="unfinished">Left gap</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/internal/HorizontalGapsSection.qml" line="64"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/internal/HorizontalGapsSection.qml" line="57"/>
         <source>Right gap</source>
         <translation type="unfinished">Right gap</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/internal/HorizontalMarginsSection.qml" line="49"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/internal/HorizontalMarginsSection.qml" line="45"/>
         <source>Left padding</source>
         <translation type="unfinished">Left padding</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/internal/HorizontalMarginsSection.qml" line="65"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/internal/HorizontalMarginsSection.qml" line="58"/>
         <source>Right padding</source>
         <translation type="unfinished">Right padding</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/internal/VerticalGapsSection.qml" line="52"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/internal/VerticalGapsSection.qml" line="53"/>
         <source>Gap to staff/frames</source>
         <translation type="unfinished">Gap to staff/frames</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/internal/VerticalGapsSection.qml" line="72"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/internal/VerticalGapsSection.qml" line="71"/>
         <source>Gap to staff/frames above</source>
         <translation type="unfinished">Gap to staff/frames above</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/internal/VerticalGapsSection.qml" line="90"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/internal/VerticalGapsSection.qml" line="85"/>
         <source>Gap to staff/frames below</source>
         <translation type="unfinished">Gap to staff/frames below</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/internal/VerticalGapsSection.qml" line="98"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/internal/VerticalGapsSection.qml" line="94"/>
         <source>Clearance for notation</source>
         <translation type="unfinished">Clearance for notation</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/internal/VerticalGapsSection.qml" line="118"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/internal/VerticalGapsSection.qml" line="112"/>
         <source>Clearance for notation above</source>
         <translation type="unfinished">Clearance for notation above</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/internal/VerticalGapsSection.qml" line="136"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/internal/VerticalGapsSection.qml" line="126"/>
         <source>Clearance for notation below</source>
         <translation type="unfinished">Clearance for notation below</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/internal/VerticalMarginsSection.qml" line="49"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/internal/VerticalMarginsSection.qml" line="45"/>
         <source>Top padding</source>
         <translation type="unfinished">Top padding</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/internal/VerticalMarginsSection.qml" line="65"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/internal/VerticalMarginsSection.qml" line="58"/>
         <source>Bottom padding</source>
         <translation type="unfinished">Bottom padding</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/VerticalFrameSettings.qml" line="65"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/lines/internal/HairpinStyleSettings.qml" line="140"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/VerticalFrameSettings.qml" line="63"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/lines/internal/HairpinStyleSettings.qml" line="126"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/spacers/SpacerSettings.qml" line="48"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/symbols/SymbolSettings.qml" line="195"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/symbols/SymbolSettings.qml" line="174"/>
         <source>Height</source>
         <translation type="unfinished">Height</translation>
     </message>
@@ -27748,35 +28054,35 @@ pickup measure</translation>
         <translation type="unfinished">Show fingerings</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/fretdiagrams/FretDiagramSettings.qml" line="161"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/fretdiagrams/FretDiagramSettings.qml" line="165"/>
         <source>Finger for string %1</source>
         <translation type="unfinished">Finger for string %1</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/fretdiagrams/internal/FretAdvancedSettingsTab.qml" line="80"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/fretdiagrams/internal/FretAdvancedSettingsTab.qml" line="73"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FretboardDiagramsPage.qml" line="421"/>
         <source>Strings</source>
         <translation type="unfinished">Strings</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/fretdiagrams/internal/FretAdvancedSettingsTab.qml" line="104"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/fretdiagrams/internal/FretAdvancedSettingsTab.qml" line="93"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FretboardDiagramsPage.qml" line="431"/>
         <source>Visible frets</source>
         <translation type="unfinished">Visible frets</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/fretdiagrams/internal/FretAdvancedSettingsTab.qml" line="123"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/fretdiagrams/internal/FretAdvancedSettingsTab.qml" line="109"/>
         <source>Fret number</source>
         <translation type="unfinished">Fret number</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/fretdiagrams/internal/FretAdvancedSettingsTab.qml" line="143"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/fretdiagrams/internal/FretAdvancedSettingsTab.qml" line="126"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FretboardDiagramsPage.qml" line="442"/>
         <source>Show nut</source>
         <translation type="unfinished">Show nut</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/fretdiagrams/internal/FretAdvancedSettingsTab.qml" line="153"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/fretdiagrams/internal/FretAdvancedSettingsTab.qml" line="136"/>
         <source>Orientation</source>
         <translation type="unfinished">Orientation</translation>
     </message>
@@ -27792,24 +28098,24 @@ pickup measure</translation>
         <translation type="unfinished">Settings</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/fretdiagrams/internal/FretGeneralSettingsTab.qml" line="67"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/fretdiagrams/internal/FretGeneralSettingsTab.qml" line="63"/>
         <source>Barré</source>
         <translation type="unfinished">Barré</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/fretdiagrams/internal/FretGeneralSettingsTab.qml" line="87"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/fretdiagrams/internal/FretGeneralSettingsTab.qml" line="80"/>
         <source>Multiple dots</source>
         <translation type="unfinished">Multiple dots</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/fretdiagrams/internal/FretGeneralSettingsTab.qml" line="105"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/fretdiagrams/internal/FretGeneralSettingsTab.qml" line="98"/>
         <source>Marker type</source>
         <translation type="unfinished">Marker type</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/fretdiagrams/internal/FretGeneralSettingsTab.qml" line="118"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/fretdiagrams/internal/FretGeneralSettingsTab.qml" line="111"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/lines/internal/LineStyleSection.qml" line="82"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/stafftype/StaffTypeSettings.qml" line="191"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/stafftype/StaffTypeSettings.qml" line="174"/>
         <location filename="../../src/inspector/models/general/playback/internal_models/gradualtempochangeplaybackmodel.cpp" line="52"/>
         <location filename="../../src/inspector/models/notation/lines/ottavasettingsmodel.cpp" line="45"/>
         <location filename="../../src/inspector/models/notation/lines/pedalsettingsmodel.cpp" line="43"/>
@@ -27822,48 +28128,48 @@ pickup measure</translation>
         <translation type="unfinished">Normal</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/fretdiagrams/internal/FretGeneralSettingsTab.qml" line="119"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/fretdiagrams/internal/FretGeneralSettingsTab.qml" line="112"/>
         <source>Cross</source>
         <translation type="unfinished">Cross</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/fretdiagrams/internal/FretGeneralSettingsTab.qml" line="120"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/fretdiagrams/internal/FretGeneralSettingsTab.qml" line="113"/>
         <source>Square</source>
         <translation type="unfinished">Square</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/fretdiagrams/internal/FretGeneralSettingsTab.qml" line="121"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/fretdiagrams/internal/FretGeneralSettingsTab.qml" line="114"/>
         <source>Triangle</source>
         <translation type="unfinished">Triangle</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/fretdiagrams/internal/FretGeneralSettingsTab.qml" line="147"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/fretdiagrams/internal/FretGeneralSettingsTab.qml" line="140"/>
         <source>You have multiple fretboard diagrams selected. Select a single diagram to edit its settings.</source>
         <translation type="unfinished">You have multiple fretboard diagrams selected. Select a single diagram to edit its settings.</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/images/ImageSettings.qml" line="57"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/images/ImageSettings.qml" line="67"/>
         <source>Image height</source>
         <translation type="unfinished">Image height</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/images/ImageSettings.qml" line="82"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/notes/BeamSettings.qml" line="303"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/images/ImageSettings.qml" line="95"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/notes/BeamSettings.qml" line="311"/>
         <source>Lock</source>
         <translation type="unfinished">Lock</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/images/ImageSettings.qml" line="96"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/images/ImageSettings.qml" line="112"/>
         <source>Image width</source>
         <translation type="unfinished">Image width</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/images/ImageSettings.qml" line="111"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/images/ImageSettings.qml" line="127"/>
         <source>Scale to frame size</source>
         <translation type="unfinished">Scale to frame size</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/images/ImageSettings.qml" line="121"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/images/ImageSettings.qml" line="137"/>
         <source>Use staff space units</source>
         <translation type="unfinished">Use staff space units</translation>
     </message>
@@ -27993,9 +28299,9 @@ pickup measure</translation>
     <message>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/lines/internal/CrescDimLineStyleSettings.qml" line="58"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/lines/internal/GradualTempoChangeStyleTab.qml" line="58"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/lines/internal/HairpinStyleSettings.qml" line="71"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/lines/internal/HairpinStyleSettings.qml" line="63"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/lines/internal/LineWithHooksCommonStyleSettings.qml" line="58"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/TextSettings.qml" line="214"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/TextSettings.qml" line="211"/>
         <source>Allow diagonal</source>
         <translation type="unfinished">Allow diagonal</translation>
     </message>
@@ -28021,17 +28327,17 @@ pickup measure</translation>
         <translation type="unfinished">Snap to previous</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/lines/internal/HairpinStyleSettings.qml" line="58"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/lines/internal/HairpinStyleSettings.qml" line="54"/>
         <source>Niente circle</source>
         <translation type="unfinished">Niente circle</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/lines/internal/HairpinStyleSettings.qml" line="91"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/lines/internal/HairpinStyleSettings.qml" line="84"/>
         <source>Vertical ends</source>
         <translation type="unfinished">Vertical ends</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/lines/internal/HairpinStyleSettings.qml" line="162"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/lines/internal/HairpinStyleSettings.qml" line="148"/>
         <source>Height (new system)</source>
         <translation type="unfinished">Height (new system)</translation>
     </message>
@@ -28046,12 +28352,12 @@ pickup measure</translation>
         <translation type="unfinished">End hook</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/lines/internal/HooksSection.qml" line="99"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/lines/internal/HooksSection.qml" line="94"/>
         <source>Start hook height</source>
         <translation type="unfinished">Start hook height</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/lines/internal/HooksSection.qml" line="118"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/lines/internal/HooksSection.qml" line="110"/>
         <source>End hook height</source>
         <translation type="unfinished">End hook height</translation>
     </message>
@@ -28073,12 +28379,12 @@ pickup measure</translation>
         <translation type="unfinished">Dotted</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/lines/internal/LineStyleSection.qml" line="101"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/lines/internal/LineStyleSection.qml" line="97"/>
         <source>Dash</source>
         <translation type="unfinished">Dash</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/lines/internal/LineStyleSection.qml" line="123"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/lines/internal/LineStyleSection.qml" line="116"/>
         <source>Gap</source>
         <translation type="unfinished">Gap</translation>
     </message>
@@ -28209,7 +28515,7 @@ pickup measure</translation>
         <translation type="unfinished">Label</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/TextSettings.qml" line="55"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/TextSettings.qml" line="54"/>
         <source>Symbol size</source>
         <translation type="unfinished">Symbol size</translation>
     </message>
@@ -28260,27 +28566,27 @@ pickup measure</translation>
         <translation type="unfinished">Accelerate</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/notes/BeamSettings.qml" line="131"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/notes/BeamSettings.qml" line="127"/>
         <source>Feathering left</source>
         <translation type="unfinished">Feathering left</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/notes/BeamSettings.qml" line="151"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/notes/BeamSettings.qml" line="144"/>
         <source>Feathering right</source>
         <translation type="unfinished">Feathering right</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/notes/BeamSettings.qml" line="172"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/notes/BeamSettings.qml" line="165"/>
         <source>Beam direction</source>
         <translation type="unfinished">Beam direction</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/notes/BeamSettings.qml" line="188"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/notes/BeamSettings.qml" line="181"/>
         <source>Move cross-staff beam</source>
         <translation type="unfinished">Move cross-staff beam</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/notes/BeamSettings.qml" line="227"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/notes/BeamSettings.qml" line="220"/>
         <source>Force horizontal</source>
         <translation type="unfinished">Force horizontal</translation>
     </message>
@@ -28290,7 +28596,7 @@ pickup measure</translation>
         <translation type="unfinished">Stem length</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/notes/BeamSettings.qml" line="254"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/notes/BeamSettings.qml" line="247"/>
         <source>Beam height</source>
         <translation type="unfinished">Beam height</translation>
     </message>
@@ -28336,7 +28642,7 @@ pickup measure</translation>
     </message>
     <message>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/notes/HeadSettings.qml" line="169"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/stafftype/StaffTypeSettings.qml" line="183"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/stafftype/StaffTypeSettings.qml" line="166"/>
         <source>Notehead scheme</source>
         <translation type="unfinished">Notehead scheme</translation>
     </message>
@@ -28371,7 +28677,7 @@ pickup measure</translation>
         <translation type="unfinished">Combine with voices that share the same stem direction</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/notes/internal/NoteheadGroupSelector.qml" line="34"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/notes/internal/NoteheadGroupSelector.qml" line="37"/>
         <source>Notehead type</source>
         <translation type="unfinished">Notehead type</translation>
     </message>
@@ -28402,7 +28708,7 @@ pickup measure</translation>
     </message>
     <message>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/notes/StemSettings.qml" line="53"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/stafftype/StaffTypeSettings.qml" line="209"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/stafftype/StaffTypeSettings.qml" line="192"/>
         <source>Stemless</source>
         <translation type="unfinished">Stemless</translation>
     </message>
@@ -28440,17 +28746,17 @@ pickup measure</translation>
         <translation type="unfinished">Straight</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/notes/StemSettings.qml" line="217"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/notes/StemSettings.qml" line="210"/>
         <source>Length</source>
         <translation type="unfinished">Length</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/notes/StemSettings.qml" line="231"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/notes/StemSettings.qml" line="224"/>
         <source>Stem offset</source>
         <translation type="unfinished">Stem offset</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/notes/StemSettings.qml" line="240"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/notes/StemSettings.qml" line="233"/>
         <source>Flag offset</source>
         <translation type="unfinished">Flag offset</translation>
     </message>
@@ -28462,8 +28768,8 @@ pickup measure</translation>
     <message>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/ornaments/OrnamentSettings.qml" line="58"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/ornaments/OrnamentSettings.qml" line="76"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/ornaments/OrnamentSettings.qml" line="122"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/ornaments/OrnamentSettings.qml" line="127"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/ornaments/OrnamentSettings.qml" line="119"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/ornaments/OrnamentSettings.qml" line="124"/>
         <source>Auto (diatonic)</source>
         <translation type="unfinished">Auto (diatonic)</translation>
     </message>
@@ -28496,98 +28802,98 @@ pickup measure</translation>
         <translation type="unfinished">Interval</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/ornaments/OrnamentSettings.qml" line="123"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/ornaments/OrnamentSettings.qml" line="128"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/ornaments/OrnamentSettings.qml" line="120"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/ornaments/OrnamentSettings.qml" line="125"/>
         <source>Augmented</source>
         <translation type="unfinished">Augmented</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/ornaments/OrnamentSettings.qml" line="124"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/ornaments/OrnamentSettings.qml" line="121"/>
         <source>Perfect</source>
         <translation type="unfinished">Perfect</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/ornaments/OrnamentSettings.qml" line="125"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/ornaments/OrnamentSettings.qml" line="133"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/ornaments/OrnamentSettings.qml" line="122"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/ornaments/OrnamentSettings.qml" line="130"/>
         <source>Diminished</source>
         <translation type="unfinished">Diminished</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/ornaments/OrnamentSettings.qml" line="130"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/ornaments/OrnamentSettings.qml" line="127"/>
         <source>Major</source>
         <comment>interval quality</comment>
         <extracomment>Interval, not the mode of a key signature</extracomment>
         <translation type="unfinished">Major</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/ornaments/OrnamentSettings.qml" line="132"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/ornaments/OrnamentSettings.qml" line="129"/>
         <source>Minor</source>
         <comment>interval quality</comment>
         <extracomment>Interval, not the mode of a key signature</extracomment>
         <translation type="unfinished">Minor</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/ornaments/OrnamentSettings.qml" line="158"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/ornaments/OrnamentSettings.qml" line="152"/>
         <source>Unison</source>
         <translation type="unfinished">Unison</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/ornaments/OrnamentSettings.qml" line="159"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/ornaments/OrnamentSettings.qml" line="153"/>
         <source>Second</source>
         <translation type="unfinished">Second</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/ornaments/OrnamentSettings.qml" line="160"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/ornaments/OrnamentSettings.qml" line="154"/>
         <source>Third</source>
         <translation type="unfinished">Third</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/ornaments/OrnamentSettings.qml" line="161"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/ornaments/OrnamentSettings.qml" line="155"/>
         <source>Fourth</source>
         <translation type="unfinished">Fourth</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/ornaments/OrnamentSettings.qml" line="162"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/ornaments/OrnamentSettings.qml" line="156"/>
         <source>Fifth</source>
         <translation type="unfinished">Fifth</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/ornaments/OrnamentSettings.qml" line="163"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/ornaments/OrnamentSettings.qml" line="157"/>
         <source>Sixth</source>
         <translation type="unfinished">Sixth</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/ornaments/OrnamentSettings.qml" line="164"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/ornaments/OrnamentSettings.qml" line="158"/>
         <source>Seventh</source>
         <translation type="unfinished">Seventh</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/ornaments/OrnamentSettings.qml" line="165"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/ornaments/OrnamentSettings.qml" line="159"/>
         <source>Octave</source>
         <translation type="unfinished">Octave</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/ornaments/OrnamentSettings.qml" line="181"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/ornaments/OrnamentSettings.qml" line="175"/>
         <source>Accidental visibility</source>
         <translation type="unfinished">Accidental visibility</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/ornaments/OrnamentSettings.qml" line="189"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/ornaments/OrnamentSettings.qml" line="183"/>
         <source>Show any alteration</source>
         <translation type="unfinished">Show any alteration</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/ornaments/OrnamentSettings.qml" line="190"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/ornaments/OrnamentSettings.qml" line="184"/>
         <source>Always display an accidental</source>
         <translation type="unfinished">Always display an accidental</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/ornaments/OrnamentSettings.qml" line="198"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/ornaments/OrnamentSettings.qml" line="192"/>
         <source>Cue note visibility</source>
         <translation type="unfinished">Cue note visibility</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/ornaments/OrnamentSettings.qml" line="219"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/ornaments/OrnamentSettings.qml" line="213"/>
         <source>Start on upper note</source>
         <translation type="unfinished">Start on upper note</translation>
     </message>
@@ -28634,98 +28940,98 @@ pickup measure</translation>
         <translation type="unfinished">Hide courtesy clefs and signatures</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/stafftype/StaffTypeSettings.qml" line="111"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/stafftype/StaffTypeSettings.qml" line="100"/>
         <source>Number of lines</source>
         <translation type="unfinished">Number of lines</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/stafftype/StaffTypeSettings.qml" line="129"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/stafftype/StaffTypeSettings.qml" line="115"/>
         <source>Line distance</source>
         <translation type="unfinished">Line distance</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/stafftype/StaffTypeSettings.qml" line="148"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/stafftype/StaffTypeSettings.qml" line="131"/>
         <source>Step offset</source>
         <translation type="unfinished">Step offset</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/stafftype/StaffTypeSettings.qml" line="162"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/stafftype/StaffTypeSettings.qml" line="145"/>
         <source>Invisible staff lines</source>
         <translation type="unfinished">Invisible staff lines</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/stafftype/StaffTypeSettings.qml" line="172"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/stafftype/StaffTypeSettings.qml" line="155"/>
         <source>Staff line color</source>
         <translation type="unfinished">Staff line color</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/stafftype/StaffTypeSettings.qml" line="192"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/stafftype/StaffTypeSettings.qml" line="175"/>
         <location filename="../../src/inspector/models/notation/notes/noteheads/noteheadsettingsmodel.cpp" line="343"/>
         <source>Pitch names</source>
         <translation type="unfinished">Pitch names</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/stafftype/StaffTypeSettings.qml" line="193"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/stafftype/StaffTypeSettings.qml" line="176"/>
         <location filename="../../src/inspector/models/notation/notes/noteheads/noteheadsettingsmodel.cpp" line="344"/>
         <source>German pitch names</source>
         <translation type="unfinished">German pitch names</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/stafftype/StaffTypeSettings.qml" line="194"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/stafftype/StaffTypeSettings.qml" line="177"/>
         <source>Solfege movable Do</source>
         <translation type="unfinished">Solfege movable Do</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/stafftype/StaffTypeSettings.qml" line="195"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/stafftype/StaffTypeSettings.qml" line="178"/>
         <source>Solfege fixed Do</source>
         <translation type="unfinished">Solfege fixed Do</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/stafftype/StaffTypeSettings.qml" line="196"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/stafftype/StaffTypeSettings.qml" line="179"/>
         <location filename="../../src/inspector/models/notation/notes/noteheads/noteheadsettingsmodel.cpp" line="347"/>
         <source>4-shape (Walker)</source>
         <translation type="unfinished">4-shape (Walker)</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/stafftype/StaffTypeSettings.qml" line="197"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/stafftype/StaffTypeSettings.qml" line="180"/>
         <location filename="../../src/inspector/models/notation/notes/noteheads/noteheadsettingsmodel.cpp" line="348"/>
         <source>7-shape (Aikin)</source>
         <translation type="unfinished">7-shape (Aikin)</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/stafftype/StaffTypeSettings.qml" line="198"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/stafftype/StaffTypeSettings.qml" line="181"/>
         <location filename="../../src/inspector/models/notation/notes/noteheads/noteheadsettingsmodel.cpp" line="349"/>
         <source>7-shape (Funk)</source>
         <translation type="unfinished">7-shape (Funk)</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/stafftype/StaffTypeSettings.qml" line="199"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/stafftype/StaffTypeSettings.qml" line="182"/>
         <location filename="../../src/inspector/models/notation/notes/noteheads/noteheadsettingsmodel.cpp" line="350"/>
         <source>7-shape (Walker)</source>
         <translation type="unfinished">7-shape (Walker)</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/stafftype/StaffTypeSettings.qml" line="218"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/stafftype/StaffTypeSettings.qml" line="201"/>
         <source>Show barlines</source>
         <translation type="unfinished">Show barlines</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/stafftype/StaffTypeSettings.qml" line="227"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/stafftype/StaffTypeSettings.qml" line="210"/>
         <source>Show ledger lines</source>
         <translation type="unfinished">Show ledger lines</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/stafftype/StaffTypeSettings.qml" line="236"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/stafftype/StaffTypeSettings.qml" line="219"/>
         <source>Generate clefs</source>
         <translation type="unfinished">Generate clefs</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/stafftype/StaffTypeSettings.qml" line="245"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/stafftype/StaffTypeSettings.qml" line="228"/>
         <source>Generate time signatures</source>
         <translation type="unfinished">Generate time signatures</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/stafftype/StaffTypeSettings.qml" line="254"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/stafftype/StaffTypeSettings.qml" line="237"/>
         <source>Generate key signatures</source>
         <translation type="unfinished">Generate key signatures</translation>
     </message>
@@ -28735,35 +29041,35 @@ pickup measure</translation>
         <translation type="unfinished">Edit strings</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/symbols/SymbolSettings.qml" line="82"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/symbols/SymbolSettings.qml" line="74"/>
         <source>Rotation</source>
         <translation type="unfinished">Rotation</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/symbols/SymbolSettings.qml" line="114"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/symbols/SymbolSettings.qml" line="101"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ArticulationsAndOrnamentsPage.qml" line="437"/>
         <source>Short side</source>
         <translation type="unfinished">Short side</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/symbols/SymbolSettings.qml" line="134"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/symbols/SymbolSettings.qml" line="118"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ArticulationsAndOrnamentsPage.qml" line="444"/>
         <source>Long side</source>
         <translation type="unfinished">Long side</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/symbols/SymbolSettings.qml" line="215"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/symbols/SymbolSettings.qml" line="191"/>
         <source>Top hook</source>
         <translation type="unfinished">Top hook</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/symbols/SymbolSettings.qml" line="246"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/symbols/SymbolSettings.qml" line="217"/>
         <source>Bottom hook</source>
         <translation type="unfinished">Bottom hook</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/symbols/SymbolSettings.qml" line="279"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/TextInspectorView.qml" line="51"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/symbols/SymbolSettings.qml" line="247"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/TextInspectorView.qml" line="52"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/textstylepopup/TextStylePopup.qml" line="90"/>
         <source>Font</source>
         <translation type="unfinished">Font</translation>
@@ -28796,12 +29102,12 @@ pickup measure</translation>
         <translation type="unfinished">Override written tempo</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/timesignatures/TimeSignatureSettings.qml" line="135"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/timesignatures/TimeSignatureSettings.qml" line="131"/>
         <source>Show courtesy time signature</source>
         <translation type="unfinished">Show courtesy time signature</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/timesignatures/TimeSignatureSettings.qml" line="146"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/timesignatures/TimeSignatureSettings.qml" line="142"/>
         <source>Time signature properties</source>
         <translation type="unfinished">Time signature properties</translation>
     </message>
@@ -28846,7 +29152,7 @@ pickup measure</translation>
         <translation type="unfinished">Click to add or remove points</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/tremolobars/TremoloBarSettings.qml" line="150"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/tremolobars/TremoloBarSettings.qml" line="142"/>
         <source>You have multiple tremolo bars selected. Select a single one to edit its settings.</source>
         <translation type="unfinished">You have multiple tremolo bars selected. Select a single one to edit its settings.</translation>
     </message>
@@ -28866,24 +29172,24 @@ pickup measure</translation>
         <translation type="unfinished">Traditional alternative</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/tremolos/TremoloSettings.qml" line="86"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/tremolos/TremoloSettings.qml" line="84"/>
         <source>Start offset X</source>
         <translation type="unfinished">Start offset X</translation>
     </message>
     <message>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/parentheses/ParenthesisSettings.qml" line="49"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/tremolos/TremoloSettings.qml" line="103"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/tremolos/TremoloSettings.qml" line="100"/>
         <source>Start offset Y</source>
         <translation type="unfinished">Start offset Y</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/tremolos/TremoloSettings.qml" line="125"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/tremolos/TremoloSettings.qml" line="120"/>
         <source>End offset X</source>
         <translation type="unfinished">End offset X</translation>
     </message>
     <message>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/parentheses/ParenthesisSettings.qml" line="66"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/tremolos/TremoloSettings.qml" line="142"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/tremolos/TremoloSettings.qml" line="136"/>
         <source>End offset Y</source>
         <translation type="unfinished">End offset Y</translation>
     </message>
@@ -28953,7 +29259,7 @@ pickup measure</translation>
         <translation type="unfinished">Page settings</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="467"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="563"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/score/ScoreDisplayInspectorView.qml" line="53"/>
         <source>Invisible</source>
         <extracomment>Invisible elements</extracomment>
@@ -28965,13 +29271,13 @@ pickup measure</translation>
         <translation type="unfinished">Invisible elements</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="473"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="569"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/score/ScoreDisplayInspectorView.qml" line="67"/>
         <source>Formatting</source>
         <translation type="unfinished">Formatting</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="479"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="575"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/score/ScoreDisplayInspectorView.qml" line="80"/>
         <source>Frames</source>
         <translation type="unfinished">Frames</translation>
@@ -28987,7 +29293,7 @@ pickup measure</translation>
         <translation type="unfinished">Sound flags</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="491"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="587"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/score/ScoreDisplayInspectorView.qml" line="120"/>
         <source>Guides</source>
         <extracomment>Alignment guides shown while dragging</extracomment>
@@ -28999,147 +29305,147 @@ pickup measure</translation>
         <translation type="unfinished">Alignment guides</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/TextInspectorView.qml" line="100"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/TextInspectorView.qml" line="101"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/textstylepopup/TextStylePopup.qml" line="220"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/editors/EoFontStyleEditor.qml" line="49"/>
         <source>Bold</source>
         <translation type="unfinished">Bold</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/TextInspectorView.qml" line="105"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/TextInspectorView.qml" line="106"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/textstylepopup/TextStylePopup.qml" line="225"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/editors/EoFontStyleEditor.qml" line="50"/>
         <source>Italic</source>
         <translation type="unfinished">Italic</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/TextInspectorView.qml" line="110"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/TextInspectorView.qml" line="111"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/textstylepopup/TextStylePopup.qml" line="230"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/editors/EoFontStyleEditor.qml" line="51"/>
         <source>Underline</source>
         <translation type="unfinished">Underline</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/TextInspectorView.qml" line="115"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/TextInspectorView.qml" line="116"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/textstylepopup/TextStylePopup.qml" line="235"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/editors/EoFontStyleEditor.qml" line="52"/>
         <source>Strikethrough</source>
         <translation type="unfinished">Strikethrough</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/TextInspectorView.qml" line="149"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/TextInspectorView.qml" line="150"/>
         <source>Size</source>
         <translation type="unfinished">Size</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/TextInspectorView.qml" line="209"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/TextInspectorView.qml" line="219"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/textstylepopup/TextStylePopup.qml" line="278"/>
         <source>Align left edge of text to reference point</source>
         <translation type="unfinished">Align left edge of text to reference point</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/TextInspectorView.qml" line="215"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/TextInspectorView.qml" line="225"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/textstylepopup/TextStylePopup.qml" line="284"/>
         <source>Align horizontal center of text to reference point</source>
         <translation type="unfinished">Align horizontal center of text to reference point</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/TextInspectorView.qml" line="221"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/TextInspectorView.qml" line="231"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/textstylepopup/TextStylePopup.qml" line="290"/>
         <source>Align right edge of text to reference point</source>
         <translation type="unfinished">Align right edge of text to reference point</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/TextInspectorView.qml" line="262"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/TextInspectorView.qml" line="282"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/textstylepopup/TextStylePopup.qml" line="156"/>
         <source>Align top</source>
         <translation type="unfinished">Align top</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/TextInspectorView.qml" line="263"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/TextInspectorView.qml" line="283"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/textstylepopup/TextStylePopup.qml" line="157"/>
         <source>Align top edge of text to reference point</source>
         <translation type="unfinished">Align top edge of text to reference point</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/TextInspectorView.qml" line="268"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/TextInspectorView.qml" line="288"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/textstylepopup/TextStylePopup.qml" line="162"/>
         <source>Align middle</source>
         <translation type="unfinished">Align middle</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/TextInspectorView.qml" line="269"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/TextInspectorView.qml" line="289"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/textstylepopup/TextStylePopup.qml" line="163"/>
         <source>Align vertical center of text to reference point</source>
         <translation type="unfinished">Align vertical center of text to reference point</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/TextInspectorView.qml" line="274"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/TextInspectorView.qml" line="294"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/textstylepopup/TextStylePopup.qml" line="168"/>
         <source>Align bottom</source>
         <translation type="unfinished">Align bottom</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/TextInspectorView.qml" line="275"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/TextInspectorView.qml" line="295"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/textstylepopup/TextStylePopup.qml" line="169"/>
         <source>Align bottom edge of text to reference point</source>
         <translation type="unfinished">Align bottom edge of text to reference point</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/TextInspectorView.qml" line="280"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/TextInspectorView.qml" line="300"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/textstylepopup/TextStylePopup.qml" line="174"/>
         <source>Align baseline</source>
         <translation type="unfinished">Align baseline</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/TextInspectorView.qml" line="281"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/TextInspectorView.qml" line="301"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/textstylepopup/TextStylePopup.qml" line="175"/>
         <source>Align baseline of text to reference point</source>
         <translation type="unfinished">Align baseline of text to reference point</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/TextInspectorView.qml" line="316"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/TextInspectorView.qml" line="335"/>
         <source>Insert special characters</source>
         <translation type="unfinished">Insert special characters</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/TextSettings.qml" line="97"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/TextSettings.qml" line="96"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/textstylepopup/TextStylePopup.qml" line="330"/>
         <source>Subscript</source>
         <translation type="unfinished">Subscript</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/TextSettings.qml" line="98"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/TextSettings.qml" line="97"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/textstylepopup/TextStylePopup.qml" line="335"/>
         <source>Superscript</source>
         <translation type="unfinished">Superscript</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/TextSettings.qml" line="171"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/TextSettings.qml" line="170"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/textstylepopup/TextStylePopup.qml" line="383"/>
         <source>Line spacing</source>
         <translation type="unfinished">Line spacing</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/TextSettings.qml" line="194"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/TextSettings.qml" line="190"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/textstylepopup/TextStylePopup.qml" line="418"/>
         <source>Letter spacing</source>
         <translation type="unfinished">Letter spacing</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/TextSettings.qml" line="230"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/TextSettings.qml" line="224"/>
         <source>Slant angle</source>
         <translation type="unfinished">Slant angle</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/TextSettings.qml" line="247"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/TextSettings.qml" line="241"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/textstylepopup/TextStylePopup.qml" line="476"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/textstylepopup/TextStyleSubPopup.qml" line="56"/>
         <source>Text style</source>
         <translation type="unfinished">Text style</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/TextSettings.qml" line="279"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/TextSettings.qml" line="273"/>
         <source>Staff text properties</source>
         <translation type="unfinished">Staff text properties</translation>
     </message>
@@ -29777,8 +30083,8 @@ pickup measure</translation>
         <translation type="unfinished">Choose your instruments by adding them to this list</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="270"/>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="385"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="424"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="726"/>
         <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/InstrumentsView.qml" line="55"/>
         <location filename="../../src/stubs/instrumentsscene/qml/MuseScore/InstrumentsScene/InstrumentsDialog.qml" line="37"/>
         <source>Instruments</source>
@@ -29856,47 +30162,47 @@ pickup measure</translation>
 <context>
     <name>layoutpanel</name>
     <message>
-        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/LayoutControlPanel.qml" line="92"/>
+        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/LayoutControlPanel.qml" line="95"/>
         <source>Move selected instruments up</source>
         <translation type="unfinished">Move selected instruments up</translation>
     </message>
     <message>
-        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/LayoutControlPanel.qml" line="93"/>
+        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/LayoutControlPanel.qml" line="96"/>
         <source>Move selected staves up</source>
         <translation type="unfinished">Move selected staves up</translation>
     </message>
     <message>
-        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/LayoutControlPanel.qml" line="94"/>
+        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/LayoutControlPanel.qml" line="97"/>
         <source>Move selected system markings up</source>
         <translation type="unfinished">Move selected system markings up</translation>
     </message>
     <message>
-        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/LayoutControlPanel.qml" line="117"/>
+        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/LayoutControlPanel.qml" line="120"/>
         <source>Move selected instruments down</source>
         <translation type="unfinished">Move selected instruments down</translation>
     </message>
     <message>
-        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/LayoutControlPanel.qml" line="118"/>
+        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/LayoutControlPanel.qml" line="121"/>
         <source>Move selected staves down</source>
         <translation type="unfinished">Move selected staves down</translation>
     </message>
     <message>
-        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/LayoutControlPanel.qml" line="119"/>
+        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/LayoutControlPanel.qml" line="122"/>
         <source>Move selected system markings down</source>
         <translation type="unfinished">Move selected system markings down</translation>
     </message>
     <message>
-        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/LayoutControlPanel.qml" line="142"/>
+        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/LayoutControlPanel.qml" line="145"/>
         <source>Remove selected instruments</source>
         <translation type="unfinished">Remove selected instruments</translation>
     </message>
     <message>
-        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/LayoutControlPanel.qml" line="143"/>
+        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/LayoutControlPanel.qml" line="146"/>
         <source>Remove selected staves</source>
         <translation type="unfinished">Remove selected staves</translation>
     </message>
     <message>
-        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/LayoutControlPanel.qml" line="144"/>
+        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/LayoutControlPanel.qml" line="147"/>
         <source>Remove selected system markings</source>
         <translation type="unfinished">Remove selected system markings</translation>
     </message>
@@ -29922,23 +30228,23 @@ pickup measure</translation>
         <translation type="unfinished">System markings (tempo, rehearsal marks, etc.)</translation>
     </message>
     <message>
-        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/LayoutPanelItemDelegate.qml" line="242"/>
+        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/LayoutPanelItemDelegate.qml" line="254"/>
         <source>Settings</source>
         <translation type="unfinished">Settings</translation>
     </message>
     <message>
-        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/SystemObjectsLayerSettingsPopup.qml" line="57"/>
+        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/SystemObjectsLayerSettingsPopup.qml" line="59"/>
         <source>Display at this position on the score</source>
         <translation type="unfinished">Display at this position on the score</translation>
     </message>
     <message>
-        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/LayoutPanel.qml" line="136"/>
+        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/LayoutPanel.qml" line="155"/>
         <source>There are no instruments in your score. To choose some, press &lt;b&gt;Add&lt;/b&gt;, or use the keyboard shortcut %1.</source>
         <extracomment>Keep in sync with the text of the &quot;Add&quot; button at the top of the Layout panel (LayoutControlPanel.qml)</extracomment>
         <translation type="unfinished">There are no instruments in your score. To choose some, press &lt;b&gt;Add&lt;/b&gt;, or use the keyboard shortcut %1.</translation>
     </message>
     <message>
-        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/LayoutPanel.qml" line="140"/>
+        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/LayoutPanel.qml" line="159"/>
         <source>There are no instruments in your score. To choose some, press &lt;b&gt;Add&lt;/b&gt;.</source>
         <extracomment>Keep in sync with the text of the &quot;Add&quot; button at the top of the Layout panel (LayoutControlPanel.qml)</extracomment>
         <translation type="unfinished">There are no instruments in your score. To choose some, press &lt;b&gt;Add&lt;/b&gt;.</translation>
@@ -30021,52 +30327,52 @@ pickup measure</translation>
 <context>
     <name>layoutpanel/instrumentsettingspopup</name>
     <message>
-        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/InstrumentSettingsPopup.qml" line="72"/>
+        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/InstrumentSettingsPopup.qml" line="76"/>
         <source>Name on main score</source>
         <translation type="unfinished">Name on main score</translation>
     </message>
     <message>
-        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/InstrumentSettingsPopup.qml" line="73"/>
+        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/InstrumentSettingsPopup.qml" line="77"/>
         <source>Name on part score</source>
         <translation type="unfinished">Name on part score</translation>
     </message>
     <message>
-        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/InstrumentSettingsPopup.qml" line="101"/>
+        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/InstrumentSettingsPopup.qml" line="107"/>
         <source>Abbreviated name</source>
         <translation type="unfinished">Abbreviated name</translation>
     </message>
     <message>
-        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/InstrumentSettingsPopup.qml" line="129"/>
+        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/InstrumentSettingsPopup.qml" line="137"/>
         <source>Hide empty staves</source>
         <translation type="unfinished">Hide empty staves</translation>
     </message>
     <message>
-        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/InstrumentSettingsPopup.qml" line="141"/>
+        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/InstrumentSettingsPopup.qml" line="150"/>
         <source>Auto</source>
         <translation type="unfinished">Auto</translation>
     </message>
     <message>
-        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/InstrumentSettingsPopup.qml" line="142"/>
+        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/InstrumentSettingsPopup.qml" line="151"/>
         <source>Always hide</source>
         <translation type="unfinished">Always hide</translation>
     </message>
     <message>
-        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/InstrumentSettingsPopup.qml" line="143"/>
+        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/InstrumentSettingsPopup.qml" line="152"/>
         <source>Never hide</source>
         <translation type="unfinished">Never hide</translation>
     </message>
     <message>
-        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/InstrumentSettingsPopup.qml" line="173"/>
+        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/InstrumentSettingsPopup.qml" line="184"/>
         <source>Only hide staves on a system if the entire instrument is empty</source>
         <translation type="unfinished">Only hide staves on a system if the entire instrument is empty</translation>
     </message>
     <message>
-        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/InstrumentSettingsPopup.qml" line="194"/>
+        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/InstrumentSettingsPopup.qml" line="207"/>
         <source>Replace instrument</source>
         <translation type="unfinished">Replace instrument</translation>
     </message>
     <message>
-        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/InstrumentSettingsPopup.qml" line="210"/>
+        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/InstrumentSettingsPopup.qml" line="223"/>
         <source>Reset all formatting</source>
         <translation type="unfinished">Reset all formatting</translation>
     </message>
@@ -30074,58 +30380,58 @@ pickup measure</translation>
 <context>
     <name>layoutpanel/staffsettingspopup</name>
     <message>
-        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/StaffSettingsPopup.qml" line="72"/>
+        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/StaffSettingsPopup.qml" line="74"/>
         <source>Staff type</source>
         <translation type="unfinished">Staff type</translation>
     </message>
     <message>
-        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/StaffSettingsPopup.qml" line="106"/>
+        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/StaffSettingsPopup.qml" line="109"/>
         <source>Voices visible in the score</source>
         <translation type="unfinished">Voices visible in the score</translation>
     </message>
     <message>
-        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/StaffSettingsPopup.qml" line="162"/>
+        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/StaffSettingsPopup.qml" line="167"/>
         <source>Small staff</source>
         <translation type="unfinished">Small staff</translation>
     </message>
     <message>
-        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/StaffSettingsPopup.qml" line="176"/>
+        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/StaffSettingsPopup.qml" line="183"/>
         <source>Hide all measures that do not contain notation (cutaway)</source>
         <translation type="unfinished">Hide all measures that do not contain notation (cutaway)</translation>
     </message>
     <message>
-        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/StaffSettingsPopup.qml" line="194"/>
-        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/StaffSettingsPopup.qml" line="217"/>
+        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/StaffSettingsPopup.qml" line="201"/>
+        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/StaffSettingsPopup.qml" line="225"/>
         <source>Hide empty staves</source>
         <translation type="unfinished">Hide empty staves</translation>
     </message>
     <message>
-        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/StaffSettingsPopup.qml" line="206"/>
+        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/StaffSettingsPopup.qml" line="214"/>
         <source>Follow instrument</source>
         <translation type="unfinished">Follow instrument</translation>
     </message>
     <message>
-        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/StaffSettingsPopup.qml" line="207"/>
+        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/StaffSettingsPopup.qml" line="215"/>
         <source>Always hide</source>
         <translation type="unfinished">Always hide</translation>
     </message>
     <message>
-        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/StaffSettingsPopup.qml" line="208"/>
+        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/StaffSettingsPopup.qml" line="216"/>
         <source>Never hide</source>
         <translation type="unfinished">Never hide</translation>
     </message>
     <message>
-        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/StaffSettingsPopup.qml" line="235"/>
+        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/StaffSettingsPopup.qml" line="245"/>
         <source>If the entire system is empty, show this staff</source>
         <translation type="unfinished">If the entire system is empty, show this staff</translation>
     </message>
     <message>
-        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/StaffSettingsPopup.qml" line="256"/>
+        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/StaffSettingsPopup.qml" line="266"/>
         <source>Create a linked staff</source>
         <translation type="unfinished">Create a linked staff</translation>
     </message>
     <message>
-        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/StaffSettingsPopup.qml" line="267"/>
+        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/StaffSettingsPopup.qml" line="277"/>
         <source>Linked staves contain identical notation (e.g. for guitar tablature)</source>
         <translation type="unfinished">Linked staves contain identical notation (e.g. for guitar tablature)</translation>
     </message>
@@ -30336,8 +30642,8 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
 <context>
     <name>notation</name>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="272"/>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="431"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="426"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="775"/>
         <location filename="../../src/appshell/qml/NotationPage/NotationPage.qml" line="424"/>
         <source>History</source>
         <translation type="unfinished">History</translation>
@@ -30368,17 +30674,17 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">At end of score</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/EditGridSizeDialog.qml" line="54"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/EditGridSizeDialog.qml" line="58"/>
         <source>Edit grid</source>
         <translation type="unfinished">Edit grid</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/EditGridSizeDialog.qml" line="66"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/EditGridSizeDialog.qml" line="70"/>
         <source>Horizontal grid:</source>
         <translation type="unfinished">Horizontal grid:</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/EditGridSizeDialog.qml" line="107"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/EditGridSizeDialog.qml" line="111"/>
         <source>Vertical grid:</source>
         <translation type="unfinished">Vertical grid:</translation>
     </message>
@@ -31320,7 +31626,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Scroll right</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierNoteInputStrip.qml" line="376"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierNoteInputStrip.qml" line="115"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/NoteInputBarCustomisePopup.qml" line="60"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/NoteInputBar.qml" line="187"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/NoteInputBar.qml" line="195"/>
@@ -31349,9 +31655,9 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Parts actions</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierToolBar.qml" line="296"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierToolBar.qml" line="451"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PartsTopPanel.qml" line="55"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/PartsDialog.qml" line="34"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/PartsDialog.qml" line="37"/>
         <source>Parts</source>
         <translation type="unfinished">Parts</translation>
     </message>
@@ -31371,12 +31677,12 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Parts view</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/SearchPopup.qml" line="91"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/SearchPopup.qml" line="154"/>
         <source>Close search</source>
         <translation type="unfinished">Close search</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/SearchPopup.qml" line="102"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/SearchPopup.qml" line="165"/>
         <source>Find / Go to:</source>
         <translation type="unfinished">Find / Go to:</translation>
     </message>
@@ -31425,7 +31731,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Notation toolbar</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierNoteInputStrip.qml" line="47"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierNoteInputStrip.qml" line="53"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/NoteInputBar.qml" line="46"/>
         <source>Note input toolbar</source>
         <translation type="unfinished">Note input toolbar</translation>
@@ -31436,37 +31742,37 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Show/hide toolbar buttons</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/SelectionFilterPanel.qml" line="78"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/SelectionFilterPanel.qml" line="98"/>
         <source>Voices</source>
         <translation type="unfinished">Voices</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/SelectionFilterPanel.qml" line="121"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/SelectionFilterPanel.qml" line="156"/>
         <source>Chords</source>
         <translation type="unfinished">Chords</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/SelectionFilterPanel.qml" line="188"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/SelectionFilterPanel.qml" line="225"/>
         <source>Include single notes</source>
         <translation type="unfinished">Include single notes</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/SelectionFilterPanel.qml" line="200"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/SelectionFilterPanel.qml" line="249"/>
         <source>Notation elements</source>
         <translation type="unfinished">Notation elements</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/SelectionFilterPanel.qml" line="272"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/SelectionFilterPanel.qml" line="335"/>
         <source>Clear all</source>
         <translation type="unfinished">Clear all</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/SelectionFilterPanel.qml" line="291"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/SelectionFilterPanel.qml" line="355"/>
         <source>Select all</source>
         <translation type="unfinished">Select all</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/SelectMeasuresCountDialog.qml" line="60"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/SelectMeasuresCountDialog.qml" line="64"/>
         <source>Number of measures to insert:</source>
         <translation type="unfinished">Number of measures to insert:</translation>
     </message>
@@ -31476,25 +31782,25 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Undo redo toolbar</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="490"/>
-        <location filename="../../src/appshell/qml/Atelier/AtelierPreviewStatusBar.qml" line="165"/>
-        <location filename="../../src/appshell/qml/Atelier/AtelierStatusBar.qml" line="439"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="417"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="708"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierPreviewStatusBar.qml" line="229"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierStatusBar.qml" line="533"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewCard.qml" line="509"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/ZoomControl.qml" line="58"/>
         <source>Zoom out</source>
         <translation type="unfinished">Zoom out</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierPreviewStatusBar.qml" line="63"/>
-        <location filename="../../src/appshell/qml/Atelier/AtelierStatusBar.qml" line="463"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierPreviewStatusBar.qml" line="64"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierStatusBar.qml" line="558"/>
         <source>Zoom</source>
         <translation type="unfinished">Zoom</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="520"/>
-        <location filename="../../src/appshell/qml/Atelier/AtelierPreviewStatusBar.qml" line="193"/>
-        <location filename="../../src/appshell/qml/Atelier/AtelierStatusBar.qml" line="491"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="455"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="739"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierPreviewStatusBar.qml" line="258"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierStatusBar.qml" line="586"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewCard.qml" line="546"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/ZoomControl.qml" line="78"/>
         <source>Zoom in</source>
         <translation type="unfinished">Zoom in</translation>
@@ -31535,7 +31841,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Insert at end of score</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/view/notationstatusbarmodel.cpp" line="163"/>
+        <location filename="../../src/appshell/view/notationstatusbarmodel.cpp" line="165"/>
         <location filename="../../src/appshell_web/view/notationstatusbarmodel.cpp" line="163"/>
         <source>Continuous view</source>
         <translation type="unfinished">Continuous view</translation>
@@ -31770,47 +32076,47 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Staff %1</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationactioncontroller.cpp" line="1006"/>
+        <location filename="../../src/notation/internal/notationactioncontroller.cpp" line="1008"/>
         <source>Cannot create tuplet</source>
         <translation type="unfinished">Cannot create tuplet</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationactioncontroller.cpp" line="1006"/>
+        <location filename="../../src/notation/internal/notationactioncontroller.cpp" line="1008"/>
         <source>Note value is too short</source>
         <translation type="unfinished">Note value is too short</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationactioncontroller.cpp" line="1584"/>
+        <location filename="../../src/notation/internal/notationactioncontroller.cpp" line="1586"/>
         <source>All Supported Files</source>
         <translation type="unfinished">All Supported Files</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationactioncontroller.cpp" line="1585"/>
+        <location filename="../../src/notation/internal/notationactioncontroller.cpp" line="1587"/>
         <source>Scalable Vector Graphics</source>
         <translation type="unfinished">Scalable Vector Graphics</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationactioncontroller.cpp" line="1586"/>
+        <location filename="../../src/notation/internal/notationactioncontroller.cpp" line="1588"/>
         <source>JPEG</source>
         <translation type="unfinished">JPEG</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationactioncontroller.cpp" line="1587"/>
+        <location filename="../../src/notation/internal/notationactioncontroller.cpp" line="1589"/>
         <source>PNG Bitmap Graphic</source>
         <translation type="unfinished">PNG Bitmap Graphic</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationactioncontroller.cpp" line="1588"/>
+        <location filename="../../src/notation/internal/notationactioncontroller.cpp" line="1590"/>
         <source>Bitmap</source>
         <translation type="unfinished">Bitmap</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationactioncontroller.cpp" line="1589"/>
+        <location filename="../../src/notation/internal/notationactioncontroller.cpp" line="1591"/>
         <source>TIFF</source>
         <translation type="unfinished">TIFF</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationactioncontroller.cpp" line="1590"/>
+        <location filename="../../src/notation/internal/notationactioncontroller.cpp" line="1592"/>
         <location filename="../../src/notation/view/selectionfilter/elementsselectionfiltermodel.cpp" line="51"/>
         <location filename="../../src/notation/view/selectionfilter/notesinchordselectionfiltermodel.cpp" line="147"/>
         <location filename="../../src/notation/view/selectionfilter/voicesselectionfiltermodel.cpp" line="49"/>
@@ -31818,54 +32124,66 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">All</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationactioncontroller.cpp" line="1592"/>
+        <location filename="../../src/notation/internal/notationactioncontroller.cpp" line="1594"/>
         <source>Insert Image</source>
         <translation type="unfinished">Insert Image</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationactioncontroller.cpp" line="1976"/>
+        <location filename="../../src/notation/internal/notationactioncontroller.cpp" line="1979"/>
+        <location filename="../../src/notation/view/engravingoptions/engravingoptionsmodel.cpp" line="859"/>
         <source>MuseScore style files</source>
         <translation type="unfinished">MuseScore style files</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationactioncontroller.cpp" line="1977"/>
+        <location filename="../../src/notation/internal/notationactioncontroller.cpp" line="1980"/>
+        <location filename="../../src/notation/view/engravingoptions/engravingoptionsmodel.cpp" line="956"/>
+        <location filename="../../src/notation/view/engravingoptions/engravingoptionsmodel.cpp" line="1015"/>
         <source>MuseScore style file</source>
         <translation type="unfinished">MuseScore style file</translation>
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ChordSymbolsPage.qml" line="76"/>
-        <location filename="../../src/notation/internal/notationactioncontroller.cpp" line="1980"/>
+        <location filename="../../src/notation/internal/notationactioncontroller.cpp" line="1983"/>
+        <location filename="../../src/notation/view/engravingoptions/engravingoptionsmodel.cpp" line="863"/>
         <location filename="../../src/notation/view/styledialog/chordsymbolspagemodel.cpp" line="122"/>
         <source>Load style</source>
         <translation type="unfinished">Load style</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationactioncontroller.cpp" line="1981"/>
+        <location filename="../../src/notation/internal/notationactioncontroller.cpp" line="1984"/>
+        <location filename="../../src/notation/view/engravingoptions/engravingoptionsmodel.cpp" line="960"/>
         <source>Save style</source>
         <translation type="unfinished">Save style</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationactioncontroller.cpp" line="1991"/>
+        <location filename="../../src/notation/internal/notationactioncontroller.cpp" line="1994"/>
+        <location filename="../../src/notation/view/engravingoptions/engravingoptionsmodel.cpp" line="870"/>
         <source>The style file could not be loaded.</source>
         <translation type="unfinished">The style file could not be loaded.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationactioncontroller.cpp" line="1997"/>
+        <location filename="../../src/notation/internal/notationactioncontroller.cpp" line="2000"/>
+        <location filename="../../src/notation/view/engravingoptions/engravingoptionsmodel.cpp" line="882"/>
         <source>Since this style file is from a different version of MuseScore Studio, your score is not guaranteed to display correctly.</source>
         <translation type="unfinished">Since this style file is from a different version of MuseScore Studio, your score is not guaranteed to display correctly.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationactioncontroller.cpp" line="1999"/>
+        <location filename="../../src/notation/internal/notationactioncontroller.cpp" line="2002"/>
+        <location filename="../../src/notation/view/engravingoptions/engravingoptionsmodel.cpp" line="884"/>
         <source>Click OK to load anyway.</source>
         <translation type="unfinished">Click OK to load anyway.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationactioncontroller.cpp" line="2017"/>
+        <location filename="../../src/notation/internal/notationactioncontroller.cpp" line="2020"/>
+        <location filename="../../src/notation/view/engravingoptions/engravingoptionsmodel.cpp" line="966"/>
+        <location filename="../../src/notation/view/engravingoptions/engravingoptionsmodel.cpp" line="1030"/>
         <source>The style file could not be saved.</source>
         <translation type="unfinished">The style file could not be saved.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationactioncontroller.cpp" line="2018"/>
+        <location filename="../../src/notation/internal/notationactioncontroller.cpp" line="2021"/>
+        <location filename="../../src/notation/view/engravingoptions/engravingoptionsmodel.cpp" line="967"/>
+        <location filename="../../src/notation/view/engravingoptions/engravingoptionsmodel.cpp" line="1031"/>
         <source>An error occurred.</source>
         <translation type="unfinished">An error occurred.</translation>
     </message>
@@ -31880,7 +32198,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Smooth panning</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="2242"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="2333"/>
         <source>Sorry, instrument change on the web is not supported at this time.</source>
         <translation type="unfinished">Sorry, instrument change on the web is not supported at this time.</translation>
     </message>
@@ -31956,19 +32274,19 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Percentage</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierPreviewStatusBar.qml" line="52"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierPreviewStatusBar.qml" line="53"/>
         <location filename="../../src/notation/notationtypes.h" line="286"/>
         <source>Page width</source>
         <translation type="unfinished">Page width</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierPreviewStatusBar.qml" line="51"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierPreviewStatusBar.qml" line="52"/>
         <location filename="../../src/notation/notationtypes.h" line="287"/>
         <source>Whole page</source>
         <translation type="unfinished">Whole page</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierPreviewStatusBar.qml" line="53"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierPreviewStatusBar.qml" line="54"/>
         <location filename="../../src/notation/notationtypes.h" line="288"/>
         <source>Two pages</source>
         <translation type="unfinished">Two pages</translation>
@@ -32493,25 +32811,28 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Below</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoFooter.qml" line="106"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoFooter.qml" line="110"/>
         <location filename="../../src/notation/view/widgets/editstyle.cpp" line="175"/>
         <location filename="../../src/notation/view/widgets/editstyle.cpp" line="1287"/>
         <source>Apply to all parts</source>
         <translation type="unfinished">Apply to all parts</translation>
     </message>
     <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ScorePage.qml" line="409"/>
         <location filename="../../src/notation/view/widgets/editstyle.cpp" line="709"/>
         <location filename="../../src/notation/view/widgets/editstyle.cpp" line="1302"/>
         <source>Segment</source>
         <translation type="unfinished">Segment</translation>
     </message>
     <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ScorePage.qml" line="410"/>
         <location filename="../../src/notation/view/widgets/editstyle.cpp" line="710"/>
         <location filename="../../src/notation/view/widgets/editstyle.cpp" line="1303"/>
         <source>Measure</source>
         <translation type="unfinished">Measure</translation>
     </message>
     <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ScorePage.qml" line="411"/>
         <location filename="../../src/notation/view/widgets/editstyle.cpp" line="711"/>
         <location filename="../../src/notation/view/widgets/editstyle.cpp" line="1304"/>
         <source>System</source>
@@ -32573,7 +32894,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Under the first note</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="138"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="145"/>
         <location filename="../../src/notation/view/widgets/editstyle.cpp" line="1064"/>
         <location filename="../../src/notation/view/widgets/editstyle.cpp" line="1339"/>
         <source>None</source>
@@ -32581,14 +32902,14 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">None</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="139"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="146"/>
         <location filename="../../src/notation/view/widgets/editstyle.cpp" line="1065"/>
         <location filename="../../src/notation/view/widgets/editstyle.cpp" line="1340"/>
         <source>Rectangle</source>
         <translation type="unfinished">Rectangle</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="140"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="147"/>
         <location filename="../../src/notation/view/widgets/editstyle.cpp" line="1066"/>
         <location filename="../../src/notation/view/widgets/editstyle.cpp" line="1341"/>
         <source>Circle</source>
@@ -33292,7 +33613,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EditStyle/LaissezVibrSection.qml" line="71"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="730"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="739"/>
         <source>Use SMuFL symbols</source>
         <translation type="unfinished">Use SMuFL symbols</translation>
     </message>
@@ -33326,6 +33647,8 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EditStyle/SlursSection.qml" line="113"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EditStyle/TiesSection.qml" line="113"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="644"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="455"/>
         <source>Autoplace min. distance:</source>
         <translation type="unfinished">Autoplace min. distance:</translation>
     </message>
@@ -33356,19 +33679,19 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EditStyle/TiesSection.qml" line="157"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="612"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="621"/>
         <source>Minimum hanging tie length:</source>
         <translation type="unfinished">Minimum hanging tie length:</translation>
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EditStyle/TiesSection.qml" line="179"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="621"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="630"/>
         <source>Minimum tie height:</source>
         <translation type="unfinished">Minimum tie height:</translation>
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EditStyle/TiesSection.qml" line="201"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="631"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="640"/>
         <source>Maximum tie height:</source>
         <translation type="unfinished">Maximum tie height:</translation>
     </message>
@@ -33866,40 +34189,54 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
 <context>
     <name>notation/engravingoptions</name>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/EngravingOptionsDialog.qml" line="47"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/EngravingOptionsDialog.qml" line="53"/>
         <source>Engraving options</source>
         <translation type="unfinished">Engraving options</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/EngravingOptionsDialog.qml" line="323"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/EngravingOptionsDialog.qml" line="440"/>
         <source>Pages</source>
         <translation type="unfinished">Pages</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/EngravingOptionsDialog.qml" line="341"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/EngravingOptionsDialog.qml" line="458"/>
         <source>Dialog buttons</source>
         <translation type="unfinished">Dialog buttons</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoSidebar.qml" line="184"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoSidebar.qml" line="354"/>
         <source>Search options</source>
         <translation type="unfinished">Search options</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoSidebar.qml" line="203"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoSidebar.qml" line="418"/>
+        <source>All</source>
+        <translation type="unfinished">All</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoSidebar.qml" line="455"/>
+        <source>Changed</source>
+        <translation type="unfinished">Changed</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoSidebar.qml" line="483"/>
         <source>Changed only (%1)</source>
-        <extracomment>%1 is the number of options which differ from their defaults</extracomment>
         <translation type="unfinished">Changed only (%1)</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoAllValuesView.qml" line="102"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoSidebar.qml" line="204"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="358"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoSidebar.qml" line="979"/>
+        <source>Open Page settings for paper size, margins and staff scale</source>
+        <translation type="unfinished">Open Page settings for paper size, margins and staff scale</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoAllValuesView.qml" line="109"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoSidebar.qml" line="484"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="366"/>
         <source>Changed only</source>
         <translation type="unfinished">Changed only</translation>
     </message>
     <message numerus="yes">
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/EngravingOptionsDialog.qml" line="428"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/EngravingOptionsDialog.qml" line="898"/>
         <source>%n option(s)</source>
         <extracomment>%n is the number of options which a search has found</extracomment>
         <translation type="unfinished">
@@ -33908,62 +34245,124 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         </translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/EngravingOptionsDialog.qml" line="445"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/EngravingOptionsDialog.qml" line="916"/>
         <source>Search results</source>
         <translation type="unfinished">Search results</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/EngravingOptionsDialog.qml" line="446"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/EngravingOptionsDialog.qml" line="917"/>
         <source>Changed options</source>
         <translation type="unfinished">Changed options</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/EngravingOptionsDialog.qml" line="463"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/EngravingOptionsDialog.qml" line="968"/>
+        <source>Style file</source>
+        <translation type="unfinished">Style file</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/EngravingOptionsDialog.qml" line="979"/>
+        <source>Load style (.mss)…</source>
+        <translation type="unfinished">Load style (.mss)…</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/EngravingOptionsDialog.qml" line="980"/>
+        <source>Save style (.mss)…</source>
+        <translation type="unfinished">Save style (.mss)…</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/EngravingOptionsDialog.qml" line="981"/>
+        <source>Set as default style…</source>
+        <translation type="unfinished">Set as default style…</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/EngravingOptionsDialog.qml" line="983"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoSidebar.qml" line="963"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoSidebar.qml" line="984"/>
+        <source>Page settings…</source>
+        <translation type="unfinished">Page settings…</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/EngravingOptionsDialog.qml" line="984"/>
+        <source>Classic style dialog…</source>
+        <translation type="unfinished">Classic style dialog…</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/EngravingOptionsDialog.qml" line="1021"/>
         <source>Reset page</source>
         <translation type="unfinished">Reset page</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/EngravingOptionsDialog.qml" line="590"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/EngravingOptionsDialog.qml" line="643"/>
         <source>No option matches the search</source>
         <translation type="unfinished">No option matches the search</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/EngravingOptionsDialog.qml" line="591"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/EngravingOptionsDialog.qml" line="644"/>
         <source>No option is changed</source>
         <translation type="unfinished">No option is changed</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoFooter.qml" line="71"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoFooter.qml" line="70"/>
         <source>Click again to reset all options</source>
         <translation type="unfinished">Click again to reset all options</translation>
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoFooter.qml" line="72"/>
+        <source>Reset all (%1)</source>
+        <translation type="unfinished">Reset all (%1)</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoFooter.qml" line="73"/>
         <source>Reset all to defaults</source>
         <translation type="unfinished">Reset all to defaults</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoFooter.qml" line="73"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoFooter.qml" line="75"/>
         <source>Sets all the options to their defaults, except the page size and margins, staff size, concert pitch and multimeasure rests</source>
         <translation type="unfinished">Sets all the options to their defaults, except the page size and margins, staff size, concert pitch and multimeasure rests</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoFooter.qml" line="146"/>
+        <source>Live score sync</source>
+        <translation type="unfinished">Live score sync</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoFooter.qml" line="157"/>
+        <source>Live sync</source>
+        <translation type="unfinished">Live sync</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoFooter.qml" line="168"/>
+        <source>Update the open score immediately on each change. Turn off on large scores to batch edits until applied.</source>
+        <translation type="unfinished">Update the open score immediately on each change. Turn off on large scores to batch edits until applied.</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoFooter.qml" line="189"/>
+        <source>Apply (%1)</source>
+        <translation type="unfinished">Apply (%1)</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoFooter.qml" line="191"/>
+        <source>Apply buffered style edits to the score now</source>
+        <translation type="unfinished">Apply buffered style edits to the score now</translation>
     </message>
     <message>
         <source>Sets all the options to their defaults, except the page size and margins and the staff size</source>
         <translation type="unfinished">Sets all the options to their defaults, except the page size and margins and the staff size</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoAllValuesView.qml" line="89"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoAllValuesView.qml" line="96"/>
         <source>Filter by name</source>
         <translation type="unfinished">Filter by name</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoAllValuesView.qml" line="120"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoAllValuesView.qml" line="127"/>
         <source>%1 of %2</source>
         <extracomment>%1 is the number of style values which are listed, %2 the number of all of them</extracomment>
         <translation type="unfinished">%1 of %2</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoAllValuesView.qml" line="137"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoAllValuesView.qml" line="144"/>
         <source>Every value of the style, by the name it has in a style file. Values marked ‘sp’ are in staff spaces; page dimensions are in inches, font sizes in points, and ratios as decimals (1.0 = 100%).</source>
         <translation type="unfinished">Every value of the style, by the name it has in a style file. Values marked ‘sp’ are in staff spaces; page dimensions are in inches, font sizes in points, and ratios as decimals (1.0 = 100%).</translation>
     </message>
@@ -33975,24 +34374,25 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/editors/EoCurveSetEditor.qml" line="411"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/editors/EoCurveSetEditor.qml" line="511"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/editors/EoCurveSetEditor.qml" line="611"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoAllValuesView.qml" line="253"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoAllValuesView.qml" line="286"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoGridView.qml" line="500"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoGridView.qml" line="517"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoOptionView.qml" line="243"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoOptionView.qml" line="268"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewCard.qml" line="458"/>
         <source>Reset to default</source>
         <translation type="unfinished">Reset to default</translation>
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/editors/EoAlignEditor.qml" line="56"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoAllValuesView.qml" line="474"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FiguredBassPage.qml" line="60"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoAllValuesView.qml" line="507"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FiguredBassPage.qml" line="69"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/OttavaPage.qml" line="167"/>
         <source>Top</source>
         <translation type="unfinished">Top</translation>
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/editors/EoAlignEditor.qml" line="57"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoAllValuesView.qml" line="475"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoAllValuesView.qml" line="508"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/OttavaPage.qml" line="168"/>
         <source>Middle</source>
         <comment>vertical alignment</comment>
@@ -34000,37 +34400,37 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/editors/EoAlignEditor.qml" line="58"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoAllValuesView.qml" line="476"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FiguredBassPage.qml" line="61"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoAllValuesView.qml" line="509"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FiguredBassPage.qml" line="70"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/OttavaPage.qml" line="169"/>
         <source>Bottom</source>
         <translation type="unfinished">Bottom</translation>
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/editors/EoAlignEditor.qml" line="59"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoAllValuesView.qml" line="477"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoAllValuesView.qml" line="510"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/OttavaPage.qml" line="170"/>
         <source>Baseline</source>
         <translation type="unfinished">Baseline</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoAllValuesView.qml" line="535"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoAllValuesView.qml" line="568"/>
         <source>Edited on its page</source>
         <translation type="unfinished">Edited on its page</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoAllValuesView.qml" line="550"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoAllValuesView.qml" line="583"/>
         <source>No style value matches</source>
         <translation type="unfinished">No style value matches</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPageContent.qml" line="164"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPageContent.qml" line="211"/>
         <source>Reset section</source>
         <translation type="unfinished">Reset section</translation>
     </message>
     <message numerus="yes">
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPageContent.qml" line="168"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoResultsView.qml" line="199"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPageContent.qml" line="215"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoResultsView.qml" line="283"/>
         <source>%n changed option(s)</source>
         <extracomment>%n is the number of options which differ from their defaults</extracomment>
         <translation type="unfinished">
@@ -35961,7 +36361,8 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TempoTextPage.qml" line="156"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TextLinePage.qml" line="46"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TextLinePage.qml" line="159"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TrillPage.qml" line="122"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TrillPage.qml" line="46"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TrillPage.qml" line="133"/>
         <source>Above</source>
         <translation type="unfinished">Above</translation>
     </message>
@@ -36000,7 +36401,8 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TempoTextPage.qml" line="157"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TextLinePage.qml" line="47"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TextLinePage.qml" line="160"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TrillPage.qml" line="123"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TrillPage.qml" line="47"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TrillPage.qml" line="134"/>
         <source>Below</source>
         <translation type="unfinished">Below</translation>
     </message>
@@ -36221,8 +36623,8 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/editors/EoAlignEditor.qml" line="51"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoAllValuesView.qml" line="469"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="165"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoAllValuesView.qml" line="502"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="172"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ChordSymbolsPage.qml" line="313"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ChordSymbolsPage.qml" line="338"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/HeaderAndFooterPage.qml" line="91"/>
@@ -36236,8 +36638,8 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/editors/EoAlignEditor.qml" line="52"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoAllValuesView.qml" line="470"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="166"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoAllValuesView.qml" line="503"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="173"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/LyricsPage.qml" line="331"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/MeasureNumberPage.qml" line="167"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/MeasureNumberPage.qml" line="373"/>
@@ -36246,8 +36648,8 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/editors/EoAlignEditor.qml" line="53"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoAllValuesView.qml" line="471"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="167"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoAllValuesView.qml" line="504"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="174"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ChordSymbolsPage.qml" line="315"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ChordSymbolsPage.qml" line="340"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/HeaderAndFooterPage.qml" line="93"/>
@@ -36274,8 +36676,8 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TempoTextPage.qml" line="57"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TextLinePage.qml" line="57"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TextLinePage.qml" line="170"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TrillPage.qml" line="46"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TrillPage.qml" line="133"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TrillPage.qml" line="57"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TrillPage.qml" line="144"/>
         <source>Offset</source>
         <translation type="unfinished">Offset</translation>
     </message>
@@ -36298,8 +36700,8 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TempoTextPage.qml" line="60"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TextLinePage.qml" line="60"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TextLinePage.qml" line="173"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TrillPage.qml" line="49"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TrillPage.qml" line="136"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TrillPage.qml" line="60"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TrillPage.qml" line="147"/>
         <source>Above the staff</source>
         <translation type="unfinished">Above the staff</translation>
     </message>
@@ -36317,8 +36719,8 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TempoTextPage.qml" line="61"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TextLinePage.qml" line="61"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TextLinePage.qml" line="174"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TrillPage.qml" line="50"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TrillPage.qml" line="137"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TrillPage.qml" line="61"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TrillPage.qml" line="148"/>
         <source>Below the staff</source>
         <translation type="unfinished">Below the staff</translation>
     </message>
@@ -37000,7 +37402,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">More than two notes</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="777"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="792"/>
         <source>Stems of beamed notes</source>
         <translation type="unfinished">Stems of beamed notes</translation>
     </message>
@@ -37193,139 +37595,149 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">The slant a beam takes for the interval between its first and last notes; beams of only two notes have a column of their own. A group whose inner notes call for a horizontal beam stays horizontal.</translation>
     </message>
     <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="683"/>
+        <source>Maximum slant for two-note beams (custom rules)</source>
+        <translation type="unfinished">Maximum slant for two-note beams (custom rules)</translation>
+    </message>
+    <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="684"/>
+        <source>Overall upper limit on the slant of a two-note beam when custom slant rules are active.</source>
+        <translation type="unfinished">Overall upper limit on the slant of a two-note beam when custom slant rules are active.</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="699"/>
         <source>When the end note nearest the beam is repeated by the note next to it, the beam takes this slant instead of the slant of the table.</source>
         <translation type="unfinished">When the end note nearest the beam is repeated by the note next to it, the beam takes this slant instead of the slant of the table.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="705"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="720"/>
         <source>The stems at the two ends of a beam may be this much shorter than their normal length, while the stems between them keep their full length; if the slant asks for more, it is reduced or the beam is moved away from the notes. Only with ‘Apply positioning rules for staff lines, ledger lines and stem length’ on.</source>
         <translation type="unfinished">The stems at the two ends of a beam may be this much shorter than their normal length, while the stems between them keep their full length; if the slant asks for more, it is reduced or the beam is moved away from the notes. Only with ‘Apply positioning rules for staff lines, ledger lines and stem length’ on.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="728"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="743"/>
         <source>In a group whose notes all lie on ledger lines, a stem may be this much shorter than its normal length; beyond that the whole beam is moved towards the staff by whole staff spaces. Only with ‘Apply positioning rules for staff lines, ledger lines and stem length’ on.</source>
         <translation type="unfinished">In a group whose notes all lie on ledger lines, a stem may be this much shorter than its normal length; beyond that the whole beam is moved towards the staff by whole staff spaces. Only with ‘Apply positioning rules for staff lines, ledger lines and stem length’ on.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="743"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="758"/>
         <source>Slant of every beam whose notes all lie on ledger lines and are not level, whatever their interval; 0 keeps such beams horizontal. Only with ‘Apply positioning rules for staff lines, ledger lines and stem length’ on.</source>
         <translation type="unfinished">Slant of every beam whose notes all lie on ledger lines and are not level, whatever their interval; 0 keeps such beams horizontal. Only with ‘Apply positioning rules for staff lines, ledger lines and stem length’ on.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="760"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="775"/>
         <source>Stem shortening allowed to seat a ledger-line group</source>
         <translation type="unfinished">Stem shortening allowed to seat a ledger-line group</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="761"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="776"/>
         <source>In a ledger-line group the edge of the beam which faces the staff is set on a line; to get there the stem at the end nearer the notes may be shortened by at most this much, otherwise the beam moves the other way and the stem gets longer. Only with ‘Apply positioning rules for staff lines, ledger lines and stem length’ on.</source>
         <translation type="unfinished">In a ledger-line group the edge of the beam which faces the staff is set on a line; to get there the stem at the end nearer the notes may be shortened by at most this much, otherwise the beam moves the other way and the stem gets longer. Only with ‘Apply positioning rules for staff lines, ledger lines and stem length’ on.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="781"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="796"/>
         <source>Shortest stem under a beam</source>
         <translation type="unfinished">Shortest stem under a beam</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="782"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="797"/>
         <source>However the beam is slanted, it is moved away from the notes until every stem between its ends is at least this long (from the notehead to the stem tip, rounded to quarter spaces), and the default rules do not shorten the end stems below it. Not used where ‘Apply positioning rules for staff lines, ledger lines and stem length’ places the beam.</source>
         <translation type="unfinished">However the beam is slanted, it is moved away from the notes until every stem between its ends is at least this long (from the notehead to the stem tip, rounded to quarter spaces), and the default rules do not shorten the end stems below it. Not used where ‘Apply positioning rules for staff lines, ledger lines and stem length’ places the beam.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="787"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="802"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="305"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="343"/>
         <source>Number of beams</source>
         <translation type="unfinished">Number of beams</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="789"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="804"/>
         <source>1 beam</source>
         <translation type="unfinished">1 beam</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="790"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="805"/>
         <source>2 beams</source>
         <translation type="unfinished">2 beams</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="791"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="806"/>
         <source>3 beams</source>
         <translation type="unfinished">3 beams</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="792"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="807"/>
         <source>4 beams</source>
         <translation type="unfinished">4 beams</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="793"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="808"/>
         <source>5 beams</source>
         <translation type="unfinished">5 beams</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="794"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="809"/>
         <source>6 beams</source>
         <translation type="unfinished">6 beams</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="795"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="810"/>
         <source>7 beams</source>
         <translation type="unfinished">7 beams</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="796"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="811"/>
         <source>8 beams</source>
         <translation type="unfinished">8 beams</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="799"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="814"/>
         <source>Shortest stem</source>
         <translation type="unfinished">Shortest stem</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="884"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="899"/>
         <source>Stems under a slanted beam</source>
         <translation type="unfinished">Stems under a slanted beam</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="885"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="900"/>
         <source>A slanted beam may cut this much off the normal stem length of the notes between its ends; if it would cut more, the whole beam is moved away from the notes. Not used where ‘Apply positioning rules for staff lines, ledger lines and stem length’ places the beam.</source>
         <translation type="unfinished">A slanted beam may cut this much off the normal stem length of the notes between its ends; if it would cut more, the whole beam is moved away from the notes. Not used where ‘Apply positioning rules for staff lines, ledger lines and stem length’ places the beam.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="889"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="904"/>
         <source>Slant of the beam</source>
         <translation type="unfinished">Slant of the beam</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="891"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="906"/>
         <source>Small slant (up to ¾ sp)</source>
         <translation type="unfinished">Small slant (up to ¾ sp)</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="892"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="907"/>
         <source>Medium slant (1 to 1½ sp)</source>
         <translation type="unfinished">Medium slant (1 to 1½ sp)</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="893"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="908"/>
         <source>Large slant (more than 1½ sp)</source>
         <translation type="unfinished">Large slant (more than 1½ sp)</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="896"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="911"/>
         <source>Stems between the ends may be shortened by</source>
         <translation type="unfinished">Stems between the ends may be shortened by</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="947"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="962"/>
         <source>Smallest vertical gap between a beam and a rest inside its group; a rest which would come closer is moved away from the beam by whole staff spaces.</source>
         <translation type="unfinished">Smallest vertical gap between a beam and a rest inside its group; a rest which would come closer is moved away from the beam by whole staff spaces.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="957"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="972"/>
         <source>The same for 32nd rests and shorter, which are taller and may come closer to the beam.</source>
         <translation type="unfinished">The same for 32nd rests and shorter, which are taller and may come closer to the beam.</translation>
     </message>
@@ -37383,7 +37795,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Beam positioning: custom rules</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="683"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="698"/>
         <source>Slant when the end note is repeated (custom rules)</source>
         <translation type="unfinished">Slant when the end note is repeated (custom rules)</translation>
     </message>
@@ -37392,7 +37804,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Custom slant rules: slant of a beam whose end note nearest the beam is repeated by the note next to it. Value in quarter spaces (1 = ¼ sp).</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="704"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="719"/>
         <source>Largest stem shortening at beam ends</source>
         <translation type="unfinished">Largest stem shortening at beam ends</translation>
     </message>
@@ -37401,7 +37813,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Custom positioning rules: how far the stems at the two ends of a beam (and of inner chords level with the end note nearest the beam) may fall short of their default length before the slant is reduced or the beam is moved away from the notes.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="727"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="742"/>
         <source>Largest stem shortening in ledger-line groups</source>
         <translation type="unfinished">Largest stem shortening in ledger-line groups</translation>
     </message>
@@ -37410,7 +37822,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Custom positioning rules, groups whose notes are all on ledger lines: how far a stem may fall short of its default length before the whole beam is moved towards the staff, a full space at a time.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="742"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="757"/>
         <source>Slant of ledger-line groups</source>
         <translation type="unfinished">Slant of ledger-line groups</translation>
     </message>
@@ -37519,12 +37931,12 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">How far a slanted beam (slant more than 1½ sp) may cut into the default stem length of the chords between its ends before it is moved away from the notes.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="941"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="956"/>
         <source>Rests under beams</source>
         <translation type="unfinished">Rests under beams</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="946"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="961"/>
         <source>Rest to beam clearance</source>
         <translation type="unfinished">Rest to beam clearance</translation>
     </message>
@@ -37533,7 +37945,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Smallest vertical gap between a beam and a rest inside the beamed group; a rest that comes closer is moved away from the beam by whole staff spaces.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="956"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="971"/>
         <source>Rest to beam clearance, 32nd rests and shorter</source>
         <translation type="unfinished">Rest to beam clearance, 32nd rests and shorter</translation>
     </message>
@@ -40188,8 +40600,8 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/PedalPage.qml" line="52"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TextLinePage.qml" line="52"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TextLinePage.qml" line="165"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TrillPage.qml" line="41"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TrillPage.qml" line="128"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TrillPage.qml" line="52"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TrillPage.qml" line="139"/>
         <source>Offset: X moves the line to the right, Y moves it down from the top staff line (above the staff) or from the bottom staff line (below the staff), so a Y of −2 above means 2 sp over the staff.</source>
         <translation type="unfinished">Offset: X moves the line to the right, Y moves it down from the top staff line (above the staff) or from the bottom staff line (below the staff), so a Y of −2 above means 2 sp over the staff.</translation>
     </message>
@@ -40215,7 +40627,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/PedalPage.qml" line="134"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TrillPage.qml" line="85"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TrillPage.qml" line="96"/>
         <source>Gap between the line’s end and the next note</source>
         <translation type="unfinished">Gap between the line’s end and the next note</translation>
     </message>
@@ -40898,7 +41310,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Pairs of eighth notes, or of sixteenth notes, are played long–short throughout the score; a swing text in the score takes over from the place where it stands.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="128"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="129"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ScorePage.qml" line="356"/>
         <source>Off</source>
         <translation type="unfinished">Off</translation>
@@ -40939,12 +41351,17 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Two marks, one above the other, count as colliding and are moved apart vertically when they pass each other sideways by less than this.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ScorePage.qml" line="404"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ScorePage.qml" line="405"/>
+        <source>Scope over which compatible markings, such as dynamics, align vertically during automatic placement.</source>
+        <translation type="unfinished">Scope over which compatible markings, such as dynamics, align vertically during automatic placement.</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ScorePage.qml" line="418"/>
         <source>Enable automatic placement</source>
         <translation type="unfinished">Enable automatic placement</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ScorePage.qml" line="405"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ScorePage.qml" line="419"/>
         <source>Off: nothing is moved out of the way of anything else. Every sign stands at its default position or where it was dragged, collisions are left as they are, and notes are spaced by their duration alone, with no extra room for accidentals, dots or lyrics. The same switch as the command ‘Toggle automatic placement for entire score’.</source>
         <translation type="unfinished">Off: nothing is moved out of the way of anything else. Every sign stands at its default position or where it was dragged, collisions are left as they are, and notes are spaced by their duration alone, with no extra room for accidentals, dots or lyrics. The same switch as the command ‘Toggle automatic placement for entire score’.</translation>
     </message>
@@ -40994,7 +41411,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BarlinesPage.qml" line="53"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FiguredBassPage.qml" line="120"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FiguredBassPage.qml" line="129"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FretboardDiagramsPage.qml" line="320"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="36"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SystemPage.qml" line="46"/>
@@ -41287,12 +41704,12 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Gap</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="690"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="699"/>
         <source>Slurs cut off at a break angle away from the staff</source>
         <translation type="unfinished">Slurs cut off at a break angle away from the staff</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="691"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="700"/>
         <source>A slur which goes on in the next system, or into or out of a repeat or volta, has its open end drawn further from the staff than its end on the note, so that the half slur visibly points outwards.</source>
         <translation type="unfinished">A slur which goes on in the next system, or into or out of a repeat or volta, has its open end drawn further from the staff than its end on the note, so that the half slur visibly points outwards.</translation>
     </message>
@@ -41618,78 +42035,83 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Shorter slurs keep their slant and move both ends by their normal shares.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="643"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="645"/>
+        <source>Minimum automatic placement clearance around slurs.</source>
+        <translation type="unfinished">Minimum automatic placement clearance around slurs.</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="652"/>
         <source>Across systems</source>
         <translation type="unfinished">Across systems</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="644"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="653"/>
         <source>The open end is the end of a slur which is cut off at a system break; the slur goes on in the next system.</source>
         <translation type="unfinished">The open end is the end of a slur which is cut off at a system break; the slur goes on in the next system.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="654"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="663"/>
         <source>Open end: distance from the chord next to it</source>
         <translation type="unfinished">Open end: distance from the chord next to it</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="655"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="664"/>
         <source>The open end is level with the top (slur above) or bottom of the last chord before the break, or the first chord after it; this distance is added when the slur is on the notehead side of that chord.</source>
         <translation type="unfinished">The open end is level with the top (slur above) or bottom of the last chord before the break, or the first chord after it; this distance is added when the slur is on the notehead side of that chord.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="666"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="675"/>
         <source>Open end at the end of a system: greatest drop towards the staff</source>
         <translation type="unfinished">Open end at the end of a system: greatest drop towards the staff</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="668"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="677"/>
         <source>At the end of a system the open end follows the last chord, but it ends at most this much nearer the staff than the slur began.</source>
         <translation type="unfinished">At the end of a system the open end follows the last chord, but it ends at most this much nearer the staff than the slur began.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="679"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="688"/>
         <source>Open end: rise when only one chord is under the slur</source>
         <translation type="unfinished">Open end: rise when only one chord is under the slur</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="680"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="689"/>
         <source>When a slur begins on the last chord of a system, or ends on the first chord of the next, its open end lies this much further from the staff than its end on the note.</source>
         <translation type="unfinished">When a slur begins on the last chord of a system, or ends on the first chord of the next, its open end lies this much further from the staff than its end on the note.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="700"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="709"/>
         <source>Open end: rise when angled away from the staff</source>
         <translation type="unfinished">Open end: rise when angled away from the staff</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="701"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="710"/>
         <source>With ‘Slurs cut off at a break angle away from the staff’ on, the open end lies at least this much further from the staff than the end on the note.</source>
         <translation type="unfinished">With ‘Slurs cut off at a break angle away from the staff’ on, the open end lies at least this much further from the staff than the end on the note.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="714"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="723"/>
         <source>Slurs and ties which go on in the next system run right up to the last barline of the system instead of stopping a little before it.</source>
         <translation type="unfinished">Slurs and ties which go on in the next system run right up to the last barline of the system instead of stopping a little before it.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="728"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="737"/>
         <source>Horizontal length of the half slur drawn before a note tapped with the left hand.</source>
         <translation type="unfinished">Horizontal length of the half slur drawn before a note tapped with the left hand.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="738"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="747"/>
         <source>Height</source>
         <comment>slur height</comment>
         <translation type="unfinished">Height</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="739"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="748"/>
         <source>Height of the half slur on standard staves, measured at the control points of the curve.</source>
         <translation type="unfinished">Height of the half slur on standard staves, measured at the control points of the curve.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="749"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="758"/>
         <source>The same height on tablature staves.</source>
         <translation type="unfinished">The same height on tablature staves.</translation>
     </message>
@@ -42119,7 +42541,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">With ‘Angle away from staff’ chosen for partial slurs across repeats and breaks, the open end lies at least this much further from the staff than the attached end.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="713"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="722"/>
         <source>Extend to the last barline before a system break</source>
         <translation type="unfinished">Extend to the last barline before a system break</translation>
     </message>
@@ -42128,12 +42550,12 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Slurs and ties that continue on the next system end flush with the last barline of the system instead of stopping short of it.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="721"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="730"/>
         <source>Tapping half slurs</source>
         <translation type="unfinished">Tapping half slurs</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="727"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="736"/>
         <source>Length</source>
         <translation type="unfinished">Length</translation>
     </message>
@@ -42168,7 +42590,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Shoulder height of the tapping half slur on standard staves.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="748"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="757"/>
         <source>Height (tablature)</source>
         <translation type="unfinished">Height (tablature)</translation>
     </message>
@@ -42879,52 +43301,57 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Seen where a barline follows a time signature: a start-repeat barline after a change of time, or the barline after a courtesy time signature at a repeat.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="935"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="938"/>
+        <source>Horizontal gap between a barline and a leading grace note at the start of a measure.</source>
+        <translation type="unfinished">Horizontal gap between a barline and a leading grace note at the start of a measure.</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="945"/>
         <source>Padding limits and kerning</source>
         <translation type="unfinished">Padding limits and kerning</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="941"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="951"/>
         <source>Default padding between items</source>
         <translation type="unfinished">Default padding between items</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="942"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="952"/>
         <source>The gap between two neighbouring items of kinds which have no value of their own in the table above; also between notes of different voices, which need not keep ‘Note to note’.</source>
         <translation type="unfinished">The gap between two neighbouring items of kinds which have no value of their own in the table above; also between notes of different voices, which need not keep ‘Note to note’.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="953"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="963"/>
         <source>No two neighbouring items come closer than this, whatever their own value says; like all padding it shrinks when a crowded system is compressed.</source>
         <translation type="unfinished">No two neighbouring items come closer than this, whatever their own value says; like all padding it shrinks when a crowded system is compressed.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="963"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="973"/>
         <source>Vertical gap needed for items to tuck past each other</source>
         <translation type="unfinished">Vertical gap needed for items to tuck past each other</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="964"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="974"/>
         <source>Two neighbouring items at different heights, such as a low note after the flag of a high one, may overlap sideways only while this much vertical space stays between them; with less, they are set side by side.</source>
         <translation type="unfinished">Two neighbouring items at different heights, such as a low note after the flag of a high one, may overlap sideways only while this much vertical space stays between them; with less, they are set side by side.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="974"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="984"/>
         <source>Vertical gap needed for an accidental to tuck in</source>
         <translation type="unfinished">Vertical gap needed for an accidental to tuck in</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="975"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="985"/>
         <source>An accidental may slide above or below the item before it, a note or a flag, only while this much vertical space stays between the two.</source>
         <translation type="unfinished">An accidental may slide above or below the item before it, a note or a flag, only while this much vertical space stays between the two.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="985"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="995"/>
         <source>Vertical gap needed for a parenthesis to tuck in</source>
         <translation type="unfinished">Vertical gap needed for a parenthesis to tuck in</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="986"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="996"/>
         <source>A parenthesis and its neighbour may overlap sideways only while this much vertical space stays between them.</source>
         <translation type="unfinished">A parenthesis and its neighbour may overlap sideways only while this much vertical space stays between them.</translation>
     </message>
@@ -42933,7 +43360,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Minimum horizontal gap between two items of kinds that have no setting of their own, and between two noteheads that may come closer than the minimum note distance.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="952"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="962"/>
         <source>Least padding between items</source>
         <translation type="unfinished">Least padding between items</translation>
     </message>
@@ -44057,75 +44484,75 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Length and height</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="602"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="611"/>
         <source>Minimum tie length</source>
         <translation type="unfinished">Minimum tie length</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="603"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="612"/>
         <source>Tied notes are spaced far enough apart for the tie between them to be at least this long.</source>
         <translation type="unfinished">Tied notes are spaced far enough apart for the tie between them to be at least this long.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="613"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="622"/>
         <source>The same for a tie which is cut off at one end: the half of a tie before or after a system break, and ties into or out of a repeat or volta.</source>
         <translation type="unfinished">The same for a tie which is cut off at one end: the half of a tie before or after a system break, and ties into or out of a repeat or volta.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="622"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="631"/>
         <source>Height of the shortest ties. Tie heights are measured at the control points of the curve; the arc itself rises three quarters as high.</source>
         <translation type="unfinished">Height of the shortest ties. Tie heights are measured at the control points of the curve; the arc itself rises three quarters as high.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="632"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="641"/>
         <source>However long a tie is, it does not arch higher than this.</source>
         <translation type="unfinished">However long a tie is, it does not arch higher than this.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="513"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="522"/>
         <source>Height gained with length</source>
         <translation type="unfinished">Height gained with length</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="454"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="463"/>
         <source>Curve shape</source>
         <translation type="unfinished">Curve shape</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="463"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="472"/>
         <source>Reference length</source>
         <translation type="unfinished">Reference length</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="466"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="490"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="475"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="499"/>
         <source>Short</source>
         <translation type="unfinished">Short</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="467"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="496"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="476"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="505"/>
         <source>Medium</source>
         <translation type="unfinished">Medium</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="468"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="502"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="477"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="511"/>
         <source>Long</source>
         <translation type="unfinished">Long</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="475"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="484"/>
         <source>Define tie curve by reference spans</source>
         <translation type="unfinished">Define tie curve by reference spans</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="476"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="485"/>
         <source>On: tie height and control-point distance are interpolated from the three reference spans below. Off: they follow the formula.</source>
         <translation type="unfinished">On: tie height and control-point distance are interpolated from the three reference spans below. Off: they follow the formula.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="482"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="491"/>
         <source>Reference spans</source>
         <translation type="unfinished">Reference spans</translation>
     </message>
@@ -44134,77 +44561,77 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Each curve is defined by its span, control-point height and distance between the two control points; other tie lengths interpolate smoothly between them.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="514"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="523"/>
         <source>Longer ties arch higher: a tie 4 sp longer than the ‘Tie length with the minimum height’ is higher than the minimum by twice this value (in sp), one 9 sp longer by three times, up to the maximum height.</source>
         <translation type="unfinished">Longer ties arch higher: a tie 4 sp longer than the ‘Tie length with the minimum height’ is higher than the minimum by twice this value (in sp), one 9 sp longer by three times, up to the maximum height.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="525"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="534"/>
         <source>Tie length with the minimum height</source>
         <translation type="unfinished">Tie length with the minimum height</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="526"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="535"/>
         <source>A tie of this length gets the ‘Minimum tie height’; from there the height grows with the length.</source>
         <translation type="unfinished">A tie of this length gets the ‘Minimum tie height’; from there the height grows with the length.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="538"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="547"/>
         <source>How square the tie is: with a larger value the ends rise more steeply and the middle is flatter; with a smaller value the tie is more pointed. It is the distance between the two control points of the curve, as a fraction of the tie’s length.</source>
         <translation type="unfinished">How square the tie is: with a larger value the ends rise more steeply and the middle is flatter; with a smaller value the tie is more pointed. It is the distance between the two control points of the curve, as a fraction of the tie’s length.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="547"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="556"/>
         <source>Gaps at signatures</source>
         <translation type="unfinished">Gaps at signatures</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="553"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="562"/>
         <source>Leave a gap at key signatures</source>
         <translation type="unfinished">Leave a gap at key signatures</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="554"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="563"/>
         <source>Masks a tie where it crosses a key signature so the accidentals stay legible.</source>
         <translation type="unfinished">Masks a tie where it crosses a key signature so the accidentals stay legible.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="563"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="572"/>
         <source>Gap width around key signature</source>
         <translation type="unfinished">Gap width around key signature</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="564"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="573"/>
         <source>Extra clear space kept on each side of the key signature when leaving a gap.</source>
         <translation type="unfinished">Extra clear space kept on each side of the key signature when leaving a gap.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="575"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="584"/>
         <source>Leave a gap at time signatures</source>
         <translation type="unfinished">Leave a gap at time signatures</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="576"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="585"/>
         <source>Masks a tie where it crosses a time signature so the figures stay legible.</source>
         <translation type="unfinished">Masks a tie where it crosses a time signature so the figures stay legible.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="585"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="594"/>
         <source>Gap width around time signature</source>
         <translation type="unfinished">Gap width around time signature</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="586"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="595"/>
         <source>Extra clear space kept on each side of the time signature when leaving a gap.</source>
         <translation type="unfinished">Extra clear space kept on each side of the time signature when leaving a gap.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="596"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="605"/>
         <source>Length and limits</source>
         <translation type="unfinished">Length and limits</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="639"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="648"/>
         <source>The least white space between two neighbouring ties of a chord which curve the same way; ties which would be closer have their arcs pushed apart.</source>
         <translation type="unfinished">The least white space between two neighbouring ties of a chord which curve the same way; ties which would be closer have their arcs pushed apart.</translation>
     </message>
@@ -44383,97 +44810,102 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">A tie end never stops closer than this to the staff line it curves towards: it is moved to this distance on the far side of that line.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="651"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="456"/>
+        <source>Minimum automatic placement clearance around ties.</source>
+        <translation type="unfinished">Minimum automatic placement clearance around ties.</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="660"/>
         <source>The thick middle of a tie inside the staff stays at least this far from the nearest staff line: the tie is made a little higher or flatter until the gap is there.</source>
         <translation type="unfinished">The thick middle of a tie inside the staff stays at least this far from the nearest staff line: the tie is made a little higher or flatter until the gap is there.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="663"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="672"/>
         <source>The same gap for ties shorter than the ‘Length below which a tie counts as short’.</source>
         <translation type="unfinished">The same gap for ties shorter than the ‘Length below which a tie counts as short’.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="678"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="687"/>
         <source>Length below which a tie counts as short</source>
         <translation type="unfinished">Length below which a tie counts as short</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="679"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="688"/>
         <source>Ties shorter than this use ‘Arc distance from staff lines (short ties)’.</source>
         <translation type="unfinished">Ties shorter than this use ‘Arc distance from staff lines (short ties)’.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="689"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="698"/>
         <source>Small tie: shorter than</source>
         <translation type="unfinished">Small tie: shorter than</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="690"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="699"/>
         <source>A tie which is both shorter than this and lower than the next value is not reshaped when its arc comes too near a staff line: it is moved as a whole into the staff space, or, where it cannot be moved, made higher but never flatter.</source>
         <translation type="unfinished">A tie which is both shorter than this and lower than the next value is not reshaped when its arc comes too near a staff line: it is moved as a whole into the staff space, or, where it cannot be moved, made higher but never flatter.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="703"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="712"/>
         <source>Small tie: lower than</source>
         <translation type="unfinished">Small tie: lower than</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="704"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="713"/>
         <source>The height limit of the same rule, measured over the whole tie including its thickness.</source>
         <translation type="unfinished">The height limit of the same rule, measured over the whole tie including its thickness.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="714"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="723"/>
         <source>Largest change of height to avoid a staff line</source>
         <translation type="unfinished">Largest change of height to avoid a staff line</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="715"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="724"/>
         <source>The arc is made higher or flatter by at most this share of the tie’s height; when it would have to be raised more, the whole tie is moved outwards for the rest.</source>
         <translation type="unfinished">The arc is made higher or flatter by at most this share of the tie’s height; when it would have to be raised more, the whole tie is moved outwards for the rest.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="752"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="761"/>
         <source>On a note in parentheses the laissez vibrer tie starts this far above or below the parenthesis, so that it passes clear of it.</source>
         <translation type="unfinished">On a note in parentheses the laissez vibrer tie starts this far above or below the parenthesis, so that it passes clear of it.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="761"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="770"/>
         <source>Gap to the next note or rest</source>
         <translation type="unfinished">Gap to the next note or rest</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="762"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="771"/>
         <source>The least horizontal space between the end of a laissez vibrer tie and the note or rest which follows; the music is spaced wider if needed.</source>
         <translation type="unfinished">The least horizontal space between the end of a laissez vibrer tie and the note or rest which follows; the music is spaced wider if needed.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="771"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="780"/>
         <source>Gap to the next accidental</source>
         <translation type="unfinished">Gap to the next accidental</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="772"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="781"/>
         <source>The same when the following note has an accidental in the way of the tie.</source>
         <translation type="unfinished">The same when the following note has an accidental in the way of the tie.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="780"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="789"/>
         <source>Gap to the next stem</source>
         <translation type="unfinished">Gap to the next stem</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="781"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="790"/>
         <source>The same when the stem of the following note is in the way of the tie.</source>
         <translation type="unfinished">The same when the stem of the following note is in the way of the tie.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="789"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="798"/>
         <source>Gap to the barline</source>
         <translation type="unfinished">Gap to the barline</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="790"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="799"/>
         <source>The least horizontal space between the end of a laissez vibrer tie and the barline after it.</source>
         <translation type="unfinished">The least horizontal space between the end of a laissez vibrer tie and the barline after it.</translation>
     </message>
@@ -44571,7 +45003,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="354"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="537"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="546"/>
         <source>Shoulder width</source>
         <translation type="unfinished">Shoulder width</translation>
     </message>
@@ -44584,7 +45016,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Tie ends that would lie closer than this to a staff line are moved away from it.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="650"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="659"/>
         <source>Arc distance from staff lines</source>
         <translation type="unfinished">Arc distance from staff lines</translation>
     </message>
@@ -44593,7 +45025,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">The apex of a tie inside the staff keeps at least this distance from a staff line.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="662"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="671"/>
         <source>Arc distance from staff lines (short ties)</source>
         <translation type="unfinished">Arc distance from staff lines (short ties)</translation>
     </message>
@@ -44610,7 +45042,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Ties shorter than this use the arc distance for short ties.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="638"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="647"/>
         <source>Gap between stacked ties</source>
         <translation type="unfinished">Gap between stacked ties</translation>
     </message>
@@ -44619,7 +45051,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Minimum vertical distance between neighbouring ties of a chord that curve the same way.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="724"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="733"/>
         <source>Laissez vibrer</source>
         <translation type="unfinished">Laissez vibrer</translation>
     </message>
@@ -44627,27 +45059,27 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BendPage.qml" line="63"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/DynamicsHairpinsPage.qml" line="314"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/LyricsPage.qml" line="340"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="740"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="749"/>
         <source>Minimum length</source>
         <translation type="unfinished">Minimum length</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="741"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="750"/>
         <source>A laissez vibrer tie is drawn this long; in a chord all of them end at the same point, so some are longer.</source>
         <translation type="unfinished">A laissez vibrer tie is drawn this long; in a chord all of them end at the same point, so some are longer.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="731"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="740"/>
         <source>The laissez vibrer tie is the ready-made sign of the music font, with a fixed length and shape, instead of a drawn tie.</source>
         <translation type="unfinished">The laissez vibrer tie is the ready-made sign of the music font, with a fixed length and shape, instead of a drawn tie.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="483"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="492"/>
         <source>Each curve is defined by its span, control-point height and distance between the two control points; other tie lengths interpolate linearly between them.</source>
         <translation type="unfinished">Each curve is defined by its span, control-point height and distance between the two control points; other tie lengths interpolate linearly between them.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="751"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="760"/>
         <source>Gap to parenthesis</source>
         <translation type="unfinished">Gap to parenthesis</translation>
     </message>
@@ -44706,7 +45138,18 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">‘Default’: all strokes stop short of both stems. ‘Traditional’: all strokes join the two stems like beams. ‘Traditional alternative’: only the outer stroke joins the stems, the others stop short of them. Not used on tablature staves.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="275"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewCard.qml" line="306"/>
+        <source>Drag handle</source>
+        <translation type="unfinished">Drag handle</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewCard.qml" line="383"/>
+        <source>Compare</source>
+        <translation type="unfinished">Compare</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewCard.qml" line="423"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="293"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="176"/>
         <source>Default</source>
         <translation type="unfinished">Default</translation>
@@ -44897,72 +45340,77 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Trill lines</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TrillPage.qml" line="55"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TrillPage.qml" line="43"/>
+        <source>Side of the staff on which trill lines are placed, unless one is flipped by hand.</source>
+        <translation type="unfinished">Side of the staff on which trill lines are placed, unless one is flipped by hand.</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TrillPage.qml" line="66"/>
         <source>Horizontal shift and height of a trill line placed above, measured from the top staff line (negative is up); notes and signs in the way still push it further out.</source>
         <translation type="unfinished">Horizontal shift and height of a trill line placed above, measured from the top staff line (negative is up); notes and signs in the way still push it further out.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TrillPage.qml" line="63"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TrillPage.qml" line="74"/>
         <source>Horizontal shift and depth of a trill line placed below, measured from the bottom staff line (positive is down); notes and signs in the way still push it further out.</source>
         <translation type="unfinished">Horizontal shift and depth of a trill line placed below, measured from the bottom staff line (positive is down); notes and signs in the way still push it further out.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TrillPage.qml" line="73"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TrillPage.qml" line="84"/>
         <source>The small note in parentheses after the main note which shows the upper note of the trill.</source>
         <translation type="unfinished">The small note in parentheses after the main note which shows the upper note of the trill.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TrillPage.qml" line="77"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TrillPage.qml" line="88"/>
         <source>Show only for intervals other than seconds</source>
         <translation type="unfinished">Show only for intervals other than seconds</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TrillPage.qml" line="79"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TrillPage.qml" line="90"/>
         <source>Show for all intervals</source>
         <translation type="unfinished">Show for all intervals</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TrillPage.qml" line="86"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TrillPage.qml" line="97"/>
         <source>How far the wavy line stops before the next note, grace notes, clef or barline. Also used for vibrato lines.</source>
         <translation type="unfinished">How far the wavy line stops before the next note, grace notes, clef or barline. Also used for vibrato lines.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TrillPage.qml" line="95"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TrillPage.qml" line="106"/>
         <source>Gap between the trill sign and its accidental</source>
         <translation type="unfinished">Gap between the trill sign and its accidental</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TrillPage.qml" line="96"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TrillPage.qml" line="107"/>
         <source>Vertical gap between the sign at the start of a trill line and the accidental above or below it.</source>
         <translation type="unfinished">Vertical gap between the sign at the start of a trill line and the accidental above or below it.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TrillPage.qml" line="106"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TrillPage.qml" line="117"/>
         <source>Least vertical gap between a trill line and the notes or other signs which lie between it and the staff.</source>
         <translation type="unfinished">Least vertical gap between a trill line and the notes or other signs which lie between it and the staff.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TrillPage.qml" line="113"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TrillPage.qml" line="124"/>
         <source>Vibrato lines</source>
         <translation type="unfinished">Vibrato lines</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TrillPage.qml" line="119"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TrillPage.qml" line="130"/>
         <source>Side of the staff on which vibrato lines are placed, unless one is flipped by hand.</source>
         <translation type="unfinished">Side of the staff on which vibrato lines are placed, unless one is flipped by hand.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TrillPage.qml" line="143"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TrillPage.qml" line="154"/>
         <source>Horizontal shift and height of a vibrato line placed above, measured from the top staff line (negative is up); notes and signs in the way still push it further out.</source>
         <translation type="unfinished">Horizontal shift and height of a vibrato line placed above, measured from the top staff line (negative is up); notes and signs in the way still push it further out.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TrillPage.qml" line="151"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TrillPage.qml" line="162"/>
         <source>Horizontal shift and depth of a vibrato line placed below, measured from the bottom staff line (positive is down); notes and signs in the way still push it further out.</source>
         <translation type="unfinished">Horizontal shift and depth of a vibrato line placed below, measured from the bottom staff line (positive is down); notes and signs in the way still push it further out.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TrillPage.qml" line="161"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TrillPage.qml" line="172"/>
         <source>Least vertical gap between a vibrato line and the notes or other signs which lie between it and the staff.</source>
         <translation type="unfinished">Least vertical gap between a vibrato line and the notes or other signs which lie between it and the staff.</translation>
     </message>
@@ -45079,7 +45527,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/DynamicsHairpinsPage.qml" line="153"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/DynamicsHairpinsPage.qml" line="366"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FermatasPage.qml" line="59"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FiguredBassPage.qml" line="104"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FiguredBassPage.qml" line="113"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FingeringPage.qml" line="148"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FretboardDiagramsPage.qml" line="95"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/LetRingAndPalmMutePage.qml" line="53"/>
@@ -45098,8 +45546,8 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TempoTextPage.qml" line="175"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TextLinePage.qml" line="135"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TextLinePage.qml" line="248"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TrillPage.qml" line="105"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TrillPage.qml" line="160"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TrillPage.qml" line="116"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TrillPage.qml" line="171"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="108"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/VoltasPage.qml" line="109"/>
         <source>Minimum distance from notes and signs</source>
@@ -45507,82 +45955,86 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Show handles</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="127"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="128"/>
         <source>On</source>
         <translation type="unfinished">On</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="274"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="292"/>
         <source>Default: %1</source>
         <translation type="unfinished">Default: %1</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="279"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="297"/>
         <source>Preview: %1</source>
         <translation type="unfinished">Preview: %1</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="280"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="298"/>
         <source>Preview</source>
         <translation type="unfinished">Preview</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="336"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="370"/>
+        <source>Live score sync is paused — preview shows buffered edits until applied or OK.</source>
+        <translation type="unfinished">Live score sync is paused — preview shows buffered edits until applied or OK.</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="403"/>
         <source>Playback option — affects audio playback only and does not change score engraving.</source>
         <translation type="unfinished">Playback option — affects audio playback only and does not change score engraving.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="338"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="405"/>
         <source>No live preview is available for this option.</source>
         <translation type="unfinished">No live preview is available for this option.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="393"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="264"/>
         <source>Show control points &amp; guides</source>
         <translation type="unfinished">Show control points &amp; guides</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="395"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="266"/>
         <source>Show guides &amp; handle</source>
         <translation type="unfinished">Show guides &amp; handle</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="396"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="267"/>
         <source>Show change guides</source>
         <translation type="unfinished">Show change guides</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="436"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewCard.qml" line="528"/>
         <source>Reset zoom</source>
         <translation type="unfinished">Reset zoom</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="475"/>
         <source>Drag the blue handle on the preview to adjust.</source>
         <translation type="unfinished">Drag the blue handle on the preview to adjust.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="500"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="269"/>
         <source>Hold to preview: %1</source>
         <translation type="unfinished">Hold to preview: %1</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="501"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="270"/>
         <source>Hold to preview change</source>
         <translation type="unfinished">Hold to preview change</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="539"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="272"/>
         <source>Hold for default: %1</source>
         <translation type="unfinished">Hold for default: %1</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="540"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="273"/>
         <source>Hold to compare default</source>
         <translation type="unfinished">Hold to compare default</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="685"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="506"/>
         <source>This music does not show the option.</source>
         <translation type="unfinished">This music does not show the option.</translation>
     </message>
@@ -47104,86 +47556,91 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FiguredBassPage.qml" line="44"/>
+        <source>Font family used for figured bass digits and accidentals.</source>
+        <translation type="unfinished">Font family used for figured bass digits and accidentals.</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FiguredBassPage.qml" line="53"/>
         <source>The form of the digits drawn with a stroke or a cross through them, for a raised interval; plain digits look the same in both styles.</source>
         <translation type="unfinished">The form of the digits drawn with a stroke or a cross through them, for a raised interval; plain digits look the same in both styles.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FiguredBassPage.qml" line="48"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FiguredBassPage.qml" line="57"/>
         <source>Modern</source>
         <translation type="unfinished">Modern</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FiguredBassPage.qml" line="49"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FiguredBassPage.qml" line="58"/>
         <source>Historic</source>
         <translation type="unfinished">Historic</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FiguredBassPage.qml" line="56"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FiguredBassPage.qml" line="65"/>
         <source>Top: the first figure of a stack stands at the vertical position below and the others hang under it. Bottom: the last figure stands there and the others pile up above it.</source>
         <translation type="unfinished">Top: the first figure of a stack stands at the vertical position below and the others hang under it. Bottom: the last figure stands there and the others pile up above it.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FiguredBassPage.qml" line="67"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FiguredBassPage.qml" line="76"/>
         <source>Font size</source>
         <translation type="unfinished">Font size</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FiguredBassPage.qml" line="68"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FiguredBassPage.qml" line="77"/>
         <source>For a staff of the default size; the figures scale with the staff.</source>
         <translation type="unfinished">For a staff of the default size; the figures scale with the staff.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FiguredBassPage.qml" line="79"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FiguredBassPage.qml" line="88"/>
         <source>Distance from the top staff line down to the first row of figures; 6 sp puts the figures under a five-line staff.</source>
         <translation type="unfinished">Distance from the top staff line down to the first row of figures; 6 sp puts the figures under a five-line staff.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FiguredBassPage.qml" line="91"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FiguredBassPage.qml" line="100"/>
         <source>Distance from one figure of a stack to the next, as a percentage of the line height of the font.</source>
         <translation type="unfinished">Distance from one figure of a stack to the next, as a percentage of the line height of the font.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FiguredBassPage.qml" line="105"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FiguredBassPage.qml" line="114"/>
         <source>Least vertical gap between figured bass and the notes or other signs which lie between it and the staff.</source>
         <translation type="unfinished">Least vertical gap between figured bass and the notes or other signs which lie between it and the staff.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FiguredBassPage.qml" line="115"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FiguredBassPage.qml" line="124"/>
         <source>Continuation lines</source>
         <translation type="unfinished">Continuation lines</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FiguredBassPage.qml" line="129"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FiguredBassPage.qml" line="138"/>
         <source>Gap between a figure and its line</source>
         <translation type="unfinished">Gap between a figure and its line</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FiguredBassPage.qml" line="138"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FiguredBassPage.qml" line="147"/>
         <source>Overlap with the next line</source>
         <translation type="unfinished">Overlap with the next line</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FiguredBassPage.qml" line="139"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FiguredBassPage.qml" line="148"/>
         <source>Where a continuation line carries on into the line of the next figure, it runs this far into it, so that the two join without a gap.</source>
         <translation type="unfinished">Where a continuation line carries on into the line of the next figure, it runs this far into it, so that the two join without a gap.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FiguredBassPage.qml" line="149"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FiguredBassPage.qml" line="158"/>
         <source>Height within the row of figures</source>
         <translation type="unfinished">Height within the row of figures</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FiguredBassPage.qml" line="150"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FiguredBassPage.qml" line="159"/>
         <source>Vertical position of the line in its row, as a fraction of the row height measured from the top: 0.5 is the middle of the row, 1 its bottom.</source>
         <translation type="unfinished">Vertical position of the line in its row, as a fraction of the row height measured from the top: 0.5 is the middle of the row, 1 its bottom.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FiguredBassPage.qml" line="160"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FiguredBassPage.qml" line="169"/>
         <source>Length past the start of the last note</source>
         <translation type="unfinished">Length past the start of the last note</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FiguredBassPage.qml" line="161"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FiguredBassPage.qml" line="170"/>
         <source>How far a continuation line runs on past the left edge of the last note it covers.</source>
         <translation type="unfinished">How far a continuation line runs on past the left edge of the last note it covers.</translation>
     </message>
@@ -47518,52 +47975,52 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Edit string tunings text style</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="109"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="116"/>
         <source>The distance from one line of the text to the next, as a multiple of the usual one.</source>
         <translation type="unfinished">The distance from one line of the text to the next, as a multiple of the usual one.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="115"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="122"/>
         <source>Space added between the letters, as a percentage of the usual one; 0 is the font’s own spacing.</source>
         <translation type="unfinished">Space added between the letters, as a percentage of the usual one; 0 is the font’s own spacing.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="120"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="127"/>
         <source>The text grows and shrinks with the staff: on a small staff, or with another staff space, it is smaller or larger.</source>
         <translation type="unfinished">The text grows and shrinks with the staff: on a small staff, or with another staff space, it is smaller or larger.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="129"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="136"/>
         <source>Which point of the text stands at its place: its left edge, centre or right edge, and its top, middle, bottom or baseline.</source>
         <translation type="unfinished">Which point of the text stands at its place: its left edge, centre or right edge, and its top, middle, bottom or baseline.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="134"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="141"/>
         <source>Where the text stands from the place it belongs to: X to the right, Y down.</source>
         <translation type="unfinished">Where the text stands from the place it belongs to: X to the right, Y down.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="151"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="158"/>
         <source>Rounding of a rectangular frame’s corners, from 0 (sharp) to 99 (pill).</source>
         <translation type="unfinished">Rounding of a rectangular frame’s corners, from 0 (sharp) to 99 (pill).</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="156"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="163"/>
         <source>Background fill</source>
         <translation type="unfinished">Background fill</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="160"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="167"/>
         <source>Size of the musical symbols in the text, as a percentage of their size in the staff.</source>
         <translation type="unfinished">Size of the musical symbols in the text, as a percentage of their size in the staff.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="488"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="497"/>
         <source>No text style is changed</source>
         <translation type="unfinished">No text style is changed</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="552"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="566"/>
         <source>Reset text style</source>
         <translation type="unfinished">Reset text style</translation>
     </message>
@@ -47601,7 +48058,12 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Keep the proportion of span and control-point distance</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoResultsView.qml" line="207"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoResultsView.qml" line="149"/>
+        <source>Open page ›</source>
+        <translation type="unfinished">Open page ›</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoResultsView.qml" line="291"/>
         <source>Edit text style ›</source>
         <translation type="unfinished">Edit text style ›</translation>
     </message>
@@ -47629,6 +48091,38 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoVariablesTable.qml" line="121"/>
         <source>&lt;b&gt;Metadata tags and current values&lt;/b&gt; (configured in &lt;b&gt;File &gt; Project properties…&lt;/b&gt;)</source>
         <translation type="unfinished">&lt;b&gt;Metadata tags and current values&lt;/b&gt; (configured in &lt;b&gt;File &gt; Project properties…&lt;/b&gt;)</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/view/engravingoptions/engravingoptionsmodel.cpp" line="185"/>
+        <location filename="../../src/notation/view/engravingoptions/engravingoptionsmodel.cpp" line="206"/>
+        <source>Pending changes applied to score</source>
+        <translation type="unfinished">Pending changes applied to score</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/view/engravingoptions/engravingoptionsmodel.cpp" line="849"/>
+        <source>Applied to all parts</source>
+        <translation type="unfinished">Applied to all parts</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/view/engravingoptions/engravingoptionsmodel.cpp" line="877"/>
+        <location filename="../../src/notation/view/engravingoptions/engravingoptionsmodel.cpp" line="891"/>
+        <source>Style loaded</source>
+        <translation type="unfinished">Style loaded</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/view/engravingoptions/engravingoptionsmodel.cpp" line="971"/>
+        <source>Style saved</source>
+        <translation type="unfinished">Style saved</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/view/engravingoptions/engravingoptionsmodel.cpp" line="1019"/>
+        <source>Save as default style</source>
+        <translation type="unfinished">Save as default style</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/view/engravingoptions/engravingoptionsmodel.cpp" line="1041"/>
+        <source>Saved as default style</source>
+        <translation type="unfinished">Saved as default style</translation>
     </message>
 </context>
 <context>
@@ -47706,7 +48200,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
 <context>
     <name>notation/layoutconsistency</name>
     <message numerus="yes">
-        <location filename="../../src/appshell/qml/Atelier/AtelierStatusBar.qml" line="139"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierStatusBar.qml" line="208"/>
         <source>Layout differs from the saved one (%n place(s))</source>
         <extracomment>%n is the number of places where the layout differs from the saved one</extracomment>
         <translation type="unfinished">
@@ -47715,28 +48209,28 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         </translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierStatusBar.qml" line="194"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierStatusBar.qml" line="263"/>
         <source>After opening, this score is not laid out as it was when it was saved. This is a defect of the program; the places are listed below.</source>
         <translation type="unfinished">After opening, this score is not laid out as it was when it was saved. This is a defect of the program; the places are listed below.</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierStatusBar.qml" line="199"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierStatusBar.qml" line="268"/>
         <source>This score was saved by another version (%1). Its layout has changed in the places listed below.</source>
         <translation type="unfinished">This score was saved by another version (%1). Its layout has changed in the places listed below.</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierStatusBar.qml" line="203"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierStatusBar.qml" line="272"/>
         <source>This score was saved by another version. Its layout has changed in the places listed below.</source>
         <translation type="unfinished">This score was saved by another version. Its layout has changed in the places listed below.</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierStatusBar.qml" line="321"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierStatusBar.qml" line="392"/>
         <source>Showing the first %1 of %2 places.</source>
         <extracomment>%1 is the number of displayed places, %2 is the total number of differences</extracomment>
         <translation type="unfinished">Showing the first %1 of %2 places.</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierStatusBar.qml" line="345"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierStatusBar.qml" line="416"/>
         <source>Do not show again for this score</source>
         <translation type="unfinished">Do not show again for this score</translation>
     </message>
@@ -47860,109 +48354,397 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
     </message>
 </context>
 <context>
+    <name>notation/pagesettings</name>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/AtelierPageSettingsDialog.qml" line="48"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/AtelierPageSettingsDialog.qml" line="322"/>
+        <source>Page settings</source>
+        <translation type="unfinished">Page settings</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/AtelierPageSettingsDialog.qml" line="140"/>
+        <source>Applied to %n part(s)</source>
+        <translation type="unfinished">
+            <numerusform>Applied to %n part(s)</numerusform>
+            <numerusform>Applied to %n part(s)</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/AtelierPageSettingsDialog.qml" line="159"/>
+        <source>Page preview</source>
+        <translation type="unfinished">Page preview</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/AtelierPageSettingsDialog.qml" line="168"/>
+        <source>Page settings controls</source>
+        <translation type="unfinished">Page settings controls</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/AtelierPageSettingsDialog.qml" line="177"/>
+        <source>Dialog buttons</source>
+        <translation type="unfinished">Dialog buttons</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/AtelierPageSettingsDialog.qml" line="502"/>
+        <source>Paper and orientation</source>
+        <translation type="unfinished">Paper and orientation</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/AtelierPageSettingsDialog.qml" line="542"/>
+        <source>Paper size</source>
+        <translation type="unfinished">Paper size</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/AtelierPageSettingsDialog.qml" line="583"/>
+        <source>Orientation</source>
+        <translation type="unfinished">Orientation</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/AtelierPageSettingsDialog.qml" line="600"/>
+        <source>Portrait</source>
+        <translation type="unfinished">Portrait</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/AtelierPageSettingsDialog.qml" line="601"/>
+        <source>Landscape</source>
+        <translation type="unfinished">Landscape</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/AtelierPageSettingsDialog.qml" line="628"/>
+        <source>Width</source>
+        <translation type="unfinished">Width</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/AtelierPageSettingsDialog.qml" line="659"/>
+        <source>Height</source>
+        <translation type="unfinished">Height</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/AtelierPageSettingsDialog.qml" line="688"/>
+        <source>Staff scaling</source>
+        <translation type="unfinished">Staff scaling</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/AtelierPageSettingsDialog.qml" line="697"/>
+        <source>Staff space (sp)</source>
+        <translation type="unfinished">Staff space (sp)</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/AtelierPageSettingsDialog.qml" line="754"/>
+        <source>Distance between two staff lines. Five-line staff height is %1 %2.</source>
+        <translation type="unfinished">Distance between two staff lines. Five-line staff height is %1 %2.</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/AtelierPageSettingsDialog.qml" line="765"/>
+        <source>Margins</source>
+        <translation type="unfinished">Margins</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/AtelierPageSettingsDialog.qml" line="770"/>
+        <source>Linked</source>
+        <translation type="unfinished">Linked</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/AtelierPageSettingsDialog.qml" line="771"/>
+        <source>Link all</source>
+        <translation type="unfinished">Link all</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/AtelierPageSettingsDialog.qml" line="786"/>
+        <source>Two-sided (mirrored spread)</source>
+        <translation type="unfinished">Two-sided (mirrored spread)</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/AtelierPageSettingsDialog.qml" line="812"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PageSettings/PageBlueprintCanvas.qml" line="118"/>
+        <source>Odd top</source>
+        <translation type="unfinished">Odd top</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/AtelierPageSettingsDialog.qml" line="813"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PageSettings/PageBlueprintCanvas.qml" line="119"/>
+        <source>Top</source>
+        <translation type="unfinished">Top</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/AtelierPageSettingsDialog.qml" line="826"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PageSettings/PageBlueprintCanvas.qml" line="122"/>
+        <source>Odd bottom</source>
+        <translation type="unfinished">Odd bottom</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/AtelierPageSettingsDialog.qml" line="827"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PageSettings/PageBlueprintCanvas.qml" line="123"/>
+        <source>Bottom</source>
+        <translation type="unfinished">Bottom</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/AtelierPageSettingsDialog.qml" line="840"/>
+        <source>Inner (binding)</source>
+        <translation type="unfinished">Inner (binding)</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/AtelierPageSettingsDialog.qml" line="841"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PageSettings/PageBlueprintCanvas.qml" line="132"/>
+        <source>Left</source>
+        <translation type="unfinished">Left</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/AtelierPageSettingsDialog.qml" line="854"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PageSettings/PageBlueprintCanvas.qml" line="136"/>
+        <source>Outer</source>
+        <translation type="unfinished">Outer</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/AtelierPageSettingsDialog.qml" line="855"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PageSettings/PageBlueprintCanvas.qml" line="137"/>
+        <source>Right</source>
+        <translation type="unfinished">Right</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/AtelierPageSettingsDialog.qml" line="875"/>
+        <source>Match even top &amp; bottom to odd</source>
+        <translation type="unfinished">Match even top &amp; bottom to odd</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/AtelierPageSettingsDialog.qml" line="897"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PageSettings/PageBlueprintCanvas.qml" line="125"/>
+        <source>Even top</source>
+        <translation type="unfinished">Even top</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/AtelierPageSettingsDialog.qml" line="909"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PageSettings/PageBlueprintCanvas.qml" line="127"/>
+        <source>Even bottom</source>
+        <translation type="unfinished">Even bottom</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/AtelierPageSettingsDialog.qml" line="923"/>
+        <source>Pagination and preview</source>
+        <translation type="unfinished">Pagination and preview</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/AtelierPageSettingsDialog.qml" line="935"/>
+        <source>First page number</source>
+        <translation type="unfinished">First page number</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/AtelierPageSettingsDialog.qml" line="967"/>
+        <source>Live score preview</source>
+        <translation type="unfinished">Live score preview</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/AtelierPageSettingsDialog.qml" line="1021"/>
+        <source>Reset to defaults</source>
+        <translation type="unfinished">Reset to defaults</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/AtelierPageSettingsDialog.qml" line="1037"/>
+        <source>Apply to all parts (%1)</source>
+        <translation type="unfinished">Apply to all parts (%1)</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PageSettings/PageBlueprintCanvas.qml" line="131"/>
+        <source>Inner</source>
+        <translation type="unfinished">Inner</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PageSettings/PageBlueprintCanvas.qml" line="196"/>
+        <source>Blueprint</source>
+        <translation type="unfinished">Blueprint</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PageSettings/PageBlueprintCanvas.qml" line="197"/>
+        <source>Live score</source>
+        <translation type="unfinished">Live score</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PageSettings/PageBlueprintCanvas.qml" line="288"/>
+        <source>Even page</source>
+        <translation type="unfinished">Even page</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PageSettings/PageBlueprintCanvas.qml" line="309"/>
+        <source>Odd page</source>
+        <translation type="unfinished">Odd page</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PageSettings/PageBlueprintCanvas.qml" line="310"/>
+        <source>Page</source>
+        <translation type="unfinished">Page</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PageSettings/PageBlueprintCanvas.qml" line="362"/>
+        <source>Printable area: %1 × %2 %3 (%4%)</source>
+        <translation type="unfinished">Printable area: %1 × %2 %3 (%4%)</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PageSettings/PageBlueprintCanvas.qml" line="377"/>
+        <source>Hold Shift for fine adjustment</source>
+        <translation type="unfinished">Hold Shift for fine adjustment</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PageSettings/PageBlueprintCanvas.qml" line="379"/>
+        <source>Drag margin lines · %n page(s)</source>
+        <translation type="unfinished">
+            <numerusform>Drag margin lines · %n page(s)</numerusform>
+            <numerusform>Drag margin lines · %n page(s)</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PageSettings/PageBlueprintCanvas.qml" line="380"/>
+        <source>Drag margin lines to adjust</source>
+        <translation type="unfinished">Drag margin lines to adjust</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PageSettings/PageBlueprintCanvas.qml" line="468"/>
+        <source>Page 2 preview appears once the score has 2 or more pages</source>
+        <translation type="unfinished">Page 2 preview appears once the score has 2 or more pages</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PageSettings/StaffScaleGauge.qml" line="65"/>
+        <source>Staff scale (1:1)</source>
+        <translation type="unfinished">Staff scale (1:1)</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PageSettings/StaffScaleGauge.qml" line="75"/>
+        <source>Staff height %1 %2 · sp %3 %2</source>
+        <translation type="unfinished">Staff height %1 %2 · sp %3 %2</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PageSettings/StaffScaleGauge.qml" line="248"/>
+        <source>Rastral</source>
+        <translation type="unfinished">Rastral</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PageSettings/StaffScaleGauge.qml" line="265"/>
+        <source>Rastral %1 · %2 mm staff</source>
+        <translation type="unfinished">Rastral %1 · %2 mm staff</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/view/pagesettingsmodel.cpp" line="85"/>
+        <source>Custom</source>
+        <translation type="unfinished">Custom</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/view/pagesettingsmodel.cpp" line="89"/>
+        <source>Concert (9 × 12 in)</source>
+        <translation type="unfinished">Concert (9 × 12 in)</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/view/pagesettingsmodel.cpp" line="408"/>
+        <source>Concert</source>
+        <translation type="unfinished">Concert</translation>
+    </message>
+</context>
+<context>
     <name>notation/percussion</name>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/PercussionPreferencesPage.qml" line="56"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="559"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="560"/>
+        <location filename="../../src/appshell/qml/Preferences/PercussionPreferencesPage.qml" line="58"/>
         <source>Triggering the percussion panel</source>
         <translation type="unfinished">Triggering the percussion panel</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/PercussionPreferencesPage.qml" line="68"/>
+        <location filename="../../src/appshell/qml/Preferences/PercussionPreferencesPage.qml" line="72"/>
         <source>Open the panel automatically:</source>
         <translation type="unfinished">Open the panel automatically:</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/PercussionPreferencesPage.qml" line="107"/>
+        <location filename="../../src/appshell/qml/Preferences/PercussionPreferencesPage.qml" line="118"/>
         <source>Close the panel automatically</source>
         <translation type="unfinished">Close the panel automatically</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Preferences/PercussionPreferencesPage.qml" line="174"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="570"/>
+        <location filename="../../src/appshell/qml/Preferences/PercussionPreferencesPage.qml" line="193"/>
+        <location filename="../../src/appshell/qml/Preferences/PercussionPreferencesPage.qml" line="206"/>
         <source>Use legacy percussion panel</source>
         <translation type="unfinished">Use legacy percussion panel</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PercussionPanelPad.qml" line="76"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PercussionPanelPad.qml" line="82"/>
         <source>MIDI %1</source>
         <extracomment>%1 will be the MIDI note for a drum (displayed in the percussion panel)</extracomment>
         <translation type="unfinished">MIDI %1</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PercussionPanelPad.qml" line="85"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PercussionPanelPad.qml" line="91"/>
         <source>Shortcut %1</source>
         <extracomment>%1 will be the shortcut for a drum (displayed in the percussion panel)</extracomment>
         <translation type="unfinished">Shortcut %1</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PercussionPanelPad.qml" line="92"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PercussionPanelPad.qml" line="98"/>
         <source>Row %1</source>
         <extracomment>%1 will be the row number of a percussion panel pad</extracomment>
         <translation type="unfinished">Row %1</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PercussionPanelPad.qml" line="95"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PercussionPanelPad.qml" line="101"/>
         <source>Column %1</source>
         <extracomment>%1 will be the column number of a percussion panel pad</extracomment>
         <translation type="unfinished">Column %1</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PercussionPanelPad.qml" line="115"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PercussionPanelPad.qml" line="121"/>
         <source>Empty pad</source>
         <translation type="unfinished">Empty pad</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PercussionPanelPad.qml" line="142"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PercussionPanelPad.qml" line="148"/>
         <source>options</source>
         <translation type="unfinished">options</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PercussionPanelToolBar.qml" line="72"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PercussionPanelToolBar.qml" line="92"/>
         <source>Write</source>
         <translation type="unfinished">Write</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PercussionPanelToolBar.qml" line="139"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PercussionPanelToolBar.qml" line="183"/>
         <source>Preview</source>
         <translation type="unfinished">Preview</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PercussionPanelToolBar.qml" line="200"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PercussionPanelToolBar.qml" line="265"/>
         <location filename="../../src/notation/view/percussionpanel/percussionpanelmodel.cpp" line="158"/>
         <source>Finish editing</source>
         <translation type="unfinished">Finish editing</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PercussionPanelToolBar.qml" line="232"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PercussionPanelToolBar.qml" line="297"/>
         <source>Layout</source>
         <translation type="unfinished">Layout</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PercussionPanelToolBar.qml" line="253"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PercussionPanelToolBar.qml" line="318"/>
         <source>Customize kit</source>
         <translation type="unfinished">Customize kit</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/PercussionPanel.qml" line="415"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/PercussionPanel.qml" line="419"/>
         <source>Add row</source>
         <translation type="unfinished">Add row</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/PercussionPanel.qml" line="437"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/PercussionPanel.qml" line="442"/>
         <source>Select an unpitched percussion staff to see available sounds</source>
         <translation type="unfinished">Select an unpitched percussion staff to see available sounds</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/PercussionPanelPadSwapDialog.qml" line="117"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/PercussionPanelPadSwapDialog.qml" line="121"/>
         <source>Do you also want to move the MIDI notes and keyboard shortcuts that trigger these sounds?</source>
         <translation type="unfinished">Do you also want to move the MIDI notes and keyboard shortcuts that trigger these sounds?</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/PercussionPanelPadSwapDialog.qml" line="129"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/PercussionPanelPadSwapDialog.qml" line="133"/>
         <source>Move MIDI notes and keyboard shortcuts with their sounds</source>
         <translation type="unfinished">Move MIDI notes and keyboard shortcuts with their sounds</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/PercussionPanelPadSwapDialog.qml" line="130"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/PercussionPanelPadSwapDialog.qml" line="134"/>
         <source>Leave MIDI notes and keyboard shortcuts fixed to original pad positions</source>
         <translation type="unfinished">Leave MIDI notes and keyboard shortcuts fixed to original pad positions</translation>
     </message>
@@ -48044,22 +48826,22 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
 <context>
     <name>notation/staffvisibilitypopup</name>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/StaffVisibilityPopup.qml" line="56"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/StaffVisibilityPopup.qml" line="59"/>
         <source>Staff visibility popup</source>
         <translation type="unfinished">Staff visibility popup</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/StaffVisibilityPopup.qml" line="82"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/StaffVisibilityPopup.qml" line="85"/>
         <source>Hide empty staves</source>
         <translation type="unfinished">Hide empty staves</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/StaffVisibilityPopup.qml" line="90"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/StaffVisibilityPopup.qml" line="93"/>
         <source>System %1</source>
         <translation type="unfinished">System %1</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/StaffVisibilityPopup.qml" line="101"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/StaffVisibilityPopup.qml" line="104"/>
         <source>Reset all</source>
         <translation type="unfinished">Reset all</translation>
     </message>
@@ -48309,17 +49091,17 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Create</translation>
     </message>
     <message>
-        <location filename="../../src/palette/qml/MuseScore/Palette/internal/MoreElementsPopup.qml" line="89"/>
+        <location filename="../../src/palette/qml/MuseScore/Palette/internal/MoreElementsPopup.qml" line="92"/>
         <source>Add to %1</source>
         <translation type="unfinished">Add to %1</translation>
     </message>
     <message>
-        <location filename="../../src/palette/qml/MuseScore/Palette/internal/MoreElementsPopup.qml" line="261"/>
+        <location filename="../../src/palette/qml/MuseScore/Palette/internal/MoreElementsPopup.qml" line="266"/>
         <source>Custom</source>
         <translation type="unfinished">Custom</translation>
     </message>
     <message>
-        <location filename="../../src/palette/qml/MuseScore/Palette/internal/MoreElementsPopup.qml" line="317"/>
+        <location filename="../../src/palette/qml/MuseScore/Palette/internal/MoreElementsPopup.qml" line="322"/>
         <source>Drag items to the palette or directly on your score</source>
         <translation type="unfinished">Drag items to the palette or directly on your score</translation>
     </message>
@@ -48341,19 +49123,20 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
     </message>
     <message>
         <location filename="../../src/palette/qml/MuseScore/Palette/internal/PaletteGridView.qml" line="500"/>
-        <location filename="../../src/palette/view/widgets/palettewidget.cpp" line="1121"/>
+        <location filename="../../src/palette/view/widgets/palettewidget.cpp" line="1127"/>
         <source>Delete</source>
         <translation type="unfinished">Delete</translation>
     </message>
     <message>
         <location filename="../../src/palette/qml/MuseScore/Palette/internal/PaletteGridView.qml" line="501"/>
-        <location filename="../../src/palette/view/widgets/palettewidget.cpp" line="1122"/>
+        <location filename="../../src/palette/view/widgets/palettewidget.cpp" line="1128"/>
         <source>Properties…</source>
         <translation type="unfinished">Properties…</translation>
     </message>
     <message>
         <location filename="../../src/palette/qml/MuseScore/Palette/internal/PalettesPanelHeader.qml" line="125"/>
-        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="263"/>
+        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="461"/>
+        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="466"/>
         <source>Add palettes</source>
         <translation type="unfinished">Add palettes</translation>
     </message>
@@ -48378,56 +49161,56 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
     </message>
     <message>
         <location filename="../../src/palette/qml/MuseScore/Palette/internal/PaletteTree.qml" line="766"/>
-        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="412"/>
-        <location filename="../../src/palette/view/palettemodel.cpp" line="877"/>
+        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="648"/>
+        <location filename="../../src/palette/view/palettemodel.cpp" line="885"/>
         <source>Untitled palette</source>
         <translation type="unfinished">Untitled palette</translation>
     </message>
     <message>
         <location filename="../../src/palette/qml/MuseScore/Palette/internal/TreePaletteHeader.qml" line="168"/>
-        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="389"/>
+        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="625"/>
         <source>Hide/Delete palette</source>
         <translation type="unfinished">Hide/Delete palette</translation>
     </message>
     <message>
         <location filename="../../src/palette/qml/MuseScore/Palette/internal/TreePaletteHeader.qml" line="168"/>
-        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="389"/>
+        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="625"/>
         <source>Hide palette</source>
         <translation type="unfinished">Hide palette</translation>
     </message>
     <message>
         <location filename="../../src/palette/qml/MuseScore/Palette/internal/TreePaletteHeader.qml" line="169"/>
-        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="390"/>
+        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="626"/>
         <source>Insert new palette</source>
         <translation type="unfinished">Insert new palette</translation>
     </message>
     <message>
         <location filename="../../src/palette/qml/MuseScore/Palette/internal/TreePaletteHeader.qml" line="171"/>
-        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="392"/>
+        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="628"/>
         <source>Enable editing</source>
         <translation type="unfinished">Enable editing</translation>
     </message>
     <message>
         <location filename="../../src/palette/qml/MuseScore/Palette/internal/TreePaletteHeader.qml" line="173"/>
-        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="394"/>
+        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="630"/>
         <source>Reset palette</source>
         <translation type="unfinished">Reset palette</translation>
     </message>
     <message>
         <location filename="../../src/palette/qml/MuseScore/Palette/internal/TreePaletteHeader.qml" line="174"/>
-        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="395"/>
+        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="631"/>
         <source>Save palette…</source>
         <translation type="unfinished">Save palette…</translation>
     </message>
     <message>
         <location filename="../../src/palette/qml/MuseScore/Palette/internal/TreePaletteHeader.qml" line="175"/>
-        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="396"/>
+        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="632"/>
         <source>Load palette…</source>
         <translation type="unfinished">Load palette…</translation>
     </message>
     <message>
         <location filename="../../src/palette/qml/MuseScore/Palette/internal/TreePaletteHeader.qml" line="177"/>
-        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="398"/>
+        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="634"/>
         <source>Palette properties…</source>
         <translation type="unfinished">Palette properties…</translation>
     </message>
@@ -48439,7 +49222,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
     </message>
     <message>
         <location filename="../../src/palette/qml/MuseScore/Palette/PaletteCellPropertiesDialog.qml" line="68"/>
-        <location filename="../../src/palette/qml/MuseScore/Palette/PalettePropertiesDialog.qml" line="68"/>
+        <location filename="../../src/palette/qml/MuseScore/Palette/PalettePropertiesDialog.qml" line="71"/>
         <source>Name</source>
         <translation type="unfinished">Name</translation>
     </message>
@@ -48469,38 +49252,38 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Draw staff</translation>
     </message>
     <message>
-        <location filename="../../src/palette/qml/MuseScore/Palette/PalettePropertiesDialog.qml" line="33"/>
+        <location filename="../../src/palette/qml/MuseScore/Palette/PalettePropertiesDialog.qml" line="36"/>
         <location filename="../../src/stubs/palette/qml/MuseScore/Palette/PalettePropertiesDialog.qml" line="31"/>
         <source>Palette properties</source>
         <translation type="unfinished">Palette properties</translation>
     </message>
     <message>
-        <location filename="../../src/palette/qml/MuseScore/Palette/PalettePropertiesDialog.qml" line="87"/>
+        <location filename="../../src/palette/qml/MuseScore/Palette/PalettePropertiesDialog.qml" line="93"/>
         <source>Cell size</source>
         <translation type="unfinished">Cell size</translation>
     </message>
     <message>
-        <location filename="../../src/palette/qml/MuseScore/Palette/PalettePropertiesDialog.qml" line="99"/>
+        <location filename="../../src/palette/qml/MuseScore/Palette/PalettePropertiesDialog.qml" line="105"/>
         <source>Width</source>
         <translation type="unfinished">Width</translation>
     </message>
     <message>
-        <location filename="../../src/palette/qml/MuseScore/Palette/PalettePropertiesDialog.qml" line="114"/>
+        <location filename="../../src/palette/qml/MuseScore/Palette/PalettePropertiesDialog.qml" line="120"/>
         <source>Height</source>
         <translation type="unfinished">Height</translation>
     </message>
     <message>
-        <location filename="../../src/palette/qml/MuseScore/Palette/PalettePropertiesDialog.qml" line="129"/>
+        <location filename="../../src/palette/qml/MuseScore/Palette/PalettePropertiesDialog.qml" line="135"/>
         <source>Element offset</source>
         <translation type="unfinished">Element offset</translation>
     </message>
     <message>
-        <location filename="../../src/palette/qml/MuseScore/Palette/PalettePropertiesDialog.qml" line="145"/>
+        <location filename="../../src/palette/qml/MuseScore/Palette/PalettePropertiesDialog.qml" line="151"/>
         <source>Scale</source>
         <translation type="unfinished">Scale</translation>
     </message>
     <message>
-        <location filename="../../src/palette/qml/MuseScore/Palette/PalettePropertiesDialog.qml" line="162"/>
+        <location filename="../../src/palette/qml/MuseScore/Palette/PalettePropertiesDialog.qml" line="168"/>
         <source>Show grid</source>
         <translation type="unfinished">Show grid</translation>
     </message>
@@ -49282,78 +50065,78 @@ failed.</translation>
         <translation type="unfinished">Handbells</translation>
     </message>
     <message>
-        <location filename="../../src/palette/internal/paletteprovider.cpp" line="73"/>
+        <location filename="../../src/palette/internal/paletteprovider.cpp" line="75"/>
         <source>Create key signature</source>
         <translation type="unfinished">Create key signature</translation>
     </message>
     <message>
-        <location filename="../../src/palette/internal/paletteprovider.cpp" line="75"/>
+        <location filename="../../src/palette/internal/paletteprovider.cpp" line="77"/>
         <source>Create time signature</source>
         <translation type="unfinished">Create time signature</translation>
     </message>
     <message>
-        <location filename="../../src/palette/internal/paletteprovider.cpp" line="106"/>
+        <location filename="../../src/palette/internal/paletteprovider.cpp" line="108"/>
         <source>The palette was hidden or changed</source>
         <translation type="unfinished">The palette was hidden or changed</translation>
     </message>
     <message>
-        <location filename="../../src/palette/internal/paletteprovider.cpp" line="349"/>
+        <location filename="../../src/palette/internal/paletteprovider.cpp" line="351"/>
         <source>Hide</source>
         <translation type="unfinished">Hide</translation>
     </message>
     <message>
-        <location filename="../../src/palette/internal/paletteprovider.cpp" line="350"/>
+        <location filename="../../src/palette/internal/paletteprovider.cpp" line="352"/>
         <source>Delete permanently</source>
         <translation type="unfinished">Delete permanently</translation>
     </message>
     <message>
-        <location filename="../../src/palette/internal/paletteprovider.cpp" line="388"/>
+        <location filename="../../src/palette/internal/paletteprovider.cpp" line="390"/>
         <source>Do you want to hide this custom palette cell or permanently delete it?</source>
         <translation type="unfinished">Do you want to hide this custom palette cell or permanently delete it?</translation>
     </message>
     <message>
-        <location filename="../../src/palette/internal/paletteprovider.cpp" line="389"/>
+        <location filename="../../src/palette/internal/paletteprovider.cpp" line="391"/>
         <source>Do you want to hide these custom palette cells or permanently delete them?</source>
         <translation type="unfinished">Do you want to hide these custom palette cells or permanently delete them?</translation>
     </message>
     <message>
-        <location filename="../../src/palette/internal/paletteprovider.cpp" line="395"/>
+        <location filename="../../src/palette/internal/paletteprovider.cpp" line="397"/>
         <source>Do you want to permanently delete this custom palette cell?</source>
         <translation type="unfinished">Do you want to permanently delete this custom palette cell?</translation>
     </message>
     <message>
-        <location filename="../../src/palette/internal/paletteprovider.cpp" line="396"/>
+        <location filename="../../src/palette/internal/paletteprovider.cpp" line="398"/>
         <source>Do you want to permanently delete these custom palette cells?</source>
         <translation type="unfinished">Do you want to permanently delete these custom palette cells?</translation>
     </message>
     <message>
-        <location filename="../../src/palette/internal/paletteprovider.cpp" line="411"/>
+        <location filename="../../src/palette/internal/paletteprovider.cpp" line="413"/>
         <source>Do you want to hide this custom palette or permanently delete it?</source>
         <translation type="unfinished">Do you want to hide this custom palette or permanently delete it?</translation>
     </message>
     <message>
-        <location filename="../../src/palette/internal/paletteprovider.cpp" line="412"/>
+        <location filename="../../src/palette/internal/paletteprovider.cpp" line="414"/>
         <source>Do you want to hide these custom palettes or permanently delete them?</source>
         <translation type="unfinished">Do you want to hide these custom palettes or permanently delete them?</translation>
     </message>
     <message>
-        <location filename="../../src/palette/internal/paletteprovider.cpp" line="846"/>
+        <location filename="../../src/palette/internal/paletteprovider.cpp" line="961"/>
         <source>Do you want to restore this palette to its default state? All changes to this palette will be lost.</source>
         <translation type="unfinished">Do you want to restore this palette to its default state? All changes to this palette will be lost.</translation>
     </message>
     <message>
-        <location filename="../../src/palette/internal/paletteprovider.cpp" line="913"/>
+        <location filename="../../src/palette/internal/paletteprovider.cpp" line="1028"/>
         <source>Load palette</source>
         <translation type="unfinished">Load palette</translation>
     </message>
     <message>
-        <location filename="../../src/palette/internal/paletteprovider.cpp" line="914"/>
-        <location filename="../../src/palette/internal/paletteprovider.cpp" line="917"/>
+        <location filename="../../src/palette/internal/paletteprovider.cpp" line="1029"/>
+        <location filename="../../src/palette/internal/paletteprovider.cpp" line="1032"/>
         <source>MuseScore Studio palette</source>
         <translation type="unfinished">MuseScore Studio palette</translation>
     </message>
     <message>
-        <location filename="../../src/palette/internal/paletteprovider.cpp" line="916"/>
+        <location filename="../../src/palette/internal/paletteprovider.cpp" line="1031"/>
         <source>Save palette</source>
         <translation type="unfinished">Save palette</translation>
     </message>
@@ -49450,12 +50233,12 @@ failed: %2</translation>
         <translation type="unfinished">Beam selector</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/palettewidget.cpp" line="1139"/>
+        <location filename="../../src/palette/view/widgets/palettewidget.cpp" line="1145"/>
         <source>Delete palette cell</source>
         <translation type="unfinished">Delete palette cell</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/palettewidget.cpp" line="1140"/>
+        <location filename="../../src/palette/view/widgets/palettewidget.cpp" line="1146"/>
         <source>Are you sure you want to delete palette cell “%1”?</source>
         <translation type="unfinished">Are you sure you want to delete palette cell “%1”?</translation>
     </message>
@@ -49500,17 +50283,17 @@ failed: %2</translation>
         <translation type="unfinished">Search results</translation>
     </message>
     <message>
-        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="161"/>
+        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="209"/>
         <source>Palettes</source>
         <translation type="unfinished">Palettes</translation>
     </message>
     <message>
-        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="373"/>
+        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="609"/>
         <source>Palette options</source>
         <translation type="unfinished">Palette options</translation>
     </message>
     <message>
-        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="439"/>
+        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="163"/>
         <source>Search symbols</source>
         <translation type="unfinished">Search symbols</translation>
     </message>
@@ -51063,15 +51846,26 @@ failed: %2</translation>
         <translation type="unfinished">Click to manually process online sounds.</translation>
     </message>
     <message>
-        <location filename="../../src/playback/qml/MuseScore/Playback/internal/AudioResourceControl.qml" line="99"/>
-        <location filename="../../src/playback/qml/MuseScore/Playback/internal/AuxSendControl.qml" line="91"/>
+        <location filename="../../src/playback/qml/MuseScore/Playback/internal/AtelierAuxSendBar.qml" line="114"/>
+        <location filename="../../src/playback/qml/MuseScore/Playback/internal/AtelierAuxSendBar.qml" line="206"/>
+        <location filename="../../src/playback/qml/MuseScore/Playback/internal/AtelierRackSlot.qml" line="84"/>
+        <location filename="../../src/playback/qml/MuseScore/Playback/internal/AtelierRackSlot.qml" line="294"/>
+        <location filename="../../src/playback/qml/MuseScore/Playback/internal/AudioResourceControl.qml" line="124"/>
+        <location filename="../../src/playback/qml/MuseScore/Playback/internal/AuxSendControl.qml" line="94"/>
         <source>Bypass</source>
         <translation type="unfinished">Bypass</translation>
     </message>
     <message>
-        <location filename="../../src/playback/qml/MuseScore/Playback/internal/AudioResourceControl.qml" line="261"/>
+        <location filename="../../src/playback/qml/MuseScore/Playback/internal/AtelierRackSlot.qml" line="106"/>
+        <location filename="../../src/playback/qml/MuseScore/Playback/internal/AtelierRackSlot.qml" line="134"/>
+        <location filename="../../src/playback/qml/MuseScore/Playback/internal/AudioResourceControl.qml" line="302"/>
         <source>Menu</source>
         <translation type="unfinished">Menu</translation>
+    </message>
+    <message>
+        <location filename="../../src/playback/qml/MuseScore/Playback/internal/AtelierRackSlot.qml" line="242"/>
+        <source>FX</source>
+        <translation type="unfinished">FX</translation>
     </message>
     <message>
         <location filename="../../src/playback/qml/MuseScore/Playback/internal/MeasureAndBeatFields.qml" line="76"/>
@@ -51086,17 +51880,22 @@ failed: %2</translation>
         <translation type="unfinished">Beat</translation>
     </message>
     <message>
+        <location filename="../../src/playback/qml/MuseScore/Playback/internal/AtelierChannelStrip.qml" line="319"/>
+        <location filename="../../src/playback/qml/MuseScore/Playback/internal/AtelierMixerHeader.qml" line="276"/>
         <location filename="../../src/playback/qml/MuseScore/Playback/internal/MixerAuxSendsSection.qml" line="31"/>
         <source>Aux sends</source>
         <translation type="unfinished">Aux sends</translation>
     </message>
     <message>
-        <location filename="../../src/playback/qml/MuseScore/Playback/internal/MixerBalanceSection.qml" line="31"/>
+        <location filename="../../src/playback/qml/MuseScore/Playback/internal/AtelierChannelStrip.qml" line="353"/>
+        <location filename="../../src/playback/qml/MuseScore/Playback/internal/MixerBalanceSection.qml" line="32"/>
         <location filename="../../src/playback/view/mixerpanelcontextmenumodel.cpp" line="47"/>
         <source>Pan</source>
         <translation type="unfinished">Pan</translation>
     </message>
     <message>
+        <location filename="../../src/playback/qml/MuseScore/Playback/internal/AtelierChannelStrip.qml" line="266"/>
+        <location filename="../../src/playback/qml/MuseScore/Playback/internal/AtelierMixerHeader.qml" line="262"/>
         <location filename="../../src/playback/qml/MuseScore/Playback/internal/MixerFxSection.qml" line="32"/>
         <location filename="../../src/playback/view/mixerpanelcontextmenumodel.cpp" line="46"/>
         <source>Audio FX</source>
@@ -51104,29 +51903,49 @@ failed: %2</translation>
         <translation type="unfinished">Audio FX</translation>
     </message>
     <message>
-        <location filename="../../src/playback/qml/MuseScore/Playback/internal/MixerMuteAndSoloSection.qml" line="60"/>
+        <location filename="../../src/playback/qml/MuseScore/Playback/internal/AtelierChannelStrip.qml" line="241"/>
+        <source>Stereo Out</source>
+        <translation type="unfinished">Stereo Out</translation>
+    </message>
+    <message>
+        <location filename="../../src/playback/qml/MuseScore/Playback/internal/AtelierChannelStrip.qml" line="242"/>
+        <source>Aux Bus</source>
+        <translation type="unfinished">Aux Bus</translation>
+    </message>
+    <message>
+        <location filename="../../src/playback/qml/MuseScore/Playback/internal/AtelierChannelStrip.qml" line="504"/>
+        <location filename="../../src/playback/qml/MuseScore/Playback/internal/AtelierChannelStrip.qml" line="609"/>
+        <location filename="../../src/playback/qml/MuseScore/Playback/internal/AtelierMixerHeader.qml" line="398"/>
+        <location filename="../../src/playback/qml/MuseScore/Playback/internal/MixerMuteAndSoloSection.qml" line="62"/>
+        <location filename="../../src/playback/qml/MuseScore/Playback/internal/MixerMuteAndSoloSection.qml" line="92"/>
         <source>Mute</source>
         <translation type="unfinished">Mute</translation>
     </message>
     <message>
-        <location filename="../../src/playback/qml/MuseScore/Playback/internal/MixerMuteAndSoloSection.qml" line="87"/>
+        <location filename="../../src/playback/qml/MuseScore/Playback/internal/AtelierChannelStrip.qml" line="636"/>
+        <location filename="../../src/playback/qml/MuseScore/Playback/internal/AtelierChannelStrip.qml" line="731"/>
+        <location filename="../../src/playback/qml/MuseScore/Playback/internal/MixerMuteAndSoloSection.qml" line="119"/>
+        <location filename="../../src/playback/qml/MuseScore/Playback/internal/MixerMuteAndSoloSection.qml" line="149"/>
         <source>Solo</source>
         <translation type="unfinished">Solo</translation>
     </message>
     <message>
+        <location filename="../../src/playback/qml/MuseScore/Playback/internal/AtelierChannelStrip.qml" line="205"/>
+        <location filename="../../src/playback/qml/MuseScore/Playback/internal/AtelierMixerHeader.qml" line="249"/>
         <location filename="../../src/playback/qml/MuseScore/Playback/internal/MixerSoundSection.qml" line="31"/>
         <location filename="../../src/playback/view/mixerpanelcontextmenumodel.cpp" line="45"/>
         <source>Sound</source>
         <translation type="unfinished">Sound</translation>
     </message>
     <message>
-        <location filename="../../src/playback/qml/MuseScore/Playback/internal/MixerTitleSection.qml" line="32"/>
+        <location filename="../../src/playback/qml/MuseScore/Playback/internal/MixerTitleSection.qml" line="33"/>
         <location filename="../../src/playback/view/mixerpanelcontextmenumodel.cpp" line="51"/>
         <source>Name</source>
         <translation type="unfinished">Name</translation>
     </message>
     <message>
-        <location filename="../../src/playback/qml/MuseScore/Playback/internal/MixerVolumeSection.qml" line="31"/>
+        <location filename="../../src/playback/qml/MuseScore/Playback/internal/AtelierChannelStrip.qml" line="458"/>
+        <location filename="../../src/playback/qml/MuseScore/Playback/internal/MixerVolumeSection.qml" line="32"/>
         <location filename="../../src/playback/view/mixerpanelcontextmenumodel.cpp" line="48"/>
         <source>Volume</source>
         <translation type="unfinished">Volume</translation>
@@ -51191,37 +52010,37 @@ failed: %2</translation>
         <translation type="unfinished">Sound flag menu</translation>
     </message>
     <message>
-        <location filename="../../src/playback/qml/MuseScore/Playback/SoundProfilesDialog.qml" line="33"/>
+        <location filename="../../src/playback/qml/MuseScore/Playback/SoundProfilesDialog.qml" line="36"/>
         <source>Playback setup</source>
         <translation type="unfinished">Playback setup</translation>
     </message>
     <message>
-        <location filename="../../src/playback/qml/MuseScore/Playback/SoundProfilesDialog.qml" line="84"/>
+        <location filename="../../src/playback/qml/MuseScore/Playback/SoundProfilesDialog.qml" line="89"/>
         <source>Profiles</source>
         <translation type="unfinished">Profiles</translation>
     </message>
     <message>
-        <location filename="../../src/playback/qml/MuseScore/Playback/SoundProfilesDialog.qml" line="104"/>
+        <location filename="../../src/playback/qml/MuseScore/Playback/SoundProfilesDialog.qml" line="118"/>
         <source>Active</source>
         <translation type="unfinished">Active</translation>
     </message>
     <message>
-        <location filename="../../src/playback/qml/MuseScore/Playback/SoundProfilesDialog.qml" line="105"/>
+        <location filename="../../src/playback/qml/MuseScore/Playback/SoundProfilesDialog.qml" line="119"/>
         <source>Inactive</source>
         <translation type="unfinished">Inactive</translation>
     </message>
     <message>
-        <location filename="../../src/playback/qml/MuseScore/Playback/SoundProfilesDialog.qml" line="197"/>
+        <location filename="../../src/playback/qml/MuseScore/Playback/SoundProfilesDialog.qml" line="214"/>
         <source>Settings</source>
         <translation type="unfinished">Settings</translation>
     </message>
     <message>
-        <location filename="../../src/playback/qml/MuseScore/Playback/SoundProfilesDialog.qml" line="205"/>
+        <location filename="../../src/playback/qml/MuseScore/Playback/SoundProfilesDialog.qml" line="238"/>
         <source>Set as default for new scores</source>
         <translation type="unfinished">Set as default for new scores</translation>
     </message>
     <message>
-        <location filename="../../src/playback/qml/MuseScore/Playback/SoundProfilesDialog.qml" line="241"/>
+        <location filename="../../src/playback/qml/MuseScore/Playback/SoundProfilesDialog.qml" line="275"/>
         <source>Activate this profile</source>
         <translation type="unfinished">Activate this profile</translation>
     </message>
@@ -51373,6 +52192,7 @@ failed: %2</translation>
         <translation type="unfinished">Labels</translation>
     </message>
     <message>
+        <location filename="../../src/playback/qml/MuseScore/Playback/internal/AtelierChannelStrip.qml" line="397"/>
         <location filename="../../src/playback/view/mixerpanelcontextmenumodel.cpp" line="49"/>
         <source>Fader</source>
         <translation type="unfinished">Fader</translation>
@@ -51383,12 +52203,12 @@ failed: %2</translation>
         <translation type="unfinished">Mute and solo</translation>
     </message>
     <message>
-        <location filename="../../src/playback/view/mixerpanelcontextmenumodel.cpp" line="170"/>
+        <location filename="../../src/playback/view/mixerpanelcontextmenumodel.cpp" line="182"/>
         <source>View</source>
         <translation type="unfinished">View</translation>
     </message>
     <message>
-        <location filename="../../src/playback/view/mixerpanelmodel.cpp" line="536"/>
+        <location filename="../../src/playback/view/mixerpanelmodel.cpp" line="550"/>
         <source>Master</source>
         <translation type="unfinished">Master</translation>
     </message>
@@ -51416,6 +52236,32 @@ failed: %2</translation>
         <location filename="../../src/playback/view/internal/onlinesoundsstatusmodel.cpp" line="132"/>
         <source>Please check your connection, and make sure MuseHub is running and you are logged in.</source>
         <translation type="unfinished">Please check your connection, and make sure MuseHub is running and you are logged in.</translation>
+    </message>
+    <message>
+        <location filename="../../src/playback/qml/MuseScore/Playback/internal/AtelierMixerHeader.qml" line="82"/>
+        <location filename="../../src/playback/qml/MuseScore/Playback/internal/AtelierMixerHeader.qml" line="444"/>
+        <source>Mixer options</source>
+        <translation type="unfinished">Mixer options</translation>
+    </message>
+    <message>
+        <location filename="../../src/playback/qml/MuseScore/Playback/internal/AtelierMixerHeader.qml" line="225"/>
+        <source>Compact</source>
+        <translation type="unfinished">Compact</translation>
+    </message>
+    <message>
+        <location filename="../../src/playback/qml/MuseScore/Playback/internal/AtelierMixerHeader.qml" line="226"/>
+        <source>Rack</source>
+        <translation type="unfinished">Rack</translation>
+    </message>
+    <message>
+        <location filename="../../src/playback/qml/MuseScore/Playback/internal/AtelierMixerHeader.qml" line="275"/>
+        <source>Aux</source>
+        <translation type="unfinished">Aux</translation>
+    </message>
+    <message>
+        <location filename="../../src/playback/qml/MuseScore/Playback/internal/AtelierMixerHeader.qml" line="424"/>
+        <source>Reset to 0.0 dB</source>
+        <translation type="unfinished">Reset to 0.0 dB</translation>
     </message>
 </context>
 <context>
@@ -51457,7 +52303,7 @@ failed: %2</translation>
     </message>
     <message>
         <location filename="../../src/framework/cloud/qml/Muse/Cloud/internal/CloudScoresListView.qml" line="171"/>
-        <location filename="../../src/project/qml/MuseScore/Project/AtelierScoresPage.qml" line="528"/>
+        <location filename="../../src/project/qml/MuseScore/Project/AtelierScoresPage.qml" line="581"/>
         <location filename="../../src/project/qml/MuseScore/Project/internal/ScoresPage/RecentScoresView.qml" line="106"/>
         <source>Modified</source>
         <extracomment>Stands for &quot;Last time that this score was modified&quot;. Used as the header of this column in the scores list.</extracomment>
@@ -51526,20 +52372,20 @@ failed: %2</translation>
         <translation type="unfinished">Recent scores grid</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/MuseScore/Project/AtelierScoresPage.qml" line="252"/>
+        <location filename="../../src/project/qml/MuseScore/Project/AtelierScoresPage.qml" line="158"/>
         <location filename="../../src/project/qml/MuseScore/Project/internal/ScoresPage/RecentScoresView.qml" line="90"/>
         <source>Recent scores list</source>
         <translation type="unfinished">Recent scores list</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/MuseScore/Project/NewScoreDialog.qml" line="34"/>
+        <location filename="../../src/project/qml/MuseScore/Project/NewScoreDialog.qml" line="37"/>
         <location filename="../../src/project/qml/MuseScore/Project/ScoresListView.qml" line="105"/>
         <location filename="../../src/project/view/recentscoresmodel.cpp" line="68"/>
         <source>New score</source>
         <translation type="unfinished">New score</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/MuseScore/Project/ProjectPropertiesDialog.qml" line="112"/>
+        <location filename="../../src/project/qml/MuseScore/Project/ProjectPropertiesDialog.qml" line="139"/>
         <source>New property</source>
         <translation type="unfinished">New property</translation>
     </message>
@@ -51582,22 +52428,22 @@ failed: %2</translation>
         <translation type="unfinished">Scores list</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/MuseScore/Project/AtelierScoresPage.qml" line="516"/>
+        <location filename="../../src/project/qml/MuseScore/Project/AtelierScoresPage.qml" line="569"/>
         <location filename="../../src/project/qml/MuseScore/Project/ScoresListView.qml" line="150"/>
         <source>Name</source>
         <translation type="unfinished">Name</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/MuseScore/Project/AtelierScoresPage.qml" line="136"/>
-        <location filename="../../src/project/qml/MuseScore/Project/AtelierScoresPage.qml" line="155"/>
+        <location filename="../../src/project/qml/MuseScore/Project/AtelierScoresPage.qml" line="138"/>
+        <location filename="../../src/project/qml/MuseScore/Project/AtelierScoresPage.qml" line="193"/>
         <location filename="../../src/project/qml/MuseScore/Project/ScoresPage.qml" line="82"/>
         <location filename="../../src/project/qml/MuseScore/Project/ScoresPage.qml" line="89"/>
         <source>Scores</source>
         <translation type="unfinished">Scores</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/MuseScore/Project/AtelierScoresPage.qml" line="169"/>
-        <location filename="../../src/project/qml/MuseScore/Project/AtelierScoresPage.qml" line="177"/>
+        <location filename="../../src/project/qml/MuseScore/Project/AtelierScoresPage.qml" line="208"/>
+        <location filename="../../src/project/qml/MuseScore/Project/AtelierScoresPage.qml" line="217"/>
         <location filename="../../src/project/qml/MuseScore/Project/ScoresPage.qml" line="102"/>
         <source>Search recent scores</source>
         <translation type="unfinished">Search recent scores</translation>
@@ -51607,7 +52453,7 @@ failed: %2</translation>
         <translation type="unfinished">Scores tab bar</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/MuseScore/Project/AtelierScoresPage.qml" line="220"/>
+        <location filename="../../src/project/qml/MuseScore/Project/AtelierScoresPage.qml" line="259"/>
         <location filename="../../src/project/qml/MuseScore/Project/ScoresPage.qml" line="121"/>
         <source>New &amp; recent</source>
         <translation type="unfinished">New &amp; recent</translation>
@@ -51617,13 +52463,13 @@ failed: %2</translation>
         <translation type="unfinished">My online scores</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/MuseScore/Project/AtelierScoresPage.qml" line="242"/>
-        <location filename="../../src/project/qml/MuseScore/Project/AtelierScoresPage.qml" line="348"/>
+        <location filename="../../src/project/qml/MuseScore/Project/AtelierScoresPage.qml" line="148"/>
+        <location filename="../../src/project/qml/MuseScore/Project/AtelierScoresPage.qml" line="391"/>
         <source>Last opened</source>
         <translation type="unfinished">Last opened</translation>
     </message>
     <message numerus="yes">
-        <location filename="../../src/project/qml/MuseScore/Project/AtelierScoresPage.qml" line="388"/>
+        <location filename="../../src/project/qml/MuseScore/Project/AtelierScoresPage.qml" line="434"/>
         <source>%n instrument(s)</source>
         <extracomment>The number of instruments of a score</extracomment>
         <translation type="unfinished">
@@ -51632,28 +52478,28 @@ failed: %2</translation>
         </translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/MuseScore/Project/AtelierScoresPage.qml" line="393"/>
+        <location filename="../../src/project/qml/MuseScore/Project/AtelierScoresPage.qml" line="439"/>
         <source>Modified %1</source>
         <extracomment>%1 is when a score was modified, e.g. &quot;yesterday&quot; or a date</extracomment>
         <translation type="unfinished">Modified %1</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/MuseScore/Project/AtelierScoresPage.qml" line="469"/>
+        <location filename="../../src/project/qml/MuseScore/Project/AtelierScoresPage.qml" line="520"/>
         <source>Opens the score straight in that mode.</source>
         <translation type="unfinished">Opens the score straight in that mode.</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/MuseScore/Project/AtelierScoresPage.qml" line="488"/>
+        <location filename="../../src/project/qml/MuseScore/Project/AtelierScoresPage.qml" line="539"/>
         <source>Search results</source>
         <translation type="unfinished">Search results</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/MuseScore/Project/AtelierScoresPage.qml" line="488"/>
+        <location filename="../../src/project/qml/MuseScore/Project/AtelierScoresPage.qml" line="539"/>
         <source>Recent</source>
         <translation type="unfinished">Recent</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/MuseScore/Project/AtelierScoresPage.qml" line="499"/>
+        <location filename="../../src/project/qml/MuseScore/Project/AtelierScoresPage.qml" line="551"/>
         <source>Scores which you open are listed here.</source>
         <translation type="unfinished">Scores which you open are listed here.</translation>
     </message>
@@ -51667,13 +52513,13 @@ failed: %2</translation>
         <translation type="unfinished">Refresh</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/MuseScore/Project/AtelierScoresPage.qml" line="196"/>
+        <location filename="../../src/project/qml/MuseScore/Project/AtelierScoresPage.qml" line="237"/>
         <location filename="../../src/project/qml/MuseScore/Project/ScoresPage.qml" line="144"/>
         <source>Grid view</source>
         <translation type="unfinished">Grid view</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/MuseScore/Project/AtelierScoresPage.qml" line="197"/>
+        <location filename="../../src/project/qml/MuseScore/Project/AtelierScoresPage.qml" line="238"/>
         <location filename="../../src/project/qml/MuseScore/Project/ScoresPage.qml" line="145"/>
         <source>List view</source>
         <translation type="unfinished">List view</translation>
@@ -51689,13 +52535,14 @@ failed: %2</translation>
         <translation type="unfinished">Score manager (online)</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierToolBar.qml" line="441"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierToolBar.qml" line="728"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierToolBar.qml" line="759"/>
         <location filename="../../src/project/qml/MuseScore/Project/ScoresPage.qml" line="228"/>
         <source>New</source>
         <translation type="unfinished">New</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierToolBar.qml" line="424"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierToolBar.qml" line="682"/>
         <location filename="../../src/project/qml/MuseScore/Project/ScoresPage.qml" line="240"/>
         <source>Open other…</source>
         <translation type="unfinished">Open other…</translation>
@@ -51705,23 +52552,23 @@ failed: %2</translation>
         <translation type="unfinished">Saving online…</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationactioncontroller.cpp" line="2593"/>
+        <location filename="../../src/notation/internal/notationactioncontroller.cpp" line="2596"/>
         <source>File “%1” seems not corrupted</source>
         <translation type="unfinished">File “%1” seems not corrupted</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationactioncontroller.cpp" line="2594"/>
+        <location filename="../../src/notation/internal/notationactioncontroller.cpp" line="2597"/>
         <source>This file does not seem to contain errors.</source>
         <translation type="unfinished">This file does not seem to contain errors.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationactioncontroller.cpp" line="2597"/>
+        <location filename="../../src/notation/internal/notationactioncontroller.cpp" line="2600"/>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="847"/>
         <source>File “%1” is corrupted</source>
         <translation type="unfinished">File “%1” is corrupted</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationactioncontroller.cpp" line="2599"/>
+        <location filename="../../src/notation/internal/notationactioncontroller.cpp" line="2602"/>
         <source>This file contains errors that could cause MuseScore Studio to malfunction. Please fix those at the earliest, to prevent crashes and further corruptions.</source>
         <translation type="unfinished">This file contains errors that could cause MuseScore Studio to malfunction. Please fix those at the earliest, to prevent crashes and further corruptions.</translation>
     </message>
@@ -52091,92 +52938,92 @@ failed: %2</translation>
 <context>
     <name>project/export</name>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierPreviewPage.qml" line="49"/>
-        <location filename="../../src/project/qml/MuseScore/Project/ExportDialog.qml" line="35"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierPreviewPage.qml" line="51"/>
+        <location filename="../../src/project/qml/MuseScore/Project/ExportDialog.qml" line="38"/>
         <location filename="../../src/project/qml/MuseScore/Project/ExportPanel.qml" line="98"/>
         <location filename="../../src/project/internal/exportprojectscenario.cpp" line="94"/>
         <source>Export</source>
         <translation type="unfinished">Export</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/MuseScore/Project/ExportDialog.qml" line="67"/>
+        <location filename="../../src/project/qml/MuseScore/Project/ExportDialog.qml" line="70"/>
         <location filename="../../src/project/qml/MuseScore/Project/ExportPanel.qml" line="81"/>
-        <location filename="../../src/project/qml/MuseScore/Project/ExportPanel.qml" line="171"/>
+        <location filename="../../src/project/qml/MuseScore/Project/ExportPanel.qml" line="177"/>
         <source>Select parts to export</source>
         <translation type="unfinished">Select parts to export</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/MuseScore/Project/ExportDialog.qml" line="95"/>
-        <location filename="../../src/project/qml/MuseScore/Project/ExportPanel.qml" line="189"/>
+        <location filename="../../src/project/qml/MuseScore/Project/ExportDialog.qml" line="109"/>
+        <location filename="../../src/project/qml/MuseScore/Project/ExportPanel.qml" line="195"/>
         <source>Select all</source>
         <translation type="unfinished">Select all</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/MuseScore/Project/ExportDialog.qml" line="109"/>
-        <location filename="../../src/project/qml/MuseScore/Project/ExportPanel.qml" line="189"/>
+        <location filename="../../src/project/qml/MuseScore/Project/ExportDialog.qml" line="123"/>
+        <location filename="../../src/project/qml/MuseScore/Project/ExportPanel.qml" line="195"/>
         <source>Clear selection</source>
         <translation type="unfinished">Clear selection</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/MuseScore/Project/ExportDialog.qml" line="128"/>
-        <location filename="../../src/project/qml/MuseScore/Project/ExportPanel.qml" line="248"/>
+        <location filename="../../src/project/qml/MuseScore/Project/ExportDialog.qml" line="142"/>
+        <location filename="../../src/project/qml/MuseScore/Project/ExportPanel.qml" line="252"/>
         <source>Export settings</source>
         <translation type="unfinished">Export settings</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/MuseScore/Project/ExportDialog.qml" line="154"/>
-        <location filename="../../src/project/qml/MuseScore/Project/ExportPanel.qml" line="305"/>
+        <location filename="../../src/project/qml/MuseScore/Project/ExportDialog.qml" line="179"/>
+        <location filename="../../src/project/qml/MuseScore/Project/ExportPanel.qml" line="310"/>
         <source>Export…</source>
         <translation type="unfinished">Export…</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/MuseScore/Project/internal/Export/AudioSettingsPage.qml" line="38"/>
+        <location filename="../../src/project/qml/MuseScore/Project/internal/Export/AudioSettingsPage.qml" line="39"/>
         <source>Sample rate:</source>
         <translation type="unfinished">Sample rate:</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/MuseScore/Project/internal/Export/AudioSettingsPage.qml" line="49"/>
+        <location filename="../../src/project/qml/MuseScore/Project/internal/Export/AudioSettingsPage.qml" line="50"/>
         <source>%1 Hz</source>
         <translation type="unfinished">%1 Hz</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/MuseScore/Project/internal/Export/AudioSettingsPage.qml" line="63"/>
+        <location filename="../../src/project/qml/MuseScore/Project/internal/Export/AudioSettingsPage.qml" line="64"/>
         <source>Bitrate:</source>
         <translation type="unfinished">Bitrate:</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/MuseScore/Project/internal/Export/AudioSettingsPage.qml" line="74"/>
+        <location filename="../../src/project/qml/MuseScore/Project/internal/Export/AudioSettingsPage.qml" line="75"/>
         <source>%1 kBit/s</source>
         <translation type="unfinished">%1 kBit/s</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/MuseScore/Project/internal/Export/AudioSettingsPage.qml" line="87"/>
+        <location filename="../../src/project/qml/MuseScore/Project/internal/Export/AudioSettingsPage.qml" line="88"/>
         <source>Each selected part will be exported as a separate audio file.</source>
         <translation type="unfinished">Each selected part will be exported as a separate audio file.</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/MuseScore/Project/internal/Export/ExportOptionsView.qml" line="60"/>
+        <location filename="../../src/project/qml/MuseScore/Project/internal/Export/ExportOptionsView.qml" line="61"/>
         <source>Format:</source>
         <translation type="unfinished">Format:</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/MuseScore/Project/internal/Export/ExportOptionsView.qml" line="103"/>
+        <location filename="../../src/project/qml/MuseScore/Project/internal/Export/ExportOptionsView.qml" line="104"/>
         <source>File type:</source>
         <translation type="unfinished">File type:</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/MuseScore/Project/internal/Export/ExportOptionsView.qml" line="201"/>
+        <location filename="../../src/project/qml/MuseScore/Project/internal/Export/ExportOptionsView.qml" line="203"/>
         <source>Open destination folder on export</source>
         <translation type="unfinished">Open destination folder on export</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/MuseScore/Project/ExportPanel.qml" line="211"/>
-        <location filename="../../src/project/qml/MuseScore/Project/internal/Export/ExportScoresListView.qml" line="72"/>
+        <location filename="../../src/project/qml/MuseScore/Project/ExportPanel.qml" line="217"/>
+        <location filename="../../src/project/qml/MuseScore/Project/internal/Export/ExportScoresListView.qml" line="75"/>
         <source>Main score</source>
         <translation type="unfinished">Main score</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/MuseScore/Project/ExportPanel.qml" line="289"/>
+        <location filename="../../src/project/qml/MuseScore/Project/ExportPanel.qml" line="293"/>
         <source>Print…</source>
         <extracomment>The dialog of the printer</extracomment>
         <translation type="unfinished">Print…</translation>
@@ -52192,30 +53039,30 @@ failed: %2</translation>
         <translation type="unfinished">Use MuseScore element IDs</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/MuseScore/Project/internal/Export/MidiSettingsPage.qml" line="35"/>
+        <location filename="../../src/project/qml/MuseScore/Project/internal/Export/MidiSettingsPage.qml" line="37"/>
         <source>Expand repeats</source>
         <translation type="unfinished">Expand repeats</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/MuseScore/Project/internal/Export/MidiSettingsPage.qml" line="53"/>
+        <location filename="../../src/project/qml/MuseScore/Project/internal/Export/MidiSettingsPage.qml" line="55"/>
         <source>Export RPNs</source>
         <translation type="unfinished">Export RPNs</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/MuseScore/Project/internal/Export/MidiSettingsPage.qml" line="67"/>
+        <location filename="../../src/project/qml/MuseScore/Project/internal/Export/MidiSettingsPage.qml" line="69"/>
         <source>Each selected part will be exported as a separate MIDI file.</source>
         <translation type="unfinished">Each selected part will be exported as a separate MIDI file.</translation>
     </message>
     <message>
         <location filename="../../src/project/qml/MuseScore/Project/internal/Export/PdfSettingsPage.qml" line="33"/>
-        <location filename="../../src/project/qml/MuseScore/Project/internal/Export/PngSettingsPage.qml" line="33"/>
+        <location filename="../../src/project/qml/MuseScore/Project/internal/Export/PngSettingsPage.qml" line="35"/>
         <source>Resolution:</source>
         <translation type="unfinished">Resolution:</translation>
     </message>
     <message>
         <location filename="../../src/project/qml/MuseScore/Project/internal/Export/PdfSettingsPage.qml" line="65"/>
-        <location filename="../../src/project/qml/MuseScore/Project/internal/Export/PngSettingsPage.qml" line="64"/>
-        <location filename="../../src/project/qml/MuseScore/Project/internal/Export/SvgSettingsPage.qml" line="35"/>
+        <location filename="../../src/project/qml/MuseScore/Project/internal/Export/PngSettingsPage.qml" line="66"/>
+        <location filename="../../src/project/qml/MuseScore/Project/internal/Export/SvgSettingsPage.qml" line="37"/>
         <source>Transparent background</source>
         <translation type="unfinished">Transparent background</translation>
     </message>
@@ -52232,13 +53079,13 @@ failed: %2</translation>
         <translation type="unfinished">PDF creator:</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/MuseScore/Project/internal/Export/PngSettingsPage.qml" line="78"/>
-        <location filename="../../src/project/qml/MuseScore/Project/internal/Export/SvgSettingsPage.qml" line="67"/>
+        <location filename="../../src/project/qml/MuseScore/Project/internal/Export/PngSettingsPage.qml" line="80"/>
+        <location filename="../../src/project/qml/MuseScore/Project/internal/Export/SvgSettingsPage.qml" line="69"/>
         <source>Each page of the selected parts will be exported as a separate %1 file.</source>
         <translation type="unfinished">Each page of the selected parts will be exported as a separate %1 file.</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/MuseScore/Project/internal/Export/SvgSettingsPage.qml" line="53"/>
+        <location filename="../../src/project/qml/MuseScore/Project/internal/Export/SvgSettingsPage.qml" line="55"/>
         <source>Masking compatibility (Adobe Illustrator only)</source>
         <translation type="unfinished">Masking compatibility (Adobe Illustrator only)</translation>
     </message>
@@ -52496,13 +53343,13 @@ failed: %2</translation>
         <translation type="unfinished">No system or page breaks</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/MuseScore/Project/internal/Export/MsczSettingsPage.qml" line="37"/>
+        <location filename="../../src/project/qml/MuseScore/Project/internal/Export/MsczSettingsPage.qml" line="40"/>
         <source>Saves the whole score, parts included, as a file for the official MuseScore Studio. The layout shown here is written into the file as manual adjustments, so that it looks the same there.</source>
         <extracomment>Explains the export of a score to a file for the official MuseScore Studio application</extracomment>
         <translation type="unfinished">Saves the whole score, parts included, as a file for the official MuseScore Studio. The layout shown here is written into the file as manual adjustments, so that it looks the same there.</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/MuseScore/Project/internal/Export/MsczSettingsPage.qml" line="47"/>
+        <location filename="../../src/project/qml/MuseScore/Project/internal/Export/MsczSettingsPage.qml" line="52"/>
         <source>Such a file no longer spaces itself when it is edited: keep working in the score you have open.</source>
         <translation type="unfinished">Such a file no longer spaces itself when it is edited: keep working in the score you have open.</translation>
     </message>
@@ -52930,7 +53777,7 @@ failed: %2</translation>
         <translation type="unfinished">Value</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/MuseScore/Project/ProjectPropertiesDialog.qml" line="34"/>
+        <location filename="../../src/project/qml/MuseScore/Project/ProjectPropertiesDialog.qml" line="37"/>
         <source>Project properties</source>
         <translation type="unfinished">Project properties</translation>
     </message>
@@ -52938,7 +53785,7 @@ failed: %2</translation>
 <context>
     <name>project/save</name>
     <message>
-        <location filename="../../src/framework/cloud/qml/Muse/Cloud/RequireAuthorizationDialog.qml" line="74"/>
+        <location filename="../../src/framework/cloud/qml/Muse/Cloud/RequireAuthorizationDialog.qml" line="78"/>
         <source>Save to computer</source>
         <translation type="unfinished">Save to computer</translation>
     </message>
@@ -53347,7 +54194,7 @@ The score will be saved as:
 <context>
     <name>publish</name>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierPreviewStrip.qml" line="50"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierPreviewStrip.qml" line="58"/>
         <location filename="../../src/appshell/qml/PublishPage/PublishToolBar.qml" line="31"/>
         <source>Publish toolbar</source>
         <translation type="unfinished">Publish toolbar</translation>
@@ -53667,8 +54514,8 @@ The score will be saved as:
         <translation type="unfinished">Directories list</translation>
     </message>
     <message>
-        <location filename="../../src/framework/uicomponents/qml/Muse/UiComponents/internal/StyledMenuItem.qml" line="75"/>
-        <location filename="../../src/framework/uicomponents/qml/Muse/UiComponents/internal/ValueListItem.qml" line="248"/>
+        <location filename="../../src/framework/uicomponents/qml/Muse/UiComponents/internal/StyledMenuItem.qml" line="95"/>
+        <location filename="../../src/framework/uicomponents/qml/Muse/UiComponents/internal/ValueListItem.qml" line="256"/>
         <location filename="../../src/notation/view/widgets/editstringdata.cpp" line="113"/>
         <location filename="../../src/notation/view/widgets/measureproperties.cpp" line="210"/>
         <source>checked</source>
@@ -53677,8 +54524,8 @@ The score will be saved as:
         <translation type="unfinished">checked</translation>
     </message>
     <message>
-        <location filename="../../src/framework/uicomponents/qml/Muse/UiComponents/internal/StyledMenuItem.qml" line="77"/>
-        <location filename="../../src/framework/uicomponents/qml/Muse/UiComponents/internal/ValueListItem.qml" line="248"/>
+        <location filename="../../src/framework/uicomponents/qml/Muse/UiComponents/internal/StyledMenuItem.qml" line="97"/>
+        <location filename="../../src/framework/uicomponents/qml/Muse/UiComponents/internal/ValueListItem.qml" line="256"/>
         <location filename="../../src/notation/view/widgets/editstringdata.cpp" line="113"/>
         <location filename="../../src/notation/view/widgets/measureproperties.cpp" line="210"/>
         <source>unchecked</source>
@@ -53687,21 +54534,21 @@ The score will be saved as:
         <translation type="unfinished">unchecked</translation>
     </message>
     <message>
-        <location filename="../../src/framework/uicomponents/qml/Muse/UiComponents/internal/StyledMenuItem.qml" line="81"/>
+        <location filename="../../src/framework/uicomponents/qml/Muse/UiComponents/internal/StyledMenuItem.qml" line="101"/>
         <source>selected</source>
         <comment>selectedState</comment>
         <extracomment>Describes the state of a ui item that is the chosen option in a list of options</extracomment>
         <translation type="unfinished">selected</translation>
     </message>
     <message>
-        <location filename="../../src/framework/uicomponents/qml/Muse/UiComponents/internal/StyledMenuItem.qml" line="83"/>
+        <location filename="../../src/framework/uicomponents/qml/Muse/UiComponents/internal/StyledMenuItem.qml" line="103"/>
         <source>not selected</source>
         <comment>selectedState</comment>
         <extracomment>Describes the state of a ui item that is not the chosen option in a list of options</extracomment>
         <translation type="unfinished">not selected</translation>
     </message>
     <message>
-        <location filename="../../src/framework/uicomponents/qml/Muse/UiComponents/internal/StyledMenuItem.qml" line="92"/>
+        <location filename="../../src/framework/uicomponents/qml/Muse/UiComponents/internal/StyledMenuItem.qml" line="112"/>
         <location filename="../../src/framework/uicomponents/qml/Muse/UiComponents/MenuButton.qml" line="50"/>
         <source>Menu</source>
         <extracomment>a type of ui item</extracomment>
@@ -53723,7 +54570,7 @@ The score will be saved as:
         <translation type="unfinished">not sorted</translation>
     </message>
     <message>
-        <location filename="../../src/framework/uicomponents/qml/Muse/UiComponents/SearchField.qml" line="37"/>
+        <location filename="../../src/framework/uicomponents/qml/Muse/UiComponents/SearchField.qml" line="39"/>
         <source>Search</source>
         <translation type="unfinished">Search</translation>
     </message>
@@ -53755,13 +54602,13 @@ The score will be saved as:
         <translation type="unfinished">Value</translation>
     </message>
     <message>
-        <location filename="../../src/framework/uicomponents/qml/Muse/UiComponents/ValueList.qml" line="128"/>
+        <location filename="../../src/framework/uicomponents/qml/Muse/UiComponents/ValueList.qml" line="149"/>
         <source>Value list header panel</source>
         <extracomment>Accessibility description of the header of a value list (table)</extracomment>
         <translation type="unfinished">Value list header panel</translation>
     </message>
     <message>
-        <location filename="../../src/framework/uicomponents/qml/Muse/UiComponents/ValueList.qml" line="198"/>
+        <location filename="../../src/framework/uicomponents/qml/Muse/UiComponents/ValueList.qml" line="228"/>
         <source>Value list panel</source>
         <extracomment>Accessibility description of the body of a value list (table)</extracomment>
         <translation type="unfinished">Value list panel</translation>
@@ -53955,7 +54802,7 @@ The score will be saved as:
     </message>
     <message>
         <location filename="../../src/braille/internal/notationbraille.cpp" line="738"/>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="2922"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="3013"/>
         <source>Add slur</source>
         <translation type="unfinished">Add slur</translation>
     </message>
@@ -54047,7 +54894,7 @@ The score will be saved as:
     </message>
     <message>
         <location filename="../../src/inspector/models/abstractinspectormodel.cpp" line="530"/>
-        <location filename="../../src/notation/view/engravingoptions/engravingoptionsmodel.cpp" line="167"/>
+        <location filename="../../src/notation/view/engravingoptions/engravingoptionsmodel.cpp" line="222"/>
         <location filename="../../src/notation/view/widgets/editstyle.cpp" line="1249"/>
         <source>Edit style</source>
         <translation type="unfinished">Edit style</translation>
@@ -54069,20 +54916,20 @@ The score will be saved as:
     </message>
     <message>
         <location filename="../../src/inspector/models/general/generalsettingsmodel.cpp" line="166"/>
-        <location filename="../../src/notation/internal/notationactioncontroller.cpp" line="519"/>
+        <location filename="../../src/notation/internal/notationactioncontroller.cpp" line="521"/>
         <source>Make element(s) visible</source>
         <translation type="unfinished">Make element(s) visible</translation>
     </message>
     <message>
         <location filename="../../src/inspector/models/general/generalsettingsmodel.cpp" line="167"/>
-        <location filename="../../src/notation/internal/notationactioncontroller.cpp" line="521"/>
+        <location filename="../../src/notation/internal/notationactioncontroller.cpp" line="523"/>
         <source>Make element(s) invisible</source>
         <translation type="unfinished">Make element(s) invisible</translation>
     </message>
     <message>
         <location filename="../../src/engraving/tests/voiceswitching_tests.cpp" line="119"/>
         <location filename="../../src/inspector/models/inspectormodelwithvoiceandpositionoptions.cpp" line="163"/>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6207"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6298"/>
         <source>Change voice</source>
         <translation type="unfinished">Change voice</translation>
     </message>
@@ -54253,42 +55100,42 @@ The score will be saved as:
         <translation type="unfinished">Remove system object layer below the bottom staff</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationactioncontroller.cpp" line="497"/>
+        <location filename="../../src/notation/internal/notationactioncontroller.cpp" line="499"/>
         <source>Toggle multimeasure rests</source>
         <translation type="unfinished">Toggle multimeasure rests</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationactioncontroller.cpp" line="499"/>
+        <location filename="../../src/notation/internal/notationactioncontroller.cpp" line="501"/>
         <source>Toggle empty staves</source>
         <translation type="unfinished">Toggle empty staves</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationactioncontroller.cpp" line="502"/>
+        <location filename="../../src/notation/internal/notationactioncontroller.cpp" line="504"/>
         <source>Mirror notehead</source>
         <translation type="unfinished">Mirror notehead</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationactioncontroller.cpp" line="517"/>
+        <location filename="../../src/notation/internal/notationactioncontroller.cpp" line="519"/>
         <source>Enter full-measure rest</source>
         <translation type="unfinished">Enter full-measure rest</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationactioncontroller.cpp" line="2323"/>
+        <location filename="../../src/notation/internal/notationactioncontroller.cpp" line="2326"/>
         <source>Display concert pitch</source>
         <translation type="unfinished">Display concert pitch</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationactioncontroller.cpp" line="2324"/>
+        <location filename="../../src/notation/internal/notationactioncontroller.cpp" line="2327"/>
         <source>Display transposed</source>
         <translation type="unfinished">Display transposed</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="566"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="657"/>
         <source>Toggle visible</source>
         <translation type="unfinished">Toggle visible</translation>
     </message>
     <message numerus="yes">
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="1182"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="1273"/>
         <source>Drag element(s)</source>
         <translation type="unfinished">
             <numerusform>Drag element(s)</numerusform>
@@ -54296,129 +55143,129 @@ The score will be saved as:
         </translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="1940"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="2031"/>
         <source>Drop element: %1</source>
         <translation type="unfinished">Drop element: %1</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="2205"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="2296"/>
         <source>Move range</source>
         <translation type="unfinished">Move range</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="2206"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="2297"/>
         <source>Copy range</source>
         <translation type="unfinished">Copy range</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="2315"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="2406"/>
         <source>Apply palette element: %1</source>
         <translation type="unfinished">Apply palette element: %1</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="3430"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="3521"/>
         <source>Add chord symbol to fretboard diagram</source>
         <translation type="unfinished">Add chord symbol to fretboard diagram</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="3998"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="4089"/>
         <source>Move chord/rest to staff</source>
         <translation type="unfinished">Move chord/rest to staff</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="4028"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="4119"/>
         <source>Move chord/rest</source>
         <translation type="unfinished">Move chord/rest</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="4078"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="4169"/>
         <source>Toggle snap to previous</source>
         <translation type="unfinished">Toggle snap to previous</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="4119"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="4210"/>
         <source>Toggle snap to next</source>
         <translation type="unfinished">Toggle snap to next</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="4259"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="4350"/>
         <source>Change vertical position</source>
         <translation type="unfinished">Change vertical position</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="4262"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="4353"/>
         <source>Change pitch</source>
         <translation type="unfinished">Change pitch</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="4275"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="4366"/>
         <source>Move lyrics</source>
         <translation type="unfinished">Move lyrics</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="4287"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="4378"/>
         <source>Nudge element</source>
         <translation type="unfinished">Nudge element</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="4358"/>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="4467"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="4449"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="4558"/>
         <source>Nudge</source>
         <translation type="unfinished">Nudge</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="4446"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="4537"/>
         <source>Change space before note</source>
         <translation type="unfinished">Change space before note</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="4591"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="4682"/>
         <source>Edit text</source>
         <translation type="unfinished">Edit text</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5019"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5110"/>
         <source>Keystroke edit</source>
         <extracomment>Means: an editing operation triggered by a keystroke</extracomment>
         <translation type="unfinished">Keystroke edit</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5099"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5190"/>
         <source>Move element anchors</source>
         <translation type="unfinished">Move element anchors</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5145"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5236"/>
         <source>Split measure</source>
         <translation type="unfinished">Split measure</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5160"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5251"/>
         <source>Join measures</source>
         <translation type="unfinished">Join measures</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5313"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5404"/>
         <source>Add horizontal frame</source>
         <translation type="unfinished">Add horizontal frame</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5314"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5405"/>
         <source>Add vertical frame</source>
         <translation type="unfinished">Add vertical frame</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5315"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5406"/>
         <source>Add text frame</source>
         <translation type="unfinished">Add text frame</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5316"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5407"/>
         <source>Add fretboard diagram legend</source>
         <translation type="unfinished">Add fretboard diagram legend</translation>
     </message>
     <message numerus="yes">
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5317"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5408"/>
         <source>Add %n measure(s)</source>
         <translation type="unfinished">
             <numerusform>Add %n measure(s)</numerusform>
@@ -54426,240 +55273,240 @@ The score will be saved as:
         </translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5384"/>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5419"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5475"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5510"/>
         <source>Repeat selection</source>
         <translation type="unfinished">Repeat selection</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5441"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5532"/>
         <source>Paste</source>
         <translation type="unfinished">Paste</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5511"/>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5552"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5602"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5643"/>
         <source>Delete</source>
         <translation type="unfinished">Delete</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5540"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5631"/>
         <source>Reset</source>
         <translation type="unfinished">Reset</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5568"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5659"/>
         <source>Flip direction</source>
         <translation type="unfinished">Flip direction</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5581"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5672"/>
         <source>Flip horizontally</source>
         <translation type="unfinished">Flip horizontally</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5641"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5732"/>
         <source>Add ottava</source>
         <translation type="unfinished">Add ottava</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5648"/>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5688"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5739"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5779"/>
         <location filename="../../src/notation/view/internal/dynamicpopupmodel.cpp" line="207"/>
         <source>Add hairpin</source>
         <translation type="unfinished">Add hairpin</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5749"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5840"/>
         <source>Add brackets</source>
         <translation type="unfinished">Add brackets</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5754"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5845"/>
         <source>Add braces</source>
         <translation type="unfinished">Add braces</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5759"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5850"/>
         <source>Add parentheses</source>
         <translation type="unfinished">Add parentheses</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5786"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5877"/>
         <source>Toggle accidental</source>
         <translation type="unfinished">Toggle accidental</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5829"/>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8330"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5920"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8421"/>
         <source>Toggle articulation</source>
         <translation type="unfinished">Toggle articulation</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5846"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5937"/>
         <source>Toggle augmentation dots</source>
         <translation type="unfinished">Toggle augmentation dots</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5880"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5971"/>
         <source>Add grace note</source>
         <translation type="unfinished">Add grace note</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5907"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5998"/>
         <location filename="../../src/notation/internal/notationnoteinput.cpp" line="711"/>
         <source>Add tuplet</source>
         <translation type="unfinished">Add tuplet</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5928"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6019"/>
         <source>Set beam type</source>
         <translation type="unfinished">Set beam type</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5940"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6031"/>
         <source>Decrease duration</source>
         <translation type="unfinished">Decrease duration</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5941"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6032"/>
         <source>Increase duration</source>
         <translation type="unfinished">Increase duration</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5958"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6049"/>
         <location filename="../../src/notation/view/internal/dynamicpopupmodel.cpp" line="199"/>
         <source>Change hairpin type</source>
         <translation type="unfinished">Change hairpin type</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6001"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6092"/>
         <location filename="../../src/notation/view/internal/dynamicpopupmodel.cpp" line="159"/>
         <source>Add dynamic</source>
         <translation type="unfinished">Add dynamic</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6052"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6143"/>
         <source>Toggle layout break</source>
         <translation type="unfinished">Toggle layout break</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6059"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6150"/>
         <source>Move measure to previous system</source>
         <translation type="unfinished">Move measure to previous system</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6066"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6157"/>
         <source>Move measure to next system</source>
         <translation type="unfinished">Move measure to next system</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6073"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6164"/>
         <source>Lock/unlock selected system(s)</source>
         <translation type="unfinished">Lock/unlock selected system(s)</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6080"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6171"/>
         <source>Lock/unlock all systems</source>
         <translation type="unfinished">Lock/unlock all systems</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6087"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6178"/>
         <source>Create system from selection</source>
         <translation type="unfinished">Create system from selection</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6094"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6185"/>
         <source>Apply system lock to selection</source>
         <translation type="unfinished">Apply system lock to selection</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6104"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6195"/>
         <source>Measures per system</source>
         <translation type="unfinished">Measures per system</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6117"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6208"/>
         <source>Fit music (reflow systems)</source>
         <translation type="unfinished">Fit music (reflow systems)</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6130"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6221"/>
         <source>Transposition</source>
         <translation type="unfinished">Transposition</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6154"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6245"/>
         <source>Swap voices</source>
         <translation type="unfinished">Swap voices</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6185"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6276"/>
         <source>Add interval</source>
         <translation type="unfinished">Add interval</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6192"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6283"/>
         <source>Enter note at fret %1</source>
         <translation type="unfinished">Enter note at fret %1</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6218"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6309"/>
         <source>Change voice assignment</source>
         <translation type="unfinished">Change voice assignment</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6229"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6320"/>
         <source>Add note-anchored line</source>
         <translation type="unfinished">Add note-anchored line</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6312"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6403"/>
         <source>Add text</source>
         <translation type="unfinished">Add text</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6380"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6471"/>
         <source>Add image</source>
         <translation type="unfinished">Add image</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6399"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6490"/>
         <source>Add figured bass</source>
         <translation type="unfinished">Add figured bass</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6414"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6505"/>
         <source>Increase layout stretch</source>
         <translation type="unfinished">Increase layout stretch</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6415"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6506"/>
         <source>Decrease layout stretch</source>
         <translation type="unfinished">Decrease layout stretch</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6438"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6529"/>
         <source>Add time signature</source>
         <translation type="unfinished">Add time signature</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6449"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6540"/>
         <source>Explode</source>
         <translation type="unfinished">Explode</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6460"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6551"/>
         <source>Implode</source>
         <translation type="unfinished">Implode</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6471"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6562"/>
         <source>Realize chord symbols</source>
         <translation type="unfinished">Realize chord symbols</translation>
     </message>
     <message numerus="yes">
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6517"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6608"/>
         <source>Delete %n measure(s)</source>
         <translation type="unfinished">
             <numerusform>Delete %n measure(s)</numerusform>
@@ -54667,183 +55514,183 @@ The score will be saved as:
         </translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6528"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6619"/>
         <source>Delete range</source>
         <translation type="unfinished">Delete range</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6535"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6626"/>
         <source>Remove empty trailing measures</source>
         <translation type="unfinished">Remove empty trailing measures</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6546"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6637"/>
         <source>Fill with slashes</source>
         <translation type="unfinished">Fill with slashes</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6557"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6648"/>
         <source>Toggle rhythmic slash notation</source>
         <translation type="unfinished">Toggle rhythmic slash notation</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6564"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6655"/>
         <source>Change enharmonic spelling</source>
         <translation type="unfinished">Change enharmonic spelling</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6571"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6662"/>
         <source>Optimize enharmonic spelling</source>
         <translation type="unfinished">Optimize enharmonic spelling</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6578"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6669"/>
         <source>Regroup rhythms</source>
         <translation type="unfinished">Regroup rhythms</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6585"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6676"/>
         <source>Resequence rehearsal marks</source>
         <translation type="unfinished">Resequence rehearsal marks</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6592"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6683"/>
         <source>Reset layout stretch</source>
         <translation type="unfinished">Reset layout stretch</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6599"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6690"/>
         <source>Reset text style overrides</source>
         <translation type="unfinished">Reset text style overrides</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6606"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6697"/>
         <source>Reset beams</source>
         <translation type="unfinished">Reset beams</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6623"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6714"/>
         <source>Reset shapes and positions</source>
         <translation type="unfinished">Reset shapes and positions</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6643"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6734"/>
         <source>Reset to default layout</source>
         <translation type="unfinished">Reset to default layout</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6670"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6761"/>
         <source>Set score view settings</source>
         <translation type="unfinished">Set score view settings</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6841"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6932"/>
         <source>Navigate to lyrics</source>
         <translation type="unfinished">Navigate to lyrics</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6970"/>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="7029"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="7061"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="7120"/>
         <source>Navigate to next syllable</source>
         <translation type="unfinished">Navigate to next syllable</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="7208"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="7299"/>
         <source>Navigate to verse</source>
         <translation type="unfinished">Navigate to verse</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="7265"/>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="7355"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="7356"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="7446"/>
         <source>Navigate to next chord symbol</source>
         <translation type="unfinished">Navigate to next chord symbol</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="7398"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="7489"/>
         <source>Navigate to chord symbol</source>
         <translation type="unfinished">Navigate to chord symbol</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="7455"/>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="7501"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="7546"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="7592"/>
         <source>Navigate to next figured bass</source>
         <translation type="unfinished">Navigate to next figured bass</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="7549"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="7640"/>
         <source>Navigate to figured bass</source>
         <translation type="unfinished">Navigate to figured bass</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="7848"/>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="7855"/>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="7915"/>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="7975"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="7939"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="7946"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8006"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8066"/>
         <source>Enter lyrics extension line</source>
         <translation type="unfinished">Enter lyrics extension line</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8000"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8091"/>
         <source>Add lyrics verse</source>
         <translation type="unfinished">Add lyrics verse</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8048"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8139"/>
         <source>Enter guitar bend</source>
         <translation type="unfinished">Enter guitar bend</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8121"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8212"/>
         <source>Add fretboard diagram</source>
         <translation type="unfinished">Add fretboard diagram</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8254"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8345"/>
         <source>Format text</source>
         <translation type="unfinished">Format text</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8274"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8365"/>
         <source>Toggle subscript</source>
         <translation type="unfinished">Toggle subscript</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8276"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8367"/>
         <source>Toggle superscript</source>
         <translation type="unfinished">Toggle superscript</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8278"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8369"/>
         <source>Toggle subscript/superscript</source>
         <translation type="unfinished">Toggle subscript/superscript</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8335"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8426"/>
         <source>Toggle ornament</source>
         <translation type="unfinished">Toggle ornament</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8340"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8431"/>
         <source>Toggle automatic placement</source>
         <translation type="unfinished">Toggle automatic placement</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8351"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8442"/>
         <source>Add clef</source>
         <translation type="unfinished">Add clef</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8356"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8447"/>
         <source>Add accidental</source>
         <translation type="unfinished">Add accidental</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8361"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8452"/>
         <source>Transpose semitone</source>
         <translation type="unfinished">Transpose semitone</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8367"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8458"/>
         <source>Transpose diatonically</source>
         <translation type="unfinished">Transpose diatonically</translation>
     </message>
@@ -55032,6 +55879,7 @@ The score will be saved as:
         <translation type="unfinished">Edit measure properties</translation>
     </message>
     <message>
+        <location filename="../../src/notation/view/pagesettingsmodel.cpp" line="149"/>
         <location filename="../../src/notation/view/widgets/pagesettings.cpp" line="99"/>
         <source>Edit page settings</source>
         <translation type="unfinished">Edit page settings</translation>
@@ -55095,12 +55943,12 @@ The score will be saved as:
 <context>
     <name>update</name>
     <message>
-        <location filename="../../src/framework/update/qml/Muse/Update/AppReleaseInfoDialog.qml" line="81"/>
+        <location filename="../../src/framework/update/qml/Muse/Update/AppReleaseInfoDialog.qml" line="86"/>
         <source>A new version of MuseScore Studio is available!</source>
         <translation type="unfinished">A new version of MuseScore Studio is available!</translation>
     </message>
     <message>
-        <location filename="../../src/framework/update/qml/Muse/Update/AppReleaseInfoDialog.qml" line="88"/>
+        <location filename="../../src/framework/update/qml/Muse/Update/AppReleaseInfoDialog.qml" line="93"/>
         <source>Release notes</source>
         <translation type="unfinished">Release notes</translation>
     </message>
@@ -55195,12 +56043,12 @@ The score will be saved as:
         <translation type="unfinished">Reset</translation>
     </message>
     <message>
-        <location filename="../../src/framework/workspace/qml/Muse/Workspace/NewWorkspaceDialog.qml" line="68"/>
+        <location filename="../../src/framework/workspace/qml/Muse/Workspace/NewWorkspaceDialog.qml" line="72"/>
         <source>Workspace name:</source>
         <translation type="unfinished">Workspace name:</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/view/notationstatusbarmodel.cpp" line="136"/>
+        <location filename="../../src/appshell/view/notationstatusbarmodel.cpp" line="138"/>
         <location filename="../../src/appshell_web/view/notationstatusbarmodel.cpp" line="136"/>
         <source>Workspace:</source>
         <translation type="unfinished">Workspace:</translation>

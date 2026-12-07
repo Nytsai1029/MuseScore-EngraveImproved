@@ -27,7 +27,7 @@ import MuseScore.Inspector 1.0
 
 import "../../../common"
 
-Item {
+InspectorAdaptiveRow {
     id: root
 
     property PropertyItem frameTopMargin: null
@@ -37,14 +37,10 @@ Item {
     property int navigationRowStart: 1
     property int navigationRowEnd: bottomMarginsSection.navigationRowEnd
 
-    height: childrenRect.height
-    width: parent.width
+    collapseThreshold: 224
 
-    SpinBoxPropertyView {
+    first: SpinBoxPropertyView {
         id: topMarginsSection
-        anchors.left: parent.left
-        anchors.right: parent.horizontalCenter
-        anchors.rightMargin: 4
 
         titleText: qsTrc("inspector", "Top padding")
         propertyItem: root.frameTopMargin
@@ -56,11 +52,8 @@ Item {
         navigationRowStart: root.navigationRowStart + 1
     }
 
-    SpinBoxPropertyView {
+    second: SpinBoxPropertyView {
         id: bottomMarginsSection
-        anchors.left: parent.horizontalCenter
-        anchors.leftMargin: 4
-        anchors.right: parent.right
 
         titleText: qsTrc("inspector", "Bottom padding")
         propertyItem: root.frameBottomMargin

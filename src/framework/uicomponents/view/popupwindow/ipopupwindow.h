@@ -40,7 +40,8 @@ public:
     explicit IPopupWindow(QObject* parent = nullptr)
         : QObject(parent) {}
 
-    virtual void init(QQmlEngine* engine, bool isDialogMode, bool isFrameless) = 0;
+    virtual void init(QQmlEngine* engine, bool isDialogMode, bool isFrameless,
+                      const ui::WindowChromeConfig& chromeConfig = {}) = 0;
 
     virtual void setContent(QQmlComponent* component, QQuickItem* item) = 0;
 
@@ -67,8 +68,14 @@ public:
     virtual void setOnHidden(const std::function<void()>& callback) = 0;
     virtual void setTakeFocusOnClick(bool takeFocusOnClick) = 0;
 
+    virtual void setWindowChromeConfig(const ui::WindowChromeConfig& config) = 0;
+    virtual ui::WindowChromeMetrics windowChromeMetrics() const = 0;
+    virtual void updateNativeGlassRegion(const QRectF& rectInWindow, qreal cornerRadius, qreal opacity = 1.0) = 0;
+    virtual void clearWindowChrome() = 0;
+
 signals:
     void aboutToClose(QQuickCloseEvent* event);
+    void windowChromeMetricsChanged();
 };
 }
 #endif // MUSE_UICOMPONENTS_IPOPUPWINDOW_H

@@ -22,10 +22,13 @@
 import QtQuick 2.15
 
 import Muse.UiComponents 1.0
+import MuseScore.Atelier 1.0
 
 BaseSection {
     id: root
 
+    sectionKey: "musicXml"
+    rowSpacing: atelierStyle ? 8 : 12
     title: qsTrc("appshell/preferences", "MusicXML")
 
     property alias importLayout: importLayoutBox.checked
@@ -38,62 +41,83 @@ BaseSection {
     signal useDefaultFontChangeRequested(bool use)
     signal inferTextTypeChangeRequested(bool inferText)
 
-    CheckBox {
+    PrefSwitchRow {
         id: importLayoutBox
         width: parent.width
 
         text: qsTrc("appshell/preferences", "Import layout")
 
-        navigation.name: "ImportLayoutBox"
-        navigation.panel: root.navigation
-        navigation.row: 0
+        navigationName: "ImportLayoutBox"
+        navigationPanel: root.navigation
+        navigationRow: 0
 
-        onClicked: {
+        onToggled: {
             root.importLayoutChangeRequested(!checked)
         }
     }
 
-    CheckBox {
+    AtDivider {
+        orientation: Qt.Horizontal
+        sideMargin: 2
+        width: parent.width
+        visible: root.atelierStyle
+    }
+
+    PrefSwitchRow {
         id: importBreaksBox
         width: parent.width
 
         text: qsTrc("appshell/preferences", "Import system and page breaks")
 
-        navigation.name: "ImportBreaksBox"
-        navigation.panel: root.navigation
-        navigation.row: 1
+        navigationName: "ImportBreaksBox"
+        navigationPanel: root.navigation
+        navigationRow: 1
 
-        onClicked: {
+        onToggled: {
             root.importBreaksChangeRequested(!checked)
         }
     }
 
-    CheckBox {
+    AtDivider {
+        orientation: Qt.Horizontal
+        sideMargin: 2
+        width: parent.width
+        visible: root.atelierStyle
+    }
+
+    PrefSwitchRow {
         id: needUseDefaultFontBox
         width: parent.width
 
         text: qsTrc("appshell/preferences", "Apply default typeface (Edwin) to imported scores")
 
-        navigation.name: "UseDefaultFontBox"
-        navigation.panel: root.navigation
-        navigation.row: 2
+        navigationName: "UseDefaultFontBox"
+        navigationPanel: root.navigation
+        navigationRow: 2
 
-        onClicked: {
+        onToggled: {
             root.useDefaultFontChangeRequested(!checked)
         }
     }
 
-    CheckBox {
+    AtDivider {
+        orientation: Qt.Horizontal
+        sideMargin: 2
+        width: parent.width
+        visible: root.atelierStyle
+    }
+
+    PrefSwitchRow {
         id: inferTextTypeBox
         width: parent.width
 
         text: qsTrc("appshell/preferences", "Infer text type based on content where possible")
 
-        navigation.name: "InferTextTypeBox"
-        navigation.panel: root.navigation
-        navigation.row: 3
+        navigationName: "InferTextTypeBox"
+        navigationPanel: root.navigation
+        navigationRow: 3
 
-        onClicked: {
+        onToggled: {
             root.inferTextTypeChangeRequested(!checked)
         }
     }

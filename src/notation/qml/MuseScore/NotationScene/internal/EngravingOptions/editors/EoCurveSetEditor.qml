@@ -247,10 +247,10 @@ Column {
                     width: parent.width
                     height: root.diagramHeight
 
-                    radius: 6
+                    radius: AtStyle.controlRadius
                     color: "#FFFFFF"
                     border.width: curveColumn.isActiveCurve ? 2 : 1
-                    border.color: curveColumn.isActiveCurve ? AtStyle.accent : AtStyle.stroke
+                    border.color: curveColumn.isActiveCurve ? AtStyle.accent : AtStyle.cardBorder
 
                     MouseArea {
                         anchors.fill: parent
@@ -388,7 +388,7 @@ Column {
                         elide: Text.ElideRight
 
                         text: qsTrc("notation/engravingoptions", "Span")
-                        font: AtStyle.font(11.5)
+                        font: AtStyle.font(11, Font.Medium)
                         color: AtStyle.text2
                     }
 
@@ -488,7 +488,7 @@ Column {
                         elide: Text.ElideRight
 
                         text: qsTrc("notation/engravingoptions", "Control-point height")
-                        font: AtStyle.font(11.5)
+                        font: AtStyle.font(11, Font.Medium)
                         color: AtStyle.text2
                     }
 
@@ -588,7 +588,7 @@ Column {
                         elide: Text.ElideRight
 
                         text: qsTrc("notation/engravingoptions", "Control-point distance")
-                        font: AtStyle.font(11.5)
+                        font: AtStyle.font(11, Font.Medium)
                         color: AtStyle.text2
                     }
 

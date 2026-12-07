@@ -32,13 +32,15 @@ import MuseScore.Project 1.0
 
 import "../PublishPage"
 
-//! NOTE: the score as it will be printed and exported: its pages on the left, the whole page in the middle
-//! (with its own zoom, so the place in the other modes is kept), the export on the right
+//! NOTE: Preview mode with full-bleed Z0 score canvas and detached Z1 Liquid Glass chrome
 Item {
     id: root
 
     required property AtelierShellView shell
     required property AtelierContextModel context
+
+    readonly property Item backdropSourceItem: z0Backdrop
+    readonly property var glassBackdrop: Boolean(root.shell) ? root.shell.glassBackdrop : null
 
     readonly property string pageUri: "musescore://publish"
 
@@ -48,8 +50,36 @@ Item {
     readonly property string rightPaneName: "inspectorPanel"
     readonly property string rightPaneTitle: qsTrc("project/export", "Export")
 
+    readonly property bool leftPaneOpen: root.isOpen(root.leftPaneName)
+    readonly property bool rightPaneOpen: root.isOpen(root.rightPaneName)
+    readonly property bool isResizingPane: Boolean(leftResizer.isResizing || leftResizer.dragging)
+                                           || Boolean(rightResizer.isResizing || rightResizer.dragging)
+
+    readonly property real centerLeft: root.leftPaneOpen
+                                       ? (AtStyle.windowMargin + leftPane.width + AtStyle.chromeGap)
+                                       : AtStyle.windowMargin
+    readonly property real centerRight: root.rightPaneOpen
+                                        ? (AtStyle.windowMargin + rightPane.width + AtStyle.chromeGap)
+                                        : AtStyle.windowMargin
+    readonly property real centerWidth: Math.max(0, root.width - centerLeft - centerRight)
+
+    property var previewPaintView: null
+
     function isOpen(name) {
         return root.shell.isPanelOpen(root.pageUri, name, root.shell.panelsRevision)
+    }
+
+    function markBackdropDirty(burstMs) {
+        if (root.glassBackdrop) {
+            root.glassBackdrop.markDirty(burstMs)
+        }
+    }
+
+    Connections {
+        target: root.previewPaintView
+        ignoreUnknownSignals: true
+
+        function onContentRevisionChanged() { root.markBackdropDirty(320) }
     }
 
     property NavigationSection publishToolBarKeyNavSec: NavigationSection {
@@ -139,125 +169,20 @@ Item {
         PublishPreviewWindow {}
     }
 
-    // ---------- the strip and the status bar take the whole width ----------
-
-    AtelierPreviewStrip {
-        id: strip
-
-        anchors.top: parent.top
-        width: parent.width
-        height: visible ? implicitHeight : 0
-
-        visible: root.isOpen("noteInputBar")
-
-        navigationSection: root.publishToolBarKeyNavSec
-
-        onExportRequested: {
-            //! NOTE: the settings of the export are in the pane, so it is shown
-            root.shell.setPanelOpen(root.pageUri, root.rightPaneName, true)
-            exportPanel.exportScores()
-        }
-
-        onSeparateWindowRequested: {
-            root.openSeparateWindow()
-        }
-    }
-
-    AtelierPreviewStatusBar {
-        id: statusBar
-
-        anchors.bottom: parent.bottom
-        width: parent.width
-        height: visible ? AtStyle.statusBarHeight : 0
-
-        visible: root.isOpen("notationStatusBar")
-
-        pagesModel: pagesModel
-        view: pagesModel.view
-    }
-
-    // ---------- left: the pages ----------
+    // ---------- Z0: full-bleed non-glass score backdrop ----------
 
     Item {
-        id: leftPane
+        id: z0Backdrop
 
-        anchors.left: parent.left
-        anchors.top: strip.bottom
-        anchors.bottom: statusBar.top
-
-        width: visible ? leftResizer.paneWidth : 0
-        visible: root.isOpen(root.leftPaneName)
-
-        AtelierPagesPane {
-            anchors.fill: parent
-            anchors.rightMargin: 1
-
-            pagesModel: pagesModel
-
-            navigationSection: root.keynavLeftPanelSec
-            navigationOrderStart: 1
-        }
+        anchors.fill: parent
 
         Rectangle {
-            anchors.right: parent.right
-            width: 1
-            height: parent.height
-            color: AtStyle.stroke
-        }
-    }
-
-    // ---------- right: the export ----------
-
-    Item {
-        id: rightPane
-
-        anchors.right: parent.right
-        anchors.top: strip.bottom
-        anchors.bottom: statusBar.top
-
-        width: visible ? rightResizer.paneWidth : 0
-        visible: root.isOpen(root.rightPaneName)
-
-        Rectangle {
-            width: 1
-            height: parent.height
-            color: AtStyle.stroke
-        }
-
-        ExportPanel {
-            id: exportPanel
-
             anchors.fill: parent
-            anchors.leftMargin: 1
-
-            //: The name of the score and the number of its pages, e.g. "Träumerei · 2 pages"
-            subtitle: root.context.hasProject ? root.context.projectTitle + " · "
-                                                + qsTrc("appshell", "%n page(s)", "", pagesModel.pageCount)
-                                              : ""
-
-            navigationSection: root.keynavRightPanelSec
-            navigationOrderStart: 1
-
-            onPrintRequested: {
-                actions.trigger("print")
-            }
+            color: AtStyle.canvas
         }
-    }
-
-    // ---------- middle: the preview, and the drawer below it ----------
-
-    Item {
-        id: center
-
-        anchors.left: leftPane.right
-        anchors.right: rightPane.left
-        anchors.top: strip.bottom
-        anchors.bottom: statusBar.top
 
         Loader {
-            anchors.top: parent.top
-            anchors.bottom: drawer.top
-            width: parent.width
+            anchors.fill: parent
 
             //! NOTE: there is one view of the score at a time
             active: root.visible
@@ -267,6 +192,7 @@ Item {
 
                 name: "PublishNotationView"
                 publishMode: true
+                mipmapEnabled: Boolean(root.glassBackdrop) && root.glassBackdrop.active
 
                 //! NOTE: the preview has its own zoom and place, and it starts with the whole page
                 syncViewState: false
@@ -275,42 +201,219 @@ Item {
                 //! NOTE: the open parts are chosen in the toolbar
                 tabPanelAllowed: false
 
+                leftViewportInset: root.leftPaneOpen ? (leftPane.width + AtStyle.windowMargin + AtStyle.chromeGap) : 0
+                rightViewportInset: root.rightPaneOpen ? (rightPane.width + AtStyle.windowMargin + AtStyle.chromeGap) : 0
+                topViewportInset: AtStyle.toolBarHeight + (strip.visible ? strip.height + AtStyle.chromeGap : AtStyle.chromeGap)
+                bottomViewportInset: (drawer.visible ? drawer.height + AtStyle.chromeGap : 0)
+                                     + (statusBar.visible ? AtStyle.statusBarHeight + AtStyle.windowMargin + AtStyle.chromeGap : 0)
+                deferInsetZoomUpdate: root.isResizingPane
+
                 Component.onCompleted: {
+                    root.previewPaintView = previewView.paintView
                     pagesModel.view = previewView.paintView
+                    root.markBackdropDirty(280)
                 }
 
                 Component.onDestruction: {
+                    root.previewPaintView = null
                     pagesModel.view = null
                 }
             }
         }
+    }
 
-        Item {
+    // ---------- Z1: detached floating Liquid Glass chrome ----------
+
+    Item {
+        id: z1Chrome
+
+        anchors.fill: parent
+        z: 10
+
+        // ----- top centered floating preview strip -----
+
+        AtelierPreviewStrip {
+            id: strip
+
+            x: Math.round(root.centerLeft + (root.centerWidth - width) / 2)
+            y: AtStyle.toolBarHeight
+            z: 5
+
+            maxWidth: Math.max(120, root.centerWidth - 16)
+            glassBackdrop: root.glassBackdrop
+
+            visible: root.isOpen("noteInputBar")
+            navigationSection: root.publishToolBarKeyNavSec
+
+            onExportRequested: {
+                //! NOTE: the settings of the export are in the pane, so it is shown
+                root.shell.setPanelOpen(root.pageUri, root.rightPaneName, true)
+                exportPanel.exportScores()
+            }
+
+            onSeparateWindowRequested: {
+                root.openSeparateWindow()
+            }
+        }
+
+        // ----- left floating glass pages pane -----
+
+        AtGlassSurface {
+            id: leftPane
+
+            tier: "pane"
+            backdrop: root.glassBackdrop
+            radius: AtStyle.paneRadius
+
+            property real slideOffset: root.leftPaneOpen ? 0 : (AtStyle.reduceMotion ? 0 : -14)
+
+            Behavior on slideOffset {
+                enabled: !AtStyle.reduceMotion
+                NumberAnimation {
+                    duration: AtStyle.motionPane
+                    easing.type: Easing.OutQuart
+                }
+            }
+
+            x: AtStyle.windowMargin + slideOffset
+            y: AtStyle.toolBarHeight
+            width: leftResizer.paneWidth
+            height: Math.max(0, parent.height - AtStyle.toolBarHeight - AtStyle.windowMargin)
+
+            opacity: root.leftPaneOpen ? 1.0 : 0.0
+            visible: opacity > 0.001
+            enabled: root.leftPaneOpen
+
+            Behavior on opacity {
+                enabled: !AtStyle.reduceMotion
+                NumberAnimation {
+                    duration: AtStyle.motionPane
+                    easing.type: Easing.OutQuart
+                }
+            }
+
+            MouseArea {
+                anchors.fill: parent
+                acceptedButtons: Qt.AllButtons
+                onWheel: function(wheel) { wheel.accepted = true }
+            }
+
+            AtelierPagesPane {
+                anchors.fill: parent
+
+                pagesModel: pagesModel
+
+                navigationSection: root.keynavLeftPanelSec
+                navigationOrderStart: 1
+            }
+        }
+
+        // ----- right floating glass export pane -----
+
+        AtGlassSurface {
+            id: rightPane
+
+            tier: "pane"
+            backdrop: root.glassBackdrop
+            radius: AtStyle.paneRadius
+
+            property real slideOffset: root.rightPaneOpen ? 0 : (AtStyle.reduceMotion ? 0 : 14)
+
+            Behavior on slideOffset {
+                enabled: !AtStyle.reduceMotion
+                NumberAnimation {
+                    duration: AtStyle.motionPane
+                    easing.type: Easing.OutQuart
+                }
+            }
+
+            x: parent.width - width - AtStyle.windowMargin + slideOffset
+            y: AtStyle.toolBarHeight
+            width: rightResizer.paneWidth
+            height: Math.max(0, parent.height - AtStyle.toolBarHeight - AtStyle.windowMargin)
+
+            opacity: root.rightPaneOpen ? 1.0 : 0.0
+            visible: opacity > 0.001
+            enabled: root.rightPaneOpen
+
+            Behavior on opacity {
+                enabled: !AtStyle.reduceMotion
+                NumberAnimation {
+                    duration: AtStyle.motionPane
+                    easing.type: Easing.OutQuart
+                }
+            }
+
+            MouseArea {
+                anchors.fill: parent
+                acceptedButtons: Qt.AllButtons
+                onWheel: function(wheel) { wheel.accepted = true }
+            }
+
+            ExportPanel {
+                id: exportPanel
+
+                anchors.fill: parent
+
+                //: The name of the score and the number of its pages, e.g. "Träumerei · 2 pages"
+                subtitle: root.context.hasProject ? root.context.projectTitle + " · "
+                                                    + qsTrc("appshell", "%n page(s)", "", pagesModel.pageCount)
+                                                  : ""
+
+                navigationSection: root.keynavRightPanelSec
+                navigationOrderStart: 1
+
+                onPrintRequested: {
+                    actions.trigger("print")
+                }
+            }
+        }
+
+        // ----- bottom floating glass drawer (mixer) -----
+
+        AtGlassSurface {
             id: drawer
 
+            tier: "pane"
+            backdrop: root.glassBackdrop
+            radius: AtStyle.paneRadius
+
+            readonly property real maxDrawerHeight: Math.max(0, (parent.height - AtStyle.toolBarHeight - AtStyle.windowMargin) * 0.55)
+            readonly property real targetHeight: drawerStack.hasOpenPanels
+                                                 ? Math.min(drawerStack.contentY + drawerStack.preferredSize + 10, maxDrawerHeight)
+                                                 : 0
+
+            x: root.centerLeft
+            width: root.centerWidth
+            height: targetHeight
             anchors.bottom: parent.bottom
-            width: parent.width
+            anchors.bottomMargin: statusBar.visible
+                                  ? (AtStyle.statusBarHeight + AtStyle.windowMargin + AtStyle.chromeGap)
+                                  : AtStyle.windowMargin
 
-            visible: drawerStack.hasOpenPanels
-            height: visible ? Math.min(drawerStack.contentY + drawerStack.preferredSize, center.height * 0.6) : 0
+            visible: drawerStack.hasOpenPanels && height > 0
 
-            Rectangle {
+            MouseArea {
                 anchors.fill: parent
-                color: AtStyle.island
+                acceptedButtons: Qt.AllButtons
+                onWheel: function(wheel) { wheel.accepted = true }
             }
 
             Rectangle {
-                width: parent.width
-                height: 1
-                color: AtStyle.stroke
-                z: 1
+                anchors.top: parent.top
+                anchors.topMargin: 5
+                anchors.horizontalCenter: parent.horizontalCenter
+                width: 36
+                height: 4
+                radius: 2
+                color: AtStyle.dark ? Qt.rgba(1, 1, 1, 0.24) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.18)
             }
 
             AtelierPaneStack {
                 id: drawerStack
 
                 anchors.fill: parent
-                anchors.topMargin: 1
+                anchors.topMargin: 10
 
                 shell: root.shell
                 pageUri: root.pageUri
@@ -322,6 +425,57 @@ Item {
                     { name: "mixerPanel", title: qsTrc("appshell", "Mixer"), component: mixerComp, size: drawerStack.mixerHeight }
                 ]
             }
+        }
+
+        // ----- bottom floating status pills -----
+
+        AtelierPreviewStatusBar {
+            id: statusBar
+
+            x: root.centerLeft
+            width: root.centerWidth
+            anchors.bottom: parent.bottom
+            anchors.bottomMargin: AtStyle.windowMargin
+
+            visible: root.isOpen("notationStatusBar")
+            glassBackdrop: root.glassBackdrop
+
+            pagesModel: pagesModel
+            view: pagesModel.view
+        }
+
+        // ----- pane edge resizers -----
+
+        AtelierPaneResizer {
+            id: leftResizer
+
+            z: 20
+            shell: root.shell
+            pane: leftPane
+            edge: Qt.RightEdge
+
+            pageUri: root.pageUri
+            name: "leftPane"
+
+            defaultWidth: AtStyle.libraryWidth
+            minimumWidth: 200
+            maximumWidth: Math.max(minimumWidth, Math.min(480, Math.floor((root.width - 420) / 2)))
+        }
+
+        AtelierPaneResizer {
+            id: rightResizer
+
+            z: 20
+            shell: root.shell
+            pane: rightPane
+            edge: Qt.LeftEdge
+
+            pageUri: root.pageUri
+            name: "rightPane"
+
+            defaultWidth: AtStyle.propertiesWidth
+            minimumWidth: 260
+            maximumWidth: Math.max(minimumWidth, Math.min(480, Math.floor((root.width - 420) / 2)))
         }
     }
 
@@ -340,37 +494,5 @@ Item {
                 Qt.callLater(resizePanelToContentHeight)
             }
         }
-    }
-
-    // ---------- the edges of the panes: dragged, they change the widths of the panes ----------
-
-    AtelierPaneResizer {
-        id: leftResizer
-
-        shell: root.shell
-        pane: leftPane
-        edge: Qt.RightEdge
-
-        pageUri: root.pageUri
-        name: "leftPane"
-
-        defaultWidth: AtStyle.libraryWidth
-        minimumWidth: 200
-        maximumWidth: Math.max(minimumWidth, Math.min(520, (root.width - 320) / 2))
-    }
-
-    AtelierPaneResizer {
-        id: rightResizer
-
-        shell: root.shell
-        pane: rightPane
-        edge: Qt.LeftEdge
-
-        pageUri: root.pageUri
-        name: "rightPane"
-
-        defaultWidth: AtStyle.propertiesWidth
-        minimumWidth: 260
-        maximumWidth: Math.max(minimumWidth, Math.min(520, (root.width - 320) / 2))
     }
 }

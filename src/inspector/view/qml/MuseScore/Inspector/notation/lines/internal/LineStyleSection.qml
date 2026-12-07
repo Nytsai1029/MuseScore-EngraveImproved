@@ -85,15 +85,11 @@ Column {
         ]
     }
 
-    Item {
-        height: childrenRect.height
-        width: parent.width
+    InspectorAdaptiveRow {
+        collapseThreshold: 216
 
-        SpinBoxPropertyView {
+        first: SpinBoxPropertyView {
             id: dashSection
-            anchors.left: parent.left
-            anchors.right: parent.horizontalCenter
-            anchors.rightMargin: 2
 
             visible: root.dashLineLength && root.dashLineLength.isEnabled
             height: visible ? implicitHeight : 0
@@ -111,11 +107,8 @@ Column {
             navigationRowStart: styleSection.navigationRowEnd + 1
         }
 
-        SpinBoxPropertyView {
+        second: SpinBoxPropertyView {
             id: gapSection
-            anchors.left: parent.horizontalCenter
-            anchors.leftMargin: 2
-            anchors.right: parent.right
 
             visible: root.dashGapLength && root.dashGapLength.isEnabled
             height: visible ? implicitHeight : 0

@@ -45,7 +45,7 @@ DropdownView {
     property alias closeOnEscape: content.closeOnEscape
     property alias navigationSection: content.navigationSection
 
-    property color itemColor: ui.theme.buttonColor
+    property color itemColor: ui.theme.skin === "atelier" ? "transparent" : ui.theme.buttonColor
 
     required property int currentIndex
     required property string textRole
@@ -65,8 +65,8 @@ DropdownView {
     x: 0
     y: 0
 
-    padding: 8
-    margins: 0
+    padding: ui.theme.skin === "atelier" ? 12 : 8
+    margins: ui.theme.skin === "atelier" ? 6 : 0
 
     showArrow: false
 
@@ -133,9 +133,14 @@ DropdownView {
         arrowX: root.arrowX
         popupPosition: root.popupPosition
         isOpened: root.isOpened
+        nativeGlassActive: root.nativeGlassActive
 
         onCloseRequested: {
             root.close()
+        }
+
+        onNativeGlassRegionChanged: function(x, y, width, height, radius, opacity) {
+            root.setNativeGlassRegion(x, y, width, height, radius, opacity)
         }
 
         StyledListView {
@@ -221,7 +226,10 @@ DropdownView {
                 height: root.itemHeight
                 width: root.contentWidth
 
-                normalColor: root.itemColor
+                readonly property bool isAtelierItem: ui.theme.skin === "atelier"
+
+                radius: isAtelierItem ? 8 : 0
+                normalColor: isAtelierItem ? "transparent" : root.itemColor
 
                 isSelected: model.index === root.currentIndex
 
@@ -262,10 +270,22 @@ DropdownView {
                 StyledTextLabel {
                     id: label
                     anchors.fill: parent
-                    anchors.leftMargin: 12
+                    anchors.leftMargin: item.isAtelierItem ? 10 : 12
+                    anchors.rightMargin: item.isAtelierItem ? 26 : 6
                     horizontalAlignment: Text.AlignLeft
 
                     text: Utils.getItemValue(root.model, model.index, root.textRole, "")
+                }
+
+                StyledIconLabel {
+                    anchors.verticalCenter: parent.verticalCenter
+                    anchors.right: parent.right
+                    anchors.rightMargin: 8
+
+                    visible: item.isAtelierItem && item.isSelected
+                    iconCode: IconCode.TICK_RIGHT_ANGLE
+                    font.pixelSize: 12
+                    color: ui.theme.accentColor
                 }
 
                 onClicked: {

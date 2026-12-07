@@ -27,7 +27,7 @@ import Muse.GraphicalEffects
 Rectangle {
     id: root
 
-    property alias background: effectSource.sourceItem
+    property Item background: null
     property alias canClose: closeButton.visible
 
     property alias navigation: navPanel
@@ -38,18 +38,62 @@ Rectangle {
     signal opened()
     signal closed()
 
-    color: ui.theme.popupBackgroundColor
-    border.width: 1
+    color: atelierPrv.isAtelier ? "transparent" : ui.theme.popupBackgroundColor
+    border.width: atelierPrv.isAtelier ? 0 : 1
     border.color: ui.theme.strokeColor
 
-    topLeftRadius: 20
-    topRightRadius: 20
+    topLeftRadius: atelierPrv.isAtelier ? 16 : 20
+    topRightRadius: atelierPrv.isAtelier ? 16 : 20
 
     clip: true
 
     anchors.left: parent.left
     anchors.right: parent.right
     anchors.bottom: parent.bottom
+
+    QtObject {
+        id: atelierPrv
+
+        readonly property bool isAtelier: ui.theme.skin === "atelier"
+        readonly property bool isAtelierDark: isAtelier && ui.theme.isDark
+        readonly property bool isAtelierHighContrast: isAtelier && (ui.theme.isHighContrast || ui.theme.increaseContrast)
+        readonly property bool isAtelierTinted: isAtelier && ui.theme.glassAppearance === "tinted"
+        readonly property bool isAtelierReduceTransparency: isAtelier && ui.theme.reduceTransparency
+        readonly property bool useBlurEffect: !isAtelier
+                                              && ui.isEffectsAllowed
+                                              && root.GraphicsInfo.api !== GraphicsInfo.Software
+
+        readonly property color atelierTopColor: {
+            if (isAtelierHighContrast) {
+                return isAtelierDark ? "#000000" : "#FFFFFF"
+            }
+            if (isAtelierReduceTransparency) {
+                return isAtelierDark ? "#282A32" : "#FFFFFF"
+            }
+            if (isAtelierDark) {
+                return Qt.rgba(34 / 255, 37 / 255, 45 / 255, isAtelierTinted ? 0.94 : 0.88)
+            }
+            return Qt.rgba(1, 1, 1, isAtelierTinted ? 0.94 : 0.88)
+        }
+
+        readonly property color atelierBottomColor: {
+            if (isAtelierHighContrast) {
+                return isAtelierDark ? "#000000" : "#FFFFFF"
+            }
+            if (isAtelierReduceTransparency) {
+                return isAtelierDark ? "#202229" : "#F3F5FA"
+            }
+            if (isAtelierDark) {
+                return Qt.rgba(22 / 255, 24 / 255, 30 / 255, isAtelierTinted ? 0.96 : 0.92)
+            }
+            return Qt.rgba(244 / 255, 246 / 255, 251 / 255, isAtelierTinted ? 0.92 : 0.84)
+        }
+
+        readonly property Gradient atelierGradient: Gradient {
+            GradientStop { position: 0.0; color: atelierPrv.atelierTopColor }
+            GradientStop { position: 1.0; color: atelierPrv.atelierBottomColor }
+        }
+    }
 
     function setContentData(data) {
         if (contentLoader.status === Loader.Ready) {
@@ -114,33 +158,87 @@ Rectangle {
         }
     }
 
-    ShaderEffectSource {
-        id: effectSource
-        anchors.fill: root
-
-        height: root.height
+    Loader {
+        anchors.fill: parent
         z: -1
+        active: root.visible && atelierPrv.useBlurEffect && Boolean(root.background)
 
-        sourceRect: root.parent.mapToItem(sourceItem, root.x, root.y, root.width, root.height)
-    }
+        sourceComponent: Item {
+            anchors.fill: parent
 
-    EffectFastBlur {
-        anchors.fill: effectSource
+            ShaderEffectSource {
+                id: effectSource
+                anchors.fill: parent
+                sourceItem: root.background
+                live: root.visible && atelierPrv.useBlurEffect
+                sourceRect: root.parent && root.background
+                            ? root.parent.mapToItem(root.background, root.x, root.y, root.width, root.height)
+                            : Qt.rect(0, 0, root.width, root.height)
+            }
 
-        source: effectSource
-        radius: 100
-        transparentBorder: true
+            EffectFastBlur {
+                anchors.fill: effectSource
+                source: effectSource
+                radius: 100
+                transparentBorder: true
+            }
+        }
     }
 
     Rectangle {
         anchors.fill: parent
 
-        color: Utils.colorWithAlpha(ui.theme.popupBackgroundColor, 0.75)
-        border.width: 1
-        border.color: ui.theme.strokeColor
+        color: atelierPrv.isAtelier
+               ? atelierPrv.atelierTopColor
+               : Utils.colorWithAlpha(ui.theme.popupBackgroundColor, 0.75)
+        gradient: atelierPrv.isAtelier ? atelierPrv.atelierGradient : null
+        border.width: atelierPrv.isAtelierHighContrast ? 1.5 : 1
+        border.color: {
+            if (!atelierPrv.isAtelier) {
+                return ui.theme.strokeColor
+            }
+            if (atelierPrv.isAtelierHighContrast) {
+                return atelierPrv.isAtelierDark ? "#FFFFFF" : "#000000"
+            }
+            return atelierPrv.isAtelierDark ? Qt.rgba(0, 0, 0, 0.52) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.14)
+        }
 
         topLeftRadius: root.topLeftRadius
         topRightRadius: root.topRightRadius
+
+        // Subtle luminous top glass sheen (zero GPU/shader cost, Software-safe)
+        Rectangle {
+            anchors.top: parent.top
+            anchors.left: parent.left
+            anchors.right: parent.right
+            anchors.margins: 1
+            height: 36
+            visible: atelierPrv.isAtelier && !atelierPrv.isAtelierHighContrast && !atelierPrv.isAtelierReduceTransparency
+            topLeftRadius: Math.max(0, root.topLeftRadius - 1)
+            topRightRadius: Math.max(0, root.topRightRadius - 1)
+            gradient: Gradient {
+                GradientStop {
+                    position: 0.0
+                    color: atelierPrv.isAtelierDark ? Qt.rgba(1, 1, 1, 0.07) : Qt.rgba(1, 1, 1, 0.34)
+                }
+                GradientStop {
+                    position: 1.0
+                    color: "transparent"
+                }
+            }
+        }
+
+        // Concentric 1px inner specular rim
+        Rectangle {
+            anchors.fill: parent
+            anchors.margins: 1
+            visible: atelierPrv.isAtelier && !atelierPrv.isAtelierHighContrast
+            color: "transparent"
+            topLeftRadius: Math.max(0, root.topLeftRadius - 1)
+            topRightRadius: Math.max(0, root.topRightRadius - 1)
+            border.width: 1
+            border.color: atelierPrv.isAtelierDark ? Qt.rgba(1, 1, 1, 0.26) : Qt.rgba(1, 1, 1, 0.92)
+        }
     }
 
     FlatButton {

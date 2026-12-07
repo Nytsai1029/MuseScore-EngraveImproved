@@ -42,9 +42,7 @@ ExpandableBlank {
         titleText: qsTrc("inspector", "Spread delay")
         propertyItem: root.model ? root.model.stretch : null
 
-        anchors.left: parent.left
-        anchors.right: parent.horizontalCenter
-        anchors.rightMargin: 2
+        width: parent.width < 216 ? parent.width : Math.floor((parent.width - 8) / 2)
 
         navigationName: "Spread delay"
         navigationPanel: root.navigation.panel

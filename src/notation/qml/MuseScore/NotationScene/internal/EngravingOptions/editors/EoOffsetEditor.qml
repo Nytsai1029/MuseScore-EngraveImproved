@@ -58,7 +58,7 @@ Row {
                 anchors.verticalCenter: parent.verticalCenter
 
                 text: axis.toUpperCase()
-                font: AtStyle.font(11.5, Font.Medium)
+                font: AtStyle.font(11, Font.Medium)
                 color: AtStyle.text3
                 opacity: root.enabled ? 1.0 : 0.55
             }

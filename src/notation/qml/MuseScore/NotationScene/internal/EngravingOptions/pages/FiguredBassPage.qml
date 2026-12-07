@@ -39,6 +39,15 @@ EoPage {
                "\\figuredBass \"b7\""
 
         EoChoice {
+            sid: "figuredBassFontFamily"
+            title: qsTrc("EditStyleBase", "Font:")
+            hint: qsTrc("notation/engravingoptions",
+                        "Font family used for figured bass digits and accidentals.")
+            presentation: "dropdown"
+            choices: page.model.choices("figuredBassFonts")
+        }
+
+        EoChoice {
             sid: "figuredBassStyle"
             title: qsTrc("EditStyleBase", "Style")
             hint: qsTrc("notation/engravingoptions",

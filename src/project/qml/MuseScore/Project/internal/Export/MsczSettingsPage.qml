@@ -23,6 +23,7 @@ import QtQuick 2.15
 
 import Muse.Ui 1.0
 import Muse.UiComponents 1.0
+import MuseScore.Atelier 1.0
 
 ExportSettingsPage {
     id: root
@@ -30,6 +31,8 @@ ExportSettingsPage {
     StyledTextLabel {
         width: parent.width
 
+        font: root.switchStyle ? AtStyle.font(12) : ui.theme.bodyFont
+        color: root.switchStyle ? AtStyle.text2 : ui.theme.fontPrimaryColor
         horizontalAlignment: Text.AlignLeft
         wrapMode: Text.WordWrap
 
@@ -40,9 +43,11 @@ ExportSettingsPage {
     StyledTextLabel {
         width: parent.width
 
+        font: root.switchStyle ? AtStyle.font(11) : ui.theme.bodyFont
+        color: root.switchStyle ? AtStyle.text3 : ui.theme.fontPrimaryColor
         horizontalAlignment: Text.AlignLeft
         wrapMode: Text.WordWrap
-        opacity: 0.7
+        opacity: root.switchStyle ? 1.0 : 0.7
 
         text: qsTrc("project/export", "Such a file no longer spaces itself when it is edited: keep working in the score you have open.")
     }

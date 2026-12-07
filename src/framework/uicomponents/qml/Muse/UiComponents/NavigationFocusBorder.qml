@@ -42,9 +42,18 @@ Rectangle {
 
     color: "transparent"
 
-    border.color: ui.theme.fontPrimaryColor
-    border.width: ui.theme.navCtrlBorderWidth
+    QtObject {
+        id: atelierPrv
+
+        readonly property bool isAtelier: ui.theme.skin === "atelier"
+        readonly property bool isAtelierHighContrast: isAtelier && (ui.theme.isHighContrast || ui.theme.increaseContrast)
+    }
+
+    border.color: atelierPrv.isAtelier
+                  ? ui.colorWithAlphaF(ui.theme.accentColor, atelierPrv.isAtelierHighContrast ? 1.0 : (ui.theme.isDark ? 0.65 : 0.55))
+                  : ui.theme.fontPrimaryColor
+    border.width: atelierPrv.isAtelierHighContrast ? 2.5 : ui.theme.navCtrlBorderWidth
     radius: Number(parent.radius) > 0
-            ? parent.radius - anchors.margins
+            ? Math.max(0, parent.radius - anchors.margins)
             : 0
 }

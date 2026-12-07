@@ -22,11 +22,15 @@
 #pragma once
 
 #include <map>
+#include <vector>
 
 #include <QObject>
 #include <QStringList>
+#include <QVariantMap>
 
+#include "actions/iactionsdispatcher.h"
 #include "async/asyncable.h"
+#include "global/iinteractive.h"
 #include "modularity/ioc.h"
 
 #include "context/iglobalcontext.h"
@@ -36,6 +40,11 @@
 #include "notation/notationtypes.h"
 
 #include "../styledialog/styleitem.h"
+
+namespace mu::engraving {
+class Score;
+class MStyle;
+}
 
 namespace mu::notation {
 //! NOTE What the Engraving Options dialog needs:
@@ -61,9 +70,18 @@ class EngravingOptionsModel : public QObject, public muse::Injectable, public mu
     //! NOTE Where a file of the user's own (a chord symbol style file) is looked for first
     Q_PROPERTY(QString userStylesPath READ userStylesPath CONSTANT)
 
+    //! NOTE When true (default), edits immediately update the open score canvas.
+    //! When false, edits buffer in m_pendingOverrides so large orchestral scores avoid
+    //! full re-layout on every keystroke while EngravingPreview still updates live.
+    Q_PROPERTY(bool liveScoreSync READ liveScoreSync WRITE setLiveScoreSync NOTIFY liveScoreSyncChanged)
+    Q_PROPERTY(int pendingChangesCount READ pendingChangesCount NOTIFY pendingChangesChanged)
+    Q_PROPERTY(QVariantMap pendingOverrides READ pendingOverrides NOTIFY pendingChangesChanged)
+
     muse::Inject<context::IGlobalContext> globalContext = { this };
     muse::Inject<engraving::IEngravingFontsProvider> engravingFonts = { this };
     muse::Inject<INotationConfiguration> configuration = { this };
+    muse::Inject<muse::IInteractive> interactive = { this };
+    muse::Inject<muse::actions::IActionsDispatcher> dispatcher = { this };
 
 public:
     explicit EngravingOptionsModel(QObject* parent = nullptr);
@@ -78,12 +96,32 @@ public:
 
     QString userStylesPath() const;
 
+    bool liveScoreSync() const;
+    void setLiveScoreSync(bool live);
+
+    int pendingChangesCount() const;
+    QVariantMap pendingOverrides() const;
+
     //! NOTE Begins the session with the current score; nothing else works before
     Q_INVOKABLE void load();
 
     //! NOTE The end of the session. A session which is not ended when the model is destroyed is rejected
     Q_INVOKABLE void accept();
     Q_INVOKABLE void reject();
+
+    //! NOTE Commits buffered edits to the score without ending the dialog session
+    Q_INVOKABLE void applyPendingChanges();
+
+    //! NOTE Session-safe .mss style file operations (never nest prepareChanges/commitChanges)
+    Q_INVOKABLE bool loadStyleFile();
+    Q_INVOKABLE bool loadStyleFromPath(const QString& path, bool allowAnyVersion = false);
+    Q_INVOKABLE bool saveStyleFile();
+    Q_INVOKABLE bool saveStyleToPath(const QString& path) const;
+    Q_INVOKABLE bool saveAsDefaultStyle();
+
+    //! NOTE Queued navigation to sibling score setup dialogs (call after closing this modal dialog)
+    Q_INVOKABLE void openPageSettings();
+    Q_INVOKABLE void openClassicStyleDialog();
 
     Q_INVOKABLE bool contains(const QString& name) const;
 
@@ -127,6 +165,12 @@ public:
     //! NOTE How many of these values differ from their defaults
     Q_INVOKABLE int modifiedCount(const QStringList& names) const;
 
+    //! NOTE Batched modified counts per page code in a single C++ pass ({ pageCode: count })
+    Q_INVOKABLE QVariantMap modifiedCountsByPage(const QVariantMap& sidsByPage) const;
+
+    //! NOTE All currently modified style value names as a fast lookup map ({ sidName: true })
+    Q_INVOKABLE QVariantMap modifiedSidsMap() const;
+
     //! NOTE How many style values that resetAllValues() resets currently differ from their defaults
     Q_INVOKABLE int resettableModifiedCount() const;
 
@@ -142,18 +186,32 @@ signals:
     void isLoadedChanged();
     void revisionChanged();
     void loadsFontDefaultsChanged();
+    void liveScoreSyncChanged();
+    void pendingChangesChanged();
+    void statusNotice(const QString& message);
 
 private:
     INotationStylePtr style() const;
+    engraving::Score* currentScore() const;
+    engraving::MStyle effectiveStyle() const;
+    PropertyValue effectiveStyleValue(StyleId id) const;
 
     void onStyleChanged();
+    void stageValue(StyleId id, const PropertyValue& value);
     void setValue(StyleId id, const PropertyValue& value);
     void setMusicFont(const PropertyValue& fontName);
+    void flushPendingChanges();
+    void clearPendingChanges();
+    void refreshItemsAndBumpRevision();
     void endSession(bool accepted);
 
     INotationPtr m_notation;
     std::map<StyleId, StyleItem*> m_items;
+    std::map<StyleId, PropertyValue> m_pendingOverrides;
+    std::vector<StyleId> m_pendingOrder;
+    QVariantMap m_pendingUiOverrides;
     int m_revision = 0;
     bool m_loadsFontDefaults = true;
+    bool m_liveScoreSync = true;
 };
 }

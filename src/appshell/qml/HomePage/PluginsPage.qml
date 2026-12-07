@@ -26,17 +26,20 @@ import QtQuick.Layouts 1.15
 import Muse.Ui 1.0
 import Muse.UiComponents 1.0
 import Muse.Extensions 1.0
+import MuseScore.Atelier 1.0
 
 FocusScope {
     id: root
 
     property alias color: background.color
     property string section: ""
+    readonly property bool atelierStyle: ui.theme.skin === "atelier"
 
     QtObject {
         id: prv
 
-        readonly property int sideMargin: 46
+        readonly property int sideMargin: root.atelierStyle ? Math.max(32, Math.round((root.width - Math.min(1040, root.width - 64)) / 2)) : 46
+        readonly property int topMargin: root.atelierStyle ? 20 : 46
     }
 
     NavigationSection {
@@ -77,32 +80,33 @@ FocusScope {
         id: topLayout
 
         anchors.top: parent.top
-        anchors.topMargin: prv.sideMargin
+        anchors.topMargin: prv.topMargin
         anchors.left: parent.left
         anchors.leftMargin: prv.sideMargin
         anchors.right: parent.right
         anchors.rightMargin: prv.sideMargin
 
-        spacing: 24
+        spacing: root.atelierStyle ? 16 : 24
 
         RowLayout {
             width: parent.width
 
-            spacing: 12
+            spacing: root.atelierStyle ? 10 : 12
 
             StyledTextLabel {
                 id: pageTitle
                 Layout.fillWidth: true
 
                 text: qsTrc("appshell", "Plugins")
-                font: ui.theme.titleBoldFont
+                font: root.atelierStyle ? AtStyle.font(26, Font.DemiBold) : ui.theme.titleBoldFont
+                color: root.atelierStyle ? AtStyle.text : ui.theme.fontPrimaryColor
                 horizontalAlignment: Text.AlignLeft
             }
 
             SearchField {
                 id: searchField
 
-                Layout.preferredWidth: 220
+                Layout.preferredWidth: root.atelierStyle ? 200 : 220
 
                 navigation.name: "PluginsSearch"
                 navigation.panel: navTopPanel
@@ -117,7 +121,8 @@ FocusScope {
             StyledDropdown {
                 id: categoryDropdown
 
-                width: searchField.width
+                Layout.preferredWidth: root.atelierStyle ? 190 : searchField.width
+                width: root.atelierStyle ? 190 : searchField.width
 
                 navigation.name: "CategoryDropdown"
                 navigation.panel: navTopPanel
@@ -152,11 +157,32 @@ FocusScope {
                     currentIndex = index
                 }
             }
+
+            FlatButton {
+                id: atelierReloadButton
+
+                visible: root.atelierStyle
+                Layout.preferredHeight: 30
+                backgroundRadius: AtStyle.controlRadius
+
+                text: qsTrc("extensions", "Reload plugins")
+                icon: IconCode.UPDATE
+                orientation: Qt.Horizontal
+
+                navigation.name: "PluginsReloadButton"
+                navigation.panel: navTopPanel
+                navigation.order: 3
+
+                onClicked: {
+                    pluginsPage.reloadPlugins()
+                }
+            }
         }
 
         FlatButton {
             id: reloadButton
 
+            visible: !root.atelierStyle
             anchors.right: parent.right
 
             text: qsTrc("extensions", "Reload plugins")
@@ -177,7 +203,7 @@ FocusScope {
         id: pluginsPage
 
         anchors.top: topLayout.bottom
-        anchors.topMargin: 24
+        anchors.topMargin: root.atelierStyle ? 16 : 24
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.bottom: parent.bottom

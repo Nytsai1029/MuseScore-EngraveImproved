@@ -39,7 +39,7 @@ Container {
                              contentHeight + topPadding + bottomPadding)
 
     padding: 0
-    spacing: 12
+    spacing: ui.theme.skin === "atelier" ? 10 : 12
 
     property bool isAccessibilityDisabledWhenInit: false
     property NavigationPanel navigationPanel: NavigationPanel {
@@ -87,6 +87,9 @@ Container {
                                     }', root)
         button.text = text
         button.accentButton = isAccent
+        if (ui.theme.skin === "atelier") {
+            button.minWidth = 92
+        }
 
         button.buttonId = buttonId
         button.buttonRole = buttonRole

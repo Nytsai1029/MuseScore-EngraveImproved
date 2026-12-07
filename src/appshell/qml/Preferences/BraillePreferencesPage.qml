@@ -53,7 +53,9 @@ PreferencesPage {
             }
         }
 
-        SeparatorLine { }
+        SeparatorLine {
+            visible: !root.atelierStyle
+        }
 
         BrailleAdvancedSection {
             id: brailleAdvanced

@@ -30,7 +30,7 @@ TreeView {
     id: root
 
     property bool arrowControlsAvailable: false
-    property int scrollBarThickness: 8
+    property int scrollBarThickness: ui.theme.skin === "atelier" ? 6 : 8
     property int scrollBarPolicy: ScrollBar.AsNeeded
 
     /// Includes the margin at the border side; excludes the margin at the content side

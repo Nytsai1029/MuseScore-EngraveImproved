@@ -79,22 +79,17 @@ Column {
         navigationRowStart: startHookButtonGroup.navigationRowEnd + 1
     }
 
-    Item {
+    InspectorAdaptiveRow {
         id: hookHeightSections
 
         readonly property bool isUseful: (root.startHookHeight && root.startHookHeight.isVisible)
                                          || (root.endHookHeight && root.endHookHeight.isVisible)
 
         visible: isUseful
+        collapseThreshold: 216
 
-        height: childrenRect.height
-        width: parent.width
-
-        SpinBoxPropertyView {
+        first: SpinBoxPropertyView {
             id: startHookHeightSection
-            anchors.left: parent.left
-            anchors.right: parent.horizontalCenter
-            anchors.rightMargin: 2
 
             titleText: qsTrc("inspector", "Start hook height")
             propertyItem: root.startHookHeight
@@ -109,11 +104,8 @@ Column {
             navigationRowStart: endHookButtonGroup.navigationRowEnd + 1
         }
 
-        SpinBoxPropertyView {
+        second: SpinBoxPropertyView {
             id: endHookHeightSection
-            anchors.left: parent.horizontalCenter
-            anchors.leftMargin: 2
-            anchors.right: parent.right
 
             titleText: qsTrc("inspector", "End hook height")
             propertyItem: root.endHookHeight

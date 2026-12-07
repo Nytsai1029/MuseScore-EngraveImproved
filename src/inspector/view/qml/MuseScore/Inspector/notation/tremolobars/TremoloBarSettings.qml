@@ -101,15 +101,11 @@ Item {
             }
         }
 
-        Item {
-            height: childrenRect.height
-            width: parent.width
+        InspectorAdaptiveRow {
+            collapseThreshold: 216
 
-            SpinBoxPropertyView {
+            first: SpinBoxPropertyView {
                 id: lineThicknessSection
-                anchors.left: parent.left
-                anchors.right: parent.horizontalCenter
-                anchors.rightMargin: 2
 
                 titleText: qsTrc("inspector", "Line thickness")
                 propertyItem: root.model ? root.model.lineThickness : null
@@ -123,11 +119,7 @@ Item {
                 navigationRowStart: tremoloBarCurve.navigationRowEnd + 1
             }
 
-            SpinBoxPropertyView {
-                anchors.left: parent.horizontalCenter
-                anchors.leftMargin: 2
-                anchors.right: parent.right
-
+            second: SpinBoxPropertyView {
                 titleText: qsTrc("inspector", "Scale")
                 propertyItem: root.model ? root.model.scale : null
 

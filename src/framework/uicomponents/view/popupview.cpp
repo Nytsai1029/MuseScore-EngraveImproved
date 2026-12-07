@@ -133,10 +133,16 @@ void PopupView::init()
     }
 
     m_window = new PopupWindow_QQuickView(muse::iocCtxForQmlEngine(engine), this);
-    m_window->init(engine, isDialog(), frameless());
+    m_window->init(engine, isDialog(), frameless(), resolveWindowChromeConfig());
     m_window->setOnHidden([this]() { onHidden(); });
     m_window->setContent(m_component, m_contentItem);
     m_window->setTakeFocusOnClick(m_focusPolicies & FocusPolicy::ClickFocus);
+
+    connect(m_window, &IPopupWindow::windowChromeMetricsChanged, this, &PopupView::onWindowChromeMetricsChanged);
+
+    if (m_hasPendingGlassRegion) {
+        m_window->updateNativeGlassRegion(m_pendingGlassRect, m_pendingGlassRadius, m_pendingGlassOpacity);
+    }
 
     // TODO: Can't use new `connect` syntax because the IPopupWindow::aboutToClose
     // has a parameter of type QQuickCloseEvent, which is not public, so we
@@ -274,6 +280,8 @@ void PopupView::doOpen()
 #endif
         m_window->setResizable(m_resizable);
     }
+
+    syncWindowChromeConfig();
 
     resolveNavigationParentControl();
 
@@ -880,6 +888,31 @@ void PopupView::updateGeometry()
 
 void PopupView::updateContentPosition()
 {
+    if (isAtelierSkin() && showArrow() && contentItem()) {
+        // Legacy 2D triangle arrow is hidden in Atelier; shift contentItem inside the popup window
+        // so the visible card sits a clean 6px from the anchor without overlapping it.
+        static constexpr int ATELIER_DETACHED_GAP = 6;
+        const int insetOffset = padding() > ATELIER_DETACHED_GAP ? (padding() - ATELIER_DETACHED_GAP) : 0;
+
+        if (popupPosition() == PopupPosition::Bottom) {
+            contentItem()->setX(0);
+            contentItem()->setY(-insetOffset);
+        } else if (popupPosition() == PopupPosition::Top) {
+            contentItem()->setX(0);
+            contentItem()->setY(insetOffset);
+        } else if (popupPosition() == PopupPosition::Right) {
+            contentItem()->setX(-insetOffset);
+            contentItem()->setY(0);
+        } else if (popupPosition() == PopupPosition::Left) {
+            contentItem()->setX(insetOffset);
+            contentItem()->setY(0);
+        } else {
+            contentItem()->setX(0);
+            contentItem()->setY(0);
+        }
+        return;
+    }
+
     if (showArrow()) {
         const QQuickItem* parent = parentItem();
         IF_ASSERT_FAILED(parent) {
@@ -966,4 +999,73 @@ void PopupView::setIsContentReady(bool ready)
 
     m_isContentReady = ready;
     emit isContentReadyChanged();
+}
+
+bool PopupView::nativeGlassActive() const
+{
+    return m_window ? m_window->windowChromeMetrics().nativeGlassActive : false;
+}
+
+bool PopupView::enableNativeGlass() const
+{
+    return m_enableNativeGlass;
+}
+
+void PopupView::setEnableNativeGlass(bool enable)
+{
+    if (m_enableNativeGlass == enable) {
+        return;
+    }
+
+    m_enableNativeGlass = enable;
+    syncWindowChromeConfig();
+    emit enableNativeGlassChanged();
+}
+
+void PopupView::setNativeGlassRegion(qreal x, qreal y, qreal width, qreal height, qreal radius, qreal opacity)
+{
+    m_hasPendingGlassRegion = true;
+    m_pendingGlassRect = QRectF(x, y, width, height);
+    m_pendingGlassRadius = radius;
+    m_pendingGlassOpacity = opacity;
+
+    if (m_window) {
+        m_window->updateNativeGlassRegion(m_pendingGlassRect, radius, opacity);
+    }
+}
+
+bool PopupView::isAtelierSkin() const
+{
+    return uiConfiguration() && uiConfiguration()->currentSkin() == "atelier";
+}
+
+muse::ui::WindowChromeConfig PopupView::resolveWindowChromeConfig() const
+{
+    ui::WindowChromeConfig cfg;
+    if (!isAtelierSkin()) {
+        cfg.mode = ui::WindowChromeMode::NativeDefault;
+        cfg.enableNativeGlass = false;
+        return cfg;
+    }
+
+    cfg.mode = ui::WindowChromeMode::FloatingPopover;
+    cfg.enableNativeGlass = m_enableNativeGlass;
+    cfg.cornerRadius = 14.0;
+    return cfg;
+}
+
+void PopupView::onWindowChromeMetricsChanged()
+{
+    const bool active = nativeGlassActive();
+    if (m_lastNativeGlassActive != active) {
+        m_lastNativeGlassActive = active;
+        emit nativeGlassActiveChanged();
+    }
+}
+
+void PopupView::syncWindowChromeConfig()
+{
+    if (m_window) {
+        m_window->setWindowChromeConfig(resolveWindowChromeConfig());
+    }
 }

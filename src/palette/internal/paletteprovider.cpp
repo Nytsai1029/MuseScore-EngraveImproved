@@ -30,6 +30,8 @@
 #include <QStandardPaths>
 
 #include "engraving/dom/keysig.h"
+#include "engraving/dom/masterscore.h"
+#include "engraving/dom/mscore.h"
 #include "engraving/dom/timesig.h"
 
 #include "palettecreator.h"
@@ -630,6 +632,119 @@ void PaletteProvider::init()
     configuration()->isPaletteDragEnabled().ch.onReceive(this, [this](bool) {
         emit isPaletteDragEnabledChanged();
     });
+
+    if (globalContext()) {
+        globalContext()->currentNotationChanged().onNotify(this, [this]() {
+            listenCurrentNotation();
+            syncPaletteScoreFont();
+        });
+    }
+
+    listenCurrentNotation();
+    syncPaletteScoreFont();
+}
+
+void PaletteProvider::listenCurrentNotation()
+{
+    m_notationReceiver.disconnectAll();
+
+    notation::INotationPtr notation = globalContext() ? globalContext()->currentNotation() : nullptr;
+    if (!notation) {
+        return;
+    }
+
+    if (notation->style()) {
+        notation->style()->styleChanged().onNotify(&m_notationReceiver, [this]() {
+            syncPaletteScoreFont();
+        });
+    }
+
+    if (notation->undoStack()) {
+        notation->undoStack()->changesChannel().onReceive(&m_notationReceiver, [this](const engraving::ScoreChanges& changes) {
+            const StyleIdSet& ids = changes.changedStyleIdSet;
+            if (ids.count(Sid::musicalSymbolFont)
+                || ids.count(Sid::musicalTextFont)
+                || ids.count(Sid::dynamicsOverrideFont)
+                || ids.count(Sid::dynamicsFont)) {
+                syncPaletteScoreFont();
+            }
+        });
+    }
+}
+
+void PaletteProvider::syncPaletteScoreFont()
+{
+    if (!gpaletteScore || !engravingFonts()) {
+        return;
+    }
+
+    static const String DEFAULT_SYMBOL_FONT(u"Leland");
+    static const String DEFAULT_TEXT_FONT(u"Leland Text");
+
+    String symbolFontName = DEFAULT_SYMBOL_FONT;
+    String textFontName = DEFAULT_TEXT_FONT;
+    bool dynamicsOverride = false;
+    String dynamicsFontName = DEFAULT_SYMBOL_FONT;
+
+    notation::INotationPtr notation = globalContext() ? globalContext()->currentNotation() : nullptr;
+    if (notation && notation->style()) {
+        const notation::INotationStylePtr style = notation->style();
+        const String styleSymbolFont = style->styleValue(Sid::musicalSymbolFont).value<String>();
+        if (!styleSymbolFont.empty()) {
+            symbolFontName = styleSymbolFont;
+        }
+
+        const String styleTextFont = style->styleValue(Sid::musicalTextFont).value<String>();
+        if (!styleTextFont.empty()) {
+            textFontName = styleTextFont;
+        } else if (IEngravingFontPtr font = engravingFonts()->fontByName(symbolFontName.toStdString())) {
+            textFontName = String::fromStdString(font->family()) + u" Text";
+        }
+
+        dynamicsOverride = style->styleValue(Sid::dynamicsOverrideFont).toBool();
+        const String styleDynamicsFont = style->styleValue(Sid::dynamicsFont).value<String>();
+        dynamicsFontName = styleDynamicsFont.empty() ? symbolFontName : styleDynamicsFont;
+    }
+
+    if (m_hasSyncedFont
+        && m_syncedSymbolFont == symbolFontName
+        && m_syncedTextFont == textFontName
+        && m_syncedDynamicsOverride == dynamicsOverride
+        && m_syncedDynamicsFont == dynamicsFontName) {
+        return;
+    }
+
+    IEngravingFontPtr scoreFont = engravingFonts()->fontByName(symbolFontName.toStdString());
+    if (!scoreFont) {
+        return;
+    }
+
+    gpaletteScore->style().set(Sid::musicalSymbolFont, symbolFontName);
+    gpaletteScore->style().set(Sid::musicalTextFont, textFontName);
+    gpaletteScore->style().set(Sid::dynamicsOverrideFont, dynamicsOverride);
+    gpaletteScore->style().set(Sid::dynamicsFont, dynamicsFontName);
+    gpaletteScore->setEngravingFont(scoreFont);
+    gpaletteScore->setNoteHeadWidth(scoreFont->width(SymId::noteheadBlack, gpaletteScore->style().spatium() / SPATIUM20));
+
+    m_hasSyncedFont = true;
+    m_syncedSymbolFont = symbolFontName;
+    m_syncedTextFont = textFontName;
+    m_syncedDynamicsOverride = dynamicsOverride;
+    m_syncedDynamicsFont = dynamicsFontName;
+    ++m_musicFontRevision;
+
+    if (m_userPaletteModel) {
+        m_userPaletteModel->refreshCellIcons();
+    }
+    if (m_masterPaletteModel) {
+        m_masterPaletteModel->refreshCellIcons();
+    }
+    if (m_defaultPaletteModel) {
+        m_defaultPaletteModel->refreshCellIcons();
+    }
+
+    emit musicFontChanged();
+    m_paletteFontChanged.notify();
 }
 
 void PaletteProvider::setFilter(const QString& filter)
@@ -998,6 +1113,16 @@ void PaletteProvider::setDefaultPaletteTree(PaletteTreePtr tree)
 muse::async::Channel<ElementPtr> PaletteProvider::addCustomItemRequested() const
 {
     return m_addCustomItemRequested;
+}
+
+muse::async::Notification PaletteProvider::paletteFontChanged() const
+{
+    return m_paletteFontChanged;
+}
+
+int PaletteProvider::musicFontRevision() const
+{
+    return m_musicFontRevision;
 }
 
 void PaletteProvider::write(XmlWriter& xml, bool pasteMode) const

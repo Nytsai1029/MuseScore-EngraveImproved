@@ -122,16 +122,11 @@ Column {
         navigation.row: (verticalAlignCheckBox.visible ? verticalAlignCheckBox.navigation.row : durationSection.navigationRowEnd) + 1
     }
 
-    Item {
-        height: childrenRect.height
-        width: parent.width
+    InspectorAdaptiveRow {
+        collapseThreshold: 224
 
-        SpinBoxPropertyView {
+        first: SpinBoxPropertyView {
             id: bassNoteScale
-
-            anchors.left: parent.left
-            anchors.right: parent.horizontalCenter
-            anchors.rightMargin: 4
 
             titleText: qsTrc("inspector", "Bass note scale")
             propertyItem: root.model ? root.model.bassScale : null
@@ -155,12 +150,8 @@ Column {
             }
         }
 
-        FlatRadioButtonGroupPropertyView {
+        second: FlatRadioButtonGroupPropertyView {
             id: alignmentButtonList
-
-            anchors.left: parent.horizontalCenter
-            anchors.leftMargin: 4
-            anchors.right: parent.right
 
             transparent: true
 
@@ -173,7 +164,6 @@ Column {
             navigationRowStart: bassNoteScale.navigationRowEnd + 1
 
             requestIconFontSize: 16
-            requestWidth: 98
 
             model: [
                 { iconCode: IconCode.NOTE_ALIGN_LEFT,

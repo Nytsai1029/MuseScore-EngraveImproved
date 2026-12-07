@@ -25,16 +25,48 @@ import QtQuick.Layouts 1.15
 import Muse.Ui 1.0
 import Muse.UiComponents 1.0
 import MuseScore.FontDesign 1.0
+import MuseScore.Atelier 1.0
 
 Rectangle {
     id: root
 
-    color: ui.theme.backgroundPrimaryColor
+    readonly property bool atelierStyle: ui.theme.skin === "atelier"
+    readonly property bool isScrolled: flickable.contentY > 2
+
+    color: root.atelierStyle ? "transparent" : ui.theme.backgroundPrimaryColor
+
+    component FilterSearchField: SearchField {
+        background.color: root.atelierStyle ? AtStyle.field : ui.theme.textFieldColor
+        background.border.color: root.atelierStyle ? AtStyle.dividerHairline
+                                                   : (ui.theme.controlBorderColor.valid ? ui.theme.controlBorderColor : ui.theme.strokeColor)
+        background.radius: root.atelierStyle ? AtStyle.controlRadius : ui.theme.controlRadius
+    }
 
     component PropertyLabel: StyledTextLabel {
         Layout.preferredWidth: 130
         horizontalAlignment: Text.AlignLeft
         elide: Text.ElideMiddle
+        font: root.atelierStyle ? AtStyle.font(12, Font.Medium) : ui.theme.bodyFont
+        color: root.atelierStyle ? AtStyle.text2 : ui.theme.fontPrimaryColor
+    }
+
+    component SectionCard: Rectangle {
+        default property alias body: inner.data
+        readonly property int pad: root.atelierStyle ? 10 : 0
+
+        width: parent ? parent.width : 0
+        height: inner.implicitHeight + 2 * pad
+        radius: root.atelierStyle ? AtStyle.controlRadius : 0
+        color: root.atelierStyle ? AtStyle.cell : "transparent"
+        border.width: root.atelierStyle ? 1 : 0
+        border.color: root.atelierStyle ? AtStyle.dividerHairline : "transparent"
+
+        Column {
+            id: inner
+            x: parent.pad
+            y: parent.pad
+            width: parent.width - 2 * parent.pad
+        }
     }
 
     component SpValueControl: IncrementalPropertyControl {
@@ -90,8 +122,13 @@ Rectangle {
     }
 
     StyledFlickable {
+        id: flickable
+
         anchors.fill: parent
-        anchors.margins: 12
+        anchors.leftMargin: root.atelierStyle ? 8 : 12
+        anchors.rightMargin: root.atelierStyle ? 8 : 12
+        anchors.topMargin: root.atelierStyle ? 6 : 12
+        anchors.bottomMargin: 12
 
         contentWidth: width
         contentHeight: contentColumn.height + 12
@@ -102,12 +139,16 @@ Rectangle {
 
             width: parent.width
 
-            spacing: 16
+            spacing: root.atelierStyle ? 8 : 16
 
             // ① 字体信息
-            ExpandableBlank {
-                title: qsTrc("fontdesign", "Font")
-                isExpanded: false
+            SectionCard {
+                ExpandableBlank {
+                    width: parent.width
+                    title: qsTrc("fontdesign", "Font")
+                    titleFont: root.atelierStyle ? AtStyle.font(12, Font.DemiBold) : ui.theme.bodyBoldFont
+                    titleColor: root.atelierStyle ? AtStyle.text2 : ui.theme.fontPrimaryColor
+                    isExpanded: false
 
                 contentItemComponent: Column {
                     spacing: 8
@@ -225,17 +266,24 @@ Rectangle {
 
                         StyledTextLabel {
                             Layout.fillWidth: true
+                            font: root.atelierStyle ? AtStyle.tabularFont(12) : ui.theme.bodyFont
+                            color: root.atelierStyle ? AtStyle.text : ui.theme.fontPrimaryColor
                             text: infoModel.upem
                             horizontalAlignment: Text.AlignLeft
                         }
                     }
                 }
+                }
             }
 
             // ② 当前字形
-            ExpandableBlank {
-                title: qsTrc("fontdesign", "Glyph")
-                isExpanded: true
+            SectionCard {
+                ExpandableBlank {
+                    width: parent.width
+                    title: qsTrc("fontdesign", "Glyph")
+                    titleFont: root.atelierStyle ? AtStyle.font(12, Font.DemiBold) : ui.theme.bodyBoldFont
+                    titleColor: root.atelierStyle ? AtStyle.text2 : ui.theme.fontPrimaryColor
+                    isExpanded: true
 
                 contentItemComponent: Column {
                     spacing: 8
@@ -248,6 +296,8 @@ Rectangle {
 
                         StyledTextLabel {
                             Layout.fillWidth: true
+                            font: root.atelierStyle ? AtStyle.tabularFont(12) : ui.theme.bodyFont
+                            color: root.atelierStyle ? AtStyle.text : ui.theme.fontPrimaryColor
                             text: glyphModel.glyphName + "  " + glyphModel.codepointHex
                             horizontalAlignment: Text.AlignLeft
                             elide: Text.ElideRight
@@ -277,6 +327,8 @@ Rectangle {
 
                         StyledTextLabel {
                             Layout.fillWidth: true
+                            font: root.atelierStyle ? AtStyle.tabularFont(12) : ui.theme.bodyFont
+                            color: root.atelierStyle ? AtStyle.text : ui.theme.fontPrimaryColor
                             text: glyphModel.bboxText
                             horizontalAlignment: Text.AlignLeft
                             elide: Text.ElideRight
@@ -292,6 +344,8 @@ Rectangle {
 
                         StyledTextLabel {
                             Layout.fillWidth: true
+                            font: root.atelierStyle ? AtStyle.font(12) : ui.theme.bodyFont
+                            color: root.atelierStyle ? AtStyle.text : ui.theme.fontPrimaryColor
                             text: glyphModel.classesText
                             horizontalAlignment: Text.AlignLeft
                             wrapMode: Text.WordWrap
@@ -300,12 +354,17 @@ Rectangle {
                         }
                     }
                 }
+                }
             }
 
             // ③ 锚点
-            ExpandableBlank {
-                title: qsTrc("fontdesign", "Anchors")
-                isExpanded: true
+            SectionCard {
+                ExpandableBlank {
+                    width: parent.width
+                    title: qsTrc("fontdesign", "Anchors")
+                    titleFont: root.atelierStyle ? AtStyle.font(12, Font.DemiBold) : ui.theme.bodyBoldFont
+                    titleColor: root.atelierStyle ? AtStyle.text2 : ui.theme.fontPrimaryColor
+                    isExpanded: true
 
                 contentItemComponent: Column {
                     spacing: 8
@@ -394,14 +453,20 @@ Rectangle {
                         }
                     }
                 }
+                }
             }
 
             // ④ 雕版默认值（懒加载 + ListView；根项须有 implicitHeight，否则 Loader 高度为 0）
-            ExpandableBlank {
-                id: defaultsSection
-                title: qsTrc("fontdesign", "Engraving defaults")
-                isExpanded: false
-                contentItemComponent: defaultsSection.isExpanded ? defaultsContent : null
+            SectionCard {
+                ExpandableBlank {
+                    id: defaultsSection
+                    width: parent.width
+                    title: qsTrc("fontdesign", "Engraving defaults")
+                    titleFont: root.atelierStyle ? AtStyle.font(12, Font.DemiBold) : ui.theme.bodyBoldFont
+                    titleColor: root.atelierStyle ? AtStyle.text2 : ui.theme.fontPrimaryColor
+                    isExpanded: false
+                    contentItemComponent: defaultsSection.isExpanded ? defaultsContent : null
+                }
             }
 
             Component {
@@ -438,11 +503,16 @@ Rectangle {
             }
 
             // ⑤–⑧ 大表：折叠时不实例化；展开用 ListView 回收委托
-            ExpandableBlank {
-                id: alternatesSection
-                title: qsTrc("fontdesign", "Alternates")
-                isExpanded: false
-                contentItemComponent: alternatesSection.isExpanded ? alternatesContent : null
+            SectionCard {
+                ExpandableBlank {
+                    id: alternatesSection
+                    width: parent.width
+                    title: qsTrc("fontdesign", "Alternates")
+                    titleFont: root.atelierStyle ? AtStyle.font(12, Font.DemiBold) : ui.theme.bodyBoldFont
+                    titleColor: root.atelierStyle ? AtStyle.text2 : ui.theme.fontPrimaryColor
+                    isExpanded: false
+                    contentItemComponent: alternatesSection.isExpanded ? alternatesContent : null
+                }
             }
 
             Component {
@@ -451,7 +521,7 @@ Rectangle {
                     width: parent ? parent.width : 0
                     spacing: 8
 
-                    SearchField {
+                    FilterSearchField {
                         width: parent.width
                         onSearchTextChanged: alternatesModel.filterText = searchText
                     }
@@ -524,11 +594,16 @@ Rectangle {
                 }
             }
 
-            ExpandableBlank {
-                id: ligaturesSection
-                title: qsTrc("fontdesign", "Ligatures")
-                isExpanded: false
-                contentItemComponent: ligaturesSection.isExpanded ? ligaturesContent : null
+            SectionCard {
+                ExpandableBlank {
+                    id: ligaturesSection
+                    width: parent.width
+                    title: qsTrc("fontdesign", "Ligatures")
+                    titleFont: root.atelierStyle ? AtStyle.font(12, Font.DemiBold) : ui.theme.bodyBoldFont
+                    titleColor: root.atelierStyle ? AtStyle.text2 : ui.theme.fontPrimaryColor
+                    isExpanded: false
+                    contentItemComponent: ligaturesSection.isExpanded ? ligaturesContent : null
+                }
             }
 
             Component {
@@ -537,7 +612,7 @@ Rectangle {
                     width: parent ? parent.width : 0
                     spacing: 8
 
-                    SearchField {
+                    FilterSearchField {
                         width: parent.width
                         onSearchTextChanged: ligaturesModel.filterText = searchText
                     }
@@ -608,11 +683,16 @@ Rectangle {
                 }
             }
 
-            ExpandableBlank {
-                id: optionalSection
-                title: qsTrc("fontdesign", "Optional glyphs")
-                isExpanded: false
-                contentItemComponent: optionalSection.isExpanded ? optionalContent : null
+            SectionCard {
+                ExpandableBlank {
+                    id: optionalSection
+                    width: parent.width
+                    title: qsTrc("fontdesign", "Optional glyphs")
+                    titleFont: root.atelierStyle ? AtStyle.font(12, Font.DemiBold) : ui.theme.bodyBoldFont
+                    titleColor: root.atelierStyle ? AtStyle.text2 : ui.theme.fontPrimaryColor
+                    isExpanded: false
+                    contentItemComponent: optionalSection.isExpanded ? optionalContent : null
+                }
             }
 
             Component {
@@ -621,7 +701,7 @@ Rectangle {
                     width: parent ? parent.width : 0
                     spacing: 8
 
-                    SearchField {
+                    FilterSearchField {
                         width: parent.width
                         onSearchTextChanged: optionalGlyphsModel.filterText = searchText
                     }
@@ -692,11 +772,16 @@ Rectangle {
                 }
             }
 
-            ExpandableBlank {
-                id: setsSection
-                title: qsTrc("fontdesign", "Sets")
-                isExpanded: false
-                contentItemComponent: setsSection.isExpanded ? setsContent : null
+            SectionCard {
+                ExpandableBlank {
+                    id: setsSection
+                    width: parent.width
+                    title: qsTrc("fontdesign", "Sets")
+                    titleFont: root.atelierStyle ? AtStyle.font(12, Font.DemiBold) : ui.theme.bodyBoldFont
+                    titleColor: root.atelierStyle ? AtStyle.text2 : ui.theme.fontPrimaryColor
+                    isExpanded: false
+                    contentItemComponent: setsSection.isExpanded ? setsContent : null
+                }
             }
 
             Component {
@@ -705,7 +790,7 @@ Rectangle {
                     width: parent ? parent.width : 0
                     spacing: 8
 
-                    SearchField {
+                    FilterSearchField {
                         width: parent.width
                         onSearchTextChanged: setsModel.filterText = searchText
                     }

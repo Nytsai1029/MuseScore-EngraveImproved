@@ -27,6 +27,7 @@ import QtQml.Models 2.15
 import Muse.Ui 1.0
 import Muse.UiComponents 1.0
 import MuseScore.InstrumentsScene 1.0
+import MuseScore.Atelier 1.0
 
 import "internal"
 
@@ -37,6 +38,11 @@ Item {
     property int navigationOrderStart: 1
 
     property alias contextMenuModel: contextMenuModel
+    readonly property bool atelierStyle: ui.theme.skin === "atelier"
+    property bool transparentBackground: atelierStyle
+    readonly property bool isScrolled: layoutPanelTreeView.flickableItem
+                                       ? layoutPanelTreeView.flickableItem.contentY > 2
+                                       : false
 
     onVisibleChanged: {
         treeModel.setLayoutPanelVisible(root.visible)
@@ -47,7 +53,7 @@ Item {
 
         anchors.fill: parent
 
-        color: ui.theme.backgroundPrimaryColor
+        color: root.transparentBackground ? "transparent" : ui.theme.backgroundPrimaryColor
 
         MouseArea {
             anchors.fill: parent
@@ -81,13 +87,14 @@ Item {
 
         anchors.fill: parent
 
-        readonly property int sideMargin: 12
-        spacing: sideMargin
+        readonly property int sideMargin: root.atelierStyle ? 10 : 12
+        spacing: root.atelierStyle ? 8 : sideMargin
 
         LayoutControlPanel {
             id: controlPanel
             Layout.fillWidth: true
             Layout.alignment: Qt.AlignTop
+            Layout.topMargin: root.atelierStyle ? 8 : 0
 
             Layout.leftMargin: contentColumn.sideMargin
             Layout.rightMargin: contentColumn.sideMargin
@@ -123,12 +130,24 @@ Item {
             }
         }
 
+        Rectangle {
+            visible: root.atelierStyle
+            Layout.fillWidth: true
+            Layout.leftMargin: contentColumn.sideMargin
+            Layout.rightMargin: contentColumn.sideMargin
+            Layout.preferredHeight: 1
+            color: AtStyle.dividerHairline
+        }
+
         StyledTextLabel {
             Layout.fillWidth: true
             Layout.fillHeight: true
             Layout.topMargin: 12
             Layout.leftMargin: 20
             Layout.rightMargin: 20
+
+            font: root.atelierStyle ? AtStyle.font(12) : ui.theme.bodyFont
+            color: root.atelierStyle ? AtStyle.text2 : ui.theme.fontPrimaryColor
 
             text: {
                 if (treeModel.addInstrumentsKeyboardShortcut) {
@@ -149,7 +168,7 @@ Item {
         LegacyTreeView {
             id: layoutPanelTreeView
 
-            readonly property real delegateHeight: 38
+            readonly property real delegateHeight: root.atelierStyle ? 36 : 38
 
             Layout.fillWidth: true
             Layout.fillHeight: true

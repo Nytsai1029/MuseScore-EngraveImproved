@@ -116,7 +116,7 @@ float MixerChannelItem::volumeLevel() const
 
 int MixerChannelItem::balance() const
 {
-    return m_outParams.balance * BALANCE_SCALING_FACTOR;
+    return qRound(m_outParams.balance * BALANCE_SCALING_FACTOR);
 }
 
 bool MixerChannelItem::solo() const
@@ -240,7 +240,7 @@ void MixerChannelItem::loadOutputParams(const AudioOutputParams& newParams)
 
     if (!muse::RealIsEqual(m_outParams.balance, newParams.balance)) {
         m_outParams.balance = newParams.balance;
-        emit balanceChanged(newParams.balance);
+        emit balanceChanged(balance());
     }
 
     if (m_outParams.solo != newParams.solo) {
@@ -434,7 +434,7 @@ void MixerChannelItem::setVolumeLevel(float volumeLevel)
 
 void MixerChannelItem::setBalance(int balance)
 {
-    if (m_outParams.balance * BALANCE_SCALING_FACTOR == balance) {
+    if (this->balance() == balance) {
         return;
     }
 

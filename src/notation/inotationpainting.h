@@ -46,6 +46,12 @@ public:
     virtual muse::SizeF pageSizeInch(const Options& opt) const = 0;
 
     virtual void paintView(muse::draw::Painter* painter, const muse::RectF& frameRect, bool isPrinting) = 0;
+    virtual void paintScoreOnly(muse::draw::Painter* painter, const muse::RectF& frameRect, bool isPrinting)
+    {
+        paintView(painter, frameRect, isPrinting);
+    }
+
+    virtual void paintInteraction(muse::draw::Painter*) {}
     virtual void paintPdf(muse::draw::Painter* painter, const Options& opt) = 0;
     virtual void paintPrint(muse::draw::Painter* painter, const Options& opt) = 0;
     virtual void paintPng(muse::draw::Painter* painter, const Options& opt) = 0;

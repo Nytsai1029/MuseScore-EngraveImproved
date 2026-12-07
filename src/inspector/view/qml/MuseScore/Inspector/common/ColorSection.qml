@@ -24,6 +24,7 @@ import QtQuick 2.15
 import Muse.Ui 1.0
 import Muse.UiComponents 1.0
 import MuseScore.Inspector 1.0
+import MuseScore.Atelier 1.0
 
 InspectorPropertyView {
     id: root
@@ -46,7 +47,9 @@ InspectorPropertyView {
 
         enabled: root.propertyItem ? root.propertyItem.isEnabled : false
         isIndeterminate: root.propertyItem && enabled ? root.propertyItem.isUndefined : false
-        color: root.propertyItem && !root.propertyItem.isUndefined ? root.propertyItem.value : ui.theme.backgroundPrimaryColor
+        color: root.propertyItem && !root.propertyItem.isUndefined
+               ? root.propertyItem.value
+               : (ui.theme.skin === "atelier" ? AtStyle.field : ui.theme.backgroundPrimaryColor)
         allowAlpha: true
 
         onNewColorSelected: function(newColor) {

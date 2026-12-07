@@ -34,8 +34,11 @@ Item {
     property alias text: btn.text
     property alias checked: btn.checked
     property alias checkedStyle: btn.checkedStyle
+    property alias pill: btn.pill
+    property alias radius: btn.radius
     property alias hasMenuArrow: btn.hasMenuArrow
     property alias shape: btn.shape
+    property alias shapeColor: btn.shapeColor
     property alias iconFont: btn.iconFont
     property alias textFont: btn.textFont
     property alias contentColor: btn.contentColor
@@ -53,7 +56,7 @@ Item {
     signal clicked(var mouse)
 
     implicitWidth: Math.max(buttonWidth, btn.implicitWidth)
-    implicitHeight: buttonHeight + (keyHintsVisible ? 12 : 0)
+    implicitHeight: buttonHeight + (keyHintsVisible ? 13 : 0)
 
     width: implicitWidth
     height: implicitHeight
@@ -67,6 +70,7 @@ Item {
 
         width: Boolean(text) || hasMenuArrow ? implicitWidth : root.buttonWidth
         height: root.buttonHeight
+        radius: AtStyle.controlRadius
 
         contentColor: AtStyle.text
         iconFont: ui.theme.toolbarIconsFont
@@ -85,12 +89,16 @@ Item {
         anchors.horizontalCenter: parent.horizontalCenter
 
         width: parent.width + 6
-        height: 11
+        height: 12
 
         visible: root.keyHintsVisible
 
+        horizontalAlignment: Text.AlignHCenter
+        verticalAlignment: Text.AlignVCenter
+        elide: Text.ElideRight
+
         text: root.keyHint
-        font: AtStyle.font(9, Font.Medium)
+        font: AtStyle.font(9.5, Font.Medium)
         color: AtStyle.text3
     }
 }

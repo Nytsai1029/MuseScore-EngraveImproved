@@ -44,6 +44,8 @@ MenuView {
 
     property string accessibleName: ""
 
+    padding: ui.theme.skin === "atelier" ? 12 : 8
+
     signal loaded()
 
     function requestFocus() {
@@ -185,6 +187,7 @@ MenuView {
         showArrow: root.showArrow
         popupPosition: root.popupPosition
         isOpened: root.isOpened
+        nativeGlassActive: root.nativeGlassActive
 
         animationEnabled: false //! NOTE disabled - because trouble with simultaneous opening of submenu
         closeOnEscape: false
@@ -258,6 +261,10 @@ MenuView {
             root.close()
         }
 
+        onNativeGlassRegionChanged: function(x, y, width, height, radius, opacity) {
+            root.setNativeGlassRegion(x, y, width, height, radius, opacity)
+        }
+
         Component.onCompleted: {
             var menuLoaderComponent = Qt.createComponent("../StyledMenuLoader.qml");
             root.subMenuLoader = menuLoaderComponent.createObject(root)
@@ -296,7 +303,14 @@ MenuView {
             QtObject {
                 id: prv
 
-                readonly property int separatorHeight: 1
+                readonly property bool isAtelier: ui.theme.skin === "atelier"
+                readonly property bool isAtelierHighContrast: isAtelier && (ui.theme.isHighContrast || ui.theme.increaseContrast)
+                readonly property color atelierSeparatorColor: isAtelierHighContrast
+                                                               ? (ui.theme.isDark ? Qt.rgba(1, 1, 1, 0.45) : Qt.rgba(0, 0, 0, 0.35))
+                                                               : (ui.theme.isDark ? Qt.rgba(1, 1, 1, 0.09)
+                                                                                  : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.08))
+
+                readonly property int separatorHeight: isAtelier ? 9 : 1
                 readonly property int viewVerticalMargin: root.viewVerticalMargin()
 
                 function focusOnFirstEnabled() {
@@ -408,11 +422,20 @@ MenuView {
                 Component {
                     id: separatorComp
 
-                    Rectangle {
+                    Item {
                         height: prv.separatorHeight
-                        color: ui.theme.strokeColor
 
                         property var modelData
+
+                        Rectangle {
+                            anchors.verticalCenter: parent.verticalCenter
+                            anchors.left: parent.left
+                            anchors.right: parent.right
+                            anchors.leftMargin: prv.isAtelier ? 12 : 0
+                            anchors.rightMargin: prv.isAtelier ? 12 : 0
+                            height: 1
+                            color: prv.isAtelier ? prv.atelierSeparatorColor : ui.theme.strokeColor
+                        }
                     }
                 }
             }

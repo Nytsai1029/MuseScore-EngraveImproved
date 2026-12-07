@@ -29,9 +29,15 @@ GroupBox {
     id: root
 
     padding: 12
-    spacing: 4
+    spacing: groupBg.isAtelier ? 6 : 4
 
     background: Rectangle {
+        id: groupBg
+
+        readonly property bool isAtelier: ui.theme.skin === "atelier"
+        readonly property bool isAtelierDark: isAtelier && ui.theme.isDark
+        readonly property bool isAtelierHighContrast: isAtelier && (ui.theme.isHighContrast || ui.theme.increaseContrast)
+
         y: root.label && root.label.visible
            ? root.topInset + root.implicitLabelHeight + root.spacing
            : root.topInset
@@ -39,9 +45,26 @@ GroupBox {
         width: parent.width
         height: root.height - y
 
-        color: ui.theme.backgroundPrimaryColor
-        border.color: ui.theme.strokeColor
-        radius: ui.theme.controlRadius
+        color: {
+            if (!isAtelier) {
+                return ui.theme.backgroundPrimaryColor
+            }
+            if (isAtelierHighContrast) {
+                return isAtelierDark ? "#0A0B0E" : "#FFFFFF"
+            }
+            return isAtelierDark ? "#22242A" : "#FFFFFF"
+        }
+        border.width: 1
+        border.color: {
+            if (!isAtelier) {
+                return ui.theme.strokeColor
+            }
+            if (isAtelierHighContrast) {
+                return isAtelierDark ? "#FFFFFF" : "#000000"
+            }
+            return isAtelierDark ? Qt.rgba(1, 1, 1, 0.10) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.08)
+        }
+        radius: isAtelier ? 12 : ui.theme.controlRadius
     }
 
     label: Loader {
@@ -51,10 +74,13 @@ GroupBox {
     Component {
         id: titleLabel
         StyledTextLabel {
-            x: root.leftInset
+            readonly property bool isAtelierLabel: ui.theme.skin === "atelier"
+
+            x: root.leftInset + (isAtelierLabel ? 4 : 0)
             y: root.topInset
-            width: root.availableWidth
+            width: Math.max(0, root.availableWidth - (isAtelierLabel ? 4 : 0))
             text: root.title
+            font: isAtelierLabel ? ui.theme.bodyBoldFont : ui.theme.bodyFont
             horizontalAlignment: Text.AlignLeft
             elide: Text.ElideRight
         }

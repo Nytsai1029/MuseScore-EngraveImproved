@@ -42,6 +42,7 @@ class PageThumbnailView : public QQuickPaintedItem, public muse::Injectable, pub
 
 public:
     explicit PageThumbnailView(QQuickItem* parent = nullptr);
+    ~PageThumbnailView() override;
 
     int pageIndex() const;
     void setPageIndex(int index);
@@ -58,12 +59,16 @@ protected:
 private:
     void onCurrentNotationChanged();
     void invalidate();
+    void enqueueRender();
+    static void processRenderQueue();
     void render();
 
+    INotationPtr m_notation;
     int m_pageIndex = 0;
 
     QImage m_image;
     bool m_isDirty = true;
+    bool m_queued = false;
 
     //! NOTE The score may change many times in a row; the picture is made again when the changes stop
     QTimer m_invalidateTimer;

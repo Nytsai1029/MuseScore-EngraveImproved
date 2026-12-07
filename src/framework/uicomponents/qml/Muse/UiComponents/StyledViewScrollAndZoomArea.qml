@@ -34,6 +34,11 @@ PinchArea {
     property alias verticalScrollbarSize: verticalScrollBar.size
     property alias startVerticalScrollPosition: verticalScrollBar.position
 
+    property real leftViewportInset: 0
+    property real rightViewportInset: 0
+    property real topViewportInset: 0
+    property real bottomViewportInset: 0
+
     signal pinchToZoom(real scale, var pos)
     signal scrollHorizontal(real newPos)
     signal scrollVertical(real newPos)
@@ -53,6 +58,11 @@ PinchArea {
         id: horizontalScrollBar
         orientation: Qt.Horizontal
 
+        leftInset: root.leftViewportInset
+        rightInset: root.rightViewportInset
+        topInset: root.topViewportInset
+        bottomInset: root.bottomViewportInset
+
         onMoved: function(newPosition) {
             root.scrollHorizontal(newPosition)
         }
@@ -61,6 +71,11 @@ PinchArea {
     ViewScrollBar {
         id: verticalScrollBar
         orientation: Qt.Vertical
+
+        leftInset: root.leftViewportInset
+        rightInset: root.rightViewportInset
+        topInset: root.topViewportInset
+        bottomInset: root.bottomViewportInset
 
         onMoved: function(newPosition) {
             root.scrollVertical(newPosition)

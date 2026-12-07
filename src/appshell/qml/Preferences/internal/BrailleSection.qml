@@ -28,22 +28,23 @@ import Muse.UiComponents 1.0
 BaseSection {
     id: root
 
+    sectionKey: "brailleEnable"
     title: qsTrc("appshell/preferences", "Enable/disable")
 
     property alias braillePanelEnabled: brailleBox.checked
     signal braillePanelEnabledChangeRequested(bool enabled)
 
-    CheckBox {
+    PrefSwitchRow {
         id: brailleBox
         width: parent.width
 
         text: qsTrc("appshell/preferences", "Show braille panel")
 
-        navigation.name: "BrailleBox"
-        navigation.panel: root.navigation
-        navigation.row: 0
+        navigationName: "BrailleBox"
+        navigationPanel: root.navigation
+        navigationRow: 0
 
-        onClicked: {
+        onToggled: {
             root.braillePanelEnabledChangeRequested(!checked);
         }
     }

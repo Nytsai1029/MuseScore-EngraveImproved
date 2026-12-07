@@ -38,8 +38,9 @@ StyledPopupView {
     x: root.parent.width / 2 - (contentWidth + padding * 2 + margins * 2) / 2
     y: root.parent.height
 
-    padding: 8
-    margins: 8
+    padding: ui.theme.skin === "atelier" ? 10 : 8
+    margins: ui.theme.skin === "atelier" ? 10 : 8
+    atelierRadius: 10
 
     openPolicies: PopupView.NoActivateFocus
 
@@ -48,6 +49,23 @@ StyledPopupView {
 
     ColumnLayout {
         id: content
+
+        readonly property bool isAtelier: ui.theme.skin === "atelier"
+        readonly property font atelierShortcutFont: {
+            var base = ui.theme.bodyFont
+            if (!isAtelier) {
+                return base
+            }
+            var f = Qt.font({
+                family: base.family,
+                pixelSize: base.pixelSize,
+                weight: base.weight
+            })
+            if (f.features !== undefined) {
+                f.features = { "tnum": 1 }
+            }
+            return f
+        }
 
         anchors.fill: parent
         spacing: 4
@@ -70,9 +88,10 @@ StyledPopupView {
             StyledTextLabel {
                 id: shortcutLabel
 
+                font: content.atelierShortcutFont
                 text: "(" + root.shortcut + ")"
                 horizontalAlignment: Text.AlignRight
-                opacity: 0.8
+                opacity: content.isAtelier ? 0.62 : 0.8
 
                 visible: Boolean(root.shortcut)
             }

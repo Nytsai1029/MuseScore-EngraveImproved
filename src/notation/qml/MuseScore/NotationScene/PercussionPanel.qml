@@ -25,6 +25,7 @@ import QtQuick.Layouts
 import Muse.Ui 1.0
 import Muse.UiComponents 1.0
 import MuseScore.NotationScene 1.0
+import MuseScore.Atelier 1.0
 
 import "internal"
 
@@ -33,6 +34,7 @@ Item {
 
     property NavigationSection navigationSection: null
     property int contentNavigationPanelOrderStart: 1
+    readonly property bool atelierStyle: ui.theme.skin === "atelier"
 
     signal resizeRequested(var newWidth, var newHeight)
 
@@ -84,7 +86,7 @@ Item {
 
         visible: percModel.enabled && !percModel.soundTitle.isEmpty
 
-        color: ui.theme.fontPrimaryColor
+        color: root.atelierStyle ? AtStyle.text2 : ui.theme.fontPrimaryColor
 
         iconCode: IconCode.AUDIO
     }
@@ -101,6 +103,8 @@ Item {
         }
 
         visible: percModel.enabled && !percModel.soundTitle.isEmpty
+        font: root.atelierStyle ? AtStyle.font(11, Font.Medium) : ui.theme.bodyFont
+        color: root.atelierStyle ? AtStyle.text2 : ui.theme.fontPrimaryColor
 
         text: percModel.soundTitle
     }
@@ -433,7 +437,8 @@ Item {
             anchors.centerIn: parent
             anchors.verticalCenterOffset: rowLayout.anchors.topMargin / 2
 
-            font: ui.theme.bodyFont
+            font: root.atelierStyle ? AtStyle.font(13) : ui.theme.bodyFont
+            color: root.atelierStyle ? AtStyle.text2 : ui.theme.fontPrimaryColor
             text: qsTrc("notation/percussion", "Select an unpitched percussion staff to see available sounds")
         }
     }

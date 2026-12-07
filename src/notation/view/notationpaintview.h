@@ -93,8 +93,11 @@ private:
 
     void initZoomAndPosition() override;
     void paintOverScore(muse::draw::Painter* painter) override;
+    bool hasPaintOverScore() const override;
 
-    void updateCenterTick();
+    void scheduleUpdateCenterTick();
+    void flushUpdateCenterTick();
+    void updateCenterTick(bool allowHidden = false);
     int findCenterTick() const;
     void showPageAt(int tick);
 
@@ -118,6 +121,7 @@ private:
     ZoomType m_localZoomType = ZoomType::Percentage;
 
     bool m_isLinePreviewShown = false;
+    QTimer m_centerTickTimer;
     bool m_isLinePreviewTakenAwayByPress = false;
     QPointer<QQuickWindow> m_linePreviewWindow;
 

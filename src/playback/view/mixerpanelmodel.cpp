@@ -115,6 +115,9 @@ void MixerPanelModel::loadItems()
     DEFER {
         endResetModel();
         emit rowCountChanged();
+        if (m_masterChannelItem) {
+            emit masterChannelItemChanged();
+        }
     };
 
     clear();
@@ -221,6 +224,11 @@ void MixerPanelModel::removeItem(const TrackId trackId)
         return;
     }
 
+    if (m_mixerChannelList.at(index) == m_masterChannelItem) {
+        m_masterChannelItem = nullptr;
+        emit masterChannelItemChanged();
+    }
+
     beginRemoveRows(QModelIndex(), index, index);
 
     m_mixerChannelList.removeAt(index);
@@ -246,9 +254,15 @@ void MixerPanelModel::clear()
 {
     TRACEFUNC;
 
+    bool hadMaster = m_masterChannelItem != nullptr;
     m_masterChannelItem = nullptr;
-    qDeleteAll(m_mixerChannelList);
+    if (hadMaster) {
+        emit masterChannelItemChanged();
+    }
+
+    QList<MixerChannelItem*> oldItems = std::move(m_mixerChannelList);
     m_mixerChannelList.clear();
+    qDeleteAll(oldItems);
 }
 
 void MixerPanelModel::setupConnections()
@@ -659,4 +673,9 @@ void MixerPanelModel::setNavigationOrderStart(int navigationOrderStart)
     emit navigationOrderStartChanged();
 
     updateItemsPanelsOrder();
+}
+
+MixerChannelItem* MixerPanelModel::masterChannelItem() const
+{
+    return m_masterChannelItem;
 }

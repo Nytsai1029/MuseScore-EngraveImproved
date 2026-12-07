@@ -23,21 +23,50 @@
 #include <gtest/gtest.h>
 #include <gmock/gmock.h>
 
+#include <algorithm>
+#include <cmath>
+#include <limits>
+#include <optional>
+
+#include <QColor>
+#include <QContextMenuEvent>
+#include <QCoreApplication>
+#include <QElapsedTimer>
+#include <QFocusEvent>
+#include <QImage>
+#include <QMouseEvent>
+#include <QPainter>
+#include <QPixmap>
+
+#include "actions/iactionsdispatcher.h"
+#include "ui/iuicontextresolver.h"
+#include "ui/tests/mocks/uiconfigurationmock.h"
+
 #include "mocks/controlledviewmock.h"
+#include "mocks/globalcontextmock.h"
 #include "mocks/notationconfigurationmock.h"
 #include "mocks/notationinteractionmock.h"
+#include "mocks/notationmock.h"
 #include "mocks/notationselectionmock.h"
 #include "mocks/notationselectionrangemock.h"
+#include "mocks/notationstylemock.h"
 #include "playback/tests/mocks/playbackcontrollermock.h"
 
+#include "engraving/dom/mscore.h"
 #include "engraving/tests/utils/scorerw.h"
 
+#include "notation/inotationnoteinput.h"
+#include "notation/inotationpainting.h"
+#include "notation/inotationviewstate.h"
+#include "notation/view/abstractnotationpaintview.h"
 #include "notation/view/notationviewinputcontroller.h"
 
 using ::testing::_;
+using ::testing::NiceMock;
 using ::testing::Return;
 using ::testing::ReturnRef;
 using ::testing::InSequence;
+using ::testing::SaveArg;
 
 using namespace mu;
 using namespace mu::notation;
@@ -961,4 +990,1064 @@ TEST_F(NotationViewInputControllerTests, Mouse_Press_On_Range_Context_Menu_New_S
 
     //! [WHEN] User pressed right mouse button with NoModifier on the selected measure
     m_controller->mousePressEvent(make_mousePressEvent(Qt::RightButton, Qt::NoModifier, QPointF(100, 100)));
+}
+
+namespace {
+class ControlledViewWithSafeRectMock : public ControlledViewMock
+{
+public:
+    MOCK_METHOD(muse::RectF, safeViewRect, (), (const, override));
+};
+
+class TestNotationViewState : public INotationViewState
+{
+public:
+    TestNotationViewState()
+    {
+        m_zoomType.val = ZoomType::Percentage;
+    }
+
+    muse::Ret read(const engraving::MscReader&, const muse::io::path_t& = "") override { return muse::make_ok(); }
+    muse::Ret write(engraving::MscWriter&, const muse::io::path_t& = "") override { return muse::make_ok(); }
+
+    bool isMatrixInited() const override { return m_isMatrixInited; }
+    void setMatrixInited(bool inited) override { m_isMatrixInited = inited; }
+
+    muse::draw::Transform matrix() const override { return m_matrix; }
+    muse::async::Channel<muse::draw::Transform, NotationPaintView*> matrixChanged() const override { return m_matrixChanged; }
+    void setMatrix(const muse::draw::Transform& matrix, NotationPaintView*) override { m_matrix = matrix; }
+
+    muse::ValCh<int> zoomPercentage() const override { return {}; }
+
+    muse::ValCh<ZoomType> zoomType() const override { return m_zoomType; }
+    void setZoomType(ZoomType type) override { m_zoomType.val = type; }
+
+    ViewMode viewMode() const override { return ViewMode::PAGE; }
+    void setViewMode(const ViewMode&) override {}
+
+    int centerTick() const override { return -1; }
+    void setCenterTick(int) override {}
+
+    muse::async::Notification stateChanged() const override { return {}; }
+    void makeDefault() override {}
+
+private:
+    bool m_isMatrixInited = false;
+    muse::draw::Transform m_matrix;
+    muse::async::Channel<muse::draw::Transform, NotationPaintView*> m_matrixChanged;
+    muse::ValCh<ZoomType> m_zoomType;
+};
+
+class RecordingNotationPainting : public INotationPainting
+{
+public:
+    void setViewMode(const ViewMode&) override {}
+    ViewMode viewMode() const override { return ViewMode::PAGE; }
+    muse::async::Notification viewModeChanged() const override { return {}; }
+
+    int pageCount() const override { return 1; }
+    muse::SizeF pageSizeInch() const override { return muse::SizeF(8.27, 11.69); }
+    muse::SizeF pageSizeInch(const Options&) const override { return muse::SizeF(8.27, 11.69); }
+
+    void paintView(muse::draw::Painter* painter, const muse::RectF& frameRect, bool) override
+    {
+        lastWorldTransform = painter->worldTransform();
+        lastFrameRect = frameRect;
+        ++paintViewCount;
+    }
+
+    void paintPdf(muse::draw::Painter*, const Options&) override {}
+    void paintPrint(muse::draw::Painter*, const Options&) override {}
+    void paintPng(muse::draw::Painter*, const Options&) override {}
+
+    muse::draw::Transform lastWorldTransform;
+    muse::RectF lastFrameRect;
+    int paintViewCount = 0;
+};
+
+class TestNotationNoteInput : public INotationNoteInput
+{
+public:
+    bool isNoteInputMode() const override { return false; }
+    const NoteInputState& state() const override { return m_state; }
+
+    void startNoteInput(NoteInputMethod, bool) override {}
+    void endNoteInput(bool) override {}
+
+    muse::async::Channel<bool> noteInputStarted() const override { return {}; }
+    muse::async::Notification noteInputEnded() const override { return {}; }
+
+    bool usingNoteInputMethod(NoteInputMethod) const override { return false; }
+    void setNoteInputMethod(NoteInputMethod) override {}
+
+    void addNote(const NoteInputParams&, NoteAddingMode) override {}
+    void padNote(const Pad&) override {}
+    muse::Ret putNote(const muse::PointF&, bool, bool) override { return muse::make_ok(); }
+    void removeNote(const muse::PointF&) override {}
+
+    void addTuplet(const TupletOptions&) override {}
+
+    void doubleNoteInputDuration() override {}
+    void halveNoteInputDuration() override {}
+
+    void addSlur(mu::engraving::Slur*) override {}
+    void resetSlur() override {}
+
+    void addTie() override {}
+    void addLaissezVib() override {}
+
+    void setInputNote(const NoteInputParams&) override {}
+    void setInputNotes(const NoteValList&) override {}
+    void moveInputNotes(bool, PitchMode) override {}
+
+    void setRestMode(bool) override {}
+    void setAccidental(AccidentalType) override {}
+    void setArticulation(SymbolId) override {}
+    void setDrumNote(int) override {}
+    void setCurrentVoice(voice_idx_t) override {}
+    void setCurrentTrack(track_idx_t) override {}
+
+    muse::RectF cursorRect() const override { return {}; }
+
+    muse::async::Notification noteAdded() const override { return {}; }
+    muse::async::Notification stateChanged() const override { return {}; }
+
+private:
+    NoteInputState m_state;
+};
+
+class TestUiContextResolver : public muse::ui::IUiContextResolver
+{
+public:
+    muse::ui::UiContext currentUiContext() const override { return muse::ui::UiCtxUnknown; }
+    muse::async::Notification currentUiContextChanged() const override { return {}; }
+    bool match(const muse::ui::UiContext&, const muse::ui::UiContext&) const override { return false; }
+    bool matchWithCurrent(const muse::ui::UiContext&) const override { return false; }
+    bool isShortcutContextAllowed(const std::string&) const override { return false; }
+};
+
+class TestActionsDispatcher : public muse::actions::IActionsDispatcher
+{
+public:
+    void dispatch(const muse::actions::ActionCode&) override {}
+    void dispatch(const muse::actions::ActionCode&, const muse::actions::ActionData&) override {}
+    void dispatch(const muse::actions::ActionQuery&) override {}
+
+    muse::async::Channel<muse::actions::ActionCode> preDispatch() const override { return {}; }
+    muse::async::Channel<muse::actions::ActionCode> postDispatch() const override { return {}; }
+
+    void unReg(muse::actions::Actionable*) override {}
+    void reg(muse::actions::Actionable*, const muse::actions::ActionCode&, const ActionCallBackWithNameAndData&) override {}
+    void reg(muse::actions::Actionable*, const muse::actions::ActionQuery&, const ActionCallBackWithQuery&) override {}
+    bool isReg(muse::actions::Actionable*) const override { return false; }
+    muse::actions::ActionCodeList actionList() const override { return {}; }
+};
+
+class TestNotationPaintView : public AbstractNotationPaintView
+{
+public:
+    TestNotationPaintView()
+    {
+        static_cast<muse::Injectable&>(*this) = muse::Injectable(muse::modularity::globalCtx());
+    }
+
+    using AbstractNotationPaintView::setNotation;
+    using AbstractNotationPaintView::setMatrix;
+    using AbstractNotationPaintView::setReadonly;
+    using AbstractNotationPaintView::setTileCacheEnabled;
+    using AbstractNotationPaintView::isInteractiveZoomActive;
+    using AbstractNotationPaintView::invalidateSelectionTiles;
+    using AbstractNotationPaintView::tileCache;
+    using AbstractNotationPaintView::inputController;
+    using AbstractNotationPaintView::paint;
+
+    void resetAndInit(std::optional<ZoomType> zoomType)
+    {
+        setMatrix(muse::draw::Transform());
+        setMatrixInited(false);
+        m_initialZoomType = zoomType;
+        initZoomAndPosition();
+    }
+
+    RectF m_contentRect;
+    std::optional<ZoomType> m_initialZoomType;
+
+protected:
+    void onNotationSetup() override {}
+
+    RectF notationContentRect() const override
+    {
+        return m_contentRect;
+    }
+
+    void initZoomAndPosition() override
+    {
+        inputController()->initZoom(m_initialZoomType);
+        inputController()->initCanvasPos();
+    }
+};
+
+struct ScopedPaintViewIoc
+{
+    ScopedPaintViewIoc(std::shared_ptr<INotationConfiguration> notationConfig,
+                       std::shared_ptr<muse::ui::IUiConfiguration> uiConfig,
+                       std::shared_ptr<muse::ui::IUiContextResolver> uiCtxResolver,
+                       std::shared_ptr<muse::actions::IActionsDispatcher> dispatcher,
+                       std::shared_ptr<context::IGlobalContext> globalContext,
+                       std::shared_ptr<playback::IPlaybackController> playbackCtrl = nullptr)
+        : m_hasPlaybackCtrl(playbackCtrl != nullptr)
+    {
+        auto* ioc = muse::modularity::globalIoc();
+        ioc->registerExport<INotationConfiguration>("utests", notationConfig);
+        ioc->registerExport<muse::ui::IUiConfiguration>("utests", uiConfig);
+        ioc->registerExport<muse::ui::IUiContextResolver>("utests", uiCtxResolver);
+        ioc->registerExport<muse::actions::IActionsDispatcher>("utests", dispatcher);
+        ioc->registerExport<context::IGlobalContext>("utests", globalContext);
+        if (m_hasPlaybackCtrl) {
+            ioc->registerExport<playback::IPlaybackController>("utests", playbackCtrl);
+        }
+    }
+
+    ~ScopedPaintViewIoc()
+    {
+        auto* ioc = muse::modularity::globalIoc();
+        if (m_hasPlaybackCtrl) {
+            ioc->unregister<playback::IPlaybackController>("utests");
+        }
+        ioc->unregister<context::IGlobalContext>("utests");
+        ioc->unregister<muse::actions::IActionsDispatcher>("utests");
+        ioc->unregister<muse::ui::IUiContextResolver>("utests");
+        ioc->unregister<muse::ui::IUiConfiguration>("utests");
+        ioc->unregister<INotationConfiguration>("utests");
+    }
+
+private:
+    bool m_hasPlaybackCtrl = false;
+};
+}
+
+class NotationViewViewportInsetsTests : public ::testing::Test
+{
+protected:
+    void SetUp() override
+    {
+        m_view = std::make_unique<NiceMock<ControlledViewWithSafeRectMock> >();
+        m_configuration = std::make_shared<NiceMock<NotationConfigurationMock> >();
+        m_globalContext = std::make_shared<NiceMock<context::GlobalContextMock> >();
+        m_notation = std::make_shared<NiceMock<NotationMock> >();
+        m_style = std::make_shared<NiceMock<NotationStyleMock> >();
+        m_interaction = std::make_shared<NiceMock<NotationInteractionMock> >();
+        m_selection = std::make_shared<NiceMock<NotationSelectionMock> >();
+
+        ON_CALL(*m_globalContext, currentNotation()).WillByDefault(Return(m_notation));
+        ON_CALL(*m_notation, style()).WillByDefault(Return(m_style));
+        ON_CALL(*m_interaction, selection()).WillByDefault(Return(m_selection));
+        ON_CALL(*m_view, notationInteraction()).WillByDefault(Return(m_interaction));
+        ON_CALL(*m_view, currentScaling()).WillByDefault(Return(1.0));
+
+        ON_CALL(*m_configuration, possibleZoomPercentageList()).WillByDefault(Return(QList<int> { 5, 50, 100, 150, 1600 }));
+        ON_CALL(*m_configuration, scalingFromZoomPercentage(_)).WillByDefault([](int pct) {
+            return pct / 100.0;
+        });
+        ON_CALL(*m_configuration, zoomPercentageFromScaling(_)).WillByDefault([](qreal scaling) {
+            return static_cast<int>(std::round(scaling * 100.0));
+        });
+
+        m_controller = std::make_unique<NotationViewInputController>(m_view.get(), muse::modularity::globalCtx());
+        m_controller->configuration.set(m_configuration);
+        m_controller->globalContext.set(m_globalContext);
+        m_controller->setReadonly(true);
+        m_controller->init();
+        m_controller->setReadonly(false);
+    }
+
+    std::unique_ptr<NiceMock<ControlledViewWithSafeRectMock> > m_view;
+    std::shared_ptr<NiceMock<NotationConfigurationMock> > m_configuration;
+    std::shared_ptr<NiceMock<context::GlobalContextMock> > m_globalContext;
+    std::shared_ptr<NiceMock<NotationMock> > m_notation;
+    std::shared_ptr<NiceMock<NotationStyleMock> > m_style;
+    std::shared_ptr<NiceMock<NotationInteractionMock> > m_interaction;
+    std::shared_ptr<NiceMock<NotationSelectionMock> > m_selection;
+    std::unique_ptr<NotationViewInputController> m_controller;
+};
+
+TEST_F(NotationViewViewportInsetsTests, SafeViewRect_ZeroInsetIdentityAndClamping)
+{
+    TestNotationPaintView paintView;
+    paintView.setWidth(1200.0);
+    paintView.setHeight(800.0);
+
+    // Zero-inset identity
+    EXPECT_EQ(paintView.safeViewRect(), RectF(0.0, 0.0, 1200.0, 800.0));
+    EXPECT_EQ(paintView.viewport(), RectF(0.0, 0.0, 1200.0, 800.0));
+    EXPECT_EQ(paintView.viewportTopLeft(), PointF(0.0, 0.0));
+
+    // Normal floating-chrome insets
+    paintView.setLeftViewportInset(300.0);
+    paintView.setRightViewportInset(250.0);
+    paintView.setTopViewportInset(96.0);
+    paintView.setBottomViewportInset(48.0);
+    EXPECT_EQ(paintView.safeViewRect(), RectF(300.0, 96.0, 650.0, 656.0));
+
+    // Logical viewport and topLeft map safeViewRect through m_matrix.inverted()
+    muse::draw::Transform matrix;
+    matrix.scale(2.0, 2.0);
+    paintView.setMatrix(matrix);
+    EXPECT_NEAR(paintView.viewportTopLeft().x(), 150.0, 1e-6);
+    EXPECT_NEAR(paintView.viewportTopLeft().y(), 48.0, 1e-6);
+    EXPECT_NEAR(paintView.viewport().width(), 325.0, 1e-6);
+    EXPECT_NEAR(paintView.viewport().height(), 328.0, 1e-6);
+
+    // Negative and NaN insets sanitize to 0
+    paintView.setLeftViewportInset(-25.0);
+    EXPECT_DOUBLE_EQ(paintView.leftViewportInset(), 0.0);
+    paintView.setRightViewportInset(std::numeric_limits<qreal>::quiet_NaN());
+    EXPECT_DOUBLE_EQ(paintView.rightViewportInset(), 0.0);
+
+    // Oversized insets clamp to 45% per edge
+    paintView.setWidth(1000.0);
+    paintView.setHeight(800.0);
+    paintView.setLeftViewportInset(600.0);
+    paintView.setRightViewportInset(700.0);
+    paintView.setTopViewportInset(500.0);
+    paintView.setBottomViewportInset(500.0);
+    EXPECT_EQ(paintView.safeViewRect(), RectF(450.0, 360.0, 100.0, 80.0));
+
+    // Tiny view enforces minimum 1.0 x 1.0 safe area
+    paintView.setWidth(4.0);
+    paintView.setHeight(4.0);
+    EXPECT_DOUBLE_EQ(paintView.safeViewRect().width(), 1.0);
+    EXPECT_DOUBLE_EQ(paintView.safeViewRect().height(), 1.0);
+
+    // Zero-sized view keeps viewport invalid so layout init waits for real geometry
+    paintView.setWidth(0.0);
+    paintView.setHeight(0.0);
+    EXPECT_FALSE(paintView.viewport().isValid());
+
+    // Default IControlledView::safeViewRect() matches full view bounds
+    NiceMock<ControlledViewMock> defaultView;
+    ON_CALL(defaultView, width()).WillByDefault(Return(1280.0));
+    ON_CALL(defaultView, height()).WillByDefault(Return(720.0));
+    EXPECT_EQ(defaultView.safeViewRect(), RectF(0.0, 0.0, 1280.0, 720.0));
+}
+
+TEST_F(NotationViewViewportInsetsTests, DeferInsetZoomUpdate_PropertyAndSignals)
+{
+    TestNotationPaintView paintView;
+    paintView.setWidth(1200.0);
+    paintView.setHeight(800.0);
+
+    int insetsSignals = 0;
+    int deferSignals = 0;
+    QObject::connect(&paintView, &AbstractNotationPaintView::viewportInsetsChanged, [&insetsSignals]() {
+        ++insetsSignals;
+    });
+    QObject::connect(&paintView, &AbstractNotationPaintView::deferInsetZoomUpdateChanged, [&deferSignals]() {
+        ++deferSignals;
+    });
+
+    EXPECT_FALSE(paintView.deferInsetZoomUpdate());
+    paintView.setDeferInsetZoomUpdate(false);
+    EXPECT_EQ(deferSignals, 0);
+
+    paintView.setDeferInsetZoomUpdate(true);
+    EXPECT_TRUE(paintView.deferInsetZoomUpdate());
+    EXPECT_EQ(deferSignals, 1);
+
+    paintView.setLeftViewportInset(280.0);
+    paintView.setLeftViewportInset(280.0);
+    EXPECT_EQ(insetsSignals, 1);
+
+    paintView.setDeferInsetZoomUpdate(false);
+    EXPECT_FALSE(paintView.deferInsetZoomUpdate());
+    EXPECT_EQ(deferSignals, 2);
+}
+
+TEST_F(NotationViewViewportInsetsTests, ZoomToPageWidth_SafeViewRectAndZeroInsetIdentity)
+{
+    constexpr double PAGE_WIDTH_INCHES = 8.0;
+    const qreal pageWidth = PAGE_WIDTH_INCHES * mu::engraving::DPI + 2 * mu::engraving::MScore::horizontalPageGapOdd;
+
+    ON_CALL(*m_style, styleValue(mu::engraving::Sid::pageWidth))
+    .WillByDefault(Return(mu::engraving::PropertyValue(PAGE_WIDTH_INCHES)));
+
+    ON_CALL(*m_view, width()).WillByDefault(Return(1400.0));
+    ON_CALL(*m_view, height()).WillByDefault(Return(900.0));
+
+    // Zero-inset identity: uses full width and legacy origin focus PointF()
+    ON_CALL(*m_view, safeViewRect()).WillByDefault(Return(RectF(0.0, 0.0, 1400.0, 900.0)));
+    qreal actualScale = 0.0;
+    PointF actualFocus;
+    EXPECT_CALL(*m_view, setZoomType(ZoomType::PageWidth)).Times(1);
+    EXPECT_CALL(*m_view, setScaling(_, _, false))
+    .WillOnce(::testing::DoAll(SaveArg<0>(&actualScale), SaveArg<1>(&actualFocus)));
+
+    m_controller->zoomToPageWidth();
+    EXPECT_NEAR(actualScale, 1400.0 / pageWidth, 1e-6);
+    EXPECT_DOUBLE_EQ(actualFocus.x(), 0.0);
+    EXPECT_DOUBLE_EQ(actualFocus.y(), 0.0);
+
+    // With floating insets: uses safe width and safe center focus
+    const RectF safe(300.0, 96.0, 800.0, 756.0);
+    ON_CALL(*m_view, safeViewRect()).WillByDefault(Return(safe));
+    EXPECT_CALL(*m_view, setZoomType(ZoomType::PageWidth)).Times(1);
+    EXPECT_CALL(*m_view, setScaling(_, _, false))
+    .WillOnce(::testing::DoAll(SaveArg<0>(&actualScale), SaveArg<1>(&actualFocus)));
+
+    m_controller->zoomToPageWidth();
+    EXPECT_NEAR(actualScale, 800.0 / pageWidth, 1e-6);
+    EXPECT_NEAR(actualFocus.x(), safe.center().x(), 1e-6);
+    EXPECT_NEAR(actualFocus.y(), safe.center().y(), 1e-6);
+}
+
+TEST_F(NotationViewViewportInsetsTests, ZoomToWholePage_SafeViewRectAndZeroInsetIdentity)
+{
+    constexpr double PAGE_WIDTH_INCHES = 8.0;
+    constexpr double PAGE_HEIGHT_INCHES = 11.0;
+    const qreal pageWidth = PAGE_WIDTH_INCHES * mu::engraving::DPI + 2 * mu::engraving::MScore::horizontalPageGapOdd;
+    const qreal pageHeight = PAGE_HEIGHT_INCHES * mu::engraving::DPI + 2 * mu::engraving::MScore::horizontalPageGapOdd;
+
+    ON_CALL(*m_style, styleValue(mu::engraving::Sid::pageWidth))
+    .WillByDefault(Return(mu::engraving::PropertyValue(PAGE_WIDTH_INCHES)));
+    ON_CALL(*m_style, styleValue(mu::engraving::Sid::pageHeight))
+    .WillByDefault(Return(mu::engraving::PropertyValue(PAGE_HEIGHT_INCHES)));
+
+    ON_CALL(*m_view, width()).WillByDefault(Return(1400.0));
+    ON_CALL(*m_view, height()).WillByDefault(Return(900.0));
+
+    // Zero-inset identity
+    ON_CALL(*m_view, safeViewRect()).WillByDefault(Return(RectF(0.0, 0.0, 1400.0, 900.0)));
+    qreal zeroInsetScale = 0.0;
+    PointF actualFocus;
+    EXPECT_CALL(*m_view, setZoomType(ZoomType::WholePage)).Times(1);
+    EXPECT_CALL(*m_view, setScaling(_, _, false))
+    .WillOnce(::testing::DoAll(SaveArg<0>(&zeroInsetScale), SaveArg<1>(&actualFocus)));
+
+    m_controller->zoomToWholePage();
+    EXPECT_NEAR(zeroInsetScale, std::min(1400.0 / pageWidth, 900.0 / pageHeight), 1e-6);
+    EXPECT_DOUBLE_EQ(actualFocus.x(), 0.0);
+    EXPECT_DOUBLE_EQ(actualFocus.y(), 0.0);
+
+    // With floating insets (width-limited by left + right panes)
+    const RectF safe(300.0, 96.0, 500.0, 756.0);
+    ON_CALL(*m_view, safeViewRect()).WillByDefault(Return(safe));
+    qreal insetScale = 0.0;
+    EXPECT_CALL(*m_view, setZoomType(ZoomType::WholePage)).Times(1);
+    EXPECT_CALL(*m_view, setScaling(_, _, false))
+    .WillOnce(::testing::DoAll(SaveArg<0>(&insetScale), SaveArg<1>(&actualFocus)));
+
+    m_controller->zoomToWholePage();
+    EXPECT_NEAR(insetScale, std::min(500.0 / pageWidth, 756.0 / pageHeight), 1e-6);
+    EXPECT_LT(insetScale, zeroInsetScale);
+    EXPECT_NEAR(actualFocus.x(), safe.center().x(), 1e-6);
+    EXPECT_NEAR(actualFocus.y(), safe.center().y(), 1e-6);
+}
+
+TEST_F(NotationViewViewportInsetsTests, InitCanvasPosAndZoomFocus_UseSafeViewRect)
+{
+    ON_CALL(*m_view, width()).WillByDefault(Return(1400.0));
+    ON_CALL(*m_view, height()).WillByDefault(Return(900.0));
+    ON_CALL(*m_view, notationContentRect()).WillByDefault(Return(RectF(0.0, 0.0, 500.0, 600.0)));
+
+    // Asymmetric insets: left = 300, top = 100 -> safe = (300, 100, 1100, 800)
+    const RectF safe(300.0, 100.0, 1100.0, 800.0);
+    ON_CALL(*m_view, safeViewRect()).WillByDefault(Return(safe));
+    ON_CALL(*m_view, viewportTopLeft()).WillByDefault(Return(PointF(300.0, 100.0)));
+
+    qreal dx = 0.0;
+    qreal dy = 0.0;
+    EXPECT_CALL(*m_view, moveCanvas(_, _))
+    .WillOnce(::testing::DoAll(SaveArg<0>(&dx), SaveArg<1>(&dy), Return(true)));
+
+    m_controller->initCanvasPos();
+    // Centered inside safe [300..1400] x [100..900] -> origin at (600, 200)
+    EXPECT_NEAR(dx, 600.0, 1e-6);
+    EXPECT_NEAR(dy, 200.0, 1e-6);
+
+    // Zoom in with no selection focuses at safe.center()
+    ON_CALL(*m_selection, isNone()).WillByDefault(Return(true));
+    PointF zoomFocus;
+    EXPECT_CALL(*m_view, setScaling(_, _, true))
+    .WillOnce(SaveArg<1>(&zoomFocus));
+    m_controller->zoomIn();
+    EXPECT_NEAR(zoomFocus.x(), safe.center().x(), 1e-6);
+    EXPECT_NEAR(zoomFocus.y(), safe.center().y(), 1e-6);
+
+    // Zoom in with selection occluded behind left/top panes clamps focus into safe rect
+    ON_CALL(*m_selection, isNone()).WillByDefault(Return(false));
+    ON_CALL(*m_selection, canvasBoundingRect()).WillByDefault(Return(RectF(0.0, 0.0, 20.0, 20.0)));
+    ON_CALL(*m_view, fromLogical(PointF(10.0, 10.0))).WillByDefault(Return(PointF(50.0, 20.0)));
+    EXPECT_CALL(*m_view, setScaling(_, _, true))
+    .WillOnce(SaveArg<1>(&zoomFocus));
+    m_controller->zoomIn();
+    EXPECT_NEAR(zoomFocus.x(), safe.left(), 1e-6);
+    EXPECT_NEAR(zoomFocus.y(), safe.top(), 1e-6);
+
+    // startOfScore anchors to safe viewportTopLeft + screen padding
+    EXPECT_CALL(*m_view, moveCanvas(_, _))
+    .WillOnce(::testing::DoAll(SaveArg<0>(&dx), SaveArg<1>(&dy), Return(true)));
+    m_controller->startOfScore();
+    EXPECT_NEAR(dx, 325.0, 1e-6);
+    EXPECT_NEAR(dy, 125.0, 1e-6);
+}
+
+TEST_F(NotationViewViewportInsetsTests, ZoomToTwoPages_RespectsSafeViewRect)
+{
+    constexpr double PAGE_WIDTH_INCHES = 8.0;
+    constexpr double PAGE_HEIGHT_INCHES = 11.0;
+    const qreal pageWidth = PAGE_WIDTH_INCHES * mu::engraving::DPI + 2 * mu::engraving::MScore::horizontalPageGapOdd;
+    const qreal pageHeight = PAGE_HEIGHT_INCHES * mu::engraving::DPI + 2 * mu::engraving::MScore::horizontalPageGapOdd;
+
+    ON_CALL(*m_style, styleValue(mu::engraving::Sid::pageWidth))
+    .WillByDefault(Return(mu::engraving::PropertyValue(PAGE_WIDTH_INCHES)));
+    ON_CALL(*m_style, styleValue(mu::engraving::Sid::pageHeight))
+    .WillByDefault(Return(mu::engraving::PropertyValue(PAGE_HEIGHT_INCHES)));
+
+    muse::ValCh<muse::Orientation> horizontalOrientation;
+    horizontalOrientation.val = muse::Orientation::Horizontal;
+    ON_CALL(*m_configuration, canvasOrientation()).WillByDefault(Return(horizontalOrientation));
+
+    ON_CALL(*m_view, width()).WillByDefault(Return(1600.0));
+    ON_CALL(*m_view, height()).WillByDefault(Return(900.0));
+
+    const RectF safe(300.0, 96.0, 1000.0, 756.0);
+    ON_CALL(*m_view, safeViewRect()).WillByDefault(Return(safe));
+
+    qreal actualScale = 0.0;
+    PointF actualFocus;
+    EXPECT_CALL(*m_view, setZoomType(ZoomType::TwoPages)).Times(1);
+    EXPECT_CALL(*m_view, setScaling(_, _, false))
+    .WillOnce(::testing::DoAll(SaveArg<0>(&actualScale), SaveArg<1>(&actualFocus)));
+
+    m_controller->zoomToTwoPages();
+    const qreal expectedScale = std::min(756.0 / pageHeight, 1000.0 / (pageWidth * 2.0 + 50.0));
+    EXPECT_NEAR(actualScale, expectedScale, 1e-6);
+    EXPECT_NEAR(actualFocus.x(), safe.center().x(), 1e-6);
+    EXPECT_NEAR(actualFocus.y(), safe.center().y(), 1e-6);
+}
+
+TEST_F(NotationViewViewportInsetsTests, ScreenSpaceCentering_InitWholePageAndInsetTransition)
+{
+    constexpr double PAGE_WIDTH_INCHES = 8.27;
+    constexpr double PAGE_HEIGHT_INCHES = 11.69;
+    const RectF pageRect(0.0, 0.0, PAGE_WIDTH_INCHES * mu::engraving::DPI, PAGE_HEIGHT_INCHES * mu::engraving::DPI);
+
+    auto viewState = std::make_shared<TestNotationViewState>();
+    auto painting = std::make_shared<RecordingNotationPainting>();
+    auto noteInput = std::make_shared<TestNotationNoteInput>();
+    auto uiConfig = std::make_shared<NiceMock<muse::ui::UiConfigurationMock> >();
+    auto uiCtxResolver = std::make_shared<TestUiContextResolver>();
+    auto dispatcher = std::make_shared<TestActionsDispatcher>();
+
+    const QPixmap emptyPixmap;
+    const muse::ui::ThemeInfo emptyTheme;
+
+    ON_CALL(*m_style, styleValue(mu::engraving::Sid::pageWidth))
+    .WillByDefault(Return(mu::engraving::PropertyValue(PAGE_WIDTH_INCHES)));
+    ON_CALL(*m_style, styleValue(mu::engraving::Sid::pageHeight))
+    .WillByDefault(Return(mu::engraving::PropertyValue(PAGE_HEIGHT_INCHES)));
+
+    ON_CALL(*m_notation, viewState()).WillByDefault(Return(viewState));
+    ON_CALL(*m_notation, painting()).WillByDefault(Return(painting));
+    ON_CALL(*m_notation, interaction()).WillByDefault(Return(m_interaction));
+    ON_CALL(*m_notation, viewMode()).WillByDefault(Return(ViewMode::PAGE));
+    ON_CALL(*m_interaction, noteInput()).WillByDefault(Return(noteInput));
+
+    ON_CALL(*m_configuration, defaultZoomType()).WillByDefault(Return(ZoomType::Percentage));
+    ON_CALL(*m_configuration, defaultZoom()).WillByDefault(Return(100));
+    ON_CALL(*m_configuration, scalingFromZoomPercentage(_)).WillByDefault([](int pct) {
+        return pct * 0.0015;
+    });
+    ON_CALL(*m_configuration, zoomPercentageFromScaling(_)).WillByDefault([](qreal scaling) {
+        return static_cast<int>(std::round(scaling / 0.0015));
+    });
+    ON_CALL(*m_configuration, backgroundUseColor()).WillByDefault(Return(true));
+    ON_CALL(*m_configuration, backgroundColor()).WillByDefault(Return(QColor(21, 22, 26)));
+    ON_CALL(*m_configuration, backgroundWallpaper()).WillByDefault(ReturnRef(emptyPixmap));
+    ON_CALL(*m_configuration, isLimitCanvasScrollArea()).WillByDefault(Return(false));
+    ON_CALL(*uiConfig, currentTheme()).WillByDefault(ReturnRef(emptyTheme));
+
+    ScopedPaintViewIoc iocGuard(m_configuration, uiConfig, uiCtxResolver, dispatcher, m_globalContext);
+
+    TestNotationPaintView paintView;
+    paintView.m_contentRect = pageRect;
+    paintView.setWidth(1600.0);
+    paintView.setHeight(1000.0);
+    paintView.setReadonly(true);
+    paintView.load();
+    paintView.setNotation(m_notation);
+
+    // 1. Direct initCanvasPos() at Percentage zoom with Atelier insets (302, 302, 108, 48)
+    paintView.setLeftViewportInset(302.0);
+    paintView.setRightViewportInset(302.0);
+    paintView.setTopViewportInset(108.0);
+    paintView.setBottomViewportInset(48.0);
+    ASSERT_EQ(paintView.safeViewRect(), RectF(302.0, 108.0, 996.0, 844.0));
+
+    paintView.resetAndInit(ZoomType::Percentage);
+    {
+        const RectF screenPage = paintView.fromLogical(pageRect);
+        const RectF safe = paintView.safeViewRect();
+        EXPECT_NEAR(screenPage.center().x(), safe.center().x(), 1.0);
+        EXPECT_NEAR(screenPage.center().y(), safe.center().y(), 1.0);
+        EXPECT_GE(screenPage.left(), safe.left());
+        EXPECT_LE(screenPage.right(), safe.right());
+        EXPECT_GE(screenPage.top(), safe.top());
+        EXPECT_LE(screenPage.bottom(), safe.bottom());
+    }
+
+    // 2. Direct doZoomToWholePage() + initCanvasPos() with Atelier insets (302, 302, 108, 48)
+    paintView.resetAndInit(ZoomType::WholePage);
+    {
+        const RectF screenPage = paintView.fromLogical(pageRect);
+        const RectF safe = paintView.safeViewRect();
+        EXPECT_NEAR(screenPage.center().x(), safe.center().x(), 1.0);
+        EXPECT_NEAR(screenPage.center().y(), safe.center().y(), 1.0);
+        EXPECT_GE(screenPage.left(), safe.left());
+        EXPECT_LE(screenPage.right(), safe.right());
+        EXPECT_GE(screenPage.top(), safe.top());
+        EXPECT_LE(screenPage.bottom(), safe.bottom());
+    }
+
+    // 3. Insets transition 0 -> (302, 302, 108, 48) in WholePage mode
+    paintView.setLeftViewportInset(0.0);
+    paintView.setRightViewportInset(0.0);
+    paintView.setTopViewportInset(0.0);
+    paintView.setBottomViewportInset(0.0);
+    paintView.resetAndInit(ZoomType::WholePage);
+    {
+        const RectF screenPage = paintView.fromLogical(pageRect);
+        EXPECT_NEAR(screenPage.center().x(), 800.0, 1.0);
+        EXPECT_NEAR(screenPage.center().y(), 500.0, 1.0);
+    }
+
+    paintView.setLeftViewportInset(302.0);
+    paintView.setRightViewportInset(302.0);
+    paintView.setTopViewportInset(108.0);
+    paintView.setBottomViewportInset(48.0);
+    {
+        const RectF screenPage = paintView.fromLogical(pageRect);
+        const RectF safe = paintView.safeViewRect();
+        EXPECT_NEAR(screenPage.center().x(), safe.center().x(), 1.0);
+        EXPECT_NEAR(screenPage.center().y(), safe.center().y(), 1.0);
+        EXPECT_GE(screenPage.left(), safe.left());
+        EXPECT_LE(screenPage.right(), safe.right());
+        EXPECT_GE(screenPage.top(), safe.top());
+        EXPECT_LE(screenPage.bottom(), safe.bottom());
+    }
+
+    // 4. Insets transition 0 -> (302, 302, 108, 48) and asymmetric right-pane close in Percentage mode
+    paintView.setLeftViewportInset(0.0);
+    paintView.setRightViewportInset(0.0);
+    paintView.setTopViewportInset(0.0);
+    paintView.setBottomViewportInset(0.0);
+    paintView.resetAndInit(ZoomType::Percentage);
+
+    paintView.setLeftViewportInset(302.0);
+    paintView.setRightViewportInset(302.0);
+    paintView.setTopViewportInset(108.0);
+    paintView.setBottomViewportInset(48.0);
+    {
+        const RectF screenPage = paintView.fromLogical(pageRect);
+        const RectF safe = paintView.safeViewRect();
+        EXPECT_NEAR(screenPage.center().x(), safe.center().x(), 1.0);
+        EXPECT_NEAR(screenPage.center().y(), safe.center().y(), 1.0);
+    }
+
+    paintView.setRightViewportInset(0.0);
+    {
+        const RectF screenPage = paintView.fromLogical(pageRect);
+        const RectF safe = paintView.safeViewRect();
+        EXPECT_NEAR(screenPage.center().x(), safe.center().x(), 1.0);
+        EXPECT_NEAR(screenPage.center().y(), safe.center().y(), 1.0);
+    }
+}
+
+TEST_F(NotationViewViewportInsetsTests, Paint_PreservesPainterBaseTransformWhenGuiScalingDiffers)
+{
+    constexpr double PAGE_WIDTH_INCHES = 8.27;
+    constexpr double PAGE_HEIGHT_INCHES = 11.69;
+    const RectF pageRect(0.0, 0.0, PAGE_WIDTH_INCHES * mu::engraving::DPI, PAGE_HEIGHT_INCHES * mu::engraving::DPI);
+
+    auto viewState = std::make_shared<TestNotationViewState>();
+    auto painting = std::make_shared<RecordingNotationPainting>();
+    auto noteInput = std::make_shared<TestNotationNoteInput>();
+    auto uiConfig = std::make_shared<NiceMock<muse::ui::UiConfigurationMock> >();
+    auto uiCtxResolver = std::make_shared<TestUiContextResolver>();
+    auto dispatcher = std::make_shared<TestActionsDispatcher>();
+
+    const QPixmap emptyPixmap;
+    const muse::ui::ThemeInfo emptyTheme;
+
+    ON_CALL(*m_style, styleValue(mu::engraving::Sid::pageWidth))
+    .WillByDefault(Return(mu::engraving::PropertyValue(PAGE_WIDTH_INCHES)));
+    ON_CALL(*m_style, styleValue(mu::engraving::Sid::pageHeight))
+    .WillByDefault(Return(mu::engraving::PropertyValue(PAGE_HEIGHT_INCHES)));
+
+    ON_CALL(*m_notation, viewState()).WillByDefault(Return(viewState));
+    ON_CALL(*m_notation, painting()).WillByDefault(Return(painting));
+    ON_CALL(*m_notation, interaction()).WillByDefault(Return(m_interaction));
+    ON_CALL(*m_notation, viewMode()).WillByDefault(Return(ViewMode::PAGE));
+    ON_CALL(*m_interaction, noteInput()).WillByDefault(Return(noteInput));
+
+    ON_CALL(*m_configuration, scalingFromZoomPercentage(_)).WillByDefault([](int pct) {
+        return pct * 0.0015;
+    });
+    ON_CALL(*m_configuration, zoomPercentageFromScaling(_)).WillByDefault([](qreal scaling) {
+        return static_cast<int>(std::round(scaling / 0.0015));
+    });
+    ON_CALL(*m_configuration, backgroundUseColor()).WillByDefault(Return(true));
+    ON_CALL(*m_configuration, backgroundColor()).WillByDefault(Return(QColor(21, 22, 26)));
+    ON_CALL(*m_configuration, backgroundWallpaper()).WillByDefault(ReturnRef(emptyPixmap));
+    ON_CALL(*m_configuration, isLimitCanvasScrollArea()).WillByDefault(Return(false));
+    ON_CALL(*uiConfig, currentTheme()).WillByDefault(ReturnRef(emptyTheme));
+
+    // Simulate offscreen/multi-monitor DPR mismatch where QScreen DPR (4.0) != paint node scale (2.0)
+    ON_CALL(*m_configuration, guiScaling()).WillByDefault(Return(4.0));
+
+    ScopedPaintViewIoc iocGuard(m_configuration, uiConfig, uiCtxResolver, dispatcher, m_globalContext);
+
+    TestNotationPaintView paintView;
+    paintView.m_contentRect = pageRect;
+    paintView.setWidth(1600.0);
+    paintView.setHeight(1000.0);
+    paintView.setReadonly(true);
+    paintView.load();
+    paintView.setNotation(m_notation);
+
+    paintView.setLeftViewportInset(302.0);
+    paintView.setRightViewportInset(302.0);
+    paintView.setTopViewportInset(108.0);
+    paintView.setBottomViewportInset(48.0);
+    paintView.resetAndInit(ZoomType::WholePage);
+
+    const RectF safe = paintView.safeViewRect();
+
+    // 2x QQuickPaintedItem backing texture: Qt pre-scales QPainter by (2.0, 2.0)
+    {
+        QImage backing(3200, 2000, QImage::Format_ARGB32_Premultiplied);
+        QPainter qp(&backing);
+        qp.scale(2.0, 2.0);
+
+        paintView.paint(&qp);
+        ASSERT_EQ(painting->paintViewCount, 1);
+
+        const RectF devicePage = painting->lastWorldTransform.map(pageRect);
+        const RectF renderedLogicalPage(devicePage.x() / 2.0, devicePage.y() / 2.0,
+                                        devicePage.width() / 2.0, devicePage.height() / 2.0);
+        EXPECT_NEAR(renderedLogicalPage.center().x(), safe.center().x(), 1.0);
+        EXPECT_NEAR(renderedLogicalPage.center().y(), safe.center().y(), 1.0);
+        EXPECT_GE(renderedLogicalPage.left(), safe.left() - 1.0);
+        EXPECT_LE(renderedLogicalPage.right(), safe.right() + 1.0);
+        EXPECT_GE(renderedLogicalPage.top(), safe.top() - 1.0);
+        EXPECT_LE(renderedLogicalPage.bottom(), safe.bottom() + 1.0);
+    }
+
+    // 1x secondary window backing texture when mainWindow screen DPR is 2.0
+    ON_CALL(*m_configuration, guiScaling()).WillByDefault(Return(2.0));
+    {
+        QImage backing(1600, 1000, QImage::Format_ARGB32_Premultiplied);
+        QPainter qp(&backing);
+
+        paintView.paint(&qp);
+        ASSERT_EQ(painting->paintViewCount, 2);
+
+        const RectF renderedLogicalPage = painting->lastWorldTransform.map(pageRect);
+        EXPECT_NEAR(renderedLogicalPage.center().x(), safe.center().x(), 1.0);
+        EXPECT_NEAR(renderedLogicalPage.center().y(), safe.center().y(), 1.0);
+    }
+}
+
+TEST_F(NotationViewViewportInsetsTests, MouseContextMenu_RequiresPrecedingPressOnView)
+{
+    auto viewState = std::make_shared<TestNotationViewState>();
+    auto painting = std::make_shared<RecordingNotationPainting>();
+    auto noteInput = std::make_shared<TestNotationNoteInput>();
+    auto uiConfig = std::make_shared<NiceMock<muse::ui::UiConfigurationMock> >();
+    auto uiCtxResolver = std::make_shared<TestUiContextResolver>();
+    auto dispatcher = std::make_shared<TestActionsDispatcher>();
+    auto playbackCtrl = std::make_shared<NiceMock<playback::PlaybackControllerMock> >();
+    auto selectionRange = std::make_shared<NiceMock<NotationSelectionRangeMock> >();
+
+    const QPixmap emptyPixmap;
+    const muse::ui::ThemeInfo emptyTheme;
+    const std::vector<EngravingItem*> emptyElements;
+    const INotationInteraction::HitElementContext emptyHitContext;
+
+    ON_CALL(*m_notation, viewState()).WillByDefault(Return(viewState));
+    ON_CALL(*m_notation, painting()).WillByDefault(Return(painting));
+    ON_CALL(*m_notation, interaction()).WillByDefault(Return(m_interaction));
+    ON_CALL(*m_notation, viewMode()).WillByDefault(Return(ViewMode::PAGE));
+    ON_CALL(*m_interaction, noteInput()).WillByDefault(Return(noteInput));
+    ON_CALL(*m_interaction, hitElementContext()).WillByDefault(ReturnRef(emptyHitContext));
+    ON_CALL(*m_selection, elements()).WillByDefault(ReturnRef(emptyElements));
+    ON_CALL(*m_selection, range()).WillByDefault(Return(selectionRange));
+    ON_CALL(*m_selection, isRange()).WillByDefault(Return(false));
+    ON_CALL(*m_selection, element()).WillByDefault(Return(nullptr));
+    ON_CALL(*playbackCtrl, isPlaying()).WillByDefault(Return(false));
+
+    ON_CALL(*m_configuration, backgroundUseColor()).WillByDefault(Return(true));
+    ON_CALL(*m_configuration, backgroundColor()).WillByDefault(Return(QColor(21, 22, 26)));
+    ON_CALL(*m_configuration, backgroundWallpaper()).WillByDefault(ReturnRef(emptyPixmap));
+    ON_CALL(*m_configuration, isLimitCanvasScrollArea()).WillByDefault(Return(false));
+    ON_CALL(*uiConfig, currentTheme()).WillByDefault(ReturnRef(emptyTheme));
+
+    ScopedPaintViewIoc iocGuard(m_configuration, uiConfig, uiCtxResolver, dispatcher, m_globalContext, playbackCtrl);
+
+    TestNotationPaintView paintView;
+    paintView.setWidth(1600.0);
+    paintView.setHeight(1000.0);
+    paintView.setReadonly(true);
+    paintView.load();
+    paintView.setNotation(m_notation);
+    paintView.setFocus(true);
+
+    int menuShownCount = 0;
+    QPointF lastMenuPos;
+    QObject::connect(&paintView, &AbstractNotationPaintView::showContextMenuRequested,
+                     [&menuShownCount, &lastMenuPos](int, const QPointF& pos) {
+        ++menuShownCount;
+        lastMenuPos = pos;
+    });
+
+    // 1. Stray QContextMenuEvent(Mouse) without a preceding right-click press on the view
+    // (simulates right-clicking a Z1 floating toolbar/strip above a full-bleed NotationView)
+    {
+        QContextMenuEvent strayMenu(QContextMenuEvent::Mouse, QPoint(400, 24), QPoint(400, 24));
+        strayMenu.accept();
+        EXPECT_FALSE(QCoreApplication::sendEvent(&paintView, &strayMenu));
+        EXPECT_FALSE(strayMenu.isAccepted());
+        EXPECT_EQ(menuShownCount, 0);
+    }
+
+    // 2. Real right-click press on the view followed by QContextMenuEvent(Mouse) nearby opens the menu once
+    {
+        QMouseEvent rightPress(QEvent::MouseButtonPress, QPointF(400.0, 300.0), QPointF(400.0, 300.0),
+                               Qt::RightButton, Qt::RightButton, Qt::NoModifier);
+        QCoreApplication::sendEvent(&paintView, &rightPress);
+        menuShownCount = 0;
+
+        QContextMenuEvent mouseMenu(QContextMenuEvent::Mouse, QPoint(402, 301), QPoint(402, 301));
+        EXPECT_TRUE(QCoreApplication::sendEvent(&paintView, &mouseMenu));
+        EXPECT_EQ(menuShownCount, 1);
+        EXPECT_NEAR(lastMenuPos.x(), 402.0, 1e-6);
+        EXPECT_NEAR(lastMenuPos.y(), 301.0, 1e-6);
+
+        // Consumed once: a subsequent stray mouse context menu event at the same position must not re-open
+        QContextMenuEvent duplicateMenu(QContextMenuEvent::Mouse, QPoint(402, 301), QPoint(402, 301));
+        duplicateMenu.accept();
+        EXPECT_FALSE(QCoreApplication::sendEvent(&paintView, &duplicateMenu));
+        EXPECT_FALSE(duplicateMenu.isAccepted());
+        EXPECT_EQ(menuShownCount, 1);
+    }
+
+    // 3. Right-click press far from the subsequent QContextMenuEvent(Mouse) position (> 12px drift) is ignored
+    {
+        QMouseEvent rightPress(QEvent::MouseButtonPress, QPointF(400.0, 300.0), QPointF(400.0, 300.0),
+                               Qt::RightButton, Qt::RightButton, Qt::NoModifier);
+        QCoreApplication::sendEvent(&paintView, &rightPress);
+        menuShownCount = 0;
+
+        QContextMenuEvent driftedMenu(QContextMenuEvent::Mouse, QPoint(400, 24), QPoint(400, 24));
+        driftedMenu.accept();
+        EXPECT_FALSE(QCoreApplication::sendEvent(&paintView, &driftedMenu));
+        EXPECT_FALSE(driftedMenu.isAccepted());
+        EXPECT_EQ(menuShownCount, 0);
+    }
+
+    // 4. Non-context left press clears any pending mouse context menu permission
+    {
+        QMouseEvent rightPress(QEvent::MouseButtonPress, QPointF(400.0, 300.0), QPointF(400.0, 300.0),
+                               Qt::RightButton, Qt::RightButton, Qt::NoModifier);
+        QCoreApplication::sendEvent(&paintView, &rightPress);
+
+        QMouseEvent leftPress(QEvent::MouseButtonPress, QPointF(400.0, 300.0), QPointF(400.0, 300.0),
+                              Qt::LeftButton, Qt::LeftButton, Qt::NoModifier);
+        QCoreApplication::sendEvent(&paintView, &leftPress);
+        menuShownCount = 0;
+
+        QContextMenuEvent blockedMenu(QContextMenuEvent::Mouse, QPoint(400, 300), QPoint(400, 300));
+        blockedMenu.accept();
+        EXPECT_FALSE(QCoreApplication::sendEvent(&paintView, &blockedMenu));
+        EXPECT_FALSE(blockedMenu.isAccepted());
+        EXPECT_EQ(menuShownCount, 0);
+    }
+
+    // 5. Focus-out clears any pending mouse context menu permission
+    {
+        QMouseEvent rightPress(QEvent::MouseButtonPress, QPointF(400.0, 300.0), QPointF(400.0, 300.0),
+                               Qt::RightButton, Qt::RightButton, Qt::NoModifier);
+        QCoreApplication::sendEvent(&paintView, &rightPress);
+
+        QFocusEvent focusOut(QEvent::FocusOut, Qt::OtherFocusReason);
+        QCoreApplication::sendEvent(&paintView, &focusOut);
+        paintView.setFocus(true);
+        menuShownCount = 0;
+
+        QContextMenuEvent blockedMenu(QContextMenuEvent::Mouse, QPoint(400, 300), QPoint(400, 300));
+        blockedMenu.accept();
+        EXPECT_FALSE(QCoreApplication::sendEvent(&paintView, &blockedMenu));
+        EXPECT_FALSE(blockedMenu.isAccepted());
+        EXPECT_EQ(menuShownCount, 0);
+    }
+
+#ifdef Q_OS_MACOS
+    // 6. macOS Ctrl+LeftClick on the view permits QContextMenuEvent(Mouse)
+    {
+        const Qt::KeyboardModifier macCtrlModifier
+            = QCoreApplication::testAttribute(Qt::AA_MacDontSwapCtrlAndMeta)
+              ? Qt::ControlModifier
+              : Qt::MetaModifier;
+        QMouseEvent ctrlClick(QEvent::MouseButtonPress, QPointF(420.0, 320.0), QPointF(420.0, 320.0),
+                              Qt::LeftButton, Qt::LeftButton, macCtrlModifier);
+        QCoreApplication::sendEvent(&paintView, &ctrlClick);
+        menuShownCount = 0;
+
+        QContextMenuEvent macMenu(QContextMenuEvent::Mouse, QPoint(420, 320), QPoint(420, 320));
+        EXPECT_TRUE(QCoreApplication::sendEvent(&paintView, &macMenu));
+        EXPECT_EQ(menuShownCount, 1);
+    }
+#endif
+
+    // 7. Keyboard QContextMenuEvent(Keyboard) remains unaffected (no mouse press required)
+    {
+        menuShownCount = 0;
+        QContextMenuEvent kbMenu(QContextMenuEvent::Keyboard, QPoint(), QPoint());
+        EXPECT_TRUE(QCoreApplication::sendEvent(&paintView, &kbMenu));
+        EXPECT_EQ(menuShownCount, 1);
+    }
+}
+
+TEST_F(NotationViewViewportInsetsTests, TileCache_SelectionClearInvalidatesTilesAfterRangeAndLargeSelection)
+{
+    auto viewState = std::make_shared<TestNotationViewState>();
+    auto painting = std::make_shared<RecordingNotationPainting>();
+    auto noteInput = std::make_shared<TestNotationNoteInput>();
+    auto uiConfig = std::make_shared<NiceMock<muse::ui::UiConfigurationMock> >();
+    auto uiCtxResolver = std::make_shared<TestUiContextResolver>();
+    auto dispatcher = std::make_shared<TestActionsDispatcher>();
+    auto playbackCtrl = std::make_shared<NiceMock<playback::PlaybackControllerMock> >();
+
+    const QPixmap emptyPixmap;
+    const muse::ui::ThemeInfo emptyTheme;
+
+    bool isNone = true;
+    bool isRange = false;
+    std::vector<EngravingItem*> selectedElements;
+
+    ON_CALL(*m_notation, viewState()).WillByDefault(Return(viewState));
+    ON_CALL(*m_notation, painting()).WillByDefault(Return(painting));
+    ON_CALL(*m_notation, interaction()).WillByDefault(Return(m_interaction));
+    ON_CALL(*m_notation, viewMode()).WillByDefault(Return(ViewMode::PAGE));
+    ON_CALL(*m_interaction, noteInput()).WillByDefault(Return(noteInput));
+    ON_CALL(*m_selection, isNone()).WillByDefault([&]() { return isNone; });
+    ON_CALL(*m_selection, isRange()).WillByDefault([&]() { return isRange; });
+    ON_CALL(*m_selection, elements()).WillByDefault(ReturnRef(selectedElements));
+    ON_CALL(*playbackCtrl, isPlaying()).WillByDefault(Return(false));
+    ON_CALL(*m_configuration, backgroundUseColor()).WillByDefault(Return(true));
+    ON_CALL(*m_configuration, backgroundColor()).WillByDefault(Return(QColor(21, 22, 26)));
+    ON_CALL(*m_configuration, backgroundWallpaper()).WillByDefault(ReturnRef(emptyPixmap));
+    ON_CALL(*m_configuration, isLimitCanvasScrollArea()).WillByDefault(Return(false));
+    ON_CALL(*uiConfig, currentTheme()).WillByDefault(ReturnRef(emptyTheme));
+
+    ScopedPaintViewIoc iocGuard(m_configuration, uiConfig, uiCtxResolver, dispatcher, m_globalContext, playbackCtrl);
+
+    TestNotationPaintView paintView;
+    paintView.setWidth(1440.0);
+    paintView.setHeight(900.0);
+    paintView.setTileCacheEnabled(true);
+    paintView.load();
+    paintView.setNotation(m_notation);
+
+    // 1. Select All (range selection) invalidates all tiles
+    paintView.tileCache().resetPendingInvalidations();
+    isNone = false;
+    isRange = true;
+    paintView.invalidateSelectionTiles();
+    EXPECT_TRUE(paintView.tileCache().isFullInvalidationPending());
+
+    // Simulate SceneGraph sync consuming the invalidation after painting selected blue/green highlights
+    paintView.tileCache().resetPendingInvalidations();
+    EXPECT_FALSE(paintView.tileCache().isFullInvalidationPending());
+
+    // 2. Click empty space to clear selection: MUST invalidate all cached tiles so stale highlights vanish
+    isNone = true;
+    isRange = false;
+    paintView.invalidateSelectionTiles();
+    EXPECT_TRUE(paintView.tileCache().isFullInvalidationPending());
+
+    // 3. Large element-list selection (>16 elements) -> clear selection must also invalidate all tiles
+    paintView.tileCache().resetPendingInvalidations();
+    selectedElements.assign(20, nullptr);
+    isNone = false;
+    isRange = false;
+    paintView.invalidateSelectionTiles();
+    EXPECT_TRUE(paintView.tileCache().isFullInvalidationPending());
+
+    paintView.tileCache().resetPendingInvalidations();
+    selectedElements.clear();
+    isNone = true;
+    paintView.invalidateSelectionTiles();
+    EXPECT_TRUE(paintView.tileCache().isFullInvalidationPending());
+
+    // 4. Subsequent clear when already empty should NOT trigger redundant full invalidations
+    paintView.tileCache().resetPendingInvalidations();
+    paintView.invalidateSelectionTiles();
+    EXPECT_FALSE(paintView.tileCache().isFullInvalidationPending());
+    EXPECT_EQ(paintView.tileCache().pendingDirtyRectCount(), 0u);
+}
+
+TEST_F(NotationViewViewportInsetsTests, TileCache_InteractiveZoomActivatesOnScaleChangeAndSettles)
+{
+    auto viewState = std::make_shared<TestNotationViewState>();
+    auto painting = std::make_shared<RecordingNotationPainting>();
+    auto noteInput = std::make_shared<TestNotationNoteInput>();
+    auto uiConfig = std::make_shared<NiceMock<muse::ui::UiConfigurationMock> >();
+    auto uiCtxResolver = std::make_shared<TestUiContextResolver>();
+    auto dispatcher = std::make_shared<TestActionsDispatcher>();
+    auto playbackCtrl = std::make_shared<NiceMock<playback::PlaybackControllerMock> >();
+
+    const QPixmap emptyPixmap;
+    const muse::ui::ThemeInfo emptyTheme;
+
+    ON_CALL(*m_notation, viewState()).WillByDefault(Return(viewState));
+    ON_CALL(*m_notation, painting()).WillByDefault(Return(painting));
+    ON_CALL(*m_notation, interaction()).WillByDefault(Return(m_interaction));
+    ON_CALL(*m_notation, viewMode()).WillByDefault(Return(ViewMode::PAGE));
+    ON_CALL(*m_interaction, noteInput()).WillByDefault(Return(noteInput));
+    ON_CALL(*playbackCtrl, isPlaying()).WillByDefault(Return(false));
+    ON_CALL(*m_configuration, backgroundUseColor()).WillByDefault(Return(true));
+    ON_CALL(*m_configuration, backgroundColor()).WillByDefault(Return(QColor(21, 22, 26)));
+    ON_CALL(*m_configuration, backgroundWallpaper()).WillByDefault(ReturnRef(emptyPixmap));
+    ON_CALL(*m_configuration, isLimitCanvasScrollArea()).WillByDefault(Return(false));
+    ON_CALL(*uiConfig, currentTheme()).WillByDefault(ReturnRef(emptyTheme));
+
+    ScopedPaintViewIoc iocGuard(m_configuration, uiConfig, uiCtxResolver, dispatcher, m_globalContext, playbackCtrl);
+
+    TestNotationPaintView paintView;
+    paintView.setWidth(1440.0);
+    paintView.setHeight(900.0);
+    paintView.setTileCacheEnabled(true);
+    paintView.load();
+    paintView.setNotation(m_notation);
+
+    // Pure pan does not trigger interactive zoom
+    muse::draw::Transform panMat;
+    panMat.translate(-120.0, 0.0);
+    paintView.setMatrix(panMat);
+    EXPECT_FALSE(paintView.isInteractiveZoomActive());
+
+    // Scale change activates interactive GPU-zoom mode
+    muse::draw::Transform zoomMat = panMat;
+    zoomMat.scale(1.25, 1.25);
+    paintView.setMatrix(zoomMat);
+    EXPECT_TRUE(paintView.isInteractiveZoomActive());
+
+    // After settle interval (~90 ms), interactive zoom clears for crisp 1:1 re-rasterization
+    QElapsedTimer waitTimer;
+    waitTimer.start();
+    while (paintView.isInteractiveZoomActive() && waitTimer.elapsed() < 500) {
+        QCoreApplication::processEvents(QEventLoop::AllEvents, 20);
+    }
+    EXPECT_FALSE(paintView.isInteractiveZoomActive());
 }

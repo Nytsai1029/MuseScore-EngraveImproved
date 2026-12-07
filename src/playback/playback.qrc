@@ -6,6 +6,15 @@
         <file>qml/MuseScore/Playback/internal/PlaybackSpeedSlider.qml</file>
         <file>qml/MuseScore/Playback/internal/PlaybackSpeedPopup.qml</file>
         <file>qml/MuseScore/Playback/MixerPanel.qml</file>
+        <file>qml/MuseScore/Playback/internal/AtelierAuxSendBar.qml</file>
+        <file>qml/MuseScore/Playback/internal/AtelierChannelStrip.qml</file>
+        <file>qml/MuseScore/Playback/internal/AtelierDbReadout.qml</file>
+        <file>qml/MuseScore/Playback/internal/AtelierMixerConsole.qml</file>
+        <file>qml/MuseScore/Playback/internal/AtelierMixerHeader.qml</file>
+        <file>qml/MuseScore/Playback/internal/AtelierPanDial.qml</file>
+        <file>qml/MuseScore/Playback/internal/AtelierRackSlot.qml</file>
+        <file>qml/MuseScore/Playback/internal/AtelierStereoMeter.qml</file>
+        <file>qml/MuseScore/Playback/internal/AtelierStudioFader.qml</file>
         <file>qml/MuseScore/Playback/internal/MixerPanelToolbar.qml</file>
         <file>qml/MuseScore/Playback/internal/MixerPanelSection.qml</file>
         <file>qml/MuseScore/Playback/internal/MixerBalanceSection.qml</file>

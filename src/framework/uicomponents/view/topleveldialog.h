@@ -24,19 +24,28 @@
 
 #include <QDialog>
 
+#include "async/asyncable.h"
 #include "modularity/ioc.h"
 #include "ui/imainwindow.h"
+#include "ui/iuiconfiguration.h"
 
 namespace muse::uicomponents {
 class TopLevelDialog : public QDialog, public muse::Injectable
 {
 public:
     muse::Inject<ui::IMainWindow> mainWindow = { this };
+    muse::Inject<ui::IUiConfiguration> uiConfiguration = { this };
 
 public:
     explicit TopLevelDialog(QWidget* parent = nullptr);
 
 protected:
     bool event(QEvent* e) override;
+
+private:
+    bool isAtelierSkin() const;
+    void applyAtelierChrome();
+
+    muse::async::Asyncable m_chromeAsyncable;
 };
 }

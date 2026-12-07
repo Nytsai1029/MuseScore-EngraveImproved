@@ -30,12 +30,13 @@ FlatButton {
 
     property bool checked: false
 
-    //! NOTE: "accent": filled with the accent color (tools which are on),
-    //! "soft": tinted (the chosen item of a list), "raised": a key on a track
+    //! NOTE: "accent": solid accent fill, "accentGlass": glossy vertical accent gradient,
+    //! "soft": vibrancy accent tint, "raised": floating thumb key
     property string checkedStyle: "accent"
 
+    property bool pill: false
     property color contentColor: AtStyle.text2
-    property real radius: 7
+    property real radius: AtStyle.controlRadius
 
     //! NOTE: a small arrow which tells that the button opens a menu
     property bool hasMenuArrow: false
@@ -44,14 +45,15 @@ FlatButton {
     property string shape: ""
     property color shapeColor: effectiveContentColor
 
+    readonly property real effectiveRadius: root.pill ? height / 2 : root.radius
+    readonly property int textSidePadding: Boolean(root.text) ? (root.pill ? 11 : 8) : 6
+    property real contentLoaderWidth: 0
+
     width: implicitWidth
-    height: 28
+    height: AtStyle.toolbarButtonSize
 
     implicitWidth: Boolean(root.text) || root.hasMenuArrow ? contentLoaderWidth + 2 * textSidePadding
-                                                           : 30
-
-    readonly property int textSidePadding: Boolean(root.text) ? 8 : 6
-    property real contentLoaderWidth: 0
+                                                           : AtStyle.toolbarButtonSize
 
     transparent: true
     isClickOnKeyNavTriggered: true
@@ -62,38 +64,144 @@ FlatButton {
         }
 
         switch (root.checkedStyle) {
-        case "accent": return "#FFFFFF"
-        case "soft": return AtStyle.ink
+        case "accent":
+        case "accentGlass":
+            return "#FFFFFF"
+        case "soft":
+            return AtStyle.ink
         }
 
         return AtStyle.text
     }
 
     backgroundItem: Rectangle {
-        radius: root.radius
+        id: bg
+
+        readonly property bool isAccentGlass: root.checked && root.checkedStyle === "accentGlass"
+        readonly property bool isRaised: root.checked && root.checkedStyle === "raised"
+
+        radius: root.effectiveRadius
+
+        scale: root.mouseArea.pressed && root.enabled && !AtStyle.reduceMotion ? 0.965 : 1.0
+
+        Behavior on scale {
+            enabled: !AtStyle.reduceMotion
+            NumberAnimation {
+                duration: AtStyle.motionFast
+                easing.type: Easing.OutCubic
+            }
+        }
 
         color: {
             if (root.checked) {
                 switch (root.checkedStyle) {
-                case "accent": return AtStyle.accent
-                case "soft": return AtStyle.soft
+                case "accent":
+                case "accentGlass":
+                    return AtStyle.accent
+                case "soft":
+                    return AtStyle.soft
                 }
 
-                return AtStyle.raised
+                return AtStyle.segmentedThumb
             }
 
             if (root.mouseArea.pressed) {
-                return AtStyle.pressed
+                return AtStyle.controlPressed
             }
 
-            return root.mouseArea.containsMouse ? AtStyle.hover : "transparent"
+            return root.mouseArea.containsMouse ? AtStyle.controlHover : "transparent"
         }
 
-        border.width: root.checked && root.checkedStyle === "raised" ? 1 : 0
-        border.color: AtStyle.stroke
+        Behavior on color {
+            enabled: !AtStyle.reduceMotion
+            ColorAnimation {
+                duration: AtStyle.motionFast
+                easing.type: Easing.OutCubic
+            }
+        }
+
+        border.width: {
+            if (bg.isRaised || bg.isAccentGlass) {
+                return 1
+            }
+
+            if (AtStyle.highContrastEffective && (root.checked || root.mouseArea.containsMouse)) {
+                return 1
+            }
+
+            return 0
+        }
+
+        border.color: {
+            if (bg.isAccentGlass) {
+                return AtStyle.highContrastEffective ? AtStyle.accent : Qt.rgba(1, 1, 1, AtStyle.dark ? 0.22 : 0.28)
+            }
+
+            if (bg.isRaised) {
+                return AtStyle.segmentedThumbBorder
+            }
+
+            return AtStyle.text
+        }
+
+        Rectangle {
+            anchors.fill: parent
+            radius: parent.radius
+
+            opacity: bg.isAccentGlass ? 1.0 : 0.0
+            visible: opacity > 0.001
+
+            Behavior on opacity {
+                enabled: !AtStyle.reduceMotion
+                NumberAnimation {
+                    duration: AtStyle.motionFast
+                    easing.type: Easing.OutCubic
+                }
+            }
+
+            gradient: Gradient {
+                GradientStop { position: 0.0; color: AtStyle.accentGlassTop }
+                GradientStop { position: 1.0; color: AtStyle.accentGlassBottom }
+            }
+        }
+
+        Rectangle {
+            anchors.top: parent.top
+            anchors.topMargin: 1
+            anchors.left: parent.left
+            anchors.right: parent.right
+            anchors.leftMargin: Math.max(4, parent.radius * 0.45)
+            anchors.rightMargin: Math.max(4, parent.radius * 0.45)
+
+            height: 1
+            visible: !AtStyle.highContrastEffective
+            color: AtStyle.specularTop
+
+            opacity: {
+                if (bg.isAccentGlass) {
+                    return root.mouseArea.containsMouse ? 0.72 : 0.48
+                }
+
+                if (bg.isRaised || (root.mouseArea.containsMouse && root.enabled && !root.mouseArea.pressed)) {
+                    return AtStyle.dark ? 0.50 : 0.72
+                }
+
+                return 0.0
+            }
+
+            Behavior on opacity {
+                enabled: !AtStyle.reduceMotion
+                NumberAnimation {
+                    duration: AtStyle.motionFast
+                    easing.type: Easing.OutCubic
+                }
+            }
+        }
 
         NavigationFocusBorder {
             navigationCtrl: root.navigation
+            border.color: AtStyle.focusRing
+            border.width: AtStyle.highContrastEffective ? 2.5 : 2
         }
     }
 
@@ -101,6 +209,16 @@ FlatButton {
         id: contentRow
 
         spacing: 5
+
+        scale: root.mouseArea.pressed && root.enabled && !AtStyle.reduceMotion ? 0.965 : 1.0
+
+        Behavior on scale {
+            enabled: !AtStyle.reduceMotion
+            NumberAnimation {
+                duration: AtStyle.motionFast
+                easing.type: Easing.OutCubic
+            }
+        }
 
         onImplicitWidthChanged: root.contentLoaderWidth = implicitWidth
         Component.onCompleted: root.contentLoaderWidth = implicitWidth
@@ -110,6 +228,11 @@ FlatButton {
             name: root.shape
             color: root.shapeColor
             visible: !isEmpty
+
+            Behavior on color {
+                enabled: !AtStyle.reduceMotion
+                ColorAnimation { duration: AtStyle.motionFast }
+            }
         }
 
         StyledIconLabel {
@@ -118,6 +241,11 @@ FlatButton {
             font: root.iconFont
             color: root.effectiveContentColor
             visible: !isEmpty && !Boolean(root.shape)
+
+            Behavior on color {
+                enabled: !AtStyle.reduceMotion
+                ColorAnimation { duration: AtStyle.motionFast }
+            }
         }
 
         StyledTextLabel {
@@ -126,6 +254,11 @@ FlatButton {
             font: root.textFont
             color: root.effectiveContentColor
             visible: !isEmpty
+
+            Behavior on color {
+                enabled: !AtStyle.reduceMotion
+                ColorAnimation { duration: AtStyle.motionFast }
+            }
         }
 
         AtIcon {
@@ -135,6 +268,11 @@ FlatButton {
             name: "chevron-down"
             color: root.effectiveContentColor
             visible: root.hasMenuArrow
+
+            Behavior on color {
+                enabled: !AtStyle.reduceMotion
+                ColorAnimation { duration: AtStyle.motionFast }
+            }
         }
     }
 }

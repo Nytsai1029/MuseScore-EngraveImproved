@@ -24,12 +24,14 @@ import QtQuick 2.15
 
 import Muse.Ui 1.0
 import MuseScore.NotationScene 1.0
+import MuseScore.Atelier 1.0
 
 Item {
     id: root
 
     property alias navigationSection: navPanel.section
     property alias contentNavigationPanelOrderStart: navPanel.order
+    readonly property bool atelierStyle: ui.theme.skin === "atelier"
 
     NavigationPanel {
         id: navPanel
@@ -38,7 +40,22 @@ Item {
         enabled: root.enabled && root.visible
     }
 
-    TimelineView {
+    Rectangle {
         anchors.fill: parent
+        anchors.leftMargin: root.atelierStyle ? 8 : 0
+        anchors.rightMargin: root.atelierStyle ? 8 : 0
+        anchors.topMargin: root.atelierStyle ? 4 : 0
+        anchors.bottomMargin: root.atelierStyle ? 8 : 0
+
+        radius: root.atelierStyle ? AtStyle.controlRadius : 0
+        color: "transparent"
+        border.width: root.atelierStyle ? 1 : 0
+        border.color: root.atelierStyle ? AtStyle.dividerHairline : "transparent"
+        clip: root.atelierStyle
+
+        TimelineView {
+            anchors.fill: parent
+            anchors.margins: root.atelierStyle ? 1 : 0
+        }
     }
 }

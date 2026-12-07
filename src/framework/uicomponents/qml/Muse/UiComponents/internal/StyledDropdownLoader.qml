@@ -34,7 +34,7 @@ Loader {
     property int itemWidth: 0
     property int itemHeight: 0
 
-    property color itemColor: ui.theme.buttonColor
+    property color itemColor: ui.theme.skin === "atelier" ? "transparent" : ui.theme.buttonColor
     property color backgroundColor: ui.theme.popupBackgroundColor
 
     property alias dropdown: loader.item
@@ -71,7 +71,13 @@ Loader {
         valueRole: loader.valueRole
 
         itemColor: loader.itemColor
-        background.color: loader.backgroundColor
+
+        Binding {
+            target: item.background
+            property: "color"
+            value: loader.backgroundColor
+            when: ui.theme.skin !== "atelier"
+        }
 
         accessibleWindow: loader.Window.window
 

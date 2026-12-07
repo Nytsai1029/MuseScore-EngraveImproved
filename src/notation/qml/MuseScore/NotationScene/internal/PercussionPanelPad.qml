@@ -24,6 +24,7 @@ import QtQuick 2.15
 import Muse.Ui 1.0
 import Muse.UiComponents 1.0
 import MuseScore.NotationScene 1.0
+import MuseScore.Atelier 1.0
 
 DropArea {
     id: root
@@ -63,8 +64,13 @@ DropArea {
 
     QtObject {
         id: prv
-        readonly property color enabledBackgroundColor: Utils.colorWithAlpha(ui.theme.buttonColor, ui.theme.buttonOpacityNormal)
-        readonly property color disabledBackgroundColor: Utils.colorWithAlpha(ui.theme.buttonColor, ui.theme.itemOpacityDisabled)
+        readonly property bool atelierStyle: ui.theme.skin === "atelier"
+        readonly property color enabledBackgroundColor: atelierStyle
+                                                      ? AtStyle.cell
+                                                      : Utils.colorWithAlpha(ui.theme.buttonColor, ui.theme.buttonOpacityNormal)
+        readonly property color disabledBackgroundColor: atelierStyle
+                                                       ? (AtStyle.dark ? Qt.rgba(1, 1, 1, 0.025) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.02))
+                                                       : Utils.colorWithAlpha(ui.theme.buttonColor, ui.theme.itemOpacityDisabled)
         readonly property real footerHeight: 24
 
         readonly property string accessibleDetailsString: {
@@ -152,11 +158,11 @@ DropArea {
         width: root.width
         height: root.height
 
-        radius: root.width / 6
+        radius: prv.atelierStyle ? 12 : root.width / 6
 
-        color: ui.theme.backgroundPrimaryColor
+        color: prv.atelierStyle ? "transparent" : ui.theme.backgroundPrimaryColor
 
-        border.color: root.showEditOutline ? ui.theme.accentColor : "transparent"
+        border.color: root.showEditOutline ? (prv.atelierStyle ? AtStyle.accent : ui.theme.accentColor) : "transparent"
         border.width: 2
 
         DragHandler {
@@ -228,6 +234,8 @@ DropArea {
                     id: emptySlotBackground
                     color: root.panelEnabled ? prv.enabledBackgroundColor : prv.disabledBackgroundColor
                     radius: padLoader.cornerRadius
+                    border.width: prv.atelierStyle ? 1 : 0
+                    border.color: prv.atelierStyle ? AtStyle.dividerHairline : "transparent"
                 }
             }
         }
@@ -316,7 +324,11 @@ DropArea {
             anchors.margins: padLoader.anchors.margins
             radius: swappableArea.radius - originBackgroundFill.anchors.margins
 
-            color: root.containsDrag ? ui.theme.buttonColor : prv.enabledBackgroundColor
+            color: root.containsDrag
+                   ? (prv.atelierStyle ? AtStyle.controlHover : ui.theme.buttonColor)
+                   : prv.enabledBackgroundColor
+            border.width: prv.atelierStyle ? 1 : 0
+            border.color: prv.atelierStyle ? AtStyle.dividerHairline : "transparent"
         }
     }
 }

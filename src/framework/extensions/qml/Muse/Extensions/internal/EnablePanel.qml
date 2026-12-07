@@ -123,6 +123,7 @@ InfoPanel {
                 }
 
                 text: !root.isEnabled ? qsTrc("extensions", "Enable") : qsTrc("extensions", "Disable")
+                accentButton: ui.theme.skin === "atelier" && !root.isEnabled
 
                 Component.onCompleted: {
                     root.mainButton = mainButton

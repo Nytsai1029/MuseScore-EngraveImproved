@@ -124,6 +124,9 @@
         <file>qml/MuseScore/NotationScene/internal/EditStyle/TiesSection.qml</file>
         <file>qml/MuseScore/NotationScene/internal/EditStyle/LaissezVibrSection.qml</file>
         <file>qml/MuseScore/NotationScene/EngravingOptionsDialog.qml</file>
+        <file>qml/MuseScore/NotationScene/AtelierPageSettingsDialog.qml</file>
+        <file>qml/MuseScore/NotationScene/internal/PageSettings/PageBlueprintCanvas.qml</file>
+        <file>qml/MuseScore/NotationScene/internal/PageSettings/StaffScaleGauge.qml</file>
         <file>qml/MuseScore/NotationScene/internal/EngravingOptions/EoAllValuesView.qml</file>
         <file>qml/MuseScore/NotationScene/internal/EngravingOptions/EoChoice.qml</file>
         <file>qml/MuseScore/NotationScene/internal/EngravingOptions/EoColor.qml</file>

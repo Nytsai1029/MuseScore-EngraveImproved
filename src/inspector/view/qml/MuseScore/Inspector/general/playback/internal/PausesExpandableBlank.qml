@@ -40,9 +40,7 @@ ExpandableBlank {
 
     contentItemComponent: SpinBoxPropertyView {
         id: pauseTimeSection
-        anchors.left: parent.left
-        anchors.right: parent.horizontalCenter
-        anchors.rightMargin: 2
+        width: parent.width < 216 ? parent.width : Math.floor((parent.width - 8) / 2)
 
         navigationName: "Pause time"
         navigationPanel: root.navigation.panel

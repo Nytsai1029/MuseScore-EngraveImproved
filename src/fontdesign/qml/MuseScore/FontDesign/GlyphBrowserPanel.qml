@@ -25,11 +25,14 @@ import QtQuick.Layouts 1.15
 import Muse.Ui 1.0
 import Muse.UiComponents 1.0
 import MuseScore.FontDesign 1.0
+import MuseScore.Atelier 1.0
 
 Rectangle {
     id: root
 
-    color: ui.theme.backgroundPrimaryColor
+    readonly property bool atelierStyle: ui.theme.skin === "atelier"
+
+    color: root.atelierStyle ? "transparent" : ui.theme.backgroundPrimaryColor
 
     GlyphBrowserModel {
         id: browserModel
@@ -61,6 +64,11 @@ Rectangle {
 
             hint: qsTrc("fontdesign", "Name or U+XXXX")
 
+            background.color: root.atelierStyle ? AtStyle.field : ui.theme.textFieldColor
+            background.border.color: root.atelierStyle ? AtStyle.dividerHairline
+                                                       : (ui.theme.controlBorderColor.valid ? ui.theme.controlBorderColor : ui.theme.strokeColor)
+            background.radius: root.atelierStyle ? AtStyle.controlRadius : ui.theme.controlRadius
+
             onSearchTextChanged: {
                 browserModel.searchText = searchText
             }
@@ -89,17 +97,35 @@ Rectangle {
 
                     readonly property bool isCurrent: model.codepoint === browserModel.currentCodepoint
 
-                    radius: 4
-                    color: cellMouseArea.containsMouse ? ui.theme.buttonColor : "transparent"
-                    border.width: cell.isCurrent ? 2 : 0
-                    border.color: ui.theme.accentColor
+                    radius: root.atelierStyle ? AtStyle.controlRadius : 4
+                    color: {
+                        if (root.atelierStyle) {
+                            if (cell.isCurrent) {
+                                return AtStyle.soft
+                            }
+                            if (cellMouseArea.pressed) {
+                                return AtStyle.controlPressed
+                            }
+                            return cellMouseArea.containsMouse ? AtStyle.controlHover : AtStyle.cell
+                        }
+                        return cellMouseArea.containsMouse ? ui.theme.buttonColor : "transparent"
+                    }
+                    border.width: cell.isCurrent ? 2 : (root.atelierStyle ? 1 : 0)
+                    border.color: cell.isCurrent
+                                  ? (root.atelierStyle ? AtStyle.accent : ui.theme.accentColor)
+                                  : (root.atelierStyle ? AtStyle.dividerHairline : "transparent")
+
+                    Behavior on color {
+                        enabled: root.atelierStyle && !AtStyle.reduceMotion
+                        ColorAnimation { duration: AtStyle.motionFast }
+                    }
 
                     GlyphCellView {
                         anchors.fill: parent
                         anchors.margins: 2
 
                         codepoint: model.codepoint
-                        color: ui.theme.fontPrimaryColor
+                        color: root.atelierStyle ? AtStyle.text : ui.theme.fontPrimaryColor
                     }
 
                     StyledTextLabel {
@@ -108,8 +134,11 @@ Rectangle {
                         visible: !model.hasOutline
 
                         text: model.hex
-                        font.pixelSize: 9
-                        opacity: 0.4
+                        font: root.atelierStyle
+                              ? AtStyle.tabularFont(9, Font.Medium)
+                              : Qt.font({ family: ui.theme.bodyFont.family, pixelSize: 9 })
+                        color: root.atelierStyle ? AtStyle.text3 : ui.theme.fontPrimaryColor
+                        opacity: root.atelierStyle ? 1.0 : 0.4
                     }
 
                     MouseArea {
@@ -126,11 +155,15 @@ Rectangle {
             }
         }
 
-        SeparatorLine {}
+        SeparatorLine {
+            color: root.atelierStyle ? AtStyle.dividerHairline : ui.theme.strokeColor
+        }
 
         StyledTextLabel {
             Layout.fillWidth: true
 
+            font: root.atelierStyle ? AtStyle.tabularFont(11, Font.Medium) : ui.theme.bodyFont
+            color: root.atelierStyle ? AtStyle.text2 : ui.theme.fontPrimaryColor
             text: browserModel.currentGlyphInfo
             horizontalAlignment: Text.AlignLeft
         }

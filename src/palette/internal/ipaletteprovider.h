@@ -45,6 +45,7 @@ public:
     virtual void setDefaultPaletteTree(PaletteTreePtr tree) = 0;
 
     virtual muse::async::Channel<mu::engraving::ElementPtr> addCustomItemRequested() const = 0;
+    virtual muse::async::Notification paletteFontChanged() const = 0;
 };
 }
 

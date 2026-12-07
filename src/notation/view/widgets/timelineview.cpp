@@ -24,7 +24,12 @@
 
 #include "timeline.h"
 
+#include <cmath>
+#include <functional>
+
 #include <QApplication>
+#include <QChildEvent>
+#include <QEvent>
 #include <QQuickWindow>
 #include <QSplitter>
 #include <QTimer>
@@ -56,6 +61,11 @@ public:
         m_msTimeline->setNotation(notation);
     }
 
+    void setOnEventCallback(std::function<void()> cb)
+    {
+        m_onEvent = std::move(cb);
+    }
+
 private:
     QWidget* qWidget() override
     {
@@ -64,11 +74,18 @@ private:
 
     bool handleEvent(QEvent* e) override
     {
+        bool handled = false;
         if (QMouseEvent* me = dynamic_cast<QMouseEvent*>(e)) {
-            return handleMouseEvent(me);
+            handled = handleMouseEvent(me);
+        } else {
+            handled = m_msTimeline->handleEvent(e);
         }
 
-        return m_msTimeline->handleEvent(e);
+        if (m_onEvent) {
+            m_onEvent();
+        }
+
+        return handled;
     }
 
     bool handleMouseEvent(QMouseEvent* event)
@@ -97,6 +114,7 @@ private:
 
     Timeline* m_msTimeline = nullptr;
     QWidget* m_mouseDownWidget = nullptr;
+    std::function<void()> m_onEvent;
 };
 }
 
@@ -106,35 +124,109 @@ TimelineView::TimelineView(QQuickItem* parent)
     : WidgetView(parent), muse::Injectable(muse::iocCtxForQmlObject(this))
 {
     m_drawTimer.setSingleShot(true);
-    m_drawTimer.setInterval(32); // 30 fps
+    m_drawTimer.setInterval(16); // coalesce bursts up to ~60 fps; zero idle timer
 
     connect(&m_drawTimer, &QTimer::timeout, this, &TimelineView::doDraw);
+    connect(this, &QQuickItem::visibleChanged, this, [this]() {
+        if (isVisible() && m_dirty) {
+            scheduleDraw();
+        }
+    });
+    connect(this, &QQuickItem::windowChanged, this, [this](QQuickWindow*) {
+        scheduleDraw();
+    });
+}
 
-    doDraw();
+void TimelineView::scheduleDraw()
+{
+    m_dirty = true;
+    if (!isVisible()) {
+        return;
+    }
+
+    if (!m_drawTimer.isActive()) {
+        m_drawTimer.start();
+    }
+}
+
+void TimelineView::geometryChange(const QRectF& newGeometry, const QRectF& oldGeometry)
+{
+    WidgetView::geometryChange(newGeometry, oldGeometry);
+    if (newGeometry.size() != oldGeometry.size()) {
+        scheduleDraw();
+    }
+}
+
+void TimelineView::installWidgetEventFilters(QWidget* rootWidget)
+{
+    if (!rootWidget) {
+        return;
+    }
+
+    rootWidget->installEventFilter(this);
+    const QList<QWidget*> children = rootWidget->findChildren<QWidget*>();
+    for (QWidget* child : children) {
+        child->installEventFilter(this);
+    }
+}
+
+bool TimelineView::eventFilter(QObject* watched, QEvent* event)
+{
+    switch (event->type()) {
+    case QEvent::UpdateRequest:
+    case QEvent::Paint:
+    case QEvent::Resize:
+    case QEvent::Show:
+    case QEvent::PaletteChange:
+    case QEvent::StyleChange:
+        scheduleDraw();
+        break;
+    case QEvent::ChildAdded:
+        if (auto* ce = static_cast<QChildEvent*>(event); ce->child() && ce->child()->isWidgetType()) {
+            installWidgetEventFilters(static_cast<QWidget*>(ce->child()));
+            scheduleDraw();
+        }
+        break;
+    default:
+        break;
+    }
+
+    return WidgetView::eventFilter(watched, event);
 }
 
 void TimelineView::doDraw()
 {
-    if (isVisible()) {
-        m_dpr =  window() ? window()->devicePixelRatio() : 1.0;
-
-        m_image = QImage(width() * m_dpr, height() * m_dpr, QImage::Format_ARGB32_Premultiplied);
-        m_image.setDevicePixelRatio(m_dpr);
-        m_image.fill(Qt::transparent);
-
-        if (qWidget()) {
-            qWidget()->render(&m_image, QPoint(), QRegion(), QWidget::DrawWindowBackground | QWidget::DrawChildren);
-        }
-
-        update();
+    if (!isVisible()) {
+        return;
     }
 
-    m_drawTimer.start();
+    m_dirty = false;
+    m_dpr = window() ? window()->effectiveDevicePixelRatio() : 1.0;
+
+    const int physW = std::max(0, static_cast<int>(std::lround(width() * m_dpr)));
+    const int physH = std::max(0, static_cast<int>(std::lround(height() * m_dpr)));
+    if (physW <= 0 || physH <= 0) {
+        return;
+    }
+
+    if (m_image.width() != physW || m_image.height() != physH || !qFuzzyCompare(m_image.devicePixelRatio(), m_dpr)) {
+        m_image = QImage(physW, physH, QImage::Format_ARGB32_Premultiplied);
+        m_image.setDevicePixelRatio(m_dpr);
+    }
+    m_image.fill(Qt::transparent);
+
+    if (qWidget()) {
+        qWidget()->render(&m_image, QPoint(), QRegion(), QWidget::DrawWindowBackground | QWidget::DrawChildren);
+    }
+
+    update();
 }
 
 void TimelineView::paint(QPainter* painter)
 {
-    painter->drawImage(0, 0, m_image);
+    if (!m_image.isNull()) {
+        painter->drawImage(0, 0, m_image);
+    }
 }
 
 void TimelineView::componentComplete()
@@ -142,13 +234,15 @@ void TimelineView::componentComplete()
     WidgetView::componentComplete();
 
     auto timeline = std::make_shared<TimelineAdapter>();
+    timeline->setOnEventCallback([this]() {
+        scheduleDraw();
+    });
 
     auto updateView = [this, timeline]() {
-        update();
-
         if (timeline) {
             timeline->updateView();
         }
+        scheduleDraw();
     };
 
     auto initTimeline = [this, updateView, timeline] {
@@ -168,6 +262,10 @@ void TimelineView::componentComplete()
         notation->interaction()->selectionChanged().onNotify(this, [=] {
             updateView();
         });
+
+        notation->notationChanged().onNotify(this, [=] {
+            updateView();
+        });
     };
 
     globalContext()->currentNotationChanged().onNotify(this, [initTimeline]() {
@@ -175,6 +273,7 @@ void TimelineView::componentComplete()
     });
 
     setWidget(timeline);
+    installWidgetEventFilters(qWidget());
 
     initTimeline();
 }

@@ -194,6 +194,7 @@ public:
     bool insertPalette(PalettePtr pp, int row, const QModelIndex& parent = QModelIndex());
 
     void updateCellsState(const engraving::Selection&);
+    void refreshCellIcons();
     void retranslate();
 };
 

@@ -33,6 +33,7 @@
 
 #include "modularity/ioc.h"
 #include "../../ipaletteconfiguration.h"
+#include "../../internal/ipaletteprovider.h"
 #include "ui/imainwindow.h"
 #include "ui/iuiactionsregister.h"
 #include "ui/iuiconfiguration.h"
@@ -76,6 +77,7 @@ class PaletteWidget : public QWidget, public muse::async::Asyncable
     INJECT_STATIC(engraving::rendering::ISingleRenderer, engravingRender)
     INJECT(muse::IInteractive, interactive)
     INJECT(muse::ui::IUiConfiguration, uiConfiguration)
+    INJECT(IPaletteProvider, paletteProvider)
     muse::Inject<muse::ui::IMainWindow> mainWindow;
 
 public:

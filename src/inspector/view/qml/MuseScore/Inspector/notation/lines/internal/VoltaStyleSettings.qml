@@ -48,7 +48,7 @@ FocusableItem {
 
         TextSection {
             id: repeatList
-            width: parent.width / 2
+            width: parent.width < 236 ? parent.width : Math.floor((parent.width - 8) / 2)
 
             titleText: qsTrc("inspector", "Repeat list")
             propertyItem: root.model ? root.model.repeatCount : null

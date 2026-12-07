@@ -50,13 +50,24 @@ FlatButton {
     backgroundItem: Rectangle {
         id: background
 
-        color: ui.theme.backgroundPrimaryColor
-        opacity: ui.theme.buttonOpacityNormal
+        readonly property bool isAtelier: ui.theme.skin === "atelier"
+        readonly property bool isAtelierDark: isAtelier && ui.theme.isDark
+
+        color: {
+            if (!isAtelier) {
+                return ui.theme.backgroundPrimaryColor
+            }
+            if (root.mouseArea.containsMouse) {
+                return isAtelierDark ? Qt.rgba(1, 1, 1, 0.12) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.08)
+            }
+            return isAtelierDark ? Qt.rgba(28 / 255, 30 / 255, 37 / 255, 0.88) : Qt.rgba(250 / 255, 251 / 255, 254 / 255, 0.90)
+        }
+        opacity: isAtelier ? 1.0 : ui.theme.buttonOpacityNormal
 
         states: [
             State {
                 name: "HOVERED"
-                when: root.mouseArea.containsMouse && !root.mouseArea.pressed
+                when: !background.isAtelier && root.mouseArea.containsMouse && !root.mouseArea.pressed
 
                 PropertyChanges {
                     target: background

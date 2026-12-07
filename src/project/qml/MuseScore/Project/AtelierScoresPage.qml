@@ -23,24 +23,27 @@ import QtQuick 2.15
 
 import Muse.Ui 1.0
 import Muse.UiComponents 1.0
-import Muse.GraphicalEffects 1.0
 import MuseScore.Project 1.0
 import MuseScore.Atelier 1.0
 
 import "internal/ScoresPage"
 
-//! NOTE: the Scores section of the home page in the Atelier skin: the score which was opened last
-//! (it can be opened straight in a mode), and the recent scores below it as a list or a grid
+//! NOTE: the Scores workspace of the home page in the Atelier skin (pure opaque Z0 content layer):
+//! elevated Hero card for the last-opened score, plus recent scores in grid or list view
 FocusScope {
     id: root
+
+    //! NOTE: safe insets clearing the floating Z1 sidebar and top toolbar capsules
+    property real leftInset: 0
+    property real topInset: 0
 
     readonly property string inputUri: "musescore://notation"
     readonly property string engraveUri: "musescore://engrave"
     readonly property string previewUri: "musescore://publish"
 
-    //! NOTE: the content has a largest width, and is in the middle of the page
-    readonly property real contentWidth: Math.min(1040, root.width) - 72
-    readonly property real contentX: (root.width - contentWidth) / 2
+    readonly property real availableWidth: Math.max(320, root.width - root.leftInset)
+    readonly property real contentWidth: Math.max(260, Math.min(1040, availableWidth) - 64)
+    readonly property real contentX: root.leftInset + Math.round((availableWidth - contentWidth) / 2)
 
     readonly property string searchText: searchField.searchText.trim().toLowerCase()
     readonly property bool isSearching: Boolean(root.searchText)
@@ -119,12 +122,11 @@ FocusScope {
         }
     }
 
+    // Pure Z0 opaque workspace surface (strictly non-glass)
     Rectangle {
         anchors.fill: parent
-        color: AtStyle.island
+        color: AtStyle.homeSurface
     }
-
-    // ---------- the title, the search and the view ----------
 
     NavigationPanel {
         id: headerNavPanel
@@ -135,102 +137,6 @@ FocusScope {
         enabled: root.enabled && root.visible
         accessible.name: qsTrc("project", "Scores")
     }
-
-    Item {
-        id: titleRow
-
-        x: root.contentX
-        y: 26
-        width: root.contentWidth
-        height: 32
-
-        StyledTextLabel {
-            anchors.left: parent.left
-            anchors.right: searchField.left
-            anchors.rightMargin: 16
-            anchors.verticalCenter: parent.verticalCenter
-
-            horizontalAlignment: Text.AlignLeft
-
-            text: qsTrc("project", "Scores")
-            font: AtStyle.font(26, Font.Bold)
-        }
-
-        SearchField {
-            id: searchField
-
-            anchors.right: viewToggle.left
-            anchors.rightMargin: 8
-            anchors.verticalCenter: parent.verticalCenter
-
-            width: Math.min(240, root.contentWidth - 200)
-            height: 28
-
-            hint: qsTrc("project", "Search recent scores")
-
-            background.color: AtStyle.button
-            background.border.color: "transparent"
-
-            navigation.name: "Scores Search"
-            navigation.panel: headerNavPanel
-            navigation.order: 1
-            accessible.name: qsTrc("project", "Search recent scores")
-        }
-
-        AtSegmented {
-            id: viewToggle
-
-            anchors.right: parent.right
-            anchors.verticalCenter: parent.verticalCenter
-
-            segmentWidth: 30
-            segmentHeight: 24
-            segmentRadius: 6
-
-            navigationPanel: headerNavPanel
-            navigationOrderStart: 2
-
-            currentValue: scoresPageModel.viewType
-
-            model: [
-                { title: qsTrc("project", "Grid view"), value: ScoresPageModel.Grid, icon: IconCode.GRID },
-                { title: qsTrc("project", "List view"), value: ScoresPageModel.List, icon: IconCode.LIST }
-            ]
-
-            onActivated: function(value) {
-                scoresPageModel.viewType = value
-            }
-        }
-    }
-
-    // ---------- the heading of the list ----------
-
-    Item {
-        id: listHeading
-
-        x: root.contentX
-        anchors.top: titleRow.bottom
-        anchors.topMargin: 12
-        width: root.contentWidth
-        height: 36
-
-        StyledTextLabel {
-            anchors.verticalCenter: parent.verticalCenter
-
-            text: qsTrc("project", "New & recent")
-            font: AtStyle.font(13, Font.DemiBold)
-            color: AtStyle.text
-        }
-
-        Rectangle {
-            anchors.bottom: parent.bottom
-            width: parent.width
-            height: 1
-            color: AtStyle.stroke
-        }
-    }
-
-    // ---------- the recent scores ----------
 
     NavigationPanel {
         id: heroNavPanel
@@ -255,22 +161,120 @@ FocusScope {
     StyledFlickable {
         id: recentFlickable
 
-        anchors.top: listHeading.bottom
-        anchors.bottom: parent.bottom
-        width: parent.width
-
+        anchors.fill: parent
         clip: true
 
-        contentHeight: recentColumn.y + recentColumn.height + 40
+        contentWidth: width
+        contentHeight: recentColumn.y + recentColumn.height + 44
 
         Column {
             id: recentColumn
 
             x: root.contentX
-            y: 20
+            y: root.topInset + 18
             width: root.contentWidth
 
-            // ----- the score which was opened last -----
+            // ---------- page header: title, capsule search, and liquid view switcher ----------
+
+            Item {
+                id: titleRow
+
+                width: parent.width
+                height: 36
+
+                StyledTextLabel {
+                    anchors.left: parent.left
+                    anchors.right: searchField.left
+                    anchors.rightMargin: 16
+                    anchors.verticalCenter: parent.verticalCenter
+
+                    horizontalAlignment: Text.AlignLeft
+
+                    text: qsTrc("project", "Scores")
+                    font: AtStyle.font(26, Font.Bold)
+                    color: AtStyle.text
+                }
+
+                SearchField {
+                    id: searchField
+
+                    anchors.right: viewToggle.left
+                    anchors.rightMargin: 10
+                    anchors.verticalCenter: parent.verticalCenter
+
+                    width: Math.max(140, Math.min(248, root.contentWidth - 220))
+                    height: 30
+
+                    hint: qsTrc("project", "Search recent scores")
+
+                    background.color: AtStyle.controlNormal
+                    background.radius: height / 2
+                    background.border.color: AtStyle.dividerHairline
+
+                    navigation.name: "Scores Search"
+                    navigation.panel: headerNavPanel
+                    navigation.order: 1
+                    accessible.name: qsTrc("project", "Search recent scores")
+                }
+
+                AtSegmented {
+                    id: viewToggle
+
+                    anchors.right: parent.right
+                    anchors.verticalCenter: parent.verticalCenter
+
+                    pill: true
+                    segmentWidth: 32
+                    segmentHeight: 24
+                    trackPadding: 3
+
+                    navigationPanel: headerNavPanel
+                    navigationOrderStart: 2
+
+                    currentValue: scoresPageModel.viewType
+
+                    model: [
+                        { title: qsTrc("project", "Grid view"), value: ScoresPageModel.Grid, shape: "grid" },
+                        { title: qsTrc("project", "List view"), value: ScoresPageModel.List, shape: "list" }
+                    ]
+
+                    onActivated: function(value) {
+                        scoresPageModel.viewType = value
+                    }
+                }
+            }
+
+            // ---------- section heading ----------
+
+            Item {
+                id: listHeading
+
+                width: parent.width
+                height: 44
+
+                StyledTextLabel {
+                    anchors.bottom: parent.bottom
+                    anchors.bottomMargin: 10
+
+                    text: qsTrc("project", "New & recent")
+                    font: AtStyle.font(13, Font.DemiBold)
+                    color: AtStyle.text2
+                }
+
+                Rectangle {
+                    anchors.bottom: parent.bottom
+                    width: parent.width
+                    height: 1
+                    color: AtStyle.dividerHairline
+                }
+            }
+
+            Item {
+                width: 1
+                height: 20
+            }
+
+            // ---------- elevated Hero card (strictly opaque Z0 cardSurface, never glass) ----------
 
             Item {
                 id: hero
@@ -279,48 +283,87 @@ FocusScope {
                 readonly property var info: Boolean(score) ? scoresPageModel.scoreInfo(score.path) : ({})
 
                 width: parent.width
-                height: visible ? 240 + 28 : 0
+                height: visible ? 248 + 30 : 0
 
                 visible: Boolean(root.lastScore) && !root.isSearching
+
+                Loader {
+                    anchors.fill: card
+
+                    active: ui.isEffectsAllowed && !AtStyle.highContrastEffective
+                    visible: active
+
+                    sourceComponent: StyledRectangularShadow {
+                        radius: card.radius
+                        offset.x: 0
+                        offset.y: 8
+                        blur: 24
+                        color: AtStyle.dark ? Qt.rgba(0, 0, 0, 0.38) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.08)
+                    }
+                }
 
                 Rectangle {
                     id: card
 
                     width: parent.width
-                    height: 240
+                    height: 248
 
-                    radius: 12
-                    color: AtStyle.raised
+                    radius: AtStyle.paneRadius
+                    color: AtStyle.cardSurface
                     border.width: 1
-                    border.color: AtStyle.stroke
+                    border.color: AtStyle.cardBorder
 
-                    layer.enabled: ui.isEffectsAllowed
-                    layer.effect: RoundedCornersEffect {
-                        radius: card.radius
-                    }
-
+                    //! NOTE: concentric padded preview well — matches outer 16px radius cleanly on both GPU and software backends
                     Rectangle {
                         id: thumbnailArea
 
-                        width: Math.min(380, Math.round(card.width * 0.4))
-                        height: parent.height
+                        x: 10
+                        y: 10
+                        width: Math.min(356, Math.round(card.width * 0.37))
+                        height: parent.height - 20
 
+                        radius: 10
                         color: AtStyle.canvas
+                        border.width: 1
+                        border.color: AtStyle.dividerHairline
                         clip: true
 
                         //! NOTE: the top of the first page
                         Loader {
                             x: Math.round((parent.width - width) / 2)
-                            y: 24
-                            width: Math.min(260, parent.width - 48)
+                            y: 18
+                            width: Math.min(236, parent.width - 36)
                             height: Math.round(width * 297 / 210)
 
                             active: hero.visible
 
-                            sourceComponent: ScoreThumbnail {
-                                path: hero.score.path ?? ""
-                                suffix: hero.score.suffix ?? ""
-                                thumbnailUrl: hero.score.thumbnailUrl ?? ""
+                            sourceComponent: Item {
+                                Loader {
+                                    anchors.fill: parent
+                                    active: ui.isEffectsAllowed && !AtStyle.highContrastEffective
+                                    visible: active
+
+                                    sourceComponent: StyledRectangularShadow {
+                                        radius: 3
+                                        offset.x: 0
+                                        offset.y: 4
+                                        blur: 14
+                                        color: Qt.rgba(0, 0, 0, AtStyle.dark ? 0.42 : 0.14)
+                                    }
+                                }
+
+                                Rectangle {
+                                    anchors.fill: parent
+                                    color: "#FFFFFF"
+                                    radius: 2
+                                }
+
+                                ScoreThumbnail {
+                                    anchors.fill: parent
+                                    path: hero.score.path ?? ""
+                                    suffix: hero.score.suffix ?? ""
+                                    thumbnailUrl: hero.score.thumbnailUrl ?? ""
+                                }
                             }
                         }
 
@@ -358,9 +401,11 @@ FocusScope {
                         StyledTextLabel {
                             width: parent.width
                             horizontalAlignment: Text.AlignLeft
+                            elide: Text.ElideRight
 
                             text: Boolean(hero.score) ? hero.score.name : ""
-                            font: AtStyle.font(24, Font.Bold)
+                            font: AtStyle.font(22, Font.Bold)
+                            color: AtStyle.text
                         }
 
                         Item {
@@ -371,6 +416,7 @@ FocusScope {
                         StyledTextLabel {
                             width: parent.width
                             horizontalAlignment: Text.AlignLeft
+                            elide: Text.ElideRight
 
                             text: {
                                 if (!Boolean(hero.score)) {
@@ -400,24 +446,27 @@ FocusScope {
                                 return parts.join(" · ")
                             }
 
+                            font: AtStyle.tabularFont(12.5)
                             color: AtStyle.text2
                         }
 
                         Item {
                             width: 1
-                            height: 18
+                            height: 20
                         }
 
                         Row {
                             spacing: 8
 
-                            FlatButton {
-                                height: 30
-                                minWidth: 0
-                                margins: 18
+                            AtToolButton {
+                                height: 32
+                                pill: true
+
+                                checked: true
+                                checkedStyle: "accentGlass"
 
                                 text: qsTrc("appshell", "Input")
-                                accentButton: true
+                                textFont: AtStyle.font(13, Font.DemiBold)
 
                                 navigation.name: "OpenInInput"
                                 navigation.panel: heroNavPanel
@@ -429,7 +478,8 @@ FocusScope {
                             }
 
                             AtOutlineButton {
-                                height: 30
+                                height: 32
+                                pill: true
 
                                 text: qsTrc("appshell", "Engrave")
 
@@ -443,7 +493,8 @@ FocusScope {
                             }
 
                             AtOutlineButton {
-                                height: 30
+                                height: 32
+                                pill: true
 
                                 text: qsTrc("appshell", "Preview")
 
@@ -459,7 +510,7 @@ FocusScope {
 
                         Item {
                             width: 1
-                            height: 10
+                            height: 12
                         }
 
                         StyledTextLabel {
@@ -474,11 +525,11 @@ FocusScope {
                 }
             }
 
-            // ----- the recent scores -----
+            // ---------- recent scores section ----------
 
             StyledTextLabel {
                 width: parent.width
-                height: implicitHeight + 10
+                height: implicitHeight + 12
 
                 horizontalAlignment: Text.AlignLeft
                 verticalAlignment: Text.AlignTop
@@ -487,6 +538,7 @@ FocusScope {
 
                 text: root.isSearching ? qsTrc("project", "Search results") : qsTrc("project", "Recent")
                 font: AtStyle.font(13, Font.DemiBold)
+                color: AtStyle.text
             }
 
             StyledTextLabel {
@@ -497,46 +549,47 @@ FocusScope {
 
                 text: root.isSearching ? qsTrc("global", "No results found")
                                        : qsTrc("project", "Scores which you open are listed here.")
+                font: AtStyle.font(13)
                 color: AtStyle.text2
             }
 
-            // list
+            // ---------- compact list view ----------
 
             Item {
                 width: parent.width
-                height: 25
+                height: 26
 
                 visible: root.isListView && root.shownScores.length > 0
 
                 StyledTextLabel {
                     x: 10
-                    width: parent.width - 20 - 150 - 80 - 24
+                    width: parent.width - 20 - 150 - 84 - 24
                     horizontalAlignment: Text.AlignLeft
 
                     text: qsTrc("project", "Name")
-                    font: AtStyle.font(11.5)
+                    font: AtStyle.font(11.5, Font.Medium)
                     color: AtStyle.text3
                 }
 
                 StyledTextLabel {
-                    x: parent.width - 10 - 80 - 12 - 150
+                    x: parent.width - 10 - 84 - 12 - 150
                     width: 150
                     horizontalAlignment: Text.AlignLeft
 
                     //: Stands for "Last time that this score was modified".
                     //: Used as the header of this column in the scores list.
                     text: qsTrc("project", "Modified")
-                    font: AtStyle.font(11.5)
+                    font: AtStyle.font(11.5, Font.Medium)
                     color: AtStyle.text3
                 }
 
                 StyledTextLabel {
-                    x: parent.width - 10 - 80
-                    width: 80
+                    x: parent.width - 10 - 84
+                    width: 84
                     horizontalAlignment: Text.AlignRight
 
                     text: qsTrc("global", "Size", "file size")
-                    font: AtStyle.font(11.5)
+                    font: AtStyle.font(11.5, Font.Medium)
                     color: AtStyle.text3
                 }
 
@@ -544,7 +597,7 @@ FocusScope {
                     anchors.bottom: parent.bottom
                     width: parent.width
                     height: 1
-                    color: AtStyle.stroke
+                    color: AtStyle.dividerHairline
                 }
             }
 
@@ -557,17 +610,27 @@ FocusScope {
                     readonly property var score: modelData
 
                     width: recentColumn.width
-                    height: 40
+                    height: 42
 
                     Rectangle {
                         anchors.fill: parent
 
-                        radius: 8
-                        color: rowMouseArea.pressed ? AtStyle.pressed
-                                                    : (rowMouseArea.containsMouse ? AtStyle.hover : "transparent")
+                        radius: AtStyle.controlRadius
+                        color: rowMouseArea.pressed ? AtStyle.controlPressed
+                                                    : (rowMouseArea.containsMouse ? AtStyle.controlHover : "transparent")
+
+                        Behavior on color {
+                            enabled: !AtStyle.reduceMotion
+                            ColorAnimation {
+                                duration: AtStyle.motionFast
+                                easing.type: Easing.OutCubic
+                            }
+                        }
 
                         NavigationFocusBorder {
                             navigationCtrl: rowNav
+                            border.color: AtStyle.focusRing
+                            border.width: AtStyle.highContrastEffective ? 2.5 : 2
                         }
                     }
 
@@ -597,12 +660,13 @@ FocusScope {
 
                         x: 10
                         anchors.verticalCenter: parent.verticalCenter
-                        width: 20
-                        height: 26
+                        width: 22
+                        height: 28
 
+                        radius: 2
                         color: "#FFFFFF"
                         border.width: 1
-                        border.color: AtStyle.stroke2
+                        border.color: AtStyle.cardBorder
 
                         ScoreThumbnail {
                             anchors.fill: parent
@@ -616,35 +680,40 @@ FocusScope {
 
                     StyledTextLabel {
                         anchors.left: rowThumbnail.right
-                        anchors.leftMargin: 10
+                        anchors.leftMargin: 12
                         anchors.verticalCenter: parent.verticalCenter
-                        width: parent.width - 40 - 10 - 150 - 80 - 24 - 12
+                        width: Math.max(80, parent.width - 42 - 12 - 150 - 84 - 24)
 
                         horizontalAlignment: Text.AlignLeft
+                        elide: Text.ElideRight
 
                         text: row.score.name
                         font: AtStyle.font(13, Font.Medium)
+                        color: AtStyle.text
                     }
 
                     StyledTextLabel {
-                        x: parent.width - 10 - 80 - 12 - 150
+                        x: parent.width - 10 - 84 - 12 - 150
                         anchors.verticalCenter: parent.verticalCenter
                         width: 150
 
                         horizontalAlignment: Text.AlignLeft
+                        elide: Text.ElideRight
 
                         text: row.score.timeSinceModified ?? ""
+                        font: AtStyle.tabularFont(12.5)
                         color: AtStyle.text2
                     }
 
                     StyledTextLabel {
-                        x: parent.width - 10 - 80
+                        x: parent.width - 10 - 84
                         anchors.verticalCenter: parent.verticalCenter
-                        width: 80
+                        width: 84
 
                         horizontalAlignment: Text.AlignRight
 
                         text: Boolean(row.score.fileSize) ? row.score.fileSize : "–"
+                        font: AtStyle.tabularFont(12.5)
                         color: AtStyle.text2
                     }
 
@@ -653,6 +722,7 @@ FocusScope {
 
                         anchors.fill: parent
                         hoverEnabled: true
+                        cursorShape: Qt.PointingHandCursor
 
                         onClicked: {
                             rowNav.requestActiveByInteraction()
@@ -662,34 +732,175 @@ FocusScope {
                 }
             }
 
-            // grid
+            // ---------- elevated opaque score grid view ----------
 
             Flow {
                 width: parent.width
-                spacing: 24
+                spacing: 20
 
                 visible: !root.isListView
 
                 Repeater {
                     model: root.isListView ? [] : root.shownScores
 
-                    delegate: ScoreGridItem {
+                    delegate: Item {
+                        id: gridCard
+
                         readonly property var score: modelData
+                        readonly property bool hovered: gridMouseArea.containsMouse
 
-                        width: 172
-                        height: 294
+                        width: 176
+                        height: 278
 
-                        name: score.name
-                        path: score.path ?? ""
-                        suffix: score.suffix ?? ""
-                        thumbnailUrl: score.thumbnailUrl ?? ""
-                        timeSinceModified: score.timeSinceModified ?? ""
+                        NavigationControl {
+                            id: gridNav
 
-                        navigation.panel: scoresNavPanel
-                        navigation.row: index
+                            name: "ScoreGrid_" + index
+                            panel: scoresNavPanel
+                            row: index
 
-                        onClicked: {
-                            root.openScore(score)
+                            accessible.role: MUAccessible.Button
+                            accessible.name: gridCard.score.name
+
+                            onTriggered: {
+                                root.openScore(gridCard.score)
+                            }
+
+                            onActiveChanged: function(active) {
+                                if (active) {
+                                    root.forceActiveFocus()
+                                }
+                            }
+                        }
+
+                        Item {
+                            id: cardBody
+
+                            width: parent.width
+                            height: parent.height
+                            y: gridCard.hovered && !gridMouseArea.pressed && !AtStyle.reduceMotion ? -2 : 0
+
+                            Behavior on y {
+                                enabled: !AtStyle.reduceMotion
+                                NumberAnimation {
+                                    duration: AtStyle.motionFast
+                                    easing.type: Easing.OutCubic
+                                }
+                            }
+
+                            Loader {
+                                anchors.fill: cardSurfaceRect
+
+                                active: ui.isEffectsAllowed && !AtStyle.highContrastEffective
+                                visible: active
+
+                                sourceComponent: StyledRectangularShadow {
+                                    radius: cardSurfaceRect.radius
+                                    offset.x: 0
+                                    offset.y: gridCard.hovered ? 8 : 4
+                                    blur: gridCard.hovered ? 20 : 12
+                                    color: AtStyle.dark ? Qt.rgba(0, 0, 0, gridCard.hovered ? 0.44 : 0.30)
+                                                        : Qt.rgba(15 / 255, 23 / 255, 42 / 255, gridCard.hovered ? 0.13 : 0.07)
+                                }
+                            }
+
+                            Rectangle {
+                                id: cardSurfaceRect
+
+                                anchors.fill: parent
+                                radius: 12
+                                color: AtStyle.cardSurface
+                                border.width: 1
+                                border.color: gridCard.hovered
+                                              ? Utils.colorWithAlpha(AtStyle.accent, AtStyle.dark ? 0.65 : 0.48)
+                                              : AtStyle.cardBorder
+
+                                Behavior on border.color {
+                                    enabled: !AtStyle.reduceMotion
+                                    ColorAnimation { duration: AtStyle.motionFast }
+                                }
+
+                                NavigationFocusBorder {
+                                    navigationCtrl: gridNav
+                                    border.color: AtStyle.focusRing
+                                    border.width: AtStyle.highContrastEffective ? 2.5 : 2
+                                }
+                            }
+
+                            Rectangle {
+                                id: thumbWell
+
+                                x: 8
+                                y: 8
+                                width: parent.width - 16
+                                height: 204
+
+                                radius: 8
+                                color: AtStyle.canvas
+                                clip: true
+
+                                Item {
+                                    anchors.fill: parent
+                                    anchors.margins: 8
+
+                                    Rectangle {
+                                        anchors.fill: parent
+                                        color: "#FFFFFF"
+                                        radius: 2
+                                    }
+
+                                    ScoreThumbnail {
+                                        anchors.fill: parent
+                                        path: gridCard.score.path ?? ""
+                                        suffix: gridCard.score.suffix ?? ""
+                                        thumbnailUrl: gridCard.score.thumbnailUrl ?? ""
+                                    }
+                                }
+                            }
+
+                            Column {
+                                anchors.top: thumbWell.bottom
+                                anchors.topMargin: 10
+                                anchors.left: parent.left
+                                anchors.leftMargin: 12
+                                anchors.right: parent.right
+                                anchors.rightMargin: 12
+
+                                spacing: 3
+
+                                StyledTextLabel {
+                                    width: parent.width
+                                    horizontalAlignment: Text.AlignLeft
+                                    elide: Text.ElideRight
+
+                                    text: gridCard.score.name
+                                    font: AtStyle.font(13, Font.DemiBold)
+                                    color: AtStyle.text
+                                }
+
+                                StyledTextLabel {
+                                    width: parent.width
+                                    horizontalAlignment: Text.AlignLeft
+                                    elide: Text.ElideRight
+
+                                    text: gridCard.score.timeSinceModified ?? ""
+                                    font: AtStyle.tabularFont(11.5)
+                                    color: AtStyle.text2
+                                }
+                            }
+                        }
+
+                        MouseArea {
+                            id: gridMouseArea
+
+                            anchors.fill: parent
+                            hoverEnabled: true
+                            cursorShape: Qt.PointingHandCursor
+
+                            onClicked: {
+                                gridNav.requestActiveByInteraction()
+                                root.openScore(gridCard.score)
+                            }
                         }
                     }
                 }

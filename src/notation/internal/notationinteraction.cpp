@@ -397,6 +397,97 @@ void NotationInteraction::paint(Painter* painter)
     drawDrop(painter);
 }
 
+bool NotationInteraction::hasActiveVisualOverlay() const
+{
+    if (!score()) {
+        return false;
+    }
+
+    if (shouldDrawInputPreview()) {
+        return true;
+    }
+
+    if (const ShadowNote* sn = score()->shadowNote(); sn && sn->visible()) {
+        return true;
+    }
+
+    if (!m_anchorLines.empty()) {
+        return true;
+    }
+
+    if (isTextEditingStarted() || m_editData.element) {
+        return true;
+    }
+
+    if (m_selection) {
+        if (m_selection->isRange()) {
+            return true;
+        }
+        if (const EngravingItem* sel = m_selection->element(); sel && (sel->isTextBase() || sel->isLedgerLine())) {
+            return true;
+        }
+    }
+
+    if (m_lasso && !m_lasso->isEmpty()) {
+        return true;
+    }
+
+    if (m_dropData.elementDropData.has_value() || m_dropData.rangeDropData.has_value()) {
+        return true;
+    }
+
+    return false;
+}
+
+muse::RectF NotationInteraction::activeOverlayLogicalRect() const
+{
+    if (!score()) {
+        return RectF();
+    }
+
+    // Complex multi-item / full-canvas overlays fall back to viewport bounds.
+    if (shouldDrawInputPreview()
+        || !m_anchorLines.empty()
+        || (m_lasso && !m_lasso->isEmpty())
+        || m_dropData.elementDropData.has_value()
+        || m_dropData.rangeDropData.has_value()
+        || (m_selection && m_selection->isRange())) {
+        return RectF();
+    }
+
+    RectF bounds;
+    auto uniteRect = [&bounds](const RectF& r) {
+        if (!r.isValid()) {
+            return;
+        }
+        bounds = bounds.isValid() ? bounds.united(r) : r;
+    };
+
+    if (const ShadowNote* sn = score()->shadowNote(); sn && sn->visible()) {
+        uniteRect(sn->canvasBoundingRect());
+    }
+
+    if (m_editData.element) {
+        const RectF r = m_editData.element->canvasBoundingRect();
+        if (!r.isValid()) {
+            return RectF();
+        }
+        const double pad = score()->style().spatium() * 4.0;
+        uniteRect(r.adjusted(-pad, -pad, pad, pad));
+    } else if (m_selection) {
+        if (const EngravingItem* sel = m_selection->element(); sel && (sel->isTextBase() || sel->isLedgerLine())) {
+            const RectF r = sel->canvasBoundingRect();
+            if (!r.isValid()) {
+                return RectF();
+            }
+            const double pad = score()->style().spatium() * 4.0;
+            uniteRect(r.adjusted(-pad, -pad, pad, pad));
+        }
+    }
+
+    return bounds;
+}
+
 INotationNoteInputPtr NotationInteraction::noteInput() const
 {
     return m_noteInput;

@@ -28,24 +28,66 @@
 
 using namespace muse::ui;
 
-WidgetDialogAdapter::WidgetDialogAdapter(QDialog* parent)
-    : QObject(parent), m_dialog(parent)
+WidgetDialogAdapter::WidgetDialogAdapter(QDialog* parent, std::shared_ptr<IUiConfiguration> uiConfig)
+    : QObject(parent), m_dialog(parent), m_uiConfig(std::move(uiConfig))
 {
     IF_ASSERT_FAILED(m_dialog) {
         return;
     }
 
     m_dialog->installEventFilter(this);
+
+    if (m_uiConfig) {
+        m_uiConfig->currentThemeChanged().onNotify(this, [this]() {
+            if (m_dialog && m_dialog->isVisible()) {
+                applyAtelierChrome();
+            }
+        });
+    }
+}
+
+void WidgetDialogAdapter::applyAtelierChrome()
+{
+    if (!m_dialog || !m_dialog->windowHandle() || !m_uiConfig || m_uiConfig->currentSkin() != "atelier") {
+        return;
+    }
+
+    WindowChromeConfig chromeConfig;
+    chromeConfig.mode = WindowChromeMode::WidgetDialog;
+    chromeConfig.resizable = true;
+    chromeConfig.closable = true;
+    chromeConfig.enableNativeGlass = false;
+    chromeConfig.isDark = m_uiConfig->isDarkMode();
+    chromeConfig.isTinted = (m_uiConfig->glassAppearance().val == "tinted");
+    chromeConfig.reduceTransparency = m_uiConfig->isReduceTransparency();
+    chromeConfig.highContrast = m_uiConfig->isHighContrast();
+
+    m_uiConfig->applyWindowChrome(m_dialog->windowHandle(), chromeConfig);
+}
+
+void WidgetDialogAdapter::clearAtelierChrome()
+{
+    if (!m_dialog || !m_dialog->windowHandle() || !m_uiConfig) {
+        return;
+    }
+
+    m_uiConfig->clearWindowChrome(m_dialog->windowHandle());
 }
 
 bool WidgetDialogAdapter::eventFilter(QObject* watched, QEvent* event)
 {
-    if (event->type() == QEvent::Show && m_onShownCallBack) {
-        m_onShownCallBack();
+    if (event->type() == QEvent::Show) {
+        applyAtelierChrome();
+        if (m_onShownCallBack) {
+            m_onShownCallBack();
+        }
     }
 
-    if (event->type() == QEvent::Hide && m_onHideCallBack) {
-        m_onHideCallBack();
+    if (event->type() == QEvent::Hide) {
+        clearAtelierChrome();
+        if (m_onHideCallBack) {
+            m_onHideCallBack();
+        }
     }
 
     if (event->type() == QEvent::ShortcutOverride) {

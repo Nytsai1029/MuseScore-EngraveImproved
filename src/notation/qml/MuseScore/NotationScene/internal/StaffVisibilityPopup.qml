@@ -26,9 +26,12 @@ import QtQuick.Layouts
 import Muse.Ui
 import Muse.UiComponents
 import MuseScore.NotationScene
+import MuseScore.Atelier
 
 AbstractElementPopup {
     id: root
+
+    readonly property bool isAtelier: ui.theme.skin === "atelier"
 
     property alias notationViewNavigationSection: staffVisibilityNavPanel.section
     property alias navigationOrderStart: staffVisibilityNavPanel.order
@@ -146,8 +149,13 @@ AbstractElementPopup {
 
                 Rectangle {
                     anchors.fill: parent
+                    anchors.leftMargin: root.isAtelier ? 6 : 0
+                    anchors.rightMargin: root.isAtelier ? 6 : 0
+                    anchors.topMargin: root.isAtelier ? 1 : 0
+                    anchors.bottomMargin: root.isAtelier ? 1 : 0
                     visible: depth > 0
-                    color: ui.theme.textFieldColor
+                    radius: root.isAtelier ? 6 : 0
+                    color: root.isAtelier ? AtStyle.cell : ui.theme.textFieldColor
                 }
 
                 VisibilityControls {

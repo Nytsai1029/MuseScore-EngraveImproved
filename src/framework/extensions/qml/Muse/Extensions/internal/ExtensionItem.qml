@@ -33,6 +33,20 @@ Item {
     property alias thumbnailUrl: thumbnailImage.source
     property bool selected: false
 
+    readonly property bool isAtelier: ui.theme.skin === "atelier"
+    readonly property bool isDark: ui.theme.isDark
+    readonly property bool highContrastEffective: ui.theme.isHighContrast || ui.theme.increaseContrast
+    readonly property bool reduceMotion: ui.theme.reduceMotion
+    readonly property color atelierCardSurface: ui.theme.isHighContrast
+                                                ? (isDark ? "#0A0B0E" : "#FFFFFF")
+                                                : (isDark ? "#22242A" : "#FFFFFF")
+    readonly property color atelierCardBorder: highContrastEffective
+                                               ? (isDark ? "#FFFFFF" : "#000000")
+                                               : (isDark ? Qt.rgba(1, 1, 1, 0.10) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.08))
+    readonly property color atelierCardHoverBorder: highContrastEffective
+                                                    ? (isDark ? "#FFFFFF" : "#000000")
+                                                    : (isDark ? Qt.rgba(1, 1, 1, 0.20) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.16))
+
     signal clicked()
 
     property NavigationControl navigation: NavigationControl {
@@ -49,14 +63,45 @@ Item {
         onTriggered: root.clicked()
     }
 
+    StyledRectangularShadow {
+        anchors.fill: atelierCard
+        visible: root.isAtelier && ui.isEffectsAllowed && GraphicsInfo.api !== GraphicsInfo.Software && !root.highContrastEffective
+        radius: atelierCard.radius
+        blur: mouseArea.containsMouse ? 14 : 10
+        offset: Qt.vector2d(0, mouseArea.containsMouse ? 4 : 2)
+        color: Qt.rgba(0, 0, 0, root.isDark ? 0.34 : 0.08)
+    }
+
+    Rectangle {
+        id: atelierCard
+
+        anchors.fill: parent
+        visible: root.isAtelier
+        radius: 14
+        color: root.atelierCardSurface
+        border.width: root.selected ? 2 : 1
+        border.color: root.selected
+                      ? ui.theme.accentColor
+                      : (mouseArea.containsMouse ? root.atelierCardHoverBorder : root.atelierCardBorder)
+
+        Behavior on border.color {
+            enabled: !root.reduceMotion
+            ColorAnimation { duration: 110 }
+        }
+    }
+
     Item {
         id: thumbnail
 
         anchors.top: parent.top
-        width: parent.width
-        height: 144
+        anchors.topMargin: root.isAtelier ? 8 : 0
+        anchors.left: parent.left
+        anchors.leftMargin: root.isAtelier ? 8 : 0
+        anchors.right: parent.right
+        anchors.rightMargin: root.isAtelier ? 8 : 0
+        height: root.isAtelier ? 142 : 144
 
-        property real radius: 10
+        property real radius: root.isAtelier ? 8 : 10
 
         Image {
             id: thumbnailImage
@@ -67,7 +112,7 @@ Item {
 
             sourceSize: Qt.size(width * Screen.devicePixelRatio, height * Screen.devicePixelRatio)
 
-            layer.enabled: ui.isEffectsAllowed
+            layer.enabled: ui.isEffectsAllowed && GraphicsInfo.api !== GraphicsInfo.Software
             layer.effect: RoundedCornersEffect {
                 radius: thumbnail.radius
             }
@@ -81,7 +126,7 @@ Item {
             anchors.fill: parent
             anchors.margins: -border.width - padding
 
-            visible: root.selected
+            visible: !root.isAtelier && root.selected
 
             color: "transparent"
 
@@ -101,14 +146,26 @@ Item {
         id: nameLabel
 
         anchors.top: thumbnail.bottom
-        anchors.topMargin: 16
-        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.topMargin: root.isAtelier ? 12 : 16
+        anchors.left: parent.left
+        anchors.leftMargin: root.isAtelier ? 12 : 0
+        anchors.right: parent.right
+        anchors.rightMargin: root.isAtelier ? 12 : 0
+
+        font: root.isAtelier
+              ? Qt.font({ family: ui.theme.bodyFont.family, pixelSize: 13, weight: Font.DemiBold })
+              : ui.theme.bodyFont
+        color: root.isAtelier
+               ? (root.isDark ? Qt.rgba(248 / 255, 249 / 255, 252 / 255, 0.94)
+                              : Qt.rgba(18 / 255, 20 / 255, 26 / 255, 0.90))
+               : ui.theme.fontPrimaryColor
+        horizontalAlignment: root.isAtelier ? Text.AlignLeft : Text.AlignHCenter
     }
 
     states: [
         State {
             name: "HOVERED"
-            when: mouseArea.containsMouse && !mouseArea.pressed
+            when: !root.isAtelier && mouseArea.containsMouse && !mouseArea.pressed
 
             PropertyChanges {
                 target: thumbnail
@@ -118,7 +175,7 @@ Item {
 
         State {
             name: "PRESSED"
-            when: mouseArea.pressed
+            when: !root.isAtelier && mouseArea.pressed
 
             PropertyChanges {
                 target: thumbnail

@@ -51,6 +51,11 @@ static constexpr double LEDGER_GUIDES_MIN_STEP = 3.0;
 NotationPainting::NotationPainting(Notation* notation)
     : m_notation(notation)
 {
+    if (m_notation) {
+        m_notation->notationChanged().onNotify(this, [this]() {
+            m_ledgerGuidesCache.clear();
+        });
+    }
 }
 
 mu::engraving::Score* NotationPainting::score() const
@@ -70,6 +75,7 @@ void NotationPainting::setViewMode(const ViewMode& viewMode)
 
     score()->setLayoutMode(viewMode);
     score()->doLayout();
+    m_ledgerGuidesCache.clear();
 
     m_viewModeChanged.notify();
     m_notation->notifyAboutNotationChanged();
@@ -123,7 +129,7 @@ bool NotationPainting::isPaintPageBorder() const
     return false;
 }
 
-void NotationPainting::doPaint(Painter* painter, const Options& opt)
+void NotationPainting::doPaint(Painter* painter, const Options& opt, bool includeInteraction)
 {
     TRACEFUNC;
     if (!score()) {
@@ -149,7 +155,7 @@ void NotationPainting::doPaint(Painter* painter, const Options& opt)
 
     scoreRenderer()->paintScore(painter, score(), myopt);
 
-    if (!myopt.isPrinting) {
+    if (includeInteraction && !myopt.isPrinting) {
         static_cast<NotationInteraction*>(m_notation->interaction().get())->paint(painter);
     }
 }
@@ -214,7 +220,7 @@ void NotationPainting::paintLedgerGuides(Painter* painter, const Page* page, con
 
     const bool isSpacesShown = spatium * 0.5 >= LEDGER_GUIDES_MIN_STEP;
 
-    const std::vector<LedgerGuide> guides = ledgerGuides(page, visibleRect);
+    const std::vector<LedgerGuide> guides = ledgerGuides(page, visibleRect, m_ledgerGuidesCache);
     if (guides.empty()) {
         return;
     }
@@ -256,7 +262,27 @@ void NotationPainting::paintView(Painter* painter, const RectF& frameRect, bool 
     opt.frameRect = frameRect;
     opt.deviceDpi = uiConfiguration()->logicalDpi();
     opt.isPrinting = isPrinting;
-    doPaint(painter, opt);
+    doPaint(painter, opt, true);
+}
+
+void NotationPainting::paintScoreOnly(Painter* painter, const RectF& frameRect, bool isPrinting)
+{
+    Options opt;
+    opt.isSetViewport = false;
+    opt.isMultiPage = true;
+    opt.frameRect = frameRect;
+    opt.deviceDpi = uiConfiguration()->logicalDpi();
+    opt.isPrinting = isPrinting;
+    doPaint(painter, opt, false);
+}
+
+void NotationPainting::paintInteraction(Painter* painter)
+{
+    if (!score() || !m_notation || !m_notation->interaction()) {
+        return;
+    }
+
+    static_cast<NotationInteraction*>(m_notation->interaction().get())->paint(painter);
 }
 
 void NotationPainting::paintPdf(Painter* painter, const Options& opt)

@@ -47,6 +47,7 @@ FocusScope {
     property alias readOnly: valueInput.readOnly
 
     property real textSidePadding: 12
+    property real rightTextPadding: textSidePadding
     property real accessoriesPadding: 4
 
     readonly property alias inputField: valueInput
@@ -129,22 +130,108 @@ FocusScope {
         onTriggered: root.ensureActiveFocus()
     }
 
+    QtObject {
+        id: atelierPrv
+
+        readonly property bool isAtelier: ui.theme.skin === "atelier"
+        readonly property bool isAtelierDark: isAtelier && ui.theme.isDark
+        readonly property bool isAtelierHighContrast: isAtelier && (ui.theme.isHighContrast || ui.theme.increaseContrast)
+        readonly property bool isAtelierReduceTransparency: isAtelier && ui.theme.reduceTransparency
+        readonly property int motionFast: isAtelier && !ui.theme.reduceMotion ? 110 : 0
+    }
+
     Rectangle {
         id: background
         anchors.fill: parent
 
         NavigationFocusBorder { navigationCtrl: navCtrl }
 
-        color: ui.theme.textFieldColor
-        border.color: ui.theme.controlBorderColor.valid ? ui.theme.controlBorderColor : ui.theme.strokeColor
+        color: {
+            if (!atelierPrv.isAtelier) {
+                return ui.theme.textFieldColor
+            }
+            if (atelierPrv.isAtelierHighContrast || atelierPrv.isAtelierReduceTransparency) {
+                return ui.theme.textFieldColor
+            }
+            if (valueInput.activeFocus) {
+                return atelierPrv.isAtelierDark ? Qt.rgba(12 / 255, 13 / 255, 17 / 255, 0.62) : Qt.rgba(1, 1, 1, 0.94)
+            }
+            if (root.containsMouse && root.enabled) {
+                return atelierPrv.isAtelierDark ? Qt.rgba(12 / 255, 13 / 255, 17 / 255, 0.54) : Qt.rgba(1, 1, 1, 0.88)
+            }
+            return atelierPrv.isAtelierDark ? Qt.rgba(12 / 255, 13 / 255, 17 / 255, 0.46) : Qt.rgba(1, 1, 1, 0.78)
+        }
+
+        Behavior on color {
+            enabled: atelierPrv.isAtelier && !ui.theme.reduceMotion
+            ColorAnimation {
+                duration: atelierPrv.motionFast
+                easing.type: Easing.OutCubic
+            }
+        }
+
+        border.color: {
+            if (!atelierPrv.isAtelier) {
+                return ui.theme.controlBorderColor.valid ? ui.theme.controlBorderColor : ui.theme.strokeColor
+            }
+            if (valueInput.activeFocus) {
+                return ui.theme.accentColor
+            }
+            if (atelierPrv.isAtelierHighContrast) {
+                return atelierPrv.isAtelierDark ? "#FFFFFF" : "#000000"
+            }
+            if (root.containsMouse && root.enabled) {
+                return atelierPrv.isAtelierDark ? Qt.rgba(1, 1, 1, 0.22) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.22)
+            }
+            return atelierPrv.isAtelierDark ? Qt.rgba(1, 1, 1, 0.12) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.12)
+        }
+
+        Behavior on border.color {
+            enabled: atelierPrv.isAtelier && !ui.theme.reduceMotion
+            ColorAnimation { duration: atelierPrv.motionFast }
+        }
+
         border.width: Math.max(ui.theme.borderWidth, 1)
         radius: ui.theme.controlRadius
+
+        Rectangle {
+            anchors.fill: parent
+            anchors.margins: -2
+            radius: parent.radius + 2
+            color: "transparent"
+            border.width: 2
+            border.color: ui.colorWithAlphaF(ui.theme.accentColor, atelierPrv.isAtelierDark ? 0.30 : 0.22)
+            opacity: atelierPrv.isAtelier && !atelierPrv.isAtelierHighContrast && valueInput.activeFocus ? 1.0 : 0.0
+            visible: opacity > 0.001
+
+            Behavior on opacity {
+                enabled: atelierPrv.isAtelier && !ui.theme.reduceMotion
+                NumberAnimation { duration: atelierPrv.motionFast }
+            }
+        }
+
+        Rectangle {
+            anchors.fill: parent
+            radius: parent.radius
+            color: "transparent"
+            border.width: atelierPrv.isAtelierHighContrast ? 2.5 : 2
+            border.color: ui.theme.accentColor
+            opacity: atelierPrv.isAtelier && valueInput.activeFocus ? 1.0 : 0.0
+            visible: opacity > 0.001
+            z: 2
+
+            Behavior on opacity {
+                enabled: atelierPrv.isAtelier && !ui.theme.reduceMotion
+                NumberAnimation { duration: atelierPrv.motionFast }
+            }
+        }
     }
 
     RowLayout {
         anchors.fill: parent
         anchors.leftMargin: hintIcon.visible ? 0 : root.textSidePadding
-        anchors.rightMargin: clearTextButtonItem.visible ? 0 : root.textSidePadding
+        anchors.rightMargin: clearTextButtonItem.visible ? 0 : root.rightTextPadding
+        clip: true
 
         spacing: 0
 
@@ -155,6 +242,7 @@ FocusScope {
             Layout.preferredWidth: height
             Layout.margins: root.accessoriesPadding
 
+            opacity: atelierPrv.isAtelier ? (valueInput.activeFocus ? 0.85 : 0.58) : 1.0
             visible: !isEmpty
         }
 
@@ -177,7 +265,10 @@ FocusScope {
             selectByMouse: true
             selectionColor: Utils.colorWithAlpha(ui.theme.accentColor, ui.theme.accentOpacityNormal)
             selectedTextColor: ui.theme.fontPrimaryColor
-            placeholderTextColor: Utils.colorWithAlpha(ui.theme.fontPrimaryColor, 0.3)
+            placeholderTextColor: atelierPrv.isAtelier
+                                  ? (atelierPrv.isAtelierDark ? Qt.rgba(235 / 255, 237 / 255, 245 / 255, 0.42)
+                                                              : Qt.rgba(18 / 255, 20 / 255, 26 / 255, 0.40))
+                                  : Utils.colorWithAlpha(ui.theme.fontPrimaryColor, 0.3)
             visible: !root.isIndeterminate || activeFocus
 
             text: root.currentText === undefined ? "" : root.currentText
@@ -268,7 +359,7 @@ FocusScope {
 
             Layout.alignment: Qt.AlignVCenter
 
-            color: ui.theme.fontPrimaryColor
+            color: atelierPrv.isAtelier ? ui.colorWithAlphaF(ui.theme.fontPrimaryColor, 0.62) : ui.theme.fontPrimaryColor
             visible: !root.isIndeterminate && !isEmpty
         }
 
@@ -279,6 +370,7 @@ FocusScope {
             Layout.preferredWidth: height
             Layout.margins: root.accessoriesPadding
 
+            backgroundRadius: atelierPrv.isAtelier ? height / 2 : ui.theme.controlRadius
             toolTipTitle: qsTrc("global", "Clear")
             icon: IconCode.CLOSE_X_ROUNDED
             visible: root.clearTextButtonVisible
@@ -305,8 +397,11 @@ FocusScope {
 
         anchors.verticalCenter: parent.verticalCenter
         anchors.left: parent.left
-        anchors.leftMargin: 12
+        anchors.leftMargin: root.textSidePadding
+        anchors.right: parent.right
+        anchors.rightMargin: root.rightTextPadding
 
+        horizontalAlignment: Text.AlignLeft
         text: root.indeterminateText
         color: ui.theme.fontPrimaryColor
         visible: root.isIndeterminate && valueInput.activeFocus === false
@@ -315,13 +410,13 @@ FocusScope {
     states: [
         State {
             name: "HOVERED"
-            when: root.containsMouse && !valueInput.activeFocus
+            when: !atelierPrv.isAtelier && root.containsMouse && !valueInput.activeFocus
             PropertyChanges { target: background; border.color: Utils.colorWithAlpha(ui.theme.accentColor, 0.6) }
         },
 
         State {
             name: "FOCUSED"
-            when: valueInput.activeFocus
+            when: !atelierPrv.isAtelier && valueInput.activeFocus
             PropertyChanges { target: background; border.color: ui.theme.accentColor }
         }
     ]

@@ -24,17 +24,20 @@ import QtQuick
 import Muse.Ui
 import Muse.UiComponents
 import MuseScore.Palette
+import MuseScore.Atelier
 
 import "internal"
 
 StyledDialogView {
     id: root
 
+    readonly property bool isAtelier: ui.theme.skin === "atelier"
+
     title: qsTrc("palette", "Palette properties")
 
-    contentWidth: 280
+    contentWidth: isAtelier ? 296 : 280
     contentHeight: contentColumn.implicitHeight
-    margins: 12
+    margins: isAtelier ? 18 : 12
 
     property var properties
 
@@ -81,7 +84,10 @@ StyledDialogView {
             navigation.order: 1
         }
 
-        SeparatorLine { anchors.margins: -parent.margins }
+        SeparatorLine {
+            width: parent.width
+            color: root.isAtelier ? AtStyle.dividerHairline : ui.theme.strokeColor
+        }
 
         StyledTextLabel {
             text: qsTrc("palette", "Cell size")

@@ -61,6 +61,13 @@ FocusScope {
     QtObject {
         id: prv
 
+        readonly property bool isAtelier: ui.theme.skin === "atelier"
+        readonly property bool isAtelierDark: isAtelier && ui.theme.isDark
+        readonly property bool isAtelierHighContrast: isAtelier && (ui.theme.isHighContrast || ui.theme.increaseContrast)
+        readonly property bool isAtelierReduceTransparency: isAtelier && ui.theme.reduceTransparency
+        readonly property int atelierMotionFast: isAtelier && !ui.theme.reduceMotion ? 110 : 0
+        readonly property int atelierMotionMorph: isAtelier && !ui.theme.reduceMotion ? 220 : 0
+
         readonly property bool isOn: root.checked || root.isIndeterminate
         readonly property bool isSwitchOnRight: root.showAsSwitch && root.switchOnRight
 
@@ -96,20 +103,96 @@ FocusScope {
             value: root.width
         }
 
-        spacing: prv.isSwitchOnRight ? 12 : 6
+        spacing: prv.isSwitchOnRight ? 12 : (prv.isAtelier ? 8 : 6)
         layoutDirection: prv.isSwitchOnRight ? Qt.RightToLeft : Qt.LeftToRight
 
         Rectangle {
             id: box
 
-            height: root.showAsSwitch ? (prv.isSwitchOnRight ? 18 : 14) : (prv.isFilled ? 16 : 20)
-            width: root.showAsSwitch ? (prv.isSwitchOnRight ? 30 : 26) : height
+            height: root.showAsSwitch ? (prv.isSwitchOnRight || prv.isAtelier ? 18 : 14) : (prv.isFilled ? 16 : 20)
+            width: root.showAsSwitch ? (prv.isSwitchOnRight || prv.isAtelier ? 30 : 26) : height
 
-            opacity: prv.isFilled ? 1.0 : ui.theme.buttonOpacityNormal
+            scale: prv.isAtelier && !root.showAsSwitch && clickableArea.pressed && root.enabled && !ui.theme.reduceMotion
+                   ? 0.93
+                   : 1.0
 
-            border.width: prv.isFilled ? (prv.isOn || prv.isSwitchOnRight ? 0 : 1) : ui.theme.borderWidth
-            border.color: prv.isFilled ? prv.borderColor : ui.theme.strokeColor
+            Behavior on scale {
+                enabled: prv.isAtelier && !ui.theme.reduceMotion
+                NumberAnimation {
+                    duration: prv.atelierMotionFast
+                    easing.type: Easing.OutCubic
+                }
+            }
+
+            opacity: prv.isAtelier || prv.isFilled ? 1.0 : ui.theme.buttonOpacityNormal
+
+            border.width: {
+                if (prv.isAtelier) {
+                    if (prv.isAtelierHighContrast) {
+                        return 1
+                    }
+                    if (root.showAsSwitch) {
+                        return prv.isOn ? 0 : 1
+                    }
+                    return 1
+                }
+                return prv.isFilled ? (prv.isOn || prv.isSwitchOnRight ? 0 : 1) : ui.theme.borderWidth
+            }
+            border.color: {
+                if (prv.isAtelier) {
+                    if (prv.isAtelierHighContrast) {
+                        return prv.isAtelierDark ? "#FFFFFF" : "#000000"
+                    }
+                    if (root.showAsSwitch) {
+                        return prv.isAtelierDark ? Qt.rgba(1, 1, 1, 0.09) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.08)
+                    }
+                    if (prv.isOn) {
+                        return Qt.rgba(1, 1, 1, prv.isAtelierDark ? 0.22 : 0.28)
+                    }
+                    if (clickableArea.containsMouse && root.enabled) {
+                        return prv.isAtelierDark ? Qt.rgba(1, 1, 1, 0.34) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.32)
+                    }
+                    return prv.isAtelierDark ? Qt.rgba(1, 1, 1, 0.20) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.20)
+                }
+                return prv.isFilled ? prv.borderColor : ui.theme.strokeColor
+            }
+
+            Behavior on border.color {
+                enabled: prv.isAtelier && !ui.theme.reduceMotion
+                ColorAnimation { duration: prv.atelierMotionFast }
+            }
+
             color: {
+                if (prv.isAtelier) {
+                    if (prv.isOn) {
+                        if (!root.showAsSwitch && clickableArea.pressed) {
+                            return Qt.darker(ui.theme.accentColor, 1.12)
+                        }
+                        if (!root.showAsSwitch && clickableArea.containsMouse) {
+                            return Qt.lighter(ui.theme.accentColor, 1.06)
+                        }
+                        return ui.theme.accentColor
+                    }
+
+                    if (root.showAsSwitch) {
+                        if (clickableArea.containsMouse && root.enabled) {
+                            return prv.isAtelierDark ? Qt.rgba(1, 1, 1, 0.28) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.28)
+                        }
+                        return prv.isAtelierDark ? Qt.rgba(1, 1, 1, 0.22) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.22)
+                    }
+
+                    if (prv.isAtelierHighContrast || prv.isAtelierReduceTransparency) {
+                        return ui.theme.textFieldColor
+                    }
+                    if (clickableArea.pressed && root.enabled) {
+                        return prv.isAtelierDark ? Qt.rgba(1, 1, 1, 0.16) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.10)
+                    }
+                    if (clickableArea.containsMouse && root.enabled) {
+                        return prv.isAtelierDark ? Qt.rgba(1, 1, 1, 0.11) : Qt.rgba(1, 1, 1, 0.92)
+                    }
+                    return prv.isAtelierDark ? Qt.rgba(12 / 255, 13 / 255, 17 / 255, 0.46) : Qt.rgba(1, 1, 1, 0.78)
+                }
+
                 if (!prv.isFilled) {
                     return ui.theme.buttonColor
                 }
@@ -125,7 +208,46 @@ FocusScope {
                 return root.showAsSwitch ? ui.theme.backgroundSecondaryColor : ui.theme.textFieldColor
             }
 
-            radius: root.showAsSwitch ? height / 2 : (ui.theme.controlRadius > 3 ? 4 : 2)
+            Behavior on color {
+                enabled: prv.isAtelier && !ui.theme.reduceMotion
+                ColorAnimation {
+                    duration: prv.atelierMotionFast
+                    easing.type: Easing.OutCubic
+                }
+            }
+
+            radius: root.showAsSwitch ? height / 2 : (prv.isAtelier ? 5 : (ui.theme.controlRadius > 3 ? 4 : 2))
+
+            Rectangle {
+                anchors.fill: parent
+                radius: parent.radius
+                visible: prv.isAtelier && !root.showAsSwitch && prv.isOn && !prv.isAtelierHighContrast
+
+                gradient: Gradient {
+                    GradientStop {
+                        position: 0.0
+                        color: ui.colorWithAlphaF(Qt.lighter(ui.theme.accentColor, prv.isAtelierDark ? 1.05 : 1.12),
+                                                  prv.isAtelierDark ? 0.94 : 0.95)
+                    }
+                    GradientStop {
+                        position: 1.0
+                        color: ui.colorWithAlphaF(Qt.darker(ui.theme.accentColor, prv.isAtelierDark ? 1.20 : 1.10),
+                                                  prv.isAtelierDark ? 0.90 : 0.92)
+                    }
+                }
+            }
+
+            Rectangle {
+                anchors.top: parent.top
+                anchors.topMargin: 1
+                anchors.left: parent.left
+                anchors.right: parent.right
+                anchors.leftMargin: 3
+                anchors.rightMargin: 3
+                height: 1
+                visible: prv.isAtelier && !root.showAsSwitch && prv.isOn && !prv.isAtelierHighContrast
+                color: prv.isAtelierDark ? Qt.rgba(1, 1, 1, 0.26) : Qt.rgba(1, 1, 1, 0.65)
+            }
 
             NavigationFocusBorder { navigationCtrl: navCtrl }
 
@@ -137,22 +259,49 @@ FocusScope {
                 visible: prv.isOn && !root.showAsSwitch
             }
 
+            StyledRectangularShadow {
+                anchors.fill: switchHandle
+                visible: prv.isAtelier && root.showAsSwitch && !prv.isAtelierHighContrast
+                         && ui.isEffectsAllowed && GraphicsInfo.api !== GraphicsInfo.Software
+                offset.y: 0.5
+                blur: 3
+                radius: switchHandle.radius
+                color: Qt.rgba(0, 0, 0, 0.24)
+            }
+
             Rectangle {
                 id: switchHandle
 
                 readonly property real margin: 2
+                readonly property real baseDiameter: parent.height - 2 * margin
 
                 anchors.verticalCenter: parent.verticalCenter
                 x: root.isIndeterminate ? (parent.width - width) / 2
                                         : root.checked ? parent.width - width - margin : margin
 
-                width: parent.height - 2 * margin
-                height: width
-                radius: width / 2
+                width: baseDiameter + (prv.isAtelier && clickableArea.pressed && root.enabled && !ui.theme.reduceMotion ? 3 : 0)
+                height: baseDiameter
+                radius: baseDiameter / 2
 
-                color: prv.isOn || prv.isSwitchOnRight ? "#FFFFFF" : ui.theme.fontPrimaryColor
-                opacity: prv.isOn || prv.isSwitchOnRight ? 1.0 : 0.35
+                color: (prv.isAtelier || prv.isOn || prv.isSwitchOnRight) ? "#FFFFFF" : ui.theme.fontPrimaryColor
+                opacity: (prv.isAtelier || prv.isOn || prv.isSwitchOnRight) ? 1.0 : 0.35
                 visible: root.showAsSwitch
+
+                Behavior on x {
+                    enabled: prv.isAtelier && !ui.theme.reduceMotion
+                    NumberAnimation {
+                        duration: prv.atelierMotionMorph
+                        easing.type: Easing.OutCubic
+                    }
+                }
+
+                Behavior on width {
+                    enabled: prv.isAtelier && !ui.theme.reduceMotion
+                    NumberAnimation {
+                        duration: prv.atelierMotionFast
+                        easing.type: Easing.OutCubic
+                    }
+                }
             }
         }
 
@@ -191,7 +340,7 @@ FocusScope {
     states: [
         State {
             name: "HOVERED"
-            when: clickableArea.containsMouse && !clickableArea.pressed
+            when: !prv.isAtelier && clickableArea.containsMouse && !clickableArea.pressed
 
             PropertyChanges {
                 target: box
@@ -201,7 +350,7 @@ FocusScope {
 
         State {
             name: "PRESSED"
-            when: clickableArea.containsMouse && clickableArea.pressed
+            when: !prv.isAtelier && clickableArea.containsMouse && clickableArea.pressed
 
             PropertyChanges {
                 target: box

@@ -22,10 +22,12 @@
 import QtQuick 2.15
 
 import Muse.UiComponents 1.0
+import MuseScore.Atelier 1.0
 
 BaseSection {
     id: root
 
+    sectionKey: "midiDevices"
     property string inputDeviceId: ""
     property string outputDeviceId: ""
 
@@ -57,6 +59,13 @@ BaseSection {
         }
     }
 
+    AtDivider {
+        orientation: Qt.Horizontal
+        sideMargin: 2
+        width: parent.width
+        visible: root.atelierStyle
+    }
+
     ComboBoxWithTitle {
         id: outputDevicesBox
 
@@ -73,16 +82,24 @@ BaseSection {
         }
     }
 
-    CheckBox {
+    AtDivider {
+        orientation: Qt.Horizontal
+        sideMargin: 2
+        width: parent.width
+        visible: root.atelierStyle && useMIDI20OutputCheckbox.visible
+    }
+
+    PrefSwitchRow {
         id: useMIDI20OutputCheckbox
+        width: parent.width
 
         text: qsTrc("appshell", "Produce MIDI 2.0 output if supported by the receiver")
 
-        navigation.name: "MidiUse20Output"
-        navigation.panel: root.navigation
-        navigation.row: 3
+        navigationName: "MidiUse20Output"
+        navigationPanel: root.navigation
+        navigationRow: 3
 
-        onClicked: {
+        onToggled: {
             root.useMIDI20OutputChangeRequested(!checked)
         }
     }

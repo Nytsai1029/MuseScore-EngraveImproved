@@ -80,6 +80,14 @@ public:
     ValNt<bool> isFollowSystemTheme() const override;
     void setFollowSystemTheme(bool follow) override;
 
+    bool isReduceTransparency() const override;
+    bool isIncreaseContrast() const override;
+    bool isReduceMotion() const override;
+    async::Notification accessibilityChanged() const override;
+
+    ValNt<std::string> glassAppearance() const override;
+    void setGlassAppearance(const std::string& appearance) override;
+
     std::string fontFamily() const override;
     void setFontFamily(const std::string& family) override;
     int fontSize(FontSizeType type = FontSizeType::BODY) const override;
@@ -122,6 +130,10 @@ public:
     bool isSystemDragSupported() const override;
 
     void applyPlatformStyle(QWindow* window) override;
+
+    WindowChromeMetrics applyWindowChrome(QWindow* window, const WindowChromeConfig& config) override;
+    void updateNativeGlassRegion(QWindow* window, const QRectF& rectInWindow, qreal cornerRadius, qreal opacity = 1.0) override;
+    void clearWindowChrome(QWindow* window) override;
 
     bool isVisible(const QString& key, bool def = true) const override;
     void setIsVisible(const QString& key, bool val) override;
@@ -181,8 +193,10 @@ private:
     async::Notification m_musicalTextFontChanged;
     async::Notification m_iconsFontChanged;
     async::Notification m_windowGeometryChanged;
+    async::Notification m_accessibilityChanged;
 
     ValNt<bool> m_isFollowSystemTheme;
+    ValNt<std::string> m_glassAppearance;
 
     std::vector<SkinCode> m_skins;
     std::vector<SkinCode> m_skinsRequiringRestart;

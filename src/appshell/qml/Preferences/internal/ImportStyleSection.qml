@@ -20,6 +20,7 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 import QtQuick 2.15
+import QtQuick.Layouts 1.15
 
 import Muse.Ui 1.0
 import Muse.UiComponents 1.0
@@ -27,6 +28,7 @@ import Muse.UiComponents 1.0
 BaseSection {
     id: root
 
+    sectionKey: "importStyle"
     title: qsTrc("appshell/preferences", "Style used for import")
 
     navigation.direction: NavigationPanel.Both
@@ -67,15 +69,15 @@ BaseSection {
         }
     }
 
-    Row {
+    RowLayout {
         width: parent.width
         spacing: root.columnSpacing
 
         RoundedRadioButton {
             id: useStyleFileButton
 
-            width: root.columnWidth
-            anchors.verticalCenter: parent.verticalCenter
+            Layout.preferredWidth: root.columnWidth
+            Layout.alignment: Qt.AlignVCenter
 
             text: qsTrc("appshell/preferences", "Use style file:")
             checked: prv.useStyleFile
@@ -93,8 +95,9 @@ BaseSection {
         FilePicker {
             id: styleFilePicker
 
-            pathFieldWidth: root.columnWidth
-            anchors.verticalCenter: parent.verticalCenter
+            Layout.fillWidth: root.atelierStyle
+            Layout.alignment: Qt.AlignVCenter
+            pathFieldWidth: root.atelierStyle ? 0 : root.columnWidth
 
             dialogTitle: root.fileChooseTitle
             filter: root.filePathFilter

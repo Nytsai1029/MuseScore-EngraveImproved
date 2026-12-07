@@ -25,11 +25,14 @@ import QtQuick.Layouts 1.15
 import Muse.Ui 1.0
 import Muse.UiComponents 1.0
 import MuseScore.NotationScene 1.0
+import MuseScore.Atelier 1.0
 
 import "internal"
 
 StyledDialogView {
     id: root
+
+    readonly property bool isAtelier: ui.theme.skin === "atelier"
 
     title: qsTrc("notation", "Parts")
 
@@ -46,8 +49,9 @@ StyledDialogView {
     QtObject {
         id: privateProperties
 
-        readonly property int sideMargin: 36
-        readonly property int buttonsMargin: 24
+        readonly property int sideMargin: root.isAtelier ? 20 : 36
+        readonly property int topMargin: root.isAtelier ? 16 : 36
+        readonly property int buttonsMargin: root.isAtelier ? 20 : 24
     }
 
     Component.onCompleted: {
@@ -61,7 +65,7 @@ StyledDialogView {
         PartsTopPanel {
             Layout.fillWidth: true
             Layout.preferredHeight: childrenRect.height
-            Layout.topMargin: privateProperties.sideMargin
+            Layout.topMargin: privateProperties.topMargin
 
             sideMargin: privateProperties.sideMargin
 
@@ -73,17 +77,30 @@ StyledDialogView {
             }
         }
 
-        PartsView {
-            id: view
+        Rectangle {
             Layout.fillWidth: true
             Layout.fillHeight: true
-            Layout.topMargin: 38
-            Layout.bottomMargin: 24
+            Layout.topMargin: root.isAtelier ? 14 : 38
+            Layout.leftMargin: root.isAtelier ? privateProperties.sideMargin : 0
+            Layout.rightMargin: root.isAtelier ? privateProperties.sideMargin : 0
+            Layout.bottomMargin: root.isAtelier ? 16 : 24
 
-            model: partsModel
+            radius: root.isAtelier ? 12 : 0
+            color: root.isAtelier ? AtStyle.cardSurface : "transparent"
+            border.width: root.isAtelier ? (AtStyle.highContrastEffective ? 1.5 : 1) : 0
+            border.color: AtStyle.cardBorder
+            clip: root.isAtelier
 
-            navigationPanel.section: root.navigationSection
-            navigationPanel.order: 2
+            PartsView {
+                id: view
+                anchors.fill: parent
+                anchors.margins: root.isAtelier ? 4 : 0
+
+                model: partsModel
+
+                navigationPanel.section: root.navigationSection
+                navigationPanel.order: 2
+            }
         }
 
         ButtonBox {

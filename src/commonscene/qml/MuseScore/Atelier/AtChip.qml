@@ -24,16 +24,17 @@ import QtQuick 2.15
 import Muse.Ui 1.0
 import Muse.UiComponents 1.0
 
-//! NOTE: a small rounded button which is on or off (a state of the selection, something which is shown)
+//! NOTE: a small pill button which is on or off (a state of the selection, something which is shown)
 FlatButton {
     id: root
 
     property bool checked: false
+    property string shape: ""
 
     width: implicitWidth
     height: 24
 
-    implicitWidth: label.implicitWidth + 20
+    implicitWidth: contentRow.implicitWidth + 20
 
     transparent: true
     isClickOnKeyNavTriggered: true
@@ -42,7 +43,17 @@ FlatButton {
     accessible.checked: root.checked
 
     backgroundItem: Rectangle {
-        radius: height / 2
+        radius: AtStyle.chipRadius
+
+        scale: root.mouseArea.pressed && root.enabled && !AtStyle.reduceMotion ? 0.965 : 1.0
+
+        Behavior on scale {
+            enabled: !AtStyle.reduceMotion
+            NumberAnimation {
+                duration: AtStyle.motionFast
+                easing.type: Easing.OutCubic
+            }
+        }
 
         color: {
             if (root.checked) {
@@ -50,29 +61,112 @@ FlatButton {
             }
 
             if (root.mouseArea.pressed) {
-                return AtStyle.pressed
+                return AtStyle.controlPressed
             }
 
-            return root.mouseArea.containsMouse ? AtStyle.hover : AtStyle.button
+            return root.mouseArea.containsMouse ? AtStyle.controlHover : AtStyle.controlNormal
+        }
+
+        Behavior on color {
+            enabled: !AtStyle.reduceMotion
+            ColorAnimation {
+                duration: AtStyle.motionFast
+                easing.type: Easing.OutCubic
+            }
+        }
+
+        border.width: 1
+        border.color: {
+            if (root.checked) {
+                return AtStyle.highContrastEffective
+                       ? AtStyle.accent
+                       : Utils.colorWithAlpha(AtStyle.accent, AtStyle.dark ? 0.44 : 0.30)
+            }
+
+            return AtStyle.highContrastEffective ? AtStyle.text : AtStyle.dividerHairline
+        }
+
+        Behavior on border.color {
+            enabled: !AtStyle.reduceMotion
+            ColorAnimation { duration: AtStyle.motionFast }
+        }
+
+        Rectangle {
+            anchors.top: parent.top
+            anchors.topMargin: 1
+            anchors.left: parent.left
+            anchors.right: parent.right
+            anchors.leftMargin: Math.max(5, parent.radius * 0.5)
+            anchors.rightMargin: Math.max(5, parent.radius * 0.5)
+
+            height: 1
+            visible: !AtStyle.highContrastEffective
+            color: AtStyle.specularTop
+            opacity: root.mouseArea.containsMouse && root.enabled && !root.mouseArea.pressed
+                     ? (AtStyle.dark ? 0.48 : 0.70)
+                     : 0.0
+
+            Behavior on opacity {
+                enabled: !AtStyle.reduceMotion
+                NumberAnimation { duration: AtStyle.motionFast }
+            }
         }
 
         NavigationFocusBorder {
             navigationCtrl: root.navigation
+            border.color: AtStyle.focusRing
+            border.width: AtStyle.highContrastEffective ? 2.5 : 2
         }
     }
 
     contentItem: Item {
-        implicitWidth: label.implicitWidth
-        implicitHeight: label.implicitHeight
+        implicitWidth: contentRow.implicitWidth
+        implicitHeight: contentRow.implicitHeight
     }
 
-    StyledTextLabel {
-        id: label
+    Row {
+        id: contentRow
 
         anchors.centerIn: parent
+        spacing: 4
 
-        text: root.text
-        font: AtStyle.font(12, Font.Medium)
-        color: root.checked ? AtStyle.ink : AtStyle.text2
+        scale: root.mouseArea.pressed && root.enabled && !AtStyle.reduceMotion ? 0.965 : 1.0
+
+        Behavior on scale {
+            enabled: !AtStyle.reduceMotion
+            NumberAnimation {
+                duration: AtStyle.motionFast
+                easing.type: Easing.OutCubic
+            }
+        }
+
+        AtIcon {
+            anchors.verticalCenter: parent.verticalCenter
+            width: 12
+            height: 12
+            name: root.shape
+            color: root.checked ? AtStyle.ink : AtStyle.text2
+            visible: !isEmpty
+
+            Behavior on color {
+                enabled: !AtStyle.reduceMotion
+                ColorAnimation { duration: AtStyle.motionFast }
+            }
+        }
+
+        StyledTextLabel {
+            id: label
+
+            anchors.verticalCenter: parent.verticalCenter
+
+            text: root.text
+            font: AtStyle.font(12, root.checked ? Font.DemiBold : Font.Medium)
+            color: root.checked ? AtStyle.ink : AtStyle.text2
+
+            Behavior on color {
+                enabled: !AtStyle.reduceMotion
+                ColorAnimation { duration: AtStyle.motionFast }
+            }
+        }
     }
 }

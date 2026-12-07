@@ -22,8 +22,10 @@
 import QtQuick 2.15
 import QtQuick.Layouts 1.15
 
+import Muse.Ui 1.0
 import Muse.UiComponents 1.0
 import MuseScore.Inspector 1.0
+import MuseScore.Atelier 1.0
 
 RowLayout {
     id: root
@@ -35,10 +37,13 @@ RowLayout {
     property alias text: label.text
     property alias navigation: toggle.navigation
 
+    readonly property bool atelierStyle: ui.theme.skin === "atelier"
+
     visible: propertyItem && propertyItem.isVisible
     enabled: propertyItem && propertyItem.isEnabled
 
-    spacing: 4
+    layoutDirection: atelierStyle ? Qt.RightToLeft : Qt.LeftToRight
+    spacing: atelierStyle ? 8 : 4
 
     ToggleButton {
         id: toggle
@@ -57,6 +62,8 @@ RowLayout {
 
         Layout.fillWidth: true
 
+        font: root.atelierStyle ? AtStyle.font(12) : ui.theme.bodyFont
+        color: root.atelierStyle ? AtStyle.text : ui.theme.fontPrimaryColor
         horizontalAlignment: Text.AlignLeft
     }
 }

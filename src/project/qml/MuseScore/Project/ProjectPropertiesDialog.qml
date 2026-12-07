@@ -25,17 +25,20 @@ import QtQuick.Layouts 1.15
 import Muse.Ui 1.0
 import Muse.UiComponents 1.0
 import MuseScore.Project 1.0
+import MuseScore.Atelier 1.0
 
 import "internal/Properties"
 
 StyledDialogView {
     id: root
 
+    readonly property bool isAtelier: ui.theme.skin === "atelier"
+
     title: qsTrc("project/properties", "Project properties")
 
     contentWidth: 680
-    contentHeight: 500
-    margins: 16
+    contentHeight: isAtelier ? 520 : 500
+    margins: isAtelier ? 20 : 16
 
     readonly property int propertyNameWidth: 160
     readonly property int propertyRowHorizontalSpacing: 8
@@ -64,40 +67,64 @@ StyledDialogView {
     ColumnLayout {
         anchors.fill: parent
 
-        spacing: 8
+        spacing: root.isAtelier ? 12 : 8
 
-        ProjectPropertiesView {
-            id: propertiesListView
-
-            propertiesModel: projectPropertiesModel
-
+        Rectangle {
             Layout.fillHeight: true
             Layout.fillWidth: true
+            radius: root.isAtelier ? 12 : 0
+            color: root.isAtelier ? AtStyle.cardSurface : "transparent"
+            border.width: root.isAtelier ? (AtStyle.highContrastEffective ? 1.5 : 1) : 0
+            border.color: AtStyle.cardBorder
+            clip: root.isAtelier
 
-            propertyNameWidth: root.propertyNameWidth
-            propertyRowHorizontalSpacing: root.propertyRowHorizontalSpacing
+            ProjectPropertiesView {
+                id: propertiesListView
 
-            navigationPanel: root.navigationPanel
-            navigationColumnStart: propertiesFileInfoPanel.navigationColumnEnd + 1
+                anchors.fill: parent
+                anchors.margins: root.isAtelier ? 10 : 0
+
+                propertiesModel: projectPropertiesModel
+
+                propertyNameWidth: root.propertyNameWidth
+                propertyRowHorizontalSpacing: root.propertyRowHorizontalSpacing
+
+                navigationPanel: root.navigationPanel
+                navigationColumnStart: propertiesFileInfoPanel.navigationColumnEnd + 1
+            }
         }
 
-        SeparatorLine {}
+        SeparatorLine {
+            visible: !root.isAtelier
+        }
 
-        ProjectPropertiesFileInfoPanel {
-            id: propertiesFileInfoPanel
-
-            propertiesModel: projectPropertiesModel
-
+        Rectangle {
             Layout.fillWidth: true
-            Layout.topMargin: 4
-            Layout.rightMargin: root.propertyRowRightMargin
-            Layout.bottomMargin: 8
+            Layout.topMargin: root.isAtelier ? 0 : 4
+            Layout.bottomMargin: root.isAtelier ? 2 : 8
+            implicitHeight: propertiesFileInfoPanel.implicitHeight + (root.isAtelier ? 20 : 0)
+            radius: root.isAtelier ? 10 : 0
+            color: root.isAtelier ? AtStyle.cell : "transparent"
+            border.width: root.isAtelier ? 1 : 0
+            border.color: AtStyle.dividerHairline
 
-            propertyNameWidth: root.propertyNameWidth
-            propertyRowHorizontalSpacing: root.propertyRowHorizontalSpacing
-            propertyRowRightMargin: root.propertyRowRightMargin
+            ProjectPropertiesFileInfoPanel {
+                id: propertiesFileInfoPanel
 
-            navigationPanel: root.navigationPanel
+                anchors.fill: parent
+                anchors.topMargin: root.isAtelier ? 10 : 0
+                anchors.bottomMargin: root.isAtelier ? 10 : 0
+                anchors.leftMargin: root.isAtelier ? 12 : 0
+                anchors.rightMargin: root.isAtelier ? 12 : root.propertyRowRightMargin
+
+                propertiesModel: projectPropertiesModel
+
+                propertyNameWidth: root.propertyNameWidth
+                propertyRowHorizontalSpacing: root.propertyRowHorizontalSpacing
+                propertyRowRightMargin: root.propertyRowRightMargin
+
+                navigationPanel: root.navigationPanel
+            }
         }
 
         ButtonBox {

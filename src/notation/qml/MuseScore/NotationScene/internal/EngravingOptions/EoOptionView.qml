@@ -29,10 +29,9 @@ import MuseScore.Atelier 1.0
 import "EoMusic.js" as EoMusic
 import "EoTitles.js" as EoTitles
 
-//! NOTE: an option of a page as the dialog shows it: the title on the left, the editor which the kind
-//! of the option asks for on the right (or under the title, if it needs the width), and a button
-//! which sets the option back to its default while it differs from it.
-//! The editors themselves are in editors/Eo*Editor.qml, chosen by EoEditor
+//! NOTE: an option row inside a section card: vivid modified-from-default accent indicator dot,
+//! title & optional hint on the left, concentric 8px editor control on the right (or full-width below),
+//! and a one-click reset button whenever the option differs from its default.
 FocusScope {
     id: root
 
@@ -81,7 +80,7 @@ FocusScope {
     //! NOTE: a title which is taken from a form ends with a colon, which a line of this list does not need
     readonly property string plainTitle: EoTitles.plain(option.fullTitle)
 
-    implicitHeight: content.implicitHeight
+    implicitHeight: content.implicitHeight + 12
     height: implicitHeight
 
     enabled: option.enabled
@@ -116,24 +115,29 @@ FocusScope {
         }
     }
 
-    //! NOTE: the option which the preview pane shows is clearly marked with a tinted card and accent indicator
+    //! NOTE: active option highlight inside the card with concentric 8px radius and left accent bar
     Rectangle {
         anchors.fill: parent
-        anchors.leftMargin: -8
-        anchors.rightMargin: -8
-        anchors.topMargin: -2
-        anchors.bottomMargin: -2
+        anchors.topMargin: 2
+        anchors.bottomMargin: 2
 
-        radius: 7
-        color: root.isActive ? AtStyle.cell : (rowHover.hovered && root.sids.length > 0 ? AtStyle.hover : "transparent")
+        radius: AtStyle.controlRadius
+        color: root.isActive ? AtStyle.cell
+                             : (rowHover.hovered && root.sids.length > 0 ? AtStyle.controlHover : "transparent")
         visible: root.isActive || (rowHover.hovered && root.sids.length > 0)
+
+        Behavior on color {
+            enabled: !AtStyle.reduceMotion
+            ColorAnimation { duration: AtStyle.motionFast }
+        }
 
         Rectangle {
             anchors.left: parent.left
+            anchors.leftMargin: 2
             anchors.top: parent.top
             anchors.bottom: parent.bottom
-            anchors.topMargin: 6
-            anchors.bottomMargin: 6
+            anchors.topMargin: 7
+            anchors.bottomMargin: 7
 
             width: 3
             radius: 1.5
@@ -145,25 +149,44 @@ FocusScope {
     Column {
         id: content
 
-        width: parent.width
+        x: 10
+        y: 6
+        width: Math.max(0, parent.width - 18)
         spacing: 8
 
-        // ----- the title, and the editor if it has room beside it -----
+        // ----- the title, modified dot, and the editor if it has room beside it -----
 
         Item {
             id: titleRow
 
             width: parent.width
-            height: Math.max(30, titleColumn.implicitHeight + 8, trailing.height)
+            height: Math.max(30, titleColumn.implicitHeight + 6, trailing.height)
 
             visible: root.hasTitleRow
+
+            //! NOTE: vivid per-row modified-from-default indicator dot
+            Rectangle {
+                id: modifiedDot
+
+                anchors.left: parent.left
+                anchors.top: parent.top
+                anchors.topMargin: Math.max(8, Math.round((titleRow.height - height) / 2))
+
+                width: 6
+                height: 6
+                radius: 3
+
+                visible: root.isModified
+                color: AtStyle.accent
+            }
 
             Column {
                 id: titleColumn
 
                 anchors.left: parent.left
+                anchors.leftMargin: root.isModified ? 12 : 0
                 anchors.right: trailing.left
-                anchors.rightMargin: 16
+                anchors.rightMargin: 14
                 anchors.verticalCenter: parent.verticalCenter
 
                 spacing: 2
@@ -175,7 +198,8 @@ FocusScope {
                     wrapMode: Text.WordWrap
 
                     text: root.plainTitle
-                    font: AtStyle.font(13)
+                    font: AtStyle.font(13, root.isModified ? Font.Medium : Font.Normal)
+                    color: AtStyle.text
                 }
 
                 StyledTextLabel {
@@ -185,7 +209,7 @@ FocusScope {
 
                     visible: Boolean(root.option.hint)
                     text: root.option.hint
-                    font: AtStyle.font(11.5)
+                    font: AtStyle.font(12)
                     color: AtStyle.text3
                 }
             }
@@ -236,6 +260,7 @@ FocusScope {
 
                         width: 26
                         height: 26
+                        radius: AtStyle.controlRadius
 
                         shape: "reset"
                         visible: root.isModified
@@ -312,10 +337,11 @@ FocusScope {
         Item {
             implicitHeight: linkButton.height
 
-            AtToolButton {
+            AtOutlineButton {
                 id: linkButton
 
-                height: 24
+                height: 26
+                pill: true
 
                 text: root.option.title
                 textFont: AtStyle.font(12, Font.Medium)

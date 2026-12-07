@@ -41,6 +41,9 @@ Item {
 
     required property AtelierShellView shell
 
+    readonly property Item backdropSourceItem: z0Backdrop
+    readonly property var glassBackdrop: Boolean(root.shell) ? root.shell.glassBackdrop : null
+
     readonly property string pageUri: "musescore://devtools"
 
     readonly property string leftPaneName: ""
@@ -50,65 +53,88 @@ Item {
 
     property string current: "settings"
 
-    Rectangle {
-        id: menuPane
+    readonly property int menuWidth: 240
 
-        anchors.left: parent.left
-        anchors.top: parent.top
-        anchors.bottom: parent.bottom
-        width: 240
+    // ---------- Z0: pure opaque dev tools content ----------
 
-        color: AtStyle.island2
+    Item {
+        id: z0Backdrop
 
-        DevToolsMenu {
-            anchors.fill: parent
-            anchors.rightMargin: 1
-
-            model: [
-                { "name": "settings", "title": "Settings" },
-                { "name": "gallery", "title": "UI Gallery" },
-                { "name": "interactive", "title": "Interactive" },
-                { "name": "crashhandler", "title": "Crash handler" },
-                { "name": "corruptscore", "title": "Corrupt score" },
-                { "name": "mpe", "title": "MPE" },
-                { "name": "extensions", "title": "Extensions" },
-                { "name": "navigation", "title": "KeyNav" }
-            ]
-
-            onSelected: function(name) {
-                root.current = name
-            }
-        }
+        anchors.fill: parent
 
         Rectangle {
-            anchors.right: parent.right
-            width: 1
-            height: parent.height
-            color: AtStyle.stroke
+            anchors.fill: parent
+            color: AtStyle.homeSurface
+        }
+
+        Loader {
+            anchors.fill: parent
+            anchors.topMargin: AtStyle.toolBarHeight
+            anchors.leftMargin: root.menuWidth + AtStyle.windowMargin + AtStyle.chromeGap
+
+            active: root.visible
+
+            sourceComponent: {
+                switch (root.current) {
+                case "settings": return settingsComp
+                case "gallery": return galleryComp
+                case "interactive": return interactiveComp
+                case "crashhandler": return crashhandlerComp
+                case "corruptscore": return corruptScoreComp
+                case "mpe": return mpeComp
+                case "extensions": return extensionsComp
+                case "navigation": return keynavComp
+                }
+
+                return settingsComp
+            }
         }
     }
 
-    Loader {
-        anchors.left: menuPane.right
-        anchors.right: parent.right
-        anchors.top: parent.top
-        anchors.bottom: parent.bottom
+    // ---------- Z1: floating glass dev tools navigation sidebar ----------
 
-        active: root.visible
+    Item {
+        id: z1Chrome
 
-        sourceComponent: {
-            switch (root.current) {
-            case "settings": return settingsComp
-            case "gallery": return galleryComp
-            case "interactive": return interactiveComp
-            case "crashhandler": return crashhandlerComp
-            case "corruptscore": return corruptScoreComp
-            case "mpe": return mpeComp
-            case "extensions": return extensionsComp
-            case "navigation": return keynavComp
+        anchors.fill: parent
+        z: 10
+
+        AtGlassSurface {
+            id: menuPane
+
+            tier: "pane"
+            backdrop: root.glassBackdrop
+            radius: AtStyle.paneRadius
+
+            x: AtStyle.windowMargin
+            y: AtStyle.toolBarHeight
+            width: root.menuWidth
+            height: Math.max(0, parent.height - AtStyle.toolBarHeight - AtStyle.windowMargin)
+
+            MouseArea {
+                anchors.fill: parent
+                acceptedButtons: Qt.AllButtons
+                onWheel: function(wheel) { wheel.accepted = true }
             }
 
-            return settingsComp
+            DevToolsMenu {
+                anchors.fill: parent
+
+                model: [
+                    { "name": "settings", "title": "Settings" },
+                    { "name": "gallery", "title": "UI Gallery" },
+                    { "name": "interactive", "title": "Interactive" },
+                    { "name": "crashhandler", "title": "Crash handler" },
+                    { "name": "corruptscore", "title": "Corrupt score" },
+                    { "name": "mpe", "title": "MPE" },
+                    { "name": "extensions", "title": "Extensions" },
+                    { "name": "navigation", "title": "KeyNav" }
+                ]
+
+                onSelected: function(name) {
+                    root.current = name
+                }
+            }
         }
     }
 

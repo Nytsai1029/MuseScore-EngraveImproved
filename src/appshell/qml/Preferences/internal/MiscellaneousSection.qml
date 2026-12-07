@@ -27,6 +27,7 @@ import Muse.UiComponents 1.0
 BaseSection {
     id: root
 
+    sectionKey: "miscellaneous"
     title: qsTrc("appshell/preferences", "Miscellaneous")
 
     property alias selectionProximity: selectionProximityControl.currentValue
@@ -40,7 +41,7 @@ BaseSection {
 
         columnWidth: root.columnWidth
         spacing: root.columnSpacing
-        control.width: 60
+        control.width: root.atelierStyle ? 96 : 60
 
         minValue: 1
         maxValue: 99

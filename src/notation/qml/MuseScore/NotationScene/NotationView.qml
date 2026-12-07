@@ -40,10 +40,19 @@ FocusScope {
     property alias startWithWholePage: notationView.startWithWholePage
 
     property alias paintView: notationView
+    property alias mipmapEnabled: notationView.mipmapEnabled
+    readonly property alias contentRevision: notationView.contentRevision
+    readonly property alias paintRevision: notationView.paintRevision
 
     property alias isNavigatorVisible: notationNavigator.visible
     property alias isBraillePanelVisible: brailleViewLoader.active
     property alias isMainView: notationView.isMainView
+
+    property alias leftViewportInset: notationView.leftViewportInset
+    property alias rightViewportInset: notationView.rightViewportInset
+    property alias topViewportInset: notationView.topViewportInset
+    property alias bottomViewportInset: notationView.bottomViewportInset
+    property alias deferInsetZoomUpdate: notationView.deferInsetZoomUpdate
 
     //! NOTE: the tabs of the open scores and parts above the view
     property alias tabPanelAllowed: tabPanel.allowed
@@ -103,6 +112,11 @@ FocusScope {
 
                 verticalScrollbarSize: view.verticalScrollbarSize
                 startVerticalScrollPosition: view.startVerticalScrollPosition
+
+                leftViewportInset: view.leftViewportInset
+                rightViewportInset: view.rightViewportInset
+                topViewportInset: view.topViewportInset
+                bottomViewportInset: view.bottomViewportInset
 
                 NotationPaintView {
                     id: notationView
@@ -172,7 +186,9 @@ FocusScope {
                     }
 
                     onViewportChanged: {
-                        notationNavigator.setCursorRect(viewport)
+                        if (notationNavigator.visible) {
+                            notationNavigator.setCursorRect(viewport)
+                        }
                     }
 
                     ContextMenuLoader {
@@ -223,8 +239,15 @@ FocusScope {
                     }
 
                     NotationRegionsBeingProcessedView {
-                        notationViewRect: Qt.rect(notationView.x, notationView.y, notationView.width, notationView.height)
-                        notationViewMatrix: notationView.matrix
+                        id: regionsBeingProcessed
+                        notationViewRect: active ? Qt.rect(notationView.x, notationView.y, notationView.width, notationView.height) : Qt.rect(0, 0, 0, 0)
+                    }
+
+                    Binding {
+                        target: regionsBeingProcessed
+                        property: "notationViewMatrix"
+                        value: notationView.matrix
+                        when: regionsBeingProcessed.active
                     }
                 }
 
@@ -254,6 +277,10 @@ FocusScope {
                 SplitView.minimumHeight: 30
 
                 sourceComponent: notationNavigator.visible ? navigatorComp : null
+
+                onLoaded: {
+                    setCursorRect(notationView.viewport)
+                }
 
                 function setCursorRect(viewport) {
                     if (notationNavigator.item) {

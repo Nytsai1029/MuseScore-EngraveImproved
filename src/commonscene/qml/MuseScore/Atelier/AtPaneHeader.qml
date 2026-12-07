@@ -24,7 +24,8 @@ import QtQuick 2.15
 import Muse.Ui 1.0
 import Muse.UiComponents 1.0
 
-//! NOTE: the title of a pane, with an optional line below it and an optional button on the right
+//! NOTE: the title of a pane, with a subtle bottom hairline that deepens when scrolled
+//! and an optional trailing button row on the right
 Item {
     id: root
 
@@ -32,6 +33,7 @@ Item {
     property string subtitle: ""
 
     property bool separatorVisible: false
+    property bool scrolled: false
 
     property int leftPadding: 16
     property int rightPadding: 10
@@ -53,7 +55,8 @@ Item {
             width: parent.width
             horizontalAlignment: Text.AlignLeft
             text: root.title
-            font: AtStyle.font(15, Font.DemiBold)
+            font: AtStyle.font(14, Font.DemiBold)
+            color: AtStyle.text
         }
 
         StyledTextLabel {
@@ -63,7 +66,7 @@ Item {
             horizontalAlignment: Text.AlignLeft
             visible: Boolean(root.subtitle)
             text: root.subtitle
-            font: AtStyle.font(12)
+            font: AtStyle.font(11.5)
             color: AtStyle.text2
             wrapMode: Text.WordWrap
             maximumLineCount: 2
@@ -84,7 +87,35 @@ Item {
         anchors.bottom: parent.bottom
         width: parent.width
         height: 1
-        visible: root.separatorVisible
-        color: AtStyle.stroke
+
+        opacity: root.scrolled || root.separatorVisible ? 1.0 : 0.0
+        visible: opacity > 0.001
+
+        color: {
+            if (root.scrolled) {
+                if (AtStyle.highContrastEffective) {
+                    return AtStyle.text
+                }
+                return AtStyle.dark ? Qt.rgba(1, 1, 1, 0.16) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.14)
+            }
+
+            return AtStyle.dividerHairline
+        }
+
+        Behavior on opacity {
+            enabled: !AtStyle.reduceMotion
+            NumberAnimation {
+                duration: AtStyle.motionFast
+                easing.type: Easing.OutCubic
+            }
+        }
+
+        Behavior on color {
+            enabled: !AtStyle.reduceMotion
+            ColorAnimation {
+                duration: AtStyle.motionFast
+                easing.type: Easing.OutCubic
+            }
+        }
     }
 }

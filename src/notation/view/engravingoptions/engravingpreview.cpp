@@ -155,6 +155,23 @@ void EngravingPreview::setOverrides(const QVariantMap& overrides)
     invalidateLayout();
 }
 
+QVariantMap EngravingPreview::sessionOverrides() const
+{
+    return m_sessionOverrides;
+}
+
+void EngravingPreview::setSessionOverrides(const QVariantMap& overrides)
+{
+    if (m_sessionOverrides == overrides) {
+        return;
+    }
+
+    m_sessionOverrides = overrides;
+    emit sessionOverridesChanged();
+
+    invalidateLayout();
+}
+
 double EngravingPreview::systemWidth() const
 {
     return m_systemWidth;
@@ -611,10 +628,13 @@ void EngravingPreview::enqueue()
 //   Making the picture
 //---------------------------------------------------------
 
-//! NOTE The values the picture sets: those of the page, and the one which is dragged
+//! NOTE The values the picture sets: buffered session edits, then those of the page, and the one which is dragged
 std::vector<EngravingPreviewRenderer::Override> EngravingPreview::currentOverrides() const
 {
-    QVariantMap values = m_overrides;
+    QVariantMap values = m_sessionOverrides;
+    for (auto it = m_overrides.constBegin(); it != m_overrides.constEnd(); ++it) {
+        values.insert(it.key(), it.value());
+    }
     if (isDragging() && !m_dragActiveSid.isEmpty()) {
         values.insert(m_dragActiveSid, m_dragValue);
     }

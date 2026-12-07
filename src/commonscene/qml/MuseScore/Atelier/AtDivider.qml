@@ -21,19 +21,23 @@
  */
 import QtQuick 2.15
 
-//! NOTE: a thin vertical line between groups of buttons
+//! NOTE: a thin hairline divider between groups of controls
 Item {
+    id: root
+
+    property int orientation: Qt.Vertical
     property int lineHeight: 18
     property int sideMargin: 6
 
-    implicitWidth: 1 + 2 * sideMargin
-    implicitHeight: lineHeight
+    readonly property bool isHorizontal: orientation === Qt.Horizontal
+
+    implicitWidth: isHorizontal ? (parent ? parent.width : 0) : 1 + 2 * sideMargin
+    implicitHeight: isHorizontal ? 1 + 2 * sideMargin : lineHeight
 
     Rectangle {
-        anchors.horizontalCenter: parent.horizontalCenter
-        y: 0
-        width: 1
-        height: parent.lineHeight
-        color: AtStyle.stroke2
+        anchors.centerIn: parent
+        width: root.isHorizontal ? parent.width : 1
+        height: root.isHorizontal ? 1 : root.lineHeight
+        color: AtStyle.dividerHairline
     }
 }

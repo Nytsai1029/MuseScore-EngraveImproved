@@ -27,9 +27,12 @@ import MuseScore.AppShell 1.0
 import MuseScore.Atelier 1.0
 import MuseScore.NotationScene 1.0
 
-//! NOTE: what is selected on the left; concert pitch, the view mode and the zoom on the right
-Rectangle {
+//! NOTE: two detached floating bottom Liquid Glass pills positioned over the center canvas span:
+//! left semantic selection pill (auto-hides when empty) and right view/zoom control pill.
+Item {
     id: root
+
+    property var glassBackdrop: null
 
     property NavigationSection navigationSection: NavigationSection {
         name: "NotationStatusBar"
@@ -37,13 +40,36 @@ Rectangle {
         order: 8
     }
 
-    //! NOTE: e.g. "Note; Pitch: F5; Duration: Half; …" (empty if nothing is selected)
+    //! NOTE: raw accessibility string kept intact for Properties header parsing
+    //! (e.g. "Note; Pitch: F5; Duration: Half; …", empty if nothing is selected)
     readonly property string selectionInfo: model.accessibilityInfo
+
+    //! NOTE: concise middle-dot formatted selection summary for the floating left pill
+    readonly property string formattedSelectionInfo: {
+        if (!Boolean(root.selectionInfo)) {
+            return ""
+        }
+
+        var rawParts = String(root.selectionInfo).split(/[;；]\s*/)
+        var formatted = []
+        for (var i = 0; i < rawParts.length; ++i) {
+            var part = rawParts[i].trim()
+            if (!part) {
+                continue
+            }
+
+            // Strip redundant Pitch/Duration prefixes in EN/zh_CN while preserving meaningful labels
+            part = part.replace(/^(?:Pitch|Duration|音高|时值)\s*[:：]\s*/i, "")
+            part = part.replace(/\s*[:：]\s*/, " ")
+            formatted.push(part)
+        }
+
+        return formatted.join(" · ")
+    }
 
     property bool isEngrave: false
 
     height: AtStyle.statusBarHeight
-    color: AtStyle.island
 
     NotationStatusBarModel {
         id: model
@@ -74,428 +100,498 @@ Rectangle {
         enabled: root.enabled && root.visible
     }
 
-    Rectangle {
-        width: parent.width
-        height: 1
-        color: AtStyle.stroke
-    }
+    // ---------- Left floating semantic status pill (auto-hides when empty) ----------
 
-    StyledTextLabel {
+    AtGlassSurface {
+        id: leftPill
+
+        readonly property real maxAvailableWidth: Math.max(0, root.width - rightPill.width - AtStyle.chromeGap)
+        readonly property bool shouldShow: Boolean(root.formattedSelectionInfo) && maxAvailableWidth >= 72
+
         anchors.left: parent.left
-        anchors.leftMargin: 14
-        anchors.right: controls.left
-        anchors.rightMargin: 16
         anchors.verticalCenter: parent.verticalCenter
 
-        horizontalAlignment: Text.AlignLeft
-        text: root.selectionInfo
-        font: AtStyle.font(11.5)
-        color: AtStyle.text2
-    }
+        width: Math.min(maxAvailableWidth, selectionLabel.implicitWidth + 24)
+        height: AtStyle.statusBarHeight
 
-    Row {
-        id: controls
+        tier: "pill"
+        backdrop: root.glassBackdrop
 
-        anchors.right: parent.right
-        anchors.rightMargin: 8
-        anchors.verticalCenter: parent.verticalCenter
+        opacity: shouldShow ? 1.0 : 0.0
+        visible: opacity > 0.001
+        enabled: shouldShow
 
-        spacing: 2
+        Behavior on opacity {
+            enabled: !AtStyle.reduceMotion
+            NumberAnimation {
+                duration: AtStyle.motionFast
+                easing.type: Easing.OutCubic
+            }
+        }
+
+        MouseArea {
+            anchors.fill: parent
+            hoverEnabled: true
+            acceptedButtons: Qt.AllButtons
+
+            onWheel: function(wheel) {
+                wheel.accepted = true
+            }
+
+            onContainsMouseChanged: {
+                if (selectionLabel.truncated && containsMouse) {
+                    ui.tooltip.show(leftPill, root.formattedSelectionInfo, "", "")
+                } else {
+                    ui.tooltip.hide(leftPill)
+                }
+            }
+        }
 
         StyledTextLabel {
-            id: engraveStepLabel
+            id: selectionLabel
 
+            anchors.left: parent.left
+            anchors.leftMargin: 12
+            anchors.right: parent.right
+            anchors.rightMargin: 12
             anchors.verticalCenter: parent.verticalCenter
-            visible: root.isEngrave
 
-            //: %1 is the current Engrave nudge step in staff spaces (e.g. 0.1)
-            text: Qt.platform.os === "osx"
-                  ? qsTrc("appshell", "Nudge %1 sp · ⌘ 1 sp · ⇧ 0.25 sp").arg(Number(engraveModel.nudgeStep))
-                  : qsTrc("appshell", "Nudge %1 sp · Ctrl 1 sp · Shift 0.25 sp").arg(Number(engraveModel.nudgeStep))
-            font: AtStyle.font(11.5)
-            color: AtStyle.text3
+            horizontalAlignment: Text.AlignLeft
+            elide: Text.ElideRight
+
+            text: root.formattedSelectionInfo
+            font: AtStyle.tabularFont(11.5, Font.Medium)
+            color: AtStyle.text2
+        }
+    }
+
+    // ---------- Right floating view & zoom pill ----------
+
+    AtGlassSurface {
+        id: rightPill
+
+        anchors.right: parent.right
+        anchors.verticalCenter: parent.verticalCenter
+
+        width: Math.min(root.width, controls.implicitWidth + 6)
+        height: AtStyle.statusBarHeight
+
+        tier: "pill"
+        backdrop: root.glassBackdrop
+
+        MouseArea {
+            anchors.fill: parent
+            acceptedButtons: Qt.AllButtons
+            onWheel: function(wheel) { wheel.accepted = true }
         }
 
-        AtDivider {
-            anchors.verticalCenter: parent.verticalCenter
-            visible: engraveStepLabel.visible
-            lineHeight: 14
-            sideMargin: 5
-        }
+        Row {
+            id: controls
 
-        AtToolButton {
-            id: consistencyButton
+            anchors.centerIn: parent
+            spacing: 2
 
-            anchors.verticalCenter: parent.verticalCenter
-            height: 22
-            radius: 6
+            AtToolButton {
+                id: consistencyButton
 
-            visible: consistencyModel.hasDifferences && !consistencyModel.isDismissed
-            enabled: visible
+                anchors.verticalCenter: parent.verticalCenter
+                radius: height / 2
+                height: 24
 
-            shape: "warning"
-            shapeColor: AtStyle.guide
-            //: %n is the number of places where the layout differs from the saved one
-            text: qsTrc("notation/layoutconsistency", "Layout differs from the saved one (%n place(s))", "",
-                        consistencyModel.differenceCount)
-            textFont: AtStyle.font(11.5)
+                visible: consistencyModel.hasDifferences && !consistencyModel.isDismissed
+                enabled: visible
 
-            checked: consistencyPopup.isOpened
-            checkedStyle: "soft"
+                shape: "warning"
+                shapeColor: AtStyle.guide
+                contentColor: AtStyle.guide
+                //: %n is the number of places where the layout differs from the saved one
+                text: qsTrc("notation/layoutconsistency", "Layout differs from the saved one (%n place(s))", "",
+                            consistencyModel.differenceCount)
+                textFont: AtStyle.font(11.5, Font.Medium)
 
-            navigation.name: "LayoutConsistency"
-            navigation.panel: navPanel
-            navigation.order: 0
-            navigation.enabled: visible
+                checked: consistencyPopup.isOpened
+                checkedStyle: "soft"
 
-            onVisibleChanged: {
-                if (!visible && consistencyPopup.isOpened) {
-                    consistencyPopup.close()
+                navigation.name: "LayoutConsistency"
+                navigation.panel: navPanel
+                navigation.order: 0
+                navigation.enabled: visible
+
+                onVisibleChanged: {
+                    if (!visible && consistencyPopup.isOpened) {
+                        consistencyPopup.close()
+                    }
                 }
-            }
 
-            onClicked: {
-                consistencyPopup.toggleOpened()
-            }
+                onClicked: {
+                    consistencyPopup.toggleOpened()
+                }
 
-            StyledPopupView {
-                id: consistencyPopup
+                StyledPopupView {
+                    id: consistencyPopup
 
-                objectName: "LayoutConsistencyPopup"
-                placementPolicies: PopupView.PreferAbove
-                margins: 12
-                contentWidth: 356
-                contentHeight: popupContent.implicitHeight
-                navigationSection.name: "LayoutConsistencyPopup"
+                    objectName: "LayoutConsistencyPopup"
+                    placementPolicies: PopupView.PreferAbove
+                    margins: 12
+                    contentWidth: 356
+                    contentHeight: popupContent.implicitHeight
+                    navigationSection.name: "LayoutConsistencyPopup"
 
-                Column {
-                    id: popupContent
+                    Column {
+                        id: popupContent
 
-                    width: 356
-                    spacing: 10
+                        width: 356
+                        spacing: 10
 
-                    NavigationPanel {
-                        id: popupNavPanel
+                        NavigationPanel {
+                            id: popupNavPanel
 
-                        name: "LayoutConsistencyList"
-                        section: consistencyPopup.navigationSection
-                        order: 1
-                        direction: NavigationPanel.Vertical
-                        enabled: consistencyPopup.isOpened
-                    }
-
-                    StyledTextLabel {
-                        width: parent.width
-                        horizontalAlignment: Text.AlignLeft
-                        wrapMode: Text.WordWrap
-
-                        text: {
-                            if (consistencyModel.isSameProgram) {
-                                return qsTrc("notation/layoutconsistency",
-                                             "After opening, this score is not laid out as it was when it was "
-                                             + "saved. This is a defect of the program; the places are listed below.")
-                            }
-                            if (Boolean(consistencyModel.savedProgram)) {
-                                return qsTrc("notation/layoutconsistency",
-                                             "This score was saved by another version (%1). Its layout has changed "
-                                             + "in the places listed below.").arg(consistencyModel.savedProgram)
-                            }
-                            return qsTrc("notation/layoutconsistency",
-                                         "This score was saved by another version. Its layout has changed in the "
-                                         + "places listed below.")
+                            name: "LayoutConsistencyList"
+                            section: consistencyPopup.navigationSection
+                            order: 1
+                            direction: NavigationPanel.Vertical
+                            enabled: consistencyPopup.isOpened
                         }
-                        font: AtStyle.font(12)
-                        color: AtStyle.text
-                    }
 
-                    Rectangle {
-                        width: parent.width
-                        height: 1
-                        color: AtStyle.stroke
-                    }
+                        StyledTextLabel {
+                            width: parent.width
+                            horizontalAlignment: Text.AlignLeft
+                            wrapMode: Text.WordWrap
 
-                    StyledListView {
-                        id: diffList
+                            text: {
+                                if (consistencyModel.isSameProgram) {
+                                    return qsTrc("notation/layoutconsistency",
+                                                 "After opening, this score is not laid out as it was when it was "
+                                                 + "saved. This is a defect of the program; the places are listed below.")
+                                }
+                                if (Boolean(consistencyModel.savedProgram)) {
+                                    return qsTrc("notation/layoutconsistency",
+                                                 "This score was saved by another version (%1). Its layout has changed "
+                                                 + "in the places listed below.").arg(consistencyModel.savedProgram)
+                                }
+                                return qsTrc("notation/layoutconsistency",
+                                             "This score was saved by another version. Its layout has changed in the "
+                                             + "places listed below.")
+                            }
+                            font: AtStyle.font(12)
+                            color: AtStyle.text
+                        }
 
-                        width: parent.width
-                        height: Math.min(contentHeight, 322)
-                        topMargin: 2
-                        bottomMargin: 2
-                        clip: true
-                        spacing: 2
+                        Rectangle {
+                            width: parent.width
+                            height: 1
+                            color: AtStyle.dividerHairline
+                        }
 
-                        model: consistencyModel.differences
+                        StyledListView {
+                            id: diffList
 
-                        delegate: Rectangle {
-                            id: diffRow
+                            width: parent.width
+                            height: Math.min(contentHeight, 322)
+                            topMargin: 2
+                            bottomMargin: 2
+                            clip: true
+                            spacing: 2
 
-                            required property var modelData
-                            required property int index
+                            model: consistencyModel.differences
 
-                            readonly property bool locatable: Boolean(modelData.canLocate)
+                            delegate: Rectangle {
+                                id: diffRow
 
-                            x: 2
-                            width: diffList.width - 4
-                            height: rowColumn.implicitHeight + 10
-                            radius: 6
-                            color: locatable && rowMouse.pressed ? AtStyle.pressed
-                                   : (locatable && rowMouse.containsMouse ? AtStyle.hover : "transparent")
+                                required property var modelData
+                                required property int index
 
-                            NavigationControl {
-                                id: rowNav
+                                readonly property bool locatable: Boolean(modelData.canLocate)
 
-                                name: "LayoutDiff_" + diffRow.index
-                                panel: popupNavPanel
-                                row: diffRow.index
-                                enabled: diffRow.locatable && consistencyPopup.isOpened
-                                accessible.role: MUAccessible.Button
-                                accessible.name: Boolean(diffRow.modelData.title)
-                                                 ? diffRow.modelData.title + ": " + diffRow.modelData.detail
-                                                 : diffRow.modelData.detail
+                                x: 2
+                                width: diffList.width - 4
+                                height: rowColumn.implicitHeight + 10
+                                radius: AtStyle.controlRadius
+                                color: locatable && rowMouse.pressed ? AtStyle.controlPressed
+                                       : (locatable && rowMouse.containsMouse ? AtStyle.controlHover : "transparent")
 
-                                onTriggered: {
-                                    consistencyModel.locate(diffRow.index)
-                                    consistencyPopup.close()
+                                NavigationControl {
+                                    id: rowNav
+
+                                    name: "LayoutDiff_" + diffRow.index
+                                    panel: popupNavPanel
+                                    row: diffRow.index
+                                    enabled: diffRow.locatable && consistencyPopup.isOpened
+                                    accessible.role: MUAccessible.Button
+                                    accessible.name: Boolean(diffRow.modelData.title)
+                                                     ? diffRow.modelData.title + ": " + diffRow.modelData.detail
+                                                     : diffRow.modelData.detail
+
+                                    onTriggered: {
+                                        consistencyModel.locate(diffRow.index)
+                                        consistencyPopup.close()
+                                    }
+                                }
+
+                                NavigationFocusBorder {
+                                    navigationCtrl: rowNav
+                                    border.color: AtStyle.focusRing
+                                    border.width: AtStyle.highContrastEffective ? 2.5 : 2
+                                }
+
+                                Column {
+                                    id: rowColumn
+
+                                    anchors.left: parent.left
+                                    anchors.right: parent.right
+                                    anchors.leftMargin: 8
+                                    anchors.rightMargin: 8
+                                    anchors.verticalCenter: parent.verticalCenter
+                                    spacing: 2
+
+                                    StyledTextLabel {
+                                        width: parent.width
+                                        horizontalAlignment: Text.AlignLeft
+                                        wrapMode: Text.WordWrap
+                                        visible: Boolean(diffRow.modelData.title)
+
+                                        text: diffRow.modelData.title
+                                        font: AtStyle.font(11.5, Font.Medium)
+                                        color: AtStyle.text
+                                    }
+
+                                    StyledTextLabel {
+                                        width: parent.width
+                                        horizontalAlignment: Text.AlignLeft
+                                        wrapMode: Text.WordWrap
+
+                                        text: diffRow.modelData.detail
+                                        font: AtStyle.font(11.5)
+                                        color: AtStyle.text2
+                                    }
+                                }
+
+                                MouseArea {
+                                    id: rowMouse
+
+                                    anchors.fill: parent
+                                    hoverEnabled: diffRow.locatable
+                                    enabled: diffRow.locatable
+                                    cursorShape: diffRow.locatable ? Qt.PointingHandCursor : Qt.ArrowCursor
+
+                                    onClicked: {
+                                        consistencyModel.locate(diffRow.index)
+                                        consistencyPopup.close()
+                                    }
                                 }
                             }
+                        }
 
-                            NavigationFocusBorder {
-                                navigationCtrl: rowNav
-                            }
+                        StyledTextLabel {
+                            width: parent.width
+                            horizontalAlignment: Text.AlignLeft
+                            wrapMode: Text.WordWrap
+                            visible: consistencyModel.differenceCount > consistencyModel.differences.length
 
-                            Column {
-                                id: rowColumn
+                            //: %1 is the number of displayed places, %2 is the total number of differences
+                            text: qsTrc("notation/layoutconsistency", "Showing the first %1 of %2 places.")
+                                  .arg(consistencyModel.differences.length)
+                                  .arg(consistencyModel.differenceCount)
+                            font: AtStyle.font(11.5)
+                            color: AtStyle.text3
+                        }
 
-                                anchors.left: parent.left
+                        Rectangle {
+                            width: parent.width
+                            height: 1
+                            color: AtStyle.dividerHairline
+                        }
+
+                        Item {
+                            width: parent.width
+                            height: dismissButton.height
+
+                            AtToolButton {
+                                id: dismissButton
+
                                 anchors.right: parent.right
-                                anchors.leftMargin: 8
-                                anchors.rightMargin: 8
-                                anchors.verticalCenter: parent.verticalCenter
-                                spacing: 2
+                                height: 26
+                                radius: AtStyle.controlRadius
 
-                                StyledTextLabel {
-                                    width: parent.width
-                                    horizontalAlignment: Text.AlignLeft
-                                    wrapMode: Text.WordWrap
-                                    visible: Boolean(diffRow.modelData.title)
+                                text: qsTrc("notation/layoutconsistency", "Do not show again for this score")
+                                textFont: AtStyle.font(11.5, Font.Medium)
+                                contentColor: AtStyle.text2
 
-                                    text: diffRow.modelData.title
-                                    font: AtStyle.font(11.5, Font.Medium)
-                                    color: AtStyle.text
-                                }
-
-                                StyledTextLabel {
-                                    width: parent.width
-                                    horizontalAlignment: Text.AlignLeft
-                                    wrapMode: Text.WordWrap
-
-                                    text: diffRow.modelData.detail
-                                    font: AtStyle.font(11.5)
-                                    color: AtStyle.text2
-                                }
-                            }
-
-                            MouseArea {
-                                id: rowMouse
-
-                                anchors.fill: parent
-                                hoverEnabled: diffRow.locatable
-                                enabled: diffRow.locatable
-                                cursorShape: diffRow.locatable ? Qt.PointingHandCursor : Qt.ArrowCursor
+                                navigation.name: "DismissLayoutConsistency"
+                                navigation.panel: popupNavPanel
+                                navigation.row: 1000
 
                                 onClicked: {
-                                    consistencyModel.locate(diffRow.index)
                                     consistencyPopup.close()
+                                    consistencyModel.dismiss()
                                 }
                             }
                         }
                     }
+                }
+            }
 
-                    StyledTextLabel {
-                        width: parent.width
-                        horizontalAlignment: Text.AlignLeft
-                        wrapMode: Text.WordWrap
-                        visible: consistencyModel.differenceCount > consistencyModel.differences.length
+            AtDivider {
+                anchors.verticalCenter: parent.verticalCenter
+                visible: consistencyButton.visible
+                lineHeight: 14
+                sideMargin: 3
+            }
 
-                        //: %1 is the number of displayed places, %2 is the total number of differences
-                        text: qsTrc("notation/layoutconsistency", "Showing the first %1 of %2 places.")
-                              .arg(consistencyModel.differences.length)
-                              .arg(consistencyModel.differenceCount)
-                        font: AtStyle.font(11.5)
-                        color: AtStyle.text3
-                    }
+            StyledTextLabel {
+                id: engraveStepLabel
 
-                    Rectangle {
-                        width: parent.width
-                        height: 1
-                        color: AtStyle.stroke
-                    }
+                anchors.verticalCenter: parent.verticalCenter
+                leftPadding: 9
+                rightPadding: 3
+                visible: root.isEngrave && !consistencyButton.visible && root.width >= 540
 
-                    Item {
-                        width: parent.width
-                        height: dismissButton.height
+                //: %1 is the current Engrave nudge step in staff spaces (e.g. 0.1)
+                text: Qt.platform.os === "osx"
+                      ? qsTrc("appshell", "Nudge %1 sp · ⌘ 1 sp · ⇧ 0.25 sp").arg(Number(engraveModel.nudgeStep))
+                      : qsTrc("appshell", "Nudge %1 sp · Ctrl 1 sp · Shift 0.25 sp").arg(Number(engraveModel.nudgeStep))
+                font: AtStyle.tabularFont(11.5, Font.Medium)
+                color: AtStyle.text3
+            }
 
-                        AtToolButton {
-                            id: dismissButton
+            AtDivider {
+                anchors.verticalCenter: parent.verticalCenter
+                visible: engraveStepLabel.visible
+                lineHeight: 14
+                sideMargin: 3
+            }
 
-                            anchors.right: parent.right
-                            height: 24
-                            radius: 6
+            AtToolButton {
+                anchors.verticalCenter: parent.verticalCenter
+                radius: height / 2
+                height: 24
 
-                            text: qsTrc("notation/layoutconsistency", "Do not show again for this score")
-                            textFont: AtStyle.font(11.5)
-                            contentColor: AtStyle.text2
+                shape: "concert-pitch"
+                text: model.concertPitchItem.title
+                textFont: AtStyle.font(11.5, Font.Medium)
 
-                            navigation.name: "DismissLayoutConsistency"
-                            navigation.panel: popupNavPanel
-                            navigation.row: 1000
+                checked: model.concertPitchItem.checked
+                checkedStyle: "soft"
+                enabled: model.concertPitchItem.enabled
 
-                            onClicked: {
-                                consistencyPopup.close()
-                                consistencyModel.dismiss()
-                            }
-                        }
+                toolTipTitle: model.concertPitchItem.title
+                toolTipDescription: model.concertPitchItem.description
+
+                navigation.name: "ConcertPitch"
+                navigation.panel: navPanel
+                navigation.order: 1
+
+                onClicked: {
+                    model.toggleConcertPitch()
+                }
+            }
+
+            AtToolButton {
+                anchors.verticalCenter: parent.verticalCenter
+                radius: height / 2
+                height: 24
+
+                text: Boolean(model.currentViewMode) ? model.currentViewMode.title : ""
+                textFont: AtStyle.font(11.5, Font.Medium)
+                hasMenuArrow: true
+
+                checked: viewModeMenu.isMenuOpened
+                checkedStyle: "soft"
+
+                navigation.name: "ViewMode"
+                navigation.panel: navPanel
+                navigation.order: 2
+
+                onClicked: {
+                    viewModeMenu.toggleOpened(model.availableViewModeList)
+                }
+
+                StyledMenuLoader {
+                    id: viewModeMenu
+
+                    onHandleMenuItem: function(itemId) {
+                        model.setCurrentViewMode(itemId)
                     }
                 }
             }
-        }
 
-        AtDivider {
-            anchors.verticalCenter: parent.verticalCenter
-            visible: consistencyButton.visible
-            lineHeight: 14
-            sideMargin: 5
-        }
-
-        AtToolButton {
-            anchors.verticalCenter: parent.verticalCenter
-            height: 22
-            radius: 6
-
-            shape: "concert-pitch"
-            text: model.concertPitchItem.title
-            textFont: AtStyle.font(11.5)
-
-            checked: model.concertPitchItem.checked
-            checkedStyle: "soft"
-            enabled: model.concertPitchItem.enabled
-
-            toolTipTitle: model.concertPitchItem.title
-            toolTipDescription: model.concertPitchItem.description
-
-            navigation.name: "ConcertPitch"
-            navigation.panel: navPanel
-            navigation.order: 1
-
-            onClicked: {
-                model.toggleConcertPitch()
-            }
-        }
-
-        AtToolButton {
-            anchors.verticalCenter: parent.verticalCenter
-            height: 22
-            radius: 6
-
-            text: Boolean(model.currentViewMode) ? model.currentViewMode.title : ""
-            textFont: AtStyle.font(11.5)
-            hasMenuArrow: true
-
-            checked: viewModeMenu.isMenuOpened
-            checkedStyle: "soft"
-
-            navigation.name: "ViewMode"
-            navigation.panel: navPanel
-            navigation.order: 2
-
-            onClicked: {
-                viewModeMenu.toggleOpened(model.availableViewModeList)
+            AtDivider {
+                anchors.verticalCenter: parent.verticalCenter
+                lineHeight: 14
+                sideMargin: 3
             }
 
-            StyledMenuLoader {
-                id: viewModeMenu
+            AtToolButton {
+                anchors.verticalCenter: parent.verticalCenter
+                pill: true
+                width: 24
+                height: 24
 
-                onHandleMenuItem: function(itemId) {
-                    model.setCurrentViewMode(itemId)
+                shape: "minus"
+                enabled: model.zoomEnabled && model.currentZoomPercentage > model.minZoomPercentage()
+
+                toolTipTitle: qsTrc("notation", "Zoom out")
+
+                navigation.name: "ZoomOut"
+                navigation.panel: navPanel
+                navigation.order: 3
+
+                onClicked: {
+                    model.zoomOut()
                 }
             }
-        }
 
-        AtDivider {
-            anchors.verticalCenter: parent.verticalCenter
-            lineHeight: 14
-            sideMargin: 5
-        }
+            AtToolButton {
+                anchors.verticalCenter: parent.verticalCenter
+                radius: height / 2
+                width: Math.max(44, implicitWidth)
+                height: 24
 
-        AtToolButton {
-            anchors.verticalCenter: parent.verticalCenter
-            width: 22
-            height: 22
-            radius: 6
+                text: model.currentZoomPercentage + "%"
+                textFont: AtStyle.tabularFont(11.5, Font.Medium)
+                contentColor: AtStyle.text
+                enabled: model.zoomEnabled
 
-            shape: "minus"
-            enabled: model.zoomEnabled && model.currentZoomPercentage > model.minZoomPercentage()
+                checked: zoomMenu.isMenuOpened
+                checkedStyle: "soft"
 
-            toolTipTitle: qsTrc("notation", "Zoom out")
+                toolTipTitle: qsTrc("notation", "Zoom")
 
-            navigation.name: "ZoomOut"
-            navigation.panel: navPanel
-            navigation.order: 3
+                navigation.name: "Zoom"
+                navigation.panel: navPanel
+                navigation.order: 4
 
-            onClicked: {
-                model.zoomOut()
-            }
-        }
+                onClicked: {
+                    zoomMenu.toggleOpened(model.availableZoomList)
+                }
 
-        AtToolButton {
-            anchors.verticalCenter: parent.verticalCenter
-            width: Math.max(44, implicitWidth)
-            height: 22
-            radius: 6
+                StyledMenuLoader {
+                    id: zoomMenu
 
-            text: model.currentZoomPercentage + "%"
-            textFont: AtStyle.font(11.5)
-            enabled: model.zoomEnabled
-
-            checked: zoomMenu.isMenuOpened
-            checkedStyle: "soft"
-
-            toolTipTitle: qsTrc("notation", "Zoom")
-
-            navigation.name: "Zoom"
-            navigation.panel: navPanel
-            navigation.order: 4
-
-            onClicked: {
-                zoomMenu.toggleOpened(model.availableZoomList)
-            }
-
-            StyledMenuLoader {
-                id: zoomMenu
-
-                onHandleMenuItem: function(itemId) {
-                    model.setCurrentZoom(itemId)
+                    onHandleMenuItem: function(itemId) {
+                        model.setCurrentZoom(itemId)
+                    }
                 }
             }
-        }
 
-        AtToolButton {
-            anchors.verticalCenter: parent.verticalCenter
-            width: 22
-            height: 22
-            radius: 6
+            AtToolButton {
+                anchors.verticalCenter: parent.verticalCenter
+                pill: true
+                width: 24
+                height: 24
 
-            shape: "plus"
-            enabled: model.zoomEnabled && model.currentZoomPercentage < model.maxZoomPercentage()
+                shape: "plus"
+                enabled: model.zoomEnabled && model.currentZoomPercentage < model.maxZoomPercentage()
 
-            toolTipTitle: qsTrc("notation", "Zoom in")
+                toolTipTitle: qsTrc("notation", "Zoom in")
 
-            navigation.name: "ZoomIn"
-            navigation.panel: navPanel
-            navigation.order: 5
+                navigation.name: "ZoomIn"
+                navigation.panel: navPanel
+                navigation.order: 5
 
-            onClicked: {
-                model.zoomIn()
+                onClicked: {
+                    model.zoomIn()
+                }
             }
         }
     }

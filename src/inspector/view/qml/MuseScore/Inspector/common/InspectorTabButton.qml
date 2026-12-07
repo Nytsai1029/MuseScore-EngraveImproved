@@ -21,9 +21,19 @@
  */
 import QtQuick 2.15
 
+import Muse.Ui 1.0
 import Muse.UiComponents 1.0
+import MuseScore.Atelier 1.0
 
 StyledTabButton {
+    id: root
+
+    readonly property bool atelierStyle: ui.theme.skin === "atelier"
+
     fillWidth: true
-    font: ui.theme.bodyBoldFont
+    width: fillWidth && tabBar
+           ? ((atelierStyle ? tabBar.availableWidth : tabBar.width) - (tabBar.count - 1) * tabBar.spacing) / tabBar.count
+           : implicitWidth
+    implicitHeight: atelierStyle ? 26 : 28
+    font: atelierStyle ? AtStyle.font(12, isCurrent ? Font.DemiBold : Font.Medium) : ui.theme.bodyBoldFont
 }

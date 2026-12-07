@@ -637,6 +637,15 @@ EoPage {
             step: 0.5
             decimals: 1
         }
+
+        EoNumber {
+            sid: "slurMinDistance"
+            music: "c''4( d'' e'' f'')"
+            title: qsTrc("notation/editstyle/slursandties", "Autoplace min. distance:")
+            hint: qsTrc("notation/engravingoptions",
+                        "Minimum automatic placement clearance around slurs.")
+            step: 0.05
+        }
     }
 
     EoSection {

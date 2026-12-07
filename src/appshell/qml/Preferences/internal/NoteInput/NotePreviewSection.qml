@@ -23,13 +23,17 @@ import QtQuick 2.15
 
 import Muse.Ui 1.0
 import Muse.UiComponents 1.0
+import MuseScore.Atelier 1.0
 
 import "../../internal"
 
 BaseSection {
     id: root
 
-    property alias playNotesWhenEditing: playNotesToggle.checked
+    sectionKey: "notePreview"
+    rowSpacing: atelierStyle ? 8 : 12
+
+    property bool playNotesWhenEditing: false
     property alias playChordWhenEditing: playChordBox.checked
     property alias playChordSymbolWhenEditing: playChordSymbolBox.checked
     property alias playPreviewNotesInInputByDuration: playPreviewNotesInInputByDurationBox.checked
@@ -52,35 +56,71 @@ BaseSection {
 
     title: qsTrc("appshell/preferences", "Note preview")
 
-    Row {
+    Loader {
         width: parent.width
-        height: playNotesToggle.height
+        active: !root.atelierStyle
+        visible: active
 
-        spacing: 6
+        sourceComponent: Row {
+            width: parent.width
+            height: playNotesToggle.height
 
-        ToggleButton {
-            id: playNotesToggle
+            spacing: 6
+
+            ToggleButton {
+                id: playNotesToggle
+
+                checked: root.playNotesWhenEditing
+
+                navigation.name: "PlayNotesToggle"
+                navigation.panel: root.navigation
+                navigation.row: 0
+
+                navigation.accessible.name: playNotesBoxLabel.text
+
+                onToggled: {
+                    root.playNotesWhenEditingChangeRequested(!root.playNotesWhenEditing)
+                }
+            }
+
+            StyledTextLabel {
+                id: playNotesBoxLabel
+
+                anchors.verticalCenter: parent.verticalCenter
+                horizontalAlignment: Text.AlignLeft
+                wrapMode: Text.Wrap
+
+                text: qsTrc("appshell/preferences", "Hear playback when adding, editing, and selecting notes")
+            }
+        }
+    }
+
+    Loader {
+        width: parent.width
+        active: root.atelierStyle
+        visible: active
+
+        sourceComponent: AtSwitchRow {
+            width: parent.width
+
+            text: qsTrc("appshell/preferences", "Hear playback when adding, editing, and selecting notes")
+            checked: root.playNotesWhenEditing
 
             navigation.name: "PlayNotesToggle"
             navigation.panel: root.navigation
             navigation.row: 0
 
-            navigation.accessible.name: playNotesBoxLabel.text
-
             onToggled: {
-                root.playNotesWhenEditingChangeRequested(!checked)
+                root.playNotesWhenEditingChangeRequested(!root.playNotesWhenEditing)
             }
         }
+    }
 
-        StyledTextLabel {
-            id: playNotesBoxLabel
-
-            anchors.verticalCenter: parent.verticalCenter
-            horizontalAlignment: Text.AlignLeft
-            wrapMode: Text.Wrap
-
-            text: qsTrc("appshell/preferences", "Hear playback when adding, editing, and selecting notes")
-        }
+    AtDivider {
+        orientation: Qt.Horizontal
+        sideMargin: 2
+        width: parent.width
+        visible: root.atelierStyle
     }
 
     IncrementalPropertyControlWithTitle {
@@ -105,102 +145,139 @@ BaseSection {
         }
     }
 
-    CheckBox {
+    AtDivider {
+        orientation: Qt.Horizontal
+        sideMargin: 2
+        width: parent.width
+        visible: root.atelierStyle
+    }
+
+    PrefSwitchRow {
         id: playChordBox
         width: parent.width
 
         text: qsTrc("appshell/preferences", "Play chord when editing")
-
         enabled: root.playNotesWhenEditing
 
-        navigation.name: "PlayChordBox"
-        navigation.panel: root.navigation
-        navigation.row: 2
+        navigationName: "PlayChordBox"
+        navigationPanel: root.navigation
+        navigationRow: 2
 
-        onClicked: {
+        onToggled: {
             root.playChordWhenEditingChangeRequested(!checked)
         }
     }
 
-    CheckBox {
+    AtDivider {
+        orientation: Qt.Horizontal
+        sideMargin: 2
+        width: parent.width
+        visible: root.atelierStyle
+    }
+
+    PrefSwitchRow {
         id: playChordSymbolBox
         width: parent.width
 
         text: qsTrc("appshell/preferences", "Play chord symbols and Nashville numbers")
-
         enabled: root.playNotesWhenEditing
 
-        navigation.name: "PlayChordSymbolBox"
-        navigation.panel: root.navigation
-        navigation.row: 3
+        navigationName: "PlayChordSymbolBox"
+        navigationPanel: root.navigation
+        navigationRow: 3
 
-        onClicked: {
+        onToggled: {
             root.playChordSymbolWhenEditingChangeRequested(!checked)
         }
     }
 
-    CheckBox {
+    AtDivider {
+        orientation: Qt.Horizontal
+        sideMargin: 2
+        width: parent.width
+        visible: root.atelierStyle
+    }
+
+    PrefSwitchRow {
         id: playPreviewNotesInInputByDurationBox
         width: parent.width
 
         text: qsTrc("appshell/preferences", "Play when setting pitch (input by duration mode only)")
-
         enabled: root.playNotesWhenEditing
 
-        navigation.name: "PlayPreviewNotesInInputByDurationBox"
-        navigation.panel: root.navigation
-        navigation.row: 4
+        navigationName: "PlayPreviewNotesInInputByDurationBox"
+        navigationPanel: root.navigation
+        navigationRow: 4
 
-        onClicked: {
+        onToggled: {
             root.playPreviewNotesInInputByDurationChangeRequested(!checked)
         }
     }
 
-    CheckBox {
+    AtDivider {
+        orientation: Qt.Horizontal
+        sideMargin: 2
+        width: parent.width
+        visible: root.atelierStyle
+    }
+
+    PrefSwitchRow {
         id: playNotesWithScoreDynamicsBox
         width: parent.width
 
         text: qsTrc("appshell/preferences", "Play preview notes with score dynamics")
-
         enabled: root.playNotesWhenEditing
 
-        navigation.name: "PlayNotesWithScoreDynamics"
-        navigation.panel: root.navigation
-        navigation.row: 5
+        navigationName: "PlayNotesWithScoreDynamics"
+        navigationPanel: root.navigation
+        navigationRow: 5
 
-        onClicked: {
+        onToggled: {
             root.playNotesWithScoreDynamicsChangeRequested(!checked)
         }
     }
 
-    CheckBox {
+    AtDivider {
+        orientation: Qt.Horizontal
+        sideMargin: 2
+        width: parent.width
+        visible: root.atelierStyle
+    }
+
+    PrefSwitchRow {
         id: playNotesOnMidiInputBox
         width: parent.width
 
         text: qsTrc("appshell/preferences", "Play MIDI input")
 
-        navigation.name: "PlayNotesOnMidiInputBox"
-        navigation.panel: root.navigation
-        navigation.row: 6
+        navigationName: "PlayNotesOnMidiInputBox"
+        navigationPanel: root.navigation
+        navigationRow: 6
 
-        onClicked: {
+        onToggled: {
             root.playNotesOnMidiInputChangeRequested(!checked)
         }
     }
 
-    CheckBox {
+    AtDivider {
+        orientation: Qt.Horizontal
+        sideMargin: 2
+        width: parent.width
+        visible: root.atelierStyle
+    }
+
+    PrefSwitchRow {
         id: useMidiVelocityAndDurationDuringNoteInputBox
         width: parent.width
 
         text: qsTrc("appshell/preferences", "Play MIDI notes with velocity and duration during note input")
-
         enabled: root.playNotesWhenEditing && playNotesOnMidiInputBox.checked
 
-        navigation.name: "UseMidiVelocityAndDurationDuringNoteInputBox"
-        navigation.panel: root.navigation
-        navigation.row: 7
+        navigationName: "UseMidiVelocityAndDurationDuringNoteInputBox"
+        navigationPanel: root.navigation
+        navigationRow: 7
 
-        onClicked: {
+        onToggled: {
             root.useMidiVelocityAndDurationDuringNoteInputChangeRequested(!checked)
         }
     }

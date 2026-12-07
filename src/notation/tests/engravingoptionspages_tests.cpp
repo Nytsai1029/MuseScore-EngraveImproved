@@ -572,7 +572,22 @@ TEST_F(Notation_EngravingOptionsPagesTests, eoFilterCollectsGridSidsAndSearchesG
 
             var sids = pageSids(page);
             var hintMatch = isOptionShown(grid, page.sections[0], page, ["horizontal", "matrix"], false, null);
-            return { sids: sids, hintMatch: hintMatch };
+            var ledgerOpt = { kind: "toggle", sid: "ledgerLineAutoCut", extraSids: [], visible: true,
+                              fullTitle: "Auto-cut ledger lines", hint: "", keywords: [] };
+            var ledgerSection = { title: "Ledger lines", visible: true, options: [ledgerOpt] };
+            var ledgerPage = { code: "notes", title: "Notes", group: "Notes and rests", keywords: [],
+                               sections: [ledgerSection] };
+            var zhMatch = isOptionShown(ledgerOpt, ledgerSection, ledgerPage, ["加线", "裁切"], false, null);
+            var camelMatch = isOptionShown(ledgerOpt, ledgerSection, ledgerPage, ["ledger", "cut"], false, null);
+            var slurOpt = { kind: "number", sid: "slurMinDistance", extraSids: [], visible: true,
+                            fullTitle: "Autoplace min. distance", hint: "", keywords: [] };
+            var slurSection = { title: "Collision avoidance", visible: true, options: [slurOpt] };
+            var slurPage = { code: "slurs", title: "Slurs", group: "Notes and rests", keywords: [],
+                             sections: [slurSection] };
+            var sidMatch = isOptionShown(slurOpt, slurSection, slurPage, ["slurmin"], false, null);
+            var slurZhMatch = isOptionShown(slurOpt, slurSection, slurPage, ["连音线", "距离"], false, null);
+            return { sids: sids, hintMatch: hintMatch, zhMatch: zhMatch, camelMatch: camelMatch,
+                     sidMatch: sidMatch, slurZhMatch: slurZhMatch };
         })()
     )js");
     ASSERT_FALSE(result.isError()) << result.toString().toStdString();
@@ -580,6 +595,10 @@ TEST_F(Notation_EngravingOptionsPagesTests, eoFilterCollectsGridSidsAndSearchesG
     const QStringList sids = result.property("sids").toVariant().toStringList();
     EXPECT_EQ(sids, QStringList({ "showHeader", "oddHeaderL", "evenHeaderR", "evenHeaderC" }));
     EXPECT_TRUE(result.property("hintMatch").toBool());
+    EXPECT_TRUE(result.property("zhMatch").toBool());
+    EXPECT_TRUE(result.property("camelMatch").toBool());
+    EXPECT_TRUE(result.property("sidMatch").toBool());
+    EXPECT_TRUE(result.property("slurZhMatch").toBool());
 }
 
 /**

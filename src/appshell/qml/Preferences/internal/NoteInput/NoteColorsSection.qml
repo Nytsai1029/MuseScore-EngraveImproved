@@ -22,11 +22,15 @@
 import QtQuick 2.15
 
 import Muse.UiComponents 1.0
+import MuseScore.Atelier 1.0
 
 import "../../internal"
 
 BaseSection {
     id: root
+
+    sectionKey: "noteColors"
+    rowSpacing: atelierStyle ? 8 : 12
 
     property alias colorNotes: colorNotesBox.checked
     property alias warnGuitarBends: warnBendsBox.checked
@@ -36,32 +40,39 @@ BaseSection {
 
     title: qsTrc("appshell/preferences", "Note colors")
 
-    CheckBox {
+    PrefSwitchRow {
         id: colorNotesBox
         width: parent.width
 
         text: qsTrc("appshell/preferences", "Color notes outside of usable pitch range")
 
-        navigation.name: "ColorNotesBox"
-        navigation.panel: root.navigation
-        navigation.row: 0
+        navigationName: "ColorNotesBox"
+        navigationPanel: root.navigation
+        navigationRow: 0
 
-        onClicked: {
+        onToggled: {
             root.colorNotesChangeRequested(!checked)
         }
     }
 
-    CheckBox {
+    AtDivider {
+        orientation: Qt.Horizontal
+        sideMargin: 2
+        width: parent.width
+        visible: root.atelierStyle
+    }
+
+    PrefSwitchRow {
         id: warnBendsBox
         width: parent.width
 
         text: qsTrc("appshell/preferences", "Color guitar bends and hammer-ons/pull-offs outside of playable range")
 
-        navigation.name: "WarnBendBox"
-        navigation.panel: root.navigation
-        navigation.row: 1
+        navigationName: "WarnBendBox"
+        navigationPanel: root.navigation
+        navigationRow: 1
 
-        onClicked: {
+        onToggled: {
             root.warnGuitarBendsChangeRequested(!checked)
         }
     }

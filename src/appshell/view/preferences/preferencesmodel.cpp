@@ -232,6 +232,15 @@ void PreferencesModel::resetFactorySettings()
     QApplication::processEvents();
     configuration()->revertToFactorySettings(KEEP_DEFAULT_SETTINGS);
 
+    // Ensure shortcuts and MIDI mappings are also reset even if their lazy pages were never visited.
+    if (shortcutsRegister()) {
+        shortcutsRegister()->resetShortcuts();
+    }
+
+    if (midiRemote()) {
+        midiRemote()->resetMidiMappings();
+    }
+
     // Unreset the "First Launch Completed" setting so the first-time launch wizard does not appear.
     configuration()->setHasCompletedFirstLaunchSetup(true);
 
@@ -291,6 +300,8 @@ QVariantList PreferencesModel::availablePages() const
             PreferencePageItem* child = item->childAtRow(i);
             QVariantMap childObj;
             childObj["id"] = child->id();
+            childObj["title"] = child->title();
+            childObj["icon"] = child->icon();
             childObj["path"] = child->path();
             result << childObj;
 

@@ -54,8 +54,14 @@ void DropdownView::updateGeometry()
         popupRect.moveTopLeft(m_globalPos);
     };
 
+    const bool isAtelier = isAtelierSkin();
+
     // move to focus item
-    movePos(m_globalPos.x(), m_globalPos.y() - focusItemY());
+    if (isAtelier) {
+        movePos(m_globalPos.x(), m_globalPos.y() - focusItemY() - padding());
+    } else {
+        movePos(m_globalPos.x(), m_globalPos.y() - focusItemY());
+    }
 
     if (popupRect.bottom() > anchorRect.bottom()) {
         // move to the right of the parent and move to top to an area that doesn't fit
@@ -72,7 +78,11 @@ void DropdownView::updateGeometry()
         movePos(m_globalPos.x() - (popupRect.right() - anchorRect.right()), m_globalPos.y());
     }
 
-    if (popupRect.top() < anchorRect.top()) {
+    if (isAtelier) {
+        if (popupRect.top() + padding() < anchorRect.top()) {
+            movePos(m_globalPos.x(), anchorRect.top() - padding());
+        }
+    } else if (popupRect.top() < anchorRect.top()) {
         // move to the bottom to an area that doesn't fit
         movePos(m_globalPos.x(), anchorRect.top() + padding());
     }

@@ -47,6 +47,7 @@
 #include "playbackcursor.h"
 #include "loopmarker.h"
 #include "continuouspanel.h"
+#include "scoretilecache.h"
 #include "abstractelementpopupmodel.h"
 
 namespace mu::notation {
@@ -66,6 +67,13 @@ class AbstractNotationPaintView : public muse::uicomponents::QuickPaintedView, p
     Q_PROPERTY(bool publishMode READ publishMode WRITE setPublishMode NOTIFY publishModeChanged)
 
     Q_PROPERTY(bool isMainView READ isMainView WRITE setIsMainView NOTIFY isMainViewChanged)
+
+    Q_PROPERTY(qreal leftViewportInset READ leftViewportInset WRITE setLeftViewportInset NOTIFY viewportInsetsChanged)
+    Q_PROPERTY(qreal rightViewportInset READ rightViewportInset WRITE setRightViewportInset NOTIFY viewportInsetsChanged)
+    Q_PROPERTY(qreal topViewportInset READ topViewportInset WRITE setTopViewportInset NOTIFY viewportInsetsChanged)
+    Q_PROPERTY(qreal bottomViewportInset READ bottomViewportInset WRITE setBottomViewportInset NOTIFY viewportInsetsChanged)
+    Q_PROPERTY(bool deferInsetZoomUpdate READ deferInsetZoomUpdate WRITE setDeferInsetZoomUpdate NOTIFY deferInsetZoomUpdateChanged)
+    Q_PROPERTY(int contentRevision READ contentRevision NOTIFY contentRevisionChanged)
 
     muse::Inject<INotationConfiguration> configuration = { this };
     muse::Inject<engraving::IEngravingConfiguration> engravingConfiguration = { this };
@@ -101,6 +109,7 @@ public:
 
     qreal width() const override;
     qreal height() const override;
+    muse::RectF safeViewRect() const override;
 
     muse::PointF toLogical(const muse::PointF& point) const override;
     muse::PointF toLogical(const QPointF& point) const override;
@@ -158,6 +167,23 @@ public:
     bool isMainView() const;
     void setIsMainView(bool isMainView);
 
+    qreal leftViewportInset() const;
+    void setLeftViewportInset(qreal inset);
+
+    qreal rightViewportInset() const;
+    void setRightViewportInset(qreal inset);
+
+    qreal topViewportInset() const;
+    void setTopViewportInset(qreal inset);
+
+    qreal bottomViewportInset() const;
+    void setBottomViewportInset(qreal inset);
+
+    bool deferInsetZoomUpdate() const;
+    void setDeferInsetZoomUpdate(bool defer);
+
+    int contentRevision() const;
+
 signals:
     void showContextMenuRequested(int elementType, const QPointF& viewPos);
     void hideContextMenuRequested();
@@ -177,6 +203,9 @@ signals:
     void activeFocusRequested();
 
     void isMainViewChanged(bool isMainView);
+    void viewportInsetsChanged();
+    void deferInsetZoomUpdateChanged();
+    void contentRevisionChanged();
 
 protected:
     INotationPtr notation() const;
@@ -194,9 +223,20 @@ protected:
 
     // Draw
     void paint(QPainter* painter) override;
+    QSGNode* updatePaintNode(QSGNode* oldNode, UpdatePaintNodeData* data) override;
 
     //! NOTE Drawn over the score, under the cursors and the markers (in the units of the score)
     virtual void paintOverScore(muse::draw::Painter* painter);
+    virtual bool hasPaintOverScore() const { return false; }
+
+    void setTileCacheEnabled(bool enabled);
+    bool isTileCacheEnabled() const { return m_tileCacheEnabled; }
+    bool isInteractiveZoomActive() const { return m_isInteractiveZoom; }
+    const ScoreTileCache& tileCache() const { return m_tileCache; }
+    ScoreTileCache& tileCache() { return m_tileCache; }
+    void invalidateScoreCache();
+    void invalidateSelectionTiles();
+    void scheduleRedraw(const muse::RectF& rect = muse::RectF());
 
     virtual void onNotationSetup();
 
@@ -227,7 +267,7 @@ private:
 
     bool doMoveCanvas(qreal dx, qreal dy);
 
-    void scheduleRedraw(const muse::RectF& rect = muse::RectF());
+    void bumpContentRevision();
     muse::RectF correctDrawRect(const muse::RectF& rect) const;
 
     // Input
@@ -237,6 +277,7 @@ private:
     void mouseDoubleClickEvent(QMouseEvent* event) override;
     void mouseReleaseEvent(QMouseEvent* event) override;
     void hoverMoveEvent(QHoverEvent* event) override;
+    void focusOutEvent(QFocusEvent* event) override;
     bool event(QEvent* event) override;
     bool shortcutOverride(QKeyEvent* event);
     void keyPressEvent(QKeyEvent* event) override;
@@ -278,6 +319,7 @@ private:
 
     muse::PointF canvasCenter() const;
     std::pair<qreal, qreal> constraintCanvas(qreal dx, qreal dy) const;
+    void onViewportInsetsChanged(const muse::RectF& previousSafeRect);
 
     INotationPtr m_notation;
     muse::draw::Transform m_matrix;
@@ -304,10 +346,30 @@ private:
 
     PopupModelType m_currentElementPopupType = PopupModelType::TYPE_UNDEFINED;
     bool m_isContextMenuOpen = false;
+    bool m_allowNextMouseContextMenu = false;
+    QPointF m_lastContextMenuPressPos;
 
     muse::RectF m_shadowNoteRect;
 
     QQuickItem* m_playbackCursorItem = nullptr;
+
+    qreal m_leftViewportInset = 0.0;
+    qreal m_rightViewportInset = 0.0;
+    qreal m_topViewportInset = 0.0;
+    qreal m_bottomViewportInset = 0.0;
+    bool m_deferInsetZoomUpdate = false;
+    bool m_pendingInsetZoomUpdate = false;
+    muse::RectF m_deferredSafeRect;
+    int m_contentRevision = 0;
+
+    bool m_tileCacheEnabled = false;
+    ScoreTileCache m_tileCache;
+    std::vector<muse::RectF> m_prevSelectionRects;
+    bool m_prevSelectionWasFull = false;
+    bool m_isInteractiveZoom = false;
+    QTimer m_zoomSettleTimer;
+    mutable bool m_cachedContentRectValid = false;
+    mutable muse::RectF m_cachedContentRect;
 };
 }
 

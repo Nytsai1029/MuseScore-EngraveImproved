@@ -22,6 +22,7 @@
 
 #include "topleveldialog.h"
 
+#include <QEvent>
 #include <QWindow>
 
 using namespace muse::uicomponents;
@@ -32,17 +33,60 @@ TopLevelDialog::TopLevelDialog(QWidget* parent)
     setWindowFlag(Qt::WindowContextHelpButtonHint, false);
 
 #ifdef Q_OS_MAC
-    setWindowFlags(Qt::Tool);
+    if (!isAtelierSkin()) {
+        setWindowFlags(Qt::Tool);
+    }
 #endif
+
+    if (uiConfiguration()) {
+        uiConfiguration()->currentThemeChanged().onNotify(&m_chromeAsyncable, [this]() {
+            if (isVisible()) {
+                applyAtelierChrome();
+            }
+        });
+    }
+}
+
+bool TopLevelDialog::isAtelierSkin() const
+{
+    return uiConfiguration() && uiConfiguration()->currentSkin() == "atelier";
+}
+
+void TopLevelDialog::applyAtelierChrome()
+{
+    if (!isAtelierSkin() || !windowHandle()) {
+        return;
+    }
+
+    ui::WindowChromeConfig chromeConfig;
+    chromeConfig.mode = ui::WindowChromeMode::WidgetDialog;
+    chromeConfig.resizable = true;
+    chromeConfig.closable = true;
+    chromeConfig.enableNativeGlass = false;
+    chromeConfig.isDark = uiConfiguration()->isDarkMode();
+    chromeConfig.isTinted = (uiConfiguration()->glassAppearance().val == "tinted");
+    chromeConfig.reduceTransparency = uiConfiguration()->isReduceTransparency();
+    chromeConfig.highContrast = uiConfiguration()->isHighContrast();
+
+    uiConfiguration()->applyWindowChrome(windowHandle(), chromeConfig);
 }
 
 bool TopLevelDialog::event(QEvent* e)
 {
-#ifndef Q_OS_MAC
     if (e->type() == QEvent::Show) {
-        windowHandle()->setTransientParent(mainWindow()->qWindow());
-    }
+        if (isAtelierSkin()) {
+            if (windowHandle() && mainWindow() && mainWindow()->qWindow()) {
+                windowHandle()->setTransientParent(mainWindow()->qWindow());
+            }
+            applyAtelierChrome();
+        } else {
+#ifndef Q_OS_MAC
+            if (windowHandle() && mainWindow() && mainWindow()->qWindow()) {
+                windowHandle()->setTransientParent(mainWindow()->qWindow());
+            }
 #endif
+        }
+    }
 
     return QDialog::event(e);
 }

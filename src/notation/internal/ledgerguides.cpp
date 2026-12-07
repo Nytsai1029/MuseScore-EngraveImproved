@@ -167,10 +167,10 @@ std::vector<LedgerExtent> collectExtents(const System* system)
     return extents;
 }
 
-void addGuidesOfSide(std::vector<LedgerGuide>& guides, const StaffLinesRun& run, double x1, double x2,
+void addGuidesOfSide(std::vector<LedgerGuide>& guides, double lineDistance, double lineWidth, double x1, double x2,
                      double staffEdge, double direction, int count, size_t colorIndex)
 {
-    const double step = run.lineDistance / 2.0;
+    const double step = lineDistance / 2.0;
 
     for (int i = 1; i <= count * 2; ++i) {
         const double y = staffEdge + direction * step * i;
@@ -179,25 +179,25 @@ void addGuidesOfSide(std::vector<LedgerGuide>& guides, const StaffLinesRun& run,
         guide.line = LineF(x1, y, x2, y);
         guide.isSpace = (i % 2) == 1;
         guide.colorIndex = colorIndex;
-        guide.width = run.lineWidth;
-        guide.dash = run.lineDistance;
+        guide.width = lineWidth;
+        guide.dash = lineDistance;
         guides.push_back(guide);
     }
 }
 
-void addGuidesOfRun(std::vector<LedgerGuide>& guides, const StaffLinesRun& run, const LedgerExtent& extent,
-                    size_t colorIndex, const RectF& visibleRect)
+void emitClippedGuides(std::vector<LedgerGuide>& guides, const LedgerGuidesCache::RunEntry& entry,
+                       const RectF& visibleRect)
 {
-    if (!run.isValid || run.lineDistance <= 0.0 || run.x2 <= run.x1) {
+    if (entry.lineDistance <= 0.0 || entry.x2 <= entry.x1) {
         return;
     }
 
-    double x1 = run.x1;
-    double x2 = run.x2;
+    double x1 = entry.x1;
+    double x2 = entry.x2;
 
     if (visibleRect.isValid()) {
         //! NOTE The dashes begin where the staff begins, so a line is cut by whole periods of them
-        const double period = run.lineDistance * 2.0;
+        const double period = entry.lineDistance * 2.0;
         if (visibleRect.left() > x1) {
             x1 += std::floor((visibleRect.left() - x1) / period) * period;
         }
@@ -209,15 +209,12 @@ void addGuidesOfRun(std::vector<LedgerGuide>& guides, const StaffLinesRun& run, 
         }
     }
 
-    const int above = ledgerGuideCount(run.top - extent.top, run.lineDistance);
-    const int below = ledgerGuideCount(extent.bottom - run.bottom, run.lineDistance);
-
-    addGuidesOfSide(guides, run, x1, x2, run.top, -1.0, above, colorIndex);
-    addGuidesOfSide(guides, run, x1, x2, run.bottom, 1.0, below, colorIndex);
+    addGuidesOfSide(guides, entry.lineDistance, entry.lineWidth, x1, x2, entry.top, -1.0, entry.above, entry.colorIndex);
+    addGuidesOfSide(guides, entry.lineDistance, entry.lineWidth, x1, x2, entry.bottom, 1.0, entry.below, entry.colorIndex);
 }
 
-void addGuidesOfStaff(std::vector<LedgerGuide>& guides, const System* system, staff_idx_t staffIdx,
-                      const LedgerExtent& extent, size_t colorIndex, const RectF& visibleRect)
+void collectRunsOfStaff(std::vector<LedgerGuidesCache::RunEntry>& outRuns, const System* system, staff_idx_t staffIdx,
+                        const LedgerExtent& extent, size_t colorIndex)
 {
     const Staff* staff = system->score()->staff(staffIdx);
     if (!staff) {
@@ -227,7 +224,19 @@ void addGuidesOfStaff(std::vector<LedgerGuide>& guides, const System* system, st
     StaffLinesRun run;
 
     auto closeRun = [&]() {
-        addGuidesOfRun(guides, run, extent, colorIndex, visibleRect);
+        if (run.isValid && run.lineDistance > 0.0 && run.x2 > run.x1) {
+            LedgerGuidesCache::RunEntry entry;
+            entry.x1 = run.x1;
+            entry.x2 = run.x2;
+            entry.top = run.top;
+            entry.bottom = run.bottom;
+            entry.lineDistance = run.lineDistance;
+            entry.lineWidth = run.lineWidth;
+            entry.above = ledgerGuideCount(run.top - extent.top, run.lineDistance);
+            entry.below = ledgerGuideCount(extent.bottom - run.bottom, run.lineDistance);
+            entry.colorIndex = colorIndex;
+            outRuns.push_back(entry);
+        }
         run = StaffLinesRun();
     };
 
@@ -276,6 +285,54 @@ void addGuidesOfStaff(std::vector<LedgerGuide>& guides, const System* system, st
 
     closeRun();
 }
+
+LedgerGuidesCache::PageEntry buildPageEntry(const Page* page)
+{
+    LedgerGuidesCache::PageEntry entry;
+    entry.showInvisible = page->score()->isShowInvisible();
+    entry.systemCount = page->systems().size();
+    entry.systems.reserve(entry.systemCount);
+
+    for (const System* system : page->systems()) {
+        if (system->staves().empty() || system->measures().empty()) {
+            continue;
+        }
+
+        LedgerGuidesCache::SystemEntry sysEntry;
+        const double reach = (MAX_LEDGER_GUIDES + 1) * system->spatium() * 2.0;
+        sysEntry.reachRect = system->pageBoundingRect().adjusted(0.0, -reach, 0.0, reach);
+
+        const std::vector<LedgerExtent> extents = collectExtents(system);
+
+        size_t colorIndex = 0;
+        for (staff_idx_t staffIdx = 0; staffIdx < extents.size(); ++staffIdx) {
+            if (!system->staff(staffIdx)->show()) {
+                continue;
+            }
+
+            collectRunsOfStaff(sysEntry.runs, system, staffIdx, extents.at(staffIdx), colorIndex % 2);
+            ++colorIndex;
+        }
+
+        entry.systems.push_back(std::move(sysEntry));
+    }
+
+    return entry;
+}
+
+void emitGuidesFromPageEntry(std::vector<LedgerGuide>& guides, const LedgerGuidesCache::PageEntry& pageEntry,
+                             const RectF& visibleRect)
+{
+    for (const LedgerGuidesCache::SystemEntry& sysEntry : pageEntry.systems) {
+        if (visibleRect.isValid() && !sysEntry.reachRect.intersects(visibleRect)) {
+            continue;
+        }
+
+        for (const LedgerGuidesCache::RunEntry& run : sysEntry.runs) {
+            emitClippedGuides(guides, run, visibleRect);
+        }
+    }
+}
 }
 
 int mu::notation::ledgerGuideCount(double distanceBeyondStaff, double lineDistance)
@@ -316,6 +373,7 @@ std::vector<LedgerGuide> mu::notation::ledgerGuides(const Page* page, const Rect
         }
 
         const std::vector<LedgerExtent> extents = collectExtents(system);
+        std::vector<LedgerGuidesCache::RunEntry> runs;
 
         size_t colorIndex = 0;
         for (staff_idx_t staffIdx = 0; staffIdx < extents.size(); ++staffIdx) {
@@ -323,10 +381,34 @@ std::vector<LedgerGuide> mu::notation::ledgerGuides(const Page* page, const Rect
                 continue;
             }
 
-            addGuidesOfStaff(guides, system, staffIdx, extents.at(staffIdx), colorIndex % 2, visibleRect);
+            collectRunsOfStaff(runs, system, staffIdx, extents.at(staffIdx), colorIndex % 2);
             ++colorIndex;
+        }
+
+        for (const LedgerGuidesCache::RunEntry& run : runs) {
+            emitClippedGuides(guides, run, visibleRect);
         }
     }
 
+    return guides;
+}
+
+std::vector<LedgerGuide> mu::notation::ledgerGuides(const Page* page, const RectF& visibleRect,
+                                                    LedgerGuidesCache& cache)
+{
+    std::vector<LedgerGuide> guides;
+    if (!page) {
+        return guides;
+    }
+
+    const bool showInvisible = page->score()->isShowInvisible();
+    const size_t systemCount = page->systems().size();
+
+    auto it = cache.pages.find(page);
+    if (it == cache.pages.end() || it->second.showInvisible != showInvisible || it->second.systemCount != systemCount) {
+        it = cache.pages.insert_or_assign(page, buildPageEntry(page)).first;
+    }
+
+    emitGuidesFromPageEntry(guides, it->second, visibleRect);
     return guides;
 }

@@ -43,6 +43,8 @@ class MixerPanelContextMenuModel : public muse::uicomponents::AbstractMenuModel,
     Q_PROPERTY(bool soundSectionVisible READ soundSectionVisible NOTIFY soundSectionVisibleChanged)
     Q_PROPERTY(bool audioFxSectionVisible READ audioFxSectionVisible NOTIFY audioFxSectionVisibleChanged)
     Q_PROPERTY(bool auxSendsSectionVisible READ auxSendsSectionVisible NOTIFY auxSendsSectionVisibleChanged)
+    Q_PROPERTY(int visibleAuxSendCount READ visibleAuxSendCount NOTIFY auxSendsSectionVisibleChanged)
+    Q_PROPERTY(bool compactMode READ compactMode NOTIFY compactModeChanged)
     Q_PROPERTY(bool balanceSectionVisible READ balanceSectionVisible NOTIFY balanceSectionVisibleChanged)
     Q_PROPERTY(bool volumeSectionVisible READ volumeSectionVisible NOTIFY volumeSectionVisibleChanged)
     Q_PROPERTY(bool faderSectionVisible READ faderSectionVisible NOTIFY faderSectionVisibleChanged)
@@ -56,6 +58,8 @@ public:
     bool soundSectionVisible() const;
     bool audioFxSectionVisible() const;
     bool auxSendsSectionVisible() const;
+    int visibleAuxSendCount() const;
+    bool compactMode() const;
     bool balanceSectionVisible() const;
     bool volumeSectionVisible() const;
     bool faderSectionVisible() const;
@@ -63,12 +67,17 @@ public:
     bool titleSectionVisible() const;
 
     Q_INVOKABLE void load() override;
+    Q_INVOKABLE void toggleSoundSection();
+    Q_INVOKABLE void toggleAudioFxSection();
+    Q_INVOKABLE void toggleAuxSendsSection();
+    Q_INVOKABLE void setCompactMode(bool compact);
 
 signals:
     void labelsSectionVisibleChanged();
     void soundSectionVisibleChanged();
     void audioFxSectionVisibleChanged();
     void auxSendsSectionVisibleChanged();
+    void compactModeChanged();
     void balanceSectionVisibleChanged();
     void volumeSectionVisibleChanged();
     void faderSectionVisibleChanged();

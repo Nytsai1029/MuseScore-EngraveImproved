@@ -51,6 +51,7 @@ class MixerPanelModel : public QAbstractListModel, public muse::async::Asyncable
     Q_PROPERTY(int navigationOrderStart READ navigationOrderStart WRITE setNavigationOrderStart NOTIFY navigationOrderStartChanged)
 
     Q_PROPERTY(int count READ rowCount NOTIFY rowCountChanged)
+    Q_PROPERTY(MixerChannelItem * masterChannelItem READ masterChannelItem NOTIFY masterChannelItemChanged)
 
 public:
     explicit MixerPanelModel(QObject* parent = nullptr);
@@ -68,10 +69,13 @@ public:
     int navigationOrderStart() const;
     void setNavigationOrderStart(int navigationOrderStart);
 
+    MixerChannelItem* masterChannelItem() const;
+
 signals:
     void navigationSectionChanged();
     void navigationOrderStartChanged();
     void rowCountChanged();
+    void masterChannelItemChanged();
 
 private:
     enum Roles {

@@ -25,6 +25,7 @@ import QtQuick 2.15
 import Muse.Ui 1.0
 import Muse.UiComponents 1.0
 import MuseScore.Preferences 1.0
+import MuseScore.Atelier 1.0
 
 import "internal"
 
@@ -48,10 +49,11 @@ PreferencesPage {
         BaseSection {
             id: autoShowSection
 
+            sectionKey: "percussionAutoShow"
             enabled: percussionPreferencesModel.useNewPercussionPanel
 
             width: parent.width
-            rowSpacing: 16
+            rowSpacing: root.atelierStyle ? 12 : 16
 
             title: qsTrc("notation/percussion", "Triggering the percussion panel")
 
@@ -65,6 +67,8 @@ PreferencesPage {
 
                 horizontalAlignment: Text.AlignLeft
                 wrapMode: Text.Wrap
+                font: root.atelierStyle ? AtStyle.font(12, Font.Normal) : ui.theme.bodyFont
+                color: root.atelierStyle ? AtStyle.text2 : ui.theme.fontPrimaryColor
                 text: qsTrc("notation/percussion", "Open the panel automatically:")
             }
 
@@ -97,7 +101,14 @@ PreferencesPage {
                 }
             }
 
-            CheckBox {
+            AtDivider {
+                orientation: Qt.Horizontal
+                sideMargin: 2
+                width: parent.width
+                visible: root.atelierStyle
+            }
+
+            PrefSwitchRow {
                 id: autoCloseCheckBox
 
                 enabled: !percussionPreferencesModel.neverAutoShow
@@ -106,20 +117,22 @@ PreferencesPage {
 
                 text: qsTrc("notation/percussion", "Close the panel automatically")
 
-                navigation.name: "AutoClosePercussionPanelCheckBox"
-                navigation.panel: autoShowSection.navigation
-                navigation.row: autoShowModesBox.navigationRowEnd
-                navigation.column: 0
+                navigationName: "AutoClosePercussionPanelCheckBox"
+                navigationPanel: autoShowSection.navigation
+                navigationRow: autoShowModesBox.navigationRowEnd
+                navigationColumn: 0
 
                 checked: !percussionPreferencesModel.neverAutoShow && percussionPreferencesModel.autoClosePercussionPanel
 
-                onClicked:  {
+                onToggled: {
                     percussionPreferencesModel.autoClosePercussionPanel = !autoCloseCheckBox.checked
                 }
             }
         }
 
-        SeparatorLine {}
+        SeparatorLine {
+            visible: !root.atelierStyle
+        }
 
         //! NOTE: "Pad swap options" and the associated dialog were dropped from percussion panel MVP (version 4.5).
         //! See PR #25810 when re-implementing...
@@ -133,25 +146,64 @@ PreferencesPage {
         BaseSection {
             id: legacyToggleSection
 
+            sectionKey: "percussionLegacy"
             width: parent.width
-            rowSpacing: 20
+            rowSpacing: root.atelierStyle ? 12 : 20
 
             title: qsTrc("appshell/preferences", "Legacy panel")
 
             navigation.section: root.navigationSection
             navigation.order: autoShowSection.navigation.order + 1
 
-            Row {
-                id: useLegacyToggleRow
-
-                height: useLegacyToggle.height
+            Loader {
                 width: parent.width
+                active: !root.atelierStyle
+                visible: active
 
-                spacing: 6
+                sourceComponent: Row {
+                    id: useLegacyToggleRow
 
-                ToggleButton {
-                    id: useLegacyToggle
+                    height: useLegacyToggle.height
+                    width: parent.width
 
+                    spacing: 6
+
+                    ToggleButton {
+                        id: useLegacyToggle
+
+                        checked: !percussionPreferencesModel.useNewPercussionPanel
+
+                        navigation.name: "UseLegacyPercussionPanel"
+                        navigation.panel: legacyToggleSection.navigation
+
+                        onToggled: {
+                            percussionPreferencesModel.useNewPercussionPanel = !percussionPreferencesModel.useNewPercussionPanel
+                        }
+                    }
+
+                    StyledTextLabel {
+                        id: legacyToggleInfo
+
+                        height: parent.height
+
+                        horizontalAlignment: Text.AlignLeft
+                        verticalAlignment: Text.AlignVCenter
+
+                        wrapMode: Text.Wrap
+                        text: qsTrc("notation/percussion", "Use legacy percussion panel")
+                    }
+                }
+            }
+
+            Loader {
+                width: parent.width
+                active: root.atelierStyle
+                visible: active
+
+                sourceComponent: AtSwitchRow {
+                    width: parent.width
+
+                    text: qsTrc("notation/percussion", "Use legacy percussion panel")
                     checked: !percussionPreferencesModel.useNewPercussionPanel
 
                     navigation.name: "UseLegacyPercussionPanel"
@@ -160,18 +212,6 @@ PreferencesPage {
                     onToggled: {
                         percussionPreferencesModel.useNewPercussionPanel = !percussionPreferencesModel.useNewPercussionPanel
                     }
-                }
-
-                StyledTextLabel {
-                    id: legacyToggleInfo
-
-                    height: parent.height
-
-                    horizontalAlignment: Text.AlignLeft
-                    verticalAlignment: Text.AlignVCenter
-
-                    wrapMode: Text.Wrap
-                    text: qsTrc("notation/percussion", "Use legacy percussion panel")
                 }
             }
         }

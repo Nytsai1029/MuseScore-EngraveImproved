@@ -31,8 +31,13 @@ import "internal"
 StyledDialogView {
     id: root
 
+    readonly property bool isAtelier: ui.theme.skin === "atelier"
+
     property string version: ""
     property string mode: ""
+
+    chromeMode: isAtelier ? StyledDialogView.Alert : StyledDialogView.Standard
+    chromeClosable: !isAtelier
 
     contentWidth: 400
     contentHeight: 56

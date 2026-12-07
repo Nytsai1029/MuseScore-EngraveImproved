@@ -25,11 +25,14 @@ import QtQuick.Layouts 1.15
 import Muse.Ui 1.0
 import Muse.UiComponents 1.0
 import MuseScore.Project 1.0
+import MuseScore.Atelier 1.0
 
 import "internal/NewScore"
 
 StyledDialogView {
     id: root
+
+    readonly property bool isAtelier: ui.theme.skin === "atelier"
 
     title: qsTrc("project", "New score")
 
@@ -76,13 +79,13 @@ StyledDialogView {
         id: pagesStack
 
         anchors.top: parent.top
-        anchors.topMargin: 12
+        anchors.topMargin: root.isAtelier ? 14 : 12
         anchors.left: parent.left
-        anchors.leftMargin: 12
+        anchors.leftMargin: root.isAtelier ? 16 : 12
         anchors.right: parent.right
-        anchors.rightMargin: 12
-        anchors.bottom: footer.top
-        anchors.bottomMargin: 20
+        anchors.rightMargin: root.isAtelier ? 16 : 12
+        anchors.bottom: footerDivider.visible ? footerDivider.top : footer.top
+        anchors.bottomMargin: root.isAtelier ? 14 : 20
 
         ChooseInstrumentsAndTemplatesPage {
             id: chooseInstrumentsAndTemplatePage
@@ -106,13 +109,27 @@ StyledDialogView {
         }
     }
 
+    Rectangle {
+        id: footerDivider
+
+        visible: root.isAtelier
+        anchors.left: parent.left
+        anchors.leftMargin: 16
+        anchors.right: parent.right
+        anchors.rightMargin: 16
+        anchors.bottom: footer.top
+        anchors.bottomMargin: 12
+        height: 1
+        color: AtStyle.dividerHairline
+    }
+
     RowLayout {
         id: footer
 
         anchors.left: parent.left
-        anchors.leftMargin: 24
+        anchors.leftMargin: root.isAtelier ? 20 : 24
         anchors.right: parent.right
-        anchors.rightMargin: 16
+        anchors.rightMargin: root.isAtelier ? 20 : 16
         anchors.bottom: parent.bottom
         anchors.bottomMargin: 16
 

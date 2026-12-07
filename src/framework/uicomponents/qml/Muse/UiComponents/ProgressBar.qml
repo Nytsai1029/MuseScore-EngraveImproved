@@ -73,26 +73,50 @@ FocusScope {
         }
     }
 
+    QtObject {
+        id: atelierPrv
+
+        readonly property bool isAtelier: ui.theme.skin === "atelier"
+        readonly property bool isAtelierDark: isAtelier && ui.theme.isDark
+        readonly property bool isAtelierHighContrast: isAtelier && (ui.theme.isHighContrast || ui.theme.increaseContrast)
+    }
+
     Rectangle {
         id: backgroundRect
 
         anchors.fill: parent
 
-        color: ui.theme.backgroundSecondaryColor
+        color: {
+            if (!atelierPrv.isAtelier) {
+                return ui.theme.backgroundSecondaryColor
+            }
+            if (atelierPrv.isAtelierHighContrast) {
+                return atelierPrv.isAtelierDark ? Qt.rgba(1, 1, 1, 0.14) : Qt.rgba(0, 0, 0, 0.09)
+            }
+            return atelierPrv.isAtelierDark ? Qt.rgba(1, 1, 1, 0.10) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.08)
+        }
 
         NavigationFocusBorder { navigationCtrl: navCtrl }
 
-        radius: 3
-        border.color: ui.theme.strokeColor
-        border.width: Math.max(ui.theme.borderWidth, 1)
+        radius: atelierPrv.isAtelier ? height / 2 : 3
+        border.color: {
+            if (!atelierPrv.isAtelier) {
+                return ui.theme.strokeColor
+            }
+            if (atelierPrv.isAtelierHighContrast) {
+                return atelierPrv.isAtelierDark ? "#FFFFFF" : "#000000"
+            }
+            return atelierPrv.isAtelierDark ? Qt.rgba(1, 1, 1, 0.09) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.08)
+        }
+        border.width: atelierPrv.isAtelier ? (atelierPrv.isAtelierHighContrast ? 1 : 0) : Math.max(ui.theme.borderWidth, 1)
 
         Item {
             anchors.fill: parent
             anchors.margins: backgroundRect.border.width
 
-            layer.enabled: ui.isEffectsAllowed
+            layer.enabled: ui.isEffectsAllowed && GraphicsInfo.api !== GraphicsInfo.Software
             layer.effect: RoundedCornersEffect {
-                radius: backgroundRect.radius - anchors.margins
+                radius: Math.max(0, backgroundRect.radius - anchors.margins)
             }
 
             Rectangle {
@@ -103,6 +127,7 @@ FocusScope {
                 anchors.bottom: parent.bottom
 
                 width: parent.width * Math.min(root.value / root.to, 1)
+                radius: atelierPrv.isAtelier ? height / 2 : 0
 
                 color: ui.theme.accentColor
             }

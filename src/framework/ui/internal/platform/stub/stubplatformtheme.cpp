@@ -60,3 +60,16 @@ void StubPlatformTheme::applyPlatformStyleOnAppForTheme(const ThemeCode&)
 void StubPlatformTheme::applyPlatformStyleOnWindowForTheme(QWindow*, const ThemeCode&)
 {
 }
+
+WindowChromeMetrics StubPlatformTheme::applyWindowChrome(QWindow*, const WindowChromeConfig&)
+{
+    return {};
+}
+
+void StubPlatformTheme::updateNativeGlassRegion(QWindow*, const QRectF&, qreal, qreal)
+{
+}
+
+void StubPlatformTheme::clearWindowChrome(QWindow*)
+{
+}

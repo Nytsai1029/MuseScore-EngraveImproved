@@ -26,6 +26,7 @@
 #include <QWindow>
 #include <QScreen>
 #include <QApplication>
+#include <QGuiApplication>
 
 #include "log.h"
 
@@ -38,6 +39,81 @@ DialogView::DialogView(QQuickItem* parent)
 {
     setObjectName("DialogView");
     setClosePolicies(ClosePolicy::NoAutoClose);
+
+    connect(this, &PopupView::titleChanged, this, [this]() {
+        if (application() && !m_title.isEmpty() && m_title != application()->title() && m_usingFallbackTitle) {
+            m_usingFallbackTitle = false;
+            emit usingFallbackTitleChanged();
+        }
+    });
+}
+
+DialogView::ChromeMode DialogView::chromeMode() const
+{
+    return m_chromeMode;
+}
+
+void DialogView::setChromeMode(ChromeMode mode)
+{
+    if (m_chromeMode == mode) {
+        return;
+    }
+
+    m_chromeMode = mode;
+    syncWindowChromeConfig();
+    emit chromeModeChanged();
+}
+
+int DialogView::chromeTitleBarHeight() const
+{
+    return m_chromeTitleBarHeight;
+}
+
+void DialogView::setChromeTitleBarHeight(int height)
+{
+    if (m_chromeTitleBarHeight == height) {
+        return;
+    }
+
+    m_chromeTitleBarHeight = height;
+    syncWindowChromeConfig();
+    emit chromeTitleBarHeightChanged();
+}
+
+bool DialogView::chromeClosable() const
+{
+    return m_chromeClosable;
+}
+
+void DialogView::setChromeClosable(bool closable)
+{
+    if (m_chromeClosable == closable) {
+        return;
+    }
+
+    m_chromeClosable = closable;
+    syncWindowChromeConfig();
+    emit chromeClosableChanged();
+}
+
+bool DialogView::titleBarMerged() const
+{
+    return m_window ? m_window->windowChromeMetrics().titleBarMerged : false;
+}
+
+int DialogView::titleBarLeftInset() const
+{
+    return m_window ? m_window->windowChromeMetrics().titleBarLeftInset : 0;
+}
+
+int DialogView::titleBarRightInset() const
+{
+    return m_window ? m_window->windowChromeMetrics().titleBarRightInset : 0;
+}
+
+bool DialogView::usingFallbackTitle() const
+{
+    return m_usingFallbackTitle;
 }
 
 bool DialogView::isDialog() const
@@ -47,9 +123,18 @@ bool DialogView::isDialog() const
 
 void DialogView::beforeOpen()
 {
-    //! NOTE Set default title
-    if (m_title.isEmpty()) {
+    const bool isAtelierAlert = isAtelierSkin() && (m_chromeMode == ChromeMode::Alert);
+
+    //! NOTE Set default title (skip for Atelier Alert sheets so no redundant app titlebar appears)
+    if (m_title.isEmpty() && !isAtelierAlert) {
+        if (!m_usingFallbackTitle) {
+            m_usingFallbackTitle = true;
+            emit usingFallbackTitleChanged();
+        }
         setTitle(application()->title());
+    } else if (!m_title.isEmpty() && m_usingFallbackTitle) {
+        m_usingFallbackTitle = false;
+        emit usingFallbackTitleChanged();
     }
 
     windowsController()->regWindow(qWindow()->winId());
@@ -101,7 +186,15 @@ void DialogView::updateGeometry()
 
     // try to move the dialog if it doesn't fit on the screen
 
-    int titleBarHeight = QApplication::style()->pixelMetric(QStyle::PM_TitleBarHeight);
+    bool willMergeTitleBar = titleBarMerged();
+#ifdef Q_OS_MAC
+    if (!willMergeTitleBar && !frameless() && isAtelierSkin()
+        && qGuiApp && qGuiApp->platformName() == QLatin1String("cocoa")) {
+        willMergeTitleBar = true;
+    }
+#endif
+
+    int titleBarHeight = willMergeTitleBar ? 0 : QApplication::style()->pixelMetric(QStyle::PM_TitleBarHeight);
 
     if (dlgRect.left() <= anchorRect.left()) {
         dlgRect.moveLeft(anchorRect.left() + DIALOG_WINDOW_FRAME_HEIGHT);
@@ -138,6 +231,60 @@ void DialogView::updateGeometry()
 QRect DialogView::viewGeometry() const
 {
     return QRect(m_globalPos.toPoint(), QSize(contentWidth(), contentHeight()));
+}
+
+muse::ui::WindowChromeConfig DialogView::resolveWindowChromeConfig() const
+{
+    ui::WindowChromeConfig cfg;
+    if (!isAtelierSkin()) {
+        cfg.mode = ui::WindowChromeMode::NativeDefault;
+        cfg.enableNativeGlass = false;
+        return cfg;
+    }
+
+    if (frameless()) {
+        cfg.mode = ui::WindowChromeMode::FloatingPopover;
+        cfg.enableNativeGlass = enableNativeGlass();
+        cfg.cornerRadius = 14.0;
+        return cfg;
+    }
+
+    switch (m_chromeMode) {
+    case ChromeMode::Custom:
+        cfg.mode = ui::WindowChromeMode::UnifiedCustom;
+        break;
+    case ChromeMode::Alert:
+        cfg.mode = ui::WindowChromeMode::ModalAlertSheet;
+        break;
+    case ChromeMode::Standard:
+    default:
+        cfg.mode = ui::WindowChromeMode::UnifiedHeader;
+        break;
+    }
+
+    cfg.titleBarHeight = m_chromeTitleBarHeight;
+    cfg.resizable = resizable();
+    cfg.closable = m_chromeClosable;
+    cfg.enableNativeGlass = enableNativeGlass();
+    cfg.cornerRadius = (m_chromeMode == ChromeMode::Alert) ? 20.0 : 14.0;
+    return cfg;
+}
+
+void DialogView::onWindowChromeMetricsChanged()
+{
+    PopupView::onWindowChromeMetricsChanged();
+
+    const bool merged = titleBarMerged();
+    const int leftInset = titleBarLeftInset();
+    const int rightInset = titleBarRightInset();
+    if (merged != m_lastTitleBarMerged
+        || leftInset != m_lastTitleBarLeftInset
+        || rightInset != m_lastTitleBarRightInset) {
+        m_lastTitleBarMerged = merged;
+        m_lastTitleBarLeftInset = leftInset;
+        m_lastTitleBarRightInset = rightInset;
+        emit chromeMetricsChanged();
+    }
 }
 
 void DialogView::exec()

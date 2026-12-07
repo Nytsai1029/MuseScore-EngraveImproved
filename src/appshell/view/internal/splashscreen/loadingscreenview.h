@@ -23,6 +23,7 @@
 #ifndef MU_APPSHELL_LOADINGSCREENVIEW_H
 #define MU_APPSHELL_LOADINGSCREENVIEW_H
 
+#include <QRectF>
 #include <QWidget>
 
 #include "modularity/ioc.h"
@@ -31,6 +32,7 @@
 #include "global/iapplication.h"
 
 class QSvgRenderer;
+class QTimer;
 
 namespace mu::appshell {
 class LoadingScreenView : public QWidget, public muse::Injectable
@@ -44,12 +46,25 @@ class LoadingScreenView : public QWidget, public muse::Injectable
 public:
     explicit LoadingScreenView(QWidget* parent = nullptr);
 
+    void setNativeGlassActive(bool active);
+    QRectF cardRect() const;
+    qreal cornerRadius() const;
+
 private:
     bool event(QEvent* event) override;
     void draw(QPainter* painter);
+    void drawLegacy(QPainter* painter);
+    void drawAtelier(QPainter* painter);
+
+    bool m_isAtelier = false;
+    bool m_nativeGlassActive = false;
+    int m_shadowMargin = 0;
+    qreal m_pulsePhase = 0.0;
 
     QString m_message;
     QSvgRenderer* m_backgroundRenderer = nullptr;
+    QSvgRenderer* m_logoRenderer = nullptr;
+    QTimer* m_pulseTimer = nullptr;
 };
 }
 

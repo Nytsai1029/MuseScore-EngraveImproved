@@ -344,6 +344,9 @@ public:
 
     virtual void setGetViewRectFunc(const std::function<muse::RectF()>& func) = 0;
     virtual void checkAndShowError() = 0;
+
+    virtual bool hasActiveVisualOverlay() const { return true; }
+    virtual muse::RectF activeOverlayLogicalRect() const { return muse::RectF(); }
 };
 
 using INotationInteractionPtr = std::shared_ptr<INotationInteraction>;

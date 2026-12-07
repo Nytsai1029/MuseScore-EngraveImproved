@@ -26,6 +26,8 @@ using namespace mu::project;
 PixmapScoreThumbnailView::PixmapScoreThumbnailView(QQuickItem* parent)
     : muse::uicomponents::QuickPaintedView(parent)
 {
+    // Hardware mipmaps prevent aliasing when thumbnails scroll behind translucent glass sidebars.
+    setMipmap(true);
 }
 
 QPixmap PixmapScoreThumbnailView::thumbnail() const

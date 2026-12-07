@@ -28,24 +28,36 @@ ScrollBar {
     property alias color: handle.color
     property alias border: handle.border
 
-    property real thickness: 8
+    property real thickness: ui.theme.skin === "atelier" ? 6 : 8
     property real minimumSizeInPixels: 30
 
     readonly property bool isVertical: orientation === Qt.Vertical
     readonly property bool isScrollbarNeeded: size > 0.0 && size < 1.0
 
     visible: isScrollbarNeeded
-    padding: 4
+    padding: ui.theme.skin === "atelier" ? 3 : 4
     minimumSize: minimumSizeInPixels / (isVertical ? height : width)
 
     contentItem: Rectangle {
         id: handle
 
+        readonly property bool isAtelier: ui.theme.skin === "atelier"
+        readonly property bool isAtelierDark: isAtelier && ui.theme.isDark
+        readonly property bool isAtelierHighContrast: isAtelier && (ui.theme.isHighContrast || ui.theme.increaseContrast)
+
         implicitWidth: root.thickness
         implicitHeight: root.thickness
 
         radius: root.thickness / 2
-        color: ui.theme.fontPrimaryColor
+        color: {
+            if (!isAtelier) {
+                return ui.theme.fontPrimaryColor
+            }
+            if (isAtelierHighContrast) {
+                return isAtelierDark ? "#FFFFFF" : "#000000"
+            }
+            return isAtelierDark ? "#FFFFFF" : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 1.0)
+        }
         opacity: 0.0
         visible: false
 
@@ -59,7 +71,9 @@ ScrollBar {
                 PropertyChanges {
                     target: handle
                     visible: true
-                    opacity: root.pressed ? 0.7 : 0.3
+                    opacity: handle.isAtelier
+                             ? (root.pressed ? 0.58 : (root.hovered ? 0.42 : 0.28))
+                             : (root.pressed ? 0.7 : 0.3)
                 }
             }
         ]
@@ -68,12 +82,12 @@ ScrollBar {
             from: "active"
 
             SequentialAnimation {
-                PauseAnimation { duration: 200 }
+                PauseAnimation { duration: handle.isAtelier && ui.theme.reduceMotion ? 0 : 200 }
 
                 NumberAnimation {
                     target: handle
                     property: "opacity"
-                    duration: 100
+                    duration: handle.isAtelier && ui.theme.reduceMotion ? 0 : 100
                     to: 0.0
                 }
 

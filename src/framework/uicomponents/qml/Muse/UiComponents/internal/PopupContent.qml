@@ -53,6 +53,58 @@ FocusScope {
 
     property bool closeOnEscape: true
 
+    property bool nativeGlassActive: false
+    property int atelierRadius: 14
+
+    readonly property bool isAtelier: ui.theme.skin === "atelier"
+    readonly property bool isAtelierHighContrast: isAtelier && (ui.theme.isHighContrast || ui.theme.increaseContrast)
+    readonly property bool isAtelierTinted: isAtelier && ui.theme.glassAppearance === "tinted"
+    readonly property bool isAtelierReduceTransparency: isAtelier && ui.theme.reduceTransparency
+    readonly property bool useNativeGlass: isAtelier && nativeGlassActive && !isAtelierHighContrast && !isAtelierReduceTransparency
+
+    readonly property color atelierTopColor: {
+        if (isAtelierHighContrast) {
+            return ui.theme.isDark ? "#111318" : "#FFFFFF"
+        }
+        if (isAtelierReduceTransparency) {
+            return ui.theme.isDark ? "#30333E" : "#FFFFFF"
+        }
+        if (useNativeGlass) {
+            if (ui.theme.isDark) {
+                return Qt.rgba(38 / 255, 41 / 255, 50 / 255, isAtelierTinted ? 0.66 : 0.46)
+            }
+            return Qt.rgba(1, 1, 1, isAtelierTinted ? 0.68 : 0.48)
+        }
+        if (ui.theme.isDark) {
+            return Qt.rgba(40 / 255, 43 / 255, 52 / 255, isAtelierTinted ? 0.95 : 0.90)
+        }
+        return Qt.rgba(1, 1, 1, isAtelierTinted ? 0.95 : 0.90)
+    }
+
+    readonly property color atelierBottomColor: {
+        if (isAtelierHighContrast) {
+            return ui.theme.isDark ? "#000000" : "#FFFFFF"
+        }
+        if (isAtelierReduceTransparency) {
+            return ui.theme.isDark ? "#24262E" : "#F6F8FC"
+        }
+        if (useNativeGlass) {
+            if (ui.theme.isDark) {
+                return Qt.rgba(24 / 255, 26 / 255, 33 / 255, isAtelierTinted ? 0.72 : 0.54)
+            }
+            return Qt.rgba(244 / 255, 246 / 255, 251 / 255, isAtelierTinted ? 0.62 : 0.40)
+        }
+        if (ui.theme.isDark) {
+            return Qt.rgba(28 / 255, 30 / 255, 37 / 255, isAtelierTinted ? 0.96 : 0.92)
+        }
+        return Qt.rgba(246 / 255, 248 / 255, 252 / 255, isAtelierTinted ? 0.93 : 0.86)
+    }
+
+    readonly property Gradient atelierGradient: Gradient {
+        GradientStop { position: 0.0; color: root.atelierTopColor }
+        GradientStop { position: 1.0; color: root.atelierBottomColor }
+    }
+
     width: contentContainer.width + padding * 2
     height: contentContainer.height + padding * 2
 
@@ -62,6 +114,34 @@ FocusScope {
     focus: true
 
     signal closeRequested()
+    signal nativeGlassRegionChanged(real x, real y, real width, real height, real radius, real opacity)
+
+    function syncNativeGlassRegion() {
+        if (!root.isAtelier) {
+            return
+        }
+        if (contentContainer.width <= 0 || contentContainer.height <= 0) {
+            return
+        }
+        var effectiveOpacity = root.isOpened
+                               ? contentContainer.opacity
+                               : (root.animationEnabled ? 0.0 : 1.0)
+        if (!root.useNativeGlass && root.isOpened) {
+            effectiveOpacity = 0.0
+        }
+        var s = contentContainer.scale
+        var cx = root.x + contentContainer.x + contentContainer.width * 0.5
+        var cy = root.y + contentContainer.y + contentContainer.height * 0.5
+        var w = contentContainer.width * s
+        var h = contentContainer.height * s
+        root.nativeGlassRegionChanged(cx - w * 0.5, cy - h * 0.5, w, h, contentBackground.radius * s, effectiveOpacity)
+    }
+
+    onXChanged: syncNativeGlassRegion()
+    onYChanged: syncNativeGlassRegion()
+    onIsOpenedChanged: syncNativeGlassRegion()
+    onUseNativeGlassChanged: syncNativeGlassRegion()
+    Component.onCompleted: syncNativeGlassRegion()
 
     //! NOTE: must to be inside QQuickItem to define a window by parent
     property NavigationSection navigationSection: NavigationSection {
@@ -93,15 +173,31 @@ FocusScope {
         implicitWidth: contentBody.implicitWidth + root.margins * 2
         implicitHeight: contentBody.implicitHeight + root.margins * 2
 
-        scale: root.animationEnabled ? 0.7 : 1.0
-        opacity: root.animationEnabled ? 0.5 : 1.0
+        scale: root.animationEnabled ? (root.isAtelier ? (ui.theme.reduceMotion ? 1.0 : 0.94) : 0.7) : 1.0
+        opacity: root.animationEnabled ? (root.isAtelier ? 0.0 : 0.5) : 1.0
         transformOrigin: Item.Center
+
+        onXChanged: root.syncNativeGlassRegion()
+        onYChanged: root.syncNativeGlassRegion()
+        onWidthChanged: root.syncNativeGlassRegion()
+        onHeightChanged: root.syncNativeGlassRegion()
+        onScaleChanged: root.syncNativeGlassRegion()
+        onOpacityChanged: root.syncNativeGlassRegion()
 
         StyledRectangularShadow {
             anchors.fill: contentBackground
             visible: root.useDropShadow
+                     && ui.isEffectsAllowed
+                     && GraphicsInfo.api !== GraphicsInfo.Software
+                     && (!root.isAtelier || !root.isAtelierHighContrast)
 
-            blur: root.padding
+            blur: root.isAtelier ? Math.min(28, root.padding * 1.6) : root.padding
+            offset.y: root.isAtelier
+                      ? (root.padding > 0 ? Math.min(8, Math.round(root.padding * 0.4)) : 0)
+                      : 2
+            color: root.isAtelier
+                   ? (ui.theme.isDark ? Qt.rgba(0, 0, 0, 0.56) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.18))
+                   : Qt.rgba(0.0, 0.0, 0.0, 0.25)
             radius: contentBackground.radius
         }
 
@@ -109,8 +205,11 @@ FocusScope {
             id: contentBackground
             anchors.fill: parent
 
-            color: ui.theme.popupBackgroundColor
-            radius: 4
+            color: root.isAtelier ? root.atelierTopColor : ui.theme.popupBackgroundColor
+            gradient: root.isAtelier ? root.atelierGradient : null
+            radius: root.isAtelier ? root.atelierRadius : 4
+
+            onRadiusChanged: root.syncNativeGlassRegion()
 
             Item {
                 id: contentBody
@@ -123,10 +222,21 @@ FocusScope {
                 implicitHeight: root.contentHeight
             }
 
-            layer.enabled: ui.isEffectsAllowed
+            layer.enabled: ui.isEffectsAllowed && GraphicsInfo.api !== GraphicsInfo.Software
             layer.effect: RoundedCornersEffect {
                 radius: contentBackground.radius
             }
+        }
+
+        Rectangle {
+            anchors.fill: parent
+            anchors.margins: 1
+            visible: root.isAtelier && !root.isAtelierHighContrast
+
+            color: "transparent"
+            radius: Math.max(0, contentBackground.radius - 1)
+            border.width: 1
+            border.color: ui.theme.isDark ? Qt.rgba(1, 1, 1, 0.28) : Qt.rgba(1, 1, 1, 0.92)
         }
 
         Rectangle {
@@ -135,8 +245,12 @@ FocusScope {
 
             color: "transparent"
             radius: contentBackground.radius
-            border.width: 1
-            border.color: ui.theme.strokeColor
+            border.width: root.isAtelierHighContrast ? 1.5 : 1
+            border.color: root.isAtelier
+                          ? (root.isAtelierHighContrast
+                             ? (ui.theme.isDark ? "#FFFFFF" : "#000000")
+                             : (ui.theme.isDark ? Qt.rgba(0, 0, 0, 0.52) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.14)))
+                          : ui.theme.strokeColor
         }
 
         Canvas {
@@ -149,8 +263,8 @@ FocusScope {
                    ? 2 * root.padding
                    : root.padding;
 
-            visible: root.showArrow && arrow.height > 0
-            enabled: root.showArrow
+            visible: root.showArrow && !root.isAtelier && arrow.height > 0
+            enabled: root.showArrow && !root.isAtelier
 
             x: {
                 if (root.popupPosition & PopupPosition.Vertical) {
@@ -171,6 +285,9 @@ FocusScope {
             }
 
             onPaint: {
+                if (root.isAtelier) {
+                    return
+                }
                 var ctx = getContext("2d");
                 ctx.clearRect(0, 0, width, height)
 
@@ -228,11 +345,19 @@ FocusScope {
         State {
             name: "CLOSED"
             when: !root.isOpened
-            PropertyChanges { target: contentContainer; scale: root.animationEnabled ? 0.7 : 1.0; opacity: root.animationEnabled ? 0.5 : 1.0 }
+            PropertyChanges {
+                target: contentContainer
+                scale: root.animationEnabled ? (root.isAtelier ? (ui.theme.reduceMotion ? 1.0 : 0.94) : 0.7) : 1.0
+                opacity: root.animationEnabled ? (root.isAtelier ? 0.0 : 0.5) : 1.0
+            }
         }
     ]
 
     transitions: Transition {
-        NumberAnimation { properties: "scale, opacity"; easing.type: Easing.OutQuint; duration: root.animationEnabled ? 300 : 0 }
+        NumberAnimation {
+            properties: "scale, opacity"
+            easing.type: root.isAtelier ? Easing.OutCubic : Easing.OutQuint
+            duration: root.animationEnabled ? (root.isAtelier ? (ui.theme.reduceMotion ? 0 : 180) : 300) : 0
+        }
     }
 }

@@ -43,17 +43,12 @@ Column {
         columnSection.focusOnFirst()
     }
 
-    Item {
-        height: childrenRect.height
-        width: parent.width
-
+    InspectorAdaptiveRow {
+        collapseThreshold: 216
         enabled: root.model ? root.model.areSettingsAvailable : false
 
-        SpinBoxPropertyView {
+        first: SpinBoxPropertyView {
             id: columnSection
-            anchors.left: parent.left
-            anchors.right: parent.horizontalCenter
-            anchors.rightMargin: 2
 
             titleText: qsTrc("inspector", "Column")
             propertyItem: root.model ? root.model.bracketColumnPosition : null
@@ -68,11 +63,7 @@ Column {
             navigationRowStart: root.navigationRowStart + 1
         }
 
-        SpinBoxPropertyView {
-            anchors.left: parent.horizontalCenter
-            anchors.leftMargin: 2
-            anchors.right: parent.right
-
+        second: SpinBoxPropertyView {
             titleText: qsTrc("inspector", "Span")
             propertyItem: root.model ? root.model.bracketSpanStaves : null
             showButton: false

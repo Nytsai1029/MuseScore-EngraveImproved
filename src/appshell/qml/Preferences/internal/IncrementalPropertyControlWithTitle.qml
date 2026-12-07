@@ -21,14 +21,20 @@
  */
 import QtQuick 2.15
 
+import Muse.Ui 1.0
 import Muse.UiComponents 1.0
+import MuseScore.Atelier 1.0
 
-Row {
+Item {
     id: root
+
+    readonly property bool atelierStyle: ui.theme.skin === "atelier"
+    property bool fullWidth: atelierStyle
 
     property alias title: titleLabel.text
 
     property real columnWidth: 208
+    property int spacing: 12
 
     property alias currentValue: control.currentValue
     property alias minValue: control.minValue
@@ -41,23 +47,39 @@ Row {
 
     signal valueEdited(var newValue)
 
-    spacing: 12
+    implicitWidth: (fullWidth ? titleLabel.implicitWidth : columnWidth) + spacing + control.width
+    implicitHeight: Math.max(fullWidth ? 32 : 0, titleLabel.implicitHeight, control.height)
+    width: fullWidth ? (parent ? parent.width : implicitWidth) : (titleLabel.width + spacing + control.width)
+    height: implicitHeight
+
+    opacity: root.enabled ? 1.0 : ui.theme.itemOpacityDisabled
 
     StyledTextLabel {
         id: titleLabel
 
-        width: root.columnWidth
+        x: 0
+        width: root.fullWidth
+               ? Math.max(0, root.width - control.width - root.spacing)
+               : root.columnWidth
         anchors.verticalCenter: parent.verticalCenter
 
         horizontalAlignment: Qt.AlignLeft
         wrapMode: Text.WordWrap
         maximumLineCount: 2
+
+        font: root.atelierStyle ? AtStyle.font(13, Font.Normal) : ui.theme.bodyFont
+        color: root.atelierStyle ? AtStyle.text : ui.theme.fontPrimaryColor
     }
 
     IncrementalPropertyControl {
         id: control
 
-        width: 96
+        x: root.fullWidth
+           ? Math.max(0, root.width - width)
+           : (titleLabel.width + root.spacing)
+        width: root.atelierStyle ? 112 : 96
+        anchors.verticalCenter: parent.verticalCenter
+
         decimals: 0
         step: 1
 

@@ -30,8 +30,12 @@ import "internal"
 StyledDialogView {
     id: root
 
+    readonly property bool isAtelier: ui.theme.skin === "atelier"
+
+    chromeMode: isAtelier ? StyledDialogView.Alert : StyledDialogView.Standard
+
     contentWidth: 664
-    contentHeight: 300
+    contentHeight: isAtelier ? 316 : 300
 
     property string selectedDirectories: ""
     property string startDir: ""
@@ -62,9 +66,9 @@ StyledDialogView {
         DirectoriesTopPanel {
             Layout.fillWidth: true
             Layout.preferredHeight: childrenRect.height
-            Layout.topMargin: prv.sideMargin
+            Layout.topMargin: root.isAtelier && root.titleBarMerged ? 38 : prv.sideMargin
 
-            sideMargin: prv.sideMargin
+            sideMargin: root.isAtelier ? 24 : prv.sideMargin
             buttonsMargin: prv.buttonsMargin
 
             isRemovingAvailable: directoriesModel.isRemovingAvailable
@@ -86,8 +90,8 @@ StyledDialogView {
 
             Layout.fillWidth: true
             Layout.fillHeight: true
-            Layout.topMargin: 38
-            Layout.bottomMargin: 24
+            Layout.topMargin: root.isAtelier ? 20 : 38
+            Layout.bottomMargin: root.isAtelier ? 18 : 24
 
             model: directoriesModel
 

@@ -26,17 +26,20 @@ import QtQuick.Layouts 1.15
 import Muse.Ui 1.0
 import Muse.UiComponents 1.0
 import MuseScore.Project 1.0
+import MuseScore.Atelier 1.0
 
 import "internal/Export"
 
 StyledDialogView {
     id: root
 
+    readonly property bool isAtelier: ui.theme.skin === "atelier"
+
     title: qsTrc("project/export", "Export")
 
-    contentWidth: 756
-    contentHeight: 372
-    margins: 24
+    contentWidth: isAtelier ? 780 : 756
+    contentHeight: isAtelier ? 416 : 372
+    margins: isAtelier ? 20 : 24
 
     ExportDialogModel {
         id: exportModel
@@ -56,30 +59,41 @@ StyledDialogView {
 
     RowLayout {
         anchors.fill: parent
-        spacing: 2 * root.margins
+        spacing: root.isAtelier ? 16 : 2 * root.margins
 
         ColumnLayout {
             Layout.fillWidth: true
             Layout.preferredWidth: (parent.width - parent.spacing) / 2
-            spacing: 18
+            spacing: root.isAtelier ? 12 : 18
 
             StyledTextLabel {
                 text: qsTrc("project/export", "Select parts to export")
-                font: ui.theme.bodyBoldFont
+                font: root.isAtelier ? AtStyle.font(13, Font.DemiBold) : ui.theme.bodyBoldFont
+                color: root.isAtelier ? AtStyle.text : ui.theme.fontPrimaryColor
             }
 
-            ExportScoresListView {
-                id: exportScoresListView
+            Rectangle {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
+                radius: root.isAtelier ? 12 : 0
+                color: root.isAtelier ? AtStyle.cardSurface : "transparent"
+                border.width: root.isAtelier ? (AtStyle.highContrastEffective ? 1.5 : 1) : 0
+                border.color: AtStyle.cardBorder
+                clip: root.isAtelier
 
-                scoresModel: exportModel
-                navigation.section: root.navigationSection
-                navigation.order: 1
+                ExportScoresListView {
+                    id: exportScoresListView
+                    anchors.fill: parent
+                    anchors.margins: root.isAtelier ? 8 : 0
+
+                    scoresModel: exportModel
+                    navigation.section: root.navigationSection
+                    navigation.order: 1
+                }
             }
 
             RowLayout {
-                spacing: 12
+                spacing: root.isAtelier ? 8 : 12
 
                 NavigationPanel {
                     id: leftButtonsNavPanel
@@ -122,20 +136,31 @@ StyledDialogView {
         ColumnLayout {
             Layout.fillWidth: true
             Layout.preferredWidth: parent.width / 2 - parent.spacing / 2
-            spacing: 18
+            spacing: root.isAtelier ? 12 : 18
 
             StyledTextLabel {
                 text: qsTrc("project/export", "Export settings")
-                font: ui.theme.bodyBoldFont
+                font: root.isAtelier ? AtStyle.font(13, Font.DemiBold) : ui.theme.bodyBoldFont
+                color: root.isAtelier ? AtStyle.text : ui.theme.fontPrimaryColor
             }
 
-            ExportOptionsView {
+            Rectangle {
                 Layout.fillHeight: true
                 Layout.fillWidth: true
+                radius: root.isAtelier ? 12 : 0
+                color: root.isAtelier ? AtStyle.cardSurface : "transparent"
+                border.width: root.isAtelier ? (AtStyle.highContrastEffective ? 1.5 : 1) : 0
+                border.color: AtStyle.cardBorder
+                clip: root.isAtelier
 
-                exportModel: exportModel
-                navigation.section: root.navigationSection
-                navigation.order: 3
+                ExportOptionsView {
+                    anchors.fill: parent
+                    anchors.margins: root.isAtelier ? 12 : 0
+
+                    exportModel: exportModel
+                    navigation.section: root.navigationSection
+                    navigation.order: 3
+                }
             }
 
             RowLayout {

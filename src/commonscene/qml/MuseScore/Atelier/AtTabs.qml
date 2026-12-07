@@ -24,47 +24,338 @@ import QtQuick 2.15
 import Muse.Ui 1.0
 import Muse.UiComponents 1.0
 
-//! NOTE: the titles of the panels which share a zone. The model is a list of { "title", "name" }
+//! NOTE: the titles of the panels which share a zone, rendered as an inner pill track
+//! with a single gliding active thumb. The model is a list of { "title", "name" }
 Item {
     id: root
 
     property var model: []
     property string currentName: ""
+    property bool separatorVisible: true
+
+    property NavigationPanel navigationPanel: null
+    property int navigationRow: -1
+    property int navigationOrderStart: 0
 
     signal activated(string name)
     signal closeRequested(string name)
 
-    implicitHeight: 34
+    readonly property int currentIndex: {
+        if (!Boolean(root.model)) {
+            return -1
+        }
 
-    Row {
+        for (var i = 0; i < root.model.length; ++i) {
+            if (root.model[i].name === root.currentName) {
+                return i
+            }
+        }
+
+        return -1
+    }
+
+    readonly property real availableTrackWidth: Math.max(0, root.width - 10 - closeButton.width - 14)
+
+    implicitHeight: 38
+
+    QtObject {
+        id: prv
+
+        property int prevIndex: -1
+        property bool animateThumb: false
+        property bool hasThumb: false
+        property real thumbX: 0
+        property real thumbWidth: 0
+        property real tabScale: 1.0
+        property real lastBudget: 0
+
+        function updateLayout() {
+            var total = 0
+            for (var i = 0; i < repeater.count; ++i) {
+                var item = repeater.itemAt(i)
+                if (Boolean(item)) {
+                    total += item.naturalWidth
+                }
+            }
+
+            var gaps = Math.max(0, repeater.count - 1) * tabRow.spacing
+            var budget = Math.max(0, root.availableTrackWidth - 4 - gaps)
+            lastBudget = budget
+            tabScale = (total > 0 && budget > 0 && total > budget) ? (budget / total) : 1.0
+
+            syncThumb(false)
+        }
+
+        function syncThumb(allowAnimate) {
+            var idx = root.currentIndex
+            var item = idx >= 0 && idx < repeater.count ? repeater.itemAt(idx) : null
+
+            if (!Boolean(item) || item.width <= 0) {
+                hasThumb = false
+                return
+            }
+
+            var targetX = tabRow.x + item.x
+            var targetWidth = item.width
+
+            if (!hasThumb || !allowAnimate || AtStyle.reduceMotion) {
+                animateThumb = false
+                thumbX = targetX
+                thumbWidth = targetWidth
+                hasThumb = true
+                return
+            }
+
+            animateThumb = true
+            thumbX = targetX
+            thumbWidth = targetWidth
+        }
+    }
+
+    onAvailableTrackWidthChanged: prv.updateLayout()
+
+    onCurrentIndexChanged: {
+        var wasValid = prv.prevIndex >= 0 && prv.hasThumb
+        prv.prevIndex = root.currentIndex
+        prv.syncThumb(wasValid)
+    }
+
+    Component.onCompleted: {
+        prv.prevIndex = root.currentIndex
+        Qt.callLater(prv.updateLayout)
+    }
+
+    Rectangle {
+        id: track
+
         x: 10
         anchors.verticalCenter: parent.verticalCenter
-        spacing: 2
+        width: Math.min(root.availableTrackWidth, tabRow.width + 4)
+        height: 28
 
-        Repeater {
-            model: root.model
+        visible: repeater.count > 0 && width > 4
+        radius: height / 2
+        color: AtStyle.controlNormal
+        border.width: AtStyle.highContrastEffective ? 1 : 0
+        border.color: AtStyle.outerHairline
+        clip: true
 
-            delegate: AtToolButton {
-                height: 24
-                text: modelData.title
-                textFont: AtStyle.font(12, checked ? Font.DemiBold : Font.Medium)
-                checked: modelData.name === root.currentName
-                checkedStyle: "soft"
+        Loader {
+            anchors.fill: thumb
 
-                onClicked: {
-                    root.activated(modelData.name)
+            active: thumb.visible && ui.isEffectsAllowed && !AtStyle.highContrastEffective
+            visible: active
+
+            sourceComponent: StyledRectangularShadow {
+                radius: thumb.radius
+                offset.x: 0
+                offset.y: 1
+                blur: AtStyle.dark ? 4 : 5
+                color: AtStyle.dark ? Qt.rgba(0, 0, 0, 0.26) : Qt.rgba(0.06, 0.09, 0.16, 0.11)
+            }
+        }
+
+        Rectangle {
+            id: thumb
+
+            x: prv.thumbX
+            y: 2
+            width: prv.thumbWidth
+            height: parent.height - 4
+
+            visible: prv.hasThumb && width > 0
+            radius: height / 2
+
+            color: AtStyle.segmentedThumb
+            border.width: 1
+            border.color: AtStyle.segmentedThumbBorder
+
+            Behavior on x {
+                enabled: prv.animateThumb && !AtStyle.reduceMotion
+                NumberAnimation {
+                    duration: AtStyle.motionMorph
+                    easing.type: Easing.OutCubic
+                }
+            }
+
+            Behavior on width {
+                enabled: prv.animateThumb && !AtStyle.reduceMotion
+                NumberAnimation {
+                    duration: AtStyle.motionMorph
+                    easing.type: Easing.OutCubic
+                }
+            }
+
+            Rectangle {
+                anchors.top: parent.top
+                anchors.topMargin: 1
+                anchors.left: parent.left
+                anchors.right: parent.right
+                anchors.leftMargin: Math.max(4, parent.radius * 0.5)
+                anchors.rightMargin: Math.max(4, parent.radius * 0.5)
+
+                height: 1
+                visible: !AtStyle.highContrastEffective
+                color: AtStyle.specularTop
+                opacity: AtStyle.dark ? 0.55 : 0.72
+            }
+        }
+
+        Row {
+            id: tabRow
+
+            x: 2
+            y: 2
+            height: parent.height - 4
+            spacing: 2
+
+            onWidthChanged: prv.syncThumb(false)
+
+            Repeater {
+                id: repeater
+
+                model: root.model
+
+                onItemAdded: Qt.callLater(prv.updateLayout)
+                onItemRemoved: Qt.callLater(prv.updateLayout)
+
+                delegate: Item {
+                    id: tabItem
+
+                    readonly property bool isCurrent: modelData.name === root.currentName
+                    readonly property real naturalWidth: Math.max(44, tabLabel.implicitWidth + 18)
+                    readonly property real minTabWidth: prv.lastBudget > 0
+                                                        ? Math.min(36, Math.max(24, Math.floor(prv.lastBudget / Math.max(1, repeater.count))))
+                                                        : 36
+
+                    width: Math.max(minTabWidth, Math.floor(naturalWidth * prv.tabScale))
+                    height: tabRow.height
+
+                    onNaturalWidthChanged: Qt.callLater(prv.updateLayout)
+
+                    onXChanged: {
+                        if (isCurrent) {
+                            prv.syncThumb(false)
+                        }
+                    }
+
+                    onWidthChanged: {
+                        if (isCurrent) {
+                            prv.syncThumb(false)
+                        }
+                    }
+
+                    NavigationControl {
+                        id: navCtrl
+
+                        name: "Tab_" + modelData.name
+                        panel: root.navigationPanel
+                        row: root.navigationRow
+                        order: root.navigationOrderStart + model.index
+                        enabled: root.enabled && root.visible && Boolean(root.navigationPanel)
+
+                        accessible.role: MUAccessible.RadioButton
+                        accessible.name: modelData.title
+                        accessible.checked: tabItem.isCurrent
+
+                        onTriggered: {
+                            root.activated(modelData.name)
+                        }
+                    }
+
+                    Rectangle {
+                        anchors.fill: parent
+
+                        radius: height / 2
+                        color: {
+                            if (tabItem.isCurrent) {
+                                return "transparent"
+                            }
+
+                            if (tabMouseArea.pressed) {
+                                return AtStyle.controlPressed
+                            }
+
+                            return tabMouseArea.containsMouse ? AtStyle.controlHover : "transparent"
+                        }
+
+                        Behavior on color {
+                            enabled: !AtStyle.reduceMotion
+                            ColorAnimation {
+                                duration: AtStyle.motionFast
+                                easing.type: Easing.OutCubic
+                            }
+                        }
+
+                        NavigationFocusBorder {
+                            navigationCtrl: navCtrl
+                            border.color: AtStyle.focusRing
+                            border.width: AtStyle.highContrastEffective ? 2.5 : 2
+                        }
+                    }
+
+                    StyledTextLabel {
+                        id: tabLabel
+
+                        anchors.fill: parent
+                        anchors.leftMargin: prv.tabScale < 0.85 ? 5 : 8
+                        anchors.rightMargin: prv.tabScale < 0.85 ? 5 : 8
+
+                        text: modelData.title
+                        elide: Text.ElideRight
+                        font: AtStyle.font(12, tabItem.isCurrent ? Font.DemiBold : Font.Medium)
+                        color: tabItem.isCurrent ? AtStyle.text : AtStyle.text2
+
+                        scale: tabMouseArea.pressed && !AtStyle.reduceMotion ? 0.965 : 1.0
+
+                        Behavior on scale {
+                            enabled: !AtStyle.reduceMotion
+                            NumberAnimation {
+                                duration: AtStyle.motionFast
+                                easing.type: Easing.OutCubic
+                            }
+                        }
+
+                        Behavior on color {
+                            enabled: !AtStyle.reduceMotion
+                            ColorAnimation { duration: AtStyle.motionFast }
+                        }
+                    }
+
+                    MouseArea {
+                        id: tabMouseArea
+
+                        anchors.fill: parent
+                        hoverEnabled: true
+
+                        onClicked: {
+                            navCtrl.requestActiveByInteraction()
+                            root.activated(modelData.name)
+                        }
+
+                        onContainsMouseChanged: {
+                            if (tabLabel.truncated && containsMouse) {
+                                ui.tooltip.show(tabItem, modelData.title, "", "")
+                            } else {
+                                ui.tooltip.hide(tabItem)
+                            }
+                        }
+                    }
                 }
             }
         }
     }
 
     AtToolButton {
+        id: closeButton
+
         anchors.right: parent.right
         anchors.rightMargin: 8
         anchors.verticalCenter: parent.verticalCenter
 
-        width: 24
-        height: 24
+        width: 26
+        height: 26
+        pill: true
 
         shape: "close"
         toolTipTitle: qsTrc("global", "Close")
@@ -78,6 +369,7 @@ Item {
         anchors.bottom: parent.bottom
         width: parent.width
         height: 1
-        color: AtStyle.stroke
+        visible: root.separatorVisible
+        color: AtStyle.dividerHairline
     }
 }

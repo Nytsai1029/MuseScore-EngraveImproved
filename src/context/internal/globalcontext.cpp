@@ -39,6 +39,11 @@ void GlobalContext::setCurrentProject(const INotationProjectPtr& project)
         return;
     }
 
+    // Keep the old project (and its MasterScore*) alive while listeners detach during notify();
+    // declare previousProject before previousNotation so previousNotation drops first on scope exit.
+    const INotationProjectPtr previousProject = m_currentProject;
+    const INotationPtr previousNotation = m_currentNotation;
+
     m_currentProject = project;
 
     INotationPtr notation = project ? project->masterNotation()->notation() : nullptr;
@@ -74,6 +79,8 @@ void GlobalContext::setCurrentNotation(const INotationPtr& notation)
     if (m_currentNotation == notation) {
         return;
     }
+
+    const INotationPtr previousNotation = m_currentNotation;
 
     doSetCurrentNotation(notation);
     m_currentNotationChanged.notify();

@@ -27,7 +27,7 @@ import MuseScore.Inspector 1.0
 
 import "../../../common"
 
-Item {
+InspectorAdaptiveRow {
     id: root
 
     property PropertyItem leadingSpace: null
@@ -41,15 +41,10 @@ Item {
         leadingValue.focusOnFirst()
     }
 
-    height: childrenRect.height
-    width: parent.width
+    collapseThreshold: 224
 
-    SpinBoxPropertyView {
+    first: SpinBoxPropertyView {
         id: leadingValue
-
-        anchors.left: parent.left
-        anchors.right: parent.horizontalCenter
-        anchors.rightMargin: 4
 
         navigationName: "Leading"
         navigationPanel: root.navigationPanel
@@ -61,11 +56,8 @@ Item {
         icon: IconCode.HORIZONTAL
     }
 
-    SpinBoxPropertyView {
+    second: SpinBoxPropertyView {
         id: measureWidth
-        anchors.left: parent.horizontalCenter
-        anchors.leftMargin: 4
-        anchors.right: parent.right
 
         navigationName: "Measure width"
         navigationPanel: root.navigationPanel

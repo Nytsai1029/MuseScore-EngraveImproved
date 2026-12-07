@@ -40,6 +40,7 @@ Column {
 
     property var flickableItem: null
     property int headerHeight: titleLabel.height + spacing
+    readonly property bool isAtelier: ui.theme.skin === "atelier"
 
     property NavigationPanel navigationPanel: NavigationPanel {
         name: "PluginsListView"
@@ -83,11 +84,17 @@ Column {
     StyledTextLabel {
         id: titleLabel
         width: parent.width
-        font: ui.theme.tabBoldFont
+        font: root.isAtelier
+              ? Qt.font({ family: ui.theme.bodyFont.family, pixelSize: 15, weight: Font.DemiBold })
+              : ui.theme.tabBoldFont
+        color: root.isAtelier
+               ? (ui.theme.isDark ? Qt.rgba(248 / 255, 249 / 255, 252 / 255, 0.94)
+                                  : Qt.rgba(18 / 255, 20 / 255, 26 / 255, 0.90))
+               : ui.theme.fontPrimaryColor
         horizontalAlignment: Text.AlignLeft
     }
 
-    spacing: 24
+    spacing: root.isAtelier ? 14 : 24
 
     GridView {
         id: view
@@ -107,11 +114,11 @@ Column {
         interactive: false
         highlightFollowsCurrentItem: false // prevent automatic scrolling
 
-        readonly property real spacingBetweenColumns: 50
-        readonly property real spacingBetweenRows: 24
+        readonly property real spacingBetweenColumns: root.isAtelier ? 20 : 50
+        readonly property real spacingBetweenRows: root.isAtelier ? 20 : 24
 
         readonly property real actualCellWidth: 256
-        readonly property real actualCellHeight: 176
+        readonly property real actualCellHeight: root.isAtelier ? 196 : 176
 
         cellWidth: actualCellWidth + spacingBetweenColumns
         cellHeight: actualCellHeight + spacingBetweenRows

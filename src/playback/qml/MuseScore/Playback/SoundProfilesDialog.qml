@@ -26,14 +26,17 @@ import QtQuick.Layouts 1.15
 import Muse.Ui 1.0
 import Muse.UiComponents 1.0
 import MuseScore.Playback 1.0
+import MuseScore.Atelier 1.0
 
 StyledDialogView {
     id: root
 
+    readonly property bool isAtelier: ui.theme.skin === "atelier"
+
     title: qsTrc("playback", "Playback setup")
 
     contentWidth: 896
-    contentHeight: 424
+    contentHeight: isAtelier ? 444 : 424
 
     Component.onCompleted: {
         profilesListModel.init()
@@ -51,12 +54,13 @@ StyledDialogView {
         id: contentColumn
 
         anchors.fill: parent
-        anchors.margins: 24
+        anchors.margins: root.isAtelier ? 20 : 24
+        spacing: root.isAtelier ? 16 : 12
 
         RowLayout {
             Layout.fillHeight: true
             Layout.fillWidth: true
-            spacing: 24
+            spacing: root.isAtelier ? 16 : 24
 
             ColumnLayout {
                 id: profilesColumn
@@ -64,7 +68,7 @@ StyledDialogView {
                 Layout.fillHeight: true
                 Layout.preferredWidth: root.width * 0.45
 
-                spacing: 20
+                spacing: root.isAtelier ? 12 : 20
 
                 property NavigationPanel navigationPanel: NavigationPanel {
                     name: "ProfilesView"
@@ -80,92 +84,104 @@ StyledDialogView {
                     Layout.fillWidth: true
                     Layout.alignment: Qt.AlignLeft
 
-                    font: ui.theme.bodyBoldFont
+                    font: root.isAtelier ? AtStyle.font(13, Font.DemiBold) : ui.theme.bodyBoldFont
+                    color: root.isAtelier ? AtStyle.text : ui.theme.fontPrimaryColor
                     text: qsTrc("playback", "Profiles")
                     horizontalAlignment: Text.AlignLeft
                 }
 
-                StyledListView {
-                    id: profilesListView
-
+                Rectangle {
                     Layout.fillWidth: true
                     Layout.fillHeight: true
+                    radius: root.isAtelier ? 12 : 0
+                    color: root.isAtelier ? AtStyle.cardSurface : "transparent"
+                    border.width: root.isAtelier ? (AtStyle.highContrastEffective ? 1.5 : 1) : 0
+                    border.color: AtStyle.cardBorder
+                    clip: root.isAtelier
 
-                    spacing: 8
+                    StyledListView {
+                        id: profilesListView
 
-                    model: profilesListModel
+                        anchors.fill: parent
+                        anchors.margins: root.isAtelier ? 8 : 0
 
-                    delegate: ListItemBlank {
-                        id: profileButton
+                        spacing: root.isAtelier ? 6 : 8
 
-                        height: 52
+                        model: profilesListModel
 
-                        readonly property bool isActive: profilesListModel.activeProfile === titleRole
-                        readonly property string activeTitle: isActive ? qsTrc("playback", "Active")
-                                                                       : qsTrc("playback", "Inactive")
-                        isSelected: profilesListModel.currentlySelectedProfile === titleRole
+                        delegate: ListItemBlank {
+                            id: profileButton
 
-                        enabled: isEnabledRole
+                            height: 52
 
-                        navigation.panel: profilesColumn.navigationPanel
-                        navigation.order: index
-                        navigation.accessible.name: titleRole + "; " + activeTitle
+                            readonly property bool isActive: profilesListModel.activeProfile === titleRole
+                            readonly property string activeTitle: isActive ? qsTrc("playback", "Active")
+                                                                           : qsTrc("playback", "Inactive")
+                            isSelected: profilesListModel.currentlySelectedProfile === titleRole
 
-                        RowLayout {
-                            anchors.fill: parent
-                            anchors.leftMargin: 2
-                            anchors.rightMargin: 2
-                            anchors.topMargin: 8
-                            anchors.bottomMargin: 8
+                            enabled: isEnabledRole
 
-                            spacing: 12
+                            navigation.panel: profilesColumn.navigationPanel
+                            navigation.order: index
+                            navigation.accessible.name: titleRole + "; " + activeTitle
 
-                            Item {
-                                Layout.minimumHeight: 30
-                                Layout.minimumWidth: 30
+                            RowLayout {
+                                anchors.fill: parent
+                                anchors.leftMargin: 2
+                                anchors.rightMargin: 2
+                                anchors.topMargin: 8
+                                anchors.bottomMargin: 8
 
-                                StyledIconLabel {
-                                    anchors.fill: parent
+                                spacing: 12
 
-                                    iconCode: IconCode.TICK_RIGHT_ANGLE
-                                    visible: profileButton.isActive
+                                Item {
+                                    Layout.minimumHeight: 30
+                                    Layout.minimumWidth: 30
+
+                                    StyledIconLabel {
+                                        anchors.fill: parent
+
+                                        iconCode: IconCode.TICK_RIGHT_ANGLE
+                                        visible: profileButton.isActive
+                                    }
+                                }
+
+                                Column {
+                                    id: titleColumn
+
+                                    Layout.fillWidth: true
+                                    Layout.alignment: Qt.AlignLeft | Qt.AlignVCenter
+
+                                    spacing: 2
+
+                                    StyledTextLabel {
+                                        Layout.preferredWidth: titleColumn.width
+
+                                        font: ui.theme.tabBoldFont
+                                        text: titleRole
+                                    }
+
+                                    StyledTextLabel {
+                                        Layout.preferredWidth: titleColumn.width
+
+                                        color: ui.theme.fontPrimaryColor
+                                        opacity: enabled? 0.7 : 0.7 * ui.theme.itemOpacityDisabled
+
+                                        text: profileButton.activeTitle
+                                    }
                                 }
                             }
 
-                            Column {
-                                id: titleColumn
-
-                                Layout.fillWidth: true
-                                Layout.alignment: Qt.AlignLeft | Qt.AlignVCenter
-
-                                spacing: 2
-
-                                StyledTextLabel {
-                                    Layout.preferredWidth: titleColumn.width
-
-                                    font: ui.theme.tabBoldFont
-                                    text: titleRole
-                                }
-
-                                StyledTextLabel {
-                                    Layout.preferredWidth: titleColumn.width
-
-                                    color: ui.theme.fontPrimaryColor
-                                    opacity: enabled? 0.7 : 0.7 * ui.theme.itemOpacityDisabled
-
-                                    text: profileButton.activeTitle
-                                }
+                            onClicked: {
+                                profilesListModel.currentlySelectedProfile = titleRole
                             }
-                        }
-
-                        onClicked: {
-                            profilesListModel.currentlySelectedProfile = titleRole
                         }
                     }
                 }
             }
 
             SeparatorLine {
+                visible: !root.isAtelier
                 Layout.fillHeight: true
 
                 orientation: Qt.Vertical
@@ -178,7 +194,7 @@ StyledDialogView {
                 Layout.preferredWidth: root.width * 0.45
                 Layout.alignment: Qt.AlignTop
 
-                spacing: 20
+                spacing: root.isAtelier ? 12 : 20
 
                 property NavigationPanel navigationPanel: NavigationPanel {
                     name: "SettingsView"
@@ -193,25 +209,43 @@ StyledDialogView {
 
                     Layout.fillWidth: true
 
-                    font: ui.theme.bodyBoldFont
+                    font: root.isAtelier ? AtStyle.font(13, Font.DemiBold) : ui.theme.bodyBoldFont
+                    color: root.isAtelier ? AtStyle.text : ui.theme.fontPrimaryColor
                     text: qsTrc("playback", "Settings")
                     horizontalAlignment: Text.AlignLeft
                 }
 
-                CheckBox {
-                    id: defaultProfileCheckBox
+                Rectangle {
+                    Layout.fillWidth: true
+                    Layout.fillHeight: root.isAtelier
+                    implicitHeight: defaultProfileCheckBox.implicitHeight + (root.isAtelier ? 24 : 0)
+                    radius: root.isAtelier ? 12 : 0
+                    color: root.isAtelier ? AtStyle.cardSurface : "transparent"
+                    border.width: root.isAtelier ? (AtStyle.highContrastEffective ? 1.5 : 1) : 0
+                    border.color: AtStyle.cardBorder
 
-                    checked: profilesListModel.currentlySelectedProfile == profilesListModel.defaultProjectsProfile
-                    text: qsTrc("playback", "Set as default for new scores")
+                    CheckBox {
+                        id: defaultProfileCheckBox
 
-                    navigation.panel: settingsColumn.navigationPanel
-                    navigation.order: 1
+                        anchors.top: parent.top
+                        anchors.topMargin: root.isAtelier ? 12 : 0
+                        anchors.left: parent.left
+                        anchors.leftMargin: root.isAtelier ? 12 : 0
+                        anchors.right: parent.right
+                        anchors.rightMargin: root.isAtelier ? 12 : 0
 
-                    onClicked: {
-                        if (defaultProfileCheckBox.checked) {
-                            profilesListModel.defaultProjectsProfile = ""
-                        } else {
-                            profilesListModel.defaultProjectsProfile = profilesListModel.currentlySelectedProfile
+                        checked: profilesListModel.currentlySelectedProfile == profilesListModel.defaultProjectsProfile
+                        text: qsTrc("playback", "Set as default for new scores")
+
+                        navigation.panel: settingsColumn.navigationPanel
+                        navigation.order: 1
+
+                        onClicked: {
+                            if (defaultProfileCheckBox.checked) {
+                                profilesListModel.defaultProjectsProfile = ""
+                            } else {
+                                profilesListModel.defaultProjectsProfile = profilesListModel.currentlySelectedProfile
+                            }
                         }
                     }
                 }
@@ -223,7 +257,7 @@ StyledDialogView {
 
             Layout.alignment: Qt.AlignRight | Qt.AlignBottom
 
-            spacing: 12
+            spacing: root.isAtelier ? 8 : 12
 
             property NavigationPanel navigationPanel: NavigationPanel {
                 name: "ButtonsPanel"
@@ -234,7 +268,7 @@ StyledDialogView {
 
             FlatButton {
                 height: 30
-                width: 160
+                width: root.isAtelier ? Math.max(132, implicitWidth) : 160
 
                 accentButton: true
                 visible: profilesListModel.currentlySelectedProfile != profilesListModel.activeProfile
@@ -250,7 +284,7 @@ StyledDialogView {
 
             FlatButton {
                 height: 30
-                width: 160
+                width: root.isAtelier ? Math.max(88, implicitWidth) : 160
 
                 text: qsTrc("global", "OK")
 

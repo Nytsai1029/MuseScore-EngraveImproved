@@ -130,6 +130,8 @@ setup_module()
 qt_add_shaders(${MODULE} "${MODULE}_shaders"
     FILES
         "qml/Muse/GraphicalEffects/shaders/roundcorners.frag"
+        "qml/Muse/GraphicalEffects/shaders/liquidglass.frag"
+        "qml/Muse/GraphicalEffects/shaders/separableblur.frag"
 )
 
 if (${Qt6_VERSION} VERSION_GREATER_EQUAL 6.9)

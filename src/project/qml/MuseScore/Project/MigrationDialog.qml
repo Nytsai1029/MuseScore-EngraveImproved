@@ -30,7 +30,10 @@ import "internal/Migration"
 
 StyledDialogView {
     id: root
+    readonly property bool isAtelier: ui.theme.skin === "atelier"
+
     modal: true
+    chromeMode: isAtelier ? StyledDialogView.Alert : StyledDialogView.Standard
 
     //! TODO: After setting title the accessibility for this dialog on VoiceOver stops working
     //title: qsTrc("project/migration", "Style improvements")

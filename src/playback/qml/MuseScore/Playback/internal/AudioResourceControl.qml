@@ -25,6 +25,7 @@ import QtQuick.Layouts 1.15
 import Muse.Ui 1.0
 import Muse.UiComponents 1.0
 import Muse.Audio 1.0
+import MuseScore.Atelier 1.0
 
 Item {
     id: root
@@ -41,7 +42,31 @@ Item {
     readonly property bool supportsTitle: !isBlank || !showAdditionalButtons
     readonly property bool supportsMenu: true
 
-    readonly property color separatorColor: ui.theme.borderWidth > 0 ? ui.theme.strokeColor : Utils.colorWithAlpha(ui.theme.fontPrimaryColor, 0.3)
+    readonly property bool atelierStyle: ui.theme.skin === "atelier"
+    readonly property real cornerRadius: atelierStyle ? 6 : 3
+    readonly property color separatorColor: atelierStyle
+                                            ? AtStyle.dividerHairline
+                                            : (ui.theme.borderWidth > 0 ? ui.theme.strokeColor : Utils.colorWithAlpha(ui.theme.fontPrimaryColor, 0.3))
+
+    function atelierFillColor(isHovered, isPressed) {
+        if (root.isActive) {
+            if (isPressed) {
+                return Utils.colorWithAlpha(AtStyle.accent, AtStyle.dark ? 0.40 : 0.28)
+            }
+            if (isHovered) {
+                return Utils.colorWithAlpha(AtStyle.accent, AtStyle.dark ? 0.30 : 0.20)
+            }
+            return AtStyle.soft
+        }
+
+        if (isPressed) {
+            return AtStyle.controlPressed
+        }
+        if (isHovered) {
+            return AtStyle.controlHover
+        }
+        return AtStyle.controlNormal
+    }
 
     property bool resourcePickingActive: false
 
@@ -61,7 +86,7 @@ Item {
     signal navigateControlIndexChanged(var index)
 
     height: 24
-    width: 96
+    width: atelierStyle ? 94 : 96
 
     QtObject {
         id: prv
@@ -107,12 +132,19 @@ Item {
                     id: activityButtonBackground
 
                     property real backgroundOpacity: ui.theme.buttonOpacityNormal
-                    color: Utils.colorWithAlpha(root.isActive ? ui.theme.accentColor : ui.theme.buttonColor, backgroundOpacity)
+                    color: root.atelierStyle
+                           ? root.atelierFillColor(prv.isActivityButtonHovered, activityButton.mouseArea.pressed)
+                           : Utils.colorWithAlpha(root.isActive ? ui.theme.accentColor : ui.theme.buttonColor, backgroundOpacity)
 
-                    topLeftRadius: 3
+                    topLeftRadius: root.cornerRadius
                     topRightRadius: 0
-                    bottomLeftRadius: 3
+                    bottomLeftRadius: root.cornerRadius
                     bottomRightRadius: 0
+
+                    Behavior on color {
+                        enabled: root.atelierStyle && !AtStyle.reduceMotion
+                        ColorAnimation { duration: AtStyle.motionFast }
+                    }
 
                     NavigationFocusBorder {
                         navigationCtrl: activityButton.navigation
@@ -189,12 +221,19 @@ Item {
                     id: titleButtonBackground
 
                     property real backgroundOpacity: ui.theme.buttonOpacityNormal
-                    color: Utils.colorWithAlpha(root.isActive ? ui.theme.accentColor : ui.theme.buttonColor, backgroundOpacity)
+                    color: root.atelierStyle
+                           ? root.atelierFillColor(prv.isTitleButtonHovered, titleButton.mouseArea.pressed)
+                           : Utils.colorWithAlpha(root.isActive ? ui.theme.accentColor : ui.theme.buttonColor, backgroundOpacity)
 
-                    topLeftRadius: activityLoader.visible ? 0 : 3
-                    topRightRadius: selectorLoader.visible ? 0 : 3
+                    topLeftRadius: activityLoader.visible ? 0 : root.cornerRadius
+                    topRightRadius: selectorLoader.visible ? 0 : root.cornerRadius
                     bottomLeftRadius: topLeftRadius
                     bottomRightRadius: topRightRadius
+
+                    Behavior on color {
+                        enabled: root.atelierStyle && !AtStyle.reduceMotion
+                        ColorAnimation { duration: AtStyle.motionFast }
+                    }
 
                     NavigationFocusBorder {
                         navigationCtrl: titleButton.navigation
@@ -232,6 +271,8 @@ Item {
                     width: titleButton.width - 8 // 4px padding on each side
                     height: titleButton.height
 
+                    font: root.atelierStyle ? AtStyle.font(11, Font.Medium) : ui.theme.bodyFont
+                    color: root.atelierStyle ? (root.isActive ? AtStyle.ink : AtStyle.text) : ui.theme.fontPrimaryColor
                     text: root.title
                 }
 
@@ -281,12 +322,19 @@ Item {
                     id: menuButtonBackground
 
                     property real backgroundOpacity: ui.theme.buttonOpacityNormal
-                    color: Utils.colorWithAlpha(root.isActive ? ui.theme.accentColor : ui.theme.buttonColor, backgroundOpacity)
+                    color: root.atelierStyle
+                           ? root.atelierFillColor(prv.isSelectorButtonHovered, menuButton.mouseArea.pressed || menuLoader.isMenuOpened)
+                           : Utils.colorWithAlpha(root.isActive ? ui.theme.accentColor : ui.theme.buttonColor, backgroundOpacity)
 
-                    topLeftRadius: titleLoader.visible ? 0 : 3
+                    topLeftRadius: titleLoader.visible ? 0 : root.cornerRadius
                     bottomLeftRadius: topLeftRadius
-                    topRightRadius: 3
+                    topRightRadius: root.cornerRadius
                     bottomRightRadius: topRightRadius
+
+                    Behavior on color {
+                        enabled: root.atelierStyle && !AtStyle.reduceMotion
+                        ColorAnimation { duration: AtStyle.motionFast }
+                    }
 
                     NavigationFocusBorder {
                         navigationCtrl: menuButton.navigation
@@ -359,9 +407,13 @@ Item {
     Rectangle {
         anchors.fill: parent
         color: "transparent"
-        border.color: ui.theme.strokeColor
-        border.width: root.isBlank ? 1 : ui.theme.borderWidth
-        radius: 3
+        border.color: root.atelierStyle
+                      ? (root.isActive
+                         ? Utils.colorWithAlpha(AtStyle.accent, AtStyle.highContrastEffective ? 1.0 : (AtStyle.dark ? 0.48 : 0.34))
+                         : AtStyle.dividerHairline)
+                      : ui.theme.strokeColor
+        border.width: root.atelierStyle ? 1 : (root.isBlank ? 1 : ui.theme.borderWidth)
+        radius: root.cornerRadius
     }
 
     MouseArea {

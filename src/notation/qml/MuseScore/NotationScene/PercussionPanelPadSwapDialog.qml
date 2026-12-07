@@ -27,15 +27,19 @@ import Muse.UiComponents 1.0
 StyledDialogView {
     id: root
 
+    readonly property bool isAtelier: ui.theme.skin === "atelier"
+
     property bool moveMidiNotesAndShortcuts: true
+
+    chromeMode: isAtelier ? StyledDialogView.Alert : StyledDialogView.Standard
 
     contentWidth: 500
     contentHeight: contentRow.implicitHeight + contentColumn.spacing + buttonBox.implicitHeight
 
-    margins: 16
+    margins: isAtelier ? 22 : 16
 
-    //! NOTE: Actually making this empty will display "MuseScore Studio"
-    title: " "
+    //! NOTE: Actually making this empty will display "MuseScore Studio" in legacy non-Alert titlebars
+    title: isAtelier ? "" : " "
 
     function done(data = {}) {
         let value = Object.assign(data)

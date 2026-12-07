@@ -21,6 +21,7 @@
  */
 #pragma once
 
+#include <unordered_map>
 #include <vector>
 
 #include "draw/types/geometry.h"
@@ -56,4 +57,42 @@ int ledgerGuideCount(double distanceBeyondStaff, double lineDistance);
 //! stems, flags, beams and rests, so it follows what is changed in the score.
 //! If the visible rect is valid, only what can be seen in it is returned
 std::vector<LedgerGuide> ledgerGuides(const mu::engraving::Page* page, const muse::RectF& visibleRect = muse::RectF());
+
+//! NOTE Per-page cache of system extents and staff-line runs so scrolling and tiled
+//! painting clip precomputed runs in O(nstaves) without rescanning all measures.
+struct LedgerGuidesCache
+{
+    struct RunEntry
+    {
+        double x1 = 0.0;
+        double x2 = 0.0;
+        double top = 0.0;
+        double bottom = 0.0;
+        double lineDistance = 0.0;
+        double lineWidth = 0.0;
+        int above = 0;
+        int below = 0;
+        size_t colorIndex = 0;
+    };
+
+    struct SystemEntry
+    {
+        muse::RectF reachRect;
+        std::vector<RunEntry> runs;
+    };
+
+    struct PageEntry
+    {
+        bool showInvisible = false;
+        size_t systemCount = 0;
+        std::vector<SystemEntry> systems;
+    };
+
+    std::unordered_map<const mu::engraving::Page*, PageEntry> pages;
+
+    void clear() { pages.clear(); }
+};
+
+std::vector<LedgerGuide> ledgerGuides(const mu::engraving::Page* page, const muse::RectF& visibleRect,
+                                      LedgerGuidesCache& cache);
 }

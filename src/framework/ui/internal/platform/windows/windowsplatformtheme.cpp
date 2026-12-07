@@ -96,6 +96,19 @@ void WindowsPlatformTheme::applyPlatformStyleOnWindowForTheme(QWindow*, const Th
 {
 }
 
+WindowChromeMetrics WindowsPlatformTheme::applyWindowChrome(QWindow*, const WindowChromeConfig&)
+{
+    return {};
+}
+
+void WindowsPlatformTheme::updateNativeGlassRegion(QWindow*, const QRectF&, qreal, qreal)
+{
+}
+
+void WindowsPlatformTheme::clearWindowChrome(QWindow*)
+{
+}
+
 bool WindowsPlatformTheme::isSystemThemeCurrentlyDark() const
 {
     // https://learn.microsoft.com/en-us/windows/apps/desktop/modernize/ui/apply-windows-themes#know-when-dark-mode-is-enabled

@@ -27,7 +27,7 @@ import MuseScore.Inspector 1.0
 
 import "../../../common"
 
-Item {
+InspectorAdaptiveRow {
     id: root
 
     property PropertyItem textScale: null
@@ -37,18 +37,14 @@ Item {
     property int navigationRowStart: 1
     property int navigationRowEnd: diagramScaleView.navigationRowEnd
 
-    height: childrenRect.height
-    width: parent.width
+    collapseThreshold: 216
 
     function focusOnFirst() {
         textScaleView.focusOnFirst()
     }
 
-    SpinBoxPropertyView {
+    first: SpinBoxPropertyView {
         id: textScaleView
-        anchors.left: parent.left
-        anchors.right: parent.horizontalCenter
-        anchors.rightMargin: 4
 
         titleText: qsTrc("inspector", "Text scale")
         propertyItem: root.textScale
@@ -63,11 +59,8 @@ Item {
         navigationRowStart: root.navigationRowStart + 1
     }
 
-    SpinBoxPropertyView {
+    second: SpinBoxPropertyView {
         id: diagramScaleView
-        anchors.left: parent.horizontalCenter
-        anchors.leftMargin: 4
-        anchors.right: parent.right
 
         titleText: qsTrc("inspector", "Diagram scale")
         propertyItem: root.diagramScale

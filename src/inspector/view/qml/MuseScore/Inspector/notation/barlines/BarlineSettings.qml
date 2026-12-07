@@ -90,9 +90,6 @@ Column {
         id: playCount
         visible: root.model.showPlayCount
 
-        anchors.left: parent.left
-        anchors.right: parent.horizontalCenter
-
         navigationName: "Play count"
         navigationPanel: root.navigationPanel
         navigationRowStart: repeatStyleSection.navigationRowEnd + 1
@@ -144,15 +141,11 @@ Column {
                 propertyItem: root.model ? root.model.isSpanToNextStaff : null
             }
 
-            Item {
-                height: childrenRect.height
-                width: parent.width
+            InspectorAdaptiveRow {
+                collapseThreshold: 216
 
-                SpinBoxPropertyView {
+                first: SpinBoxPropertyView {
                     id: spanFrom
-                    anchors.left: parent.left
-                    anchors.right: parent.horizontalCenter
-                    anchors.rightMargin: 2
 
                     titleText: qsTrc("inspector", "Span from")
                     propertyItem: root.model ? root.model.spanFrom : null
@@ -167,11 +160,8 @@ Column {
                     navigationRowStart: spanToNextStaffCheckBox.navigation.row + 1
                 }
 
-                SpinBoxPropertyView {
+                second: SpinBoxPropertyView {
                     id: spanTo
-                    anchors.left: parent.horizontalCenter
-                    anchors.leftMargin: 2
-                    anchors.right: parent.right
 
                     titleText: qsTrc("inspector", "Span to")
                     propertyItem: root.model ? root.model.spanTo : null

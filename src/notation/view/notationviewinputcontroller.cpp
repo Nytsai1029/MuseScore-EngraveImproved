@@ -21,6 +21,7 @@
  */
 #include "notationviewinputcontroller.h"
 
+#include <algorithm>
 #include <set>
 
 #include <QApplication>
@@ -45,6 +46,14 @@ using namespace muse::actions;
 using namespace mu::commonscene;
 
 static constexpr int PIXELSSTEPSFACTOR = 5;
+
+static PointF fitZoomFocusPoint(const IControlledView* view, const RectF& safe)
+{
+    const bool hasInsets = !muse::RealIsNull(safe.left()) || !muse::RealIsNull(safe.top())
+                           || !muse::RealIsNull(safe.width() - view->width())
+                           || !muse::RealIsNull(safe.height() - view->height());
+    return hasInsets ? safe.center() : PointF();
+}
 
 static bool seekAllowed(const mu::engraving::EngravingItem* element)
 {
@@ -242,16 +251,18 @@ void NotationViewInputController::initCanvasPos()
     double totalScoreHeight = notationContentRect.height();
 
     double curScaling = m_view->currentScaling();
-    double viewWidth = m_view->width() / curScaling;
-    double viewHeight = m_view->height() / curScaling;
+    const RectF safe = m_view->safeViewRect();
+    double viewWidth = safe.width() / curScaling;
+    double viewHeight = safe.height() / curScaling;
 
     const double canvasMargin = MScore::horizontalPageGapOdd;
 
     bool centerHorizontally = totalScoreWidth < viewWidth - 2 * canvasMargin;
     bool centerVertically = totalScoreHeight < viewHeight - 2 * canvasMargin;
 
-    double xMove = centerHorizontally ? 0.5 * (viewWidth - totalScoreWidth) : canvasMargin;
-    double yMove = centerVertically ? 0.5 * (viewHeight - totalScoreHeight) : canvasMargin;
+    const PointF viewTopLeft = m_view->viewportTopLeft();
+    double xMove = viewTopLeft.x() + (centerHorizontally ? 0.5 * (viewWidth - totalScoreWidth) : canvasMargin);
+    double yMove = viewTopLeft.y() + (centerVertically ? 0.5 * (viewHeight - totalScoreHeight) : canvasMargin);
 
     m_view->moveCanvas(xMove, yMove);
 }
@@ -328,6 +339,7 @@ void NotationViewInputController::zoomOut()
 
 PointF NotationViewInputController::findZoomFocusPoint() const
 {
+    const RectF safe = m_view->safeViewRect();
     double resultX = 0.0;
     double resultY = 0.0;
 
@@ -335,8 +347,8 @@ PointF NotationViewInputController::findZoomFocusPoint() const
 
     if (selection->isNone()) {
         // No selection: zoom at the center of the view
-        resultX = m_view->width() / 2;
-        resultY = m_view->height() / 2;
+        resultX = safe.center().x();
+        resultY = safe.center().y();
     } else {
         // Selection: zoom at the center of the selection
         PointF result = m_view->fromLogical(selection->canvasBoundingRect().center());
@@ -344,8 +356,8 @@ PointF NotationViewInputController::findZoomFocusPoint() const
         resultY = result.y();
     }
 
-    return PointF(std::clamp(resultX, 0.0, m_view->width()),
-                  std::clamp(resultY, 0.0, m_view->height()));
+    return PointF(std::clamp(resultX, safe.left(), std::max(safe.left(), safe.right())),
+                  std::clamp(resultY, safe.top(), std::max(safe.top(), safe.bottom())));
 }
 
 void NotationViewInputController::zoomToPageWidth()
@@ -364,12 +376,13 @@ void NotationViewInputController::doZoomToPageWidth()
         return;
     }
 
+    const RectF safe = m_view->safeViewRect();
     qreal pageWidth = notationStyle()->styleValue(mu::engraving::Sid::pageWidth).toDouble() * mu::engraving::DPI
                       + 2 * MScore::horizontalPageGapOdd;
-    double viewWidth = m_view->width();
+    double viewWidth = safe.width();
 
     qreal scale = viewWidth / pageWidth;
-    setScaling(scale, PointF(), false);
+    setScaling(scale, fitZoomFocusPoint(m_view, safe), false);
 }
 
 void NotationViewInputController::zoomToWholePage()
@@ -393,14 +406,15 @@ void NotationViewInputController::doZoomToWholePage()
     qreal pageHeight = notationStyle()->styleValue(mu::engraving::Sid::pageHeight).toDouble() * mu::engraving::DPI
                        + 2 * MScore::horizontalPageGapOdd;
 
-    double viewWidth = m_view->width();
-    double viewHeight = m_view->height();
+    const RectF safe = m_view->safeViewRect();
+    double viewWidth = safe.width();
+    double viewHeight = safe.height();
 
     qreal pageWidthScale = viewWidth / pageWidth;
     qreal pageHeightScale = viewHeight / pageHeight;
 
     qreal scale = std::min(pageWidthScale, pageHeightScale);
-    setScaling(scale, PointF(), false);
+    setScaling(scale, fitZoomFocusPoint(m_view, safe), false);
 }
 
 void NotationViewInputController::zoomToTwoPages()
@@ -419,8 +433,9 @@ void NotationViewInputController::doZoomToTwoPages()
         return;
     }
 
-    qreal viewWidth = m_view->width();
-    qreal viewHeight = m_view->height();
+    const RectF safe = m_view->safeViewRect();
+    qreal viewWidth = safe.width();
+    qreal viewHeight = safe.height();
     qreal pageWidth = notationStyle()->styleValue(mu::engraving::Sid::pageWidth).toDouble() * mu::engraving::DPI
                       + 2 * MScore::horizontalPageGapOdd;
     qreal pageHeight = notationStyle()->styleValue(mu::engraving::Sid::pageHeight).toDouble() * mu::engraving::DPI
@@ -440,7 +455,7 @@ void NotationViewInputController::doZoomToTwoPages()
     }
 
     qreal scale = std::min(pageHeightScale, pageWidthScale);
-    setScaling(scale, PointF(), false);
+    setScaling(scale, fitZoomFocusPoint(m_view, safe), false);
 }
 
 int NotationViewInputController::currentZoomIndex() const
@@ -503,27 +518,28 @@ constexpr qreal notationScreenPadding = 25.0;
 void NotationViewInputController::moveScreen(int direction)
 {
     auto notation = currentNotation();
-    if (!notation || muse::RealIsNull(m_view->width())) {
+    const RectF safe = m_view->safeViewRect();
+    if (!notation || muse::RealIsNull(safe.width())) {
         return;
     }
     auto scale = m_view->currentScaling();
     if (notation->viewMode() == ViewMode::LINE) {
-        m_view->moveCanvasHorizontal(m_view->width() * direction * scrollStep / scale);
+        m_view->moveCanvasHorizontal(safe.width() * direction * scrollStep / scale);
     } else {
-        auto offset = m_view->toLogical(QPoint());
+        auto offset = m_view->viewportTopLeft();
         auto rect = m_view->notationContentRect();
         if (direction > 0 && offset.y() <= 0.0) {
             if (offset.x() >= -notationScreenPadding) {
-                m_view->moveCanvas(m_view->width() * direction * scrollStep / scale,
-                                   offset.y() - notationScreenPadding - (rect.height() - m_view->height() / scale));
+                m_view->moveCanvas(safe.width() * direction * scrollStep / scale,
+                                   offset.y() - notationScreenPadding - (rect.height() - safe.height() / scale));
             }
-        } else if (direction < 0 && offset.y() >= (rect.height() - m_view->height() / scale)) {
-            auto dx = m_view->width() * direction * scrollStep / scale;
+        } else if (direction < 0 && offset.y() >= (rect.height() - safe.height() / scale)) {
+            auto dx = safe.width() * direction * scrollStep / scale;
             if (offset.x() < rect.width() + notationScreenPadding + dx) {
                 m_view->moveCanvas(dx, offset.y() + notationScreenPadding);
             }
         } else {
-            m_view->moveCanvasVertical(m_view->height() * direction * scrollStep / scale);
+            m_view->moveCanvasVertical(safe.height() * direction * scrollStep / scale);
         }
     }
 }
@@ -540,12 +556,12 @@ void NotationViewInputController::movePage(int direction)
     }
     Page* page = notation->elements()->msScore()->pages().back();
     if (configuration()->canvasOrientation().val == muse::Orientation::Vertical) {
-        qreal offset = std::min((page->height() + notationScreenPadding) * direction, m_view->toLogical(
-                                    QPoint()).y() + notationScreenPadding);
+        qreal offset = std::min((page->height() + notationScreenPadding) * direction,
+                                m_view->viewportTopLeft().y() + notationScreenPadding);
         m_view->moveCanvasVertical(offset);
     } else {
-        qreal offset
-            = std::min((page->width() + notationScreenPadding) * direction, m_view->toLogical(QPoint()).x() + notationScreenPadding);
+        qreal offset = std::min((page->width() + notationScreenPadding) * direction,
+                                m_view->viewportTopLeft().x() + notationScreenPadding);
         m_view->moveCanvasHorizontal(offset);
     }
 }
@@ -572,7 +588,7 @@ void NotationViewInputController::previousPage()
 
 void NotationViewInputController::startOfScore()
 {
-    auto offset = m_view->toLogical(QPoint());
+    auto offset = m_view->viewportTopLeft();
     m_view->moveCanvas(offset.x() + notationScreenPadding, offset.y() + notationScreenPadding);
 }
 
@@ -585,10 +601,11 @@ void NotationViewInputController::endOfScore()
     mu::engraving::MeasureBase* lastMeasure = notation->elements()->msScore()->lastMeasureMM();
     auto lmRect = lastMeasure->canvasBoundingRect();
     auto scale = m_view->currentScaling();
-    qreal desiredX = std::max(-notationScreenPadding, lmRect.right() + notationScreenPadding - m_view->width() / scale);
+    const RectF safe = m_view->safeViewRect();
+    qreal desiredX = std::max(-notationScreenPadding, lmRect.right() + notationScreenPadding - safe.width() / scale);
     qreal desiredY = std::max(-notationScreenPadding, lmRect.bottom()
-                              + lastMeasure->score()->style().styleD(mu::engraving::Sid::spatium) * 5 - m_view->height() / scale);
-    auto offset = m_view->toLogical(QPoint());
+                              + lastMeasure->score()->style().styleD(mu::engraving::Sid::spatium) * 5 - safe.height() / scale);
+    auto offset = m_view->viewportTopLeft();
     m_view->moveCanvas(offset.x() - desiredX, offset.y() - desiredY);
 }
 

@@ -166,6 +166,8 @@ set(MODULE_SRC
     ${CMAKE_CURRENT_LIST_DIR}/view/noteinputbarcustomiseitem.h
     ${CMAKE_CURRENT_LIST_DIR}/view/continuouspanel.cpp
     ${CMAKE_CURRENT_LIST_DIR}/view/continuouspanel.h
+    ${CMAKE_CURRENT_LIST_DIR}/view/scoretilecache.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/view/scoretilecache.h
     ${CMAKE_CURRENT_LIST_DIR}/view/paintedengravingitem.cpp
     ${CMAKE_CURRENT_LIST_DIR}/view/paintedengravingitem.h
     ${CMAKE_CURRENT_LIST_DIR}/view/abstractelementpopupmodel.h
@@ -228,6 +230,8 @@ set(MODULE_SRC
     ${CMAKE_CURRENT_LIST_DIR}/view/linepreview.h
     ${CMAKE_CURRENT_LIST_DIR}/view/pagethumbnailview.cpp
     ${CMAKE_CURRENT_LIST_DIR}/view/pagethumbnailview.h
+    ${CMAKE_CURRENT_LIST_DIR}/view/pagesettingsmodel.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/view/pagesettingsmodel.h
     ${CMAKE_CURRENT_LIST_DIR}/view/previewpagesmodel.cpp
     ${CMAKE_CURRENT_LIST_DIR}/view/previewpagesmodel.h
 

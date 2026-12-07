@@ -23,8 +23,11 @@
 #include "splashscreen.h"
 
 #include <QApplication>
+#include <QHideEvent>
 #include <QPainter>
 #include <QScreen>
+#include <QShowEvent>
+#include <QWindow>
 
 #include "loadingscreenview.h"
 #include "newinstanceloadingscreenview.h"
@@ -39,16 +42,21 @@ static constexpr Qt::WindowFlags splashScreenWindowFlags = Qt::SplashScreen | Qt
 #endif
 
 SplashScreen::SplashScreen(SplashScreen::SplashScreenType type, bool forNewScore, const QString& openingFileName)
-    : QWidget(nullptr, splashScreenWindowFlags)
+    : QWidget(nullptr, splashScreenWindowFlags), muse::Injectable(muse::iocCtxForQWidget(this)),
+    m_type(type)
 {
     setAttribute(Qt::WA_TranslucentBackground);
 
+    m_isAtelier = (uiConfiguration() && uiConfiguration()->currentSkin() == "atelier");
+
     switch (type) {
     case SplashScreen::Default:
-        m_view = new LoadingScreenView(this);
+        m_loadingView = new LoadingScreenView(this);
+        m_view = m_loadingView;
         break;
     case SplashScreen::ForNewInstance:
-        m_view = new NewInstanceLoadingScreenView(forNewScore, openingFileName, this);
+        m_newInstanceView = new NewInstanceLoadingScreenView(forNewScore, openingFileName, this);
+        m_view = m_newInstanceView;
         break;
     }
 
@@ -57,21 +65,44 @@ SplashScreen::SplashScreen(SplashScreen::SplashScreenType type, bool forNewScore
     repaint();
 }
 
+SplashScreen::~SplashScreen()
+{
+    clearAtelierChrome();
+}
+
 void SplashScreen::repaint()
 {
+    if (m_isAtelier && m_view) {
+        m_view->repaint();
+    }
     QWidget::repaint();
     QCoreApplication::processEvents(QEventLoop::ExcludeUserInputEvents);
 }
 
 bool SplashScreen::event(QEvent* event)
 {
-    if (event->type() == QEvent::Paint) {
+    if (!m_isAtelier && event->type() == QEvent::Paint) {
         QPainter painter(this);
         painter.setLayoutDirection(layoutDirection());
         draw(&painter);
     }
 
     return QWidget::event(event);
+}
+
+void SplashScreen::showEvent(QShowEvent* event)
+{
+    QWidget::showEvent(event);
+
+    if (m_isAtelier) {
+        applyAtelierChrome();
+    }
+}
+
+void SplashScreen::hideEvent(QHideEvent* event)
+{
+    clearAtelierChrome();
+    QWidget::hideEvent(event);
 }
 
 void SplashScreen::draw(QPainter* painter)
@@ -84,10 +115,58 @@ void SplashScreen::draw(QPainter* painter)
 void SplashScreen::setSize(const QSize& size)
 {
     if (m_view) {
-        resize(m_view->size());
+        resize(size);
 
         if (screen()) {
             move(screen()->geometry().center() - QPoint(size.width() / 2, size.height() / 2));
         }
     }
+}
+
+void SplashScreen::applyAtelierChrome()
+{
+    if (!uiConfiguration() || !windowHandle()) {
+        return;
+    }
+
+    const bool reduceTransparency = uiConfiguration()->isReduceTransparency();
+    const bool highContrast = uiConfiguration()->isHighContrast() || uiConfiguration()->isIncreaseContrast();
+    const qreal radius = m_loadingView ? m_loadingView->cornerRadius()
+                         : (m_newInstanceView ? m_newInstanceView->cornerRadius() : (m_type == Default ? 24.0 : 20.0));
+
+    muse::ui::WindowChromeConfig cfg;
+    cfg.mode = muse::ui::WindowChromeMode::FloatingPopover;
+    cfg.enableNativeGlass = !reduceTransparency && !highContrast;
+    cfg.isDark = uiConfiguration()->isDarkMode();
+    cfg.isTinted = (uiConfiguration()->glassAppearance().val == "tinted");
+    cfg.reduceTransparency = reduceTransparency;
+    cfg.highContrast = highContrast;
+    cfg.cornerRadius = radius;
+
+    const muse::ui::WindowChromeMetrics metrics = uiConfiguration()->applyWindowChrome(windowHandle(), cfg);
+    m_chromeApplied = true;
+
+    const QRectF cardRect = m_loadingView ? m_loadingView->cardRect()
+                            : (m_newInstanceView ? m_newInstanceView->cardRect() : QRectF(rect()));
+    if (metrics.nativeGlassActive) {
+        uiConfiguration()->updateNativeGlassRegion(windowHandle(), cardRect, radius, 1.0);
+    }
+
+    if (m_loadingView) {
+        m_loadingView->setNativeGlassActive(metrics.nativeGlassActive);
+    } else if (m_newInstanceView) {
+        m_newInstanceView->setNativeGlassActive(metrics.nativeGlassActive);
+    }
+
+    repaint();
+}
+
+void SplashScreen::clearAtelierChrome()
+{
+    if (!m_chromeApplied || !uiConfiguration() || !windowHandle()) {
+        return;
+    }
+
+    uiConfiguration()->clearWindowChrome(windowHandle());
+    m_chromeApplied = false;
 }

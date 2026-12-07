@@ -26,16 +26,19 @@ import QtQuick.Layouts 1.15
 import Muse.UiComponents 1.0
 import Muse.Ui 1.0
 import MuseScore.Project 1.0
+import MuseScore.Atelier 1.0
 
 Rectangle {
     id: root
 
     property alias scoresModel: listView.model
     property alias navigation: navPanel
+    readonly property bool atelierStyle: ui.theme.skin === "atelier"
 
-    color: ui.theme.textFieldColor
+    radius: atelierStyle ? AtStyle.controlRadius : 0
+    color: atelierStyle ? AtStyle.cardSurface : ui.theme.textFieldColor
     border.width: 1
-    border.color: ui.theme.strokeColor
+    border.color: atelierStyle ? AtStyle.cardBorder : ui.theme.strokeColor
 
     function focusOnFirst() {
         listView.itemAtIndex(0).requestActiveFocus()

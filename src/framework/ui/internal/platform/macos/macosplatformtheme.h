@@ -29,6 +29,8 @@ namespace muse::ui {
 class MacOSPlatformTheme : public IPlatformTheme
 {
 public:
+    ~MacOSPlatformTheme() override;
+
     void startListening() override;
     void stopListening() override;
 
@@ -37,13 +39,26 @@ public:
     bool isSystemThemeDark() const override;
     async::Notification platformThemeChanged() const override;
 
+    void startAccessibilityListening() override;
+    void stopAccessibilityListening() override;
+
+    bool isReduceTransparencyEnabled() const override;
+    bool isIncreaseContrastEnabled() const override;
+    bool isReduceMotionEnabled() const override;
+    async::Notification platformAccessibilityChanged() const override;
+
     bool isGlobalMenuAvailable() const override;
 
     void applyPlatformStyleOnAppForTheme(const ThemeCode& themeCode) override;
     void applyPlatformStyleOnWindowForTheme(QWindow* window, const ThemeCode& themeCode) override;
 
+    WindowChromeMetrics applyWindowChrome(QWindow* window, const WindowChromeConfig& config) override;
+    void updateNativeGlassRegion(QWindow* window, const QRectF& rectInWindow, qreal cornerRadius, qreal opacity = 1.0) override;
+    void clearWindowChrome(QWindow* window) override;
+
 private:
     async::Notification m_platformThemeChanged;
+    async::Notification m_platformAccessibilityChanged;
 };
 }
 

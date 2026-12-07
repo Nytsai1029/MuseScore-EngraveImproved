@@ -26,6 +26,8 @@
 
 #include "modularity/ioc.h"
 #include "actions/iactionsdispatcher.h"
+#include "shortcuts/imidiremote.h"
+#include "shortcuts/ishortcutsregister.h"
 #include "ui/iuiactionsregister.h"
 #include "ui/view/iconcodes.h"
 
@@ -44,6 +46,8 @@ class PreferencesModel : public QAbstractItemModel, public muse::Injectable
     muse::Inject<IAppShellConfiguration> configuration = { this };
     muse::Inject<muse::ui::IUiActionsRegister> actionsRegister = { this };
     muse::Inject<muse::IInteractive> interactive = { this };
+    muse::Inject<muse::shortcuts::IShortcutsRegister> shortcutsRegister = { this };
+    muse::Inject<muse::shortcuts::IMidiRemote> midiRemote = { this };
 
 public:
     explicit PreferencesModel(QObject* parent = nullptr);

@@ -29,12 +29,15 @@ if (OS_IS_MAC)
     set(PLATFORM_THEME_SRC
         ${CMAKE_CURRENT_LIST_DIR}/internal/platform/macos/macosplatformtheme.mm
         ${CMAKE_CURRENT_LIST_DIR}/internal/platform/macos/macosplatformtheme.h
+        ${CMAKE_CURRENT_LIST_DIR}/internal/platform/macos/macoswindowchrome.mm
+        ${CMAKE_CURRENT_LIST_DIR}/internal/platform/macos/macoswindowchrome.h
         ${CMAKE_CURRENT_LIST_DIR}/view/platform/macos/macosmainwindowbridge.mm
         ${CMAKE_CURRENT_LIST_DIR}/view/platform/macos/macosmainwindowbridge.h
     )
     # Don't mix C++ and Objective-C++ in Unity Build
     set_source_files_properties(
         ${CMAKE_CURRENT_LIST_DIR}/internal/platform/macos/macosplatformtheme.mm
+        ${CMAKE_CURRENT_LIST_DIR}/internal/platform/macos/macoswindowchrome.mm
         ${CMAKE_CURRENT_LIST_DIR}/view/platform/macos/macosmainwindowbridge.mm
         PROPERTIES
         SKIP_UNITY_BUILD_INCLUSION ON
@@ -189,7 +192,8 @@ endif()
 
 if (OS_IS_MAC)
     find_library(AppKit NAMES AppKit)
-    set(MODULE_LINK ${MODULE_LINK} ${AppKit})
+    find_library(QuartzCore NAMES QuartzCore)
+    set(MODULE_LINK ${MODULE_LINK} ${AppKit} ${QuartzCore})
 endif()
 
 setup_module()

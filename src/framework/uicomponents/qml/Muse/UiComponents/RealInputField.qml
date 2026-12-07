@@ -34,6 +34,27 @@ TextInputField {
     property real min: -10000.0
     property int decimals: 2
 
+    QtObject {
+        id: realPrv
+
+        readonly property font tabularBodyFont: {
+            var base = ui.theme.bodyFont
+            if (ui.theme.skin !== "atelier") {
+                return base
+            }
+            var f = Qt.font({
+                family: base.family,
+                pixelSize: base.pixelSize,
+                weight: base.weight
+            })
+            if (f.features !== undefined) {
+                f.features = { "tnum": 1 }
+            }
+            return f
+        }
+    }
+
+    inputField.font: realPrv.tabularBodyFont
     currentText: ui.df.formatReal(root.currentValue, root.decimals)
 
     validator: DoubleInputValidator {

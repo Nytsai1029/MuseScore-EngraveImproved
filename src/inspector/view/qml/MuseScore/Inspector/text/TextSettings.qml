@@ -20,6 +20,7 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 import QtQuick 2.15
+import QtQuick.Layouts 1.15
 
 import Muse.Ui 1.0
 import Muse.UiComponents 1.0
@@ -46,8 +47,6 @@ Column {
     SpinBoxPropertyView {
         id: symbolSize
 
-        anchors.left: parent.left
-
         navigationName: "Symbol size"
         navigationPanel: root.navigationPanel
         navigationRowStart: root.navigationRowStart + 1
@@ -63,16 +62,15 @@ Column {
         maxValue: 1000
     }
 
-    Item {
-        height: childrenRect.height
+    RowLayout {
         width: parent.width
+        spacing: 8
 
         PropertyCheckBox {
             id: matchStaffSize
-            anchors.left: parent.left
-            anchors.right: subscriptOptionsButtonList.left
-            anchors.rightMargin: 8
-            anchors.verticalCenter: subscriptOptionsButtonList.verticalCenter
+            Layout.fillWidth: true
+            Layout.minimumWidth: 0
+            Layout.alignment: Qt.AlignVCenter
 
             navigation.name: "Scale with staff size"
             navigation.panel: root.navigationPanel
@@ -88,8 +86,9 @@ Column {
             property int navigationRowStart: matchStaffSize.navigation.row + 1
             property int navigationRowEnd: navigationRowStart + count
 
-            anchors.right: parent.right
-            height: ui.theme.controlHeight
+            Layout.preferredWidth: 64
+            Layout.preferredHeight: ui.theme.controlHeight
+            Layout.alignment: Qt.AlignVCenter
 
             visible: root.model ? root.model.isScriptSizeAvailable : false
 
@@ -104,7 +103,6 @@ Column {
                 navigation.row: subscriptOptionsButtonList.navigationRowStart + model.index
                 navigation.accessible.name: modelData["titleRole"]
 
-                width: 30
                 transparent: true
 
                 iconCode: modelData["iconRole"]
@@ -156,49 +154,48 @@ Column {
         anchors.margins: -12
     }
 
-    SpinBoxPropertyView {
-        id: textLineSpacingSection
-        anchors.left: parent.left
-        anchors.right: parent.horizontalCenter
-        anchors.rightMargin: 2
-
+    InspectorAdaptiveRow {
+        collapseThreshold: 224
         visible: root.model ? root.model.isLineSpacingAvailable : false
 
-        navigationName: "Line Spacing"
-        navigationPanel: root.navigationPanel
-        navigationRowStart: frameSettings.navigationRowEnd + 1
+        first: SpinBoxPropertyView {
+            id: textLineSpacingSection
 
-        titleText: qsTrc("inspector", "Line spacing")
-        //: Stands for "Lines". Used for text line spacing controls, for example.
-        measureUnitsSymbol: qsTrc("global", "li")
-        propertyItem: root.model ? root.model.textLineSpacing : null
+            visible: root.model ? root.model.isLineSpacingAvailable : false
 
-        decimals: 2
-        step: 0.1
-        minValue: 0
-        maxValue: 10
-    }
+            navigationName: "Line Spacing"
+            navigationPanel: root.navigationPanel
+            navigationRowStart: frameSettings.navigationRowEnd + 1
 
-    SpinBoxPropertyView {
-        id: textLetterSpacingSection
-        anchors.left: parent.horizontalCenter
-        anchors.leftMargin: 2
-        anchors.right: parent.right
+            titleText: qsTrc("inspector", "Line spacing")
+            //: Stands for "Lines". Used for text line spacing controls, for example.
+            measureUnitsSymbol: qsTrc("global", "li")
+            propertyItem: root.model ? root.model.textLineSpacing : null
 
-        visible: root.model ? root.model.isLineSpacingAvailable : false
+            decimals: 2
+            step: 0.1
+            minValue: 0
+            maxValue: 10
+        }
 
-        navigationName: "Letter Spacing"
-        navigationPanel: root.navigationPanel
-        navigationRowStart: textLineSpacingSection.navigationRowEnd + 1
+        second: SpinBoxPropertyView {
+            id: textLetterSpacingSection
 
-        titleText: qsTrc("inspector", "Letter spacing")
-        measureUnitsSymbol: "%"
-        propertyItem: root.model ? root.model.textLetterSpacing : null
+            visible: root.model ? root.model.isLineSpacingAvailable : false
 
-        decimals: 0
-        step: 1
-        minValue: -95
-        maxValue: 500
+            navigationName: "Letter Spacing"
+            navigationPanel: root.navigationPanel
+            navigationRowStart: textLineSpacingSection.navigationRowEnd + 1
+
+            titleText: qsTrc("inspector", "Letter spacing")
+            measureUnitsSymbol: "%"
+            propertyItem: root.model ? root.model.textLetterSpacing : null
+
+            decimals: 0
+            step: 1
+            minValue: -95
+            maxValue: 500
+        }
     }
 
     CheckBoxPropertyView {
@@ -217,9 +214,6 @@ Column {
 
     SpinBoxPropertyView {
         id: slantAngleSection
-        anchors.left: parent.left
-        anchors.right: parent.horizontalCenter
-        anchors.rightMargin: 2
 
         visible: root.model ? root.model.isSlantAvailable : false
 

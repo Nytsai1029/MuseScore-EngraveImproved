@@ -55,10 +55,13 @@ StyledDialogView {
         property bool isLeftSide: true
     }
 
+    chromeMode: StyledDialogView.Alert
+    chromeClosable: false
+
     contentWidth: mainPanel.implicitWidth
     contentHeight: content.implicitHeight
 
-    margins: 16
+    margins: ui.theme.skin === "atelier" ? 22 : 16
 
     onDetailedTextChanged: {
         if (root.detailedText.length <= 0) {
@@ -86,7 +89,7 @@ StyledDialogView {
     Column {
         id: content
 
-        spacing: 16
+        spacing: ui.theme.skin === "atelier" ? 18 : 16
 
         StandardDialogPanel {
             id: mainPanel

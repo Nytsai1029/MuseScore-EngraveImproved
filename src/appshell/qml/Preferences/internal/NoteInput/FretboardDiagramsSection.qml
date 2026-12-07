@@ -28,25 +28,25 @@ import "../../internal"
 BaseSection {
     id: root
 
+    sectionKey: "fretboardDiagrams"
     property bool autoUpdateFretboardDiagrams: false
 
     signal autoUpdateFretboardDiagramsChangeRequested(bool update)
 
     title: qsTrc("appshell/preferences", "Fretboard diagrams")
 
-    CheckBox {
+    PrefSwitchRow {
         id: updateBox
         width: parent.width
 
         text: qsTrc("appshell/preferences", "Never autofill fretboard diagrams when changing chord symbols")
-
         checked: !root.autoUpdateFretboardDiagrams
 
-        navigation.name: "AutoUpdateFretboardDiagrams"
-        navigation.panel: root.navigation
-        navigation.row: 0
+        navigationName: "AutoUpdateFretboardDiagrams"
+        navigationPanel: root.navigation
+        navigationRow: 0
 
-        onClicked: {
+        onToggled: {
             root.autoUpdateFretboardDiagramsChangeRequested(!root.autoUpdateFretboardDiagrams)
         }
     }

@@ -29,6 +29,7 @@ FocusableControl {
     property string hint
 
     property bool isSelected: false
+    property bool useCustomStates: false
     // HACK: Workaround debug assert failure "coreIndex >= 0" (https://bugreports.qt.io/browse/QTBUG-124476)
     //property alias radius: background.radius
     property double radius: 0
@@ -103,60 +104,97 @@ FocusableControl {
         }
     }
 
+    QtObject {
+        id: atelierPrv
+
+        readonly property bool isAtelier: ui.theme.skin === "atelier"
+        readonly property bool isAtelierDark: isAtelier && ui.theme.isDark
+        readonly property bool isAtelierHighContrast: isAtelier && (ui.theme.isHighContrast || ui.theme.increaseContrast)
+        readonly property bool useAtelierDefaultHover: isAtelier && Qt.colorEqual(root.hoverHitColor, ui.theme.buttonColor)
+        readonly property color atelierHoverColor: {
+            if (useAtelierDefaultHover) {
+                if (isAtelierHighContrast) {
+                    return isAtelierDark ? Qt.rgba(1, 1, 1, 0.22) : Qt.rgba(0, 0, 0, 0.14)
+                }
+                return isAtelierDark ? Qt.rgba(1, 1, 1, 0.10) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.065)
+            }
+            return ui.colorWithAlphaF(root.hoverHitColor, ui.theme.buttonOpacityHover)
+        }
+        readonly property color atelierPressedColor: {
+            if (useAtelierDefaultHover) {
+                if (isAtelierHighContrast) {
+                    return isAtelierDark ? Qt.rgba(1, 1, 1, 0.32) : Qt.rgba(0, 0, 0, 0.22)
+                }
+                return isAtelierDark ? Qt.rgba(1, 1, 1, 0.16) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.11)
+            }
+            return ui.colorWithAlphaF(root.hoverHitColor, ui.theme.buttonOpacityHit)
+        }
+    }
+
     states: [
         State {
             name: "HOVERED"
-            when: mouseArea.containsMouse && !mouseArea.pressed && !root.isSelected
+            when: !root.useCustomStates && mouseArea.containsMouse && !mouseArea.pressed && !root.isSelected
 
             PropertyChanges {
                 target: root.background
-                opacity: ui.theme.buttonOpacityHover
-                color: root.hoverHitColor
+                opacity: atelierPrv.isAtelier ? (root.enabled ? 1.0 : ui.theme.itemOpacityDisabled) : ui.theme.buttonOpacityHover
+                color: atelierPrv.isAtelier ? atelierPrv.atelierHoverColor : root.hoverHitColor
             }
         },
 
         State {
             name: "PRESSED"
-            when: mouseArea.pressed && !root.isSelected
+            when: !root.useCustomStates && mouseArea.pressed && !root.isSelected
 
             PropertyChanges {
                 target: root.background
-                opacity: ui.theme.buttonOpacityHit
-                color: root.hoverHitColor
+                opacity: atelierPrv.isAtelier ? (root.enabled ? 1.0 : ui.theme.itemOpacityDisabled) : ui.theme.buttonOpacityHit
+                color: atelierPrv.isAtelier ? atelierPrv.atelierPressedColor : root.hoverHitColor
             }
         },
 
         State {
             name: "SELECTED"
-            when: !mouseArea.containsMouse && !mouseArea.pressed && root.isSelected
+            when: !root.useCustomStates && !mouseArea.containsMouse && !mouseArea.pressed && root.isSelected
 
             PropertyChanges {
                 target: root.background
-                opacity: ui.theme.accentOpacityNormal
-                color: ui.theme.accentColor
+                opacity: atelierPrv.isAtelier ? (root.enabled ? 1.0 : ui.theme.itemOpacityDisabled) : ui.theme.accentOpacityNormal
+                color: atelierPrv.isAtelier ? ui.colorWithAlphaF(root.selectedColor, ui.theme.accentOpacityNormal) : ui.theme.accentColor
             }
         },
 
         State {
             name: "SELECTED_HOVERED"
-            when: mouseArea.containsMouse && !mouseArea.pressed && root.isSelected
+            when: !root.useCustomStates && mouseArea.containsMouse && !mouseArea.pressed && root.isSelected
 
             PropertyChanges {
                 target: root.background
-                opacity: ui.theme.accentOpacityHover
-                color: ui.theme.accentColor
+                opacity: atelierPrv.isAtelier ? (root.enabled ? 1.0 : ui.theme.itemOpacityDisabled) : ui.theme.accentOpacityHover
+                color: atelierPrv.isAtelier ? ui.colorWithAlphaF(root.selectedColor, ui.theme.accentOpacityHover) : ui.theme.accentColor
             }
         },
 
         State {
             name: "SELECTED_PRESSED"
-            when: mouseArea.pressed && root.isSelected
+            when: !root.useCustomStates && mouseArea.pressed && root.isSelected
 
             PropertyChanges {
                 target: root.background
-                opacity: ui.theme.accentOpacityHit
-                color: ui.theme.accentColor
+                opacity: atelierPrv.isAtelier ? (root.enabled ? 1.0 : ui.theme.itemOpacityDisabled) : ui.theme.accentOpacityHit
+                color: atelierPrv.isAtelier ? ui.colorWithAlphaF(root.selectedColor, ui.theme.accentOpacityHit) : ui.theme.accentColor
             }
         }
     ]
+
+    transitions: Transition {
+        enabled: atelierPrv.isAtelier && !root.useCustomStates && !ui.theme.reduceMotion
+        ColorAnimation {
+            target: root.background
+            property: "color"
+            duration: 110
+            easing.type: Easing.OutCubic
+        }
+    }
 }

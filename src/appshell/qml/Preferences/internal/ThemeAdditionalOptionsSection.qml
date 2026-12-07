@@ -22,39 +22,73 @@
 import QtQuick 2.15
 
 import Muse.UiComponents 1.0
+import MuseScore.Atelier 1.0
 
 BaseSection {
     id: root
+
+    sectionKey: "themeAdditionalOptions"
 
     property alias scoreInversionEnabled: scoreInversionEnable.checked
 
     signal resetThemeToDefaultRequested()
     signal scoreInversionEnableChangeRequested(bool enable)
 
-    CheckBox {
+    PrefSwitchRow {
         id: scoreInversionEnable
         width: parent.width
 
         text: qsTrc("appshell/preferences", "Invert score")
 
-        navigation.name: "ScoreInversionBox"
-        navigation.panel: root.navigation
-        navigation.row: 0
+        navigationName: "ScoreInversionBox"
+        navigationPanel: root.navigation
+        navigationRow: 0
 
-        onClicked: {
+        onToggled: {
             root.scoreInversionEnableChangeRequested(!checked)
         }
     }
 
-    FlatButton {
-        text: qsTrc("appshell/preferences", "Reset to default")
+    AtDivider {
+        orientation: Qt.Horizontal
+        sideMargin: 2
+        width: parent.width
+        visible: root.atelierStyle
+    }
 
-        navigation.name: "ResetButton"
-        navigation.panel: root.navigation
-        navigation.row: 1
+    Loader {
+        active: !root.atelierStyle
+        visible: active
 
-        onClicked: {
-            root.resetThemeToDefaultRequested()
+        sourceComponent: FlatButton {
+            text: qsTrc("appshell/preferences", "Reset to default")
+
+            navigation.name: "ResetButton"
+            navigation.panel: root.navigation
+            navigation.row: 1
+
+            onClicked: {
+                root.resetThemeToDefaultRequested()
+            }
+        }
+    }
+
+    Loader {
+        active: root.atelierStyle
+        visible: active
+
+        sourceComponent: AtOutlineButton {
+            pill: true
+            shape: "reset"
+            text: qsTrc("appshell/preferences", "Reset to default")
+
+            navigation.name: "ResetButton"
+            navigation.panel: root.navigation
+            navigation.row: 1
+
+            onClicked: {
+                root.resetThemeToDefaultRequested()
+            }
         }
     }
 }

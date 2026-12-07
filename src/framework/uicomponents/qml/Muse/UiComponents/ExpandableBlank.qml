@@ -108,7 +108,7 @@ FocusScope {
     transitions: Transition {
         NumberAnimation {
             properties: "opacity"
-            duration: 100
+            duration: ui.theme.skin === "atelier" ? (ui.theme.reduceMotion ? 0 : 110) : 100
         }
     }
 }

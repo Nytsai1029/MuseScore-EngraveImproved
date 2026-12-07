@@ -54,47 +54,93 @@ FocusScope {
     }
 
     Rectangle {
+        id: track
+
         anchors.fill: parent
 
         radius: height / 2
-        color: root.checked ? AtStyle.accent : AtStyle.stroke2
+        color: {
+            if (root.checked) {
+                return AtStyle.accent
+            }
+
+            if (switchMouseArea.containsMouse && root.enabled) {
+                return AtStyle.dark ? Qt.rgba(1, 1, 1, 0.28) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.28)
+            }
+
+            return AtStyle.dark ? Qt.rgba(1, 1, 1, 0.22) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.22)
+        }
+
+        border.width: AtStyle.highContrastEffective ? 1 : (root.checked ? 0 : 1)
+        border.color: AtStyle.highContrastEffective ? AtStyle.text : AtStyle.dividerHairline
 
         Behavior on color {
-            ColorAnimation { duration: 150 }
+            enabled: !AtStyle.reduceMotion
+            ColorAnimation {
+                duration: AtStyle.motionFast
+                easing.type: Easing.OutCubic
+            }
         }
 
         NavigationFocusBorder {
             navigationCtrl: navCtrl
+            border.color: AtStyle.focusRing
+            border.width: AtStyle.highContrastEffective ? 2.5 : 2
         }
 
-        StyledRectangularShadow {
+        Loader {
             anchors.fill: knob
-            offset.y: 0.5
-            blur: 3
-            radius: knob.radius
+
+            active: ui.isEffectsAllowed && !AtStyle.highContrastEffective
+            visible: active
+
+            sourceComponent: StyledRectangularShadow {
+                offset.x: 0
+                offset.y: 0.5
+                blur: 3
+                radius: knob.radius
+                color: Qt.rgba(0, 0, 0, 0.24)
+            }
         }
 
         Rectangle {
             id: knob
 
+            readonly property real baseDiameter: parent.height - 4
+
             x: root.checked ? parent.width - width - 2 : 2
             y: 2
-            width: parent.height - 4
-            height: width
-            radius: width / 2
+            width: baseDiameter + (switchMouseArea.pressed && root.enabled && !AtStyle.reduceMotion ? 3 : 0)
+            height: baseDiameter
+            radius: baseDiameter / 2
 
             color: "#FFFFFF"
 
             Behavior on x {
-                NumberAnimation { duration: 150; easing.type: Easing.OutCubic }
+                enabled: !AtStyle.reduceMotion
+                NumberAnimation {
+                    duration: AtStyle.motionMorph
+                    easing.type: Easing.OutCubic
+                }
+            }
+
+            Behavior on width {
+                enabled: !AtStyle.reduceMotion
+                NumberAnimation {
+                    duration: AtStyle.motionFast
+                    easing.type: Easing.OutCubic
+                }
             }
         }
     }
 
     MouseArea {
+        id: switchMouseArea
+
         anchors.fill: parent
         anchors.margins: -4
 
+        hoverEnabled: true
         enabled: root.enabled
 
         onClicked: {

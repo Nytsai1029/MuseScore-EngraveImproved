@@ -24,31 +24,66 @@ import QtQuick.Layouts 1.15
 
 import Muse.Ui 1.0
 import Muse.UiComponents 1.0
+import MuseScore.Atelier 1.0
 
 BaseSection {
     id: root
 
+    cardEnabled: !atelierStyle
     navigation.direction: NavigationPanel.Horizontal
 
     property alias searchText: searchField.searchText
 
     signal resetToDefaultRequested()
 
+    function setSearchText(text) {
+        var value = String(text || "")
+        searchField.currentText = value
+        if (Boolean(searchField.inputField)) {
+            searchField.inputField.text = value
+        }
+        searchField.searchText = value.trim()
+    }
+
     RowLayout {
         //! NOTE: Added to prevent components clipping when navigating
         width: root.width - root.padding * 2
 
-        FlatButton {
+        Loader {
             Layout.alignment: Qt.AlignVCenter
+            active: !root.atelierStyle
+            visible: active
 
-            text: qsTrc("appshell/preferences", "Reset to default")
+            sourceComponent: FlatButton {
+                text: qsTrc("appshell/preferences", "Reset to default")
 
-            navigation.name: "ResetToDefaultButton"
-            navigation.panel: root.navigation
-            navigation.column: 0
+                navigation.name: "ResetToDefaultButton"
+                navigation.panel: root.navigation
+                navigation.column: 0
 
-            onClicked: {
-                root.resetToDefaultRequested()
+                onClicked: {
+                    root.resetToDefaultRequested()
+                }
+            }
+        }
+
+        Loader {
+            Layout.alignment: Qt.AlignVCenter
+            active: root.atelierStyle
+            visible: active
+
+            sourceComponent: AtOutlineButton {
+                pill: true
+                shape: "reset"
+                text: qsTrc("appshell/preferences", "Reset to default")
+
+                navigation.name: "ResetToDefaultButton"
+                navigation.panel: root.navigation
+                navigation.column: 0
+
+                onClicked: {
+                    root.resetToDefaultRequested()
+                }
             }
         }
 
@@ -61,7 +96,7 @@ BaseSection {
             id: searchField
 
             Layout.alignment: Qt.AlignVCenter
-            Layout.preferredWidth: 160
+            Layout.preferredWidth: root.atelierStyle ? 220 : 160
 
             //: Search advanced preferences
             hint: qsTrc("appshell/preferences", "Search advanced")

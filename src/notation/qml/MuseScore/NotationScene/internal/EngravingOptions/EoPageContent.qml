@@ -28,9 +28,8 @@ import MuseScore.Atelier 1.0
 
 import "EoFilter.js" as EoFilter
 
-//! NOTE: the sections of a page one under the other, each with its options.
-//! With a search text or with "changed only", the options which do not match are left out,
-//! and so are the pictures, the paragraphs and the sections of which nothing is left
+//! NOTE: the sections of a page rendered as crisp opaque Z0 elevated cards (AtStyle.cardSurface,
+//! radius 12, AtStyle.cardBorder, internal AtStyle.dividerHairline separators — zero Glass-on-Glass).
 Column {
     id: root
 
@@ -73,7 +72,7 @@ Column {
         return result
     }
 
-    spacing: 28
+    spacing: 22
 
     Repeater {
         id: sectionsRepeater
@@ -108,34 +107,81 @@ Column {
                                                  root.optionsModel) > 0
             }
 
+            function isOptionEntryShown(opt) {
+                if (!opt.visible || opt.kind === "context") {
+                    return false
+                }
+                if (!root.isFiltered) {
+                    return true
+                }
+                return EoFilter.isOptionShown(opt, sectionItem.section, root.page, root.searchWords,
+                                              root.modifiedOnly, root.optionsModel)
+            }
+
+            readonly property int firstVisibleOptionIndex: {
+                root.optionsModel.revision
+                var opts = sectionItem.section.options
+                for (var i = 0; i < opts.length; ++i) {
+                    if (isOptionEntryShown(opts[i])) {
+                        return i
+                    }
+                }
+                return -1
+            }
+
             width: root.width
             visible: isShown
-            spacing: 4
+            spacing: 8
 
-            // ----- the title of the section -----
+            // ----- section title row outside & above the card -----
 
             Item {
                 width: parent.width
-                height: Math.max(30, sectionTitles.implicitHeight + 6)
+                height: Math.max(26, sectionTitles.implicitHeight + 2)
 
-                visible: Boolean(sectionItem.section.title)
+                visible: Boolean(sectionItem.section.title) || Boolean(sectionItem.section.hint)
 
                 Column {
                     id: sectionTitles
 
                     anchors.left: parent.left
-                    anchors.right: sectionResetButton.left
+                    anchors.leftMargin: 4
+                    anchors.right: sectionResetButton.visible ? sectionResetButton.left : parent.right
                     anchors.rightMargin: 12
                     anchors.verticalCenter: parent.verticalCenter
 
                     spacing: 2
 
-                    StyledTextLabel {
+                    Row {
                         width: parent.width
-                        horizontalAlignment: Text.AlignLeft
+                        spacing: 8
 
-                        text: sectionItem.section.title
-                        font: AtStyle.font(15, Font.DemiBold)
+                        StyledTextLabel {
+                            anchors.verticalCenter: parent.verticalCenter
+                            horizontalAlignment: Text.AlignLeft
+
+                            visible: Boolean(sectionItem.section.title)
+                            text: sectionItem.section.title
+                            font: AtStyle.font(14, Font.DemiBold)
+                            color: AtStyle.text
+                        }
+
+                        Rectangle {
+                            anchors.verticalCenter: parent.verticalCenter
+                            visible: !root.isFiltered && sectionItem.modifiedCount > 0
+                            width: Math.max(18, secModLabel.implicitWidth + 10)
+                            height: 18
+                            radius: 9
+                            color: AtStyle.soft
+
+                            StyledTextLabel {
+                                id: secModLabel
+                                anchors.centerIn: parent
+                                text: String(sectionItem.modifiedCount)
+                                font: AtStyle.tabularFont(11, Font.DemiBold)
+                                color: AtStyle.ink
+                            }
+                        }
                     }
 
                     StyledTextLabel {
@@ -157,6 +203,7 @@ Column {
                     anchors.verticalCenter: parent.verticalCenter
 
                     height: 24
+                    pill: true
 
                     visible: !root.isFiltered && sectionItem.modifiedCount > 0
 
@@ -179,85 +226,111 @@ Column {
                 }
             }
 
+            // ----- elevated opaque Z0 card hosting the options -----
+
             Rectangle {
+                id: sectionCard
+
                 width: parent.width
-                height: 1
+                height: cardOptionsColumn.implicitHeight + 12
+                visible: sectionItem.firstVisibleOptionIndex >= 0
 
-                visible: Boolean(sectionItem.section.title)
-                color: AtStyle.stroke
-            }
+                radius: 12
+                color: AtStyle.cardSurface
+                border.width: 1
+                border.color: AtStyle.cardBorder
 
-            Item {
-                width: parent.width
-                height: 4
+                Column {
+                    id: cardOptionsColumn
 
-                visible: Boolean(sectionItem.section.title)
-            }
+                    x: 8
+                    y: 6
+                    width: parent.width - 16
+                    spacing: 0
 
-            // ----- the options of the section -----
+                    Repeater {
+                        model: sectionItem.section.options
 
-            Repeater {
-                model: sectionItem.section.options
+                        //! NOTE: an option which is not shown is not made
+                        delegate: Column {
+                            id: optionSlot
 
-                //! NOTE: an option which is not shown is not made
-                delegate: Loader {
-                    id: optionLoader
+                            readonly property var option: modelData
+                            readonly property int optionIndex: index
 
-                    readonly property var option: modelData
-                    readonly property int optionIndex: index
+                            readonly property bool isShown: {
+                                root.optionsModel.revision
+                                return sectionItem.isOptionEntryShown(option)
+                            }
 
-                    readonly property bool isShown: {
-                        //! NOTE: a context is chosen beside the preview, it is not shown among the options
-                        if (!option.visible || option.kind === "context") {
-                            return false
-                        }
+                            width: cardOptionsColumn.width
+                            visible: isShown
+                            spacing: 0
 
-                        if (!root.isFiltered) {
-                            return true
-                        }
+                            Rectangle {
+                                anchors.left: parent.left
+                                anchors.right: parent.right
+                                anchors.leftMargin: 8
+                                anchors.rightMargin: 8
 
-                        root.optionsModel.revision
-                        return EoFilter.isOptionShown(option, sectionItem.section, root.page, root.searchWords,
-                                                      root.modifiedOnly, root.optionsModel)
-                    }
+                                height: 1
+                                visible: optionSlot.isShown && optionSlot.optionIndex > sectionItem.firstVisibleOptionIndex
+                                color: AtStyle.dividerHairline
+                            }
 
-                    width: sectionItem.width
+                            Loader {
+                                id: optionLoader
 
-                    active: isShown
-                    visible: isShown
+                                width: parent.width
+                                active: optionSlot.isShown
+                                visible: active
 
-                    sourceComponent: optionLoader.option.kind === "grid" ? gridComp : optionComp
+                                sourceComponent: optionSlot.option.kind === "grid" ? gridComp : optionComp
 
-                    Component {
-                        id: optionComp
+                                Component {
+                                    id: optionComp
 
-                        EoOptionView {
-                            option: optionLoader.option
-                            section: sectionItem.section
-                            page: root.page
-                            session: root.session
-                            optionsModel: root.optionsModel
+                                    EoOptionView {
+                                        option: optionSlot.option
+                                        section: sectionItem.section
+                                        page: root.page
+                                        session: root.session
+                                        optionsModel: root.optionsModel
 
-                            navigationPanel: root.navigationPanel
-                            navigationRow: sectionItem.navigationRowStart + optionLoader.optionIndex * 50 + 1
-                        }
-                    }
+                                        navigationPanel: root.navigationPanel
+                                        navigationRow: sectionItem.navigationRowStart + optionSlot.optionIndex * 50 + 1
+                                    }
+                                }
 
-                    Component {
-                        id: gridComp
+                                Component {
+                                    id: gridComp
 
-                        EoGridView {
-                            option: optionLoader.option
-                            section: sectionItem.section
-                            page: root.page
-                            session: root.session
-                            optionsModel: root.optionsModel
+                                    Item {
+                                        implicitHeight: gridView.implicitHeight + 16
+                                        height: implicitHeight
 
-                            searchWords: root.searchWords
-                            modifiedOnly: root.modifiedOnly
+                                        EoGridView {
+                                            id: gridView
 
-                            navigationPanel: root.navigationPanel
-                            navigationRow: sectionItem.navigationRowStart + optionLoader.optionIndex * 50 + 1
+                                            x: 8
+                                            y: 8
+                                            width: parent.width - 16
+
+                                            option: optionSlot.option
+                                            section: sectionItem.section
+                                            page: root.page
+                                            session: root.session
+                                            optionsModel: root.optionsModel
+
+                                            searchWords: root.searchWords
+                                            modifiedOnly: root.modifiedOnly
+
+                                            navigationPanel: root.navigationPanel
+                                            navigationRow: sectionItem.navigationRowStart + optionSlot.optionIndex * 50 + 1
+                                        }
+                                    }
+                                }
+                            }
                         }
                     }
                 }

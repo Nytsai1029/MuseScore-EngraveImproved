@@ -38,6 +38,7 @@ class AppearancePreferencesModel : public QObject, public muse::Injectable, publ
     Q_PROPERTY(QString currentSkinCode READ currentSkinCode WRITE setCurrentSkinCode NOTIFY currentSkinCodeChanged)
     Q_PROPERTY(bool skinRestartRequired READ skinRestartRequired NOTIFY currentSkinCodeChanged)
     Q_PROPERTY(QString skinRestartText READ skinRestartText NOTIFY currentSkinCodeChanged)
+    Q_PROPERTY(QString glassAppearance READ glassAppearance WRITE setGlassAppearance NOTIFY glassAppearanceChanged)
 
     Q_PROPERTY(bool isFollowSystemThemeAvailable READ isFollowSystemThemeAvailable CONSTANT)
     Q_PROPERTY(bool isFollowSystemTheme READ isFollowSystemTheme WRITE setFollowSystemTheme NOTIFY isFollowSystemThemeChanged)
@@ -86,6 +87,7 @@ public:
     QString currentSkinCode() const;
     bool skinRestartRequired() const;
     QString skinRestartText() const;
+    QString glassAppearance() const;
 
     bool isFollowSystemThemeAvailable() const;
     bool isFollowSystemTheme() const;
@@ -120,6 +122,7 @@ public:
 
 public slots:
     void setCurrentSkinCode(const QString& skinCode);
+    void setGlassAppearance(const QString& appearance);
     void setFollowSystemTheme(bool enabled);
     void setHighContrastEnabled(bool enabled);
     void setCurrentThemeCode(const QString& themeCode);
@@ -136,6 +139,7 @@ public slots:
 
 signals:
     void currentSkinCodeChanged();
+    void glassAppearanceChanged();
     void isFollowSystemThemeChanged();
     void themesChanged();
     void currentFontIndexChanged();

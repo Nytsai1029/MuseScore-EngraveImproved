@@ -45,10 +45,13 @@ PopupView {
     property alias navigationSection: content.navigationSection
 
     property alias useDropShadow: content.useDropShadow
+    property alias atelierRadius: content.atelierRadius
 
     property bool isPlacementVertical:  (root.placementPolicies === PopupView.Default)
                                         || (root.placementPolicies & PopupView.PreferAbove)
                                         || (root.placementPolicies & PopupView.PreferBelow)
+
+    padding: ui.theme.skin === "atelier" ? 16 : 12
 
     contentWidth: 240
     contentHeight: content.contentBodyHeight
@@ -83,11 +86,16 @@ PopupView {
         arrowY: root.arrowY
         popupPosition: root.popupPosition
         isOpened: root.isOpened
+        nativeGlassActive: root.nativeGlassActive
 
         enabled: root.isOpened
 
         onCloseRequested: {
             root.close()
+        }
+
+        onNativeGlassRegionChanged: function(x, y, width, height, radius, opacity) {
+            root.setNativeGlassRegion(x, y, width, height, radius, opacity)
         }
     }
 }

@@ -126,6 +126,11 @@ Item {
 
         //! NOTE: if the theme defines the border of the controls, the dropdown looks like the input fields
         readonly property bool isFieldStyle: ui.theme.controlBorderColor.valid
+        readonly property bool isAtelier: ui.theme.skin === "atelier"
+        readonly property bool isAtelierDark: isAtelier && ui.theme.isDark
+        readonly property bool isAtelierHighContrast: isAtelier && (ui.theme.isHighContrast || ui.theme.increaseContrast)
+        readonly property bool isAtelierReduceTransparency: isAtelier && ui.theme.reduceTransparency
+        readonly property int atelierMotionFast: isAtelier && !ui.theme.reduceMotion ? 110 : 0
 
         property alias navigation: navCtrl
 
@@ -149,11 +154,71 @@ Item {
         Rectangle {
             id: backgroundItem
             anchors.fill: parent
-            border.width: mainItem.isFieldStyle ? Math.max(ui.theme.borderWidth, 1) : ui.theme.borderWidth
-            border.color: mainItem.isFieldStyle ? ui.theme.controlBorderColor : ui.theme.strokeColor
-            color: mainItem.isFieldStyle ? ui.theme.textFieldColor : ui.theme.buttonColor
+            border.width: mainItem.isAtelier
+                          ? 1
+                          : (mainItem.isFieldStyle ? Math.max(ui.theme.borderWidth, 1) : ui.theme.borderWidth)
+            border.color: {
+                if (!mainItem.isAtelier) {
+                    return mainItem.isFieldStyle ? ui.theme.controlBorderColor : ui.theme.strokeColor
+                }
+                if (mouseAreaItem.pressed || root.isOpened) {
+                    return ui.theme.accentColor
+                }
+                if (mainItem.isAtelierHighContrast) {
+                    return mainItem.isAtelierDark ? "#FFFFFF" : "#000000"
+                }
+                if (mouseAreaItem.containsMouse && mainItem.enabled) {
+                    return mainItem.isAtelierDark ? Qt.rgba(1, 1, 1, 0.22) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.22)
+                }
+                return mainItem.isAtelierDark ? Qt.rgba(1, 1, 1, 0.12) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.12)
+            }
+
+            Behavior on border.color {
+                enabled: mainItem.isAtelier && !ui.theme.reduceMotion
+                ColorAnimation { duration: mainItem.atelierMotionFast }
+            }
+
+            color: {
+                if (!mainItem.isAtelier) {
+                    return mainItem.isFieldStyle ? ui.theme.textFieldColor : ui.theme.buttonColor
+                }
+                if (mainItem.isAtelierHighContrast || mainItem.isAtelierReduceTransparency) {
+                    return ui.theme.textFieldColor
+                }
+                if (mouseAreaItem.pressed || root.isOpened) {
+                    return mainItem.isAtelierDark ? Qt.rgba(1, 1, 1, 0.14) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.06)
+                }
+                if (mouseAreaItem.containsMouse && mainItem.enabled) {
+                    return mainItem.isAtelierDark ? Qt.rgba(1, 1, 1, 0.10) : Qt.rgba(1, 1, 1, 0.92)
+                }
+                return mainItem.isAtelierDark ? Qt.rgba(12 / 255, 13 / 255, 17 / 255, 0.46) : Qt.rgba(1, 1, 1, 0.78)
+            }
+
+            Behavior on color {
+                enabled: mainItem.isAtelier && !ui.theme.reduceMotion
+                ColorAnimation {
+                    duration: mainItem.atelierMotionFast
+                    easing.type: Easing.OutCubic
+                }
+            }
+
             radius: ui.theme.controlRadius
-            opacity: mainItem.isFieldStyle ? 1.0 : 0.7
+            opacity: mainItem.isAtelier || mainItem.isFieldStyle ? 1.0 : 0.7
+
+            Rectangle {
+                anchors.fill: parent
+                radius: parent.radius
+                color: "transparent"
+                border.width: mainItem.isAtelierHighContrast ? 2.5 : 2
+                border.color: ui.theme.accentColor
+                opacity: mainItem.isAtelier && root.isOpened ? 1.0 : 0.0
+                visible: opacity > 0.001
+
+                Behavior on opacity {
+                    enabled: mainItem.isAtelier && !ui.theme.reduceMotion
+                    NumberAnimation { duration: mainItem.atelierMotionFast }
+                }
+            }
 
             NavigationFocusBorder { navigationCtrl: navCtrl }
         }
@@ -164,7 +229,7 @@ Item {
             anchors.bottom: parent.bottom
             anchors.left: parent.left
             anchors.right: dropIconItem.left
-            anchors.leftMargin: 12
+            anchors.leftMargin: mainItem.isAtelier ? 10 : 12
             anchors.rightMargin: 6
             horizontalAlignment: Text.AlignLeft
             text: root.displayText
@@ -177,6 +242,14 @@ Item {
             anchors.rightMargin: 8
 
             iconCode: IconCode.SMALL_ARROW_DOWN
+            opacity: mainItem.isAtelier
+                     ? (mouseAreaItem.containsMouse || root.isOpened ? 1.0 : 0.72)
+                     : 1.0
+
+            Behavior on opacity {
+                enabled: mainItem.isAtelier && !ui.theme.reduceMotion
+                NumberAnimation { duration: mainItem.atelierMotionFast }
+            }
         }
 
         MouseArea {
@@ -236,7 +309,7 @@ Item {
 
             State {
                 name: "HOVERED"
-                when: mouseAreaItem.containsMouse && !mouseAreaItem.pressed
+                when: !mainItem.isAtelier && mouseAreaItem.containsMouse && !mouseAreaItem.pressed
 
                 PropertyChanges {
                     target: backgroundItem
@@ -249,7 +322,7 @@ Item {
 
             State {
                 name: "PRESSED"
-                when: mouseAreaItem.pressed
+                when: !mainItem.isAtelier && mouseAreaItem.pressed
 
                 PropertyChanges {
                     target: backgroundItem

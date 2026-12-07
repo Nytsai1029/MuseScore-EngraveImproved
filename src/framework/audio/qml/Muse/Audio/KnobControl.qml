@@ -58,20 +58,27 @@ Dial {
     QtObject {
         id: prv
 
+        readonly property bool isAtelier: ui.theme.skin === "atelier"
+        readonly property bool isDark: ui.theme.isDark
+
         readonly property bool reversed: root.isBalanceKnob ? root.angle < 0 : false
 
         readonly property real handlerHeight: 8
         readonly property real handlerWidth: 2
 
         readonly property real outerArcLineWidth: 3
-        readonly property real innerArcLineWidth: 2
+        readonly property real innerArcLineWidth: isAtelier ? 1.5 : 2
 
         readonly property real startAngle: -140 * (Math.PI/180) - Math.PI/2
         readonly property real endAngle: 140 * (Math.PI/180) - Math.PI/2
 
         readonly property color valueArcColor: accentControl ? ui.theme.accentColor : Utils.colorWithAlpha(ui.theme.fontPrimaryColor, 0.3)
-        readonly property color outerArcColor: Utils.colorWithAlpha(ui.theme.buttonColor, 0.7)
-        readonly property color innerArcColor: Utils.colorWithAlpha(ui.theme.fontPrimaryColor, 0.5)
+        readonly property color outerArcColor: isAtelier
+                                               ? (isDark ? Qt.rgba(1, 1, 1, 0.14) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.12))
+                                               : Utils.colorWithAlpha(ui.theme.buttonColor, 0.7)
+        readonly property color innerArcColor: isAtelier
+                                               ? (isDark ? Qt.rgba(1, 1, 1, 0.22) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.16))
+                                               : Utils.colorWithAlpha(ui.theme.fontPrimaryColor, 0.5)
 
         readonly property real startValueArcAngle: root.isBalanceKnob ? 0 : -140
 
@@ -89,6 +96,7 @@ Dial {
             root.newValueRequested(newValue)
         }
 
+        onIsAtelierChanged: { backgroundCanvas.requestPaint() }
         onValueArcColorChanged: { backgroundCanvas.requestPaint() }
         onOuterArcColorChanged: { backgroundCanvas.requestPaint() }
         onInnerArcColorChanged: { backgroundCanvas.requestPaint() }
@@ -138,8 +146,9 @@ Dial {
 
             if (!ctx) {
                 ctx = getContext("2d")
-                ctx.lineCap = "squared"
             }
+
+            ctx.lineCap = prv.isAtelier ? "round" : "squared"
 
             ctx.clearRect(0, 0, canvasSize.width, canvasSize.height)
             ctx.lineWidth = prv.outerArcLineWidth

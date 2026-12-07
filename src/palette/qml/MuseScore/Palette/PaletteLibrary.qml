@@ -139,17 +139,65 @@ Item {
         }
     }
 
-    // ---------- the rail ----------
+    // ---------- unified top search bar ----------
+
+    Item {
+        id: topSearchBar
+
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.top: parent.top
+        height: 46
+
+        SearchField {
+            id: searchField
+
+            anchors.left: parent.left
+            anchors.right: parent.right
+            anchors.verticalCenter: parent.verticalCenter
+            anchors.leftMargin: 10
+            anchors.rightMargin: 10
+
+            height: 30
+
+            hint: qsTrc("palette", "Search symbols")
+
+            background.color: AtStyle.field
+            background.radius: height / 2
+            background.border.color: AtStyle.dividerHairline
+
+            navigation.name: "SearchSymbols"
+            navigation.panel: headerNavPanel
+            navigation.order: 1
+
+            Keys.onEscapePressed: {
+                searchField.clear()
+            }
+
+            onAccepted: {
+                root.applyCurrentPaletteElement()
+            }
+        }
+
+        Rectangle {
+            anchors.bottom: parent.bottom
+            width: parent.width
+            height: 1
+            color: AtStyle.dividerHairline
+        }
+    }
+
+    // ---------- icon-only category rail (hover tooltips) ----------
 
     Rectangle {
         id: rail
 
         anchors.left: parent.left
-        anchors.top: parent.top
+        anchors.top: topSearchBar.bottom
         anchors.bottom: parent.bottom
-        width: AtStyle.railWidth
+        width: 52
 
-        color: AtStyle.island2
+        color: AtStyle.railTint
 
         NavigationPanel {
             id: railNavPanel
@@ -178,33 +226,34 @@ Item {
             id: railView
 
             anchors.top: parent.top
-            anchors.topMargin: 8
-            anchors.bottom: addPalettesButton.top
+            anchors.topMargin: 6
+            anchors.bottom: addPalettesDivider.top
             anchors.bottomMargin: 4
-            width: parent.width
+            width: parent.width - 1
 
+            clip: true
             spacing: 2
-            scrollBarPolicy: ScrollBar.AlwaysOff
+            scrollBarThickness: 4
+            scrollBarPolicy: ScrollBar.AsNeeded
 
             model: paletteProvider ? paletteProvider.mainPaletteModel : null
 
-            delegate: AtToolButton {
+            delegate: FlatButton {
                 id: railButton
 
+                readonly property bool checked: !root.isSearching && model.index === root.currentRow
                 //! NOTE: the palettes without their own icon are represented by their first cell
                 readonly property bool hasIcon: Boolean(model.paletteIcon) && model.paletteIcon !== IconCode.NONE
-                readonly property var cellIcon: hasIcon ? undefined : rail.firstCellIcon(model.index)
+                readonly property int fontRevision: Boolean(root.paletteProvider) ? root.paletteProvider.musicFontRevision : 0
+                readonly property var cellIcon: hasIcon ? undefined : (fontRevision >= 0 ? rail.firstCellIcon(model.index) : undefined)
                 readonly property size cellSize: model.gridSize
 
-                x: (ListView.view.width - width) / 2
-                width: 36
-                height: 36
-                radius: 8
+                x: 6
+                width: Math.max(0, ListView.view.width - 12)
+                height: 34
 
-                icon: hasIcon ? model.paletteIcon : IconCode.NONE
-
-                checked: !root.isSearching && model.index === root.currentRow
-                checkedStyle: "soft"
+                transparent: true
+                isClickOnKeyNavTriggered: true
 
                 toolTipTitle: model.display
 
@@ -212,6 +261,121 @@ Item {
                 navigation.panel: railNavPanel
                 navigation.row: model.index
                 navigation.accessible.name: model.display
+
+                backgroundItem: Rectangle {
+                    radius: 9
+
+                    color: {
+                        if (railButton.checked) {
+                            return AtStyle.soft
+                        }
+
+                        if (railButton.mouseArea.pressed) {
+                            return AtStyle.controlPressed
+                        }
+
+                        return railButton.mouseArea.containsMouse ? AtStyle.controlHover : "transparent"
+                    }
+
+                    border.width: {
+                        if (railButton.checked) {
+                            return 1
+                        }
+                        if (AtStyle.highContrastEffective && railButton.mouseArea.containsMouse) {
+                            return 1
+                        }
+                        return 0
+                    }
+
+                    border.color: {
+                        if (railButton.checked) {
+                            return AtStyle.highContrastEffective
+                                   ? AtStyle.accent
+                                   : Utils.colorWithAlpha(AtStyle.accent, AtStyle.dark ? 0.34 : 0.24)
+                        }
+                        return AtStyle.text
+                    }
+
+                    Behavior on color {
+                        enabled: !AtStyle.reduceMotion
+                        ColorAnimation { duration: AtStyle.motionFast }
+                    }
+
+                    NavigationFocusBorder {
+                        navigationCtrl: railButton.navigation
+                        border.color: AtStyle.focusRing
+                    }
+                }
+
+                contentItem: Item {
+                    implicitWidth: 0
+                    implicitHeight: 0
+                }
+
+                //! NOTE: 3px leading active accent pill harmonizing with EoSidebar and PreferencesMenu
+                Rectangle {
+                    anchors.left: parent.left
+                    anchors.leftMargin: 1.5
+                    anchors.verticalCenter: parent.verticalCenter
+
+                    width: 3
+                    height: 16
+                    radius: 1.5
+
+                    visible: railButton.checked
+                    color: AtStyle.accent
+                }
+
+                Item {
+                    id: iconSlot
+
+                    anchors.centerIn: parent
+                    width: 28
+                    height: 20
+                    clip: true
+
+                    StyledIconLabel {
+                        anchors.centerIn: parent
+                        visible: railButton.hasIcon
+                        iconCode: railButton.hasIcon ? model.paletteIcon : IconCode.NONE
+                        font.pixelSize: 16
+                        scale: implicitWidth > iconSlot.width && implicitWidth > 0
+                               ? iconSlot.width / implicitWidth
+                               : 1.0
+                        color: railButton.checked ? AtStyle.ink : AtStyle.text2
+                    }
+
+                    IconView {
+                        anchors.centerIn: parent
+                        visible: !railButton.hasIcon && Boolean(railButton.cellIcon)
+
+                        //! NOTE: the cell is painted in its own size, and then it is scaled down to fit the slot
+                        width: railButton.cellSize.width
+                        height: railButton.cellSize.height
+                        scale: Math.min(1, (iconSlot.width - 2) / Math.max(width, 1), iconSlot.height / Math.max(height, 1))
+
+                        icon: railButton.cellIcon
+                    }
+
+                    Rectangle {
+                        anchors.centerIn: parent
+                        visible: !railButton.hasIcon && !Boolean(railButton.cellIcon)
+
+                        width: 18
+                        height: 18
+                        radius: 5
+                        color: railButton.checked
+                               ? Utils.colorWithAlpha(AtStyle.accent, AtStyle.dark ? 0.24 : 0.16)
+                               : AtStyle.controlNormal
+
+                        StyledTextLabel {
+                            anchors.centerIn: parent
+                            font: AtStyle.font(11, Font.DemiBold)
+                            color: railButton.checked ? AtStyle.ink : AtStyle.text2
+                            text: model.display.charAt(0)
+                        }
+                    }
+                }
 
                 onClicked: {
                     if (root.isSearching) {
@@ -225,46 +389,116 @@ Item {
 
                     root.selectPalette(model.index)
                 }
+            }
+        }
 
-                IconView {
-                    anchors.centerIn: parent
-                    visible: !railButton.hasIcon && Boolean(railButton.cellIcon)
+        //! NOTE: subtle top/bottom scroll-edge fade cues so users see more categories exist
+        Rectangle {
+            anchors.top: railView.top
+            anchors.left: railView.left
+            anchors.right: railView.right
+            height: 14
+            z: 2
+            enabled: false
+            visible: !railView.atYBeginning && railView.contentHeight > railView.height
 
-                    //! NOTE: the cell is painted in its own size, and then it is scaled down to fit the button
-                    width: railButton.cellSize.width
-                    height: railButton.cellSize.height
-                    scale: Math.min(1, 22 / Math.max(width, 1), 22 / Math.max(height, 1))
-
-                    icon: railButton.cellIcon
+            gradient: Gradient {
+                GradientStop {
+                    position: 0.0
+                    color: AtStyle.dark ? Qt.rgba(22 / 255, 24 / 255, 29 / 255, 0.72)
+                                        : Qt.rgba(242 / 255, 244 / 255, 249 / 255, 0.78)
                 }
+                GradientStop { position: 1.0; color: "transparent" }
+            }
+        }
 
-                StyledTextLabel {
-                    anchors.centerIn: parent
-                    visible: !railButton.hasIcon && !Boolean(railButton.cellIcon)
-                    font: AtStyle.font(13, Font.DemiBold)
-                    color: railButton.checked ? AtStyle.ink : AtStyle.text2
-                    text: model.display.charAt(0)
+        Rectangle {
+            anchors.bottom: railView.bottom
+            anchors.left: railView.left
+            anchors.right: railView.right
+            height: 14
+            z: 2
+            enabled: false
+            visible: !railView.atYEnd && railView.contentHeight > railView.height
+
+            gradient: Gradient {
+                GradientStop { position: 0.0; color: "transparent" }
+                GradientStop {
+                    position: 1.0
+                    color: AtStyle.dark ? Qt.rgba(22 / 255, 24 / 255, 29 / 255, 0.72)
+                                        : Qt.rgba(242 / 255, 244 / 255, 249 / 255, 0.78)
                 }
             }
         }
 
-        AtToolButton {
+        Rectangle {
+            id: addPalettesDivider
+
+            anchors.bottom: addPalettesButton.top
+            anchors.bottomMargin: 5
+            anchors.left: parent.left
+            anchors.right: parent.right
+            anchors.leftMargin: 6
+            anchors.rightMargin: 7
+            height: 1
+            color: AtStyle.dividerHairline
+        }
+
+        FlatButton {
             id: addPalettesButton
 
             anchors.bottom: parent.bottom
-            anchors.bottomMargin: 8
-            anchors.horizontalCenter: parent.horizontalCenter
+            anchors.bottomMargin: 6
+            anchors.left: parent.left
+            anchors.right: parent.right
+            anchors.leftMargin: 6
+            anchors.rightMargin: 7
 
-            width: 36
             height: 32
-            radius: 8
+            transparent: true
+            isClickOnKeyNavTriggered: true
 
-            shape: "dots"
             toolTipTitle: qsTrc("palette", "Add palettes")
 
             navigation.name: "AddPalettes"
             navigation.panel: railNavPanel
             navigation.row: 100000
+            navigation.accessible.name: qsTrc("palette", "Add palettes")
+
+            backgroundItem: Rectangle {
+                radius: 8
+                color: {
+                    if (addPalettesButton.mouseArea.pressed) {
+                        return AtStyle.controlPressed
+                    }
+                    return addPalettesButton.mouseArea.containsMouse ? AtStyle.controlHover : "transparent"
+                }
+
+                border.width: AtStyle.highContrastEffective && addPalettesButton.mouseArea.containsMouse ? 1 : 0
+                border.color: AtStyle.text
+
+                Behavior on color {
+                    enabled: !AtStyle.reduceMotion
+                    ColorAnimation { duration: AtStyle.motionFast }
+                }
+
+                NavigationFocusBorder {
+                    navigationCtrl: addPalettesButton.navigation
+                    border.color: AtStyle.focusRing
+                }
+            }
+
+            contentItem: Item {
+                implicitWidth: 0
+                implicitHeight: 0
+            }
+
+            AtIcon {
+                anchors.centerIn: parent
+                size: 14
+                name: "plus"
+                color: addPalettesButton.mouseArea.containsMouse ? AtStyle.ink : AtStyle.text2
+            }
 
             onClicked: {
                 popups.toggle(addPalettesPopup, paletteProvider.availableExtraPalettesModel())
@@ -275,7 +509,7 @@ Item {
             anchors.right: parent.right
             width: 1
             height: parent.height
-            color: AtStyle.stroke
+            color: AtStyle.dividerHairline
         }
     }
 
@@ -339,7 +573,7 @@ Item {
 
         anchors.left: rail.right
         anchors.right: parent.right
-        anchors.top: parent.top
+        anchors.top: topSearchBar.bottom
         anchors.bottom: parent.bottom
 
         NavigationPanel {
@@ -357,7 +591,9 @@ Item {
             width: parent.width
 
             title: root.currentTitle
-            leftPadding: 14
+            leftPadding: 12
+            rightPadding: 8
+            scrolled: paletteTree.contentY > 2
 
             AtToolButton {
                 id: optionsButton
@@ -374,7 +610,7 @@ Item {
 
                 navigation.name: "PaletteOptions"
                 navigation.panel: headerNavPanel
-                navigation.order: 1
+                navigation.order: 2
 
                 readonly property bool isCustom: root.currentRow >= 0 && Boolean(root.paletteModel)
                                                  && Boolean(root.paletteModel.data(root.paletteIndex(root.currentRow),
@@ -425,42 +661,13 @@ Item {
             }
         }
 
-        SearchField {
-            id: searchField
-
+        StyledTextLabel {
             anchors.top: header.bottom
+            anchors.topMargin: 16
             anchors.left: parent.left
             anchors.leftMargin: 12
             anchors.right: parent.right
             anchors.rightMargin: 12
-
-            height: 28
-
-            hint: qsTrc("palette", "Search symbols")
-
-            background.color: AtStyle.button
-            background.border.color: "transparent"
-
-            navigation.name: "SearchSymbols"
-            navigation.panel: headerNavPanel
-            navigation.order: 2
-
-            Keys.onEscapePressed: {
-                searchField.clear()
-            }
-
-            onAccepted: {
-                root.applyCurrentPaletteElement()
-            }
-        }
-
-        StyledTextLabel {
-            anchors.top: searchField.bottom
-            anchors.topMargin: 16
-            anchors.left: parent.left
-            anchors.leftMargin: 14
-            anchors.right: parent.right
-            anchors.rightMargin: 14
 
             horizontalAlignment: Text.AlignLeft
             wrapMode: Text.WordWrap
@@ -473,13 +680,13 @@ Item {
         PaletteTree {
             id: paletteTree
 
-            anchors.top: searchField.bottom
-            anchors.topMargin: 10
+            anchors.top: header.bottom
+            anchors.topMargin: 4
             anchors.bottom: parent.bottom
             anchors.left: parent.left
-            anchors.leftMargin: 9
+            anchors.leftMargin: 8
             anchors.right: parent.right
-            anchors.rightMargin: 9
+            anchors.rightMargin: 8
 
             clip: true
             paletteProvider: root.paletteProvider

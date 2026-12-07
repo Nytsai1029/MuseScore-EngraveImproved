@@ -22,8 +22,10 @@
 import QtQuick 2.15
 import QtQuick.Layouts 1.15
 
+import Muse.Ui 1.0
 import Muse.UiComponents 1.0
 import MuseScore.Project 1.0
+import MuseScore.Atelier 1.0
 
 ExportSettingsPage {
     id: root
@@ -76,6 +78,8 @@ ExportSettingsPage {
     StyledTextLabel {
         width: parent.width
         text: qsTrc("project/export", "Each page of the selected parts will be exported as a separate %1 file.").arg("PNG")
+        font: root.switchStyle ? AtStyle.font(11) : ui.theme.bodyFont
+        color: root.switchStyle ? AtStyle.text3 : ui.theme.fontPrimaryColor
         horizontalAlignment: Text.AlignLeft
         wrapMode: Text.WordWrap
     }

@@ -57,7 +57,9 @@ PreferencesPage {
             }
         }
 
-        SeparatorLine { }
+        SeparatorLine {
+            visible: !root.atelierStyle
+        }
 
         ProgramStartSection {
             model: preferencesModel

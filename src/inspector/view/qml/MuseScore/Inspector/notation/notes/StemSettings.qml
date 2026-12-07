@@ -186,15 +186,11 @@ FocusableItem {
 
                 spacing: 12
 
-                Item {
-                    height: childrenRect.height
-                    width: parent.width
+                InspectorAdaptiveRow {
+                    collapseThreshold: 216
 
-                    SpinBoxPropertyView {
+                    first: SpinBoxPropertyView {
                         id: thicknessView
-                        anchors.left: parent.left
-                        anchors.right: parent.horizontalCenter
-                        anchors.rightMargin: 2
 
                         titleText: qsTrc("inspector", "Thickness")
                         propertyItem: root.stemModel ? root.stemModel.thickness : null
@@ -208,11 +204,8 @@ FocusableItem {
                         navigationRowStart: showItem.navigation.row + 1
                     }
 
-                    SpinBoxPropertyView {
+                    second: SpinBoxPropertyView {
                         id: lengthView
-                        anchors.left: parent.horizontalCenter
-                        anchors.leftMargin: 2
-                        anchors.right: parent.right
 
                         titleText: qsTrc("inspector", "Length")
                         propertyItem: root.stemModel ? root.stemModel.length : null

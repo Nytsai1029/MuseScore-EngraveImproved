@@ -49,6 +49,10 @@ public:
     void applyPlatformStyleOnAppForTheme(const ThemeCode& themeCode) override;
     void applyPlatformStyleOnWindowForTheme(QWindow* window, const ThemeCode& themeCode) override;
 
+    WindowChromeMetrics applyWindowChrome(QWindow* window, const WindowChromeConfig& config) override;
+    void updateNativeGlassRegion(QWindow* window, const QRectF& rectInWindow, qreal cornerRadius, qreal opacity = 1.0) override;
+    void clearWindowChrome(QWindow* window) override;
+
 private slots:
     void processSettingChange(const QString& group, const QString& key, const QDBusVariant& value);
 

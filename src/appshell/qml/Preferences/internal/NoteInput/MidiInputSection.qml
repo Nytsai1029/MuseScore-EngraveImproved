@@ -24,15 +24,17 @@ import QtQuick.Layouts 1.15
 
 import Muse.Ui 1.0
 import Muse.UiComponents 1.0
+import MuseScore.Atelier 1.0
 
 import "../../internal"
 
 BaseSection {
     id: root
 
+    sectionKey: "midiInput"
     title: qsTrc("appshell/preferences", "MIDI devices")
 
-    property alias midiInputEnabled: enableMidiInputToggle.checked
+    property bool midiInputEnabled: false
     property alias startNoteInputWhenPressingKey: startNoteInputWhenPressingKeyBox.checked
     property bool advanceToNextNote: false
     property int delayBetweenNotes: 0
@@ -42,51 +44,94 @@ BaseSection {
     signal advanceToNextNoteChangeRequested(bool advance)
     signal delayBetweenNotesChangeRequested(int delay)
 
-    Row {
+    Loader {
         width: parent.width
-        height: enableMidiInputToggle.height
+        active: !root.atelierStyle
+        visible: active
 
-        spacing: 6
+        sourceComponent: Row {
+            width: parent.width
+            height: enableMidiInputToggle.height
 
-        ToggleButton {
-            id: enableMidiInputToggle
+            spacing: 6
+
+            ToggleButton {
+                id: enableMidiInputToggle
+
+                checked: root.midiInputEnabled
+
+                navigation.name: "EnableMidiInputToggle"
+                navigation.panel: root.navigation
+                navigation.row: 0
+
+                navigation.accessible.name: enableMidiInputLabel.text
+
+                onToggled: {
+                    root.midiInputEnabledChangeRequested(!root.midiInputEnabled)
+                }
+            }
+
+            StyledTextLabel {
+                id: enableMidiInputLabel
+
+                anchors.verticalCenter: parent.verticalCenter
+                horizontalAlignment: Text.AlignLeft
+                wrapMode: Text.Wrap
+
+                text: qsTrc("appshell/preferences", "Enable MIDI input")
+            }
+        }
+    }
+
+    Loader {
+        width: parent.width
+        active: root.atelierStyle
+        visible: active
+
+        sourceComponent: AtSwitchRow {
+            width: parent.width
+
+            text: qsTrc("appshell/preferences", "Enable MIDI input")
+            checked: root.midiInputEnabled
 
             navigation.name: "EnableMidiInputToggle"
             navigation.panel: root.navigation
             navigation.row: 0
 
-            navigation.accessible.name: enableMidiInputLabel.text
-
             onToggled: {
-                root.midiInputEnabledChangeRequested(!checked)
+                root.midiInputEnabledChangeRequested(!root.midiInputEnabled)
             }
-        }
-
-        StyledTextLabel {
-            id: enableMidiInputLabel
-
-            anchors.verticalCenter: parent.verticalCenter
-            horizontalAlignment: Text.AlignLeft
-            wrapMode: Text.Wrap
-
-            text: qsTrc("appshell/preferences", "Enable MIDI input")
         }
     }
 
-    CheckBox {
+    AtDivider {
+        orientation: Qt.Horizontal
+        sideMargin: 2
+        width: parent.width
+        visible: root.atelierStyle
+    }
+
+    PrefSwitchRow {
         id: startNoteInputWhenPressingKeyBox
         width: parent.width
 
         enabled: root.midiInputEnabled
         text: qsTrc("appshell/preferences", "When pressing a key, begin note input at the selected measure, note, or rest")
 
-        navigation.name: "StartNoteInputWhenPressingKeyBox"
-        navigation.panel: root.navigation
-        navigation.row: 1
+        navigationName: "StartNoteInputWhenPressingKeyBox"
+        navigationPanel: root.navigation
+        navigationRow: 1
 
-        onClicked: {
+        onToggled: {
             root.startNoteInputWhenPressingKeyChangeRequested(!checked)
         }
+    }
+
+    AtDivider {
+        orientation: Qt.Horizontal
+        sideMargin: 2
+        width: parent.width
+        visible: root.atelierStyle
     }
 
     ExpandableBlank {
@@ -99,24 +144,30 @@ BaseSection {
         contentItemComponent: Column {
             width: parent.width
 
-            spacing: root.spacing
+            spacing: root.atelierStyle ? root.rowSpacing : root.spacing
 
-            CheckBox {
+            PrefSwitchRow {
                 id: advanceToNextNoteBox
                 width: parent.width
 
                 enabled: root.midiInputEnabled
                 text: qsTrc("appshell/preferences", "Advance to next note on key release")
-
                 checked: root.advanceToNextNote
 
-                navigation.name: "AdvanceToNextNoteBox"
-                navigation.panel: root.navigation
-                navigation.row: 2
+                navigationName: "AdvanceToNextNoteBox"
+                navigationPanel: root.navigation
+                navigationRow: 2
 
-                onClicked: {
+                onToggled: {
                     root.advanceToNextNoteChangeRequested(!checked)
                 }
+            }
+
+            AtDivider {
+                orientation: Qt.Horizontal
+                sideMargin: 2
+                width: parent.width
+                visible: root.atelierStyle
             }
 
             IncrementalPropertyControlWithTitle {

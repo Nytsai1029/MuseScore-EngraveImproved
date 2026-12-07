@@ -23,61 +23,124 @@ import QtQuick 2.15
 
 import Muse.Ui 1.0
 import Muse.UiComponents 1.0
+import MuseScore.Atelier 1.0
 
 BaseSection {
     id: root
 
+    sectionKey: "autoSave"
     title: qsTrc("appshell/preferences", "Auto save")
 
-    navigation.direction: NavigationPanel.Horizontal
+    navigation.direction: root.atelierStyle ? NavigationPanel.Vertical : NavigationPanel.Horizontal
 
-    property alias isAutoSaveEnabled: autoSaveCheckBox.checked
-    property alias autoSaveInterval: autoSaveIntervalControl.currentValue
+    property bool isAutoSaveEnabled: false
+    property int autoSaveInterval: 1
 
     signal autoSaveEnabledChanged(bool enabled)
     signal intervalChanged(int minutes)
 
-    Row {
-        spacing: 12
+    // Legacy inline checkbox + interval control (default / dorico skins)
+    Loader {
+        width: parent.width
+        active: !root.atelierStyle
+        visible: active
 
-        CheckBox {
-            id: autoSaveCheckBox
+        sourceComponent: Row {
+            spacing: 12
 
-            width: root.columnWidth
-            anchors.verticalCenter: parent.verticalCenter
+            CheckBox {
+                width: root.columnWidth
+                anchors.verticalCenter: parent.verticalCenter
 
-            text: qsTrc("appshell/preferences", "Auto save every:")
+                checked: root.isAutoSaveEnabled
+                text: qsTrc("appshell/preferences", "Auto save every:")
 
-            navigation.name: "AutoSaveCheckBox"
-            navigation.panel: root.navigation
-            navigation.column: 1
+                navigation.name: "AutoSaveCheckBox"
+                navigation.panel: root.navigation
+                navigation.column: 1
 
-            onClicked: {
-                root.autoSaveEnabledChanged(!checked)
+                onClicked: {
+                    root.autoSaveEnabledChanged(!root.isAutoSaveEnabled)
+                }
+            }
+
+            IncrementalPropertyControl {
+                width: 96
+                anchors.verticalCenter: parent.verticalCenter
+
+                enabled: root.isAutoSaveEnabled
+                currentValue: root.autoSaveInterval
+
+                minValue: 1
+                maxValue: 100
+                step: 1
+                decimals: 0
+
+                measureUnitsSymbol: " " + qsTrc("global", "min", /*disambiguation*/ "abbreviation of minutes")
+
+                navigation.name: "AutoSavePeriodControl"
+                navigation.panel: root.navigation
+                navigation.column: 2
+
+                onValueEdited: function(newValue) {
+                    root.intervalChanged(newValue)
+                }
             }
         }
+    }
 
-        IncrementalPropertyControl {
-            id: autoSaveIntervalControl
+    // Atelier unified switch row + right-aligned interval row
+    Loader {
+        width: parent.width
+        active: root.atelierStyle
+        visible: active
 
-            width: 96
-            anchors.verticalCenter: parent.verticalCenter
+        sourceComponent: Column {
+            width: parent.width
+            spacing: root.rowSpacing
 
-            enabled: root.isAutoSaveEnabled
+            PrefSwitchRow {
+                width: parent.width
 
-            minValue: 1
-            maxValue: 100
-            step: 1
-            decimals: 0
+                text: qsTrc("appshell/preferences", "Auto save")
+                description: qsTrc("appshell/preferences", "Periodically back up open scores while you work")
+                checked: root.isAutoSaveEnabled
 
-            measureUnitsSymbol: " " + qsTrc("global", "min", /*disambiguation*/ "abbreviation of minutes")
+                navigationName: "AutoSaveCheckBox"
+                navigationPanel: root.navigation
+                navigationRow: 0
 
-            navigation.name: "AutoSavePeriodControl"
-            navigation.panel: root.navigation
-            navigation.column: 2
+                onToggled: {
+                    root.autoSaveEnabledChanged(!root.isAutoSaveEnabled)
+                }
+            }
 
-            onValueEdited: function(newValue) {
-                root.intervalChanged(newValue)
+            AtDivider {
+                orientation: Qt.Horizontal
+                sideMargin: 2
+                width: parent.width
+            }
+
+            IncrementalPropertyControlWithTitle {
+                title: qsTrc("appshell/preferences", "Auto save every:")
+                enabled: root.isAutoSaveEnabled
+                currentValue: root.autoSaveInterval
+
+                minValue: 1
+                maxValue: 100
+                control.step: 1
+                control.decimals: 0
+                control.width: 112
+
+                measureUnitsSymbol: " " + qsTrc("global", "min", /*disambiguation*/ "abbreviation of minutes")
+
+                navigation.name: "AutoSavePeriodControl"
+                navigation.panel: root.navigation
+                navigation.row: 1
+
+                onValueEdited: function(newValue) {
+                    root.intervalChanged(newValue)
+                }
             }
         }
     }

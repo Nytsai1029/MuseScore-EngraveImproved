@@ -21,48 +21,293 @@
  */
 pragma Singleton
 
-import QtQuick 2.15
+import QtQuick
 
 import Muse.Ui 1.0
 import Muse.UiComponents 1.0
 
-//! NOTE: the colors and fonts of the Atelier skin, which the theme does not have a value for.
-//! The names are the ones of the design
+//! NOTE: Design tokens for the Atelier Liquid Glass skin (calibrated Demo v3 optical values).
 QtObject {
+    // Theme & accessibility state
     readonly property bool dark: ui.theme.isDark
+    readonly property bool isHighContrast: ui.theme.isHighContrast
+    readonly property bool reduceTransparency: ui.theme.reduceTransparency
+    readonly property bool increaseContrast: ui.theme.increaseContrast
+    readonly property bool reduceMotion: ui.theme.reduceMotion
+    readonly property bool isTinted: ui.theme.glassAppearance === "tinted"
+    readonly property bool highContrastEffective: isHighContrast || increaseContrast
 
+    // AtStyle is a QtObject singleton, so GPU availability is queried via ui.isEffectsAllowed
+    // (Item-based glass components additionally check GraphicsInfo.api !== GraphicsInfo.Software).
+    readonly property bool useGpuGlass: ui.isEffectsAllowed
+                                        && !reduceTransparency
+                                        && !highContrastEffective
+
+    // Z0 content & canvas tokens (strictly opaque, never glass)
+    readonly property color canvas: isHighContrast
+                                    ? (dark ? "#0A0B0E" : "#D4D8E2")
+                                    : (dark ? "#15161A" : "#E6E8EE")
+    readonly property color homeSurface: isHighContrast
+                                         ? (dark ? "#000000" : "#FFFFFF")
+                                         : (dark ? "#18191D" : "#F5F6F9")
+    readonly property color cardSurface: isHighContrast
+                                         ? (dark ? "#0A0B0E" : "#FFFFFF")
+                                         : (dark ? "#22242A" : "#FFFFFF")
+    readonly property color cardBorder: highContrastEffective
+                                        ? (dark ? "#FFFFFF" : "#000000")
+                                        : (dark ? Qt.rgba(1, 1, 1, 0.10) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.08))
+    readonly property color scrollEdgeTop: dark
+                                           ? Qt.rgba(21 / 255, 22 / 255, 26 / 255, 0.35)
+                                           : Qt.rgba(230 / 255, 232 / 255, 238 / 255, 0.24)
+
+    // Z1 & Z2 Liquid Glass calibrated optical tints (Demo v3: >8:1 AAA dark glass over white paper)
+    readonly property color pillTintTop: {
+        if (highContrastEffective) {
+            return dark ? "#000000" : "#FFFFFF"
+        }
+        if (reduceTransparency) {
+            return dark ? "#2F323B" : "#FFFFFF"
+        }
+        if (dark) {
+            return Qt.rgba(30 / 255, 32 / 255, 38 / 255, isTinted ? 0.88 : 0.78)
+        }
+        return Qt.rgba(1, 1, 1, isTinted ? 0.88 : 0.78)
+    }
+
+    readonly property color pillTintBottom: {
+        if (highContrastEffective) {
+            return dark ? "#000000" : "#FFFFFF"
+        }
+        if (reduceTransparency) {
+            return dark ? "#26282F" : "#F6F7FA"
+        }
+        if (dark) {
+            return Qt.rgba(22 / 255, 24 / 255, 29 / 255, isTinted ? 0.90 : 0.82)
+        }
+        return Qt.rgba(244 / 255, 246 / 255, 251 / 255, isTinted ? 0.83 : 0.72)
+    }
+
+    readonly property color stripTintTop: {
+        if (highContrastEffective) {
+            return dark ? "#000000" : "#FFFFFF"
+        }
+        if (reduceTransparency) {
+            return dark ? "#2D3038" : "#FDFEFF"
+        }
+        if (dark) {
+            return Qt.rgba(30 / 255, 32 / 255, 38 / 255, isTinted ? 0.89 : 0.80)
+        }
+        return Qt.rgba(253 / 255, 254 / 255, 1, isTinted ? 0.88 : 0.78)
+    }
+
+    readonly property color stripTintBottom: {
+        if (highContrastEffective) {
+            return dark ? "#000000" : "#FFFFFF"
+        }
+        if (reduceTransparency) {
+            return dark ? "#24262D" : "#F3F5FA"
+        }
+        if (dark) {
+            return Qt.rgba(22 / 255, 24 / 255, 29 / 255, isTinted ? 0.91 : 0.84)
+        }
+        return Qt.rgba(243 / 255, 245 / 255, 250 / 255, isTinted ? 0.83 : 0.72)
+    }
+
+    readonly property color paneTintTop: {
+        if (highContrastEffective) {
+            return dark ? "#000000" : "#FFFFFF"
+        }
+        if (reduceTransparency) {
+            return dark ? "#26282F" : "#F6F7FA"
+        }
+        if (dark) {
+            return Qt.rgba(28 / 255, 30 / 255, 36 / 255, isTinted ? 0.90 : 0.82)
+        }
+        return Qt.rgba(250 / 255, 251 / 255, 254 / 255, isTinted ? 0.91 : 0.82)
+    }
+
+    readonly property color paneTintBottom: {
+        if (highContrastEffective) {
+            return dark ? "#000000" : "#FFFFFF"
+        }
+        if (reduceTransparency) {
+            return dark ? "#1E2026" : "#EEF0F5"
+        }
+        if (dark) {
+            return Qt.rgba(20 / 255, 22 / 255, 27 / 255, isTinted ? 0.93 : 0.86)
+        }
+        return Qt.rgba(242 / 255, 244 / 255, 249 / 255, isTinted ? 0.88 : 0.78)
+    }
+
+    readonly property color popoverTintTop: {
+        if (highContrastEffective) {
+            return dark ? "#111318" : "#FFFFFF"
+        }
+        if (reduceTransparency) {
+            return dark ? "#30333E" : "#FFFFFF"
+        }
+        if (dark) {
+            return Qt.rgba(40 / 255, 43 / 255, 52 / 255, isTinted ? 0.95 : 0.90)
+        }
+        return Qt.rgba(1, 1, 1, isTinted ? 0.95 : 0.90)
+    }
+
+    readonly property color popoverTintBottom: {
+        if (highContrastEffective) {
+            return dark ? "#000000" : "#FFFFFF"
+        }
+        if (reduceTransparency) {
+            return dark ? "#24262E" : "#F6F8FC"
+        }
+        if (dark) {
+            return Qt.rgba(28 / 255, 30 / 255, 37 / 255, isTinted ? 0.96 : 0.92)
+        }
+        return Qt.rgba(246 / 255, 248 / 255, 252 / 255, isTinted ? 0.93 : 0.86)
+    }
+
+    // Specular rims, lock hairlines & internal vibrancy partitions
+    readonly property color outerHairline: highContrastEffective
+                                           ? (dark ? "#FFFFFF" : "#000000")
+                                           : (dark ? Qt.rgba(0, 0, 0, isTinted ? 0.54 : 0.48)
+                                                   : Qt.rgba(15 / 255, 23 / 255, 42 / 255, isTinted ? 0.14 : 0.11))
+    readonly property color popoverHairline: highContrastEffective
+                                             ? (dark ? "#FFFFFF" : "#000000")
+                                             : (dark ? Qt.rgba(0, 0, 0, 0.56)
+                                                     : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.14))
+    readonly property color specularTop: highContrastEffective
+                                         ? (dark ? Qt.rgba(1, 1, 1, 0.20) : "transparent")
+                                         : (dark ? Qt.rgba(1, 1, 1, 0.24) : Qt.rgba(1, 1, 1, 0.92))
+    readonly property color specularBottom: highContrastEffective
+                                            ? "transparent"
+                                            : (dark ? Qt.rgba(1, 1, 1, 0.10) : Qt.rgba(1, 1, 1, 0.55))
+    readonly property color dividerHairline: highContrastEffective
+                                             ? (dark ? Qt.rgba(1, 1, 1, 0.45) : Qt.rgba(0, 0, 0, 0.35))
+                                             : (dark ? Qt.rgba(1, 1, 1, 0.09)
+                                                     : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.08))
+    readonly property color railTint: highContrastEffective
+                                      ? (dark ? "#111318" : "#F2F3F7")
+                                      : (dark ? Qt.rgba(0, 0, 0, 0.16)
+                                              : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.035))
+
+    // Foreground label hierarchy
+    readonly property color text: isHighContrast
+                                  ? ui.theme.fontPrimaryColor
+                                  : (increaseContrast
+                                     ? (dark ? "#FFFFFF" : "#000000")
+                                     : (dark ? Qt.rgba(248 / 255, 249 / 255, 252 / 255, 0.94)
+                                             : Qt.rgba(18 / 255, 20 / 255, 26 / 255, 0.90)))
+    readonly property color text2: isHighContrast
+                                   ? ui.theme.fontSecondaryColor
+                                   : (increaseContrast
+                                      ? (dark ? "#E8EAF2" : "#1D1F26")
+                                      : (dark ? Qt.rgba(235 / 255, 237 / 255, 245 / 255, 0.74)
+                                              : Qt.rgba(18 / 255, 20 / 255, 26 / 255, 0.62)))
+    readonly property color text3: highContrastEffective
+                                   ? (dark ? "#C8CCD8" : "#383C47")
+                                   : (dark ? Qt.rgba(235 / 255, 237 / 255, 245 / 255, 0.48)
+                                           : Qt.rgba(18 / 255, 20 / 255, 26 / 255, 0.42))
+    readonly property color textDisabled: highContrastEffective
+                                          ? (dark ? "#8E93A2" : "#5A5F6E")
+                                          : (dark ? Qt.rgba(235 / 255, 237 / 255, 245 / 255, 0.40)
+                                                  : Qt.rgba(18 / 255, 20 / 255, 26 / 255, 0.38))
+
+    // Non-blurred vibrancy interactive fills (never glass-on-glass)
+    readonly property color controlNormal: highContrastEffective
+                                           ? (dark ? Qt.rgba(1, 1, 1, 0.14) : Qt.rgba(0, 0, 0, 0.09))
+                                           : (dark ? Qt.rgba(1, 1, 1, 0.065)
+                                                   : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.045))
+    readonly property color controlHover: highContrastEffective
+                                          ? (dark ? Qt.rgba(1, 1, 1, 0.24) : Qt.rgba(0, 0, 0, 0.16))
+                                          : (dark ? Qt.rgba(1, 1, 1, 0.12)
+                                                  : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.085))
+    readonly property color controlPressed: highContrastEffective
+                                            ? (dark ? Qt.rgba(1, 1, 1, 0.34) : Qt.rgba(0, 0, 0, 0.24))
+                                            : (dark ? Qt.rgba(1, 1, 1, 0.18)
+                                                    : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.13))
+    readonly property color segmentedThumb: highContrastEffective
+                                            ? (dark ? "#2E323D" : "#FFFFFF")
+                                            : (dark ? Qt.rgba(1, 1, 1, 0.18) : Qt.rgba(1, 1, 1, 0.94))
+    readonly property color segmentedThumbBorder: highContrastEffective
+                                                  ? (dark ? "#FFFFFF" : "#000000")
+                                                  : (dark ? Qt.rgba(1, 1, 1, 0.22)
+                                                          : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.08))
+
+    // Legacy surface & interaction aliases preserved for existing callers
     readonly property color island: ui.theme.backgroundPrimaryColor
     readonly property color island2: ui.theme.backgroundSecondaryColor
     readonly property color raised: ui.theme.popupBackgroundColor
-    readonly property color field: ui.theme.textFieldColor
-
-    readonly property color text: ui.theme.fontPrimaryColor
-    readonly property color text2: dark ? "#BDBDC3" : "#55555A"
-    readonly property color text3: dark ? "#9C9CA3" : "#6B6B70"
-
+    readonly property color field: (highContrastEffective || reduceTransparency)
+                                   ? ui.theme.textFieldColor
+                                   : (dark ? Qt.rgba(12 / 255, 13 / 255, 17 / 255, 0.48)
+                                           : Qt.rgba(1, 1, 1, 0.72))
     readonly property color stroke: ui.theme.strokeColor
-    readonly property color stroke2: ui.theme.controlBorderColor.valid ? ui.theme.controlBorderColor : ui.theme.strokeColor
+    readonly property color stroke2: ui.theme.controlBorderColor.valid
+                                     ? ui.theme.controlBorderColor
+                                     : ui.theme.strokeColor
+    readonly property color button: controlNormal
+    readonly property color hover: controlHover
+    readonly property color pressed: controlPressed
+    readonly property color cell: highContrastEffective
+                                  ? (dark ? "#14161C" : "#F0F2F7")
+                                  : (dark ? Qt.rgba(1, 1, 1, 0.055)
+                                          : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.035))
 
-    readonly property color button: Utils.colorWithAlpha(ui.theme.buttonColor, ui.theme.buttonOpacityNormal)
-    readonly property color hover: Utils.colorWithAlpha(ui.theme.buttonColor, ui.theme.buttonOpacityHover)
-    readonly property color pressed: Utils.colorWithAlpha(ui.theme.buttonColor, ui.theme.buttonOpacityHit)
-    readonly property color cell: dark ? Qt.rgba(1, 1, 1, 0.05) : Qt.rgba(0, 0, 0, 0.035)
-
-    //! NOTE: what is behind the paper
-    readonly property color canvas: dark ? "#17181B" : "#E2E3E8"
-
+    // Brand accent & engraving semantic colors
     readonly property color accent: ui.theme.accentColor
     readonly property color ink: dark ? ui.theme.linkColor : ui.theme.accentColor
     readonly property color soft: Utils.colorWithAlpha(ui.theme.accentColor, ui.theme.accentOpacityNormal)
+    readonly property color accentGlassTop: Utils.colorWithAlpha(
+                                                Qt.lighter(accent, dark ? 1.05 : 1.12),
+                                                highContrastEffective ? 1.0 : (dark ? 0.93 : 0.94))
+    readonly property color accentGlassBottom: Utils.colorWithAlpha(
+                                                   Qt.darker(accent, dark ? 1.24 : 1.12),
+                                                   highContrastEffective ? 1.0 : (dark ? 0.88 : 0.90))
+    readonly property color focusRing: Utils.colorWithAlpha(
+                                           accent,
+                                           highContrastEffective ? 1.0 : (dark ? 0.65 : 0.55))
 
-    //! NOTE: vermilion, only for alignment guides and anchors
-    readonly property color guide: "#D9381E"
+    //! NOTE: vermilion, only for alignment guides, anchors, and layout consistency warnings
+    readonly property color guide: dark ? "#FF5B45" : "#D9381E"
+    readonly property color success: dark ? "#30D158" : "#248A3D"
+    readonly property color warning: dark ? "#FF9F0A" : "#B25000"
 
+    // Layout & concentric geometry tokens
     readonly property int toolBarHeight: 52
-    readonly property int statusBarHeight: 26
-    readonly property int libraryWidth: 296
+    readonly property int statusBarHeight: 30
+    readonly property int libraryWidth: 284
     readonly property int railWidth: 48
-    readonly property int propertiesWidth: 280
+    readonly property int propertiesWidth: 284
+
+    readonly property int paneRadius: 16
+    readonly property int stripRadius: 18
+    readonly property int popoverRadius: 14
+    readonly property int controlRadius: 8
+    readonly property int chipRadius: 12
+    readonly property int windowMargin: 10
+    readonly property int chromeGap: 8
+    readonly property int toolbarCapsuleHeight: 36
+    readonly property int toolbarButtonSize: 30
+
+    // Motion durations (collapsed to 0 when system Reduce Motion is active)
+    readonly property int motionFast: reduceMotion ? 0 : 110
+    readonly property int motionMorph: reduceMotion ? 0 : 220
+    readonly property int motionPane: reduceMotion ? 0 : 260
+    readonly property int motionPopover: reduceMotion ? 0 : 180
+
+    function radiusForTier(tier, h) {
+        switch (tier) {
+        case "pill":
+            return h !== undefined && h > 0 ? h / 2 : toolbarCapsuleHeight / 2
+        case "strip":
+            return stripRadius
+        case "pane":
+            return paneRadius
+        case "popover":
+            return popoverRadius
+        default:
+            return paneRadius
+        }
+    }
 
     //! NOTE: the first shortcut of an action, written as on the keys (e.g. "Ctrl+Alt+1" is "⌥⌘1" on a Mac)
     function keyHint(shortcuts) {
@@ -91,5 +336,13 @@ QtObject {
             pixelSize: pixelSize,
             weight: weight === undefined ? Font.Normal : weight
         })
+    }
+
+    function tabularFont(pixelSize, weight) {
+        var f = font(pixelSize, weight)
+        if (f.features !== undefined) {
+            f.features = { "tnum": 1 }
+        }
+        return f
     }
 }

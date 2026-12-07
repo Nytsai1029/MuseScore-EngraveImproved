@@ -19,10 +19,11 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
-import QtQuick 2.12
-import QtQuick.Controls 2.12
+import QtQuick 2.15
+import QtQuick.Controls 2.15
 
 import Muse.Ui 1.0
+import Muse.UiComponents 1.0
 
 Slider {
     id: root
@@ -38,9 +39,14 @@ Slider {
     QtObject {
         id: prv
 
+        readonly property bool isAtelier: ui.theme.skin === "atelier"
+        readonly property bool isAtelierDark: isAtelier && ui.theme.isDark
+        readonly property bool isAtelierHighContrast: isAtelier && (ui.theme.isHighContrast || ui.theme.increaseContrast)
+        readonly property int atelierMotionFast: isAtelier && !ui.theme.reduceMotion ? 110 : 0
+
         readonly property int lineSize: 4
-        readonly property int radius: 4
-        readonly property int handleSize: 14
+        readonly property int radius: isAtelier ? 2 : 4
+        readonly property int handleSize: isAtelier ? 16 : 14
         readonly property int defaultLength: 220
     }
 
@@ -48,6 +54,29 @@ Slider {
         id: mainBackground
 
         anchors.fill: parent
+
+        Rectangle {
+            id: blankBackground
+
+            anchors.verticalCenter: parent.verticalCenter
+
+            width: prv.isAtelier ? mainBackground.width : mainBackground.width - filledBackground.width
+            height: prv.lineSize
+
+            x: prv.isAtelier ? 0 : filledBackground.width
+
+            opacity: prv.isAtelier ? 1.0 : 0.5
+            color: {
+                if (!prv.isAtelier) {
+                    return ui.theme.fontPrimaryColor
+                }
+                if (prv.isAtelierHighContrast) {
+                    return prv.isAtelierDark ? Qt.rgba(1, 1, 1, 0.35) : Qt.rgba(0, 0, 0, 0.28)
+                }
+                return prv.isAtelierDark ? Qt.rgba(1, 1, 1, 0.16) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.12)
+            }
+            radius: prv.radius
+        }
 
         Rectangle {
             id: filledBackground
@@ -62,24 +91,9 @@ Slider {
             color: ui.theme.accentColor
             radius: prv.radius
         }
-
-        Rectangle {
-            id: blankBackground
-
-            anchors.verticalCenter: parent.verticalCenter
-
-            width: mainBackground.width - filledBackground.width
-            height: prv.lineSize
-
-            x: filledBackground.width
-
-            opacity: 0.5
-            color: ui.theme.fontPrimaryColor
-            radius: prv.radius
-        }
     }
 
-    handle: Rectangle {
+    handle: Item {
         id: handleBackground
 
         x: root.leftPadding + root.visualPosition * (root.availableWidth - width)
@@ -87,42 +101,92 @@ Slider {
 
         width: prv.handleSize
         height: width
-        radius: width / 2
 
-        color: ui.theme.textFieldColor
+        scale: prv.isAtelier && root.pressed && root.enabled && !ui.theme.reduceMotion ? 1.08 : 1.0
+
+        Behavior on scale {
+            enabled: prv.isAtelier && !ui.theme.reduceMotion
+            NumberAnimation {
+                duration: prv.atelierMotionFast
+                easing.type: Easing.OutCubic
+            }
+        }
+
+        StyledRectangularShadow {
+            anchors.fill: handleKnob
+            visible: prv.isAtelier && !prv.isAtelierHighContrast
+                     && ui.isEffectsAllowed && GraphicsInfo.api !== GraphicsInfo.Software
+            offset.y: 1
+            blur: prv.isAtelierDark ? 6 : 7
+            color: prv.isAtelierDark ? Qt.rgba(0, 0, 0, 0.42) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.18)
+            radius: handleKnob.radius
+        }
 
         Rectangle {
-            id: handleBorder
+            id: handleKnob
 
             anchors.fill: parent
-
             radius: width / 2
-            opacity: 0.7
-            color: "transparent"
-            border.width: 1
-            border.color: ui.theme.fontPrimaryColor
 
-            states: [
-                State {
-                    name: "HOVERED"
-                    when: root.hovered && !root.pressed
-
-                    PropertyChanges {
-                        target: handleBorder
-                        opacity: 0.5
-                    }
-                },
-
-                State {
-                    name: "PRESSED"
-                    when: root.pressed
-
-                    PropertyChanges {
-                        target: handleBorder
-                        opacity: 1
-                    }
+            color: {
+                if (!prv.isAtelier) {
+                    return ui.theme.textFieldColor
                 }
-            ]
+                return root.pressed ? "#EFF2F7" : "#FFFFFF"
+            }
+
+            Behavior on color {
+                enabled: prv.isAtelier && !ui.theme.reduceMotion
+                ColorAnimation { duration: prv.atelierMotionFast }
+            }
+
+            Rectangle {
+                id: handleBorder
+
+                anchors.fill: parent
+
+                radius: width / 2
+                opacity: prv.isAtelier ? 1.0 : 0.7
+                color: "transparent"
+                border.width: prv.isAtelierHighContrast ? 1.5 : 1
+                border.color: {
+                    if (!prv.isAtelier) {
+                        return ui.theme.fontPrimaryColor
+                    }
+                    if (prv.isAtelierHighContrast) {
+                        return prv.isAtelierDark ? "#FFFFFF" : "#000000"
+                    }
+                    if (root.pressed) {
+                        return ui.colorWithAlphaF(ui.theme.accentColor, 0.7)
+                    }
+                    if (root.hovered) {
+                        return prv.isAtelierDark ? Qt.rgba(0, 0, 0, 0.28) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.22)
+                    }
+                    return prv.isAtelierDark ? Qt.rgba(0, 0, 0, 0.36) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.14)
+                }
+
+                states: [
+                    State {
+                        name: "HOVERED"
+                        when: !prv.isAtelier && root.hovered && !root.pressed
+
+                        PropertyChanges {
+                            target: handleBorder
+                            opacity: 0.5
+                        }
+                    },
+
+                    State {
+                        name: "PRESSED"
+                        when: !prv.isAtelier && root.pressed
+
+                        PropertyChanges {
+                            target: handleBorder
+                            opacity: 1
+                        }
+                    }
+                ]
+            }
         }
     }
 
@@ -139,7 +203,7 @@ Slider {
                 anchors.horizontalCenter: parent.horizontalCenter
 
                 width: prv.lineSize
-                height: handleBackground.y + handleBackground.height / 2
+                height: prv.isAtelier ? mainBackground.height : handleBackground.y + handleBackground.height / 2
             }
 
             PropertyChanges {
@@ -148,10 +212,13 @@ Slider {
                 anchors.verticalCenter: undefined
                 anchors.horizontalCenter: parent.horizontalCenter
 
-                y: blankBackground.height
+                y: prv.isAtelier ? handleBackground.y + handleBackground.height / 2 : blankBackground.height
 
                 width: root.fillBackground ? prv.lineSize : 0
-                height: root.fillBackground ? root.height - blankBackground.height : 0
+                height: root.fillBackground
+                        ? (prv.isAtelier ? mainBackground.height - (handleBackground.y + handleBackground.height / 2)
+                                         : root.height - blankBackground.height)
+                        : 0
             }
 
             PropertyChanges {

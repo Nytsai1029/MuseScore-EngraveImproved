@@ -72,15 +72,11 @@ FocusableItem {
             navigationRowStart: scalesSection.navigationRowEnd + 1
         }
 
-        Item {
-            height: childrenRect.height
-            width: parent.width
+        InspectorAdaptiveRow {
+            collapseThreshold: 224
 
-            SpinBoxPropertyView {
+            first: SpinBoxPropertyView {
                 id: chordsPerRowSection
-                anchors.left: parent.left
-                anchors.right: parent.horizontalCenter
-                anchors.rightMargin: 2
 
                 titleText: qsTrc("inspector", "Chords per row")
                 propertyItem: root.model ? root.model.chordsPerRow : null
@@ -93,11 +89,8 @@ FocusableItem {
                 navigationRowStart: gapsSection.navigationRowEnd + 1
             }
 
-            FretFrameAlignmentSection {
+            second: FretFrameAlignmentSection {
                 id: alignmentSection
-                anchors.left: parent.horizontalCenter
-                anchors.leftMargin: 2
-                anchors.right: parent.right
 
                 propertyItem: root.model ? root.model.horizontalAlignment : null
 

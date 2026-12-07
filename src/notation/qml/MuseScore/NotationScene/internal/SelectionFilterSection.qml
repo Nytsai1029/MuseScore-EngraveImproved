@@ -23,12 +23,14 @@
 import QtQuick 2.15
 import Muse.Ui 1.0
 import Muse.UiComponents 1.0
+import MuseScore.Atelier 1.0
 
 Column {
     id: root
 
     property alias navigation: navPanel
     property alias sectionTitle: title.text
+    readonly property bool atelierStyle: ui.theme.skin === "atelier"
 
     width: parent.width
     spacing: 8
@@ -40,6 +42,7 @@ Column {
 
     StyledTextLabel {
         id: title
-        font: ui.theme.bodyBoldFont
+        font: root.atelierStyle ? AtStyle.font(12, Font.DemiBold) : ui.theme.bodyBoldFont
+        color: root.atelierStyle ? AtStyle.text2 : ui.theme.fontPrimaryColor
     }
 }

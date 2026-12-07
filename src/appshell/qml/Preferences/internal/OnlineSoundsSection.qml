@@ -23,13 +23,15 @@ import QtQuick 2.15
 
 import Muse.Ui 1.0
 import Muse.UiComponents 1.0
+import MuseScore.Atelier 1.0
 
 BaseSection {
     id: root
 
+    sectionKey: "onlineSounds"
     title: qsTrc("appshell/preferences", "Online sounds")
 
-    rowSpacing: 16
+    rowSpacing: root.atelierStyle ? 12 : 16
 
     property alias showErrorDialog: showErrorDialogBox.checked
     property alias autoProcessOnlineSoundsInBackground: autoProcessOnlineSoundsInBackgroundBox.checked
@@ -39,78 +41,111 @@ BaseSection {
     signal autoProcessOnlineSoundsInBackgroundChangeRequested(bool value)
     signal progressBarModeChangeRequired(int mode)
 
-
     Column {
         width: parent.width
 
-        spacing: 12
+        spacing: root.atelierStyle ? 8 : 12
 
-        CheckBox {
+        PrefSwitchRow {
             id: showErrorDialogBox
 
             width: parent.width
 
             text: qsTrc("appshell/preferences", "Show error dialog when online sounds cannot be processed")
 
-            navigation.name: "ShowErrorDialogBox"
-            navigation.panel: root.navigation
-            navigation.row: 1
+            navigationName: "ShowErrorDialogBox"
+            navigationPanel: root.navigation
+            navigationRow: 1
 
-            onClicked: {
+            onToggled: {
                 root.showErrorDialogChangeRequested(!checked)
             }
         }
 
-        CheckBox {
+        AtDivider {
+            orientation: Qt.Horizontal
+            sideMargin: 2
+            width: parent.width
+            visible: root.atelierStyle
+        }
+
+        PrefSwitchRow {
             id: autoProcessOnlineSoundsInBackgroundBox
 
             width: parent.width
 
             text: qsTrc("appshell/preferences", "Automatically process online sounds in the background")
 
-            navigation.name: "AutoProcessOnlineSoundsInBackgroundBox"
-            navigation.panel: root.navigation
-            navigation.row: 2
+            navigationName: "AutoProcessOnlineSoundsInBackgroundBox"
+            navigationPanel: root.navigation
+            navigationRow: 2
 
-            onClicked: {
+            onToggled: {
                 root.autoProcessOnlineSoundsInBackgroundChangeRequested(!checked)
             }
         }
 
-        Row {
-            spacing: 6
-
+        Rectangle {
+            width: parent.width
+            height: insightRow.implicitHeight + (root.atelierStyle ? 16 : 0)
             visible: !autoProcessOnlineSoundsInBackgroundBox.checked
 
-            Item {
-                width: 20
-                height: 20
+            radius: root.atelierStyle ? 8 : 0
+            color: root.atelierStyle ? AtStyle.cell : "transparent"
+            border.width: root.atelierStyle ? 1 : 0
+            border.color: AtStyle.dividerHairline
 
-                StyledIconLabel {
-                    anchors.centerIn: parent
+            Row {
+                id: insightRow
 
-                    iconCode: IconCode.INSIGHT
+                anchors.verticalCenter: parent.verticalCenter
+                x: root.atelierStyle ? 10 : 0
+                width: parent.width - (root.atelierStyle ? 20 : 0)
+                spacing: 8
+
+                Item {
+                    width: 20
+                    height: 20
+
+                    StyledIconLabel {
+                        anchors.centerIn: parent
+
+                        iconCode: IconCode.INSIGHT
+                        color: root.atelierStyle ? AtStyle.ink : ui.theme.fontPrimaryColor
+                    }
                 }
-            }
 
-            StyledTextLabel {
-                width: showProcessingVisualizationComboBox.x + showProcessingVisualizationComboBox.width - x
+                StyledTextLabel {
+                    width: root.atelierStyle
+                           ? Math.max(0, parent.width - 28)
+                           : (showProcessingVisualizationComboBox.x + showProcessingVisualizationComboBox.width - x)
 
-                horizontalAlignment: Text.AlignLeft
-                wrapMode: Text.WordWrap
-                maximumLineCount: 2
+                    horizontalAlignment: Text.AlignLeft
+                    wrapMode: Text.WordWrap
+                    maximumLineCount: 2
 
-                text: qsTrc("appshell/preferences", "To process online sounds, press ‘Process online sounds’ in the status bar at the bottom of the app window")
+                    font: root.atelierStyle ? AtStyle.font(12, Font.Normal) : ui.theme.bodyFont
+                    color: root.atelierStyle ? AtStyle.text2 : ui.theme.fontPrimaryColor
+                    text: qsTrc("appshell/preferences", "To process online sounds, press ‘Process online sounds’ in the status bar at the bottom of the app window")
+                }
             }
         }
     }
 
+    AtDivider {
+        orientation: Qt.Horizontal
+        sideMargin: 2
+        width: parent.width
+        visible: root.atelierStyle
+    }
 
     ComboBoxWithTitle {
         id: showProcessingVisualizationComboBox
 
-        control.width: showProcessingVisualizationComboBox.isOpened && root.autoProcessOnlineSoundsInBackground ?
-                           378 : showProcessingVisualizationComboBox.columnWidth
+        control.width: root.atelierStyle
+                       ? (showProcessingVisualizationComboBox.isOpened && root.autoProcessOnlineSoundsInBackground ? 300 : 220)
+                       : (showProcessingVisualizationComboBox.isOpened && root.autoProcessOnlineSoundsInBackground
+                          ? 378 : showProcessingVisualizationComboBox.columnWidth)
 
         title: qsTrc("appshell/preferences", "Show processing visualization:")
 

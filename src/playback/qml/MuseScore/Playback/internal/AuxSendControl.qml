@@ -25,6 +25,7 @@ import QtQuick.Layouts 1.15
 import Muse.Ui 1.0
 import Muse.UiComponents 1.0
 import Muse.Audio 1.0
+import MuseScore.Atelier 1.0
 
 Item {
     id: root
@@ -41,8 +42,10 @@ Item {
 
     signal navigateControlIndexChanged(var index)
 
+    readonly property bool atelierStyle: ui.theme.skin === "atelier"
+
     height: 24
-    width: 96
+    width: atelierStyle ? 94 : 96
 
     RowLayout {
         id: content
@@ -106,6 +109,8 @@ Item {
             icon: bypassBtn.isHovering ? IconCode.BYPASS : IconCode.NONE
 
             accentButton: root.auxSendItemModel.isActive
+            backgroundRadius: root.atelierStyle ? 6 : ui.theme.controlRadius
+            textFont: root.atelierStyle ? AtStyle.tabularFont(11, Font.Medium) : ui.theme.bodyFont
 
             onClicked: {
                 root.auxSendItemModel.isActive = !root.auxSendItemModel.isActive

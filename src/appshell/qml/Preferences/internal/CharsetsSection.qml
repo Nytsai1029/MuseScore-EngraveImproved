@@ -26,6 +26,7 @@ import Muse.UiComponents 1.0
 BaseSection {
     id: root
 
+    sectionKey: "charsets"
     title: qsTrc("appshell/preferences", "Character set used when importing binary files")
 
     property var charsets: null

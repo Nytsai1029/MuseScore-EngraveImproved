@@ -11046,6 +11046,13 @@ This action cannot be undone.</source>
         <translation>步长 %1 谱间</translation>
     </message>
     <message>
+        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="501"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="502"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="509"/>
+        <source>Overlays</source>
+        <translation>辅助显示</translation>
+    </message>
+    <message>
         <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="424"/>
         <source>Margins</source>
         <translation>页边距</translation>
@@ -11059,6 +11066,11 @@ This action cannot be undone.</source>
         <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="441"/>
         <source>Show guide lines at the ledger line positions above and below each staff</source>
         <translation>在每个谱表上下方的加线位置显示参考线</translation>
+    </message>
+    <message>
+        <location filename="../../src/appshell/qml/Atelier/AtelierLayoutPane.qml" line="81"/>
+        <source>Reflow</source>
+        <translation>自动重排</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Atelier/AtelierLayoutPane.qml" line="80"/>
@@ -12559,6 +12571,140 @@ Published under the &lt;a href=&quot;%1&quot;&gt;GNU General Public License vers
         <location filename="../../src/appshell/qml/Preferences/internal/SkinSection.qml" line="54"/>
         <source>How the window is arranged. Themes and accent color apply to every skin.</source>
         <translation>窗口的布局方式。主题与强调色适用于所有界面风格。</translation>
+    </message>
+    <message>
+        <location filename="../../src/appshell/qml/Preferences/internal/SkinSection.qml" line="378"/>
+        <source>Glass appearance</source>
+        <translation>玻璃外观</translation>
+    </message>
+    <message>
+        <location filename="../../src/appshell/qml/Preferences/internal/SkinSection.qml" line="405"/>
+        <source>Standard</source>
+        <translation>标准</translation>
+    </message>
+    <message>
+        <location filename="../../src/appshell/qml/Preferences/internal/SkinSection.qml" line="406"/>
+        <source>Tinted</source>
+        <translation>色调</translation>
+    </message>
+    <message>
+        <location filename="../../src/appshell/qml/Preferences/AppearancePreferencesPage.qml" line="188"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="314"/>
+        <source>Score canvas &amp; paper</source>
+        <translation>谱面与纸张</translation>
+    </message>
+    <message>
+        <location filename="../../src/appshell/qml/Preferences/AppearancePreferencesPage.qml" line="244"/>
+        <location filename="../../src/appshell/qml/Preferences/AppearancePreferencesPage.qml" line="325"/>
+        <source>Color</source>
+        <translation>颜色</translation>
+    </message>
+    <message>
+        <location filename="../../src/appshell/qml/Preferences/AppearancePreferencesPage.qml" line="245"/>
+        <location filename="../../src/appshell/qml/Preferences/AppearancePreferencesPage.qml" line="326"/>
+        <source>Wallpaper</source>
+        <translation>壁纸</translation>
+    </message>
+    <message>
+        <location filename="../../src/appshell/qml/Preferences/AppearancePreferencesPage.qml" line="401"/>
+        <source>Restore default themes, glass style, fonts, and score canvas</source>
+        <translation>恢复默认主题、玻璃外观、字体和谱面设置</translation>
+    </message>
+    <message>
+        <location filename="../../src/appshell/qml/Preferences/internal/AutoSaveSection.qml" line="106"/>
+        <source>Periodically back up open scores while you work</source>
+        <translation>编辑时定期自动备份已打开的乐谱</translation>
+    </message>
+    <message>
+        <location filename="../../src/appshell/qml/Preferences/internal/DefaultFilesSection.qml" line="47"/>
+        <source>Applied automatically when creating new scores.</source>
+        <translation>新建乐谱时自动应用。</translation>
+    </message>
+    <message>
+        <location filename="../../src/appshell/qml/Preferences/internal/LanguagesSection.qml" line="89"/>
+        <source>Interface language</source>
+        <translation>界面语言</translation>
+    </message>
+    <message>
+        <location filename="../../src/appshell/qml/Preferences/internal/ScrollPagesSection.qml" line="107"/>
+        <source>Pages flow left to right</source>
+        <translation>页面从左向右排列</translation>
+    </message>
+    <message>
+        <location filename="../../src/appshell/qml/Preferences/internal/ScrollPagesSection.qml" line="112"/>
+        <source>Pages flow top to bottom</source>
+        <translation>页面从上向下排列</translation>
+    </message>
+    <message>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesMenu.qml" line="303"/>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesMenu.qml" line="363"/>
+        <source>Search settings…</source>
+        <translation>搜索设置…</translation>
+    </message>
+    <message>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="35"/>
+        <source>General &amp; Appearance</source>
+        <translation>常规与外观</translation>
+    </message>
+    <message>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="40"/>
+        <source>Score &amp; Input</source>
+        <translation>乐谱与输入</translation>
+    </message>
+    <message>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="45"/>
+        <source>Audio &amp; Hardware</source>
+        <translation>音频与硬件</translation>
+    </message>
+    <message>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchIndex.js" line="50"/>
+        <source>Workflow &amp; Advanced</source>
+        <translation>工作流与高级</translation>
+    </message>
+    <message>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchResults.qml" line="110"/>
+        <source>No matching settings</source>
+        <translation>未找到匹配的设置</translation>
+    </message>
+    <message>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchResults.qml" line="120"/>
+        <source>Try a different keyword, or search directly in Shortcuts or Advanced settings below.</source>
+        <translation>尝试更换关键词，或在下方直接搜索快捷键或高级设置。</translation>
+    </message>
+    <message>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchResults.qml" line="335"/>
+        <source>More search options</source>
+        <translation>更多搜索选项</translation>
+    </message>
+    <message>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchResults.qml" line="389"/>
+        <source>Search in Shortcuts for “%1”</source>
+        <translation>在快捷键中搜索“%1”</translation>
+    </message>
+    <message>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchResults.qml" line="390"/>
+        <source>Search in Advanced settings for “%1”</source>
+        <translation>在高级设置中搜索“%1”</translation>
+    </message>
+    <message>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchResults.qml" line="392"/>
+        <source>Filter all keyboard shortcuts by this term</source>
+        <translation>按此关键词筛选全部键盘快捷键</translation>
+    </message>
+    <message>
+        <location filename="../../src/appshell/qml/Preferences/internal/PreferencesSearchResults.qml" line="393"/>
+        <source>Filter internal configuration keys by this term</source>
+        <translation>按此关键词筛选内部配置项</translation>
+    </message>
+    <message>
+        <location filename="../../src/appshell/qml/Preferences/internal/ScoreCanvasPreview.qml" line="294"/>
+        <source>Live preview</source>
+        <translation>实时预览</translation>
+    </message>
+    <message>
+        <location filename="../../src/appshell/qml/Preferences/PreferencesDialog.qml" line="81"/>
+        <source>Search results</source>
+        <translation>搜索结果</translation>
     </message>
 </context>
 <context>
@@ -36603,6 +36749,47 @@ failed: %2</source>
         <source>Please check your connection, and make sure MuseHub is running and you are logged in.</source>
         <translation>请检查您的连接，并确保MuseHub正在运行且您已登录。</translation>
     </message>
+    <message>
+        <location filename="../../src/playback/qml/MuseScore/Playback/internal/AtelierRackSlot.qml" line="242"/>
+        <source>FX</source>
+        <translation>效果</translation>
+    </message>
+    <message>
+        <location filename="../../src/playback/qml/MuseScore/Playback/internal/AtelierChannelStrip.qml" line="241"/>
+        <source>Stereo Out</source>
+        <translation>立体声输出</translation>
+    </message>
+    <message>
+        <location filename="../../src/playback/qml/MuseScore/Playback/internal/AtelierChannelStrip.qml" line="242"/>
+        <source>Aux Bus</source>
+        <translation>辅助总线</translation>
+    </message>
+    <message>
+        <location filename="../../src/playback/qml/MuseScore/Playback/internal/AtelierMixerHeader.qml" line="82"/>
+        <location filename="../../src/playback/qml/MuseScore/Playback/internal/AtelierMixerHeader.qml" line="444"/>
+        <source>Mixer options</source>
+        <translation>调音台选项</translation>
+    </message>
+    <message>
+        <location filename="../../src/playback/qml/MuseScore/Playback/internal/AtelierMixerHeader.qml" line="225"/>
+        <source>Compact</source>
+        <translation>紧凑</translation>
+    </message>
+    <message>
+        <location filename="../../src/playback/qml/MuseScore/Playback/internal/AtelierMixerHeader.qml" line="226"/>
+        <source>Rack</source>
+        <translation>机架</translation>
+    </message>
+    <message>
+        <location filename="../../src/playback/qml/MuseScore/Playback/internal/AtelierMixerHeader.qml" line="275"/>
+        <source>Aux</source>
+        <translation>辅助</translation>
+    </message>
+    <message>
+        <location filename="../../src/playback/qml/MuseScore/Playback/internal/AtelierMixerHeader.qml" line="424"/>
+        <source>Reset to 0.0 dB</source>
+        <translation>重置为 0.0 dB</translation>
+    </message>
 </context>
 <context>
     <name>project</name>
@@ -54644,6 +54831,175 @@ The score will be saved as:
         <source>Show control points &amp; guides</source>
         <translation>显示控制点和辅助线</translation>
     </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoSidebar.qml" line="364"/>
+        <source>All</source>
+        <translation>全部</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoSidebar.qml" line="401"/>
+        <source>Changed</source>
+        <translation>已更改</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoSidebar.qml" line="787"/>
+        <source>Open Page settings for paper size, margins and staff scale</source>
+        <translation>打开页面设置以调整纸张尺寸、页边距和谱表缩放</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/EngravingOptionsDialog.qml" line="804"/>
+        <source>Style file</source>
+        <translation>样式文件</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/EngravingOptionsDialog.qml" line="815"/>
+        <source>Load style (.mss)…</source>
+        <translation>加载样式（.mss）…</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/EngravingOptionsDialog.qml" line="816"/>
+        <source>Save style (.mss)…</source>
+        <translation>保存样式（.mss）…</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/EngravingOptionsDialog.qml" line="817"/>
+        <source>Set as default style…</source>
+        <translation>设为默认样式…</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/EngravingOptionsDialog.qml" line="819"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoSidebar.qml" line="771"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoSidebar.qml" line="792"/>
+        <source>Page settings…</source>
+        <translation>页面设置…</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/EngravingOptionsDialog.qml" line="820"/>
+        <source>Classic style dialog…</source>
+        <translation>经典样式对话框…</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoFooter.qml" line="72"/>
+        <source>Reset all (%1)</source>
+        <translation>全部重置（%1）</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoFooter.qml" line="146"/>
+        <source>Live score sync</source>
+        <translation>乐谱实时同步</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoFooter.qml" line="157"/>
+        <source>Live sync</source>
+        <translation>实时同步</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoFooter.qml" line="168"/>
+        <source>Update the open score immediately on each change. Turn off on large scores to batch edits until applied.</source>
+        <translation>每次修改后立即更新当前乐谱。处理大型总谱时可关闭此选项，先暂存更改再批量应用。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoFooter.qml" line="189"/>
+        <source>Apply (%1)</source>
+        <translation>应用（%1）</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoFooter.qml" line="191"/>
+        <source>Apply buffered style edits to the score now</source>
+        <translation>立即将暂存的样式更改应用到乐谱</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="683"/>
+        <source>Maximum slant for two-note beams (custom rules)</source>
+        <translation>双音符杠最大倾斜度（自定义规则）</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="684"/>
+        <source>Overall upper limit on the slant of a two-note beam when custom slant rules are active.</source>
+        <translation>启用自定义倾斜规则时，双音符杠倾斜度的总体上限。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ScorePage.qml" line="405"/>
+        <source>Scope over which compatible markings, such as dynamics, align vertically during automatic placement.</source>
+        <translation>自动定位时，力度等同类记号进行垂直对齐的作用范围。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="645"/>
+        <source>Minimum automatic placement clearance around slurs.</source>
+        <translation>自动定位时圆滑线周围的最小间隙。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="938"/>
+        <source>Horizontal gap between a barline and a leading grace note at the start of a measure.</source>
+        <translation>小节开头处小节线与前导装饰音之间的水平间隙。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="456"/>
+        <source>Minimum automatic placement clearance around ties.</source>
+        <translation>自动定位时延音线周围的最小间隙。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewCard.qml" line="306"/>
+        <source>Drag handle</source>
+        <translation>拖拽手柄</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewCard.qml" line="383"/>
+        <source>Compare</source>
+        <translation>对比</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TrillPage.qml" line="43"/>
+        <source>Side of the staff on which trill lines are placed, unless one is flipped by hand.</source>
+        <translation>未手动翻转时，颤音线在谱表上的默认放置侧。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="368"/>
+        <source>Live score sync is paused — preview shows buffered edits until applied or OK.</source>
+        <translation>乐谱实时同步已暂停 — 预览区显示暂存更改，点击应用或确定后生效。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FiguredBassPage.qml" line="44"/>
+        <source>Font family used for figured bass digits and accidentals.</source>
+        <translation>用于数字低音数字与变音记号的字体。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoResultsView.qml" line="149"/>
+        <source>Open page ›</source>
+        <translation>打开页面 ›</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/view/engravingoptions/engravingoptionsmodel.cpp" line="183"/>
+        <location filename="../../src/notation/view/engravingoptions/engravingoptionsmodel.cpp" line="204"/>
+        <source>Pending changes applied to score</source>
+        <translation>已将暂存更改应用到乐谱</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/view/engravingoptions/engravingoptionsmodel.cpp" line="795"/>
+        <source>Applied to all parts</source>
+        <translation>已应用到所有分谱</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/view/engravingoptions/engravingoptionsmodel.cpp" line="823"/>
+        <location filename="../../src/notation/view/engravingoptions/engravingoptionsmodel.cpp" line="837"/>
+        <source>Style loaded</source>
+        <translation>样式已加载</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/view/engravingoptions/engravingoptionsmodel.cpp" line="917"/>
+        <source>Style saved</source>
+        <translation>样式已保存</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/view/engravingoptions/engravingoptionsmodel.cpp" line="965"/>
+        <source>Save as default style</source>
+        <translation>保存为默认样式</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/view/engravingoptions/engravingoptionsmodel.cpp" line="987"/>
+        <source>Saved as default style</source>
+        <translation>已保存为默认样式</translation>
+    </message>
 </context>
 <context>
     <name>notation/layoutconsistency</name>
@@ -54778,6 +55134,288 @@ The score will be saved as:
         <source>Showing the first %1 of %2 places.</source>
         <extracomment>%1 is the number of displayed places, %2 is the total number of differences</extracomment>
         <translation>仅显示前 %1 处（共 %2 处）。</translation>
+    </message>
+</context>
+<context>
+    <name>notation/pagesettings</name>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/AtelierPageSettingsDialog.qml" line="42"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/AtelierPageSettingsDialog.qml" line="217"/>
+        <source>Page settings</source>
+        <translation>页面设置</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/AtelierPageSettingsDialog.qml" line="131"/>
+        <source>Applied to %n part(s)</source>
+        <translation>
+            <numerusform>已应用到 %n 个分谱</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/AtelierPageSettingsDialog.qml" line="150"/>
+        <source>Page preview</source>
+        <translation>页面预览</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/AtelierPageSettingsDialog.qml" line="159"/>
+        <source>Page settings controls</source>
+        <translation>页面设置控件</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/AtelierPageSettingsDialog.qml" line="168"/>
+        <source>Dialog buttons</source>
+        <translation>对话框按钮</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/AtelierPageSettingsDialog.qml" line="360"/>
+        <source>Paper and orientation</source>
+        <translation>纸张与方向</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/AtelierPageSettingsDialog.qml" line="400"/>
+        <source>Paper size</source>
+        <translation>纸张大小</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/AtelierPageSettingsDialog.qml" line="441"/>
+        <source>Orientation</source>
+        <translation>方向</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/AtelierPageSettingsDialog.qml" line="458"/>
+        <source>Portrait</source>
+        <translation>纵向</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/AtelierPageSettingsDialog.qml" line="459"/>
+        <source>Landscape</source>
+        <translation>横向</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/AtelierPageSettingsDialog.qml" line="486"/>
+        <source>Width</source>
+        <translation>宽度</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/AtelierPageSettingsDialog.qml" line="517"/>
+        <source>Height</source>
+        <translation>高度</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/AtelierPageSettingsDialog.qml" line="546"/>
+        <source>Staff scaling</source>
+        <translation>谱表缩放</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/AtelierPageSettingsDialog.qml" line="555"/>
+        <source>Staff space (sp)</source>
+        <translation>谱间（sp）</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/AtelierPageSettingsDialog.qml" line="612"/>
+        <source>Distance between two staff lines. Five-line staff height is %1 %2.</source>
+        <translation>相邻两条谱线之间的距离。五线谱总高为 %1 %2。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/AtelierPageSettingsDialog.qml" line="623"/>
+        <source>Margins</source>
+        <translation>页边距</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/AtelierPageSettingsDialog.qml" line="628"/>
+        <source>Linked</source>
+        <translation>已联动</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/AtelierPageSettingsDialog.qml" line="629"/>
+        <source>Link all</source>
+        <translation>全部联动</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/AtelierPageSettingsDialog.qml" line="644"/>
+        <source>Two-sided (mirrored spread)</source>
+        <translation>双面排版（镜像跨页）</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/AtelierPageSettingsDialog.qml" line="670"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PageSettings/PageBlueprintCanvas.qml" line="118"/>
+        <source>Odd top</source>
+        <translation>奇数页上边距</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/AtelierPageSettingsDialog.qml" line="671"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PageSettings/PageBlueprintCanvas.qml" line="119"/>
+        <source>Top</source>
+        <translation>上边距</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/AtelierPageSettingsDialog.qml" line="684"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PageSettings/PageBlueprintCanvas.qml" line="122"/>
+        <source>Odd bottom</source>
+        <translation>奇数页下边距</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/AtelierPageSettingsDialog.qml" line="685"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PageSettings/PageBlueprintCanvas.qml" line="123"/>
+        <source>Bottom</source>
+        <translation>下边距</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/AtelierPageSettingsDialog.qml" line="698"/>
+        <source>Inner (binding)</source>
+        <translation>内边距（装订边）</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/AtelierPageSettingsDialog.qml" line="699"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PageSettings/PageBlueprintCanvas.qml" line="132"/>
+        <source>Left</source>
+        <translation>左边距</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/AtelierPageSettingsDialog.qml" line="712"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PageSettings/PageBlueprintCanvas.qml" line="136"/>
+        <source>Outer</source>
+        <translation>外边距</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/AtelierPageSettingsDialog.qml" line="713"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PageSettings/PageBlueprintCanvas.qml" line="137"/>
+        <source>Right</source>
+        <translation>右边距</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/AtelierPageSettingsDialog.qml" line="733"/>
+        <source>Match even top &amp; bottom to odd</source>
+        <translation>偶数页上下边距与奇数页一致</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/AtelierPageSettingsDialog.qml" line="755"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PageSettings/PageBlueprintCanvas.qml" line="125"/>
+        <source>Even top</source>
+        <translation>偶数页上边距</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/AtelierPageSettingsDialog.qml" line="767"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PageSettings/PageBlueprintCanvas.qml" line="127"/>
+        <source>Even bottom</source>
+        <translation>偶数页下边距</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/AtelierPageSettingsDialog.qml" line="781"/>
+        <source>Pagination and preview</source>
+        <translation>页码与预览</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/AtelierPageSettingsDialog.qml" line="793"/>
+        <source>First page number</source>
+        <translation>首页页码</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/AtelierPageSettingsDialog.qml" line="825"/>
+        <source>Live score preview</source>
+        <translation>实时乐谱预览</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/AtelierPageSettingsDialog.qml" line="879"/>
+        <source>Reset to defaults</source>
+        <translation>重置为默认值</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/AtelierPageSettingsDialog.qml" line="895"/>
+        <source>Apply to all parts (%1)</source>
+        <translation>应用到所有分谱（%1）</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PageSettings/PageBlueprintCanvas.qml" line="131"/>
+        <source>Inner</source>
+        <translation>内侧</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PageSettings/PageBlueprintCanvas.qml" line="196"/>
+        <source>Blueprint</source>
+        <translation>蓝图</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PageSettings/PageBlueprintCanvas.qml" line="197"/>
+        <source>Live score</source>
+        <translation>实时乐谱</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PageSettings/PageBlueprintCanvas.qml" line="288"/>
+        <source>Even page</source>
+        <translation>偶数页</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PageSettings/PageBlueprintCanvas.qml" line="309"/>
+        <source>Odd page</source>
+        <translation>奇数页</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PageSettings/PageBlueprintCanvas.qml" line="310"/>
+        <source>Page</source>
+        <translation>页面</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PageSettings/PageBlueprintCanvas.qml" line="362"/>
+        <source>Printable area: %1 × %2 %3 (%4%)</source>
+        <translation>可打印区域：%1 × %2 %3（%4%）</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PageSettings/PageBlueprintCanvas.qml" line="377"/>
+        <source>Hold Shift for fine adjustment</source>
+        <translation>按住 Shift 可微调</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PageSettings/PageBlueprintCanvas.qml" line="379"/>
+        <source>Drag margin lines · %n page(s)</source>
+        <translation>
+            <numerusform>拖拽边距线 · 共 %n 页</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PageSettings/PageBlueprintCanvas.qml" line="380"/>
+        <source>Drag margin lines to adjust</source>
+        <translation>拖拽边距线以调整</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PageSettings/PageBlueprintCanvas.qml" line="468"/>
+        <source>Page 2 preview appears once the score has 2 or more pages</source>
+        <translation>乐谱达到 2 页及以上时显示第 2 页预览</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PageSettings/StaffScaleGauge.qml" line="65"/>
+        <source>Staff scale (1:1)</source>
+        <translation>谱表标尺（1:1）</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PageSettings/StaffScaleGauge.qml" line="75"/>
+        <source>Staff height %1 %2 · sp %3 %2</source>
+        <translation>谱表高 %1 %2 · 谱间 %3 %2</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PageSettings/StaffScaleGauge.qml" line="248"/>
+        <source>Rastral</source>
+        <translation>Rastral 尺寸</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PageSettings/StaffScaleGauge.qml" line="265"/>
+        <source>Rastral %1 · %2 mm staff</source>
+        <translation>Rastral %1 · %2 mm 谱表</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/view/pagesettingsmodel.cpp" line="85"/>
+        <source>Custom</source>
+        <translation>自定义</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/view/pagesettingsmodel.cpp" line="89"/>
+        <source>Concert (9 × 12 in)</source>
+        <translation>音乐会开本（9 × 12 英寸）</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/view/pagesettingsmodel.cpp" line="408"/>
+        <source>Concert</source>
+        <translation>音乐会</translation>
     </message>
 </context>
 </TS>

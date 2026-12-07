@@ -19,8 +19,14 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
+#include <QQuickWindow>
+
 #include "abstractnotationpaintview.h"
 
+#include <algorithm>
+#include <cmath>
+
+#include <QCoreApplication>
 #include <QLinearGradient>
 #include <QPainter>
 #include <QMimeData>
@@ -37,6 +43,30 @@ using namespace muse::draw;
 using namespace muse::actions;
 
 static constexpr qreal SCROLL_LIMIT_OFF_OVERSCROLL_FACTOR = 0.75;
+static constexpr qreal MAX_CONTEXT_MENU_PRESS_DRIFT_PX = 12.0;
+
+static bool isContextMenuTriggerPress(const QMouseEvent* event)
+{
+    if (!event) {
+        return false;
+    }
+
+    if (event->button() == Qt::RightButton) {
+        return true;
+    }
+
+#ifdef Q_OS_MACOS
+    const Qt::KeyboardModifier macCtrlModifier
+        = QCoreApplication::testAttribute(Qt::AA_MacDontSwapCtrlAndMeta)
+          ? Qt::ControlModifier
+          : Qt::MetaModifier;
+    if (event->button() == Qt::LeftButton && (event->modifiers() & macCtrlModifier)) {
+        return true;
+    }
+#endif
+
+    return false;
+}
 
 static void compensateFloatPart(RectF& rect)
 {
@@ -64,6 +94,15 @@ AbstractNotationPaintView::AbstractNotationPaintView(QQuickItem* parent)
     m_enableAutoScrollTimer.setSingleShot(true);
     connect(&m_enableAutoScrollTimer, &QTimer::timeout, this, [this]() {
         m_autoScrollEnabled = true;
+    });
+
+    m_zoomSettleTimer.setSingleShot(true);
+    m_zoomSettleTimer.setInterval(90);
+    connect(&m_zoomSettleTimer, &QTimer::timeout, this, [this]() {
+        m_isInteractiveZoom = false;
+        if (m_tileCacheEnabled) {
+            QQuickItem::update();
+        }
     });
 }
 
@@ -96,6 +135,7 @@ void AbstractNotationPaintView::load()
     //! NOTE For diagnostic tools
     if (!dispatcher()->isReg(this)) {
         dispatcher()->reg(this, "diagnostic-notationview-redraw", [this]() {
+            invalidateScoreCache();
             scheduleRedraw();
         });
     }
@@ -132,6 +172,7 @@ void AbstractNotationPaintView::initBackground()
 void AbstractNotationPaintView::initNavigatorOrientation()
 {
     configuration()->canvasOrientation().ch.onReceive(this, [this](muse::Orientation) {
+        invalidateScoreCache();
         moveCanvasToPosition(PointF(0, 0));
     });
 }
@@ -232,6 +273,12 @@ void AbstractNotationPaintView::onCurrentNotationChanged()
 
 void AbstractNotationPaintView::onLoadNotation(INotationPtr)
 {
+    invalidateScoreCache();
+    m_prevSelectionRects.clear();
+    m_prevSelectionWasFull = false;
+    m_isInteractiveZoom = false;
+    m_zoomSettleTimer.stop();
+
     //! NOTE The layout of the view first: the zoom and the place are found on it
     if (publishMode()) {
         m_notation->painting()->setViewMode(ViewMode::PAGE);
@@ -244,6 +291,7 @@ void AbstractNotationPaintView::onLoadNotation(INotationPtr)
     }
 
     m_notation->notationChanged().onNotify(this, [this]() {
+        invalidateScoreCache();
         updateShadowNoteVisibility();
         scheduleRedraw();
     });
@@ -266,6 +314,7 @@ void AbstractNotationPaintView::onLoadNotation(INotationPtr)
     });
 
     interaction->selectionChanged().onNotify(this, [this]() {
+        invalidateSelectionTiles();
         scheduleRedraw();
     });
 
@@ -277,18 +326,22 @@ void AbstractNotationPaintView::onLoadNotation(INotationPtr)
         setFlag(ItemAcceptsInputMethod, true);
         setFocus(false); // Remove focus once so that the IME reloads the state
         forceFocusIn();
+        scheduleRedraw();
     });
 
     interaction->textEditingEnded().onReceive(this, [this](const engraving::TextBase*) {
         setFlag(ItemAcceptsInputMethod, false);
         setFocus(false); // Remove focus once so that the IME reloads the state
         forceFocusIn();
+        invalidateScoreCache();
+        scheduleRedraw();
     });
 
     interaction->dropChanged().onNotify(this, [this]() {
         if (!hasActiveFocus()) {
             forceFocusIn(); // grab keyboard focus after element added from palette
         }
+        scheduleRedraw();
     });
 
     updateLoopMarkers();
@@ -297,6 +350,7 @@ void AbstractNotationPaintView::onLoadNotation(INotationPtr)
     });
 
     m_notation->viewModeChanged().onNotify(this, [this]() {
+        invalidateScoreCache();
         updateLoopMarkers();
         ensureViewportInsideScrollableArea();
     });
@@ -334,6 +388,12 @@ void AbstractNotationPaintView::onLoadNotation(INotationPtr)
 
 void AbstractNotationPaintView::onUnloadNotation(INotationPtr)
 {
+    invalidateScoreCache();
+    m_prevSelectionRects.clear();
+    m_prevSelectionWasFull = false;
+    m_isInteractiveZoom = false;
+    m_zoomSettleTimer.stop();
+
     m_notation->notationChanged().resetOnNotify(this);
     INotationInteractionPtr interaction = m_notation->interaction();
     interaction->noteInput()->stateChanged().resetOnNotify(this);
@@ -362,6 +422,13 @@ void AbstractNotationPaintView::setMatrix(const Transform& matrix)
     Transform oldMatrix = m_matrix;
     m_matrix = matrix;
 
+    const bool scaleChanged = !muse::RealIsEqual(oldMatrix.m11(), m_matrix.m11())
+                              || !muse::RealIsEqual(oldMatrix.m22(), m_matrix.m22());
+    if (scaleChanged && m_tileCacheEnabled && oldMatrix.m11() > 0.0 && m_matrix.m11() > 0.0) {
+        m_isInteractiveZoom = true;
+        m_zoomSettleTimer.start();
+    }
+
     // If `ensureViewportInsideScrollableArea` returns true, it has already
     // notified about matrix changed, so no need to do it again.
     if (ensureViewportInsideScrollableArea()) {
@@ -375,21 +442,36 @@ void AbstractNotationPaintView::onMatrixChanged(const Transform& oldMatrix, cons
 {
     UNUSED(overrideZoomType);
 
-    Transform oldMatrixInverted = oldMatrix.inverted();
-
     if (m_shadowNoteRect.isValid()) {
+        Transform oldMatrixInverted = oldMatrix.inverted();
         RectF logicRect = oldMatrixInverted.map(m_shadowNoteRect);
         m_shadowNoteRect = newMatrix.map(logicRect);
     }
 
+    const bool scaleChanged = !muse::RealIsEqual(oldMatrix.m11(), newMatrix.m11())
+                              || !muse::RealIsEqual(oldMatrix.m22(), newMatrix.m22());
+    if (scaleChanged && m_tileCacheEnabled && oldMatrix.m11() > 0.0 && newMatrix.m11() > 0.0) {
+        m_isInteractiveZoom = true;
+        m_zoomSettleTimer.start();
+    }
+
     scheduleRedraw();
 
-    emit horizontalScrollChanged();
-    emit verticalScrollChanged();
+    const bool hChanged = scaleChanged || !muse::RealIsEqual(oldMatrix.dx(), newMatrix.dx());
+    const bool vChanged = scaleChanged || !muse::RealIsEqual(oldMatrix.dy(), newMatrix.dy());
+
+    if (hChanged) {
+        emit horizontalScrollChanged();
+    }
+    if (vChanged) {
+        emit verticalScrollChanged();
+    }
     emit matrixChanged();
     emit viewportChanged();
 
-    onPlaybackCursorRectChanged();
+    if (m_playbackCursor && m_playbackCursor->visible()) {
+        onPlaybackCursorRectChanged();
+    }
 }
 
 bool AbstractNotationPaintView::shouldUpdateZoomAfterSizeChange() const
@@ -405,11 +487,59 @@ void AbstractNotationPaintView::onViewSizeChanged()
         return;
     }
 
+    if (m_deferInsetZoomUpdate) {
+        m_deferredSafeRect = safeViewRect();
+    }
+
     if (viewport().isValid()) {
         if (!isMatrixInited()) {
             initZoomAndPosition();
         } else if (shouldUpdateZoomAfterSizeChange()) {
             m_inputController->updateZoomAfterSizeChange();
+        }
+    }
+
+    ensureViewportInsideScrollableArea();
+
+    scheduleRedraw();
+
+    emit horizontalScrollChanged();
+    emit verticalScrollChanged();
+    emit viewportChanged();
+
+    onPlaybackCursorRectChanged();
+}
+
+void AbstractNotationPaintView::onViewportInsetsChanged(const RectF& previousSafeRect)
+{
+    TRACEFUNC;
+
+    if (!notation() || !m_inputController) {
+        return;
+    }
+
+    const RectF currentSafeRect = safeViewRect();
+
+    if (viewport().isValid()) {
+        if (!isMatrixInited()) {
+            initZoomAndPosition();
+        } else if (m_deferInsetZoomUpdate) {
+            m_pendingInsetZoomUpdate = true;
+        } else {
+            const double curScaling = currentScaling();
+            if (previousSafeRect.isValid() && currentSafeRect.isValid() && !muse::RealIsNull(curScaling)) {
+                const PointF deltaCenter = (currentSafeRect.center() - previousSafeRect.center()) / curScaling;
+                if (!muse::RealIsNull(deltaCenter.x()) || !muse::RealIsNull(deltaCenter.y())) {
+                    Transform oldMatrix = m_matrix;
+                    if (doMoveCanvas(deltaCenter.x(), deltaCenter.y())) {
+                        onMatrixChanged(oldMatrix, m_matrix, false);
+                    }
+                }
+            }
+
+            if (shouldUpdateZoomAfterSizeChange() && zoomType() != ZoomType::Percentage) {
+                m_inputController->updateZoomAfterSizeChange();
+            }
         }
     }
 
@@ -579,7 +709,8 @@ void AbstractNotationPaintView::showContextMenu(const ElementType& elementType, 
 
     QPointF _pos = pos;
     if (_pos.isNull()) {
-        _pos = QPointF(width() / 2, height() / 2);
+        const RectF safe = safeViewRect();
+        _pos = safe.isValid() ? safe.center().toQPointF() : QPointF(width() / 2, height() / 2);
     }
 
     emit showContextMenuRequested(static_cast<int>(elementType), _pos);
@@ -657,17 +788,18 @@ void AbstractNotationPaintView::paint(QPainter* qp)
     muse::draw::Painter mup(qp, objectName().toStdString());
     muse::draw::Painter* painter = &mup;
 
+    const Transform baseTransform = painter->worldTransform();
+
     paintBackground(rect, painter, qp);
 
     if (!isInited()) {
         return;
     }
 
-    qreal guiScaling = configuration()->guiScaling();
-    Transform guiScalingCompensation;
-    guiScalingCompensation.scale(guiScaling, guiScaling);
-
-    painter->setWorldTransform(m_matrix * guiScalingCompensation);
+    // Preserve the paint node's own DPR transform instead of replacing it with
+    // mainWindow()->screen()->devicePixelRatio(), which can differ across screens or
+    // offscreen QPA configs where QScreen DPR multiplies platform DPR and HighDPI scale.
+    painter->setWorldTransform(m_matrix * baseTransform);
 
     bool isPrinting = publishMode() || m_inputController->readonly();
     notation()->painting()->paintView(painter, toLogical(rect), isPrinting);
@@ -695,9 +827,231 @@ void AbstractNotationPaintView::paint(QPainter* qp)
         nvCtx.xOffset = m_matrix.dx();
         nvCtx.yOffset = m_matrix.dy();
         nvCtx.scaling = currentScaling();
+        nvCtx.leftInset = safeViewRect().left();
+        nvCtx.viewportLogicalRect = viewport();
         nvCtx.fromLogical = [this](const PointF& pos) -> PointF { return fromLogical(pos); };
         m_continuousPanel->paint(*painter, nvCtx);
     }
+}
+
+void AbstractNotationPaintView::setTileCacheEnabled(bool enabled)
+{
+    if (enabled && qEnvironmentVariableIntValue("MUSESCORE_DISABLE_TILE_CACHE") != 0) {
+        enabled = false;
+    }
+
+    if (m_tileCacheEnabled == enabled) {
+        return;
+    }
+
+    m_tileCacheEnabled = enabled;
+    invalidateScoreCache();
+    update();
+}
+
+void AbstractNotationPaintView::invalidateScoreCache()
+{
+    m_tileCache.bumpStyleEpoch();
+    m_cachedContentRectValid = false;
+    m_isInteractiveZoom = false;
+    m_zoomSettleTimer.stop();
+    if (m_continuousPanel) {
+        m_continuousPanel->invalidate();
+    }
+}
+
+void AbstractNotationPaintView::invalidateSelectionTiles()
+{
+    if (!m_tileCacheEnabled) {
+        return;
+    }
+
+    if (m_prevSelectionWasFull) {
+        m_tileCache.invalidateAll();
+        m_prevSelectionWasFull = false;
+        m_prevSelectionRects.clear();
+    } else {
+        for (const RectF& prevRect : m_prevSelectionRects) {
+            m_tileCache.invalidateRect(prevRect);
+        }
+        m_prevSelectionRects.clear();
+    }
+
+    const INotationSelectionPtr sel = notationSelection();
+    if (!sel || sel->isNone()) {
+        return;
+    }
+
+    // Range selections (including Cmd+A Select All) highlight full measures/systems as well as
+    // attached stems, slurs, text, titles, and frames that can extend far outside staff strips.
+    // Always use full cache invalidation and remember to clear all tiles upon deselection.
+    if (sel->isRange()) {
+        m_prevSelectionWasFull = true;
+        m_tileCache.invalidateAll();
+        return;
+    }
+
+    const std::vector<EngravingItem*>& elements = sel->elements();
+    if (elements.size() > 16) {
+        m_prevSelectionWasFull = true;
+        m_tileCache.invalidateAll();
+        return;
+    }
+
+    const double spatium = (notationElements() && notationElements()->msScore())
+                           ? notationElements()->msScore()->style().spatium() : 20.0;
+    const double pad = spatium * 4.0;
+
+    for (const EngravingItem* el : elements) {
+        if (!el) {
+            continue;
+        }
+        RectF r = el->canvasBoundingRect();
+        if (el->isNote()) {
+            if (const EngravingItem* parent = el->parentItem()) {
+                const RectF pr = parent->canvasBoundingRect();
+                if (pr.isValid() && !pr.isEmpty()) {
+                    r = (r.isValid() && !r.isEmpty()) ? r.united(pr) : pr;
+                }
+            }
+        }
+        if (!r.isValid() || r.isEmpty()) {
+            m_prevSelectionRects.clear();
+            m_prevSelectionWasFull = true;
+            m_tileCache.invalidateAll();
+            return;
+        }
+        const RectF padded = r.adjusted(-pad, -pad, pad, pad);
+        m_prevSelectionRects.push_back(padded);
+        m_tileCache.invalidateRect(padded);
+    }
+}
+
+QSGNode* AbstractNotationPaintView::updatePaintNode(QSGNode* oldNode, UpdatePaintNodeData* data)
+{
+    if (!m_tileCacheEnabled) {
+        return QuickPaintedView::updatePaintNode(oldNode, data);
+    }
+
+    QQuickWindow* win = window();
+    if (!win) {
+        return oldNode;
+    }
+
+    ScoreTileCache::SyncParams params;
+    params.isInited = isInited();
+    params.viewWidth = width();
+    params.viewHeight = height();
+    params.dpr = win->effectiveDevicePixelRatio();
+    params.scaling = currentScaling();
+    params.tx = m_matrix.dx();
+    params.ty = m_matrix.dy();
+    params.mipmapEnabled = mipmap();
+    params.interactiveZoom = m_isInteractiveZoom;
+
+    // Background mode & colors (exact parity with paintBackground)
+    const QPixmap& wallpaper = configuration()->backgroundWallpaper();
+    if (configuration()->backgroundUseColor() || wallpaper.isNull()) {
+        const QColor color = configuration()->backgroundColor();
+        const QMap<ThemeStyleKey, QVariant>& themeValues = uiConfiguration()->currentTheme().values;
+        const QColor themeColor(themeValues.value(CANVAS_BACKGROUND_COLOR).toString());
+        const QColor themeGradientColor(themeValues.value(CANVAS_BACKGROUND_GRADIENT_COLOR).toString());
+
+        if (themeGradientColor.isValid() && color == themeColor) {
+            params.bgMode = ScoreTileCache::BackgroundMode::Gradient;
+            params.bgColorTop = color;
+            params.bgColorBottom = themeGradientColor;
+        } else {
+            params.bgMode = ScoreTileCache::BackgroundMode::Solid;
+            params.bgColorTop = color;
+        }
+    } else {
+        params.bgMode = ScoreTileCache::BackgroundMode::Wallpaper;
+        params.bgWallpaper = wallpaper;
+    }
+
+    if (params.isInited) {
+        if (const INotationElementsPtr elements = notationElements()) {
+            const auto& pages = elements->pages();
+            params.pageRects.reserve(pages.size());
+            for (const Page* page : pages) {
+                if (page) {
+                    params.pageRects.push_back(page->ldata()->bbox().translated(page->pos()));
+                }
+            }
+        }
+
+        const bool isPrinting = publishMode() || m_inputController->readonly();
+        params.paintScoreTile = [this, isPrinting](muse::draw::Painter* painter, const RectF& tileLogicalRect) {
+            notation()->painting()->paintScoreOnly(painter, tileLogicalRect, isPrinting);
+        };
+
+        const ui::UiContext uiCtx = uiContextResolver()->currentUiContext();
+        const bool isOnNotationPage = uiCtx == ui::UiCtxProjectOpened || uiCtx == ui::UiCtxProjectFocused;
+        const INotationNoteInputPtr noteInput = notationNoteInput();
+        const bool hasNoteInputOverlay = noteInput && noteInput->isNoteInputMode() && isOnNotationPage;
+        const bool hasLoopOverlay = (m_loopInMarker && m_loopInMarker->visible())
+                                    || (m_loopOutMarker && m_loopOutMarker->visible());
+        const bool hasOverScore = hasPaintOverScore();
+        const INotationInteractionPtr interaction = notationInteraction();
+        const bool hasInteractionOverlay = !isPrinting && interaction && interaction->hasActiveVisualOverlay();
+
+        params.hasActiveOverlay = hasInteractionOverlay || hasOverScore || hasNoteInputOverlay || hasLoopOverlay;
+        params.isTextEditing = !isPrinting && interaction && interaction->isTextEditingStarted();
+
+        if (params.hasActiveOverlay) {
+            if (hasInteractionOverlay && !hasOverScore && !hasNoteInputOverlay && !hasLoopOverlay) {
+                params.overlayLogicalRect = interaction->activeOverlayLogicalRect();
+            }
+
+            params.paintOverlay = [this, isPrinting, isOnNotationPage](muse::draw::Painter* painter, const RectF&) {
+                if (!isPrinting) {
+                    notation()->painting()->paintInteraction(painter);
+                }
+
+                paintOverScore(painter);
+
+                const INotationNoteInputPtr ni = notationNoteInput();
+                if (ni && ni->isNoteInputMode() && isOnNotationPage) {
+                    if (ni->usingNoteInputMethod(NoteInputMethod::BY_DURATION)
+                        && !configuration()->useNoteInputCursorInInputByDuration()) {
+                        m_ruler->paint(painter, ni->state());
+                    } else {
+                        m_noteInputCursor->paint(painter);
+                    }
+                }
+
+                m_loopInMarker->paint(painter);
+                m_loopOutMarker->paint(painter);
+            };
+        }
+
+        if (notation()->viewMode() == engraving::LayoutMode::LINE) {
+            ContinuousPanel::NotationViewContext nvCtx;
+            nvCtx.xOffset = m_matrix.dx();
+            nvCtx.yOffset = m_matrix.dy();
+            nvCtx.scaling = currentScaling();
+            nvCtx.leftInset = safeViewRect().left();
+            nvCtx.dpr = params.dpr;
+            nvCtx.interactiveZoom = m_isInteractiveZoom;
+            nvCtx.viewportLogicalRect = viewport();
+            nvCtx.fromLogical = [this](const PointF& pos) -> PointF { return fromLogical(pos); };
+            params.continuousPanel = m_continuousPanel->prepareSurface(nvCtx);
+        }
+    }
+
+    QSGNode* result = m_tileCache.sync(oldNode, win, params);
+    if (m_tileCache.hadVisualChange()) {
+        notifyPaintRevision();
+    }
+    if (m_tileCache.needsMoreFrames()) {
+        QMetaObject::invokeMethod(this, [this]() {
+            if (m_tileCacheEnabled) {
+                QQuickItem::update();
+            }
+        }, Qt::QueuedConnection);
+    }
+    return result;
 }
 
 void AbstractNotationPaintView::onNotationSetup()
@@ -719,25 +1073,35 @@ void AbstractNotationPaintView::onNotationSetup()
     });
 
     configuration()->foregroundChanged().onNotify(this, [this]() {
+        invalidateScoreCache();
         scheduleRedraw();
     });
 
     configuration()->isLedgerGuidesVisibleChanged().onNotify(this, [this]() {
+        invalidateScoreCache();
         scheduleRedraw();
     });
 
     //! NOTE The ledger guides are shown in the Engrave mode only, which is another page with this same view
     interactive()->currentUri().ch.onReceive(this, [this](const muse::Uri&) {
         if (configuration()->isLedgerGuidesVisible()) {
+            invalidateScoreCache();
             scheduleRedraw();
         }
     });
 
     uiConfiguration()->currentThemeChanged().onNotify(this, [this]() {
+        invalidateScoreCache();
         scheduleRedraw();
     });
 
     engravingConfiguration()->debuggingOptionsChanged().onNotify(this, [this]() {
+        invalidateScoreCache();
+        scheduleRedraw();
+    });
+
+    engravingConfiguration()->scoreInversionChanged().onNotify(this, [this]() {
+        invalidateScoreCache();
         scheduleRedraw();
     });
 }
@@ -777,8 +1141,9 @@ PointF AbstractNotationPaintView::canvasCenter() const
     qreal canvasWidth = canvasRect.width();
     qreal canvasHeight = canvasRect.height();
 
-    qreal x = (width() - canvasWidth) / 2;
-    qreal y = (height() - canvasHeight) / 2;
+    const RectF safe = safeViewRect();
+    qreal x = safe.left() + (safe.width() - canvasWidth) / 2.0;
+    qreal y = safe.top() + (safe.height() - canvasHeight) / 2.0;
 
     return toLogical(PointF(x, y));
 }
@@ -821,12 +1186,12 @@ QVariant AbstractNotationPaintView::matrix() const
 
 PointF AbstractNotationPaintView::viewportTopLeft() const
 {
-    return toLogical(PointF(0.0, 0.0));
+    return toLogical(safeViewRect().topLeft());
 }
 
 RectF AbstractNotationPaintView::viewport() const
 {
-    return toLogical(RectF(0.0, 0.0, width(), height()));
+    return toLogical(safeViewRect());
 }
 
 QRectF AbstractNotationPaintView::viewport_property() const
@@ -841,9 +1206,18 @@ RectF AbstractNotationPaintView::notationContentRect() const
         return RectF();
     }
 
+    if (m_cachedContentRectValid) {
+        return m_cachedContentRect;
+    }
+
     RectF result;
     for (const Page* page: notationElements()->pages()) {
         result.unite(page->ldata()->bbox().translated(page->pos()));
+    }
+
+    if (!result.isEmpty()) {
+        m_cachedContentRect = result;
+        m_cachedContentRectValid = true;
     }
 
     return result;
@@ -984,10 +1358,6 @@ bool AbstractNotationPaintView::adjustCanvasPosition(const RectF& logicRect, boo
 
     double _spatium = notationStyle()->styleValue(StyleId::spatium).toDouble();
     qreal border = _spatium * BORDER_SPACING_RATIO;
-    qreal _scale = currentScaling();
-    if (qFuzzyIsNull(_scale)) {
-        _scale = 1;
-    }
 
     PointF pos = viewRect.topLeft();
     PointF oldPos = pos;
@@ -997,7 +1367,7 @@ bool AbstractNotationPaintView::adjustCanvasPosition(const RectF& logicRect, boo
     if (showRect.left() < viewRect.left()) {
         pos.setX(showRect.left() - border);
     } else if (showRect.left() > viewRect.right()) {
-        pos.setX(showRect.right() - width() / _scale + border);
+        pos.setX(showRect.right() - viewRect.width() + border);
     } else if (viewRect.width() >= showRect.width() && showRect.right() > viewRect.right()) {
         pos.setX(showRect.left() - border);
     }
@@ -1006,7 +1376,7 @@ bool AbstractNotationPaintView::adjustCanvasPosition(const RectF& logicRect, boo
         if (showRect.top() < viewRect.top() && showRect.bottom() < viewRect.bottom()) {
             pos.setY(showRect.top() - border);
         } else if (showRect.top() > viewRect.bottom()) {
-            pos.setY(showRect.bottom() - height() / _scale + border);
+            pos.setY(showRect.bottom() - viewRect.height() + border);
         } else if (viewRect.height() >= showRect.height() && showRect.bottom() > viewRect.bottom()) {
             pos.setY(showRect.top() - border);
         }
@@ -1107,8 +1477,24 @@ bool AbstractNotationPaintView::doMoveCanvas(qreal dx, qreal dy)
 
 void AbstractNotationPaintView::scheduleRedraw(const muse::RectF& rect)
 {
-    QRect qrect = correctDrawRect(rect).toQRect();
-    update(qrect);
+    if (m_tileCacheEnabled) {
+        QQuickItem::update();
+    } else {
+        QRect qrect = correctDrawRect(rect).toQRect();
+        update(qrect);
+    }
+    bumpContentRevision();
+}
+
+void AbstractNotationPaintView::bumpContentRevision()
+{
+    ++m_contentRevision;
+    emit contentRevisionChanged();
+}
+
+int AbstractNotationPaintView::contentRevision() const
+{
+    return m_contentRevision;
 }
 
 RectF AbstractNotationPaintView::correctDrawRect(const RectF& rect) const
@@ -1256,6 +1642,13 @@ void AbstractNotationPaintView::mousePressEvent(QMouseEvent* event)
     TRACEFUNC;
     forceFocusIn();
 
+    if (isInited() && isContextMenuTriggerPress(event)) {
+        m_allowNextMouseContextMenu = true;
+        m_lastContextMenuPressPos = event->position();
+    } else {
+        m_allowNextMouseContextMenu = false;
+    }
+
     if (isInited()) {
         m_inputController->mousePressEvent(event);
     }
@@ -1291,6 +1684,12 @@ void AbstractNotationPaintView::hoverMoveEvent(QHoverEvent* event)
     if (isInited()) {
         m_inputController->hoverMoveEvent(event);
     }
+}
+
+void AbstractNotationPaintView::focusOutEvent(QFocusEvent* event)
+{
+    m_allowNextMouseContextMenu = false;
+    QQuickPaintedItem::focusOutEvent(event);
 }
 
 bool AbstractNotationPaintView::shortcutOverride(QKeyEvent* event)
@@ -1337,16 +1736,38 @@ bool AbstractNotationPaintView::event(QEvent* event)
 
     if (isContextMenuEvent) {
         QContextMenuEvent* contextMenuEvent = dynamic_cast<QContextMenuEvent*>(event);
-        if (contextMenuEvent && contextMenuEvent->reason() == QContextMenuEvent::Mouse
-            && m_inputController->ignoreNextMouseContextMenuEvent()) {
+        if (contextMenuEvent && contextMenuEvent->reason() == QContextMenuEvent::Mouse) {
+            const bool hadPress = m_allowNextMouseContextMenu;
+            const QPointF pressPos = m_lastContextMenuPressPos;
+            m_allowNextMouseContextMenu = false;
+
+            const QPointF eventPos = (!contextMenuEvent->globalPos().isNull() || window() != nullptr)
+                                     ? mapFromGlobal(contextMenuEvent->globalPos())
+                                     : QPointF(contextMenuEvent->pos());
+
+            // In Qt 6.9+, QContextMenuEvent bypasses QML MouseArea overlays above a full-bleed
+            // view; ignore mouse context menu events unless this view received the triggering press.
+            if (!hadPress || (eventPos - pressPos).manhattanLength() > MAX_CONTEXT_MENU_PRESS_DRIFT_PX) {
+                contextMenuEvent->ignore();
+                return false;
+            }
+
+            if (m_inputController->ignoreNextMouseContextMenuEvent()) {
+                return true;
+            }
+
+            showContextMenu(m_inputController->selectionType(), eventPos);
             return true;
         }
+
         QPointF pos = contextMenuEvent && !contextMenuEvent->pos().isNull()
                       ? mapFromGlobal(contextMenuEvent->globalPos())
                       : fromLogical(m_inputController->selectionElementPos()).toQPointF();
         showContextMenu(m_inputController->selectionType(), pos);
         return true;
-    } else if (eventType == QEvent::Type::ShortcutOverride) {
+    }
+
+    if (eventType == QEvent::Type::ShortcutOverride) {
         bool shouldOverrideShortcut = shortcutOverride(keyEvent);
 
         if (shouldOverrideShortcut) {
@@ -1417,10 +1838,15 @@ void AbstractNotationPaintView::setNotation(INotationPtr notation)
 
 void AbstractNotationPaintView::setReadonly(bool readonly)
 {
+    if (m_readonly == readonly) {
+        return;
+    }
+
     m_readonly = readonly;
     if (m_inputController) {
         m_inputController->setReadonly(m_readonly);
     }
+    invalidateScoreCache();
 }
 
 void AbstractNotationPaintView::clear()
@@ -1430,6 +1856,12 @@ void AbstractNotationPaintView::clear()
     m_previousHorizontalScrollPosition = 0;
     m_previousVerticalScrollPosition = 0;
     m_shadowNoteRect = RectF();
+    m_allowNextMouseContextMenu = false;
+    m_lastContextMenuPressPos = QPointF();
+    m_pendingInsetZoomUpdate = false;
+    m_deferredSafeRect = RectF();
+    m_isInteractiveZoom = false;
+    m_zoomSettleTimer.stop();
     onMatrixChanged(oldMatrix, m_matrix, false);
 }
 
@@ -1441,6 +1873,21 @@ qreal AbstractNotationPaintView::width() const
 qreal AbstractNotationPaintView::height() const
 {
     return QQuickPaintedItem::height();
+}
+
+RectF AbstractNotationPaintView::safeViewRect() const
+{
+    const qreal w = width();
+    const qreal h = height();
+    if (w <= 0.0 || h <= 0.0) {
+        return RectF(0.0, 0.0, std::max<qreal>(0.0, w), std::max<qreal>(0.0, h));
+    }
+
+    const qreal l = std::clamp<qreal>(m_leftViewportInset, 0.0, w * 0.45);
+    const qreal r = std::clamp<qreal>(m_rightViewportInset, 0.0, w * 0.45);
+    const qreal t = std::clamp<qreal>(m_topViewportInset, 0.0, h * 0.45);
+    const qreal b = std::clamp<qreal>(m_bottomViewportInset, 0.0, h * 0.45);
+    return RectF(l, t, std::max<qreal>(1.0, w - l - r), std::max<qreal>(1.0, h - t - b));
 }
 
 PointF AbstractNotationPaintView::toLogical(const PointF& point) const
@@ -1499,6 +1946,7 @@ void AbstractNotationPaintView::onPlayingChanged()
         audio::secs_t pos = globalContext()->playbackState()->playbackPosition();
         muse::midi::tick_t tick = notationPlayback()->secToTick(pos);
         movePlaybackCursor(tick);
+        bumpContentRevision();
     } else {
         scheduleRedraw();
     }
@@ -1576,6 +2024,10 @@ void AbstractNotationPaintView::onPlaybackCursorRectChanged()
     m_playbackCursorItem->setX(newRect.x());
     m_playbackCursorItem->setY(newRect.y());
     m_playbackCursorItem->setSize(newRect.size());
+
+    if (m_playbackCursor->visible()) {
+        bumpContentRevision();
+    }
 }
 
 const Page* AbstractNotationPaintView::pageByPoint(const PointF& point) const
@@ -1622,6 +2074,7 @@ void AbstractNotationPaintView::setPublishMode(bool arg)
     }
 
     m_publishMode = arg;
+    invalidateScoreCache();
     emit publishModeChanged();
 }
 
@@ -1638,6 +2091,108 @@ void AbstractNotationPaintView::setIsMainView(bool isMainView)
 
     m_isMainView = isMainView;
     emit isMainViewChanged(m_isMainView);
+}
+
+qreal AbstractNotationPaintView::leftViewportInset() const
+{
+    return m_leftViewportInset;
+}
+
+void AbstractNotationPaintView::setLeftViewportInset(qreal inset)
+{
+    const qreal sanitized = std::isfinite(inset) ? std::max<qreal>(0.0, inset) : 0.0;
+    if (muse::RealIsNull(m_leftViewportInset - sanitized)) {
+        return;
+    }
+
+    const RectF previousSafeRect = safeViewRect();
+    m_leftViewportInset = sanitized;
+    emit viewportInsetsChanged();
+    onViewportInsetsChanged(previousSafeRect);
+}
+
+qreal AbstractNotationPaintView::rightViewportInset() const
+{
+    return m_rightViewportInset;
+}
+
+void AbstractNotationPaintView::setRightViewportInset(qreal inset)
+{
+    const qreal sanitized = std::isfinite(inset) ? std::max<qreal>(0.0, inset) : 0.0;
+    if (muse::RealIsNull(m_rightViewportInset - sanitized)) {
+        return;
+    }
+
+    const RectF previousSafeRect = safeViewRect();
+    m_rightViewportInset = sanitized;
+    emit viewportInsetsChanged();
+    onViewportInsetsChanged(previousSafeRect);
+}
+
+qreal AbstractNotationPaintView::topViewportInset() const
+{
+    return m_topViewportInset;
+}
+
+void AbstractNotationPaintView::setTopViewportInset(qreal inset)
+{
+    const qreal sanitized = std::isfinite(inset) ? std::max<qreal>(0.0, inset) : 0.0;
+    if (muse::RealIsNull(m_topViewportInset - sanitized)) {
+        return;
+    }
+
+    const RectF previousSafeRect = safeViewRect();
+    m_topViewportInset = sanitized;
+    emit viewportInsetsChanged();
+    onViewportInsetsChanged(previousSafeRect);
+}
+
+qreal AbstractNotationPaintView::bottomViewportInset() const
+{
+    return m_bottomViewportInset;
+}
+
+void AbstractNotationPaintView::setBottomViewportInset(qreal inset)
+{
+    const qreal sanitized = std::isfinite(inset) ? std::max<qreal>(0.0, inset) : 0.0;
+    if (muse::RealIsNull(m_bottomViewportInset - sanitized)) {
+        return;
+    }
+
+    const RectF previousSafeRect = safeViewRect();
+    m_bottomViewportInset = sanitized;
+    emit viewportInsetsChanged();
+    onViewportInsetsChanged(previousSafeRect);
+}
+
+bool AbstractNotationPaintView::deferInsetZoomUpdate() const
+{
+    return m_deferInsetZoomUpdate;
+}
+
+void AbstractNotationPaintView::setDeferInsetZoomUpdate(bool defer)
+{
+    if (m_deferInsetZoomUpdate == defer) {
+        return;
+    }
+
+    m_deferInsetZoomUpdate = defer;
+    emit deferInsetZoomUpdateChanged();
+
+    if (m_deferInsetZoomUpdate) {
+        m_deferredSafeRect = safeViewRect();
+        return;
+    }
+
+    if (m_pendingInsetZoomUpdate) {
+        m_pendingInsetZoomUpdate = false;
+        const RectF previousSafeRect = m_deferredSafeRect;
+        m_deferredSafeRect = RectF();
+        onViewportInsetsChanged(previousSafeRect);
+        return;
+    }
+
+    m_deferredSafeRect = RectF();
 }
 
 void AbstractNotationPaintView::setPlaybackCursorItem(QQuickItem* cursor)

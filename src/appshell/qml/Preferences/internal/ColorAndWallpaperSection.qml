@@ -48,6 +48,7 @@ BaseSection {
     GridLayout {
         id: gridSection
 
+        width: root.atelierStyle ? parent.width : implicitWidth
         rows: 2
         columns: 2
 
@@ -106,7 +107,8 @@ BaseSection {
 
         FilePicker {
             id: wallpaperPicker
-            pathFieldWidth: root.columnWidth
+            Layout.fillWidth: root.atelierStyle
+            pathFieldWidth: root.atelierStyle ? 0 : root.columnWidth
 
             enabled: !root.useColor
 

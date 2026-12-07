@@ -26,6 +26,7 @@ import Muse.UiComponents 1.0
 BaseSection {
     id: root
 
+    sectionKey: "midiImport"
     title: qsTrc("appshell/preferences", "MIDI")
 
     property alias shortestNotes: shortestNotesBox.model

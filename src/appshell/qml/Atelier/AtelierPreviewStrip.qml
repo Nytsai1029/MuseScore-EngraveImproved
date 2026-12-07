@@ -26,21 +26,29 @@ import Muse.UiComponents 1.0
 import MuseScore.AppShell 1.0
 import MuseScore.Atelier 1.0
 
-//! NOTE: the tool strip of the Preview mode: where the score goes from here
-//! (the printer, a file), and the preview as a window of its own
-Rectangle {
+//! NOTE: floating contextual tool island of the Preview mode: print, export, and separate window preview
+AtGlassSurface {
     id: root
 
     property NavigationSection navigationSection: null
+    property var glassBackdrop: null
 
     property bool keyHintsVisible: true
+    property real maxWidth: 640
 
     //! NOTE: the export goes through the Export pane (its settings are there)
     signal exportRequested()
     signal separateWindowRequested()
 
-    implicitHeight: strip.height + 9
-    color: AtStyle.island
+    tier: "strip"
+    backdrop: root.glassBackdrop
+    radius: AtStyle.stripRadius
+
+    implicitWidth: Math.min(root.maxWidth, strip.implicitWidth + 16)
+    implicitHeight: strip.height + 10
+
+    width: implicitWidth
+    height: implicitHeight
 
     property NavigationPanel navigationPanel: NavigationPanel {
         name: "PublishToolBar"
@@ -78,6 +86,7 @@ Rectangle {
 
         enabled: Boolean(item) && item.enabled
 
+        radius: 12
         text: Boolean(item) ? AtStyle.plainTitle(item.title) : ""
         textFont: AtStyle.font(12.5, Font.Medium)
         contentColor: AtStyle.text
@@ -89,57 +98,87 @@ Rectangle {
         navigation.name: code
     }
 
-    Row {
-        id: strip
+    MouseArea {
+        anchors.fill: parent
+        acceptedButtons: Qt.AllButtons
 
-        anchors.horizontalCenter: parent.horizontalCenter
-        y: 5
-
-        spacing: 2
-
-        ActionButton {
-            code: "print"
-            shape: "print"
-            navigation.order: 1
-
-            onClicked: {
-                actions.trigger(code)
+        onWheel: function(wheel) {
+            if (flickable.contentWidth > flickable.width) {
+                var delta = Math.abs(wheel.angleDelta.x) > Math.abs(wheel.angleDelta.y)
+                            ? wheel.angleDelta.x
+                            : wheel.angleDelta.y
+                var maxScroll = Math.max(0, flickable.contentWidth - flickable.width)
+                flickable.contentX = Math.max(0, Math.min(maxScroll, flickable.contentX - delta * 0.5))
             }
+            wheel.accepted = true
         }
+    }
 
-        ActionButton {
-            code: "file-export"
-            shape: "export"
-            navigation.order: 2
+    Flickable {
+        id: flickable
 
-            onClicked: {
-                root.exportRequested()
-            }
-        }
+        anchors.fill: parent
+        anchors.leftMargin: 8
+        anchors.rightMargin: 8
 
-        AtDivider {
+        contentWidth: strip.implicitWidth
+        contentHeight: height
+        flickableDirection: Flickable.HorizontalFlick
+        clip: true
+        interactive: contentWidth > width
+        boundsBehavior: Flickable.StopAtBounds
+
+        Row {
+            id: strip
+
             y: 5
-            lineHeight: 22
-            sideMargin: 8
-        }
+            spacing: 2
 
-        AtStripButton {
-            shape: "window"
+            ActionButton {
+                code: "print"
+                shape: "print"
+                navigation.order: 1
 
-            text: qsTrc("appshell", "Separate window")
-            textFont: AtStyle.font(12.5, Font.Medium)
-            contentColor: AtStyle.text
+                onClicked: {
+                    actions.trigger(code)
+                }
+            }
 
-            toolTipTitle: qsTrc("appshell", "Show the preview as a separate window")
+            ActionButton {
+                code: "file-export"
+                shape: "export"
+                navigation.order: 2
 
-            keyHintsVisible: root.keyHintsVisible
+                onClicked: {
+                    root.exportRequested()
+                }
+            }
 
-            navigation.panel: root.navigationPanel
-            navigation.name: "SeparateWindow"
-            navigation.order: 3
+            AtDivider {
+                y: 5
+                lineHeight: 22
+                sideMargin: 8
+            }
 
-            onClicked: {
-                root.separateWindowRequested()
+            AtStripButton {
+                shape: "popout"
+                radius: 12
+
+                text: qsTrc("appshell", "Separate window")
+                textFont: AtStyle.font(12.5, Font.Medium)
+                contentColor: AtStyle.text
+
+                toolTipTitle: qsTrc("appshell", "Show the preview as a separate window")
+
+                keyHintsVisible: root.keyHintsVisible
+
+                navigation.panel: root.navigationPanel
+                navigation.name: "SeparateWindow"
+                navigation.order: 3
+
+                onClicked: {
+                    root.separateWindowRequested()
+                }
             }
         }
     }

@@ -40,6 +40,13 @@ Item {
 
     property NavigationPanel navigationPanel: null
 
+    property int topInset: 0
+    property int bottomInset: 0
+
+    readonly property bool isScrolled: listView.contentY > 4
+    readonly property bool isActivelyScrolling: listView.moving || listView.dragging
+    readonly property real scrollPosition: listView.contentY
+
     property bool modifiedOnly: false
 
     readonly property var allNames: Boolean(optionsModel) ? optionsModel.names() : []
@@ -56,7 +63,7 @@ Item {
         }
 
         return root.allNames.filter(function(name) {
-            if (!EoFilter.hasAllWords(name.toLowerCase(), words)) {
+            if (words.length > 0 && !EoFilter.hasAllWords(EoFilter.expandSearchText(name), words)) {
                 return false
             }
 
@@ -64,7 +71,7 @@ Item {
         })
     }
 
-    readonly property int sideMargin: 28
+    readonly property int sideMargin: 24
 
     Item {
         id: filterRow
@@ -74,7 +81,7 @@ Item {
         anchors.right: parent.right
         anchors.rightMargin: root.sideMargin
         anchors.top: parent.top
-        anchors.topMargin: 14
+        anchors.topMargin: root.topInset + 10
 
         height: 30
 
@@ -118,7 +125,7 @@ Item {
 
             //: %1 is the number of style values which are listed, %2 the number of all of them
             text: qsTrc("notation/engravingoptions", "%1 of %2").arg(root.shownNames.length).arg(root.allNames.length)
-            font: AtStyle.font(12)
+            font: AtStyle.tabularFont(12, Font.Medium)
             color: AtStyle.text3
         }
     }
@@ -129,7 +136,7 @@ Item {
         anchors.left: filterRow.left
         anchors.right: filterRow.right
         anchors.top: filterRow.bottom
-        anchors.topMargin: 10
+        anchors.topMargin: 8
 
         horizontalAlignment: Text.AlignLeft
         wrapMode: Text.WordWrap
@@ -148,10 +155,10 @@ Item {
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.top: explanation.bottom
-        anchors.topMargin: 12
+        anchors.topMargin: 10
 
         height: 1
-        color: AtStyle.stroke
+        color: AtStyle.dividerHairline
     }
 
     StyledListView {
@@ -162,8 +169,8 @@ Item {
         anchors.top: topLine.bottom
         anchors.bottom: parent.bottom
 
-        topMargin: 6
-        bottomMargin: 16
+        topMargin: 8
+        bottomMargin: root.bottomInset + 20
 
         model: root.shownNames
 
@@ -177,15 +184,30 @@ Item {
             readonly property int navigationRow: 10 + index
 
             width: ListView.view.width
-            height: 34
+            height: 36
 
             Rectangle {
                 anchors.fill: parent
                 anchors.leftMargin: root.sideMargin - 8
                 anchors.rightMargin: root.sideMargin - 8
+                anchors.topMargin: 1
+                anchors.bottomMargin: 1
 
-                radius: 7
-                color: lineMouseArea.containsMouse ? AtStyle.cell : "transparent"
+                radius: AtStyle.controlRadius
+                color: lineMouseArea.containsMouse ? AtStyle.cardSurface : "transparent"
+                border.width: lineMouseArea.containsMouse ? 1 : 0
+                border.color: AtStyle.cardBorder
+            }
+
+            Rectangle {
+                anchors.left: parent.left
+                anchors.right: parent.right
+                anchors.leftMargin: root.sideMargin
+                anchors.rightMargin: root.sideMargin
+                anchors.bottom: parent.bottom
+                height: 1
+                color: AtStyle.dividerHairline
+                opacity: 0.65
             }
 
             MouseArea {
@@ -196,9 +218,20 @@ Item {
                 acceptedButtons: Qt.NoButton
             }
 
-            StyledTextLabel {
+            Rectangle {
                 anchors.left: parent.left
                 anchors.leftMargin: root.sideMargin
+                anchors.verticalCenter: parent.verticalCenter
+                width: 6
+                height: 6
+                radius: 3
+                visible: !valueLine.styleItem.isDefault
+                color: AtStyle.accent
+            }
+
+            StyledTextLabel {
+                anchors.left: parent.left
+                anchors.leftMargin: root.sideMargin + (!valueLine.styleItem.isDefault ? 12 : 0)
                 anchors.right: controls.left
                 anchors.rightMargin: 16
                 anchors.verticalCenter: parent.verticalCenter
@@ -206,7 +239,7 @@ Item {
                 horizontalAlignment: Text.AlignLeft
 
                 text: valueLine.name
-                font: AtStyle.font(12.5, valueLine.styleItem.isDefault ? Font.Normal : Font.DemiBold)
+                font: AtStyle.font(12, valueLine.styleItem.isDefault ? Font.Normal : Font.DemiBold)
                 color: valueLine.styleItem.isDefault ? AtStyle.text : AtStyle.ink
             }
 
@@ -385,7 +418,7 @@ Item {
                                 anchors.verticalCenter: parent.verticalCenter
 
                                 text: axis.toUpperCase()
-                                font: AtStyle.font(11.5, Font.Medium)
+                                font: AtStyle.font(11, Font.Medium)
                                 color: AtStyle.text3
                             }
 

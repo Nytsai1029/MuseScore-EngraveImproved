@@ -85,6 +85,12 @@ PaletteWidget::PaletteWidget(QWidget* parent)
 
     setReadOnly(false);
     setMouseTracking(true);
+
+    if (paletteProvider()) {
+        paletteProvider()->paletteFontChanged().onNotify(this, [this]() {
+            update();
+        });
+    }
 }
 
 void PaletteWidget::setPalette(PalettePtr palette)

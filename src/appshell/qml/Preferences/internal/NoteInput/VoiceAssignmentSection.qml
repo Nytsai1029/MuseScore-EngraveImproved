@@ -21,13 +21,16 @@
  */
 import QtQuick 2.15
 
+import Muse.Ui 1.0
 import Muse.UiComponents 1.0
+import MuseScore.Atelier 1.0
 
 import "../../internal"
 
 BaseSection {
     id: root
 
+    sectionKey: "voiceAssignment"
     property bool dynamicsApplyToAllVoices: false
 
     signal dynamicsApplyToAllVoicesChangeRequested(bool value)
@@ -38,37 +41,81 @@ BaseSection {
         width: parent.width
         text: qsTrc("appshell/preferences", "When entered, dynamics and hairpins should affect:")
         horizontalAlignment: Text.AlignLeft
+        wrapMode: Text.WordWrap
+        font: root.atelierStyle ? AtStyle.font(13, Font.Normal) : ui.theme.bodyFont
+        color: root.atelierStyle ? AtStyle.text : ui.theme.fontPrimaryColor
     }
 
-    RoundedRadioButton {
+    // Legacy radio buttons (default / dorico skins)
+    Loader {
         width: parent.width
+        active: !root.atelierStyle
+        visible: active
 
-        text: qsTrc("appshell/preferences", "All voices on the instrument")
+        sourceComponent: Column {
+            width: parent.width
+            spacing: root.rowSpacing
 
-        navigation.name: "AllVoicesOnInstrumentBox"
-        navigation.panel: root.navigation
-        navigation.row: 0
+            RoundedRadioButton {
+                width: parent.width
 
-        checked: root.dynamicsApplyToAllVoices
+                text: qsTrc("appshell/preferences", "All voices on the instrument")
 
-        onToggled: {
-            root.dynamicsApplyToAllVoicesChangeRequested(checked)
+                navigation.name: "AllVoicesOnInstrumentBox"
+                navigation.panel: root.navigation
+                navigation.row: 0
+
+                checked: root.dynamicsApplyToAllVoices
+
+                onToggled: {
+                    root.dynamicsApplyToAllVoicesChangeRequested(checked)
+                }
+            }
+
+            RoundedRadioButton {
+                width: parent.width
+
+                text: qsTrc("appshell/preferences", "Only the voice they are applied to")
+
+                navigation.name: "OnlyVoiceTheyAreAppliedToBox"
+                navigation.panel: root.navigation
+                navigation.row: 1
+
+                checked: !root.dynamicsApplyToAllVoices
+
+                onToggled: {
+                    root.dynamicsApplyToAllVoicesChangeRequested(!checked)
+                }
+            }
         }
     }
 
-    RoundedRadioButton {
-        width: parent.width
+    // Atelier segmented control
+    Loader {
+        active: root.atelierStyle
+        visible: active
 
-        text: qsTrc("appshell/preferences", "Only the voice they are applied to")
+        sourceComponent: AtSegmented {
+            pill: true
+            segmentWidth: 0
+            minSegmentWidth: 120
+            segmentHeight: 28
+            fontSize: 12
+            currentValue: root.dynamicsApplyToAllVoices
 
-        navigation.name: "OnlyVoiceTheyAreAppliedToBox"
-        navigation.panel: root.navigation
-        navigation.row: 1
+            navigationPanel: root.navigation
+            navigationRow: 0
+            navigationOrderStart: 0
+            navigationNamePrefix: "VoiceAssignment"
 
-        checked: !root.dynamicsApplyToAllVoices
+            model: [
+                { value: true, title: qsTrc("appshell/preferences", "All voices on the instrument") },
+                { value: false, title: qsTrc("appshell/preferences", "Only the voice they are applied to") }
+            ]
 
-        onToggled: {
-            root.dynamicsApplyToAllVoicesChangeRequested(!checked)
+            onActivated: function(value) {
+                root.dynamicsApplyToAllVoicesChangeRequested(value)
+            }
         }
     }
 }

@@ -42,6 +42,33 @@ Item {
 
     opacity: root.enabled ? 1.0 : ui.theme.itemOpacityDisabled
 
+    Rectangle {
+        anchors.fill: parent
+        anchors.leftMargin: -6
+        anchors.rightMargin: -6
+
+        radius: AtStyle.controlRadius
+        color: {
+            if (!root.enabled) {
+                return "transparent"
+            }
+
+            if (rowMouseArea.pressed) {
+                return AtStyle.controlPressed
+            }
+
+            return rowMouseArea.containsMouse ? AtStyle.controlHover : "transparent"
+        }
+
+        Behavior on color {
+            enabled: !AtStyle.reduceMotion
+            ColorAnimation {
+                duration: AtStyle.motionFast
+                easing.type: Easing.OutCubic
+            }
+        }
+    }
+
     StyledTextLabel {
         id: label
 
@@ -56,13 +83,18 @@ Item {
 
         text: root.text
         font: root.font
+        color: AtStyle.text
     }
 
     MouseArea {
+        id: rowMouseArea
+
         anchors.fill: label
+        hoverEnabled: true
         enabled: root.enabled
 
         onClicked: {
+            toggle.navigation.requestActiveByInteraction()
             root.toggled()
         }
     }

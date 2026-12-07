@@ -99,6 +99,19 @@ void LinuxPlatformTheme::applyPlatformStyleOnWindowForTheme(QWindow*, const Them
 {
 }
 
+WindowChromeMetrics LinuxPlatformTheme::applyWindowChrome(QWindow*, const WindowChromeConfig&)
+{
+    return {};
+}
+
+void LinuxPlatformTheme::updateNativeGlassRegion(QWindow*, const QRectF&, qreal, qreal)
+{
+}
+
+void LinuxPlatformTheme::clearWindowChrome(QWindow*)
+{
+}
+
 void LinuxPlatformTheme::processSettingChange(const QString& group, const QString& key, const QDBusVariant& value)
 {
     if (group == settingGroup && key == colorSchemeSetting) {

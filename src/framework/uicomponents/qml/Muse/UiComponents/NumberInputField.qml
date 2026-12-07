@@ -67,6 +67,25 @@ FocusScope {
     QtObject {
         id: prv
 
+        readonly property bool isAtelier: ui.theme.skin === "atelier"
+        readonly property bool isAtelierDark: isAtelier && ui.theme.isDark
+        readonly property bool isAtelierHighContrast: isAtelier && (ui.theme.isHighContrast || ui.theme.increaseContrast)
+        readonly property font defaultFont: {
+            var base = ui.theme.largeBodyFont
+            if (!isAtelier) {
+                return base
+            }
+            var f = Qt.font({
+                family: base.family,
+                pixelSize: base.pixelSize,
+                weight: base.weight
+            })
+            if (f.features !== undefined) {
+                f.features = { "tnum": 1 }
+            }
+            return f
+        }
+
         function pad(value) {
             var str = value.toString()
 
@@ -156,13 +175,14 @@ FocusScope {
         background: Rectangle {
             id: textFieldBackground
 
+            radius: prv.isAtelier ? 6 : 0
             color: "transparent"
         }
 
         selectByMouse: false
 
         color: ui.theme.fontPrimaryColor
-        font: ui.theme.largeBodyFont
+        font: prv.defaultFont
 
         validator: IntValidator {
             bottom: root.minValue
@@ -204,8 +224,12 @@ FocusScope {
 
             PropertyChanges {
                 target: textFieldBackground
-                color: ui.theme.buttonColor
-                opacity: ui.theme.buttonOpacityHover
+                color: prv.isAtelier
+                       ? (prv.isAtelierHighContrast
+                          ? (prv.isAtelierDark ? Qt.rgba(1, 1, 1, 0.24) : Qt.rgba(0, 0, 0, 0.16))
+                          : (prv.isAtelierDark ? Qt.rgba(1, 1, 1, 0.13) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.10)))
+                       : ui.theme.buttonColor
+                opacity: prv.isAtelier ? 1.0 : ui.theme.buttonOpacityHover
             }
         },
 
@@ -215,8 +239,12 @@ FocusScope {
 
             PropertyChanges {
                 target: textFieldBackground
-                color: ui.theme.buttonColor
-                opacity: ui.theme.buttonOpacityHit
+                color: prv.isAtelier
+                       ? (prv.isAtelierHighContrast
+                          ? (prv.isAtelierDark ? Qt.rgba(1, 1, 1, 0.34) : Qt.rgba(0, 0, 0, 0.24))
+                          : (prv.isAtelierDark ? Qt.rgba(1, 1, 1, 0.19) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.15)))
+                       : ui.theme.buttonColor
+                opacity: prv.isAtelier ? 1.0 : ui.theme.buttonOpacityHit
             }
         },
 
@@ -226,8 +254,10 @@ FocusScope {
 
             PropertyChanges {
                 target: textFieldBackground
-                color: ui.theme.buttonColor
-                opacity: ui.theme.accentOpacityNormal
+                color: prv.isAtelier
+                       ? ui.colorWithAlphaF(ui.theme.accentColor, ui.theme.accentOpacityNormal)
+                       : ui.theme.buttonColor
+                opacity: prv.isAtelier ? 1.0 : ui.theme.accentOpacityNormal
             }
         }
     ]

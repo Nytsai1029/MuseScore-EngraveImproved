@@ -97,7 +97,8 @@ Item {
 
         title: qsTrc("project/export", "Export")
         subtitle: root.subtitle
-        separatorVisible: true
+        separatorVisible: false
+        scrolled: flickable.contentY > 2
     }
 
     StyledFlickable {
@@ -109,25 +110,32 @@ Item {
 
         clip: true
 
-        contentHeight: content.height + 8
+        contentHeight: content.height + 16
 
         Column {
             id: content
 
-            x: 16
-            width: parent.width - 32
+            x: 8
+            y: 6
+            width: parent.width - 16
+            spacing: 8
 
             // ----- the format -----
 
-            Item {
+            Rectangle {
                 width: parent.width
-                height: formatView.height + 22
+                height: formatView.height + 24
+                radius: AtStyle.controlRadius
+                color: AtStyle.cell
+                border.width: 1
+                border.color: AtStyle.dividerHairline
 
                 ExportOptionsView {
                     id: formatView
 
+                    x: 12
                     y: 12
-                    width: parent.width
+                    width: parent.width - 24
 
                     exportModel: exportModel
                     showSettings: false
@@ -135,26 +143,24 @@ Item {
                     navigation.section: root.navigationSection
                     navigation.order: root.navigationOrderStart
                 }
-
-                Rectangle {
-                    anchors.bottom: parent.bottom
-                    width: parent.width
-                    height: 1
-                    color: AtStyle.stroke
-                }
             }
 
             // ----- the parts -----
 
-            Item {
+            Rectangle {
                 width: parent.width
-                height: partsColumn.height + 22
+                height: partsColumn.height + 24
+                radius: AtStyle.controlRadius
+                color: AtStyle.cell
+                border.width: 1
+                border.color: AtStyle.dividerHairline
 
                 Column {
                     id: partsColumn
 
+                    x: 12
                     y: 12
-                    width: parent.width
+                    width: parent.width - 24
 
                     Item {
                         width: parent.width
@@ -183,11 +189,11 @@ Item {
                             anchors.rightMargin: -5
                             anchors.verticalCenter: parent.verticalCenter
 
-                            height: 20
-                            radius: 5
+                            height: 22
+                            radius: 6
 
                             text: allSelected ? qsTrc("project/export", "Clear selection") : qsTrc("project/export", "Select all")
-                            textFont: AtStyle.font(11.5)
+                            textFont: AtStyle.font(11, Font.Medium)
                             contentColor: AtStyle.ink
 
                             navigation.name: "SelectAll"
@@ -220,26 +226,24 @@ Item {
                         }
                     }
                 }
-
-                Rectangle {
-                    anchors.bottom: parent.bottom
-                    width: parent.width
-                    height: 1
-                    color: AtStyle.stroke
-                }
             }
 
             // ----- the settings of the format -----
 
-            Item {
+            Rectangle {
                 width: parent.width
-                height: settingsColumn.height + 20
+                height: settingsColumn.height + 24
+                radius: AtStyle.controlRadius
+                color: AtStyle.cell
+                border.width: 1
+                border.color: AtStyle.dividerHairline
 
                 Column {
                     id: settingsColumn
 
+                    x: 12
                     y: 12
-                    width: parent.width
+                    width: parent.width - 24
 
                     spacing: 8
 
@@ -272,7 +276,7 @@ Item {
         Rectangle {
             width: parent.width
             height: 1
-            color: AtStyle.stroke
+            color: AtStyle.dividerHairline
         }
 
         Row {
@@ -301,8 +305,10 @@ Item {
                 width: (parent.width - parent.spacing) / 2
                 height: 28
                 minWidth: 0
+                backgroundRadius: AtStyle.controlRadius
 
                 text: qsTrc("project/export", "Export…")
+                textFont: AtStyle.font(13, Font.DemiBold)
                 accentButton: true
                 enabled: root.canExport
 

@@ -40,6 +40,13 @@ class ThemeApi : public api::ApiObject, public async::Asyncable
 
     Q_PROPERTY(QString skin READ skin NOTIFY themeChanged)
     Q_PROPERTY(bool isDark READ isDark NOTIFY themeChanged)
+    Q_PROPERTY(bool isHighContrast READ isHighContrast NOTIFY themeChanged)
+
+    Q_PROPERTY(bool reduceTransparency READ reduceTransparency NOTIFY accessibilityChanged)
+    Q_PROPERTY(bool increaseContrast READ increaseContrast NOTIFY accessibilityChanged)
+    Q_PROPERTY(bool reduceMotion READ reduceMotion NOTIFY accessibilityChanged)
+
+    Q_PROPERTY(QString glassAppearance READ glassAppearance NOTIFY glassAppearanceChanged)
 
     Q_PROPERTY(QColor backgroundPrimaryColor READ backgroundPrimaryColor NOTIFY themeChanged)
     Q_PROPERTY(QColor backgroundSecondaryColor READ backgroundSecondaryColor NOTIFY themeChanged)
@@ -115,6 +122,13 @@ public:
 
     QString skin() const;
     bool isDark() const;
+    bool isHighContrast() const;
+
+    bool reduceTransparency() const;
+    bool increaseContrast() const;
+    bool reduceMotion() const;
+
+    QString glassAppearance() const;
 
     QColor backgroundPrimaryColor() const;
     QColor backgroundSecondaryColor() const;
@@ -175,6 +189,8 @@ public:
 
 signals:
     void themeChanged();
+    void accessibilityChanged();
+    void glassAppearanceChanged();
 
 private:
 

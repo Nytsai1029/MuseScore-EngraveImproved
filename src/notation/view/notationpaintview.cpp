@@ -62,10 +62,25 @@ static const Item* nearestItem(const std::vector<Item*>& items, const muse::Poin
 NotationPaintView::NotationPaintView(QQuickItem* parent)
     : AbstractNotationPaintView(parent)
 {
+    setTileCacheEnabled(true);
+
+    m_centerTickTimer.setSingleShot(true);
+    m_centerTickTimer.setInterval(200);
+    connect(&m_centerTickTimer, &QTimer::timeout, this, [this]() {
+        updateCenterTick();
+    });
+
+    connect(this, &QQuickItem::visibleChanged, this, [this]() {
+        if (!isVisible()) {
+            flushUpdateCenterTick();
+        }
+    });
 }
 
 NotationPaintView::~NotationPaintView()
 {
+    flushUpdateCenterTick();
+
     if (m_linePreviewWindow) {
         m_linePreviewWindow->removeEventFilter(this);
     }
@@ -180,6 +195,8 @@ void NotationPaintView::onLoadNotation(INotationPtr notation)
 
 void NotationPaintView::onUnloadNotation(INotationPtr notation)
 {
+    flushUpdateCenterTick();
+
     AbstractNotationPaintView::onUnloadNotation(notation);
 
     if (m_viewStateMatrixConnectionActive) {
@@ -221,11 +238,35 @@ void NotationPaintView::paintOverScore(Painter* painter)
     paintLinePreview(painter, notation(), wholeSelectedLines(notation()->elements()->msScore()));
 }
 
-void NotationPaintView::updateCenterTick()
+bool NotationPaintView::hasPaintOverScore() const
+{
+    return m_isLinePreviewShown && !publishMode() && notation();
+}
+
+void NotationPaintView::scheduleUpdateCenterTick()
+{
+    if (!m_syncViewState || publishMode() || !isVisible() || !notation()) {
+        return;
+    }
+
+    m_centerTickTimer.start();
+}
+
+void NotationPaintView::flushUpdateCenterTick()
+{
+    if (!m_centerTickTimer.isActive()) {
+        return;
+    }
+
+    m_centerTickTimer.stop();
+    updateCenterTick(true);
+}
+
+void NotationPaintView::updateCenterTick(bool allowHidden)
 {
     //! NOTE Only the view which edits the score, while the score is laid out for it
     //! (the preview lays the score out in pages)
-    if (!m_syncViewState || publishMode() || !isVisible() || !notation()) {
+    if (!m_syncViewState || publishMode() || (!allowHidden && !isVisible()) || !notation()) {
         return;
     }
 
@@ -339,7 +380,7 @@ void NotationPaintView::setLinePreviewShown(bool shown)
         m_linePreviewWindow->installEventFilter(this);
     }
 
-    update();
+    scheduleRedraw();
 
     emit isLinePreviewShownChanged();
 }
@@ -364,7 +405,7 @@ void NotationPaintView::onViewSizeChanged()
 {
     AbstractNotationPaintView::onViewSizeChanged();
 
-    updateCenterTick();
+    scheduleUpdateCenterTick();
 }
 
 void NotationPaintView::onMatrixChanged(const Transform& oldMatrix, const Transform& newMatrix, bool overrideZoomType)
@@ -372,7 +413,7 @@ void NotationPaintView::onMatrixChanged(const Transform& oldMatrix, const Transf
     AbstractNotationPaintView::onMatrixChanged(oldMatrix, newMatrix, overrideZoomType);
 
     //! NOTE The place where the score is edited, for the views which start there
-    updateCenterTick();
+    scheduleUpdateCenterTick();
 
     if (!m_syncViewState) {
         if (overrideZoomType && m_localZoomType != ZoomType::Percentage) {

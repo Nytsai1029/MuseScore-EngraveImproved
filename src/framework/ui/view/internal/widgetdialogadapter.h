@@ -21,15 +21,21 @@
  */
 #pragma once
 
+#include <functional>
+#include <memory>
+
 #include <QObject>
 #include <QDialog>
 #include <QWindow>
 
+#include "async/asyncable.h"
+#include "ui/iuiconfiguration.h"
+
 namespace muse::ui {
-class WidgetDialogAdapter : public QObject
+class WidgetDialogAdapter : public QObject, public async::Asyncable
 {
 public:
-    WidgetDialogAdapter(QDialog* parent);
+    WidgetDialogAdapter(QDialog* parent, std::shared_ptr<IUiConfiguration> uiConfig = nullptr);
 
     WidgetDialogAdapter& onShow(const std::function<void()>& func);
     WidgetDialogAdapter& onHide(const std::function<void()>& func);
@@ -37,8 +43,11 @@ public:
     bool eventFilter(QObject* watched, QEvent* event) override;
 
 private:
+    void applyAtelierChrome();
+    void clearAtelierChrome();
 
     QDialog* m_dialog = nullptr;
+    std::shared_ptr<IUiConfiguration> m_uiConfig;
     std::function<void()> m_onShownCallBack;
     std::function<void()> m_onHideCallBack;
 };
