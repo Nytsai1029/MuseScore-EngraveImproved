@@ -177,16 +177,7 @@ Ret FontExporter::buildFontBytes(const FontDesignProject& project, std::vector<u
         }
         sfntIn.glyphMetrics.push_back(gm);
 
-        // cmap: skip mapping .notdef at 0 unless it is a real character (usually not)
-        if (cffIn.glyphs[i].codepoint != 0 || i == 0) {
-            if (cffIn.glyphs[i].codepoint != 0) {
-                sfntIn.cmap[cffIn.glyphs[i].codepoint] = static_cast<uint16_t>(i);
-            }
-        }
-    }
-
-    // Also map any project glyphs that share the ordered list
-    for (size_t i = 0; i < cffIn.glyphs.size(); ++i) {
+        // cmap: skip mapping .notdef (codepoint 0)
         if (cffIn.glyphs[i].codepoint != 0) {
             sfntIn.cmap[cffIn.glyphs[i].codepoint] = static_cast<uint16_t>(i);
         }
@@ -205,10 +196,9 @@ Ret FontExporter::buildFontBytes(const FontDesignProject& project, std::vector<u
     // FreeType 回读校验
     FT_Library library = nullptr;
     if (FT_Init_FreeType(&library) != 0) {
-        rep.warnings.push_back("FreeType init failed; skipped validation");
-        rep.ok = true;
-        rep.message = "exported (validation skipped)";
-        return make_ok();
+        rep.ok = false;
+        rep.message = "FreeType initialization failed; cannot validate exported font";
+        return make_ret(Ret::Code::UnknownError, rep.message);
     }
 
     FT_Face face = nullptr;

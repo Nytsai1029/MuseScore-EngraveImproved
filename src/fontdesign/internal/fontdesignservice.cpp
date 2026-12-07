@@ -23,10 +23,12 @@
 
 #include <QFile>
 #include <QFileInfo>
+#include <QSaveFile>
 
 #include "io/fontexporter.h"
 #include "io/metadatawriter.h"
 #include "io/projectfiles.h"
+#include "project/fontdesignproject.h"
 
 #include "log.h"
 
@@ -105,13 +107,15 @@ Ret FontDesignService::saveProject(SaveReport& report)
     const io::path_t oldMetaPath = m_project->metadataPath();
     const bool hadFilesOnDisk = !m_project->neverSaved();
 
-    //! 先在内存里生成并校验字体：这一步失败时磁盘上什么都不动
+    //! 先在内存里生成并校验字体，同时序列化元数据：这一步失败时磁盘上什么都不动
     FontExporter::Report exportReport;
     std::vector<uint8_t> fontBytes;
     Ret buildRet = FontExporter::buildFontBytes(*m_project, fontBytes, &exportReport);
     if (!buildRet) {
         return buildRet;
     }
+
+    const std::string metadataJson = MetadataWriter::toJsonText(*m_project);
 
     //! 外来字体：保存是按轮廓重建整个字体（布局特性、hinting、未编码字形等都不保留），
     //! 首次覆盖前把原字体与原元数据各留一份 .bak；备份不成则不覆盖
@@ -128,15 +132,48 @@ Ret FontDesignService::saveProject(SaveReport& report)
         }
     }
 
-    Ret fontRet = FontExporter::writeFontBytes(fontBytes, targets.fontPath);
-    if (!fontRet) {
-        return fontRet;
+    //! 双文件先同时写完临时文件再依次提交：任一写入失败时两者同时取消，目标文件保持原样
+    QSaveFile fontFile(targets.fontPath.toQString());
+    if (!fontFile.open(QIODevice::WriteOnly)) {
+        return make_ret(Ret::Code::UnknownError,
+                        std::string("cannot write font: ") + targets.fontPath.toStdString());
+    }
+    if (fontFile.write(reinterpret_cast<const char*>(fontBytes.data()),
+                       static_cast<qint64>(fontBytes.size()))
+        != static_cast<qint64>(fontBytes.size())) {
+        fontFile.cancelWriting();
+        return make_ret(Ret::Code::UnknownError,
+                        std::string("short write exporting font: ") + targets.fontPath.toStdString());
     }
 
-    Ret metaRet = MetadataWriter::write(*m_project, targets.metadataPath);
-    if (!metaRet) {
-        return metaRet;
+    QSaveFile metaFile(targets.metadataPath.toQString());
+    if (!metaFile.open(QIODevice::WriteOnly)) {
+        fontFile.cancelWriting();
+        return make_ret(Ret::Code::UnknownError,
+                        std::string("failed to open for writing: ") + targets.metadataPath.toStdString());
     }
+    if (metaFile.write(metadataJson.data(), static_cast<qint64>(metadataJson.size()))
+        != static_cast<qint64>(metadataJson.size())) {
+        metaFile.cancelWriting();
+        fontFile.cancelWriting();
+        return make_ret(Ret::Code::UnknownError,
+                        std::string("failed to write: ") + targets.metadataPath.toStdString());
+    }
+
+    if (!fontFile.commit()) {
+        metaFile.cancelWriting();
+        return make_ret(Ret::Code::UnknownError,
+                        std::string("cannot write font: ") + targets.fontPath.toStdString());
+    }
+    LOGI() << "font exported: " << targets.fontPath << " (" << fontBytes.size() << " bytes)";
+
+    if (!metaFile.commit()) {
+        LOGE() << "font was committed to " << targets.fontPath
+               << " but metadata commit failed: " << targets.metadataPath;
+        return make_ret(Ret::Code::UnknownError,
+                        std::string("failed to write: ") + targets.metadataPath.toStdString());
+    }
+    LOGI() << "metadata saved: " << targets.metadataPath.toStdString();
 
     //! 重命名迁移：旧文件移入废纸篓（大小写不敏感文件系统上同一文件时跳过；失败不阻塞保存）
     auto trashOldFile = [](const io::path_t& oldPath, const io::path_t& newPath) {

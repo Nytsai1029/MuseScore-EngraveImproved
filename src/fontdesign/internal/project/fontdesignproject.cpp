@@ -42,21 +42,10 @@ Ret FontDesignProject::load(const io::path_t& fontPath, const io::path_t& metada
         return ret;
     }
 
-    m_smuflDb = &db;
-    m_fontPath = fontPath;
-    m_upem = faceData.upem;
-    m_ascender = faceData.ascender;
-    m_descender = faceData.descender;
-    m_sourceFsType = faceData.fsType;
-    m_sourceLegalNameRecords = std::move(faceData.legalNameRecords);
-
-    //! 本模块自己写出的字体可以无损地再写一遍；外来字体首次被覆盖前要留备份
-    m_backupBeforeOverwrite = faceData.vendorId != FontFaceReader::VENDOR_ID;
-
     MetadataReader::FontGlyphIndex fontIndex;
     std::map<char32_t, std::string> fontGlyphNames;
+    std::map<char32_t, GlyphItem> glyphs;
 
-    m_glyphs.clear();
     for (FontFaceReader::FaceGlyph& faceGlyph : faceData.glyphs) {
         GlyphItem item;
         item.codepoint = faceGlyph.codepoint;
@@ -73,54 +62,75 @@ Ret FontDesignProject::load(const io::path_t& fontPath, const io::path_t& metada
             fontGlyphNames.emplace(faceGlyph.codepoint, std::move(faceGlyph.name));
         }
 
-        m_glyphs.emplace(item.codepoint, std::move(item));
+        glyphs.emplace(item.codepoint, std::move(item));
     }
+
+    io::path_t loadedMetadataPath;
+    FontMetadata metadata;
 
     if (!metadataPath.empty()) {
         MetadataReader::Output metaOut;
         Ret metaRet = MetadataReader::read(metadataPath, db, fontIndex, metaOut);
-        if (metaRet) {
-            m_metadataPath = metadataPath;
-            m_metadata = std::move(metaOut.metadata);
-            const std::map<char32_t, std::map<AnchorId, PointF>>& anchorsByCode = metaOut.anchorsByCode;
+        if (!metaRet) {
+            LOGE() << "failed to load metadata: " << metaRet.text();
+            return metaRet;
+        }
 
-            // 可选字形（元数据声明的名字）也回填到字形项
-            for (const auto& pair : m_metadata.optionalGlyphs) {
-                auto it = m_glyphs.find(pair.second.codepoint);
-                if (it != m_glyphs.end() && it->second.smuflName.empty()) {
-                    it->second.smuflName = pair.first;
-                }
-            }
+        loadedMetadataPath = metadataPath;
+        metadata = std::move(metaOut.metadata);
+        const std::map<char32_t, std::map<AnchorId, PointF>>& anchorsByCode = metaOut.anchorsByCode;
 
-            //! 仍无名的字形：字体自带的字形名若被元数据用作键（Gootville 的 "u0266D"、
-            //! MuseJazz 的 "cClefFrench"…），沿用它——否则这些条目对不上字形，
-            //! bbox/advance 不会随轮廓更新，锚点也不可见
-            for (auto& pair : m_glyphs) {
-                if (!pair.second.smuflName.empty()) {
-                    continue;
-                }
-                auto nameIt = fontGlyphNames.find(pair.first);
-                if (nameIt != fontGlyphNames.end() && metaOut.glyphKeys.count(nameIt->second) > 0) {
-                    pair.second.smuflName = nameIt->second;
-                }
+        // 可选字形（元数据声明的名字）也回填到字形项
+        for (const auto& pair : metadata.optionalGlyphs) {
+            auto it = glyphs.find(pair.second.codepoint);
+            if (it != glyphs.end() && it->second.smuflName.empty()) {
+                it->second.smuflName = pair.first;
             }
+        }
 
-            for (const auto& pair : anchorsByCode) {
-                auto it = m_glyphs.find(pair.first);
-                if (it != m_glyphs.end()) {
-                    it->second.anchors = pair.second;
-                }
+        //! 仍无名的字形：字体自带的字形名若被元数据用作键（Gootville 的 "u0266D"、
+        //! MuseJazz 的 "cClefFrench"…），沿用它——否则这些条目对不上字形，
+        //! bbox/advance 不会随轮廓更新，锚点也不可见
+        for (auto& pair : glyphs) {
+            if (!pair.second.smuflName.empty()) {
+                continue;
             }
-        } else {
-            LOGW() << "metadata not loaded: " << metaRet.text();
+            auto nameIt = fontGlyphNames.find(pair.first);
+            if (nameIt != fontGlyphNames.end() && metaOut.glyphKeys.count(nameIt->second) > 0) {
+                pair.second.smuflName = nameIt->second;
+            }
+        }
+
+        for (const auto& pair : anchorsByCode) {
+            auto it = glyphs.find(pair.first);
+            if (it != glyphs.end()) {
+                it->second.anchors = pair.second;
+            }
         }
     }
 
-    if (m_metadata.fontName.empty()) {
-        m_metadata.fontName = io::FileInfo(fontPath).baseName().toStdString();
+    if (metadata.fontName.empty()) {
+        metadata.fontName = io::FileInfo(fontPath).baseName().toStdString();
     }
 
-    m_currentGlyph = m_glyphs.count(DEFAULT_CURRENT_GLYPH) ? DEFAULT_CURRENT_GLYPH : m_glyphs.begin()->first;
+    m_smuflDb = &db;
+    m_fontPath = fontPath;
+    m_metadataPath = std::move(loadedMetadataPath);
+    m_upem = faceData.upem;
+    m_ascender = faceData.ascender;
+    m_descender = faceData.descender;
+    m_sourceFsType = faceData.fsType;
+    m_sourceLegalNameRecords = std::move(faceData.legalNameRecords);
+
+    //! 本模块自己写出的字体可以无损地再写一遍；外来字体首次被覆盖前要留备份
+    m_backupBeforeOverwrite = faceData.vendorId != FontFaceReader::VENDOR_ID;
+    m_neverSaved = false;
+
+    m_glyphs = std::move(glyphs);
+    m_metadata = std::move(metadata);
+    m_currentGlyph = m_glyphs.count(DEFAULT_CURRENT_GLYPH)
+                     ? DEFAULT_CURRENT_GLYPH
+                     : (m_glyphs.empty() ? 0 : m_glyphs.begin()->first);
 
     return make_ok();
 }
