@@ -34,7 +34,12 @@ message(STATUS "Configuring ${MODULE_TEST}")
 get_property(gmock_LIBS GLOBAL PROPERTY gmock_LIBS)
 get_property(gmock_INCLUDE_DIRS GLOBAL PROPERTY gmock_INCLUDE_DIRS)
 
-add_executable(${MODULE_TEST}
+set(_unit_test_exclude_from_all "")
+if (MUSE_UNIT_TESTS_EXCLUDE_FROM_ALL)
+    set(_unit_test_exclude_from_all EXCLUDE_FROM_ALL)
+endif()
+
+add_executable(${MODULE_TEST} ${_unit_test_exclude_from_all}
     ${CMAKE_CURRENT_LIST_DIR}/gmain.cpp
     ${CMAKE_CURRENT_LIST_DIR}/environment.cpp
     ${CMAKE_CURRENT_LIST_DIR}/environment.h
@@ -85,3 +90,6 @@ target_link_libraries(${MODULE_TEST}
     )
 
 add_test(NAME ${MODULE_TEST} COMMAND ${MODULE_TEST})
+if (TARGET unit_tests AND NOT MODULE_TEST STREQUAL "vtests")
+    add_dependencies(unit_tests ${MODULE_TEST})
+endif()

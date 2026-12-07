@@ -32,6 +32,21 @@ add_compile_definitions($<$<CONFIG:Debug>:QT_QML_DEBUG>)
 add_compile_definitions($<$<NOT:$<CONFIG:Debug>>:NDEBUG>)
 add_compile_definitions($<$<NOT:$<CONFIG:Debug>>:QT_NO_DEBUG>)
 
+# Override default -g in Debug builds to keep object/archive disk usage compact
+if(MUSE_COMPILE_DEBUG_INFO STREQUAL "line-tables")
+    if(CC_IS_CLANG)
+        add_compile_options($<$<AND:$<CONFIG:Debug>,$<COMPILE_LANGUAGE:C,CXX,OBJC,OBJCXX>>:-gline-tables-only>)
+    elseif(CC_IS_GCC OR CC_IS_MINGW)
+        add_compile_options($<$<AND:$<CONFIG:Debug>,$<COMPILE_LANGUAGE:C,CXX,OBJC,OBJCXX>>:-g1>)
+    endif()
+elseif(MUSE_COMPILE_DEBUG_INFO STREQUAL "none")
+    if(CC_IS_CLANG OR CC_IS_GCC OR CC_IS_MINGW)
+        add_compile_options($<$<AND:$<CONFIG:Debug>,$<COMPILE_LANGUAGE:C,CXX,OBJC,OBJCXX>>:-g0>)
+    endif()
+elseif(NOT MUSE_COMPILE_DEBUG_INFO STREQUAL "full")
+    message(FATAL_ERROR "Invalid MUSE_COMPILE_DEBUG_INFO='${MUSE_COMPILE_DEBUG_INFO}' (expected: line-tables, full, none)")
+endif()
+
 # String debug hack
 if(MUSE_COMPILE_STRING_DEBUG_HACK AND CC_IS_CLANG)
     add_compile_definitions($<$<CONFIG:Debug>:MUSE_STRING_DEBUG_HACK>)

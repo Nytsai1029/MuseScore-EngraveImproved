@@ -72,9 +72,12 @@ option(MUSE_COMPILE_BUILD_64 "Build 64 bit version" ON)
 option(MUSE_COMPILE_ASAN "Enable Address Sanitizer" OFF)
 option(MUSE_COMPILE_USE_PCH "Use precompiled headers." ON)
 option(MUSE_COMPILE_STRING_DEBUG_HACK "Enable string debug hack (only clang)" ON)
+set(MUSE_COMPILE_DEBUG_INFO "line-tables" CACHE STRING "Debug info level for Debug builds (line-tables, full, none)")
+set_property(CACHE MUSE_COMPILE_DEBUG_INFO PROPERTY STRINGS "line-tables" "full" "none")
 
 # === Tests ===
 option(MUSE_ENABLE_UNIT_TESTS "Build framework unit tests" ON)
+option(MUSE_UNIT_TESTS_EXCLUDE_FROM_ALL "Exclude unit test targets from default ALL build (build on demand)" ON)
 option(MUSE_ENABLE_UNIT_TESTS_CODE_COVERAGE "Enable code coverage for unit tests" OFF)
 
 # === Tools ===
