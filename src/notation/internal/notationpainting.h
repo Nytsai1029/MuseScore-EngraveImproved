@@ -81,6 +81,7 @@ private:
 
     muse::async::Notification m_viewModeChanged;
     mutable LedgerGuidesCache m_ledgerGuidesCache;
+    mutable uint64_t m_ledgerGuidesVisualRevision = 0;
 };
 }
 

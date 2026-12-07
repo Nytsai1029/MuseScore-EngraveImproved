@@ -671,7 +671,16 @@ public:
     void setShowSoundFlags(bool v);
     void setShowAlignmentGuides(bool v);
     void setMarkIrregularMeasures(bool v);
-    void setShowInstrumentNames(bool v) { m_showInstrumentNames = v; }
+    void setShowInstrumentNames(bool v)
+    {
+        if (m_showInstrumentNames != v) {
+            m_showInstrumentNames = v;
+            bumpVisualRevision();
+        }
+    }
+
+    uint64_t visualRevision() const { return m_visualRevision; }
+    void bumpVisualRevision() { ++m_visualRevision; }
 
     void hideAnchors();
     void setShowAnchors(const ShowAnchors& showAnchors);
@@ -1263,6 +1272,7 @@ private:
     bool m_layoutUpToDate = false;
     bool m_layoutFingerprintCheckPending = false;   // see LayoutFingerprintCheck
     bool m_needSetUpTempoMap = true;
+    uint64_t m_visualRevision = 0;
 
     std::map<String, String> m_metaTags;
 

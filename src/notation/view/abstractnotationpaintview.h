@@ -236,6 +236,7 @@ protected:
     ScoreTileCache& tileCache() { return m_tileCache; }
     void invalidateScoreCache();
     void invalidateSelectionTiles();
+    bool syncScoreVisualRevision();
     void scheduleRedraw(const muse::RectF& rect = muse::RectF());
 
     virtual void onNotationSetup();
@@ -368,6 +369,8 @@ private:
     bool m_prevSelectionWasFull = false;
     bool m_isInteractiveZoom = false;
     QTimer m_zoomSettleTimer;
+    bool m_hasScoreVisualRevision = false;
+    uint64_t m_lastScoreVisualRevision = 0;
     mutable bool m_cachedContentRectValid = false;
     mutable muse::RectF m_cachedContentRect;
 };

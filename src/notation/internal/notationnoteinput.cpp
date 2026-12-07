@@ -387,6 +387,7 @@ void NotationNoteInput::endNoteInput(bool resetState)
             el.front()->setSelected(false);
         }
         is.setSlur(0);
+        score()->bumpVisualRevision();
     }
 
     if (resetState) {
@@ -799,6 +800,7 @@ void NotationNoteInput::addSlur(mu::engraving::Slur* slur)
         std::vector<mu::engraving::SpannerSegment*> slurSpannerSegments = slur->spannerSegments();
         if (!slurSpannerSegments.empty()) {
             slurSpannerSegments.front()->setSelected(true);
+            score()->bumpVisualRevision();
         }
     }
 
@@ -816,6 +818,7 @@ void NotationNoteInput::resetSlur()
     }
 
     score()->deselect(slur);
+    score()->bumpVisualRevision();
 
     addSlur(nullptr);
 }
@@ -827,9 +830,18 @@ void NotationNoteInput::addTie()
     // Calls `startEdit` internally
     score()->cmdAddTie();
 
+    if (shouldSetupInputNote()) {
+        setupInputNote();
+    }
+
+    notifyNoteAddedChanged();
     notifyAboutStateChanged();
 
     MScoreErrorsController(iocContext()).checkAndShowMScoreError();
+
+    if (mu::engraving::ChordRest* chordRest = state().cr()) {
+        m_interaction->showItem(chordRest);
+    }
 }
 
 void NotationNoteInput::addLaissezVib()

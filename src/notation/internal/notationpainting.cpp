@@ -220,6 +220,12 @@ void NotationPainting::paintLedgerGuides(Painter* painter, const Page* page, con
 
     const bool isSpacesShown = spatium * 0.5 >= LEDGER_GUIDES_MIN_STEP;
 
+    const uint64_t visualRev = score()->visualRevision();
+    if (m_ledgerGuidesVisualRevision != visualRev) {
+        m_ledgerGuidesCache.clear();
+        m_ledgerGuidesVisualRevision = visualRev;
+    }
+
     const std::vector<LedgerGuide> guides = ledgerGuides(page, visibleRect, m_ledgerGuidesCache);
     if (guides.empty()) {
         return;

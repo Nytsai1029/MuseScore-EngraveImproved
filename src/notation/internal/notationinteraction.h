@@ -43,6 +43,8 @@
 #include "engraving/types/symid.h"
 #include "scorecallbacks.h"
 
+class Notation_CacheInvalidationTests_AlignmentGuideLinesActivateInteractionVisualOverlay_Test;
+
 namespace mu::engraving {
 class Lasso;
 }
@@ -418,6 +420,8 @@ private:
     // Sorting using this function will place the elements that are the most
     // interesting to be selected at the end of the list
     static bool elementIsLess(const mu::engraving::EngravingItem* e1, const mu::engraving::EngravingItem* e2);
+
+    friend class ::Notation_CacheInvalidationTests_AlignmentGuideLinesActivateInteractionVisualOverlay_Test;
 
     void updateGripAnchorLines();
     void updateDragAnchorLines();

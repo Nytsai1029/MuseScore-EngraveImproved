@@ -146,6 +146,7 @@ void SystemLockIndicator::setSelected(bool v)
     EngravingItem::setSelected(v);
     renderer()->layoutItem(this);
     system()->page()->invalidateBspTree();
+    score()->bumpVisualRevision();
 }
 
 String SystemLockIndicator::formatBarsAndBeats() const

@@ -100,6 +100,8 @@ Notation::Notation(const muse::modularity::ContextPtr& iocCtx, mu::engraving::Sc
 
 Notation::~Notation()
 {
+    m_scoreChangesReceiver.disconnectAll();
+
     //! Note Dereference internal pointers before the deallocation of mu::engraving::Score* in order to prevent access to dereferenced object
     //! Makes sense to use std::shared_ptr<mu::engraving::Score*> ubiquitous instead of the raw pointers
     m_parts = nullptr;
@@ -122,7 +124,18 @@ void Notation::setScore(Score* score)
         return;
     }
 
+    m_scoreChangesReceiver.disconnectAll();
+
     m_score = score;
+
+    if (m_score) {
+        m_score->changesChannel().onReceive(&m_scoreChangesReceiver, [this](const ScoreChanges&) {
+            if (m_score && (isMaster() || isOpen())) {
+                notifyAboutNotationChanged();
+            }
+        });
+    }
+
     m_scoreInited.notify();
 }
 

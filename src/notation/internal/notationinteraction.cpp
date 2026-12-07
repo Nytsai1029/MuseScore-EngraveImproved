@@ -411,7 +411,7 @@ bool NotationInteraction::hasActiveVisualOverlay() const
         return true;
     }
 
-    if (!m_anchorLines.empty()) {
+    if (!m_anchorLines.empty() || (!m_alignmentGuideLines.empty() && score()->showAlignmentGuides())) {
         return true;
     }
 
@@ -448,6 +448,7 @@ muse::RectF NotationInteraction::activeOverlayLogicalRect() const
     // Complex multi-item / full-canvas overlays fall back to viewport bounds.
     if (shouldDrawInputPreview()
         || !m_anchorLines.empty()
+        || (!m_alignmentGuideLines.empty() && score()->showAlignmentGuides())
         || (m_lasso && !m_lasso->isEmpty())
         || m_dropData.elementDropData.has_value()
         || m_dropData.rangeDropData.has_value()
@@ -474,6 +475,15 @@ muse::RectF NotationInteraction::activeOverlayLogicalRect() const
         }
         const double pad = score()->style().spatium() * 4.0;
         uniteRect(r.adjusted(-pad, -pad, pad, pad));
+
+        if (m_editData.element->gripsCount() > 0) {
+            if (m_editData.grip.empty()) {
+                return RectF();
+            }
+            for (const RectF& gripRect : m_editData.grip) {
+                uniteRect(gripRect.adjusted(-pad, -pad, pad, pad));
+            }
+        }
     } else if (m_selection) {
         if (const EngravingItem* sel = m_selection->element(); sel && (sel->isTextBase() || sel->isLedgerLine())) {
             const RectF r = sel->canvasBoundingRect();
@@ -5010,6 +5020,7 @@ void NotationInteraction::startEditElement(EngravingItem* element)
     } else {
         element->startEdit(m_editData);
         m_editData.element = element;
+        notifyAboutNotationChanged();
     }
 }
 

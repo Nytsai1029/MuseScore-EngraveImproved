@@ -381,6 +381,9 @@ void Score::undoRedo(bool undo, EditData* ed)
     }
 
     update(false);
+    for (Score* s : scoreList()) {
+        s->bumpVisualRevision();
+    }
     masterScore()->setPlaylistDirty();    // TODO: flag all individual operations
     updateSelection();
 
@@ -431,6 +434,12 @@ void Score::endCmd(bool rollback, bool layoutAllParts)
     }
 
     cmdState().reset();
+
+    if (!isCurrentCommandEmpty || rollback) {
+        for (Score* s : scoreList()) {
+            s->bumpVisualRevision();
+        }
+    }
 
     if (!isCurrentCommandEmpty && !rollback) {
         changesChannel().send(changes);
@@ -491,12 +500,14 @@ void Score::update(bool resetCmdState, bool layoutAllParts)
     CmdState& cs = ms->cmdState();
     if (updateAll || cs.updateAll()) {
         for (Score* s : scoreList()) {
+            s->bumpVisualRevision();
             for (MuseScoreView* v : s->m_viewer) {
                 v->updateAll();
             }
         }
     } else if (cs.updateRange()) {
         // updateRange updates only current score
+        bumpVisualRevision();
         double d = style().spatium() * .5;
         m_updateState.refresh.adjust(-d, -d, 2 * d, 2 * d);
         for (MuseScoreView* v : m_viewer) {

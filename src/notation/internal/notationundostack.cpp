@@ -30,9 +30,45 @@
 using namespace mu::notation;
 using namespace muse::async;
 
+namespace {
+struct ScopedBoolGuard {
+    bool& flag;
+    bool prev = false;
+    explicit ScopedBoolGuard(bool& f)
+        : flag(f), prev(f)
+    {
+        flag = true;
+    }
+
+    ~ScopedBoolGuard()
+    {
+        flag = prev;
+    }
+};
+}
+
 NotationUndoStack::NotationUndoStack(IGetScore* getScore, Notification notationChanged)
     : m_getScore(getScore), m_notationChanged(notationChanged)
 {
+    if (m_getScore) {
+        m_getScore->scoreInited().onNotify(this, [this]() {
+            subscribeToScoreChanges();
+        });
+        subscribeToScoreChanges();
+    }
+}
+
+void NotationUndoStack::subscribeToScoreChanges()
+{
+    m_changesReceiver.disconnectAll();
+
+    if (mu::engraving::Score* s = score()) {
+        s->changesChannel().onReceive(&m_changesReceiver, [this](const ScoreChanges&) {
+            if (!m_inUndoStackCommand) {
+                notifyAboutStateChanged();
+            }
+        });
+    }
 }
 
 bool NotationUndoStack::canUndo() const
@@ -50,7 +86,10 @@ void NotationUndoStack::undo(mu::engraving::EditData* editData)
         return;
     }
 
-    score()->undoRedo(true, editData);
+    {
+        ScopedBoolGuard guard(m_inUndoStackCommand);
+        score()->undoRedo(true, editData);
+    }
 
     notifyAboutNotationChanged();
     notifyAboutUndoRedo();
@@ -72,7 +111,10 @@ void NotationUndoStack::redo(mu::engraving::EditData* editData)
         return;
     }
 
-    score()->undoRedo(false, editData);
+    {
+        ScopedBoolGuard guard(m_inUndoStackCommand);
+        score()->undoRedo(false, editData);
+    }
 
     notifyAboutNotationChanged();
     notifyAboutUndoRedo();
@@ -91,11 +133,14 @@ void NotationUndoStack::undoRedoToIndex(size_t idx, mu::engraving::EditData* edi
         return;
     }
 
-    while (stack->currentIndex() > idx && stack->canUndo()) {
-        score()->undoRedo(true, editData);
-    }
-    while (stack->currentIndex() < idx && stack->canRedo()) {
-        score()->undoRedo(false, editData);
+    {
+        ScopedBoolGuard guard(m_inUndoStackCommand);
+        while (stack->currentIndex() > idx && stack->canUndo()) {
+            score()->undoRedo(true, editData);
+        }
+        while (stack->currentIndex() < idx && stack->canRedo()) {
+            score()->undoRedo(false, editData);
+        }
     }
 
     notifyAboutNotationChanged();
@@ -139,7 +184,10 @@ void NotationUndoStack::commitChanges()
         return;
     }
 
-    score()->endCmd();
+    {
+        ScopedBoolGuard guard(m_inUndoStackCommand);
+        score()->endCmd();
+    }
 
     notifyAboutStateChanged();
 }

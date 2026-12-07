@@ -45,6 +45,7 @@
 #include "mocks/controlledviewmock.h"
 #include "mocks/globalcontextmock.h"
 #include "mocks/notationconfigurationmock.h"
+#include "mocks/notationelementsmock.h"
 #include "mocks/notationinteractionmock.h"
 #include "mocks/notationmock.h"
 #include "mocks/notationselectionmock.h"
@@ -52,8 +53,16 @@
 #include "mocks/notationstylemock.h"
 #include "playback/tests/mocks/playbackcontrollermock.h"
 
+#include "engraving/dom/chord.h"
+#include "engraving/dom/factory.h"
+#include "engraving/dom/layoutbreak.h"
+#include "engraving/dom/masterscore.h"
+#include "engraving/dom/measure.h"
 #include "engraving/dom/mscore.h"
+#include "engraving/dom/segment.h"
+#include "engraving/dom/slur.h"
 #include "engraving/tests/utils/scorerw.h"
+#include "notation/view/engravingoptions/engravingpreviewrenderer.h"
 
 #include "notation/inotationnoteinput.h"
 #include "notation/inotationpainting.h"
@@ -1157,6 +1166,7 @@ public:
     using AbstractNotationPaintView::setTileCacheEnabled;
     using AbstractNotationPaintView::isInteractiveZoomActive;
     using AbstractNotationPaintView::invalidateSelectionTiles;
+    using AbstractNotationPaintView::syncScoreVisualRevision;
     using AbstractNotationPaintView::tileCache;
     using AbstractNotationPaintView::inputController;
     using AbstractNotationPaintView::paint;
@@ -2050,4 +2060,148 @@ TEST_F(NotationViewViewportInsetsTests, TileCache_InteractiveZoomActivatesOnScal
         QCoreApplication::processEvents(QEventLoop::AllEvents, 20);
     }
     EXPECT_FALSE(paintView.isInteractiveZoomActive());
+}
+
+TEST_F(NotationViewViewportInsetsTests, TileCache_SyncScoreVisualRevisionInvalidatesOnEngineChange)
+{
+    EngravingPreviewRenderer renderer(nullptr);
+    ASSERT_TRUE(renderer.setMusic(QStringLiteral("c''4 r4 r2")));
+
+    mu::engraving::MasterScore* score = const_cast<mu::engraving::MasterScore*>(renderer.score());
+    ASSERT_TRUE(score);
+    score->doLayout();
+
+    auto viewState = std::make_shared<TestNotationViewState>();
+    auto painting = std::make_shared<RecordingNotationPainting>();
+    auto noteInput = std::make_shared<TestNotationNoteInput>();
+    auto elements = std::make_shared<NiceMock<NotationElementsMock> >();
+    auto uiConfig = std::make_shared<NiceMock<muse::ui::UiConfigurationMock> >();
+    auto uiCtxResolver = std::make_shared<TestUiContextResolver>();
+    auto dispatcher = std::make_shared<TestActionsDispatcher>();
+    auto playbackCtrl = std::make_shared<NiceMock<playback::PlaybackControllerMock> >();
+
+    const QPixmap emptyPixmap;
+    const muse::ui::ThemeInfo emptyTheme;
+
+    ON_CALL(*m_notation, viewState()).WillByDefault(Return(viewState));
+    ON_CALL(*m_notation, painting()).WillByDefault(Return(painting));
+    ON_CALL(*m_notation, interaction()).WillByDefault(Return(m_interaction));
+    ON_CALL(*m_notation, elements()).WillByDefault(Return(elements));
+    ON_CALL(*m_notation, viewMode()).WillByDefault(Return(ViewMode::PAGE));
+    ON_CALL(*m_interaction, noteInput()).WillByDefault(Return(noteInput));
+    ON_CALL(*elements, msScore()).WillByDefault(Return(score));
+    ON_CALL(*playbackCtrl, isPlaying()).WillByDefault(Return(false));
+    ON_CALL(*m_configuration, backgroundUseColor()).WillByDefault(Return(true));
+    ON_CALL(*m_configuration, backgroundColor()).WillByDefault(Return(QColor(21, 22, 26)));
+    ON_CALL(*m_configuration, backgroundWallpaper()).WillByDefault(ReturnRef(emptyPixmap));
+    ON_CALL(*m_configuration, isLimitCanvasScrollArea()).WillByDefault(Return(false));
+    ON_CALL(*uiConfig, currentTheme()).WillByDefault(ReturnRef(emptyTheme));
+
+    ScopedPaintViewIoc iocGuard(m_configuration, uiConfig, uiCtxResolver, dispatcher, m_globalContext, playbackCtrl);
+
+    TestNotationPaintView paintView;
+    paintView.setWidth(1440.0);
+    paintView.setHeight(900.0);
+    paintView.setTileCacheEnabled(true);
+    paintView.load();
+    paintView.setNotation(m_notation);
+
+    // Baseline sync latches initial score revision without redundant invalidation
+    paintView.tileCache().resetPendingInvalidations();
+    EXPECT_FALSE(paintView.syncScoreVisualRevision());
+    EXPECT_FALSE(paintView.tileCache().isFullInvalidationPending());
+
+    // Any engine-level layout/mutation bumps visualRevision -> next sync invalidates tile cache
+    score->doLayout();
+    EXPECT_TRUE(paintView.syncScoreVisualRevision());
+    EXPECT_TRUE(paintView.tileCache().isFullInvalidationPending());
+
+    // Subsequent sync with unchanged revision does not re-invalidate
+    paintView.tileCache().resetPendingInvalidations();
+    EXPECT_FALSE(paintView.syncScoreVisualRevision());
+    EXPECT_FALSE(paintView.tileCache().isFullInvalidationPending());
+}
+
+TEST_F(NotationViewViewportInsetsTests, TileCache_MultiSegmentSpannerSelectionInvalidatesAllSegments)
+{
+    EngravingPreviewRenderer renderer(nullptr);
+    ASSERT_TRUE(renderer.setMusic(QStringLiteral("c''4 r4 r2 | d''4 r4 r2")));
+
+    mu::engraving::MasterScore* score = const_cast<mu::engraving::MasterScore*>(renderer.score());
+    ASSERT_TRUE(score);
+
+    mu::engraving::Measure* m1 = score->firstMeasure();
+    ASSERT_TRUE(m1);
+    mu::engraving::Measure* m2 = m1->nextMeasure();
+    ASSERT_TRUE(m2);
+
+    mu::engraving::LayoutBreak* lb = mu::engraving::Factory::createLayoutBreak(m1);
+    lb->setLayoutBreakType(mu::engraving::LayoutBreakType::LINE);
+    m1->add(lb);
+
+    mu::engraving::Chord* c1 = mu::engraving::toChord(m1->first(mu::engraving::SegmentType::ChordRest)->element(0));
+    mu::engraving::Chord* c2 = mu::engraving::toChord(m2->first(mu::engraving::SegmentType::ChordRest)->element(0));
+    ASSERT_TRUE(c1 && c2);
+
+    mu::engraving::Slur* slur = score->addSlur(c1, c2, nullptr);
+    score->doLayout();
+    ASSERT_TRUE(slur);
+    ASSERT_GE(slur->spannerSegments().size(), 2u);
+
+    auto viewState = std::make_shared<TestNotationViewState>();
+    auto painting = std::make_shared<RecordingNotationPainting>();
+    auto noteInput = std::make_shared<TestNotationNoteInput>();
+    auto elements = std::make_shared<NiceMock<NotationElementsMock> >();
+    auto uiConfig = std::make_shared<NiceMock<muse::ui::UiConfigurationMock> >();
+    auto uiCtxResolver = std::make_shared<TestUiContextResolver>();
+    auto dispatcher = std::make_shared<TestActionsDispatcher>();
+    auto playbackCtrl = std::make_shared<NiceMock<playback::PlaybackControllerMock> >();
+
+    const QPixmap emptyPixmap;
+    const muse::ui::ThemeInfo emptyTheme;
+
+    bool isNone = true;
+    std::vector<EngravingItem*> selectedElements;
+
+    ON_CALL(*m_notation, viewState()).WillByDefault(Return(viewState));
+    ON_CALL(*m_notation, painting()).WillByDefault(Return(painting));
+    ON_CALL(*m_notation, interaction()).WillByDefault(Return(m_interaction));
+    ON_CALL(*m_notation, elements()).WillByDefault(Return(elements));
+    ON_CALL(*m_notation, viewMode()).WillByDefault(Return(ViewMode::PAGE));
+    ON_CALL(*m_interaction, noteInput()).WillByDefault(Return(noteInput));
+    ON_CALL(*elements, msScore()).WillByDefault(Return(score));
+    ON_CALL(*m_selection, isNone()).WillByDefault([&]() { return isNone; });
+    ON_CALL(*m_selection, isRange()).WillByDefault(Return(false));
+    ON_CALL(*m_selection, elements()).WillByDefault(ReturnRef(selectedElements));
+    ON_CALL(*playbackCtrl, isPlaying()).WillByDefault(Return(false));
+    ON_CALL(*m_configuration, backgroundUseColor()).WillByDefault(Return(true));
+    ON_CALL(*m_configuration, backgroundColor()).WillByDefault(Return(QColor(21, 22, 26)));
+    ON_CALL(*m_configuration, backgroundWallpaper()).WillByDefault(ReturnRef(emptyPixmap));
+    ON_CALL(*m_configuration, isLimitCanvasScrollArea()).WillByDefault(Return(false));
+    ON_CALL(*uiConfig, currentTheme()).WillByDefault(ReturnRef(emptyTheme));
+
+    ScopedPaintViewIoc iocGuard(m_configuration, uiConfig, uiCtxResolver, dispatcher, m_globalContext, playbackCtrl);
+
+    TestNotationPaintView paintView;
+    paintView.setWidth(1440.0);
+    paintView.setHeight(900.0);
+    paintView.setTileCacheEnabled(true);
+    paintView.load();
+    paintView.setNotation(m_notation);
+
+    // Selecting ONLY the first SpannerSegment must invalidate ALL sibling segments across systems
+    paintView.tileCache().resetPendingInvalidations();
+    selectedElements = { slur->spannerSegments().front() };
+    isNone = false;
+    paintView.invalidateSelectionTiles();
+    EXPECT_FALSE(paintView.tileCache().isFullInvalidationPending());
+    EXPECT_EQ(paintView.tileCache().pendingDirtyRectCount(), slur->spannerSegments().size());
+
+    // Deselecting must invalidate ALL previously recorded segment rects so no stale highlight remains
+    paintView.tileCache().resetPendingInvalidations();
+    selectedElements.clear();
+    isNone = true;
+    paintView.invalidateSelectionTiles();
+    EXPECT_FALSE(paintView.tileCache().isFullInvalidationPending());
+    EXPECT_EQ(paintView.tileCache().pendingDirtyRectCount(), slur->spannerSegments().size());
 }
