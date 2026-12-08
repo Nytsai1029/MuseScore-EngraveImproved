@@ -43,6 +43,7 @@ AtGlassSurface {
     tier: "strip"
     backdrop: root.glassBackdrop
     radius: AtStyle.stripRadius
+    interactive: true
 
     implicitWidth: Math.min(root.maxWidth, strip.implicitWidth + 16)
     implicitHeight: strip.height + 10

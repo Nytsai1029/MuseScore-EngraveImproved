@@ -42,7 +42,7 @@ void main() {
     if (gradeEnabled > 0.5) {
         vec3 maxRgb = vec3(clamp(acc.a, 0.0, 1.0));
         vec3 rgb = clamp(acc.rgb + vec3(brightness * acc.a), vec3(0.0), maxRgb);
-        float luma = dot(rgb, vec3(0.299, 0.587, 0.114));
+        float luma = dot(rgb, vec3(0.2126, 0.7152, 0.0722));
         rgb = clamp(mix(vec3(luma), rgb, 1.0 + saturation), vec3(0.0), maxRgb);
         acc.rgb = rgb;
     }

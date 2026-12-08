@@ -71,9 +71,9 @@ FocusScope {
         }
         if (useNativeGlass) {
             if (ui.theme.isDark) {
-                return Qt.rgba(38 / 255, 41 / 255, 50 / 255, isAtelierTinted ? 0.66 : 0.46)
+                return Qt.rgba(34 / 255, 37 / 255, 46 / 255, isAtelierTinted ? 0.24 : 0.08)
             }
-            return Qt.rgba(1, 1, 1, isAtelierTinted ? 0.68 : 0.48)
+            return Qt.rgba(1, 1, 1, isAtelierTinted ? 0.28 : 0.10)
         }
         if (ui.theme.isDark) {
             return Qt.rgba(40 / 255, 43 / 255, 52 / 255, isAtelierTinted ? 0.95 : 0.90)
@@ -90,9 +90,9 @@ FocusScope {
         }
         if (useNativeGlass) {
             if (ui.theme.isDark) {
-                return Qt.rgba(24 / 255, 26 / 255, 33 / 255, isAtelierTinted ? 0.72 : 0.54)
+                return Qt.rgba(22 / 255, 24 / 255, 31 / 255, isAtelierTinted ? 0.30 : 0.12)
             }
-            return Qt.rgba(244 / 255, 246 / 255, 251 / 255, isAtelierTinted ? 0.62 : 0.40)
+            return Qt.rgba(244 / 255, 246 / 255, 251 / 255, isAtelierTinted ? 0.22 : 0.06)
         }
         if (ui.theme.isDark) {
             return Qt.rgba(28 / 255, 30 / 255, 37 / 255, isAtelierTinted ? 0.96 : 0.92)
@@ -187,6 +187,7 @@ FocusScope {
         StyledRectangularShadow {
             anchors.fill: contentBackground
             visible: root.useDropShadow
+                     && !root.useNativeGlass
                      && ui.isEffectsAllowed
                      && GraphicsInfo.api !== GraphicsInfo.Software
                      && (!root.isAtelier || !root.isAtelierHighContrast)
@@ -231,7 +232,7 @@ FocusScope {
         Rectangle {
             anchors.fill: parent
             anchors.margins: 1
-            visible: root.isAtelier && !root.isAtelierHighContrast
+            visible: root.isAtelier && !root.isAtelierHighContrast && !root.useNativeGlass
 
             color: "transparent"
             radius: Math.max(0, contentBackground.radius - 1)
@@ -242,6 +243,7 @@ FocusScope {
         Rectangle {
             id: contentBorder
             anchors.fill: parent
+            visible: !root.useNativeGlass
 
             color: "transparent"
             radius: contentBackground.radius

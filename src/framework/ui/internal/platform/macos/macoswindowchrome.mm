@@ -40,6 +40,7 @@ namespace {
 // Core Animation commits layer updates at order 2000000; run just before commit.
 constexpr CFIndex CORE_ANIMATION_COMMIT_ORDER = 2000000;
 constexpr NSInteger GLASS_STYLE_REGULAR = 0;
+constexpr NSInteger GLASS_STYLE_CLEAR = 1;
 
 struct WindowChromeState {
     QPointer<QWindow> window;
@@ -121,20 +122,29 @@ NSColor* atelierSolidBackgroundColor(const WindowChromeConfig& config)
 NSColor* calibratedGlassTintColor(const WindowChromeConfig& config)
 {
     const bool isPopover = (config.mode == WindowChromeMode::FloatingPopover);
+    const bool isSidebarShell = (config.mode == WindowChromeMode::UnifiedCustom);
     if (config.isDark) {
         if (isPopover) {
-            const CGFloat alpha = config.isTinted ? 0.34 : 0.16;
+            const CGFloat alpha = config.isTinted ? 0.26 : 0.08;
             return [NSColor colorWithSRGBRed:28.0 / 255.0 green:30.0 / 255.0 blue:38.0 / 255.0 alpha:alpha];
         }
-        const CGFloat alpha = config.isTinted ? 0.38 : 0.20;
+        if (isSidebarShell) {
+            const CGFloat alpha = config.isTinted ? 0.26 : 0.09;
+            return [NSColor colorWithSRGBRed:26.0 / 255.0 green:28.0 / 255.0 blue:35.0 / 255.0 alpha:alpha];
+        }
+        const CGFloat alpha = config.isTinted ? 0.28 : 0.11;
         return [NSColor colorWithSRGBRed:24.0 / 255.0 green:25.0 / 255.0 blue:31.0 / 255.0 alpha:alpha];
     }
 
     if (isPopover) {
-        const CGFloat alpha = config.isTinted ? 0.34 : 0.16;
+        const CGFloat alpha = config.isTinted ? 0.24 : 0.06;
         return [NSColor colorWithSRGBRed:250.0 / 255.0 green:251.0 / 255.0 blue:255.0 / 255.0 alpha:alpha];
     }
-    const CGFloat alpha = config.isTinted ? 0.38 : 0.18;
+    if (isSidebarShell) {
+        const CGFloat alpha = config.isTinted ? 0.25 : 0.07;
+        return [NSColor colorWithSRGBRed:248.0 / 255.0 green:250.0 / 255.0 blue:254.0 / 255.0 alpha:alpha];
+    }
+    const CGFloat alpha = config.isTinted ? 0.28 : 0.09;
     return [NSColor colorWithSRGBRed:246.0 / 255.0 green:248.0 / 255.0 blue:252.0 / 255.0 alpha:alpha];
 }
 
@@ -164,7 +174,11 @@ void configureLiquidGlassView(NSView* glassView, const WindowChromeConfig& confi
 
     SEL setStyleSel = NSSelectorFromString(@"setStyle:");
     if ([glassView respondsToSelector:setStyleSel]) {
-        reinterpret_cast<void (*)(id, SEL, NSInteger)>(objc_msgSend)(glassView, setStyleSel, GLASS_STYLE_REGULAR);
+        // Use Apple's public Regular Liquid Glass style (adaptive scrim + live specular rim).
+        // GLASS_STYLE_CLEAR (1) is reserved for media-backed controls that supply their own scrim.
+        const NSInteger style = GLASS_STYLE_REGULAR;
+        (void)GLASS_STYLE_CLEAR;
+        reinterpret_cast<void (*)(id, SEL, NSInteger)>(objc_msgSend)(glassView, setStyleSel, style);
     }
 
     SEL setCornerRadiusSel = NSSelectorFromString(@"setCornerRadius:");
@@ -223,16 +237,19 @@ void stopRunLoopObserver(WindowChromeState* state)
     state->runLoopObserver = nullptr;
 }
 
-void updateGlassViewGeometry(WindowChromeState* state, NSView* qtView)
+bool updateGlassViewGeometry(WindowChromeState* state, NSView* qtView)
 {
     if (!state || !state->glassView || !qtView) {
-        return;
+        return false;
     }
 
     NSView* parentView = qtView.superview;
     if (!parentView) {
-        return;
+        return false;
     }
+
+    const BOOL wasHidden = [state->glassView isHidden];
+    const NSRect oldFrame = state->glassView.frame;
 
     if (state->glassView.superview != parentView) {
         [state->glassView removeFromSuperview];
@@ -247,7 +264,7 @@ void updateGlassViewGeometry(WindowChromeState* state, NSView* qtView)
                                     || state->customOpacity <= 0.001);
         if (emptyOrHidden) {
             [state->glassView setHidden:YES];
-            return;
+            return !wasHidden;
         }
 
         [state->glassView setHidden:NO];
@@ -278,6 +295,8 @@ void updateGlassViewGeometry(WindowChromeState* state, NSView* qtView)
     } else if ([state->glassView isKindOfClass:[NSVisualEffectView class]]) {
         configureVisualEffectView(static_cast<NSVisualEffectView*>(state->glassView), state->config, effectiveRadius);
     }
+
+    return (wasHidden != [state->glassView isHidden]) || !NSEqualRects(oldFrame, state->glassView.frame);
 }
 
 bool ensureGlassViewMounted(WindowChromeState* state, NSView* qtView)
@@ -509,13 +528,13 @@ WindowChromeState* getOrCreateState(QWindow* window)
     return state;
 }
 
-void syncWindowShadow(QWindow* window, NSWindow* nsWindow)
+void syncWindowShadow(QWindow* window, NSWindow* nsWindow, bool forceNativeShadow = false)
 {
     if (!window || !nsWindow) {
         return;
     }
 
-    const bool wantsShadow = !(window->flags() & Qt::NoDropShadowWindowHint);
+    const bool wantsShadow = forceNativeShadow || !(window->flags() & Qt::NoDropShadowWindowHint);
     [nsWindow setHasShadow:wantsShadow ? YES : NO];
     if (wantsShadow) {
         [nsWindow invalidateShadow];
@@ -632,7 +651,8 @@ WindowChromeMetrics MacOSWindowChrome::apply(QWindow* window, const WindowChrome
             removeGlassView(state);
         }
 
-        syncWindowShadow(window, nsWindow);
+        // Native-glass popovers suppress QML's StyledRectangularShadow and rely on AppKit's window shadow.
+        syncWindowShadow(window, nsWindow, metrics.nativeGlassActive);
         return metrics;
     }
 
@@ -682,11 +702,13 @@ void MacOSWindowChrome::updateGlassRegion(QWindow* window, const QRectF& rectInW
         return;
     }
 
-    updateGlassViewGeometry(state, qtView);
+    const bool geometryChanged = updateGlassViewGeometry(state, qtView);
 
-    if (NSWindow* nsWindow = nsWindowForQtView(qtView)) {
-        if (!(window->flags() & Qt::NoDropShadowWindowHint)) {
-            [nsWindow invalidateShadow];
+    if (geometryChanged) {
+        if (NSWindow* nsWindow = nsWindowForQtView(qtView)) {
+            if ([nsWindow hasShadow]) {
+                [nsWindow invalidateShadow];
+            }
         }
     }
 }

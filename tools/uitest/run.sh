@@ -23,6 +23,15 @@
 # so that the interface can be operated and looked at (screenshots) from the command line.
 # The app runs in a profile of its own (MUSE_APP_PROFILE): the settings, the user data, the recent files
 # and the running instances of the user are not touched.
+#
+# By default, Qt runs on the offscreen QPA with QT_QUICK_BACKEND=software for deterministic headless CI
+# (no graphics device needed; GPU shaders and native macOS NSGlassEffectView do not run).
+# Set UITEST_GPU=1 to opt into real GPU rendering: omits QT_QUICK_BACKEND=software and uses native
+# macOS Cocoa + Metal RHI (QT_QPA_PLATFORM=cocoa, QSG_RHI_BACKEND=metal) so liquidglass.frag,
+# separableblur.frag, and NSGlassEffectView render on hardware. GPU mode requires an active macOS GUI
+# session, uses the host display's real size/DPR, and note that QQuickWindow::grabWindow() captures the
+# Qt Metal framebuffer (shaders & in-window glass) while behind-window NSGlassEffectView compositing
+# belongs to WindowServer (use macOS screencapture on the window if you need behind-window desktop glass).
 
 set -euo pipefail
 
@@ -36,6 +45,7 @@ readonly LANGUAGE="${UITEST_LANGUAGE:-zh_CN}"
 readonly SCREEN_SIZE="${UITEST_SCREEN_SIZE:-1600x1000}"
 readonly DPR="${UITEST_DPR:-1}"
 readonly TIMEOUT="${UITEST_TIMEOUT:-120}"
+readonly GPU="${UITEST_GPU:-0}"
 readonly MSCORE_BIN="${UITEST_MSCORE:-${ROOT}/build.install/mscore.app/Contents/MacOS/mscore}"
 
 function usage() {
@@ -54,6 +64,8 @@ function usage() {
         "  UITEST_SCREEN_SIZE  size of the screen which the app sees [${SCREEN_SIZE}]" \
         "  UITEST_DPR          device pixel ratio of that screen (2: a Retina screen) [${DPR}]" \
         "  UITEST_TIMEOUT      seconds after which the app is killed [${TIMEOUT}]" \
+        "  UITEST_GPU          1: real GPU mode (macOS Cocoa + Metal RHI + NSGlassEffectView)" \
+        "                      instead of offscreen/software [${GPU}]" \
         "  UITEST_MSCORE       the app to run [build.install/…/mscore]"
 }
 
@@ -87,15 +99,31 @@ function main() {
     mkdir -p "${out_dir}"
     printf '{ "out_dir": "%s" }\n' "${out_dir}" > "${out_dir}/context.json"
 
-    # Qt reads the path of this file as Latin-1, so it is kept out of the folders of the user,
-    # whose names may have other characters
-    local -r screen_config="$(mktemp "${TMPDIR:-/tmp}/uitest-screen.XXXXXX")"
-    trap 'rm -f "${screen_config}"' EXIT
-    #! NOTE Windows derive their scale factor from logicalDpi / logicalBaseDpi (QHighDpiScaling);
-    # the "dpr" key alone only changes QScreen::devicePixelRatio, not the raster pipeline.
-    # width/height are native pixels, so the logical size stays UITEST_SCREEN_SIZE at any DPR.
-    printf '{ "screens": [ { "name": "uitest", "x": 0, "y": 0, "width": %s, "height": %s, "dpr": %s, "logicalDpi": %s, "logicalBaseDpi": 96 } ] }\n' \
-        "$((${SCREEN_SIZE%x*} * DPR))" "$((${SCREEN_SIZE#*x} * DPR))" "${DPR}" "$((96 * DPR))" > "${screen_config}"
+    local screen_config=""
+    trap '[[ -n "${screen_config}" ]] && rm -f "${screen_config}"' EXIT
+
+    local launch_env=(MUSE_APP_PROFILE="${PROFILE}")
+    if [[ "${GPU}" == "1" ]]; then
+        # Opt-in hardware GPU mode: omit QT_QUICK_BACKEND=software and offscreen QPA so Qt 6 runs on
+        # real macOS Cocoa + Metal RHI (enabling liquidglass.frag, separableblur.frag, and NSGlassEffectView).
+        unset QT_QUICK_BACKEND QT_QPA_PLATFORM
+        if [[ "$(uname)" == "Darwin" ]]; then
+            launch_env+=(QT_QPA_PLATFORM=cocoa QSG_RHI_BACKEND=metal)
+        fi
+    else
+        # Qt reads the path of this file as Latin-1, so it is kept out of the folders of the user,
+        # whose names may have other characters
+        screen_config="$(mktemp "${TMPDIR:-/tmp}/uitest-screen.XXXXXX")"
+        #! NOTE Windows derive their scale factor from logicalDpi / logicalBaseDpi (QHighDpiScaling);
+        # the "dpr" key alone only changes QScreen::devicePixelRatio, not the raster pipeline.
+        # width/height are native pixels, so the logical size stays UITEST_SCREEN_SIZE at any DPR.
+        printf '{ "screens": [ { "name": "uitest", "x": 0, "y": 0, "width": %s, "height": %s, "dpr": %s, "logicalDpi": %s, "logicalBaseDpi": 96 } ] }\n' \
+            "$((${SCREEN_SIZE%x*} * DPR))" "$((${SCREEN_SIZE#*x} * DPR))" "${DPR}" "$((96 * DPR))" > "${screen_config}"
+        launch_env+=(
+            QT_QPA_PLATFORM="offscreen:configfile=${screen_config}"
+            QT_QUICK_BACKEND=software
+        )
+    fi
 
     write_settings
 
@@ -104,11 +132,8 @@ function main() {
         args+=("${score}")
     fi
 
-    # The software renderer of Qt Quick needs no graphics device
     set +e
-    env MUSE_APP_PROFILE="${PROFILE}" \
-        QT_QPA_PLATFORM="offscreen:configfile=${screen_config}" \
-        QT_QUICK_BACKEND=software \
+    env "${launch_env[@]}" \
         "${MSCORE_BIN}" "${args[@]}" > "${log}" 2>&1 &
     local -r app_pid=$!
 

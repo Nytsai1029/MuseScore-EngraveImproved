@@ -107,6 +107,7 @@ Item {
 
         tier: "pill"
         backdrop: root.glassBackdrop
+        interactive: true
         visible: Boolean(root.pageSummary) && width >= 64
 
         MouseArea {
@@ -158,6 +159,7 @@ Item {
 
         tier: "pill"
         backdrop: root.glassBackdrop
+        interactive: true
 
         MouseArea {
             anchors.fill: parent

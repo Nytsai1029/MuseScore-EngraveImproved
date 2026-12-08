@@ -26,9 +26,11 @@ import Muse.Ui 1.0
 import Muse.UiComponents 1.0
 import Muse.GraphicalEffects 1.0
 
-//! NOTE: Unified Apple Liquid Glass surface container for Z1/Z2 Atelier chrome.
-//! Uses single-pass GPU LiquidGlassEffect (with folded ambient + contact elevation shadows)
-//! when available, and skips all GPU nodes completely on Software Renderer or accessibility fallbacks.
+//! NOTE: Unified Apple iOS 26 Liquid Glass surface container for Z1/Z2 Atelier chrome.
+//! Uses single-pass GPU LiquidGlassEffect (dual blurred + raw mipmapped backdrop, squircle meniscus
+//! refraction, Cauchy RGB dispersion, live local-luma adaptive scrim, dual-angle specular rim,
+//! pointer rim glint, and folded dual elevation shadows) when available, and gracefully degrades on
+//! Software Renderer or accessibility fallbacks.
 Item {
     id: root
 
@@ -56,6 +58,8 @@ Item {
     readonly property bool useGpuShadows: !isSoftwareBackend
                                           && shadowEnabled
                                           && !AtStyle.highContrastEffective
+    readonly property bool effectiveHovered: prv.effectiveHovered
+    readonly property vector2d effectiveHoverPos: prv.effectiveHoverPos
 
     function syncBackdropMapping() {
         prv.uvTrigger++
@@ -69,13 +73,52 @@ Item {
 
     Component.onCompleted: Qt.callLater(syncBackdropMapping)
 
+    // Non-intrusive pointer tracking for interactive glass capsules (never blocks clicks or children)
+    HoverHandler {
+        id: internalHover
+        enabled: root.interactive && !AtStyle.highContrastEffective
+        acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
+        blocking: false
+    }
+
     QtObject {
         id: prv
 
         property int uvTrigger: 0
 
+        readonly property bool hasManualHoverPos: Boolean(root.hoverPos)
+                                                  && root.hoverPos.x >= 0
+                                                  && root.hoverPos.y >= 0
+        readonly property bool effectiveHovered: root.hovered || internalHover.hovered
+
+        readonly property vector2d rawEffectiveHoverPos: {
+            if (hasManualHoverPos) {
+                return Qt.vector2d(root.hoverPos.x, root.hoverPos.y)
+            }
+            if (internalHover.hovered && root.width > 0 && root.height > 0) {
+                return Qt.vector2d(internalHover.point.position.x / root.width,
+                                   internalHover.point.position.y / root.height)
+            }
+            return Qt.vector2d(-1, -1)
+        }
+
+        // Hold last valid cursor position while hoverLift fades out so pointer glint decays smoothly in place
+        property vector2d latchedHoverPos: Qt.vector2d(-1, -1)
+        onRawEffectiveHoverPosChanged: {
+            if (rawEffectiveHoverPos.x >= 0 && rawEffectiveHoverPos.y >= 0) {
+                latchedHoverPos = rawEffectiveHoverPos
+            }
+        }
+
+        readonly property vector2d effectiveHoverPos: {
+            if (rawEffectiveHoverPos.x >= 0 && rawEffectiveHoverPos.y >= 0) {
+                return rawEffectiveHoverPos
+            }
+            return hoverLift > 0.001 ? latchedHoverPos : Qt.vector2d(-1, -1)
+        }
+
         readonly property real targetHoverLift: root.interactive
-                                                ? (root.pressed ? 0.55 : (root.hovered ? 1.0 : 0.0))
+                                                ? (root.pressed ? 0.65 : (effectiveHovered ? 1.0 : 0.0))
                                                 : 0.0
         property real hoverLift: targetHoverLift
         Behavior on hoverLift {
@@ -87,7 +130,7 @@ Item {
             switch (root.tier) {
             case "strip": return AtStyle.stripTintTop
             case "pane": return AtStyle.paneTintTop
-            case "popover": return AtStyle.popoverTintTop
+            case "popover": return AtStyle.popoverGlassTintTop
             case "pill":
             default: return AtStyle.pillTintTop
             }
@@ -97,57 +140,118 @@ Item {
             switch (root.tier) {
             case "strip": return AtStyle.stripTintBottom
             case "pane": return AtStyle.paneTintBottom
-            case "popover": return AtStyle.popoverTintBottom
+            case "popover": return AtStyle.popoverGlassTintBottom
             case "pill":
             default: return AtStyle.pillTintBottom
             }
         }
 
+        // High-legibility fallback fill whenever live GPU backdrop glass is unavailable
         readonly property color fallbackTop: {
             if (AtStyle.highContrastEffective || AtStyle.reduceTransparency) {
                 return tintTop
             }
-            if (root.isSoftwareBackend) {
-                if (root.tier === "popover") {
-                    return AtStyle.dark ? "#F5282B34" : "#F5FFFFFF"
-                }
-                return AtStyle.dark ? "#EE272930" : "#EEF9FAFC"
+            if (root.tier === "popover") {
+                return AtStyle.dark ? "#F5303440" : "#F7FFFFFF"
             }
-            return tintTop
+            if (root.tier === "pane") {
+                return AtStyle.dark ? "#F02A2D37" : "#F2FAFBFD"
+            }
+            return AtStyle.dark ? "#EE2E323D" : "#F2FFFFFF"
         }
 
         readonly property color fallbackBottom: {
             if (AtStyle.highContrastEffective || AtStyle.reduceTransparency) {
                 return tintBottom
             }
-            if (root.isSoftwareBackend) {
-                if (root.tier === "popover") {
-                    return AtStyle.dark ? "#F71C1E25" : "#F2F6F8FC"
-                }
-                return AtStyle.dark ? "#F21E2026" : "#EBF0F2F7"
+            if (root.tier === "popover") {
+                return AtStyle.dark ? "#F721242D" : "#F4F5F7FB"
             }
-            return tintBottom
+            if (root.tier === "pane") {
+                return AtStyle.dark ? "#F320222A" : "#EEF0F3F8"
+            }
+            return AtStyle.dark ? "#F222252E" : "#EEF1F4F9"
         }
 
         readonly property color outerBorderColor: root.tier === "popover"
                                                   ? AtStyle.popoverHairline
                                                   : AtStyle.outerHairline
 
+        // Convex squircle meniscus bevel width in logical pixels (pill 10-13, strip 11-14, popover 12-15, pane 13-16)
         readonly property real bevelWidth: {
             switch (root.tier) {
-            case "pane": return 8.5
-            case "strip": return 7.5
-            case "popover": return 7.0
+            case "pane": return 15.0
+            case "popover": return 13.5
+            case "strip": return 12.5
             case "pill":
-            default: return 7.0
+            default: return 12.0
             }
         }
 
-        readonly property real refraction: AtStyle.isTinted
-                                           ? 0.005
-                                           : (root.tier === "pane" ? 0.009 : 0.010)
-        readonly property real dispersion: AtStyle.isTinted ? 0.0005 : 0.0010
+        // vec4(bevelHeightRatio, baseThicknessPx, ior, dispersionScale)
+        readonly property vector4d lensParams: {
+            var tinted = AtStyle.isTinted
+            switch (root.tier) {
+            case "pane":
+                return tinted ? Qt.vector4d(0.38, 7.0, 1.44, 0.022)
+                              : Qt.vector4d(0.48, 8.5, 1.45, 0.045)
+            case "popover":
+                return tinted ? Qt.vector4d(0.52, 9.4, 1.47, 0.028)
+                              : Qt.vector4d(0.68, 11.5, 1.49, 0.055)
+            case "strip":
+                return tinted ? Qt.vector4d(0.56, 9.8, 1.48, 0.032)
+                              : Qt.vector4d(0.72, 12.0, 1.50, 0.065)
+            case "pill":
+            default:
+                return tinted ? Qt.vector4d(0.60, 11.0, 1.50, 0.038)
+                              : Qt.vector4d(0.78, 13.5, 1.52, 0.075)
+            }
+        }
 
+        // vec4(interiorBlurMix, edgeClarity, vibrancySat, darkFloorLift)
+        readonly property vector4d clarityParams: {
+            var tinted = AtStyle.isTinted
+            var dark = AtStyle.dark
+            switch (root.tier) {
+            case "pane":
+                return tinted ? Qt.vector4d(1.00, 0.60, 1.26, dark ? 0.020 : 0.0)
+                              : Qt.vector4d(1.00, 0.68, dark ? 1.40 : 1.38, dark ? 0.030 : 0.0)
+            case "popover":
+                return tinted ? Qt.vector4d(0.95, 0.78, 1.26, dark ? 0.024 : 0.0)
+                              : Qt.vector4d(0.85, 0.85, dark ? 1.40 : 1.38, dark ? 0.036 : 0.0)
+            case "strip":
+                return tinted ? Qt.vector4d(0.82, 0.82, 1.28, dark ? 0.022 : 0.0)
+                              : Qt.vector4d(0.58, 0.95, dark ? 1.46 : 1.44, dark ? 0.034 : 0.0)
+            case "pill":
+            default:
+                return tinted ? Qt.vector4d(0.78, 0.85, 1.28, dark ? 0.024 : 0.0)
+                              : Qt.vector4d(0.50, 1.00, dark ? 1.48 : 1.45, dark ? 0.036 : 0.0)
+            }
+        }
+
+        // vec4(adaptiveAlphaMax, paperTintStrength, grainAmount, darkMode)
+        readonly property vector4d adaptParams: {
+            var tinted = AtStyle.isTinted
+            var dark = AtStyle.dark
+            var darkFlag = dark ? 1.0 : 0.0
+            switch (root.tier) {
+            case "pane":
+                return dark ? Qt.vector4d(tinted ? 0.89 : 0.79, 0.0, 0.005, darkFlag)
+                            : Qt.vector4d(tinted ? 0.86 : 0.76, tinted ? 0.07 : 0.05, 0.005, darkFlag)
+            case "popover":
+                return dark ? Qt.vector4d(tinted ? 0.91 : 0.82, 0.0, 0.005, darkFlag)
+                            : Qt.vector4d(tinted ? 0.88 : 0.80, tinted ? 0.07 : 0.05, 0.005, darkFlag)
+            case "strip":
+                return dark ? Qt.vector4d(tinted ? 0.85 : 0.74, 0.0, 0.0, darkFlag)
+                            : Qt.vector4d(tinted ? 0.80 : 0.66, tinted ? 0.08 : 0.06, 0.0, darkFlag)
+            case "pill":
+            default:
+                return dark ? Qt.vector4d(tinted ? 0.84 : 0.72, 0.0, 0.0, darkFlag)
+                            : Qt.vector4d(tinted ? 0.78 : 0.64, tinted ? 0.08 : 0.06, 0.0, darkFlag)
+            }
+        }
+
+        // Strengthened two-layer elevation shadow (distinct contact + ambient lift over white paper in Light mode)
         readonly property real contactOffsetY: (root.tier === "pane" || root.tier === "popover") ? 2 : 1
         readonly property real contactBlur: {
             if (root.tier === "popover") {
@@ -156,49 +260,45 @@ Item {
             if (root.tier === "pane") {
                 return AtStyle.dark ? 6 : 5
             }
-            return AtStyle.dark ? 4 : 3
+            return AtStyle.dark ? 4 : 3.5
         }
         readonly property color contactColor: {
             if (root.tier === "popover") {
-                return AtStyle.dark ? Qt.rgba(0, 0, 0, 0.50) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.10)
+                return AtStyle.dark ? Qt.rgba(0, 0, 0, 0.54) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.18)
             }
             if (root.tier === "pane") {
-                return AtStyle.dark ? Qt.rgba(0, 0, 0, 0.45) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.07)
+                return AtStyle.dark ? Qt.rgba(0, 0, 0, 0.46) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.15)
             }
-            return AtStyle.dark ? Qt.rgba(0, 0, 0, 0.40) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.08)
+            return AtStyle.dark ? Qt.rgba(0, 0, 0, 0.42) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.16)
         }
 
         readonly property real ambientOffsetY: {
             if (root.tier === "popover") {
-                return AtStyle.dark ? 18 : 16
+                return AtStyle.dark ? 18 : 14
             }
             if (root.tier === "pane") {
-                return AtStyle.dark ? 14 : 12
+                return AtStyle.dark ? 14 : 11
             }
             return AtStyle.dark ? 8 : 6
         }
         readonly property real ambientBlur: {
             if (root.tier === "popover") {
-                return AtStyle.dark ? 44 : 40
+                return AtStyle.dark ? 44 : 38
             }
             if (root.tier === "pane") {
-                return AtStyle.dark ? 36 : 32
+                return AtStyle.dark ? 36 : 30
             }
-            return AtStyle.dark ? 22 : 18
+            return AtStyle.dark ? 24 : 20
         }
         readonly property color ambientColor: {
             if (root.tier === "popover") {
-                return AtStyle.dark ? Qt.rgba(0, 0, 0, 0.62) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.18)
+                return AtStyle.dark ? Qt.rgba(0, 0, 0, 0.64) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.22)
             }
             if (root.tier === "pane") {
-                return AtStyle.dark ? Qt.rgba(0, 0, 0, 0.52) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.12)
+                return AtStyle.dark ? Qt.rgba(0, 0, 0, 0.54) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.17)
             }
-            return AtStyle.dark ? Qt.rgba(0, 0, 0, 0.42) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.10)
+            return AtStyle.dark ? Qt.rgba(0, 0, 0, 0.44) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.18)
         }
-
-        readonly property vector2d normalizedHoverPos: root.hoverPos
-                                                       ? Qt.vector2d(root.hoverPos.x, root.hoverPos.y)
-                                                       : Qt.vector2d(-1, -1)
 
         readonly property Item backdropOrigin: (root.backdrop && root.backdrop.originItem)
                                                ? root.backdrop.originItem
@@ -277,15 +377,28 @@ Item {
         }
     }
 
-    // Layer 0 (Software fallback): subtle vector contact elevation rim
-    Rectangle {
+    // Layer 0 (Software fallback): layered vector ambient + contact elevation silhouettes
+    Item {
+        anchors.fill: parent
         visible: !root.useGpuShadows && root.shadowEnabled && !AtStyle.highContrastEffective
-        x: 0
-        y: 1
-        width: root.width
-        height: root.height + 1
-        radius: root.radius
-        color: AtStyle.dark ? Qt.rgba(0, 0, 0, 0.36) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.08)
+
+        Rectangle {
+            x: -1
+            y: 2
+            width: root.width + 2
+            height: root.height + 2
+            radius: root.radius + 1
+            color: AtStyle.dark ? Qt.rgba(0, 0, 0, 0.18) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.06)
+        }
+
+        Rectangle {
+            x: 0
+            y: 1
+            width: root.width
+            height: root.height + 1
+            radius: root.radius
+            color: AtStyle.dark ? Qt.rgba(0, 0, 0, 0.34) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.14)
+        }
     }
 
     // Layers 0-4 (GPU): Unified single-pass LiquidGlassEffect + folded Dual Elevation Shadows
@@ -301,7 +414,10 @@ Item {
 
         sourceComponent: LiquidGlassEffect {
             anchors.fill: parent
-            blurredBackdrop: root.backdrop ? root.backdrop.textureProvider : null
+            source: root.backdrop ? root.backdrop.textureProvider : null
+            rawSource: root.backdrop
+                       ? (root.backdrop.rawTextureProvider ? root.backdrop.rawTextureProvider : root.backdrop.textureProvider)
+                       : null
             tintTop: prv.tintTop
             tintBottom: prv.tintBottom
             outerBorderColor: prv.outerBorderColor
@@ -313,12 +429,13 @@ Item {
             shadowParams: prv.shadowParamsVec
             ambientColor: root.useGpuShadows ? prv.ambientColor : "transparent"
             contactColor: root.useGpuShadows ? prv.contactColor : "transparent"
+            lensParams: prv.lensParams
+            clarityParams: prv.clarityParams
+            adaptParams: prv.adaptParams
             itemSize: Qt.vector2d(Math.max(1, root.width), Math.max(1, root.height))
-            hoverPos: prv.normalizedHoverPos
+            hoverPos: prv.effectiveHoverPos
             radius: root.radius
             bevelWidth: prv.bevelWidth
-            refraction: prv.refraction
-            dispersion: prv.dispersion
             hoverLift: prv.hoverLift
         }
     }
@@ -349,8 +466,22 @@ Item {
             anchors.fill: parent
             radius: root.radius
             visible: root.interactive && prv.hoverLift > 0.001 && !AtStyle.highContrastEffective
-            color: AtStyle.dark ? Qt.rgba(1, 1, 1, 0.05 * prv.hoverLift)
-                                : Qt.rgba(1, 1, 1, 0.14 * prv.hoverLift)
+            color: AtStyle.dark ? Qt.rgba(1, 1, 1, 0.07 * prv.hoverLift)
+                                : Qt.rgba(1, 1, 1, 0.18 * prv.hoverLift)
+        }
+
+        // Subtle sculpted upper-bevel sheen in fallback path (avoids flat uniform box feel)
+        Rectangle {
+            anchors.fill: parent
+            anchors.margins: 1
+            visible: !AtStyle.highContrastEffective
+            radius: Math.max(0, root.radius - 1)
+            gradient: Gradient {
+                GradientStop { position: 0.0; color: AtStyle.dark ? Qt.rgba(1, 1, 1, 0.09) : Qt.rgba(1, 1, 1, 0.34) }
+                GradientStop { position: 0.24; color: "transparent" }
+                GradientStop { position: 0.82; color: "transparent" }
+                GradientStop { position: 1.0; color: AtStyle.dark ? Qt.rgba(1, 1, 1, 0.03) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.03) }
+            }
         }
 
         // Inner 1px specular rim
@@ -361,8 +492,8 @@ Item {
             radius: Math.max(0, root.radius - 1)
             color: "transparent"
             border.width: 1
-            border.color: AtStyle.specularTop
-            opacity: AtStyle.dark ? (0.85 + prv.hoverLift * 0.15) : 0.85
+            border.color: AtStyle.dark ? Qt.rgba(1, 1, 1, 0.18 + prv.hoverLift * 0.10)
+                                       : Qt.rgba(1, 1, 1, 0.78)
         }
 
         // Outer 1px lock hairline (thickened under High Contrast / Increase Contrast)
@@ -375,10 +506,19 @@ Item {
         }
     }
 
-    // Layer 5: Foreground content host
+    // Layer 5: Foreground content host (rounded GPU clipping when clipContent is enabled)
     Item {
         id: contentLayer
         anchors.fill: parent
         clip: root.clipContent
+        layer.enabled: root.clipContent
+                       && !root.isSoftwareBackend
+                       && root.radius > 0
+                       && root.width > 0
+                       && root.height > 0
+        layer.smooth: true
+        layer.effect: RoundedCornersEffect {
+            radius: root.radius
+        }
     }
 }

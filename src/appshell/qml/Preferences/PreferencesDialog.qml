@@ -449,16 +449,19 @@ StyledDialogView {
         anchors.fill: parent
         z: 10
 
-        // Left sidebar host (floating glass pane in Atelier, flush docked in legacy skins)
+        // Left sidebar host: flush edge-to-edge native glass column on macOS 26 (no raw glass gutter leak),
+        // detached 16px AtGlassSurface pane on non-native Atelier platforms, flush docked in legacy skins.
         Item {
             id: sidebarHost
 
-            x: root.atelierStyle ? AtStyle.windowMargin : 0
-            y: root.atelierStyle ? AtStyle.windowMargin : 0
-            width: root.atelierStyle ? root.prv.sidebarWidth : 220
-            height: Math.max(0, parent.height - (root.atelierStyle ? 2 * AtStyle.windowMargin : 71))
+            x: (root.atelierStyle && !root.useNativeSidebarGlass) ? AtStyle.windowMargin : 0
+            y: (root.atelierStyle && !root.useNativeSidebarGlass) ? AtStyle.windowMargin : 0
+            width: root.atelierStyle
+                   ? (root.useNativeSidebarGlass ? root.prv.contentLeft : root.prv.sidebarWidth)
+                   : 220
+            height: Math.max(0, parent.height - (root.atelierStyle ? (root.useNativeSidebarGlass ? 0 : 2 * AtStyle.windowMargin) : 71))
 
-            // Native macOS behind-window Liquid Glass floating sidebar card
+            // Native macOS behind-window Liquid Glass sidebar tint veil (lets NSGlassEffectView lead cleanly)
             Loader {
                 id: nativeSidebarGlassLoader
 
@@ -468,55 +471,21 @@ StyledDialogView {
                 sourceComponent: Item {
                     anchors.fill: parent
 
-                    StyledRectangularShadow {
-                        anchors.fill: parent
-                        visible: ui.isEffectsAllowed
-                                 && GraphicsInfo.api !== GraphicsInfo.Software
-                                 && !AtStyle.highContrastEffective
-                        radius: AtStyle.paneRadius
-                        blur: AtStyle.dark ? 26 : 22
-                        offset.y: AtStyle.dark ? 8 : 6
-                        color: AtStyle.dark
-                               ? Qt.rgba(0, 0, 0, 0.44)
-                               : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.12)
-                    }
-
                     Rectangle {
                         anchors.fill: parent
-                        radius: AtStyle.paneRadius
                         gradient: Gradient {
                             GradientStop {
                                 position: 0.0
                                 color: AtStyle.dark
-                                       ? Qt.rgba(36 / 255, 38 / 255, 46 / 255, AtStyle.isTinted ? 0.64 : 0.46)
-                                       : Qt.rgba(1, 1, 1, AtStyle.isTinted ? 0.68 : 0.48)
+                                       ? Qt.rgba(32 / 255, 34 / 255, 42 / 255, AtStyle.isTinted ? 0.26 : 0.09)
+                                       : Qt.rgba(1, 1, 1, AtStyle.isTinted ? 0.26 : 0.10)
                             }
                             GradientStop {
                                 position: 1.0
                                 color: AtStyle.dark
-                                       ? Qt.rgba(24 / 255, 26 / 255, 33 / 255, AtStyle.isTinted ? 0.72 : 0.56)
-                                       : Qt.rgba(244 / 255, 246 / 255, 251 / 255, AtStyle.isTinted ? 0.62 : 0.42)
+                                       ? Qt.rgba(22 / 255, 24 / 255, 30 / 255, AtStyle.isTinted ? 0.30 : 0.13)
+                                       : Qt.rgba(246 / 255, 248 / 255, 252 / 255, AtStyle.isTinted ? 0.22 : 0.08)
                             }
-                        }
-
-                        // Concentric 1px inner specular highlight
-                        Rectangle {
-                            anchors.fill: parent
-                            anchors.margins: 1
-                            radius: Math.max(0, AtStyle.paneRadius - 1)
-                            color: "transparent"
-                            border.width: 1
-                            border.color: AtStyle.specularTop
-                            opacity: AtStyle.dark ? 0.85 : 0.90
-                        }
-
-                        // Outer 1px lock hairline
-                        Rectangle {
-                            anchors.fill: parent
-                            radius: AtStyle.paneRadius
-                            color: "transparent"
-                            border.width: 1
-                            border.color: AtStyle.outerHairline
                         }
                     }
 
@@ -553,6 +522,10 @@ StyledDialogView {
                 id: menu
 
                 anchors.fill: parent
+                anchors.topMargin: root.useNativeSidebarGlass ? AtStyle.windowMargin : 0
+                anchors.leftMargin: root.useNativeSidebarGlass ? 4 : 0
+                anchors.rightMargin: root.useNativeSidebarGlass ? 4 : 0
+                anchors.bottomMargin: root.useNativeSidebarGlass ? 6 : 0
 
                 navigation.section: root.navigationSection
                 navigation.order: 1

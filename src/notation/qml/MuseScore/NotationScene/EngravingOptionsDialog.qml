@@ -666,16 +666,19 @@ StyledDialogView {
         anchors.fill: parent
         z: 10
 
-        // Floating detached 16px-radius Liquid Glass sidebar pane
+        // Left Liquid Glass sidebar pane: flush edge-to-edge native glass column on macOS 26
+        // (no raw glass gutter leak or duplicate shadow/border), detached 16px AtGlassSurface fallback elsewhere.
         Item {
             id: sidebarHost
 
-            x: AtStyle.windowMargin
-            y: AtStyle.windowMargin
-            width: root.sidebarWidthShown
-            height: Math.max(0, parent.height - 2 * AtStyle.windowMargin)
+            x: root.useNativeSidebarGlass ? 0 : AtStyle.windowMargin
+            y: root.useNativeSidebarGlass ? 0 : AtStyle.windowMargin
+            width: root.useNativeSidebarGlass ? root.contentLeft : root.sidebarWidthShown
+            height: root.useNativeSidebarGlass
+                    ? parent.height
+                    : Math.max(0, parent.height - 2 * AtStyle.windowMargin)
 
-            // Native macOS behind-window Liquid Glass floating sidebar card
+            // Native macOS behind-window Liquid Glass sidebar tint veil (lets NSGlassEffectView lead cleanly)
             Loader {
                 id: nativeSidebarGlassLoader
 
@@ -685,53 +688,21 @@ StyledDialogView {
                 sourceComponent: Item {
                     anchors.fill: parent
 
-                    StyledRectangularShadow {
-                        anchors.fill: parent
-                        visible: ui.isEffectsAllowed
-                                 && GraphicsInfo.api !== GraphicsInfo.Software
-                                 && !AtStyle.highContrastEffective
-                        radius: AtStyle.paneRadius
-                        blur: AtStyle.dark ? 26 : 22
-                        offset.y: AtStyle.dark ? 8 : 6
-                        color: AtStyle.dark
-                               ? Qt.rgba(0, 0, 0, 0.44)
-                               : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.12)
-                    }
-
                     Rectangle {
                         anchors.fill: parent
-                        radius: AtStyle.paneRadius
                         gradient: Gradient {
                             GradientStop {
                                 position: 0.0
                                 color: AtStyle.dark
-                                       ? Qt.rgba(36 / 255, 38 / 255, 46 / 255, AtStyle.isTinted ? 0.64 : 0.46)
-                                       : Qt.rgba(1, 1, 1, AtStyle.isTinted ? 0.68 : 0.48)
+                                       ? Qt.rgba(32 / 255, 34 / 255, 42 / 255, AtStyle.isTinted ? 0.26 : 0.09)
+                                       : Qt.rgba(1, 1, 1, AtStyle.isTinted ? 0.26 : 0.10)
                             }
                             GradientStop {
                                 position: 1.0
                                 color: AtStyle.dark
-                                       ? Qt.rgba(24 / 255, 26 / 255, 33 / 255, AtStyle.isTinted ? 0.72 : 0.56)
-                                       : Qt.rgba(244 / 255, 246 / 255, 251 / 255, AtStyle.isTinted ? 0.62 : 0.42)
+                                       ? Qt.rgba(22 / 255, 24 / 255, 30 / 255, AtStyle.isTinted ? 0.30 : 0.13)
+                                       : Qt.rgba(246 / 255, 248 / 255, 252 / 255, AtStyle.isTinted ? 0.22 : 0.08)
                             }
-                        }
-
-                        Rectangle {
-                            anchors.fill: parent
-                            anchors.margins: 1
-                            radius: Math.max(0, AtStyle.paneRadius - 1)
-                            color: "transparent"
-                            border.width: 1
-                            border.color: AtStyle.specularTop
-                            opacity: AtStyle.dark ? 0.85 : 0.90
-                        }
-
-                        Rectangle {
-                            anchors.fill: parent
-                            radius: AtStyle.paneRadius
-                            color: "transparent"
-                            border.width: 1
-                            border.color: AtStyle.outerHairline
                         }
                     }
 
@@ -768,8 +739,11 @@ StyledDialogView {
                 id: sidebar
 
                 anchors.fill: parent
+                anchors.leftMargin: root.useNativeSidebarGlass ? 4 : 0
+                anchors.rightMargin: root.useNativeSidebarGlass ? 4 : 0
+                anchors.bottomMargin: root.useNativeSidebarGlass ? 6 : 0
 
-                topSafeInset: root.titleBarMerged ? 40 : 0
+                topSafeInset: root.titleBarMerged ? (root.useNativeSidebarGlass ? 48 : 40) : 0
                 pages: root.pages
                 currentPageIndex: root.currentPageIndex
                 currentSectionIndex: Boolean(root.activePageItem) ? root.activePageItem.currentSectionIndex : -1
@@ -797,13 +771,15 @@ StyledDialogView {
             }
         }
 
-        //! NOTE: sidebar resize handle in the floating gutter; invisible at rest, lights up with accent on hover/drag
+        //! NOTE: sidebar resize handle at the sidebar/workspace boundary; invisible at rest, lights up on hover/drag
         EoSplitHandle {
             id: sidebarSplitHandle
 
             anchors.top: sidebarHost.top
             anchors.bottom: sidebarHost.bottom
-            x: sidebarHost.x + sidebarHost.width + AtStyle.chromeGap / 2 - width / 2
+            x: root.useNativeSidebarGlass
+               ? root.contentLeft - width / 2
+               : sidebarHost.x + sidebarHost.width + AtStyle.chromeGap / 2 - width / 2
             z: 12
 
             showRestingHairline: false

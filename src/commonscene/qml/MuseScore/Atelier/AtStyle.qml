@@ -60,7 +60,7 @@ QtObject {
                                            ? Qt.rgba(21 / 255, 22 / 255, 26 / 255, 0.35)
                                            : Qt.rgba(230 / 255, 232 / 255, 238 / 255, 0.24)
 
-    // Z1 & Z2 Liquid Glass calibrated optical tints (Demo v3: >8:1 AAA dark glass over white paper)
+    // Z1 & Z2 Liquid Glass calibrated optical tints (adaptive local-luma scrim ramps over white paper)
     readonly property color pillTintTop: {
         if (highContrastEffective) {
             return dark ? "#000000" : "#FFFFFF"
@@ -69,9 +69,10 @@ QtObject {
             return dark ? "#2F323B" : "#FFFFFF"
         }
         if (dark) {
-            return Qt.rgba(30 / 255, 32 / 255, 38 / 255, isTinted ? 0.88 : 0.78)
+            return isTinted ? Qt.rgba(40 / 255, 44 / 255, 54 / 255, 0.58)
+                            : Qt.rgba(46 / 255, 50 / 255, 62 / 255, 0.40)
         }
-        return Qt.rgba(1, 1, 1, isTinted ? 0.88 : 0.78)
+        return Qt.rgba(1, 1, 1, isTinted ? 0.66 : 0.48)
     }
 
     readonly property color pillTintBottom: {
@@ -82,9 +83,11 @@ QtObject {
             return dark ? "#26282F" : "#F6F7FA"
         }
         if (dark) {
-            return Qt.rgba(22 / 255, 24 / 255, 29 / 255, isTinted ? 0.90 : 0.82)
+            return isTinted ? Qt.rgba(25 / 255, 28 / 255, 36 / 255, 0.64)
+                            : Qt.rgba(28 / 255, 31 / 255, 40 / 255, 0.46)
         }
-        return Qt.rgba(244 / 255, 246 / 255, 251 / 255, isTinted ? 0.83 : 0.72)
+        return isTinted ? Qt.rgba(244 / 255, 246 / 255, 251 / 255, 0.60)
+                        : Qt.rgba(246 / 255, 248 / 255, 253 / 255, 0.42)
     }
 
     readonly property color stripTintTop: {
@@ -95,9 +98,10 @@ QtObject {
             return dark ? "#2D3038" : "#FDFEFF"
         }
         if (dark) {
-            return Qt.rgba(30 / 255, 32 / 255, 38 / 255, isTinted ? 0.89 : 0.80)
+            return isTinted ? Qt.rgba(38 / 255, 42 / 255, 52 / 255, 0.60)
+                            : Qt.rgba(44 / 255, 48 / 255, 60 / 255, 0.42)
         }
-        return Qt.rgba(253 / 255, 254 / 255, 1, isTinted ? 0.88 : 0.78)
+        return Qt.rgba(253 / 255, 254 / 255, 1, isTinted ? 0.68 : 0.49)
     }
 
     readonly property color stripTintBottom: {
@@ -108,9 +112,11 @@ QtObject {
             return dark ? "#24262D" : "#F3F5FA"
         }
         if (dark) {
-            return Qt.rgba(22 / 255, 24 / 255, 29 / 255, isTinted ? 0.91 : 0.84)
+            return isTinted ? Qt.rgba(24 / 255, 27 / 255, 35 / 255, 0.66)
+                            : Qt.rgba(27 / 255, 30 / 255, 39 / 255, 0.46)
         }
-        return Qt.rgba(243 / 255, 245 / 255, 250 / 255, isTinted ? 0.83 : 0.72)
+        return isTinted ? Qt.rgba(243 / 255, 245 / 255, 250 / 255, 0.62)
+                        : Qt.rgba(245 / 255, 247 / 255, 252 / 255, 0.43)
     }
 
     readonly property color paneTintTop: {
@@ -121,9 +127,10 @@ QtObject {
             return dark ? "#26282F" : "#F6F7FA"
         }
         if (dark) {
-            return Qt.rgba(28 / 255, 30 / 255, 36 / 255, isTinted ? 0.90 : 0.82)
+            return isTinted ? Qt.rgba(34 / 255, 37 / 255, 46 / 255, 0.72)
+                            : Qt.rgba(40 / 255, 44 / 255, 54 / 255, 0.54)
         }
-        return Qt.rgba(250 / 255, 251 / 255, 254 / 255, isTinted ? 0.91 : 0.82)
+        return Qt.rgba(252 / 255, 253 / 255, 1, isTinted ? 0.80 : 0.64)
     }
 
     readonly property color paneTintBottom: {
@@ -134,11 +141,14 @@ QtObject {
             return dark ? "#1E2026" : "#EEF0F5"
         }
         if (dark) {
-            return Qt.rgba(20 / 255, 22 / 255, 27 / 255, isTinted ? 0.93 : 0.86)
+            return isTinted ? Qt.rgba(22 / 255, 24 / 255, 31 / 255, 0.78)
+                            : Qt.rgba(25 / 255, 28 / 255, 36 / 255, 0.60)
         }
-        return Qt.rgba(242 / 255, 244 / 255, 249 / 255, isTinted ? 0.88 : 0.78)
+        return isTinted ? Qt.rgba(242 / 255, 244 / 255, 249 / 255, 0.76)
+                        : Qt.rgba(244 / 255, 246 / 255, 251 / 255, 0.58)
     }
 
+    // High-opacity popover tints preserved for non-blurred popovers (e.g. SearchPopup)
     readonly property color popoverTintTop: {
         if (highContrastEffective) {
             return dark ? "#111318" : "#FFFFFF"
@@ -165,21 +175,51 @@ QtObject {
         return Qt.rgba(246 / 255, 248 / 255, 252 / 255, isTinted ? 0.93 : 0.86)
     }
 
+    // GPU-backed popover glass tints (used by AtGlassSurface tier: "popover" when live backdrop is bound)
+    readonly property color popoverGlassTintTop: {
+        if (highContrastEffective) {
+            return dark ? "#111318" : "#FFFFFF"
+        }
+        if (reduceTransparency) {
+            return dark ? "#30333E" : "#FFFFFF"
+        }
+        if (dark) {
+            return isTinted ? Qt.rgba(40 / 255, 43 / 255, 52 / 255, 0.78)
+                            : Qt.rgba(48 / 255, 52 / 255, 64 / 255, 0.60)
+        }
+        return Qt.rgba(1, 1, 1, isTinted ? 0.82 : 0.66)
+    }
+
+    readonly property color popoverGlassTintBottom: {
+        if (highContrastEffective) {
+            return dark ? "#000000" : "#FFFFFF"
+        }
+        if (reduceTransparency) {
+            return dark ? "#24262E" : "#F6F8FC"
+        }
+        if (dark) {
+            return isTinted ? Qt.rgba(28 / 255, 30 / 255, 37 / 255, 0.82)
+                            : Qt.rgba(32 / 255, 35 / 255, 44 / 255, 0.66)
+        }
+        return isTinted ? Qt.rgba(244 / 255, 246 / 255, 251 / 255, 0.78)
+                        : Qt.rgba(246 / 255, 248 / 255, 252 / 255, 0.60)
+    }
+
     // Specular rims, lock hairlines & internal vibrancy partitions
     readonly property color outerHairline: highContrastEffective
                                            ? (dark ? "#FFFFFF" : "#000000")
-                                           : (dark ? Qt.rgba(0, 0, 0, isTinted ? 0.54 : 0.48)
-                                                   : Qt.rgba(15 / 255, 23 / 255, 42 / 255, isTinted ? 0.14 : 0.11))
+                                           : (dark ? Qt.rgba(0, 0, 0, isTinted ? 0.44 : 0.36)
+                                                   : Qt.rgba(15 / 255, 23 / 255, 42 / 255, isTinted ? 0.16 : 0.12))
     readonly property color popoverHairline: highContrastEffective
                                              ? (dark ? "#FFFFFF" : "#000000")
-                                             : (dark ? Qt.rgba(0, 0, 0, 0.56)
-                                                     : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.14))
+                                             : (dark ? Qt.rgba(0, 0, 0, 0.46)
+                                                     : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.15))
     readonly property color specularTop: highContrastEffective
                                          ? (dark ? Qt.rgba(1, 1, 1, 0.20) : "transparent")
-                                         : (dark ? Qt.rgba(1, 1, 1, 0.24) : Qt.rgba(1, 1, 1, 0.92))
+                                         : (dark ? Qt.rgba(1, 1, 1, 0.28) : Qt.rgba(1, 1, 1, 0.94))
     readonly property color specularBottom: highContrastEffective
                                             ? "transparent"
-                                            : (dark ? Qt.rgba(1, 1, 1, 0.10) : Qt.rgba(1, 1, 1, 0.55))
+                                            : (dark ? Qt.rgba(1, 1, 1, 0.14) : Qt.rgba(1, 1, 1, 0.62))
     readonly property color dividerHairline: highContrastEffective
                                              ? (dark ? Qt.rgba(1, 1, 1, 0.45) : Qt.rgba(0, 0, 0, 0.35))
                                              : (dark ? Qt.rgba(1, 1, 1, 0.09)
@@ -262,6 +302,15 @@ QtObject {
     readonly property color accentGlassBottom: Utils.colorWithAlpha(
                                                    Qt.darker(accent, dark ? 1.24 : 1.12),
                                                    highContrastEffective ? 1.0 : (dark ? 0.88 : 0.90))
+    // Translucent tinted glass wash for live AtGlassSurface capsules (e.g. primary CTA pills)
+    readonly property color accentGlassTint: Utils.colorWithAlpha(
+                                                 accent,
+                                                 highContrastEffective
+                                                 ? 1.0
+                                                 : (reduceTransparency
+                                                    ? 0.92
+                                                    : (isTinted ? (dark ? 0.68 : 0.74)
+                                                                : (dark ? 0.50 : 0.56))))
     readonly property color focusRing: Utils.colorWithAlpha(
                                            accent,
                                            highContrastEffective ? 1.0 : (dark ? 0.65 : 0.55))

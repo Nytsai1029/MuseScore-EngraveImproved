@@ -19,7 +19,9 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
-import QtQuick 2.15
+import QtQuick
+import QtQuick.Shapes
+import QtQuick.Window
 
 import Muse.Ui 1.0
 import Muse.UiComponents 1.0
@@ -75,6 +77,53 @@ Item {
         function isMethod(item) {
             return Boolean(item) && String(item.code).indexOf("note-input") === 0
         }
+
+        readonly property bool isGpuBackend: ui.isEffectsAllowed && root.GraphicsInfo.api !== GraphicsInfo.Software
+        readonly property bool useSculptedGlass: !AtStyle.highContrastEffective && !AtStyle.reduceTransparency
+
+        function roundedRectSubpath(x, y, rw, rh, rr) {
+            if (rw <= 0.1 || rh <= 0.1) {
+                return ""
+            }
+            var cr = Math.max(0, Math.min(rr, rw * 0.5, rh * 0.5))
+            var x1 = x + rw
+            var y1 = y + rh
+            if (cr <= 0.05) {
+                return "M " + x + " " + y
+                       + " H " + x1 + " V " + y1 + " H " + x + " Z"
+            }
+            var hasH = (rw - 2 * cr) > 0.05
+            var hasV = (rh - 2 * cr) > 0.05
+            var d = "M " + (x + cr) + " " + y
+            if (hasH) {
+                d += " H " + (x1 - cr)
+            }
+            d += " A " + cr + " " + cr + " 0 0 1 " + x1 + " " + (y + cr)
+            if (hasV) {
+                d += " V " + (y1 - cr)
+            }
+            d += " A " + cr + " " + cr + " 0 0 1 " + (x1 - cr) + " " + y1
+            if (hasH) {
+                d += " H " + (x + cr)
+            }
+            d += " A " + cr + " " + cr + " 0 0 1 " + x + " " + (y1 - cr)
+            if (hasV) {
+                d += " V " + (y + cr)
+            }
+            d += " A " + cr + " " + cr + " 0 0 1 " + (x + cr) + " " + y + " Z"
+            return d
+        }
+
+        function capsuleRingPath(w, h, r, thickness) {
+            if (w <= thickness * 2 + 0.5 || h <= thickness * 2 + 0.5) {
+                return ""
+            }
+            var outer = roundedRectSubpath(0, 0, w, h, r)
+            var inner = roundedRectSubpath(thickness, thickness,
+                                           w - 2 * thickness, h - 2 * thickness,
+                                           Math.max(0, r - thickness))
+            return outer + " " + inner
+        }
     }
 
     AtGlassSurface {
@@ -85,6 +134,7 @@ Item {
         tier: "strip"
         radius: AtStyle.stripRadius
         backdrop: root.glassBackdrop
+        interactive: true
 
         //! NOTE: absorbs clicks/wheels over padding and offers the toolbar customize menu on right-click
         MouseArea {
@@ -210,6 +260,23 @@ Item {
                         }
                     }
 
+                    // Subtle contact shadow underneath active sculpted glass capsule
+                    Loader {
+                        anchors.fill: pill
+                        active: pill.isOn && prv.isGpuBackend && !AtStyle.highContrastEffective
+                        visible: active
+
+                        sourceComponent: StyledRectangularShadow {
+                            anchors.fill: parent
+                            radius: pill.radius
+                            offset.x: 0
+                            offset.y: 1.25
+                            blur: AtStyle.dark ? 3.5 : 4.0
+                            color: AtStyle.dark ? Qt.rgba(0, 0, 0, 0.36)
+                                                : Utils.colorWithAlpha(Qt.darker(AtStyle.accent, 1.3), 0.24)
+                        }
+                    }
+
                     Rectangle {
                         id: pill
 
@@ -220,14 +287,28 @@ Item {
                         height: 32
 
                         radius: height / 2
-                        color: isOn ? AtStyle.accent
-                                    : (pillMouseArea.pressed ? AtStyle.controlPressed
-                                                             : (pillMouseArea.containsMouse ? AtStyle.controlHover : AtStyle.controlNormal))
+                        color: {
+                            if (isOn) {
+                                return prv.useSculptedGlass ? "transparent" : AtStyle.accent
+                            }
+                            if (pillMouseArea.pressed) {
+                                return AtStyle.controlPressed
+                            }
+                            return pillMouseArea.containsMouse ? AtStyle.controlHover : AtStyle.controlNormal
+                        }
 
-                        border.width: isOn || AtStyle.highContrastEffective ? 1 : 0
-                        border.color: isOn
-                                      ? (AtStyle.highContrastEffective ? AtStyle.accent : Qt.rgba(1, 1, 1, AtStyle.dark ? 0.24 : 0.30))
-                                      : AtStyle.outerHairline
+                        border.width: isOn || AtStyle.highContrastEffective ? 1 : (pillMouseArea.containsMouse ? 1 : 0)
+                        border.color: {
+                            if (AtStyle.highContrastEffective) {
+                                return isOn ? AtStyle.accent : AtStyle.outerHairline
+                            }
+                            if (isOn) {
+                                return AtStyle.dark ? Qt.rgba(0, 0, 0, 0.28)
+                                                    : Utils.colorWithAlpha(Qt.darker(AtStyle.accent, 1.35), 0.28)
+                            }
+                            return AtStyle.dark ? Qt.rgba(0, 0, 0, 0.22)
+                                                : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.08)
+                        }
 
                         scale: pillMouseArea.pressed && contentRow.enabled && !AtStyle.reduceMotion ? 0.965 : 1.0
 
@@ -247,10 +328,12 @@ Item {
                             }
                         }
 
+                        // Sculpted multi-stop translucent accent glass body when active
                         Rectangle {
                             anchors.fill: parent
-                            radius: parent.radius
-                            opacity: pill.isOn ? 1.0 : 0.0
+                            anchors.margins: 0.5
+                            radius: Math.max(0, parent.radius - 0.5)
+                            opacity: (pill.isOn && prv.useSculptedGlass) ? 1.0 : 0.0
                             visible: opacity > 0.001
 
                             Behavior on opacity {
@@ -262,31 +345,136 @@ Item {
                             }
 
                             gradient: Gradient {
-                                GradientStop { position: 0.0; color: AtStyle.accentGlassTop }
-                                GradientStop { position: 1.0; color: AtStyle.accentGlassBottom }
+                                GradientStop {
+                                    position: 0.0
+                                    color: Utils.colorWithAlpha(
+                                               Qt.lighter(AtStyle.accent, AtStyle.dark ? 1.18 : 1.08),
+                                               AtStyle.dark ? (AtStyle.isTinted ? 0.90 : 0.84)
+                                                            : (AtStyle.isTinted ? 0.92 : 0.88))
+                                }
+                                GradientStop {
+                                    position: 0.30
+                                    color: Utils.colorWithAlpha(
+                                               AtStyle.accent,
+                                               AtStyle.dark ? (AtStyle.isTinted ? 0.84 : 0.76)
+                                                            : (AtStyle.isTinted ? 0.88 : 0.82))
+                                }
+                                GradientStop {
+                                    position: 0.74
+                                    color: Utils.colorWithAlpha(
+                                               Qt.darker(AtStyle.accent, AtStyle.dark ? 1.18 : 1.14),
+                                               AtStyle.dark ? (AtStyle.isTinted ? 0.82 : 0.74)
+                                                            : (AtStyle.isTinted ? 0.86 : 0.80))
+                                }
+                                GradientStop {
+                                    position: 1.0
+                                    color: Utils.colorWithAlpha(
+                                               Qt.darker(AtStyle.accent, AtStyle.dark ? 1.06 : 1.04),
+                                               AtStyle.dark ? (AtStyle.isTinted ? 0.86 : 0.80)
+                                                            : (AtStyle.isTinted ? 0.90 : 0.85))
+                                }
                             }
                         }
 
+                        // Subtle luminous hover wash over inactive capsule
                         Rectangle {
-                            anchors.top: parent.top
-                            anchors.topMargin: 1
-                            anchors.left: parent.left
-                            anchors.right: parent.right
-                            anchors.leftMargin: 8
-                            anchors.rightMargin: 8
+                            anchors.fill: parent
+                            anchors.margins: 0.5
+                            radius: Math.max(0, parent.radius - 0.5)
+                            visible: !pill.isOn && prv.useSculptedGlass && pillMouseArea.containsMouse && !pillMouseArea.pressed
 
-                            height: 1
-                            visible: !AtStyle.highContrastEffective
-                            color: AtStyle.specularTop
+                            gradient: Gradient {
+                                GradientStop {
+                                    position: 0.0
+                                    color: AtStyle.dark ? Qt.rgba(1, 1, 1, 0.14) : Qt.rgba(1, 1, 1, 0.55)
+                                }
+                                GradientStop {
+                                    position: 0.65
+                                    color: "transparent"
+                                }
+                                GradientStop {
+                                    position: 1.0
+                                    color: AtStyle.dark ? Qt.rgba(215 / 255, 230 / 255, 1, 0.06) : Qt.rgba(1, 1, 1, 0.24)
+                                }
+                            }
+                        }
+
+                        // Continuous 360-degree opposing dual-angle specular rim harmonizing with AtSegmented
+                        Shape {
+                            id: pillSpecularRim
+
+                            anchors.fill: parent
+                            anchors.margins: 0.75
+
+                            visible: !AtStyle.highContrastEffective && width > 4 && height > 4 && opacity > 0.001
+                            smooth: true
+                            antialiasing: true
+                            preferredRendererType: prv.isGpuBackend ? Shape.CurveRenderer : Shape.GeometryRenderer
+
+                            readonly property real diagSpan: (width + height) * 0.5
+
                             opacity: pill.isOn
-                                     ? (pillMouseArea.containsMouse ? 0.72 : 0.48)
-                                     : (pillMouseArea.containsMouse && !pillMouseArea.pressed
-                                        ? (AtStyle.dark ? 0.48 : 0.70)
-                                        : 0.0)
+                                     ? (pillMouseArea.containsMouse ? 1.0 : 0.86)
+                                     : (pillMouseArea.containsMouse && !pillMouseArea.pressed ? 0.84 : 0.32)
 
                             Behavior on opacity {
                                 enabled: !AtStyle.reduceMotion
                                 NumberAnimation { duration: AtStyle.motionFast }
+                            }
+
+                            ShapePath {
+                                fillRule: ShapePath.OddEvenFill
+                                strokeColor: "transparent"
+                                strokeWidth: -1
+
+                                fillGradient: LinearGradient {
+                                    x1: pillSpecularRim.width * 0.5 - pillSpecularRim.diagSpan * 0.5
+                                    y1: pillSpecularRim.height * 0.5 - pillSpecularRim.diagSpan * 0.5
+                                    x2: pillSpecularRim.width * 0.5 + pillSpecularRim.diagSpan * 0.5
+                                    y2: pillSpecularRim.height * 0.5 + pillSpecularRim.diagSpan * 0.5
+
+                                    GradientStop {
+                                        position: 0.0
+                                        color: pill.isOn
+                                               ? Qt.rgba(1, 1, 1, AtStyle.dark ? 0.58 : 0.68)
+                                               : (AtStyle.dark ? Qt.rgba(1, 1, 1, 0.42) : Qt.rgba(1, 1, 1, 0.92))
+                                    }
+                                    GradientStop {
+                                        position: 0.22
+                                        color: pill.isOn
+                                               ? Qt.rgba(1, 1, 1, AtStyle.dark ? 0.24 : 0.30)
+                                               : (AtStyle.dark ? Qt.rgba(1, 1, 1, 0.16) : Qt.rgba(1, 1, 1, 0.48))
+                                    }
+                                    GradientStop {
+                                        position: 0.50
+                                        color: pill.isOn
+                                               ? Qt.rgba(1, 1, 1, 0.06)
+                                               : (AtStyle.dark ? Qt.rgba(1, 1, 1, 0.04)
+                                                               : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.04))
+                                    }
+                                    GradientStop {
+                                        position: 0.78
+                                        color: pill.isOn
+                                               ? Qt.rgba(220 / 255, 236 / 255, 1, 0.18)
+                                               : (AtStyle.dark ? Qt.rgba(1, 1, 1, 0.12) : Qt.rgba(1, 1, 1, 0.38))
+                                    }
+                                    GradientStop {
+                                        position: 1.0
+                                        color: pill.isOn
+                                               ? Qt.rgba(220 / 255, 236 / 255, 1, AtStyle.dark ? 0.38 : 0.46)
+                                               : (AtStyle.dark ? Qt.rgba(220 / 255, 234 / 255, 1, 0.28)
+                                                               : Qt.rgba(1, 1, 1, 0.80))
+                                    }
+                                }
+
+                                PathSvg {
+                                    path: pillSpecularRim.visible
+                                          ? prv.capsuleRingPath(pillSpecularRim.width,
+                                                                pillSpecularRim.height,
+                                                                Math.max(0, pill.radius - 0.75),
+                                                                1.15)
+                                          : ""
+                                }
                             }
                         }
 

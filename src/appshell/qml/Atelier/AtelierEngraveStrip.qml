@@ -149,6 +149,7 @@ Item {
         tier: "strip"
         radius: AtStyle.stripRadius
         backdrop: root.glassBackdrop
+        interactive: true
 
         MouseArea {
             anchors.fill: parent

@@ -25,9 +25,9 @@ import QtQuick.Window
 import Muse.GraphicalEffects 1.0
 
 //! NOTE: Single shared dirty-driven Liquid Glass backdrop pipeline for all Z1 Atelier surfaces.
-//! Captures Z0 at 1.0x logical with hardware mipmaps (matching 2x Retina mip1 1:1 and building
-//! an exact 4x4 box mip2 at 0.25x), then runs a 2-pass 17-tap separable Gaussian (sigma = 16px
-//! logical) with explicit textureLod sampling, and freezes to live: false (0.00 ms GPU) at rest.
+//! Captures Z0 at 1.0x logical with hardware mipmaps (exposed ungraded as rawTextureProvider / rawTexture
+//! for crisp bevel refraction & live local-luma sampling), then runs a 2-pass neutral 17-tap separable
+//! Gaussian (sigma = 16px logical) into blurredTex, and freezes to live: false (0.00 ms GPU) at rest.
 //! Must be a sibling of sourceItem (never an ancestor or descendant) to prevent recursive sampling.
 Item {
     id: root
@@ -43,6 +43,8 @@ Item {
                                    && width > 0 && height > 0
 
     readonly property Item textureProvider: pipelineLoader.item ? pipelineLoader.item.blurredProvider : null
+    readonly property Item rawTextureProvider: pipelineLoader.item ? pipelineLoader.item.rawProvider : null
+    readonly property var rawTexture: rawTextureProvider
     readonly property Item originItem: root.sourceItem
 
     visible: active
@@ -101,6 +103,7 @@ Item {
             anchors.fill: parent
 
             readonly property alias blurredProvider: blurredTex
+            readonly property alias rawProvider: rawCapture
 
             property bool burstLive: true
             readonly property bool windowVisible: root.active
@@ -219,7 +222,9 @@ Item {
                 }
             }
 
-            // Pass 3: vertical 17-tap Gaussian + clamped vibrancy grade into final 0.25x backdrop.
+            // Pass 3: vertical 17-tap Gaussian into neutral, ungraded 0.25x frosted backdrop.
+            // Vibrancy, dark-floor lift, and adaptive local-luma scrim are evaluated in liquidglass.frag
+            // so rawTexture and blurredTex remain color-matched and dark canvas is never black-crushed.
             SeparableBlurEffect {
                 id: gaussV
                 width: pipeline.blurWidth
@@ -227,9 +232,9 @@ Item {
                 source: gaussHTex
                 texelStep: Qt.vector2d(0.0, 1.0 / pipeline.blurHeight)
                 sourceLod: 0.0
-                gradeEnabled: 1.0
-                brightness: AtStyle.dark ? -0.16 : 0.025
-                saturation: AtStyle.dark ? 0.16 : 0.20
+                gradeEnabled: 0.0
+                brightness: 0.0
+                saturation: 0.0
             }
 
             Item {

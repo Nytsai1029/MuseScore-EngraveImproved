@@ -116,6 +116,7 @@ Item {
 
         tier: "pill"
         backdrop: root.glassBackdrop
+        interactive: true
 
         opacity: shouldShow ? 1.0 : 0.0
         visible: opacity > 0.001
@@ -178,6 +179,7 @@ Item {
 
         tier: "pill"
         backdrop: root.glassBackdrop
+        interactive: true
 
         MouseArea {
             anchors.fill: parent
