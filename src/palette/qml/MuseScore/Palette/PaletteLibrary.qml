@@ -19,9 +19,9 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
-import QtQuick 2.15
-import QtQuick.Controls 2.15
-import QtQuick.Layouts 1.15
+import QtQuick
+import QtQuick.Controls
+import QtQuick.Layouts
 
 import Muse.Ui 1.0
 import Muse.UiComponents 1.0
@@ -180,8 +180,11 @@ Item {
         }
 
         Rectangle {
+            anchors.left: parent.left
+            anchors.leftMargin: 1
+            anchors.right: parent.right
+            anchors.rightMargin: 1
             anchors.bottom: parent.bottom
-            width: parent.width
             height: 1
             color: AtStyle.dividerHairline
         }
@@ -193,10 +196,16 @@ Item {
         id: rail
 
         anchors.left: parent.left
+        anchors.leftMargin: 1
         anchors.top: topSearchBar.bottom
         anchors.bottom: parent.bottom
-        width: 52
+        anchors.bottomMargin: 1
+        width: 51
 
+        topLeftRadius: 0
+        topRightRadius: 0
+        bottomRightRadius: 0
+        bottomLeftRadius: Math.max(0, AtStyle.paneRadius - 1)
         color: AtStyle.railTint
 
         NavigationPanel {
@@ -248,8 +257,8 @@ Item {
                 readonly property var cellIcon: hasIcon ? undefined : (fontRevision >= 0 ? rail.firstCellIcon(model.index) : undefined)
                 readonly property size cellSize: model.gridSize
 
-                x: 6
-                width: Math.max(0, ListView.view.width - 12)
+                x: 5
+                width: Math.max(0, ListView.view.width - 11)
                 height: 34
 
                 transparent: true
@@ -438,7 +447,7 @@ Item {
             anchors.bottomMargin: 5
             anchors.left: parent.left
             anchors.right: parent.right
-            anchors.leftMargin: 6
+            anchors.leftMargin: 5
             anchors.rightMargin: 7
             height: 1
             color: AtStyle.dividerHairline
@@ -448,10 +457,10 @@ Item {
             id: addPalettesButton
 
             anchors.bottom: parent.bottom
-            anchors.bottomMargin: 6
+            anchors.bottomMargin: 5
             anchors.left: parent.left
             anchors.right: parent.right
-            anchors.leftMargin: 6
+            anchors.leftMargin: 5
             anchors.rightMargin: 7
 
             height: 32
@@ -466,7 +475,7 @@ Item {
             navigation.accessible.name: qsTrc("palette", "Add palettes")
 
             backgroundItem: Rectangle {
-                radius: 8
+                radius: 10
                 color: {
                     if (addPalettesButton.mouseArea.pressed) {
                         return AtStyle.controlPressed

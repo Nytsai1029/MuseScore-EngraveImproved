@@ -16,34 +16,52 @@ layout(std140, binding = 0) uniform buf {
     vec4 shadowParams;
     vec4 ambientColor;
     vec4 contactColor;
+    vec4 lensParams;      // x: bevelHeightRatio, y: baseThicknessPx, z: ior, w: dispersion
+    vec4 clarityParams;   // x: interiorBlurMix, y: edgeClarity, z: vibrancySat, w: darkFloorLift
+    vec4 adaptParams;     // x: adaptiveAlphaMax, y: paperTintStrength, z: grainAmount, w: darkMode
     vec2 itemSize;
     vec2 hoverPos;
     float qt_Opacity;
     float radius;
     float bevelWidth;
-    float refraction;
-    float dispersion;
     float hoverLift;
     float dpr;
 };
 
-layout(binding = 1) uniform sampler2D blurredBackdrop;
+layout(binding = 1) uniform sampler2D source;
+layout(binding = 2) uniform sampler2D rawSource;
 
-const vec2 LIGHT_DIR = vec2(-0.70710678, -0.70710678);
+const vec2 LIGHT_DIR_TOP = vec2(-0.70710678, -0.70710678);
+const vec2 LIGHT_DIR_BOT = vec2(0.70710678, 0.70710678);
+const vec3 LUMA_WEIGHTS = vec3(0.2126, 0.7152, 0.0722);
 
-float sdRoundedBox(vec2 p, vec2 halfSize, float r) {
+// C2-continuous n=4 superellipse (squircle) rounded-box SDF with zero pow() calls.
+float sdSquircleBox(vec2 p, vec2 halfSize, float r) {
     vec2 q = abs(p) - (halfSize - vec2(r));
-    return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;
+    vec2 c = max(q, vec2(0.0));
+    vec2 c2 = c * c;
+    vec2 c4 = c2 * c2;
+    float cornerDist = sqrt(sqrt(c4.x + c4.y));
+    return cornerDist + min(max(q.x, q.y), 0.0) - r;
 }
 
-vec2 sdRoundedBoxGrad(vec2 p, vec2 halfSize, float r) {
-    // Avoid zero gradient on centerlines where sign(0.0) == 0.0
+// Analytic outward unit normal and |grad(d)| for sdSquircleBox (scaled by max(q) to avoid underflow).
+void sdSquircleBoxGrad(vec2 p, vec2 halfSize, float r, out vec2 normal2D, out float gradLen) {
     vec2 s = vec2(p.x < 0.0 ? -1.0 : 1.0, p.y < 0.0 ? -1.0 : 1.0);
     vec2 q = abs(p) - (halfSize - vec2(r));
     if (q.x > 0.0 && q.y > 0.0) {
-        return s * normalize(q);
+        float m = max(q.x, q.y);
+        vec2 qn = q / m;
+        vec2 qn2 = qn * qn;
+        vec2 gRaw = qn2 * qn;
+        float gRawLen = length(gRaw);
+        normal2D = s * (gRaw / gRawLen);
+        float l4 = sqrt(sqrt(qn2.x * qn2.x + qn2.y * qn2.y));
+        gradLen = gRawLen / (l4 * l4 * l4);
+        return;
     }
-    return (q.x > q.y) ? vec2(s.x, 0.0) : vec2(0.0, s.y);
+    normal2D = (q.x > q.y) ? vec2(s.x, 0.0) : vec2(0.0, s.y);
+    gradLen = 1.0;
 }
 
 vec4 evalDualShadow(vec2 p, vec2 halfSize, float r) {
@@ -52,7 +70,7 @@ vec4 evalDualShadow(vec2 p, vec2 halfSize, float r) {
     // Ambient elevation lobe: logistic Gaussian-CDF approximation with smooth cutoff at blur edge
     float ambBlur = shadowParams.y;
     if (ambientColor.a > 0.001 && ambBlur > 0.5) {
-        float da = sdRoundedBox(p - vec2(0.0, shadowParams.x), halfSize, r);
+        float da = sdSquircleBox(p - vec2(0.0, shadowParams.x), halfSize, r);
         if (da < ambBlur) {
             float sigmaA = max(ambBlur * 0.40, 0.5);
             float fallA = (1.0 / (1.0 + exp(clamp(1.702 * da / sigmaA, -12.0, 12.0))))
@@ -61,10 +79,10 @@ vec4 evalDualShadow(vec2 p, vec2 halfSize, float r) {
         }
     }
 
-    // Contact elevation lobe: tight crisp rim directly under the glass edge
+    // Contact elevation lobe: crisp tight shadow directly beneath the glass silhouette
     float conBlur = shadowParams.w;
     if (contactColor.a > 0.001 && conBlur > 0.5) {
-        float dc = sdRoundedBox(p - vec2(0.0, shadowParams.z), halfSize, r);
+        float dc = sdSquircleBox(p - vec2(0.0, shadowParams.z), halfSize, r);
         if (dc < conBlur) {
             float sigmaC = max(conBlur * 0.40, 0.5);
             float fallC = (1.0 / (1.0 + exp(clamp(1.702 * dc / sigmaC, -12.0, 12.0))))
@@ -77,6 +95,62 @@ vec4 evalDualShadow(vec2 p, vec2 halfSize, float r) {
     return outShadow;
 }
 
+vec3 applyAdaptiveGlassBody(vec3 bg, vec2 glassUv, float localLuma) {
+    float darkMode = adaptParams.w;
+
+    // Luma-preserving vibrancy saturation boost
+    float bgLuma = dot(bg, LUMA_WEIGHTS);
+    vec3 vibrantBg = clamp(mix(vec3(bgLuma), bg, clarityParams.z), 0.0, 1.0);
+
+    // Dark-mode deep-floor lift: keeps dark glass floating luminously above #15161A canvas
+    // while vanishing over white score paper so refracted dark staves stay razor-crisp
+    if (darkMode > 0.5) {
+        float darkBackdropMask = (1.0 - smoothstep(0.05, 0.45, bgLuma))
+                                 * (1.0 - smoothstep(0.25, 0.70, localLuma));
+        vibrantBg = clamp(vibrantBg + vec3(clarityParams.w * darkBackdropMask), 0.0, 1.0);
+    }
+
+    // Qt 6 supplies QColor uniforms premultiplied; unpremultiply to modulate opacity adaptively
+    vec4 tint = mix(tintTop, tintBottom, clamp(glassUv.y, 0.0, 1.0));
+    float baseAlpha = clamp(tint.a, 0.0, 1.0);
+    vec3 tintRgb = (baseAlpha > 0.001) ? clamp(tint.rgb / baseAlpha, 0.0, 1.0) : vec3(0.0);
+
+    vec3 effectiveTintRgb = tintRgb;
+    float effectiveAlpha = baseAlpha;
+
+    if (darkMode > 0.5) {
+        // Crystal-translucent over dark canvas; smoothly ramps dark smoked scrim over white paper
+        float paperFactor = smoothstep(0.18, 0.82, localLuma);
+        effectiveAlpha = mix(baseAlpha, max(baseAlpha, adaptParams.x), paperFactor);
+        effectiveTintRgb = mix(tintRgb, vec3(0.094, 0.102, 0.129), paperFactor * 0.55);
+    } else {
+        // Luminous white over light canvas; frosts over dark media; subtle cool separation over white paper
+        float darkUnderLight = 1.0 - smoothstep(0.15, 0.55, localLuma);
+        effectiveAlpha = mix(baseAlpha, max(baseAlpha, adaptParams.x), darkUnderLight);
+        float pureWhiteFactor = smoothstep(0.915, 0.985, localLuma);
+        effectiveTintRgb = mix(tintRgb, vec3(0.905, 0.925, 0.968), pureWhiteFactor * 0.38);
+        effectiveAlpha = clamp(effectiveAlpha + adaptParams.y * pureWhiteFactor, 0.0, 0.96);
+    }
+
+    vec3 color = mix(vibrantBg, effectiveTintRgb, effectiveAlpha);
+
+    if (accentTint.a > 0.001) {
+        color = accentTint.rgb + color * (1.0 - accentTint.a);
+    }
+
+    return color;
+}
+
+vec3 applyDitherGrain(vec3 color, vec2 localPx) {
+    float grain = adaptParams.z;
+    if (grain > 0.0001) {
+        vec2 ditherCoord = floor(localPx * max(dpr, 1.0));
+        float ign = fract(52.9829189 * fract(dot(ditherCoord, vec2(0.06711056, 0.00583715))));
+        color += vec3((ign - 0.5) * (grain * 2.0));
+    }
+    return color;
+}
+
 void main() {
     vec2 safeSize = max(itemSize, vec2(1.0));
     vec2 halfSize = safeSize * 0.5;
@@ -86,12 +160,11 @@ void main() {
     vec2 localPx = qt_TexCoord0 * quadSize - shadowPad.xy;
     vec2 p = localPx - halfSize;
 
-    float d = sdRoundedBox(p, halfSize, r);
-    float aa = 0.65 / max(dpr, 1.0);
-    float shapeAlpha = 1.0 - smoothstep(-aa, aa, d);
+    float d = sdSquircleBox(p, halfSize, r);
+    float aaBase = 0.65 / max(dpr, 1.0);
 
-    // Outer shadow halo: zero texture fetches
-    if (shapeAlpha <= 0.001) {
+    // Outer shadow halo fast-path: zero texture fetches, zero SDF gradient
+    if (d > aaBase) {
         fragColor = evalDualShadow(p, halfSize, r) * qt_Opacity;
         return;
     }
@@ -99,87 +172,184 @@ void main() {
     vec2 glassUv = localPx / safeSize;
     vec2 baseUv = uvRect.xy + glassUv * uvRect.zw;
     float depthInside = max(-d, 0.0);
-    float safeBevel = max(bevelWidth, 1.0);
+    float safeBevel = clamp(bevelWidth, 1.0, max(min(halfSize.x, halfSize.y) * 0.95, 1.0));
 
-    // Flat interior fast-path: bevelT == 0 -> single texture fetch, no SDF gradient/pow/shadow
+    // Single L1-cached mip-5.5 fetch for live local backdrop luminance
+    vec2 lumaUv = clamp(baseUv, vec2(0.005), vec2(0.995));
+    float localLuma = dot(textureLod(rawSource, lumaUv, 5.5).rgb, LUMA_WEIGHTS);
+    vec2 clampedBase = clamp(baseUv, vec2(0.002), vec2(0.998));
+
+    // Flat interior fast-path (0 distortion, 2-3 cached fetches, exact boundary match at u == 1.0)
     if (depthInside >= safeBevel) {
-        vec2 clampedUv = clamp(baseUv, vec2(0.002), vec2(0.998));
-        vec3 bg = texture(blurredBackdrop, clampedUv).rgb;
-
-        // Qt 6 supplies QColor uniforms premultiplied; blend via Porter-Duff source-over
-        vec4 tint = mix(tintTop, tintBottom, glassUv.y);
-        vec3 color = tint.rgb + bg * (1.0 - tint.a);
-
-        if (accentTint.a > 0.001) {
-            color = accentTint.rgb + color * (1.0 - accentTint.a);
+        vec3 blurredCenter = texture(source, clampedBase).rgb;
+        vec3 bg = blurredCenter;
+        if (clarityParams.x < 0.995) {
+            vec3 mildRaw = textureLod(rawSource, clampedBase, 1.85).rgb;
+            bg = mix(mildRaw, blurredCenter, clarityParams.x);
         }
 
-        // Preserve Schlick Fresnel 0.04 * 0.14 = 0.0056 floor without interior normal discontinuity
-        vec4 flatRim = mix(specularBotColor, specularTopColor, 0.5);
-        float flatAlpha = clamp(flatRim.a * 0.0056, 0.0, 1.0);
-        color = clamp(flatRim.rgb * 0.0056, 0.0, 1.0) + color * (1.0 - flatAlpha);
+        vec3 color = applyAdaptiveGlassBody(bg, glassUv, localLuma);
 
+        // Flat-face Schlick Fresnel F0 = 0.04 subtle sheen matching bevel u == 1.0
+        float flatSpec = (adaptParams.w > 0.5) ? 0.008 : 0.012;
+        color = 1.0 - (1.0 - color) * (1.0 - vec3(flatSpec));
+
+        // Soft pointer radial surface sheen
         if (hoverLift > 0.001 && hoverPos.x >= 0.0) {
-            float distToMouse = length((glassUv - hoverPos) * safeSize);
-            float hoverSpot = hoverLift * exp(-distToMouse * distToMouse / (max(safeSize.x, 80.0) * 60.0));
-            color += specularTopColor.rgb * (hoverSpot * 0.18);
+            vec2 pxFromPtr = (glassUv - hoverPos) * safeSize;
+            float spotRadius = clamp(min(safeSize.x, safeSize.y) * 1.45, 52.0, 150.0);
+            float surfaceGlow = hoverLift * exp(-dot(pxFromPtr, pxFromPtr) / (spotRadius * spotRadius));
+            float glowGain = (adaptParams.w > 0.5) ? 0.11 : 0.22;
+            vec3 glowLight = vec3(0.95, 0.97, 1.0) * (surfaceGlow * glowGain);
+            color = 1.0 - (1.0 - color) * (1.0 - clamp(glowLight, 0.0, 1.0));
         }
 
+        color = applyDitherGrain(color, localPx);
         color = clamp(color, 0.0, 1.0);
         fragColor = vec4(color, 1.0) * qt_Opacity;
         return;
     }
 
-    // Bevel & rim path: convex edge refraction, chromatic dispersion, Fresnel & lock hairline
-    float bevelT = 1.0 - smoothstep(0.0, safeBevel, depthInside);
-    vec2 normal2D = sdRoundedBoxGrad(p, halfSize, r);
+    // Bevel & rim path: squircle meniscus refraction, Cauchy dispersion, dual-angle specular & 3D bevel
+    vec2 normal2D;
+    float gradLen;
+    sdSquircleBoxGrad(p, halfSize, r, normal2D, gradLen);
 
-    vec3 bg;
-    if (bevelT > 0.001) {
-        float slope = bevelT * bevelT * (3.0 - 2.0 * bevelT);
-        vec2 refractOffset = -normal2D * (slope * refraction);
-        vec2 uvR = clamp(baseUv + refractOffset * (1.0 + dispersion * 12.0), vec2(0.002), vec2(0.998));
-        vec2 uvG = clamp(baseUv + refractOffset,                              vec2(0.002), vec2(0.998));
-        vec2 uvB = clamp(baseUv + refractOffset * (1.0 - dispersion * 12.0), vec2(0.002), vec2(0.998));
+    float aa = aaBase * gradLen;
+    float shapeAlpha = 1.0 - smoothstep(-aa, aa, d);
+    if (shapeAlpha <= 0.001) {
+        fragColor = evalDualShadow(p, halfSize, r) * qt_Opacity;
+        return;
+    }
 
-        bg.r = texture(blurredBackdrop, uvR).r;
-        bg.g = texture(blurredBackdrop, uvG).g;
-        bg.b = texture(blurredBackdrop, uvB).b;
+    // Euclidean pixel distance near boundary so 1px hairline thickness stays uniform at 45-deg corners
+    float edgeDist = d / mix(1.0, gradLen, smoothstep(-5.0, -1.0, d));
+
+    // Convex squircle meniscus height field h(u) = (1 - (1-u)^4)^(1/4), zero pow()
+    float u = clamp(depthInside / safeBevel, 0.0, 1.0);
+    float om = 1.0 - u;
+    float om2 = om * om;
+    float om4 = om2 * om2;
+    float h = sqrt(sqrt(max(1.0 - om4, 1e-5)));
+    float dhDu = clamp((om2 * om) / max(h * h * h, 0.09), 0.0, 3.2);
+
+    float bevelHeightRatio = lensParams.x;
+    float baseThickness = lensParams.y;
+    float ior = max(lensParams.z, 1.01);
+    float dispScale = lensParams.w;
+
+    // 3D meniscus surface normal & exact Snell's Law projection into isotropic logical-px displacement
+    vec3 N = normalize(vec3(normal2D * (bevelHeightRatio * dhDu), 1.0));
+    vec3 T = refract(vec3(0.0, 0.0, -1.0), N, 1.0 / ior);
+    float glassHeight = baseThickness + (safeBevel * bevelHeightRatio) * h;
+    vec2 dispPx = T.xy * (glassHeight / max(-T.z, 0.25));
+    vec2 uvPerPx = uvRect.zw / safeSize;
+    vec2 dispUv = dispPx * uvPerPx;
+
+    // Anti-flicker trilinear mip LOD + true Cauchy dispersion (n_B > n_G > n_R)
+    float slopeNorm = clamp(dhDu / 3.2, 0.0, 1.0);
+    float edgeLod = mix(0.85, 1.45, slopeNorm) + (1.0 - clarityParams.y) * 0.45;
+
+    vec2 uvR = clamp(baseUv + dispUv * (1.0 - dispScale), vec2(0.002), vec2(0.998));
+    vec2 uvG = clamp(baseUv + dispUv,                     vec2(0.002), vec2(0.998));
+    vec2 uvB = clamp(baseUv + dispUv * (1.0 + dispScale), vec2(0.002), vec2(0.998));
+
+    vec3 refractedRaw;
+    refractedRaw.r = textureLod(rawSource, uvR, edgeLod).r;
+    refractedRaw.g = textureLod(rawSource, uvG, edgeLod).g;
+    refractedRaw.b = textureLod(rawSource, uvB, edgeLod).b;
+
+    // Crossfade crisp edge refraction seamlessly into interior clarity (matches u == 1.0 exactly)
+    vec3 blurredCenter = texture(source, clampedBase).rgb;
+    vec3 interiorBg = blurredCenter;
+    if (clarityParams.x < 0.995) {
+        vec3 mildRaw = textureLod(rawSource, clampedBase, 1.85).rgb;
+        interiorBg = mix(mildRaw, blurredCenter, clarityParams.x);
+    }
+    vec3 bevelBg = mix(blurredCenter, refractedRaw, clarityParams.y);
+    vec3 bg = mix(bevelBg, interiorBg, smoothstep(0.16, 0.96, u));
+
+    vec3 color = applyAdaptiveGlassBody(bg, glassUv, localLuma);
+
+    float darkMode = adaptParams.w;
+    float pureWhiteFactor = (darkMode > 0.5) ? 0.0 : smoothstep(0.915, 0.985, localLuma);
+
+    // Inner bevel shadow trough (1.5-4.0 px inset on unlit bevel wall) for sculpted 3D glass thickness
+    float troughBand = smoothstep(1.0, 2.3, depthInside) * (1.0 - smoothstep(2.6, 5.2, depthInside));
+    float unlitAlign = clamp(dot(normal2D, LIGHT_DIR_BOT) * 0.55 + 0.45, 0.0, 1.0);
+    if (darkMode > 0.5) {
+        color *= (1.0 - troughBand * unlitAlign * 0.18);
     } else {
-        bg = texture(blurredBackdrop, clamp(baseUv, vec2(0.002), vec2(0.998))).rgb;
+        float lightTrough = troughBand * (unlitAlign * 0.065 + pureWhiteFactor * 0.045);
+        color = mix(color, color * vec3(0.84, 0.88, 0.96), clamp(lightTrough * 2.2, 0.0, 0.28));
     }
 
-    vec4 tint = mix(tintTop, tintBottom, glassUv.y);
-    vec3 color = tint.rgb + bg * (1.0 - tint.a);
+    // 3D Schlick Fresnel + curved meniscus shoulder + subtle edge caustic color-spill
+    float oneMinusNz = clamp(1.0 - N.z, 0.0, 1.0);
+    float om2f = oneMinusNz * oneMinusNz;
+    float fresnel = 0.04 + 0.96 * (om2f * om2f * oneMinusNz);
+    float excessFresnel = fresnel - 0.04;
+    float bevelFresnel = clamp(excessFresnel * 1.4 + oneMinusNz * 0.32, 0.0, 1.0);
 
-    if (accentTint.a > 0.001) {
-        color = accentTint.rgb + color * (1.0 - accentTint.a);
-    }
+    float causticBand = smoothstep(0.0, 0.85, depthInside) * (1.0 - smoothstep(1.4, 4.5, depthInside));
+    float refLuma = dot(refractedRaw, LUMA_WEIGHTS);
+    vec3 causticTint = clamp(mix(vec3(refLuma), refractedRaw, 1.45), 0.0, 1.0);
+    color += causticTint * (causticBand * oneMinusNz * (darkMode > 0.5 ? 0.24 : 0.14));
 
-    // Schlick Fresnel + 45-degree top-left specular inner rim + subtle bottom bounce
-    float innerRimMask = smoothstep(-2.1, -1.15, d) * (1.0 - smoothstep(-1.15, -0.35, d));
-    float topLeftAlign = clamp(dot(normal2D, LIGHT_DIR) * 0.5 + 0.5, 0.0, 1.0);
-    float fresnel = 0.04 + 0.96 * (bevelT * bevelT * bevelT);
+    // Opposing dual-angle corner-focused specular rim: top-left primary (1.0) + bottom-right bounce (0.58)
+    float align1 = max(dot(normal2D, LIGHT_DIR_TOP), 0.0);
+    float align2 = max(dot(normal2D, LIGHT_DIR_BOT), 0.0);
+    float spec1 = pow(max(align1, 1e-4), 2.8);
+    float spec2 = pow(max(align2, 1e-4), 2.8) * 0.58;
+    float dualSpec = clamp(0.16 + spec1 + spec2, 0.0, 1.35);
 
-    vec4 rimColor = mix(specularBotColor, specularTopColor, pow(max(topLeftAlign, 0.0001), 1.35));
-    float rimStrength = innerRimMask * (1.0 + hoverLift * 0.25) + fresnel * 0.14;
-    float rimAlpha = clamp(rimColor.a * rimStrength, 0.0, 1.0);
-    color = clamp(rimColor.rgb * rimStrength, 0.0, 1.0) + color * (1.0 - rimAlpha);
+    float specTopA = specularTopColor.a;
+    vec3 specTopRgb = (specTopA > 0.001) ? clamp(specularTopColor.rgb / specTopA, 0.0, 1.0) : vec3(1.0);
+    float specBotA = specularBotColor.a;
+    vec3 specBotRgb = (specBotA > 0.001) ? clamp(specularBotColor.rgb / specBotA, 0.0, 1.0) : specTopRgb;
+    float primaryMix = clamp(spec1 / max(spec1 + spec2, 0.001), 0.0, 1.0);
+    vec3 specRgb = mix(specBotRgb, specTopRgb, primaryMix);
 
+    // Crisp inner specular rim inside [-1.6, -0.3] px, unobstructed by outer lock edge
+    float innerRimMask = smoothstep(-1.95, -1.05, edgeDist) * (1.0 - smoothstep(-0.72, -0.22, edgeDist));
+    float rimGain = (darkMode > 0.5) ? (specTopA * 1.65) : (specTopA * 0.74);
+    float fresnelDir = 0.35 + 0.65 * clamp(spec1 + spec2 * 0.75, 0.0, 1.0);
+    float flatSpec = (darkMode > 0.5) ? 0.008 : 0.012;
+    float specIntensity = flatSpec
+                          + innerRimMask * dualSpec * rimGain * (1.0 + hoverLift * 0.18)
+                          + bevelFresnel * fresnelDir * (darkMode > 0.5 ? 0.26 : 0.20) * (1.0 + hoverLift * 0.18);
+    vec3 specLight = clamp(specRgb * specIntensity, 0.0, 1.0);
+    color = 1.0 - (1.0 - color) * (1.0 - specLight);
+
+    // Lively pointer sheen: soft radial surface pool + crisp localized rim catchlight boost
     if (hoverLift > 0.001 && hoverPos.x >= 0.0) {
-        float distToMouse = length((glassUv - hoverPos) * safeSize);
-        float hoverSpot = hoverLift * exp(-distToMouse * distToMouse / (max(safeSize.x, 80.0) * 60.0));
-        color += specularTopColor.rgb * (hoverSpot * 0.18);
+        vec2 pxFromPtr = (glassUv - hoverPos) * safeSize;
+        float dist2 = dot(pxFromPtr, pxFromPtr);
+        float spotRadius = clamp(min(safeSize.x, safeSize.y) * 1.45, 52.0, 150.0);
+        float rimRadius = clamp(min(safeSize.x, safeSize.y) * 1.15, 42.0, 110.0);
+        float surfaceGlow = hoverLift * exp(-dist2 / (spotRadius * spotRadius));
+        float rimProx = hoverLift * exp(-dist2 / (rimRadius * rimRadius));
+        float glowGain = (darkMode > 0.5) ? 0.11 : 0.22;
+        float pointerRim = rimProx * (innerRimMask * 0.62 + bevelFresnel * 0.42);
+        vec3 ptrLight = vec3(0.95, 0.97, 1.0)
+                        * (surfaceGlow * glowGain + pointerRim * (darkMode > 0.5 ? 0.85 : 0.68));
+        color = 1.0 - (1.0 - color) * (1.0 - clamp(ptrLight, 0.0, 1.0));
     }
 
-    // 1px outer lock hairline prevents whiteout over pure white score paper
-    float outerRimMask = smoothstep(-1.25, -0.45, d);
-    color = outerBorderColor.rgb * outerRimMask + color * (1.0 - outerBorderColor.a * outerRimMask);
+    // Subtle outer lock hairline strictly outside edgeDist >= -0.38 (never chokes inner specular)
+    float outerRimMask = smoothstep(-0.38, 0.12, edgeDist);
+    float outerBoost = 1.0 + pureWhiteFactor * 0.25;
+    float outerAlpha = clamp(outerBorderColor.a * outerRimMask * outerBoost, 0.0, 1.0);
+    vec3 outerRgb = (outerBorderColor.a > 0.001)
+                    ? clamp(outerBorderColor.rgb / outerBorderColor.a, 0.0, 1.0)
+                    : vec3(0.0);
+    color = mix(color, outerRgb, outerAlpha);
 
+    color = applyDitherGrain(color, localPx);
     color = clamp(color, 0.0, 1.0);
     vec4 glassPremul = vec4(color * shapeAlpha, shapeAlpha);
 
-    // Composite shadow strictly along the 1px anti-aliased edge
+    // Composite elevation shadow strictly along the anti-aliased squircle edge
     if (shapeAlpha < 0.999) {
         vec4 edgeShadow = evalDualShadow(p, halfSize, r);
         fragColor = (glassPremul + edgeShadow * (1.0 - shapeAlpha)) * qt_Opacity;

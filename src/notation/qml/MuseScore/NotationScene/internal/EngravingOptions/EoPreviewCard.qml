@@ -19,7 +19,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
-import QtQuick 2.15
+import QtQuick
 import QtQuick.Window
 
 import Muse.Ui 1.0
@@ -89,6 +89,28 @@ Rectangle {
         hudDefaultBtn.keyToggled = false
     }
 
+    function markHudBackdropDirty(burstMs, force) {
+        if (hudBackdropLoader.item) {
+            hudBackdropLoader.item.markDirty(burstMs !== undefined ? burstMs : 360, Boolean(force))
+        }
+    }
+
+    onVisibleChanged: {
+        if (visible) {
+            markHudBackdropDirty(360, true)
+        }
+    }
+
+    onShowHudChanged: {
+        if (showHud) {
+            Qt.callLater(markHudBackdropDirty, 360, true)
+        }
+    }
+
+    onCanCompareDefaultChanged: markHudBackdropDirty(360, true)
+    onCompareToolTipChanged: markHudBackdropDirty(360, true)
+    onDefaultToolTipChanged: markHudBackdropDirty(360, true)
+
     //! NOTE: the handle was let go after dragging
     signal valueDropped(var value)
 
@@ -150,89 +172,157 @@ Rectangle {
         }
     }
 
-    //! NOTE: a picture wider or taller than the paper is scrolled inside it with scrollbars
-    StyledFlickable {
-        id: flick
+    // Z0 live engraving paper surface (strict sibling of hudBackdrop & floating Z1 HUD pills)
+    Item {
+        id: previewSurface
 
         anchors.fill: parent
         anchors.margins: 1
+        z: 0
 
-        boundsBehavior: Flickable.StopAtBounds
-        interactive: !preview.isDragging && (contentWidth > width || contentHeight > height)
-        clip: true
+        Rectangle {
+            anchors.fill: parent
+            radius: Math.max(0, root.radius - 1)
+            color: "#FFFFFF"
+        }
 
-        contentWidth: preview.width + 2 * root.padding
-        contentHeight: preview.height + root.padding + root.bottomContentPadding
+        //! NOTE: a picture wider or taller than the paper is scrolled inside it with scrollbars
+        StyledFlickable {
+            id: flick
 
-        property bool pendingScrollToChange: false
+            anchors.fill: parent
 
-        //! NOTE: where the change is is what is shown when the picture does not fit: in the middle, or from where
-        //! it begins if it is larger than the room (a change over several pages begins on the first of them)
-        function scrollToChange() {
-            const box = preview.changeBox
-            if (box.width <= 0 && box.height <= 0) {
-                contentX = 0
-                contentY = 0
-                return
+            boundsBehavior: Flickable.StopAtBounds
+            interactive: !preview.isDragging && (contentWidth > width || contentHeight > height)
+            clip: true
+
+            contentWidth: preview.width + 2 * root.padding
+            contentHeight: preview.height + root.padding + root.bottomContentPadding
+
+            property bool pendingScrollToChange: false
+
+            //! NOTE: where the change is is what is shown when the picture does not fit: in the middle, or from where
+            //! it begins if it is larger than the room (a change over several pages begins on the first of them)
+            function scrollToChange() {
+                const box = preview.changeBox
+                if (box.width <= 0 && box.height <= 0) {
+                    contentX = 0
+                    contentY = 0
+                    return
+                }
+
+                contentX = scrollTo(box.x, box.width, contentWidth - width, width)
+                contentY = scrollTo(box.y, box.height, contentHeight - height, height)
             }
 
-            contentX = scrollTo(box.x, box.width, contentWidth - width, width)
-            contentY = scrollTo(box.y, box.height, contentHeight - height, height)
-        }
+            function scrollTo(start, length, room, view) {
+                if (room <= 0) {
+                    return 0
+                }
 
-        function scrollTo(start, length, room, view) {
-            if (room <= 0) {
-                return 0
+                const target = length > view - 2 * root.padding ? start : start + root.padding + length / 2 - view / 2
+                return Math.max(0, Math.min(room, target))
             }
 
-            const target = length > view - 2 * root.padding ? start : start + root.padding + length / 2 - view / 2
-            return Math.max(0, Math.min(room, target))
-        }
+            onMovementStarted: {
+                pendingScrollToChange = false
+            }
 
-        onMovementStarted: {
-            pendingScrollToChange = false
-        }
-
-        WheelHandler {
-            acceptedModifiers: Qt.ControlModifier | Qt.MetaModifier
-            onWheel: function(event) {
-                if (event.angleDelta.y !== 0) {
-                    root.wheelZoomRequested(event.angleDelta.y > 0 ? 0.25 : -0.25)
-                    event.accepted = true
+            onContentXChanged: root.markHudBackdropDirty(260, false)
+            onContentYChanged: root.markHudBackdropDirty(260, false)
+            onMovingChanged: {
+                if (!moving) {
+                    root.markHudBackdropDirty(260, true)
                 }
             }
-        }
-
-        EngravingPreview {
-            id: preview
-
-            x: root.padding
-            y: root.padding
-            width: Math.max(flick.width - 2 * root.padding, contentSize.width)
-            height: Math.max(flick.height - root.padding - root.bottomContentPadding, contentSize.height)
-
-            accentColor: AtStyle.accent
-
-            onMusicChanged: {
-                flick.pendingScrollToChange = false
-                flick.contentX = 0
-                flick.contentY = 0
+            onDraggingChanged: {
+                if (!dragging) {
+                    root.markHudBackdropDirty(260, true)
+                }
             }
 
-            onChangeBoxChanged: {
-                flick.pendingScrollToChange = true
-                Qt.callLater(flick.scrollToChange)
+            WheelHandler {
+                acceptedModifiers: Qt.ControlModifier | Qt.MetaModifier
+                onWheel: function(event) {
+                    if (event.angleDelta.y !== 0) {
+                        root.wheelZoomRequested(event.angleDelta.y > 0 ? 0.25 : -0.25)
+                        event.accepted = true
+                    }
+                }
             }
 
-            onContentSizeChanged: {
-                if (flick.pendingScrollToChange && !preview.isDragging) {
+            EngravingPreview {
+                id: preview
+
+                x: root.padding
+                y: root.padding
+                width: Math.max(flick.width - 2 * root.padding, contentSize.width)
+                height: Math.max(flick.height - root.padding - root.bottomContentPadding, contentSize.height)
+
+                accentColor: AtStyle.accent
+
+                onMusicChanged: {
+                    flick.pendingScrollToChange = false
+                    flick.contentX = 0
+                    flick.contentY = 0
+                    root.markHudBackdropDirty(360, true)
+                }
+
+                onOverridesChanged: root.markHudBackdropDirty(360, true)
+                onSessionOverridesChanged: root.markHudBackdropDirty(360, true)
+                onSystemWidthChanged: root.markHudBackdropDirty(360, true)
+                onShowsPageChanged: root.markHudBackdropDirty(360, true)
+                onZoomChanged: root.markHudBackdropDirty(360, true)
+                onNaturalSizeChanged: root.markHudBackdropDirty(360, true)
+                onIsValidChanged: root.markHudBackdropDirty(360, true)
+                onErrorChanged: root.markHudBackdropDirty(360, true)
+                onActiveSidChanged: root.markHudBackdropDirty(360, true)
+                onActiveAxisChanged: root.markHudBackdropDirty(360, true)
+                onProbeValueChanged: root.markHudBackdropDirty(360, true)
+                onShowsHandlesChanged: root.markHudBackdropDirty(360, true)
+                onShowsControlPointsChanged: root.markHudBackdropDirty(360, true)
+                onShowingProbedChanged: root.markHudBackdropDirty(360, true)
+                onShowingDefaultChanged: root.markHudBackdropDirty(360, true)
+                onAccentColorChanged: root.markHudBackdropDirty(360, true)
+                onEffectChanged: root.markHudBackdropDirty(360, true)
+                onDragValueChanged: root.markHudBackdropDirty(260, false)
+                onIsDraggingChanged: {
+                    if (!isDragging) {
+                        root.markHudBackdropDirty(320, true)
+                    }
+                }
+
+                onChangeBoxChanged: {
+                    flick.pendingScrollToChange = true
                     Qt.callLater(flick.scrollToChange)
                 }
-            }
 
-            onValueDropped: function(value) {
-                root.valueDropped(value)
+                onContentSizeChanged: {
+                    if (flick.pendingScrollToChange && !preview.isDragging) {
+                        Qt.callLater(flick.scrollToChange)
+                    }
+                    root.markHudBackdropDirty(360, true)
+                }
+
+                onValueDropped: function(value) {
+                    root.valueDropped(value)
+                }
             }
+        }
+    }
+
+    // Dirty-driven Liquid Glass backdrop mounted only when HUD pills are enabled (freezes to 0 ms at rest)
+    Loader {
+        id: hudBackdropLoader
+
+        anchors.fill: previewSurface
+        z: 1
+        active: root.showHud
+
+        sourceComponent: AtGlassBackdrop {
+            anchors.fill: parent
+            sourceItem: previewSurface
+            continuousLive: preview.isDragging || flick.moving || flick.dragging
         }
     }
 
@@ -281,7 +371,7 @@ Rectangle {
         z: 2
 
         tier: "pill"
-        backdrop: null
+        backdrop: hudBackdropLoader.item
         shadowEnabled: false
         visible: root.showHud && !statusPill.visible && preview.hasHandle && preview.showsHandles && !preview.isDragging
         width: handleHintRow.implicitWidth + 16
@@ -321,7 +411,8 @@ Rectangle {
         z: 3
 
         tier: "pill"
-        backdrop: null
+        backdrop: hudBackdropLoader.item
+        interactive: true
         visible: root.showHud && !preview.error
                  && (root.canShowGuides || preview.hasEffect || root.canCompareDefault)
         width: leftHudRow.implicitWidth + 8
@@ -480,7 +571,8 @@ Rectangle {
         z: 3
 
         tier: "pill"
-        backdrop: null
+        backdrop: hudBackdropLoader.item
+        interactive: true
         visible: root.showHud && !preview.error
         width: zoomHudRow.implicitWidth + 6
         height: 28

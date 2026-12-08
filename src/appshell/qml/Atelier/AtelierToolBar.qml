@@ -245,6 +245,7 @@ Item {
 
             tier: "pill"
             backdrop: root.glassBackdrop
+            interactive: true
             height: AtStyle.toolbarCapsuleHeight
             width: navRow.implicitWidth + 6
 
@@ -326,17 +327,9 @@ Item {
             tier: "pill"
             backdrop: root.glassBackdrop
             interactive: true
-            hovered: docHover.hovered
-            hoverPos: docHover.hovered && width > 0 && height > 0
-                      ? Qt.vector2d(docHover.point.position.x / width, docHover.point.position.y / height)
-                      : Qt.vector2d(-1, -1)
 
             height: AtStyle.toolbarCapsuleHeight
             width: Math.min(maxAllowedWidth, docContentRow.implicitWidth + leftPad + rightPad)
-
-            HoverHandler {
-                id: docHover
-            }
 
             MouseArea {
                 anchors.fill: parent
@@ -495,6 +488,7 @@ Item {
 
         tier: "pill"
         backdrop: root.glassBackdrop
+        interactive: true
         width: modeSwitcher.implicitWidth
         height: AtStyle.toolbarCapsuleHeight
 
@@ -547,6 +541,7 @@ Item {
 
         tier: "pill"
         backdrop: root.glassBackdrop
+        interactive: true
         width: pageCenterLoader.width + 6
         height: AtStyle.toolbarCapsuleHeight
 
@@ -583,6 +578,7 @@ Item {
 
             tier: "pill"
             backdrop: root.glassBackdrop
+            interactive: true
             height: AtStyle.toolbarCapsuleHeight
             width: pageRightRow.implicitWidth + 6
 
@@ -661,7 +657,6 @@ Item {
             tier: "pill"
             backdrop: root.glassBackdrop
             interactive: true
-            hovered: openOtherButton.mouseArea.containsMouse
             height: AtStyle.toolbarCapsuleHeight
             width: openOtherButton.implicitWidth + 6
 
@@ -700,9 +695,8 @@ Item {
 
             tier: "pill"
             backdrop: root.glassBackdrop
-            accentTint: AtStyle.accentGlassTop
+            accentTint: AtStyle.accentGlassTint
             interactive: true
-            hovered: newScoreButton.mouseArea.containsMouse
             pressed: newScoreButton.mouseArea.pressed
             height: AtStyle.toolbarCapsuleHeight
             width: newScoreContent.implicitWidth + 28
@@ -792,6 +786,7 @@ Item {
 
             tier: "pill"
             backdrop: root.glassBackdrop
+            interactive: true
             height: AtStyle.toolbarCapsuleHeight
             width: playbackControls.implicitWidth + 6
 
@@ -819,6 +814,7 @@ Item {
 
             tier: "pill"
             backdrop: root.glassBackdrop
+            interactive: true
             height: AtStyle.toolbarCapsuleHeight
             width: utilityRow.implicitWidth + 6
 

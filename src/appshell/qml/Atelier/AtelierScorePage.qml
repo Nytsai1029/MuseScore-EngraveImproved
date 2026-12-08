@@ -312,6 +312,7 @@ Item {
             tier: "pane"
             radius: AtStyle.paneRadius
             backdrop: root.glassBackdrop
+            clipContent: true
 
             x: AtStyle.windowMargin + slideOffset
             y: AtStyle.toolBarHeight
@@ -379,6 +380,7 @@ Item {
             tier: "pane"
             radius: AtStyle.paneRadius
             backdrop: root.glassBackdrop
+            clipContent: true
 
             x: parent.width - AtStyle.windowMargin - width + slideOffset
             y: AtStyle.toolBarHeight
@@ -450,6 +452,7 @@ Item {
             tier: "pane"
             radius: AtStyle.paneRadius
             backdrop: root.glassBackdrop
+            clipContent: true
 
             x: z1Chrome.centerSpanX
             width: z1Chrome.centerSpanWidth

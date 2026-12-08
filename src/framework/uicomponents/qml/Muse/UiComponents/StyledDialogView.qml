@@ -108,14 +108,14 @@ DialogView {
                                                      && !root.frameless
                                                      && root.chromeMode === DialogView.Standard
         readonly property int integratedHeaderHeight: showIntegratedHeader ? root.chromeTitleBarHeight : 0
-        readonly property int framelessShadowPadding: (isAtelier && root.frameless) ? 16 : 0
+        readonly property int framelessShadowPadding: (isAtelier && root.frameless && !isNativeGlassBacking) ? 16 : 0
 
         readonly property color atelierGlassTopColor: isAtelierDark
-                                                      ? Qt.rgba(24 / 255, 25 / 255, 31 / 255, isAtelierTinted ? 0.84 : 0.68)
-                                                      : Qt.rgba(248 / 255, 249 / 255, 253 / 255, isAtelierTinted ? 0.82 : 0.66)
+                                                      ? Qt.rgba(28 / 255, 30 / 255, 38 / 255, isAtelierTinted ? 0.28 : 0.11)
+                                                      : Qt.rgba(252 / 255, 253 / 255, 255 / 255, isAtelierTinted ? 0.30 : 0.14)
         readonly property color atelierGlassBottomColor: isAtelierDark
-                                                         ? Qt.rgba(20 / 255, 21 / 255, 27 / 255, isAtelierTinted ? 0.90 : 0.74)
-                                                         : Qt.rgba(240 / 255, 243 / 255, 250 / 255, isAtelierTinted ? 0.88 : 0.72)
+                                                         ? Qt.rgba(20 / 255, 22 / 255, 28 / 255, isAtelierTinted ? 0.34 : 0.16)
+                                                         : Qt.rgba(242 / 255, 245 / 255, 251 / 255, isAtelierTinted ? 0.26 : 0.10)
 
         readonly property Gradient atelierGlassGradient: Gradient {
             GradientStop { position: 0.0; color: rootContainer.atelierGlassTopColor }
@@ -125,6 +125,7 @@ DialogView {
         StyledRectangularShadow {
             anchors.fill: contentBackground
             visible: root.frameless
+                     && !rootContainer.isNativeGlassBacking
                      && (!rootContainer.isAtelier || !rootContainer.isAtelierHighContrast)
                      && ui.isEffectsAllowed
                      && GraphicsInfo.api !== GraphicsInfo.Software
@@ -156,8 +157,12 @@ DialogView {
             gradient: (rootContainer.isNativeGlassBacking && !rootContainer.isCustomChrome)
                       ? rootContainer.atelierGlassGradient
                       : null
-            radius: root.frameless ? (rootContainer.isAtelier ? 16 : 4) : 0
-            border.width: root.frameless ? (rootContainer.isAtelierHighContrast ? 1.5 : 1) : 0
+            radius: root.frameless
+                    ? (rootContainer.isAtelier ? (rootContainer.isNativeGlassBacking ? 14 : 16) : 4)
+                    : 0
+            border.width: (root.frameless && !rootContainer.isNativeGlassBacking)
+                          ? (rootContainer.isAtelierHighContrast ? 1.5 : 1)
+                          : 0
             border.color: {
                 if (!rootContainer.isAtelier || !root.frameless) {
                     return ui.theme.strokeColor
@@ -168,21 +173,14 @@ DialogView {
                 return rootContainer.isAtelierDark ? Qt.rgba(0, 0, 0, 0.56) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.14)
             }
 
-            // Top 1px specular rim for Standard & Alert native glass shells
-            Rectangle {
-                anchors.top: parent.top
-                anchors.left: parent.left
-                anchors.right: parent.right
-                height: 1
-                visible: rootContainer.isNativeGlassBacking && !rootContainer.isCustomChrome && !root.frameless
-                color: rootContainer.isAtelierDark ? Qt.rgba(1, 1, 1, 0.24) : Qt.rgba(1, 1, 1, 0.92)
-            }
-
-            // Concentric 1px inner specular border for frameless Atelier dialogs (Win/Linux fallback)
+            // Concentric 1px inner specular border for frameless Atelier dialogs (non-native Win/Linux/Software fallback)
             Rectangle {
                 anchors.fill: parent
                 anchors.margins: 1
-                visible: rootContainer.isAtelier && root.frameless && !rootContainer.isAtelierHighContrast
+                visible: rootContainer.isAtelier
+                         && root.frameless
+                         && !rootContainer.isNativeGlassBacking
+                         && !rootContainer.isAtelierHighContrast
                 color: "transparent"
                 radius: Math.max(0, contentBackground.radius - 1)
                 border.width: 1
