@@ -41,18 +41,16 @@ FlatButton {
     transparent: true
     isClickOnKeyNavTriggered: true
 
+    AtSpring {
+        id: pressSpring
+        target: (root.mouseArea.pressed && root.enabled && !AtStyle.reduceMotion) ? 1.018 : 1.0
+        preset: root.mouseArea.pressed ? AtStyle.springPress : AtStyle.springBouncy
+    }
+
     backgroundItem: Rectangle {
         radius: AtStyle.controlRadius
 
-        scale: root.mouseArea.pressed && root.enabled && !AtStyle.reduceMotion ? 0.98 : 1.0
-
-        Behavior on scale {
-            enabled: !AtStyle.reduceMotion
-            NumberAnimation {
-                duration: AtStyle.motionFast
-                easing.type: Easing.OutCubic
-            }
-        }
+        scale: pressSpring.value
 
         color: {
             if (root.checked) {
@@ -110,15 +108,7 @@ FlatButton {
     Item {
         anchors.fill: parent
 
-        scale: root.mouseArea.pressed && root.enabled && !AtStyle.reduceMotion ? 0.98 : 1.0
-
-        Behavior on scale {
-            enabled: !AtStyle.reduceMotion
-            NumberAnimation {
-                duration: AtStyle.motionFast
-                easing.type: Easing.OutCubic
-            }
-        }
+        scale: pressSpring.value
 
         AtIcon {
             id: rowIcon

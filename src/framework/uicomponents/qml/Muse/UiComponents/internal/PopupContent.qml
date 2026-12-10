@@ -173,9 +173,26 @@ FocusScope {
         implicitWidth: contentBody.implicitWidth + root.margins * 2
         implicitHeight: contentBody.implicitHeight + root.margins * 2
 
-        scale: root.animationEnabled ? (root.isAtelier ? (ui.theme.reduceMotion ? 1.0 : 0.94) : 0.7) : 1.0
+        scale: root.animationEnabled ? (root.isAtelier ? (ui.theme.reduceMotion ? 1.0 : 0.90) : 0.7) : 1.0
         opacity: root.animationEnabled ? (root.isAtelier ? 0.0 : 0.5) : 1.0
-        transformOrigin: Item.Center
+        transformOrigin: {
+            if (!root.isAtelier) {
+                return Item.Center
+            }
+            if (root.popupPosition & PopupPosition.Bottom) {
+                return Item.Top
+            }
+            if (root.popupPosition & PopupPosition.Top) {
+                return Item.Bottom
+            }
+            if (root.popupPosition & PopupPosition.Left) {
+                return Item.Right
+            }
+            if (root.popupPosition & PopupPosition.Right) {
+                return Item.Left
+            }
+            return Item.Center
+        }
 
         onXChanged: root.syncNativeGlassRegion()
         onYChanged: root.syncNativeGlassRegion()
@@ -192,12 +209,12 @@ FocusScope {
                      && GraphicsInfo.api !== GraphicsInfo.Software
                      && (!root.isAtelier || !root.isAtelierHighContrast)
 
-            blur: root.isAtelier ? Math.min(28, root.padding * 1.6) : root.padding
+            blur: root.isAtelier ? Math.min(34, root.padding * 1.8) : root.padding
             offset.y: root.isAtelier
-                      ? (root.padding > 0 ? Math.min(8, Math.round(root.padding * 0.4)) : 0)
+                      ? (root.padding > 0 ? Math.min(7, Math.round(root.padding * 0.36)) : 0)
                       : 2
             color: root.isAtelier
-                   ? (ui.theme.isDark ? Qt.rgba(0, 0, 0, 0.56) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.18))
+                   ? (ui.theme.isDark ? Qt.rgba(0, 0, 0, 0.38) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.12))
                    : Qt.rgba(0.0, 0.0, 0.0, 0.25)
             radius: contentBackground.radius
         }
@@ -251,7 +268,7 @@ FocusScope {
             border.color: root.isAtelier
                           ? (root.isAtelierHighContrast
                              ? (ui.theme.isDark ? "#FFFFFF" : "#000000")
-                             : (ui.theme.isDark ? Qt.rgba(0, 0, 0, 0.52) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.14)))
+                             : (ui.theme.isDark ? Qt.rgba(1, 1, 1, 0.14) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.065)))
                           : ui.theme.strokeColor
         }
 
@@ -349,17 +366,36 @@ FocusScope {
             when: !root.isOpened
             PropertyChanges {
                 target: contentContainer
-                scale: root.animationEnabled ? (root.isAtelier ? (ui.theme.reduceMotion ? 1.0 : 0.94) : 0.7) : 1.0
+                scale: root.animationEnabled ? (root.isAtelier ? (ui.theme.reduceMotion ? 1.0 : 0.90) : 0.7) : 1.0
                 opacity: root.animationEnabled ? (root.isAtelier ? 0.0 : 0.5) : 1.0
             }
         }
     ]
 
-    transitions: Transition {
-        NumberAnimation {
-            properties: "scale, opacity"
-            easing.type: root.isAtelier ? Easing.OutCubic : Easing.OutQuint
-            duration: root.animationEnabled ? (root.isAtelier ? (ui.theme.reduceMotion ? 0 : 180) : 300) : 0
+    transitions: [
+        Transition {
+            to: "OPENED"
+            ParallelAnimation {
+                NumberAnimation {
+                    properties: "scale"
+                    easing.type: root.isAtelier ? Easing.OutBack : Easing.OutQuint
+                    easing.overshoot: root.isAtelier ? 1.15 : 0.0
+                    duration: root.animationEnabled ? (root.isAtelier ? (ui.theme.reduceMotion ? 0 : 240) : 300) : 0
+                }
+                NumberAnimation {
+                    properties: "opacity"
+                    easing.type: Easing.OutCubic
+                    duration: root.animationEnabled ? (root.isAtelier ? (ui.theme.reduceMotion ? 0 : 150) : 300) : 0
+                }
+            }
+        },
+        Transition {
+            to: "CLOSED"
+            NumberAnimation {
+                properties: "scale, opacity"
+                easing.type: Easing.OutCubic
+                duration: root.animationEnabled ? (root.isAtelier ? (ui.theme.reduceMotion ? 0 : 140) : 300) : 0
+            }
         }
-    }
+    ]
 }

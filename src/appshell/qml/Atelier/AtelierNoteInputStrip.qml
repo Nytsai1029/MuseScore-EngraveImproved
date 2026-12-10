@@ -36,6 +36,7 @@ Item {
     id: root
 
     property var glassBackdrop: null
+    property var glassPopover: null
     property real maxWidth: 960
 
     property NavigationSection navigationSection: null
@@ -260,20 +261,26 @@ Item {
                         }
                     }
 
-                    // Subtle contact shadow underneath active sculpted glass capsule
+                    // Subtle colored halo under active accent pill (Light mode only; clean flat luminance in Dark)
                     Loader {
                         anchors.fill: pill
-                        active: pill.isOn && prv.isGpuBackend && !AtStyle.highContrastEffective
+                        active: pill.isOn && prv.isGpuBackend && !AtStyle.dark && !AtStyle.highContrastEffective
                         visible: active
+
+                        transform: Scale {
+                            origin.x: pill.width * 0.5
+                            origin.y: pill.height * 0.5
+                            xScale: pill.scale
+                            yScale: pill.scale
+                        }
 
                         sourceComponent: StyledRectangularShadow {
                             anchors.fill: parent
                             radius: pill.radius
                             offset.x: 0
-                            offset.y: 1.25
-                            blur: AtStyle.dark ? 3.5 : 4.0
-                            color: AtStyle.dark ? Qt.rgba(0, 0, 0, 0.36)
-                                                : Utils.colorWithAlpha(Qt.darker(AtStyle.accent, 1.3), 0.24)
+                            offset.y: 1.5
+                            blur: 6
+                            color: Utils.colorWithAlpha(AtStyle.accent, 0.22)
                         }
                     }
 
@@ -289,7 +296,7 @@ Item {
                         radius: height / 2
                         color: {
                             if (isOn) {
-                                return prv.useSculptedGlass ? "transparent" : AtStyle.accent
+                                return AtStyle.accent
                             }
                             if (pillMouseArea.pressed) {
                                 return AtStyle.controlPressed
@@ -297,28 +304,16 @@ Item {
                             return pillMouseArea.containsMouse ? AtStyle.controlHover : AtStyle.controlNormal
                         }
 
-                        border.width: isOn || AtStyle.highContrastEffective ? 1 : (pillMouseArea.containsMouse ? 1 : 0)
-                        border.color: {
-                            if (AtStyle.highContrastEffective) {
-                                return isOn ? AtStyle.accent : AtStyle.outerHairline
-                            }
-                            if (isOn) {
-                                return AtStyle.dark ? Qt.rgba(0, 0, 0, 0.28)
-                                                    : Utils.colorWithAlpha(Qt.darker(AtStyle.accent, 1.35), 0.28)
-                            }
-                            return AtStyle.dark ? Qt.rgba(0, 0, 0, 0.22)
-                                                : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.08)
+                        border.width: AtStyle.highContrastEffective ? 1 : 0
+                        border.color: isOn ? AtStyle.accent : AtStyle.outerHairline
+
+                        AtSpring {
+                            id: methodPressSpring
+                            target: (pillMouseArea.pressed && contentRow.enabled && !AtStyle.reduceMotion) ? 1.075 : 1.0
+                            preset: pillMouseArea.pressed ? AtStyle.springPress : AtStyle.springBouncy
                         }
 
-                        scale: pillMouseArea.pressed && contentRow.enabled && !AtStyle.reduceMotion ? 0.965 : 1.0
-
-                        Behavior on scale {
-                            enabled: !AtStyle.reduceMotion
-                            NumberAnimation {
-                                duration: AtStyle.motionFast
-                                easing.type: Easing.OutCubic
-                            }
-                        }
+                        scale: methodPressSpring.value
 
                         Behavior on color {
                             enabled: !AtStyle.reduceMotion
@@ -328,85 +323,31 @@ Item {
                             }
                         }
 
-                        // Sculpted multi-stop translucent accent glass body when active
+                        // Subtle Apple luminous top sheen on active accent pill or press bloom
                         Rectangle {
                             anchors.fill: parent
-                            anchors.margins: 0.5
-                            radius: Math.max(0, parent.radius - 0.5)
-                            opacity: (pill.isOn && prv.useSculptedGlass) ? 1.0 : 0.0
-                            visible: opacity > 0.001
+                            radius: parent.radius
+                            visible: prv.useSculptedGlass && (pill.isOn || pillMouseArea.pressed)
+                            color: Qt.rgba(1, 1, 1, pillMouseArea.pressed ? (AtStyle.dark ? 0.16 : 0.22) : 0.0)
 
-                            Behavior on opacity {
-                                enabled: !AtStyle.reduceMotion
-                                NumberAnimation {
-                                    duration: AtStyle.motionFast
-                                    easing.type: Easing.OutCubic
-                                }
-                            }
+                            gradient: pill.isOn && !pillMouseArea.pressed ? accentSheenGrad : null
 
-                            gradient: Gradient {
-                                GradientStop {
-                                    position: 0.0
-                                    color: Utils.colorWithAlpha(
-                                               Qt.lighter(AtStyle.accent, AtStyle.dark ? 1.18 : 1.08),
-                                               AtStyle.dark ? (AtStyle.isTinted ? 0.90 : 0.84)
-                                                            : (AtStyle.isTinted ? 0.92 : 0.88))
-                                }
-                                GradientStop {
-                                    position: 0.30
-                                    color: Utils.colorWithAlpha(
-                                               AtStyle.accent,
-                                               AtStyle.dark ? (AtStyle.isTinted ? 0.84 : 0.76)
-                                                            : (AtStyle.isTinted ? 0.88 : 0.82))
-                                }
-                                GradientStop {
-                                    position: 0.74
-                                    color: Utils.colorWithAlpha(
-                                               Qt.darker(AtStyle.accent, AtStyle.dark ? 1.18 : 1.14),
-                                               AtStyle.dark ? (AtStyle.isTinted ? 0.82 : 0.74)
-                                                            : (AtStyle.isTinted ? 0.86 : 0.80))
-                                }
-                                GradientStop {
-                                    position: 1.0
-                                    color: Utils.colorWithAlpha(
-                                               Qt.darker(AtStyle.accent, AtStyle.dark ? 1.06 : 1.04),
-                                               AtStyle.dark ? (AtStyle.isTinted ? 0.86 : 0.80)
-                                                            : (AtStyle.isTinted ? 0.90 : 0.85))
-                                }
+                            Gradient {
+                                id: accentSheenGrad
+                                GradientStop { position: 0.0; color: Qt.rgba(1, 1, 1, AtStyle.dark ? 0.16 : 0.20) }
+                                GradientStop { position: 0.55; color: "transparent" }
+                                GradientStop { position: 1.0; color: Qt.rgba(0, 0, 0, AtStyle.dark ? 0.10 : 0.06) }
                             }
                         }
 
-                        // Subtle luminous hover wash over inactive capsule
-                        Rectangle {
-                            anchors.fill: parent
-                            anchors.margins: 0.5
-                            radius: Math.max(0, parent.radius - 0.5)
-                            visible: !pill.isOn && prv.useSculptedGlass && pillMouseArea.containsMouse && !pillMouseArea.pressed
-
-                            gradient: Gradient {
-                                GradientStop {
-                                    position: 0.0
-                                    color: AtStyle.dark ? Qt.rgba(1, 1, 1, 0.14) : Qt.rgba(1, 1, 1, 0.55)
-                                }
-                                GradientStop {
-                                    position: 0.65
-                                    color: "transparent"
-                                }
-                                GradientStop {
-                                    position: 1.0
-                                    color: AtStyle.dark ? Qt.rgba(215 / 255, 230 / 255, 1, 0.06) : Qt.rgba(1, 1, 1, 0.24)
-                                }
-                            }
-                        }
-
-                        // Continuous 360-degree opposing dual-angle specular rim harmonizing with AtSegmented
+                        // Crisp opposing dual-angle specular rim when active or pressed
                         Shape {
                             id: pillSpecularRim
 
                             anchors.fill: parent
                             anchors.margins: 0.75
 
-                            visible: !AtStyle.highContrastEffective && width > 4 && height > 4 && opacity > 0.001
+                            visible: prv.useSculptedGlass && width > 4 && height > 4 && opacity > 0.005
                             smooth: true
                             antialiasing: true
                             preferredRendererType: prv.isGpuBackend ? Shape.CurveRenderer : Shape.GeometryRenderer
@@ -414,8 +355,8 @@ Item {
                             readonly property real diagSpan: (width + height) * 0.5
 
                             opacity: pill.isOn
-                                     ? (pillMouseArea.containsMouse ? 1.0 : 0.86)
-                                     : (pillMouseArea.containsMouse && !pillMouseArea.pressed ? 0.84 : 0.32)
+                                     ? (pillMouseArea.pressed ? 1.0 : (pillMouseArea.containsMouse ? 0.85 : 0.62))
+                                     : (pillMouseArea.pressed ? 0.90 : 0.0)
 
                             Behavior on opacity {
                                 enabled: !AtStyle.reduceMotion
@@ -508,7 +449,16 @@ Item {
 
                         //! NOTE: not in the handler of the click itself, otherwise the same click closes the menu
                         function openMethodsMenu() {
-                            Qt.callLater(methodsMenu.toggleOpened, methodButton.methodItems)
+                            if (root.glassPopover) {
+                                Qt.callLater(function() {
+                                    root.glassPopover.toggleMenu(pill, methodButton.methodItems, function(itemId) {
+                                        prv.lastMethodId = itemId
+                                        noteInputModel.handleMenuItem(itemId)
+                                    }, { placement: "below", align: "left", anchorRadius: pill.radius, minWidth: 168 })
+                                })
+                            } else {
+                                Qt.callLater(methodsMenu.toggleOpened, methodButton.methodItems)
+                            }
                         }
 
                         Row {

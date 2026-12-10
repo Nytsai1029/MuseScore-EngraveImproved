@@ -37,6 +37,7 @@ AtelierShellView {
     objectName: "WindowContent"
 
     readonly property alias glassBackdrop: sharedGlassBackdrop
+    readonly property alias glassPopover: sharedGlassPopover
 
     readonly property string pageKind: {
         switch (root.currentPageUri) {
@@ -90,6 +91,7 @@ AtelierShellView {
     }
 
     onCurrentPageUriChanged: {
+        sharedGlassPopover.close()
         bumpBackdrop()
         Qt.callLater(bumpBackdrop)
     }
@@ -298,5 +300,15 @@ AtelierShellView {
         onPageRequested: function(uri) {
             root.openPage(uri)
         }
+    }
+
+    // ---------- Z2 in-window Liquid Glass button-to-popover morphing overlay ----------
+
+    AtGlassPopover {
+        id: sharedGlassPopover
+
+        anchors.fill: parent
+        z: 50
+        backdrop: sharedGlassBackdrop
     }
 }

@@ -197,7 +197,7 @@ Rectangle {
         topMargin: root.isHorizontal || root.cardStyle ? 0 : (root.atelierStyle ? 6 : 12)
         bottomMargin: root.isHorizontal || root.cardStyle ? 0 : 12
 
-        spacing: root.cardStyle ? root.cardSpacing : (root.isHorizontal ? 0 : (root.atelierStyle ? 8 : 12))
+        spacing: root.cardStyle ? root.cardSpacing : (root.isHorizontal ? 0 : (root.atelierStyle ? 0 : 12))
 
         function ensureContentVisible(invisibleContentHeight) {
             if (root.isHorizontal) {
@@ -270,62 +270,58 @@ Rectangle {
                 active: model.index === root.showGroupRow && Boolean(root.showGroupModel)
 
                 sourceComponent: Item {
-                    implicitHeight: showCard.height + 8
+                    implicitHeight: showGroup.height + 20
 
-                    Rectangle {
-                        id: showCard
+                    GeneralShowGroup {
+                        id: showGroup
 
-                        x: root.atelierCardMargin
-                        width: parent.width - 2 * x
-                        height: showGroup.height + 2 * root.atelierCardPadding
-                        radius: AtStyle.controlRadius
-                        color: AtStyle.cell
-                        border.width: 1
-                        border.color: AtStyle.dividerHairline
+                        x: 14
+                        y: 10
+                        width: parent.width - 28
 
-                        GeneralShowGroup {
-                            id: showGroup
+                        model: root.showGroupModel
+                        mode: root.mode
 
-                            x: root.atelierCardPadding
-                            y: root.atelierCardPadding
-                            width: parent.width - 2 * x
+                        enabled: root.showGroupModel ? root.showGroupModel.areGeneralPropertiesAvailable : true
 
-                            model: root.showGroupModel
-                            mode: root.mode
-
-                            enabled: root.showGroupModel ? root.showGroupModel.areGeneralPropertiesAvailable : true
-
-                            navigationPanel: NavigationPanel {
-                                name: "Show"
-                                section: root.navigationSection
-                                direction: NavigationPanel.Vertical
-                                order: root.navigationOrderStart
-                                accessible.name: qsTrc("inspector", "Show")
-                                enabled: showGroup.enabled && showGroup.visible
-                            }
+                        navigationPanel: NavigationPanel {
+                            name: "Show"
+                            section: root.navigationSection
+                            direction: NavigationPanel.Vertical
+                            order: root.navigationOrderStart
+                            accessible.name: qsTrc("inspector", "Show")
+                            enabled: showGroup.enabled && showGroup.visible
                         }
                     }
                 }
             }
 
-            Rectangle {
+            Item {
                 id: sectionCard
 
-                x: root.atelierCardMargin
+                x: 0
                 y: showGroupLoader.height
-                width: parent.width - 2 * x
-                height: _item.height + 2 * root.atelierCardPadding
-                radius: AtStyle.controlRadius
-                color: AtStyle.cell
-                border.width: 1
-                border.color: AtStyle.dividerHairline
+                width: parent.width
+                height: _item.height + 20
+
+                // Delicate inset Apple hairline directly on glass (no boxy sub-cards)
+                Rectangle {
+                    anchors.top: parent.top
+                    anchors.left: parent.left
+                    anchors.right: parent.right
+                    anchors.leftMargin: 14
+                    anchors.rightMargin: 14
+                    height: 1
+                    visible: model.index > 0 || showGroupLoader.active
+                    color: AtStyle.dividerHairline
+                }
 
                 InspectorSectionDelegate {
                     id: _item
 
-                    x: root.atelierCardPadding
-                    y: root.atelierCardPadding
-                    width: parent.width - 2 * x
+                    x: 14
+                    y: 10
+                    width: parent.width - 28
 
                     sectionModel: sectionRow.sectionModel
                     mode: root.mode

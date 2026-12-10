@@ -99,7 +99,7 @@ TabButton {
         opacity: atelierPrv.isAtelier
                  ? (root.isCurrent ? 1.0 : (root.hovered ? 0.92 : 0.68))
                  : 0.75
-        scale: atelierPrv.isAtelier && root.pressed && !root.isCurrent && root.enabled && !ui.theme.reduceMotion ? 0.965 : 1.0
+        scale: atelierPrv.isAtelier && root.pressed && root.enabled && !ui.theme.reduceMotion ? 1.055 : 1.0
 
         Behavior on opacity {
             enabled: atelierPrv.isAtelier && !ui.theme.reduceMotion
@@ -109,8 +109,9 @@ TabButton {
         Behavior on scale {
             enabled: atelierPrv.isAtelier && !ui.theme.reduceMotion
             NumberAnimation {
-                duration: atelierPrv.motionFast
-                easing.type: Easing.OutCubic
+                duration: 160
+                easing.type: root.pressed ? Easing.OutCubic : Easing.OutBack
+                easing.overshoot: 1.4
             }
         }
     }
@@ -154,7 +155,7 @@ TabButton {
             }
         }
 
-        border.width: atelierPrv.isAtelier && root.isCurrent ? 1 : 0
+        border.width: atelierPrv.isAtelier && root.isCurrent && atelierPrv.isAtelierHighContrast ? 1 : 0
         border.color: {
             if (!atelierPrv.isAtelier) {
                 return "transparent"
@@ -162,31 +163,19 @@ TabButton {
             if (atelierPrv.isAtelierHighContrast) {
                 return atelierPrv.isAtelierDark ? "#FFFFFF" : "#000000"
             }
-            return atelierPrv.isAtelierDark ? Qt.rgba(1, 1, 1, 0.22) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.08)
+            return "transparent"
         }
 
         StyledRectangularShadow {
             anchors.fill: parent
             z: -1
-            visible: atelierPrv.isAtelier && root.isCurrent && !atelierPrv.isAtelierHighContrast
+            visible: atelierPrv.isAtelier && root.isCurrent && !atelierPrv.isAtelierDark
+                     && !atelierPrv.isAtelierHighContrast
                      && ui.isEffectsAllowed && GraphicsInfo.api !== GraphicsInfo.Software
             radius: tabBackground.radius
             offset.y: 1
-            blur: atelierPrv.isAtelierDark ? 4 : 5
-            color: atelierPrv.isAtelierDark ? Qt.rgba(0, 0, 0, 0.26) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.11)
-        }
-
-        Rectangle {
-            anchors.top: parent.top
-            anchors.topMargin: 1
-            anchors.left: parent.left
-            anchors.right: parent.right
-            anchors.leftMargin: Math.max(4, parent.radius * 0.5)
-            anchors.rightMargin: Math.max(4, parent.radius * 0.5)
-            height: 1
-            visible: atelierPrv.isAtelier && root.isCurrent && !atelierPrv.isAtelierHighContrast
-            color: atelierPrv.isAtelierDark ? Qt.rgba(1, 1, 1, 0.24) : Qt.rgba(1, 1, 1, 0.92)
-            opacity: atelierPrv.isAtelierDark ? 0.55 : 0.72
+            blur: 4
+            color: Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.06)
         }
 
         NavigationFocusBorder { navigationCtrl: navCtrl }

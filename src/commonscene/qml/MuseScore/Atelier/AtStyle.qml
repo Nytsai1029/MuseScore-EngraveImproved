@@ -60,7 +60,7 @@ QtObject {
                                            ? Qt.rgba(21 / 255, 22 / 255, 26 / 255, 0.35)
                                            : Qt.rgba(230 / 255, 232 / 255, 238 / 255, 0.24)
 
-    // Z1 & Z2 Liquid Glass calibrated optical tints (adaptive local-luma scrim ramps over white paper)
+    // Z1 & Z2 Liquid Glass calibrated Apple optical tints (clear small lenses + adaptive local-luma scrim)
     readonly property color pillTintTop: {
         if (highContrastEffective) {
             return dark ? "#000000" : "#FFFFFF"
@@ -69,10 +69,10 @@ QtObject {
             return dark ? "#2F323B" : "#FFFFFF"
         }
         if (dark) {
-            return isTinted ? Qt.rgba(40 / 255, 44 / 255, 54 / 255, 0.58)
-                            : Qt.rgba(46 / 255, 50 / 255, 62 / 255, 0.40)
+            return isTinted ? Qt.rgba(40 / 255, 44 / 255, 54 / 255, 0.50)
+                            : Qt.rgba(44 / 255, 48 / 255, 60 / 255, 0.28)
         }
-        return Qt.rgba(1, 1, 1, isTinted ? 0.66 : 0.48)
+        return Qt.rgba(1, 1, 1, isTinted ? 0.56 : 0.36)
     }
 
     readonly property color pillTintBottom: {
@@ -83,11 +83,11 @@ QtObject {
             return dark ? "#26282F" : "#F6F7FA"
         }
         if (dark) {
-            return isTinted ? Qt.rgba(25 / 255, 28 / 255, 36 / 255, 0.64)
-                            : Qt.rgba(28 / 255, 31 / 255, 40 / 255, 0.46)
+            return isTinted ? Qt.rgba(25 / 255, 28 / 255, 36 / 255, 0.56)
+                            : Qt.rgba(28 / 255, 31 / 255, 40 / 255, 0.34)
         }
-        return isTinted ? Qt.rgba(244 / 255, 246 / 255, 251 / 255, 0.60)
-                        : Qt.rgba(246 / 255, 248 / 255, 253 / 255, 0.42)
+        return isTinted ? Qt.rgba(246 / 255, 248 / 255, 253 / 255, 0.50)
+                        : Qt.rgba(248 / 255, 250 / 255, 1, 0.30)
     }
 
     readonly property color stripTintTop: {
@@ -98,10 +98,10 @@ QtObject {
             return dark ? "#2D3038" : "#FDFEFF"
         }
         if (dark) {
-            return isTinted ? Qt.rgba(38 / 255, 42 / 255, 52 / 255, 0.60)
-                            : Qt.rgba(44 / 255, 48 / 255, 60 / 255, 0.42)
+            return isTinted ? Qt.rgba(38 / 255, 42 / 255, 52 / 255, 0.52)
+                            : Qt.rgba(42 / 255, 46 / 255, 58 / 255, 0.30)
         }
-        return Qt.rgba(253 / 255, 254 / 255, 1, isTinted ? 0.68 : 0.49)
+        return Qt.rgba(1, 1, 1, isTinted ? 0.58 : 0.38)
     }
 
     readonly property color stripTintBottom: {
@@ -112,11 +112,11 @@ QtObject {
             return dark ? "#24262D" : "#F3F5FA"
         }
         if (dark) {
-            return isTinted ? Qt.rgba(24 / 255, 27 / 255, 35 / 255, 0.66)
-                            : Qt.rgba(27 / 255, 30 / 255, 39 / 255, 0.46)
+            return isTinted ? Qt.rgba(24 / 255, 27 / 255, 35 / 255, 0.58)
+                            : Qt.rgba(26 / 255, 29 / 255, 38 / 255, 0.36)
         }
-        return isTinted ? Qt.rgba(243 / 255, 245 / 255, 250 / 255, 0.62)
-                        : Qt.rgba(245 / 255, 247 / 255, 252 / 255, 0.43)
+        return isTinted ? Qt.rgba(245 / 255, 247 / 255, 252 / 255, 0.52)
+                        : Qt.rgba(247 / 255, 249 / 255, 1, 0.32)
     }
 
     readonly property color paneTintTop: {
@@ -127,10 +127,10 @@ QtObject {
             return dark ? "#26282F" : "#F6F7FA"
         }
         if (dark) {
-            return isTinted ? Qt.rgba(34 / 255, 37 / 255, 46 / 255, 0.72)
-                            : Qt.rgba(40 / 255, 44 / 255, 54 / 255, 0.54)
+            return isTinted ? Qt.rgba(34 / 255, 37 / 255, 46 / 255, 0.69)
+                            : Qt.rgba(38 / 255, 42 / 255, 52 / 255, 0.47)
         }
-        return Qt.rgba(252 / 255, 253 / 255, 1, isTinted ? 0.80 : 0.64)
+        return Qt.rgba(252 / 255, 253 / 255, 1, isTinted ? 0.77 : 0.55)
     }
 
     readonly property color paneTintBottom: {
@@ -141,11 +141,11 @@ QtObject {
             return dark ? "#1E2026" : "#EEF0F5"
         }
         if (dark) {
-            return isTinted ? Qt.rgba(22 / 255, 24 / 255, 31 / 255, 0.78)
-                            : Qt.rgba(25 / 255, 28 / 255, 36 / 255, 0.60)
+            return isTinted ? Qt.rgba(22 / 255, 24 / 255, 31 / 255, 0.75)
+                            : Qt.rgba(24 / 255, 27 / 255, 35 / 255, 0.53)
         }
-        return isTinted ? Qt.rgba(242 / 255, 244 / 255, 249 / 255, 0.76)
-                        : Qt.rgba(244 / 255, 246 / 255, 251 / 255, 0.58)
+        return isTinted ? Qt.rgba(244 / 255, 246 / 255, 251 / 255, 0.73)
+                        : Qt.rgba(245 / 255, 247 / 255, 252 / 255, 0.49)
     }
 
     // High-opacity popover tints preserved for non-blurred popovers (e.g. SearchPopup)
@@ -184,10 +184,10 @@ QtObject {
             return dark ? "#30333E" : "#FFFFFF"
         }
         if (dark) {
-            return isTinted ? Qt.rgba(40 / 255, 43 / 255, 52 / 255, 0.78)
-                            : Qt.rgba(48 / 255, 52 / 255, 64 / 255, 0.60)
+            return isTinted ? Qt.rgba(40 / 255, 43 / 255, 52 / 255, 0.72)
+                            : Qt.rgba(44 / 255, 48 / 255, 58 / 255, 0.52)
         }
-        return Qt.rgba(1, 1, 1, isTinted ? 0.82 : 0.66)
+        return Qt.rgba(1, 1, 1, isTinted ? 0.76 : 0.56)
     }
 
     readonly property color popoverGlassTintBottom: {
@@ -198,28 +198,28 @@ QtObject {
             return dark ? "#24262E" : "#F6F8FC"
         }
         if (dark) {
-            return isTinted ? Qt.rgba(28 / 255, 30 / 255, 37 / 255, 0.82)
-                            : Qt.rgba(32 / 255, 35 / 255, 44 / 255, 0.66)
+            return isTinted ? Qt.rgba(26 / 255, 29 / 255, 37 / 255, 0.76)
+                            : Qt.rgba(28 / 255, 31 / 255, 40 / 255, 0.58)
         }
-        return isTinted ? Qt.rgba(244 / 255, 246 / 255, 251 / 255, 0.78)
-                        : Qt.rgba(246 / 255, 248 / 255, 252 / 255, 0.60)
+        return isTinted ? Qt.rgba(245 / 255, 247 / 255, 252 / 255, 0.72)
+                        : Qt.rgba(246 / 255, 248 / 255, 252 / 255, 0.50)
     }
 
-    // Specular rims, lock hairlines & internal vibrancy partitions
+    // Luminous specular rims, crisp light-only separation hairlines & internal vibrancy partitions
     readonly property color outerHairline: highContrastEffective
                                            ? (dark ? "#FFFFFF" : "#000000")
-                                           : (dark ? Qt.rgba(0, 0, 0, isTinted ? 0.44 : 0.36)
-                                                   : Qt.rgba(15 / 255, 23 / 255, 42 / 255, isTinted ? 0.16 : 0.12))
+                                           : (dark ? Qt.rgba(1, 1, 1, isTinted ? 0.14 : 0.11)
+                                                   : Qt.rgba(15 / 255, 23 / 255, 42 / 255, isTinted ? 0.065 : 0.05))
     readonly property color popoverHairline: highContrastEffective
                                              ? (dark ? "#FFFFFF" : "#000000")
-                                             : (dark ? Qt.rgba(0, 0, 0, 0.46)
-                                                     : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.15))
+                                             : (dark ? Qt.rgba(1, 1, 1, 0.15)
+                                                     : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.065))
     readonly property color specularTop: highContrastEffective
                                          ? (dark ? Qt.rgba(1, 1, 1, 0.20) : "transparent")
-                                         : (dark ? Qt.rgba(1, 1, 1, 0.28) : Qt.rgba(1, 1, 1, 0.94))
+                                         : (dark ? Qt.rgba(1, 1, 1, 0.34) : Qt.rgba(1, 1, 1, 0.96))
     readonly property color specularBottom: highContrastEffective
                                             ? "transparent"
-                                            : (dark ? Qt.rgba(1, 1, 1, 0.14) : Qt.rgba(1, 1, 1, 0.62))
+                                            : (dark ? Qt.rgba(220 / 255, 234 / 255, 1, 0.18) : Qt.rgba(1, 1, 1, 0.68))
     readonly property color dividerHairline: highContrastEffective
                                              ? (dark ? Qt.rgba(1, 1, 1, 0.45) : Qt.rgba(0, 0, 0, 0.35))
                                              : (dark ? Qt.rgba(1, 1, 1, 0.09)
@@ -266,10 +266,10 @@ QtObject {
                                                     : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.13))
     readonly property color segmentedThumb: highContrastEffective
                                             ? (dark ? "#2E323D" : "#FFFFFF")
-                                            : (dark ? Qt.rgba(1, 1, 1, 0.18) : Qt.rgba(1, 1, 1, 0.94))
+                                            : (dark ? Qt.rgba(1, 1, 1, 0.17) : Qt.rgba(1, 1, 1, 0.92))
     readonly property color segmentedThumbBorder: highContrastEffective
                                                   ? (dark ? "#FFFFFF" : "#000000")
-                                                  : (dark ? Qt.rgba(1, 1, 1, 0.22)
+                                                  : (dark ? Qt.rgba(1, 1, 1, 0.18)
                                                           : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.08))
 
     // Legacy surface & interaction aliases preserved for existing callers
@@ -337,11 +337,23 @@ QtObject {
     readonly property int toolbarCapsuleHeight: 36
     readonly property int toolbarButtonSize: 30
 
-    // Motion durations (collapsed to 0 when system Reduce Motion is active)
+    // Motion durations for color/opacity fades (collapsed to 0 when system Reduce Motion is active)
     readonly property int motionFast: reduceMotion ? 0 : 110
     readonly property int motionMorph: reduceMotion ? 0 : 220
     readonly property int motionPane: reduceMotion ? 0 : 260
     readonly property int motionPopover: reduceMotion ? 0 : 180
+
+    // iOS 26 physics spring presets (SwiftUI-equivalent response in seconds & dampingFraction)
+    readonly property var springSnappy: ({ response: 0.30, damping: 0.74 })
+    readonly property var springPress:  ({ response: 0.20, damping: 0.70 })
+    readonly property var springBouncy: ({ response: 0.36, damping: 0.62 })
+    readonly property var springSmooth: ({ response: 0.40, damping: 0.86 })
+    readonly property var springMorph:  ({ response: 0.38, damping: 0.74 })
+
+    //! NOTE: Concentric inner corner radius rule (Apple HIG: inner = outer - inset, clamped >= 4)
+    function concentric(outerRadius, inset) {
+        return Math.max(4, outerRadius - inset)
+    }
 
     function radiusForTier(tier, h) {
         switch (tier) {

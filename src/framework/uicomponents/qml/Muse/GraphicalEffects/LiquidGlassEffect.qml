@@ -49,18 +49,19 @@ ShaderEffect {
     property color contactColor: "transparent"
 
     // Packed optical parameter vectors (std140 aligned)
-    property vector4d lensParams: Qt.vector4d(0.78, 13.5, 1.52, 0.075)
-    property vector4d clarityParams: Qt.vector4d(0.50, 1.0, 1.48, 0.036)
-    property vector4d adaptParams: Qt.vector4d(0.72, 0.0, 0.0, 1.0)
+    property vector4d lensParams: Qt.vector4d(0.58, 5.2, 1.46, 0.0)
+    property vector4d clarityParams: Qt.vector4d(0.38, 1.0, 1.48, 0.032)
+    property vector4d adaptParams: Qt.vector4d(0.66, 0.035, 0.0, 1.0)
 
     property vector2d itemSize: Qt.vector2d(Math.max(1, root.width - root.shadowPad.z),
                                             Math.max(1, root.height - root.shadowPad.w))
     property vector2d hoverPos: Qt.vector2d(-1, -1)
 
     property real radius: 16
-    property real bevelWidth: 12.0
+    property real bevelWidth: 10.0
     property real hoverLift: 0.0
     property real dpr: Screen.devicePixelRatio > 0 ? Screen.devicePixelRatio : 1.0
+    property real materialize: 1.0
 
     blending: true
     cullMode: ShaderEffect.NoCulling

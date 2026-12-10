@@ -271,8 +271,15 @@ Item {
                 navigation.row: model.index
                 navigation.accessible.name: model.display
 
+                AtSpring {
+                    id: railPressSpring
+                    target: (railButton.mouseArea.pressed && !AtStyle.reduceMotion) ? 1.065 : 1.0
+                    preset: railButton.mouseArea.pressed ? AtStyle.springPress : AtStyle.springBouncy
+                }
+
                 backgroundItem: Rectangle {
-                    radius: 9
+                    radius: AtStyle.concentric(AtStyle.paneRadius, 5)
+                    scale: railPressSpring.value
 
                     color: {
                         if (railButton.checked) {
@@ -286,24 +293,8 @@ Item {
                         return railButton.mouseArea.containsMouse ? AtStyle.controlHover : "transparent"
                     }
 
-                    border.width: {
-                        if (railButton.checked) {
-                            return 1
-                        }
-                        if (AtStyle.highContrastEffective && railButton.mouseArea.containsMouse) {
-                            return 1
-                        }
-                        return 0
-                    }
-
-                    border.color: {
-                        if (railButton.checked) {
-                            return AtStyle.highContrastEffective
-                                   ? AtStyle.accent
-                                   : Utils.colorWithAlpha(AtStyle.accent, AtStyle.dark ? 0.34 : 0.24)
-                        }
-                        return AtStyle.text
-                    }
+                    border.width: AtStyle.highContrastEffective && (railButton.checked || railButton.mouseArea.containsMouse) ? 1 : 0
+                    border.color: railButton.checked ? AtStyle.accent : AtStyle.text
 
                     Behavior on color {
                         enabled: !AtStyle.reduceMotion
@@ -321,20 +312,6 @@ Item {
                     implicitHeight: 0
                 }
 
-                //! NOTE: 3px leading active accent pill harmonizing with EoSidebar and PreferencesMenu
-                Rectangle {
-                    anchors.left: parent.left
-                    anchors.leftMargin: 1.5
-                    anchors.verticalCenter: parent.verticalCenter
-
-                    width: 3
-                    height: 16
-                    radius: 1.5
-
-                    visible: railButton.checked
-                    color: AtStyle.accent
-                }
-
                 Item {
                     id: iconSlot
 
@@ -342,6 +319,7 @@ Item {
                     width: 28
                     height: 20
                     clip: true
+                    scale: railPressSpring.value
 
                     StyledIconLabel {
                         anchors.centerIn: parent

@@ -33,6 +33,7 @@ Item {
     id: root
 
     property var glassBackdrop: null
+    property var glassPopover: null
 
     property NavigationSection navigationSection: NavigationSection {
         name: "NotationStatusBar"
@@ -100,95 +101,125 @@ Item {
         enabled: root.enabled && root.visible
     }
 
-    // ---------- Left floating semantic status pill (auto-hides when empty) ----------
+    // ---------- Unified Liquid Glass cluster for left selection pill + right view/zoom pill ----------
 
-    AtGlassSurface {
-        id: leftPill
+    AtGlassGroup {
+        id: statusGlassGroup
 
-        readonly property real maxAvailableWidth: Math.max(0, root.width - rightPill.width - AtStyle.chromeGap)
-        readonly property bool shouldShow: Boolean(root.formattedSelectionInfo) && maxAvailableWidth >= 72
-
-        anchors.left: parent.left
-        anchors.verticalCenter: parent.verticalCenter
-
-        width: Math.min(maxAvailableWidth, selectionLabel.implicitWidth + 24)
-        height: AtStyle.statusBarHeight
+        anchors.fill: parent
 
         tier: "pill"
         backdrop: root.glassBackdrop
+        mergeK: 15.0
         interactive: true
+        shapes: [leftPill, rightPill]
 
-        opacity: shouldShow ? 1.0 : 0.0
-        visible: opacity > 0.001
-        enabled: shouldShow
+        // Left floating semantic status pill (condenses with bouncy spring when selection appears)
+        Item {
+            id: leftPill
 
-        Behavior on opacity {
-            enabled: !AtStyle.reduceMotion
-            NumberAnimation {
-                duration: AtStyle.motionFast
-                easing.type: Easing.OutCubic
-            }
-        }
+            readonly property real maxAvailableWidth: Math.max(0, root.width - rightPill.width - AtStyle.chromeGap)
+            readonly property bool shouldShow: Boolean(root.formattedSelectionInfo) && maxAvailableWidth >= 72
 
-        MouseArea {
-            anchors.fill: parent
-            hoverEnabled: true
-            acceptedButtons: Qt.AllButtons
-
-            onWheel: function(wheel) {
-                wheel.accepted = true
+            AtSpring {
+                id: leftPillSpring
+                target: leftPill.shouldShow ? 1.0 : 0.0
+                preset: leftPill.shouldShow ? AtStyle.springBouncy : AtStyle.springSmooth
             }
 
-            onContainsMouseChanged: {
-                if (selectionLabel.truncated && containsMouse) {
-                    ui.tooltip.show(leftPill, root.formattedSelectionInfo, "", "")
-                } else {
-                    ui.tooltip.hide(leftPill)
-                }
+            PointHandler {
+                id: leftPillPress
+                enabled: !AtStyle.highContrastEffective
+                acceptedButtons: Qt.LeftButton
             }
-        }
 
-        StyledTextLabel {
-            id: selectionLabel
+            AtSpring {
+                id: leftPillPressSpring
+                target: (leftPillPress.active && !AtStyle.reduceMotion) ? 1.04 : 1.0
+                preset: leftPillPress.active ? AtStyle.springPress : AtStyle.springBouncy
+            }
+
+            readonly property real showVal: Math.max(0.0, Math.min(1.0, leftPillSpring.value))
 
             anchors.left: parent.left
-            anchors.leftMargin: 12
-            anchors.right: parent.right
-            anchors.rightMargin: 12
             anchors.verticalCenter: parent.verticalCenter
 
-            horizontalAlignment: Text.AlignLeft
-            elide: Text.ElideRight
+            width: Math.min(maxAvailableWidth, selectionLabel.implicitWidth + 24)
+            height: AtStyle.statusBarHeight
 
-            text: root.formattedSelectionInfo
-            font: AtStyle.tabularFont(11.5, Font.Medium)
-            color: AtStyle.text2
+            visible: showVal > 0.02
+            enabled: shouldShow
+            scale: (AtStyle.reduceMotion ? 1.0 : Math.max(0.05, 0.25 + 0.75 * leftPillSpring.value)) * leftPillPressSpring.value
+
+            MouseArea {
+                anchors.fill: parent
+                hoverEnabled: true
+                acceptedButtons: Qt.AllButtons
+
+                onWheel: function(wheel) {
+                    wheel.accepted = true
+                }
+
+                onContainsMouseChanged: {
+                    if (selectionLabel.truncated && containsMouse) {
+                        ui.tooltip.show(leftPill, root.formattedSelectionInfo, "", "")
+                    } else {
+                        ui.tooltip.hide(leftPill)
+                    }
+                }
+            }
+
+            StyledTextLabel {
+                id: selectionLabel
+
+                anchors.left: parent.left
+                anchors.leftMargin: 12
+                anchors.right: parent.right
+                anchors.rightMargin: 12
+                anchors.verticalCenter: parent.verticalCenter
+
+                opacity: Math.max(0.0, Math.min(1.0, (leftPill.showVal - 0.30) / 0.60))
+                horizontalAlignment: Text.AlignLeft
+                elide: Text.ElideRight
+
+                text: root.formattedSelectionInfo
+                font: AtStyle.tabularFont(11.5, Font.Medium)
+                color: AtStyle.text2
+            }
         }
-    }
 
-    // ---------- Right floating view & zoom pill ----------
+        // Right floating view & zoom pill
+        Item {
+            id: rightPill
 
-    AtGlassSurface {
-        id: rightPill
+            anchors.right: parent.right
+            anchors.verticalCenter: parent.verticalCenter
 
-        anchors.right: parent.right
-        anchors.verticalCenter: parent.verticalCenter
+            width: Math.min(root.width, controls.implicitWidth + 6)
+            height: AtStyle.statusBarHeight
 
-        width: Math.min(root.width, controls.implicitWidth + 6)
-        height: AtStyle.statusBarHeight
+            PointHandler {
+                id: rightPillPress
+                enabled: !AtStyle.highContrastEffective
+                acceptedButtons: Qt.LeftButton
+            }
 
-        tier: "pill"
-        backdrop: root.glassBackdrop
-        interactive: true
+            AtSpring {
+                id: rightPillPressSpring
+                target: (rightPillPress.active && !AtStyle.reduceMotion) ? 1.032 : 1.0
+                preset: rightPillPress.active ? AtStyle.springPress : AtStyle.springBouncy
+            }
 
-        MouseArea {
-            anchors.fill: parent
-            acceptedButtons: Qt.AllButtons
-            onWheel: function(wheel) { wheel.accepted = true }
-        }
+            scale: rightPillPressSpring.value
 
-        Row {
-            id: controls
+            MouseArea {
+                anchors.fill: parent
+                acceptedButtons: Qt.AllButtons
+                onWheel: function(wheel) { wheel.accepted = true }
+            }
+
+            Row {
+                id: controls
 
             anchors.centerIn: parent
             spacing: 2
@@ -489,6 +520,8 @@ Item {
             }
 
             AtToolButton {
+                id: viewModeButton
+
                 anchors.verticalCenter: parent.verticalCenter
                 radius: height / 2
                 height: 24
@@ -497,7 +530,9 @@ Item {
                 textFont: AtStyle.font(11.5, Font.Medium)
                 hasMenuArrow: true
 
-                checked: viewModeMenu.isMenuOpened
+                checked: root.glassPopover
+                         ? (root.glassPopover.isOpened && root.glassPopover.anchorItem === viewModeButton)
+                         : viewModeMenu.isMenuOpened
                 checkedStyle: "soft"
 
                 navigation.name: "ViewMode"
@@ -505,7 +540,13 @@ Item {
                 navigation.order: 2
 
                 onClicked: {
-                    viewModeMenu.toggleOpened(model.availableViewModeList)
+                    if (root.glassPopover) {
+                        root.glassPopover.toggleMenu(viewModeButton, model.availableViewModeList, function(itemId) {
+                            model.setCurrentViewMode(itemId)
+                        }, { placement: "above", align: "center", minWidth: 152 })
+                    } else {
+                        viewModeMenu.toggleOpened(model.availableViewModeList)
+                    }
                 }
 
                 StyledMenuLoader {
@@ -544,6 +585,8 @@ Item {
             }
 
             AtToolButton {
+                id: zoomButton
+
                 anchors.verticalCenter: parent.verticalCenter
                 radius: height / 2
                 width: Math.max(44, implicitWidth)
@@ -554,7 +597,9 @@ Item {
                 contentColor: AtStyle.text
                 enabled: model.zoomEnabled
 
-                checked: zoomMenu.isMenuOpened
+                checked: root.glassPopover
+                         ? (root.glassPopover.isOpened && root.glassPopover.anchorItem === zoomButton)
+                         : zoomMenu.isMenuOpened
                 checkedStyle: "soft"
 
                 toolTipTitle: qsTrc("notation", "Zoom")
@@ -564,7 +609,13 @@ Item {
                 navigation.order: 4
 
                 onClicked: {
-                    zoomMenu.toggleOpened(model.availableZoomList)
+                    if (root.glassPopover) {
+                        root.glassPopover.toggleMenu(zoomButton, model.availableZoomList, function(itemId) {
+                            model.setCurrentZoom(itemId)
+                        }, { placement: "above", align: "right", minWidth: 132 })
+                    } else {
+                        zoomMenu.toggleOpened(model.availableZoomList)
+                    }
                 }
 
                 StyledMenuLoader {
@@ -595,6 +646,7 @@ Item {
                     model.zoomIn()
                 }
             }
+        }
         }
     }
 }

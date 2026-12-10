@@ -38,6 +38,7 @@ Item {
     //! NOTE: the paint view of the preview (a NotationPaintView)
     property var view: null
     property var glassBackdrop: null
+    property var glassPopover: null
 
     property NavigationSection navigationSection: NavigationSection {
         name: "NotationStatusBar"
@@ -176,6 +177,8 @@ Item {
             enabled: Boolean(root.view)
 
             AtToolButton {
+                id: zoomKindButton
+
                 anchors.verticalCenter: parent.verticalCenter
                 height: 24
                 pill: true
@@ -184,7 +187,9 @@ Item {
                 textFont: AtStyle.font(11.5, Font.Medium)
                 hasMenuArrow: true
 
-                checked: zoomKindMenu.isMenuOpened
+                checked: root.glassPopover
+                         ? (root.glassPopover.isOpened && root.glassPopover.anchorItem === zoomKindButton)
+                         : zoomKindMenu.isMenuOpened
                 checkedStyle: "soft"
 
                 navigation.name: "ZoomKind"
@@ -198,7 +203,17 @@ Item {
                                      checkable: true, checked: root.zoomKinds[i].kind === root.zoomKind })
                     }
 
-                    zoomKindMenu.toggleOpened(items)
+                    if (root.glassPopover) {
+                        root.glassPopover.toggleMenu(zoomKindButton, items, function(itemId) {
+                            switch (itemId) {
+                            case "whole-page": root.view.zoomToWholePage(); break
+                            case "page-width": root.view.zoomToPageWidth(); break
+                            case "two-pages": root.view.zoomToTwoPages(); break
+                            }
+                        }, { placement: "above", align: "center", minWidth: 152 })
+                    } else {
+                        zoomKindMenu.toggleOpened(items)
+                    }
                 }
 
                 StyledMenuLoader {

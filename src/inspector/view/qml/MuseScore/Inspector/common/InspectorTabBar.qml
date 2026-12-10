@@ -36,9 +36,9 @@ StyledTabBar {
 
     background: Rectangle {
         implicitHeight: root.atelierStyle ? 30 : 28
-        radius: root.atelierStyle ? AtStyle.controlRadius : 0
+        radius: root.atelierStyle ? height / 2 : 0
         color: root.atelierStyle ? AtStyle.controlNormal : "transparent"
-        border.width: root.atelierStyle ? 1 : 0
+        border.width: root.atelierStyle && AtStyle.highContrastEffective ? 1 : 0
         border.color: root.atelierStyle ? AtStyle.dividerHairline : "transparent"
     }
 }

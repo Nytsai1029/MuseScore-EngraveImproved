@@ -42,18 +42,16 @@ FlatButton {
     accessible.role: MUAccessible.CheckBox
     accessible.checked: root.checked
 
+    AtSpring {
+        id: pressSpring
+        target: (root.mouseArea.pressed && root.enabled && !AtStyle.reduceMotion) ? 1.065 : 1.0
+        preset: root.mouseArea.pressed ? AtStyle.springPress : AtStyle.springBouncy
+    }
+
     backgroundItem: Rectangle {
         radius: AtStyle.chipRadius
 
-        scale: root.mouseArea.pressed && root.enabled && !AtStyle.reduceMotion ? 0.965 : 1.0
-
-        Behavior on scale {
-            enabled: !AtStyle.reduceMotion
-            NumberAnimation {
-                duration: AtStyle.motionFast
-                easing.type: Easing.OutCubic
-            }
-        }
+        scale: pressSpring.value
 
         color: {
             if (root.checked) {
@@ -130,15 +128,7 @@ FlatButton {
         anchors.centerIn: parent
         spacing: 4
 
-        scale: root.mouseArea.pressed && root.enabled && !AtStyle.reduceMotion ? 0.965 : 1.0
-
-        Behavior on scale {
-            enabled: !AtStyle.reduceMotion
-            NumberAnimation {
-                duration: AtStyle.motionFast
-                easing.type: Easing.OutCubic
-            }
-        }
+        scale: pressSpring.value
 
         AtIcon {
             anchors.verticalCenter: parent.verticalCenter

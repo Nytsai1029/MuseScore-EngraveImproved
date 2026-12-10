@@ -278,6 +278,7 @@ Item {
                 anchors.centerIn: parent
                 maxWidth: strip.maxStripWidth
                 glassBackdrop: root.glassBackdrop
+                glassPopover: root.shell ? root.shell.glassPopover : null
 
                 visible: !root.isEngrave
                 navigationSection: root.noteInputKeyNavSec
@@ -307,36 +308,35 @@ Item {
             id: leftPane
 
             readonly property bool isOpenState: root.isOpen("palettesPanel")
-            property real slideOffset: isOpenState ? 0 : (AtStyle.reduceMotion ? 0 : -14)
+
+            AtSpring {
+                id: leftPaneSpring
+                target: leftPane.isOpenState ? 1.0 : 0.0
+                preset: AtStyle.springSmooth
+            }
+
+            readonly property real openProgress: Math.max(0.0, Math.min(1.0, leftPaneSpring.value))
+            readonly property real slideOffset: AtStyle.reduceMotion ? 0 : -(1.0 - leftPaneSpring.value) * 12
 
             tier: "pane"
             radius: AtStyle.paneRadius
             backdrop: root.glassBackdrop
             clipContent: true
+            materialize: openProgress
 
             x: AtStyle.windowMargin + slideOffset
             y: AtStyle.toolBarHeight
             width: leftResizer.paneWidth
             height: Math.max(0, parent.height - AtStyle.toolBarHeight - AtStyle.windowMargin)
 
-            opacity: isOpenState ? 1.0 : 0.0
-            visible: opacity > 0.001
+            visible: openProgress > 0.001
             enabled: isOpenState
 
-            Behavior on slideOffset {
-                enabled: !AtStyle.reduceMotion
-                NumberAnimation {
-                    duration: AtStyle.motionPane
-                    easing.type: Easing.OutQuart
-                }
-            }
-
-            Behavior on opacity {
-                enabled: !AtStyle.reduceMotion
-                NumberAnimation {
-                    duration: AtStyle.motionPane
-                    easing.type: Easing.OutQuart
-                }
+            transform: Scale {
+                origin.x: 0
+                origin.y: leftPane.height * 0.5
+                xScale: AtStyle.reduceMotion ? 1.0 : (0.955 + 0.045 * leftPaneSpring.value)
+                yScale: xScale
             }
 
             MouseArea {
@@ -375,36 +375,35 @@ Item {
             id: rightPane
 
             readonly property bool isOpenState: rightStack.hasOpenPanels
-            property real slideOffset: isOpenState ? 0 : (AtStyle.reduceMotion ? 0 : 14)
+
+            AtSpring {
+                id: rightPaneSpring
+                target: rightPane.isOpenState ? 1.0 : 0.0
+                preset: AtStyle.springSmooth
+            }
+
+            readonly property real openProgress: Math.max(0.0, Math.min(1.0, rightPaneSpring.value))
+            readonly property real slideOffset: AtStyle.reduceMotion ? 0 : (1.0 - rightPaneSpring.value) * 12
 
             tier: "pane"
             radius: AtStyle.paneRadius
             backdrop: root.glassBackdrop
             clipContent: true
+            materialize: openProgress
 
             x: parent.width - AtStyle.windowMargin - width + slideOffset
             y: AtStyle.toolBarHeight
             width: rightResizer.paneWidth
             height: Math.max(0, parent.height - AtStyle.toolBarHeight - AtStyle.windowMargin)
 
-            opacity: isOpenState ? 1.0 : 0.0
-            visible: opacity > 0.001
+            visible: openProgress > 0.001
             enabled: isOpenState
 
-            Behavior on slideOffset {
-                enabled: !AtStyle.reduceMotion
-                NumberAnimation {
-                    duration: AtStyle.motionPane
-                    easing.type: Easing.OutQuart
-                }
-            }
-
-            Behavior on opacity {
-                enabled: !AtStyle.reduceMotion
-                NumberAnimation {
-                    duration: AtStyle.motionPane
-                    easing.type: Easing.OutQuart
-                }
+            transform: Scale {
+                origin.x: rightPane.width
+                origin.y: rightPane.height * 0.5
+                xScale: AtStyle.reduceMotion ? 1.0 : (0.955 + 0.045 * rightPaneSpring.value)
+                yScale: xScale
             }
 
             MouseArea {
@@ -447,36 +446,41 @@ Item {
                                                  ? Math.min(drawerStack.contentY + drawerStack.preferredSize + 12,
                                                             maxDrawerHeight)
                                                  : 0
-            property real slideOffset: isOpenState ? 0 : (AtStyle.reduceMotion ? 0 : 14)
+            property real latchedHeight: 220
+            onTargetHeightChanged: {
+                if (targetHeight > 0) {
+                    latchedHeight = targetHeight
+                }
+            }
+
+            AtSpring {
+                id: drawerSpring
+                target: drawer.isOpenState ? 1.0 : 0.0
+                preset: AtStyle.springSmooth
+            }
+
+            readonly property real openProgress: Math.max(0.0, Math.min(1.0, drawerSpring.value))
+            readonly property real slideOffset: AtStyle.reduceMotion ? 0 : (1.0 - drawerSpring.value) * 16
 
             tier: "pane"
             radius: AtStyle.paneRadius
             backdrop: root.glassBackdrop
             clipContent: true
+            materialize: openProgress
 
             x: z1Chrome.centerSpanX
             width: z1Chrome.centerSpanWidth
-            height: targetHeight
+            height: isOpenState ? targetHeight : latchedHeight
             y: parent.height - bottomOffset - height + slideOffset
 
-            opacity: isOpenState ? 1.0 : 0.0
-            visible: opacity > 0.001
+            visible: openProgress > 0.001 && height > 0
             enabled: isOpenState
 
-            Behavior on slideOffset {
-                enabled: !AtStyle.reduceMotion
-                NumberAnimation {
-                    duration: AtStyle.motionPane
-                    easing.type: Easing.OutQuart
-                }
-            }
-
-            Behavior on opacity {
-                enabled: !AtStyle.reduceMotion
-                NumberAnimation {
-                    duration: AtStyle.motionPane
-                    easing.type: Easing.OutQuart
-                }
+            transform: Scale {
+                origin.x: drawer.width * 0.5
+                origin.y: drawer.height
+                xScale: AtStyle.reduceMotion ? 1.0 : (0.96 + 0.04 * drawerSpring.value)
+                yScale: xScale
             }
 
             MouseArea {
@@ -532,6 +536,7 @@ Item {
             height: visible ? AtStyle.statusBarHeight : 0
 
             glassBackdrop: root.glassBackdrop
+            glassPopover: root.shell ? root.shell.glassPopover : null
             isEngrave: root.isEngrave
 
             visible: root.isOpen("notationStatusBar")

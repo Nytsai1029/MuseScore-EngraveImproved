@@ -58,6 +58,12 @@ FlatButton {
     transparent: true
     isClickOnKeyNavTriggered: true
 
+    AtSpring {
+        id: pressSpring
+        target: (root.mouseArea.pressed && root.enabled && !AtStyle.reduceMotion) ? 1.085 : 1.0
+        preset: root.mouseArea.pressed ? AtStyle.springPress : AtStyle.springBouncy
+    }
+
     readonly property color effectiveContentColor: {
         if (!root.checked) {
             return root.contentColor
@@ -82,15 +88,7 @@ FlatButton {
 
         radius: root.effectiveRadius
 
-        scale: root.mouseArea.pressed && root.enabled && !AtStyle.reduceMotion ? 0.965 : 1.0
-
-        Behavior on scale {
-            enabled: !AtStyle.reduceMotion
-            NumberAnimation {
-                duration: AtStyle.motionFast
-                easing.type: Easing.OutCubic
-            }
-        }
+        scale: pressSpring.value
 
         color: {
             if (root.checked) {
@@ -182,7 +180,11 @@ FlatButton {
                     return root.mouseArea.containsMouse ? 0.72 : 0.48
                 }
 
-                if (bg.isRaised || (root.mouseArea.containsMouse && root.enabled && !root.mouseArea.pressed)) {
+                if (root.mouseArea.pressed && root.enabled) {
+                    return AtStyle.dark ? 0.72 : 0.92
+                }
+
+                if (bg.isRaised || (root.mouseArea.containsMouse && root.enabled)) {
                     return AtStyle.dark ? 0.50 : 0.72
                 }
 
@@ -210,15 +212,7 @@ FlatButton {
 
         spacing: 5
 
-        scale: root.mouseArea.pressed && root.enabled && !AtStyle.reduceMotion ? 0.965 : 1.0
-
-        Behavior on scale {
-            enabled: !AtStyle.reduceMotion
-            NumberAnimation {
-                duration: AtStyle.motionFast
-                easing.type: Easing.OutCubic
-            }
-        }
+        scale: pressSpring.value
 
         onImplicitWidthChanged: root.contentLoaderWidth = implicitWidth
         Component.onCompleted: root.contentLoaderWidth = implicitWidth

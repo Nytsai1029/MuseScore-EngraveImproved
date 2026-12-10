@@ -215,35 +215,34 @@ Item {
         AtGlassSurface {
             id: sidebar
 
+            AtSpring {
+                id: sidebarSpring
+                target: root.isSidebarOpen ? 1.0 : 0.0
+                preset: AtStyle.springSmooth
+            }
+
+            readonly property real openProgress: Math.max(0.0, Math.min(1.0, sidebarSpring.value))
+            readonly property real slideOffset: AtStyle.reduceMotion ? 0 : -(1.0 - sidebarSpring.value) * 12
+
             tier: "pane"
             backdrop: root.glassBackdrop
             radius: AtStyle.paneRadius
-
-            property real slideOffset: root.isSidebarOpen ? 0 : (AtStyle.reduceMotion ? 0 : -14)
-
-            Behavior on slideOffset {
-                enabled: !AtStyle.reduceMotion
-                NumberAnimation {
-                    duration: AtStyle.motionPane
-                    easing.type: Easing.OutQuart
-                }
-            }
+            clipContent: true
+            materialize: openProgress
 
             x: AtStyle.windowMargin + slideOffset
             y: AtStyle.toolBarHeight
             width: sidebarResizer.paneWidth
             height: Math.max(0, parent.height - AtStyle.toolBarHeight - AtStyle.windowMargin)
 
-            opacity: root.isSidebarOpen ? 1.0 : 0.0
-            visible: opacity > 0.001
+            visible: openProgress > 0.001
             enabled: root.isSidebarOpen
 
-            Behavior on opacity {
-                enabled: !AtStyle.reduceMotion
-                NumberAnimation {
-                    duration: AtStyle.motionPane
-                    easing.type: Easing.OutQuart
-                }
+            transform: Scale {
+                origin.x: 0
+                origin.y: sidebar.height * 0.5
+                xScale: AtStyle.reduceMotion ? 1.0 : (0.955 + 0.045 * sidebarSpring.value)
+                yScale: xScale
             }
 
             MouseArea {
