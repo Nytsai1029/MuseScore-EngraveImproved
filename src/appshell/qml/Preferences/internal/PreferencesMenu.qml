@@ -595,20 +595,18 @@ Item {
                             }
                         }
 
-                        // Non-blurred concentric vibrancy highlight (zero Glass-on-Glass)
+                        AtSpring {
+                            id: prefRowPressSpring
+                            target: (rowMouseArea.pressed && !AtStyle.reduceMotion) ? 1.018 : 1.0
+                            preset: rowMouseArea.pressed ? AtStyle.springPress : AtStyle.springBouncy
+                        }
+
+                        // Clean borderless Apple concentric vibrancy highlight (no Fluent left bar)
                         Rectangle {
                             anchors.fill: parent
 
-                            radius: AtStyle.controlRadius
-                            scale: rowMouseArea.pressed && !AtStyle.reduceMotion ? 0.98 : 1.0
-
-                            Behavior on scale {
-                                enabled: !AtStyle.reduceMotion
-                                NumberAnimation {
-                                    duration: AtStyle.motionFast
-                                    easing.type: Easing.OutCubic
-                                }
-                            }
+                            radius: AtStyle.concentric(AtStyle.paneRadius, 8)
+                            scale: prefRowPressSpring.value
 
                             color: {
                                 if (rowWrapper.isCurrent) {
@@ -628,45 +626,8 @@ Item {
                                 }
                             }
 
-                            border.width: rowWrapper.isCurrent ? (AtStyle.highContrastEffective ? 1.5 : 1) : 0
-                            border.color: rowWrapper.isCurrent
-                                          ? (AtStyle.highContrastEffective
-                                             ? AtStyle.accent
-                                             : Utils.colorWithAlpha(AtStyle.accent, AtStyle.dark ? 0.30 : 0.22))
-                                          : "transparent"
-
-                            // 3px leading accent pill harmonizing with EoSidebar and PaletteLibrary
-                            Rectangle {
-                                anchors.left: parent.left
-                                anchors.leftMargin: 3
-                                anchors.verticalCenter: parent.verticalCenter
-                                width: 3
-                                height: 14
-                                radius: 1.5
-                                visible: rowWrapper.isCurrent
-                                color: AtStyle.accent
-                            }
-
-                            Rectangle {
-                                anchors.top: parent.top
-                                anchors.topMargin: 1
-                                anchors.left: parent.left
-                                anchors.right: parent.right
-                                anchors.leftMargin: 6
-                                anchors.rightMargin: 6
-
-                                height: 1
-                                visible: !AtStyle.highContrastEffective
-                                color: AtStyle.specularTop
-                                opacity: (rowMouseArea.containsMouse || rowWrapper.isCurrent) && !rowMouseArea.pressed
-                                         ? (AtStyle.dark ? 0.42 : 0.68)
-                                         : 0.0
-
-                                Behavior on opacity {
-                                    enabled: !AtStyle.reduceMotion
-                                    NumberAnimation { duration: AtStyle.motionFast }
-                                }
-                            }
+                            border.width: rowWrapper.isCurrent && AtStyle.highContrastEffective ? 1.5 : 0
+                            border.color: AtStyle.accent
 
                             NavigationFocusBorder {
                                 navigationCtrl: navCtrl
@@ -677,18 +638,10 @@ Item {
 
                         Item {
                             anchors.fill: parent
-                            anchors.leftMargin: 11
+                            anchors.leftMargin: 9
                             anchors.rightMargin: 8
 
-                            scale: rowMouseArea.pressed && !AtStyle.reduceMotion ? 0.98 : 1.0
-
-                            Behavior on scale {
-                                enabled: !AtStyle.reduceMotion
-                                NumberAnimation {
-                                    duration: AtStyle.motionFast
-                                    easing.type: Easing.OutCubic
-                                }
-                            }
+                            scale: prefRowPressSpring.value
 
                             // 20x20 Apple System Settings Squircle Icon Badge
                             Rectangle {

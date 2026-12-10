@@ -58,6 +58,20 @@ Item {
 
     implicitHeight: 38
 
+    AtSpring {
+        id: tabXSpring
+        target: prv.thumbX
+        preset: AtStyle.springSnappy
+        enabled: prv.animateThumb && !AtStyle.reduceMotion
+    }
+
+    AtSpring {
+        id: tabWidthSpring
+        target: prv.thumbWidth
+        preset: AtStyle.springSnappy
+        enabled: prv.animateThumb && !AtStyle.reduceMotion
+    }
+
     QtObject {
         id: prv
 
@@ -68,6 +82,9 @@ Item {
         property real thumbWidth: 0
         property real tabScale: 1.0
         property real lastBudget: 0
+        readonly property real velocityStretch: !AtStyle.reduceMotion
+                                                ? Math.min(0.12, Math.abs(tabXSpring.velocity) * 0.00016)
+                                                : 0.0
 
         function updateLayout() {
             var total = 0
@@ -102,6 +119,8 @@ Item {
                 animateThumb = false
                 thumbX = targetX
                 thumbWidth = targetWidth
+                tabXSpring.snap(targetX)
+                tabWidthSpring.snap(targetWidth)
                 hasThumb = true
                 return
             }
@@ -143,61 +162,38 @@ Item {
         Loader {
             anchors.fill: thumb
 
-            active: thumb.visible && ui.isEffectsAllowed && !AtStyle.highContrastEffective
+            active: thumb.visible && ui.isEffectsAllowed && !AtStyle.dark && !AtStyle.highContrastEffective
             visible: active
 
             sourceComponent: StyledRectangularShadow {
                 radius: thumb.radius
                 offset.x: 0
                 offset.y: 1
-                blur: AtStyle.dark ? 4 : 5
-                color: AtStyle.dark ? Qt.rgba(0, 0, 0, 0.26) : Qt.rgba(0.06, 0.09, 0.16, 0.11)
+                blur: 4
+                color: Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.06)
             }
         }
 
         Rectangle {
             id: thumb
 
-            x: prv.thumbX
+            x: tabXSpring.value
             y: 2
-            width: prv.thumbWidth
+            width: tabWidthSpring.value
             height: parent.height - 4
 
             visible: prv.hasThumb && width > 0
             radius: height / 2
 
             color: AtStyle.segmentedThumb
-            border.width: 1
+            border.width: AtStyle.highContrastEffective ? 1 : 0
             border.color: AtStyle.segmentedThumbBorder
 
-            Behavior on x {
-                enabled: prv.animateThumb && !AtStyle.reduceMotion
-                NumberAnimation {
-                    duration: AtStyle.motionMorph
-                    easing.type: Easing.OutCubic
-                }
-            }
-
-            Behavior on width {
-                enabled: prv.animateThumb && !AtStyle.reduceMotion
-                NumberAnimation {
-                    duration: AtStyle.motionMorph
-                    easing.type: Easing.OutCubic
-                }
-            }
-
-            Rectangle {
-                anchors.top: parent.top
-                anchors.topMargin: 1
-                anchors.left: parent.left
-                anchors.right: parent.right
-                anchors.leftMargin: Math.max(4, parent.radius * 0.5)
-                anchors.rightMargin: Math.max(4, parent.radius * 0.5)
-
-                height: 1
-                visible: !AtStyle.highContrastEffective
-                color: AtStyle.specularTop
-                opacity: AtStyle.dark ? 0.55 : 0.72
+            transform: Scale {
+                origin.x: thumb.width * 0.5
+                origin.y: thumb.height * 0.5
+                xScale: 1.0 + prv.velocityStretch
+                yScale: 1.0 / Math.sqrt(1.0 + prv.velocityStretch)
             }
         }
 

@@ -223,11 +223,11 @@ Item {
         isClickOnKeyNavTriggered: true
 
         backgroundItem: Rectangle {
-            radius: 7
+            radius: AtStyle.concentric(AtStyle.paneRadius, 8)
 
             color: {
-                if (line.isCurrent && !line.isSection) {
-                    return AtStyle.soft
+                if (line.isCurrent) {
+                    return line.isSection ? AtStyle.controlHover : AtStyle.soft
                 }
 
                 if (line.mouseArea.pressed) {
@@ -237,10 +237,8 @@ Item {
                 return line.mouseArea.containsMouse ? AtStyle.controlHover : "transparent"
             }
 
-            border.width: (line.isCurrent && !line.isSection) ? 1 : 0
-            border.color: AtStyle.highContrastEffective
-                          ? AtStyle.accent
-                          : Utils.colorWithAlpha(AtStyle.accent, AtStyle.dark ? 0.34 : 0.24)
+            border.width: (line.isCurrent && !line.isSection && AtStyle.highContrastEffective) ? 1 : 0
+            border.color: AtStyle.accent
 
             Behavior on color {
                 enabled: !AtStyle.reduceMotion
@@ -258,37 +256,9 @@ Item {
             implicitHeight: 0
         }
 
-        //! NOTE: leading accent indicator pill on the active L2 category row
-        Rectangle {
-            anchors.left: parent.left
-            anchors.leftMargin: 3
-            anchors.verticalCenter: parent.verticalCenter
-
-            width: 3
-            height: 14
-            radius: 1.5
-
-            visible: line.isCurrent && !line.isSection
-            color: AtStyle.accent
-        }
-
-        //! NOTE: the mark of the section which is at the top of the page
-        Rectangle {
-            anchors.left: parent.left
-            anchors.leftMargin: 10
-            anchors.verticalCenter: parent.verticalCenter
-
-            width: 2
-            height: 12
-            radius: 1
-
-            visible: line.isSection
-            color: line.isCurrent ? AtStyle.accent : AtStyle.dividerHairline
-        }
-
         StyledTextLabel {
             anchors.left: parent.left
-            anchors.leftMargin: line.isSection ? 20 : 10
+            anchors.leftMargin: line.isSection ? 18 : 10
             anchors.right: badgeItem.visible ? badgeItem.left : parent.right
             anchors.rightMargin: 6
             anchors.verticalCenter: parent.verticalCenter
@@ -297,11 +267,11 @@ Item {
             elide: Text.ElideRight
 
             text: line.text
-            font: line.isSection ? AtStyle.font(11.5, line.isCurrent ? Font.Medium : Font.Normal)
+            font: line.isSection ? AtStyle.font(11.5, line.isCurrent ? Font.DemiBold : Font.Normal)
                                  : AtStyle.font(12.5, line.isCurrent ? Font.DemiBold : Font.Normal)
             color: {
                 if (line.isSection) {
-                    return line.isCurrent ? AtStyle.text : AtStyle.text3
+                    return line.isCurrent ? AtStyle.ink : AtStyle.text3
                 }
 
                 return line.isCurrent ? AtStyle.ink : AtStyle.text2
@@ -369,29 +339,37 @@ Item {
         anchors.topMargin: 8
 
         height: 28
-        radius: 9
+        radius: height / 2
         color: AtStyle.controlNormal
-        border.width: 1
+        border.width: AtStyle.highContrastEffective ? 1 : 0
         border.color: AtStyle.dividerHairline
 
-        //! NOTE: smooth sliding active pill thumb (vibrancy fill, never Glass-on-Glass)
+        AtSpring {
+            id: filterThumbSpring
+            target: root.modifiedOnly ? (filterTrack.width / 2 + 1) : 2
+            preset: AtStyle.springSnappy
+        }
+
+        //! NOTE: borderless spring-driven Apple pill thumb with velocity-coupled stretch
         Rectangle {
-            x: root.modifiedOnly ? (parent.width / 2 + 1) : 2
+            x: filterThumbSpring.value
             y: 2
             width: Math.max(0, parent.width / 2 - 3)
             height: parent.height - 4
-            radius: 7
+            radius: height / 2
 
             color: AtStyle.segmentedThumb
-            border.width: 1
+            border.width: AtStyle.highContrastEffective ? 1 : 0
             border.color: AtStyle.segmentedThumbBorder
 
-            Behavior on x {
-                enabled: !AtStyle.reduceMotion
-                NumberAnimation {
-                    duration: AtStyle.motionMorph
-                    easing.type: Easing.OutCubic
-                }
+            transform: Scale {
+                readonly property real stretch: AtStyle.reduceMotion
+                                                ? 0.0
+                                                : Math.min(0.12, Math.abs(filterThumbSpring.velocity) * 0.00016)
+                origin.x: parent.width * 0.5
+                origin.y: parent.height * 0.5
+                xScale: 1.0 + stretch
+                yScale: 1.0 / Math.sqrt(1.0 + stretch)
             }
         }
 

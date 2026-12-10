@@ -7,6 +7,7 @@
         <file>qml/Muse/GraphicalEffects/EffectColorOverlay.qml</file>
         <file>qml/Muse/GraphicalEffects/RoundedCornersEffect.qml</file>
         <file>qml/Muse/GraphicalEffects/LiquidGlassEffect.qml</file>
+        <file>qml/Muse/GraphicalEffects/LiquidGlassGroupEffect.qml</file>
         <file>qml/Muse/GraphicalEffects/SeparableBlurEffect.qml</file>
     </qresource>
 </RCC>

@@ -84,6 +84,34 @@ Rectangle {
     border.width: !root.glassTrack && AtStyle.highContrastEffective ? 1 : 0
     border.color: AtStyle.outerHairline
 
+    AtSpring {
+        id: thumbXSpring
+        target: prv.thumbX
+        preset: AtStyle.springSnappy
+        enabled: prv.animateThumb && prv.fluidMotion
+    }
+
+    AtSpring {
+        id: thumbWidthSpring
+        target: prv.thumbWidth
+        preset: AtStyle.springSnappy
+        enabled: prv.animateThumb && prv.fluidMotion
+    }
+
+    AtSpring {
+        id: pressScaleSpring
+        target: (prv.pressedCurrent && prv.fluidMotion) ? 1.085 : 1.0
+        preset: prv.pressedCurrent ? AtStyle.springPress : AtStyle.springBouncy
+        enabled: prv.fluidMotion
+    }
+
+    AtSpring {
+        id: lensBloomSpring
+        target: (prv.pressedCurrent || Math.abs(thumbXSpring.velocity) > 65) ? 1.0 : 0.0
+        preset: prv.pressedCurrent ? AtStyle.springPress : AtStyle.springSmooth
+        enabled: prv.fluidMotion
+    }
+
     QtObject {
         id: prv
 
@@ -91,15 +119,21 @@ Rectangle {
         property int prevIndex: -1
         property bool animateThumb: false
         property bool hasThumb: false
+        property bool pressedCurrent: false
         property real thumbX: 0
         property real thumbWidth: 0
-        property real morphScaleX: 1.0
-        property real morphScaleY: 1.0
-        property real morphGlow: 0.0
 
         readonly property bool fluidMotion: !AtStyle.reduceMotion && ui.isEffectsAllowed
         readonly property bool useSculptedGlass: !AtStyle.highContrastEffective && !AtStyle.reduceTransparency
         readonly property bool isGpuBackend: ui.isEffectsAllowed && root.GraphicsInfo.api !== GraphicsInfo.Software
+
+        // Velocity-coupled organic stretch (proportional to instantaneous spring velocity, volume-preserving)
+        readonly property real velocityStretch: fluidMotion
+                                                ? Math.min(0.16, Math.abs(thumbXSpring.velocity) * 0.00018)
+                                                : 0.0
+        readonly property real morphScaleX: (1.0 + velocityStretch) * pressScaleSpring.value
+        readonly property real morphScaleY: (1.0 / Math.sqrt(1.0 + velocityStretch)) * pressScaleSpring.value
+        readonly property real morphGlow: Math.max(0.0, Math.min(1.0, lensBloomSpring.value))
 
         function roundedRectSubpath(x, y, rw, rh, rr) {
             if (rw <= 0.1 || rh <= 0.1) {
@@ -160,16 +194,13 @@ Rectangle {
 
             var targetX = row.x + item.x
             var targetWidth = item.width
-            var didMove = Math.abs(targetX - thumbX) > 1.0
 
             if (!hasThumb || !allowAnimate || !fluidMotion) {
-                morphPulse.stop()
-                morphScaleX = 1.0
-                morphScaleY = 1.0
-                morphGlow = 0.0
                 animateThumb = false
                 thumbX = targetX
                 thumbWidth = targetWidth
+                thumbXSpring.snap(targetX)
+                thumbWidthSpring.snap(targetWidth)
                 hasThumb = true
                 return
             }
@@ -177,63 +208,6 @@ Rectangle {
             animateThumb = true
             thumbX = targetX
             thumbWidth = targetWidth
-            if (didMove) {
-                morphPulse.restart()
-            }
-        }
-    }
-
-    SequentialAnimation {
-        id: morphPulse
-
-        ParallelAnimation {
-            NumberAnimation {
-                target: prv
-                property: "morphScaleX"
-                to: 1.065
-                duration: 85
-                easing.type: Easing.OutQuad
-            }
-            NumberAnimation {
-                target: prv
-                property: "morphScaleY"
-                to: 0.955
-                duration: 85
-                easing.type: Easing.OutQuad
-            }
-            NumberAnimation {
-                target: prv
-                property: "morphGlow"
-                to: 1.0
-                duration: 85
-                easing.type: Easing.OutQuad
-            }
-        }
-
-        ParallelAnimation {
-            NumberAnimation {
-                target: prv
-                property: "morphScaleX"
-                to: 1.0
-                duration: 175
-                easing.type: Easing.OutBack
-                easing.overshoot: 0.8
-            }
-            NumberAnimation {
-                target: prv
-                property: "morphScaleY"
-                to: 1.0
-                duration: 175
-                easing.type: Easing.OutBack
-                easing.overshoot: 0.8
-            }
-            NumberAnimation {
-                target: prv
-                property: "morphGlow"
-                to: 0.0
-                duration: 175
-                easing.type: Easing.OutCubic
-            }
         }
     }
 
@@ -256,17 +230,16 @@ Rectangle {
     }
 
     Component.onDestruction: {
-        morphPulse.stop()
         if (prv) {
             prv.alive = false
         }
     }
 
-    // Subtle dual-layer contact + ambient shadow so the glass lozenge physically floats inside the track
+    // Whisper-light contact lift in Light mode only (zero heavy shadows; Dark mode stays pure flat lozenge)
     Loader {
         anchors.fill: thumb
 
-        active: thumb.visible && prv.isGpuBackend && !AtStyle.highContrastEffective
+        active: thumb.visible && prv.isGpuBackend && !AtStyle.dark && !AtStyle.highContrastEffective
         visible: active
 
         transform: Scale {
@@ -276,61 +249,31 @@ Rectangle {
             yScale: prv.morphScaleY
         }
 
-        sourceComponent: Item {
+        sourceComponent: StyledRectangularShadow {
             anchors.fill: parent
-
-            StyledRectangularShadow {
-                anchors.fill: parent
-                radius: thumb.radius
-                offset.x: 0
-                offset.y: 2
-                blur: AtStyle.dark ? 7 : 8
-                color: AtStyle.dark ? Qt.rgba(0, 0, 0, 0.34)
-                                    : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.13)
-            }
-
-            StyledRectangularShadow {
-                anchors.fill: parent
-                radius: thumb.radius
-                offset.x: 0
-                offset.y: 0.75
-                blur: AtStyle.dark ? 2.5 : 3
-                color: AtStyle.dark ? Qt.rgba(0, 0, 0, 0.42)
-                                    : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.12)
-            }
+            radius: thumb.radius
+            offset.x: 0
+            offset.y: 1
+            blur: 4
+            color: Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.06)
         }
-    }
-
-    // Software-backend contact shadow rim
-    Rectangle {
-        visible: thumb.visible && !prv.isGpuBackend && !AtStyle.highContrastEffective
-        x: thumb.x
-        y: thumb.y + 1
-        width: thumb.width
-        height: thumb.height + 0.5
-        radius: thumb.radius
-        color: AtStyle.dark ? Qt.rgba(0, 0, 0, 0.28)
-                            : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.10)
     }
 
     Rectangle {
         id: thumb
 
-        x: prv.thumbX
+        x: thumbXSpring.value
         y: root.trackPadding
-        width: prv.thumbWidth
+        width: thumbWidthSpring.value
         height: root.segmentHeight
 
         visible: prv.hasThumb && width > 0
         radius: root.pill ? height / 2 : root.segmentRadius
 
-        // Solid fallback color when high contrast or reduce transparency is active
-        color: prv.useSculptedGlass ? "transparent" : AtStyle.segmentedThumb
-        border.width: 1
-        border.color: AtStyle.highContrastEffective
-                      ? AtStyle.segmentedThumbBorder
-                      : (AtStyle.dark ? Qt.rgba(0, 0, 0, 0.26)
-                                      : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.09))
+        // Calm borderless Apple lozenge at rest; blooms luminously when pressed or gliding
+        color: AtStyle.segmentedThumb
+        border.width: AtStyle.highContrastEffective ? 1 : 0
+        border.color: AtStyle.segmentedThumbBorder
 
         transform: Scale {
             origin.x: thumb.width * 0.5
@@ -339,78 +282,25 @@ Rectangle {
             yScale: prv.morphScaleY
         }
 
-        Behavior on x {
-            enabled: prv.animateThumb && prv.fluidMotion
-            NumberAnimation {
-                duration: 240
-                easing.type: Easing.OutBack
-                easing.overshoot: 0.65
-            }
-        }
-
-        Behavior on width {
-            enabled: prv.animateThumb && prv.fluidMotion
-            NumberAnimation {
-                duration: AtStyle.motionMorph
-                easing.type: Easing.OutCubic
-            }
-        }
-
-        // Sculpted multi-stop luminous liquid glass fill (top sheen -> clear waist -> cool inner bounce)
+        // Dynamic luminous liquid-lens bloom visible during press or high-speed glide
         Rectangle {
             anchors.fill: parent
-            anchors.margins: 0.5
-            radius: Math.max(0, parent.radius - 0.5)
-            visible: prv.useSculptedGlass
-
-            gradient: Gradient {
-                GradientStop {
-                    position: 0.0
-                    color: AtStyle.dark
-                           ? Qt.rgba(1, 1, 1, AtStyle.isTinted ? 0.30 : 0.26)
-                           : Qt.rgba(1, 1, 1, 0.98)
-                }
-                GradientStop {
-                    position: 0.28
-                    color: AtStyle.dark
-                           ? Qt.rgba(1, 1, 1, AtStyle.isTinted ? 0.20 : 0.16)
-                           : Qt.rgba(252 / 255, 253 / 255, 1, AtStyle.isTinted ? 0.94 : 0.88)
-                }
-                GradientStop {
-                    position: 0.70
-                    color: AtStyle.dark
-                           ? Qt.rgba(1, 1, 1, AtStyle.isTinted ? 0.13 : 0.10)
-                           : Qt.rgba(239 / 255, 243 / 255, 251 / 255, AtStyle.isTinted ? 0.90 : 0.82)
-                }
-                GradientStop {
-                    position: 1.0
-                    color: AtStyle.dark
-                           ? Qt.rgba(215 / 255, 230 / 255, 1, AtStyle.isTinted ? 0.19 : 0.16)
-                           : Qt.rgba(1, 1, 1, 0.92)
-                }
-            }
+            radius: parent.radius
+            visible: prv.useSculptedGlass && prv.morphGlow > 0.005
+            color: Qt.rgba(1, 1, 1, (AtStyle.dark ? 0.14 : 0.24) * prv.morphGlow)
         }
 
-        // Dynamic in-flight luminous bloom while the liquid droplet glides across tabs
-        Rectangle {
-            anchors.fill: parent
-            anchors.margins: 1
-            radius: Math.max(0, parent.radius - 1)
-            visible: prv.useSculptedGlass && prv.morphGlow > 0.001
-            color: Qt.rgba(1, 1, 1, (AtStyle.dark ? 0.10 : 0.20) * prv.morphGlow)
-        }
-
-        // Continuous 360-degree opposing dual-angle specular rim (45-deg top-left primary + bottom-right bounce)
+        // Opposing dual-angle specular rim emerges strictly during active press/glide (iOS 26 liquid lens)
         Shape {
             id: thumbSpecularRim
 
             anchors.fill: parent
             anchors.margins: 0.75
 
-            visible: !AtStyle.highContrastEffective && width > 4 && height > 4
+            visible: prv.useSculptedGlass && prv.morphGlow > 0.01 && width > 4 && height > 4
             smooth: true
             antialiasing: true
-            opacity: Math.min(1.0, 0.90 + prv.morphGlow * 0.10)
+            opacity: prv.morphGlow * 0.92
             preferredRendererType: prv.isGpuBackend ? Shape.CurveRenderer : Shape.GeometryRenderer
 
             readonly property real diagSpan: (width + height) * 0.5
@@ -431,20 +321,20 @@ Rectangle {
                         color: AtStyle.dark ? Qt.rgba(1, 1, 1, 0.56) : Qt.rgba(1, 1, 1, 0.98)
                     }
                     GradientStop {
-                        position: 0.22
-                        color: AtStyle.dark ? Qt.rgba(1, 1, 1, 0.22) : Qt.rgba(1, 1, 1, 0.58)
+                        position: 0.24
+                        color: AtStyle.dark ? Qt.rgba(1, 1, 1, 0.18) : Qt.rgba(1, 1, 1, 0.45)
                     }
                     GradientStop {
                         position: 0.50
-                        color: AtStyle.dark ? Qt.rgba(1, 1, 1, 0.05) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.04)
+                        color: "transparent"
                     }
                     GradientStop {
-                        position: 0.78
-                        color: AtStyle.dark ? Qt.rgba(1, 1, 1, 0.15) : Qt.rgba(1, 1, 1, 0.46)
+                        position: 0.76
+                        color: AtStyle.dark ? Qt.rgba(1, 1, 1, 0.12) : Qt.rgba(1, 1, 1, 0.36)
                     }
                     GradientStop {
                         position: 1.0
-                        color: AtStyle.dark ? Qt.rgba(220 / 255, 234 / 255, 1, 0.36) : Qt.rgba(1, 1, 1, 0.88)
+                        color: AtStyle.dark ? Qt.rgba(220 / 255, 234 / 255, 1, 0.34) : Qt.rgba(1, 1, 1, 0.84)
                     }
                 }
 
@@ -453,7 +343,7 @@ Rectangle {
                           ? prv.capsuleRingPath(thumbSpecularRim.width,
                                                 thumbSpecularRim.height,
                                                 Math.max(0, thumb.radius - 0.75),
-                                                1.15)
+                                                1.1)
                           : ""
                 }
             }
@@ -565,15 +455,15 @@ Rectangle {
                 Item {
                     anchors.fill: parent
 
-                    scale: mouseArea.pressed && segment.isEnabled && !AtStyle.reduceMotion ? 0.965 : 1.0
-
-                    Behavior on scale {
-                        enabled: !AtStyle.reduceMotion
-                        NumberAnimation {
-                            duration: AtStyle.motionFast
-                            easing.type: Easing.OutCubic
-                        }
+                    AtSpring {
+                        id: segPressSpring
+                        target: (mouseArea.pressed && segment.isEnabled && !AtStyle.reduceMotion)
+                                ? (segment.isCurrent ? 1.06 : 1.045)
+                                : 1.0
+                        preset: mouseArea.pressed ? AtStyle.springPress : AtStyle.springBouncy
                     }
+
+                    scale: segPressSpring.value
 
                     AtIcon {
                         anchors.centerIn: parent
@@ -626,6 +516,14 @@ Rectangle {
                     anchors.fill: parent
                     hoverEnabled: true
                     enabled: segment.isEnabled
+
+                    onPressedChanged: {
+                        if (segment.isCurrent) {
+                            prv.pressedCurrent = pressed
+                        } else if (!pressed) {
+                            prv.pressedCurrent = false
+                        }
+                    }
 
                     onClicked: {
                         navCtrl.requestActiveByInteraction()

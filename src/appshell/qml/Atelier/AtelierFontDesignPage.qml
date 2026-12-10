@@ -555,35 +555,34 @@ Item {
         AtGlassSurface {
             id: leftPane
 
+            AtSpring {
+                id: fdLeftSpring
+                target: root.leftPaneOpen ? 1.0 : 0.0
+                preset: AtStyle.springSmooth
+            }
+
+            readonly property real openProgress: Math.max(0.0, Math.min(1.0, fdLeftSpring.value))
+            readonly property real slideOffset: AtStyle.reduceMotion ? 0 : -(1.0 - fdLeftSpring.value) * 12
+
             tier: "pane"
             backdrop: root.glassBackdrop
             radius: AtStyle.paneRadius
-
-            property real slideOffset: root.leftPaneOpen ? 0 : (AtStyle.reduceMotion ? 0 : -14)
-
-            Behavior on slideOffset {
-                enabled: !AtStyle.reduceMotion
-                NumberAnimation {
-                    duration: AtStyle.motionPane
-                    easing.type: Easing.OutQuart
-                }
-            }
+            clipContent: true
+            materialize: openProgress
 
             x: AtStyle.windowMargin + slideOffset
             y: AtStyle.toolBarHeight
             width: leftResizer.paneWidth
             height: Math.max(0, parent.height - AtStyle.toolBarHeight - AtStyle.windowMargin)
 
-            opacity: root.leftPaneOpen ? 1.0 : 0.0
-            visible: opacity > 0.001
+            visible: openProgress > 0.001
             enabled: root.leftPaneOpen
 
-            Behavior on opacity {
-                enabled: !AtStyle.reduceMotion
-                NumberAnimation {
-                    duration: AtStyle.motionPane
-                    easing.type: Easing.OutQuart
-                }
+            transform: Scale {
+                origin.x: 0
+                origin.y: leftPane.height * 0.5
+                xScale: AtStyle.reduceMotion ? 1.0 : (0.955 + 0.045 * fdLeftSpring.value)
+                yScale: xScale
             }
 
             MouseArea {
@@ -614,35 +613,34 @@ Item {
         AtGlassSurface {
             id: rightPane
 
+            AtSpring {
+                id: fdRightSpring
+                target: root.rightPaneOpen ? 1.0 : 0.0
+                preset: AtStyle.springSmooth
+            }
+
+            readonly property real openProgress: Math.max(0.0, Math.min(1.0, fdRightSpring.value))
+            readonly property real slideOffset: AtStyle.reduceMotion ? 0 : (1.0 - fdRightSpring.value) * 12
+
             tier: "pane"
             backdrop: root.glassBackdrop
             radius: AtStyle.paneRadius
-
-            property real slideOffset: root.rightPaneOpen ? 0 : (AtStyle.reduceMotion ? 0 : 14)
-
-            Behavior on slideOffset {
-                enabled: !AtStyle.reduceMotion
-                NumberAnimation {
-                    duration: AtStyle.motionPane
-                    easing.type: Easing.OutQuart
-                }
-            }
+            clipContent: true
+            materialize: openProgress
 
             x: parent.width - width - AtStyle.windowMargin + slideOffset
             y: AtStyle.toolBarHeight
             width: rightResizer.paneWidth
             height: Math.max(0, parent.height - AtStyle.toolBarHeight - AtStyle.windowMargin)
 
-            opacity: root.rightPaneOpen ? 1.0 : 0.0
-            visible: opacity > 0.001
+            visible: openProgress > 0.001
             enabled: root.rightPaneOpen
 
-            Behavior on opacity {
-                enabled: !AtStyle.reduceMotion
-                NumberAnimation {
-                    duration: AtStyle.motionPane
-                    easing.type: Easing.OutQuart
-                }
+            transform: Scale {
+                origin.x: rightPane.width
+                origin.y: rightPane.height * 0.5
+                xScale: AtStyle.reduceMotion ? 1.0 : (0.955 + 0.045 * fdRightSpring.value)
+                yScale: xScale
             }
 
             MouseArea {

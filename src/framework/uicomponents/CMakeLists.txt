@@ -131,6 +131,7 @@ qt_add_shaders(${MODULE} "${MODULE}_shaders"
     FILES
         "qml/Muse/GraphicalEffects/shaders/roundcorners.frag"
         "qml/Muse/GraphicalEffects/shaders/liquidglass.frag"
+        "qml/Muse/GraphicalEffects/shaders/liquidglass_group.frag"
         "qml/Muse/GraphicalEffects/shaders/separableblur.frag"
 )
 

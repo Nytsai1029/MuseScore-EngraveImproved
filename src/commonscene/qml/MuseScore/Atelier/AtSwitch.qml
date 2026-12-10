@@ -88,18 +88,36 @@ FocusScope {
             border.width: AtStyle.highContrastEffective ? 2.5 : 2
         }
 
+        AtSpring {
+            id: knobStretchSpring
+            target: (switchMouseArea.pressed && root.enabled && !AtStyle.reduceMotion) ? 1.0 : 0.0
+            preset: switchMouseArea.pressed ? AtStyle.springPress : AtStyle.springBouncy
+        }
+
+        AtSpring {
+            id: knobXSpring
+            target: root.checked ? (track.width - knob.targetWidth - 2) : 2
+            preset: AtStyle.springSnappy
+        }
+
         Loader {
             anchors.fill: knob
 
             active: ui.isEffectsAllowed && !AtStyle.highContrastEffective
             visible: active
 
+            transform: Scale {
+                origin.x: knob.width * 0.5
+                origin.y: knob.height * 0.5
+                yScale: 1.0 + 0.14 * knobStretchSpring.value
+            }
+
             sourceComponent: StyledRectangularShadow {
                 offset.x: 0
-                offset.y: 0.5
-                blur: 3
+                offset.y: 0.75
+                blur: 3.5
                 radius: knob.radius
-                color: Qt.rgba(0, 0, 0, 0.24)
+                color: Qt.rgba(0, 0, 0, 0.20)
             }
         }
 
@@ -107,29 +125,23 @@ FocusScope {
             id: knob
 
             readonly property real baseDiameter: parent.height - 4
+            readonly property real targetWidth: baseDiameter + (switchMouseArea.pressed && root.enabled && !AtStyle.reduceMotion ? 5 : 0)
 
-            x: root.checked ? parent.width - width - 2 : 2
+            x: Math.max(1, Math.min(parent.width - width - 1, knobXSpring.value))
             y: 2
-            width: baseDiameter + (switchMouseArea.pressed && root.enabled && !AtStyle.reduceMotion ? 3 : 0)
+            width: baseDiameter + 5 * Math.max(0, knobStretchSpring.value)
             height: baseDiameter
             radius: baseDiameter / 2
 
-            color: "#FFFFFF"
+            // Iconic iOS 26 switch: pressing inflates knob into a slight translucent liquid lens droplet
+            color: Qt.rgba(1, 1, 1, 1.0 - 0.16 * Math.max(0, Math.min(1, knobStretchSpring.value)))
+            border.width: knobStretchSpring.value > 0.05 && !AtStyle.highContrastEffective ? 0.75 : 0
+            border.color: Qt.rgba(1, 1, 1, 0.85 * Math.max(0, Math.min(1, knobStretchSpring.value)))
 
-            Behavior on x {
-                enabled: !AtStyle.reduceMotion
-                NumberAnimation {
-                    duration: AtStyle.motionMorph
-                    easing.type: Easing.OutCubic
-                }
-            }
-
-            Behavior on width {
-                enabled: !AtStyle.reduceMotion
-                NumberAnimation {
-                    duration: AtStyle.motionFast
-                    easing.type: Easing.OutCubic
-                }
+            transform: Scale {
+                origin.x: knob.width * 0.5
+                origin.y: knob.height * 0.5
+                yScale: 1.0 + 0.14 * knobStretchSpring.value
             }
         }
     }

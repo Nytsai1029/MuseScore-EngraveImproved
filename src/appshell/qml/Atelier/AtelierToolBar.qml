@@ -75,13 +75,18 @@ Item {
                                            ? root.trailingInset + 14
                                            : AtStyle.windowMargin
 
-    //! NOTE: what is in the middle of the toolbar stays centered unless the right zone needs space
+    //! NOTE: what is in the middle of the toolbar stays centered unless the right zone needs space,
+    //! while never colliding with the left navigation capsule on narrow windows
     readonly property real rightZoneLeft: Math.min(pageZone.visible ? pageZone.x : root.width,
                                                    homeZone.visible ? homeZone.x : root.width,
                                                    scoreZone.visible ? scoreZone.x : root.width)
+    readonly property real navRightEdge: leftZone.x + navCapsule.width + AtStyle.chromeGap
 
     function centerOffset(itemWidth) {
-        return Math.min(0, root.rightZoneLeft - AtStyle.chromeGap - (root.width + itemWidth) / 2)
+        var idealX = (root.width - itemWidth) / 2
+        var maxX = root.rightZoneLeft - AtStyle.chromeGap - itemWidth
+        var clampedX = Math.max(root.navRightEdge, Math.min(idealX, maxX))
+        return clampedX - idealX
     }
 
     readonly property real activeCenterLeft: {
@@ -226,248 +231,295 @@ Item {
         }
     }
 
-    // ---------- left zone: navigation capsule + document identity capsule ----------
+    // ---------- left zone: unified Liquid Glass merging cluster (nav + document identity) ----------
 
-    Row {
+    AtGlassGroup {
         id: leftZone
 
         anchors.left: parent.left
         anchors.leftMargin: root.leftEdgeMargin
         anchors.verticalCenter: parent.verticalCenter
 
-        spacing: AtStyle.chromeGap
+        tier: "pill"
+        backdrop: root.glassBackdrop
+        mergeK: 16.0
+        interactive: true
 
-        // Capsule A: [ Left Pane Toggle | Home ]
-        AtGlassSurface {
-            id: navCapsule
+        width: leftRow.width
+        height: AtStyle.toolbarCapsuleHeight
+        shapes: [navCapsule, docCapsule]
 
-            anchors.verticalCenter: parent.verticalCenter
-
-            tier: "pill"
-            backdrop: root.glassBackdrop
-            interactive: true
-            height: AtStyle.toolbarCapsuleHeight
-            width: navRow.implicitWidth + 6
-
-            MouseArea {
-                anchors.fill: parent
-                acceptedButtons: Qt.AllButtons
-                onWheel: function(wheel) { wheel.accepted = true }
-            }
-
-            Row {
-                id: navRow
-
-                anchors.centerIn: parent
-                spacing: 2
-
-                AtToolButton {
-                    readonly property bool paneOpen: Boolean(root.leftPaneName)
-                                                     && root.shell.isPanelOpen(root.uri, root.leftPaneName,
-                                                                               root.shell.panelsRevision)
-
-                    pill: true
-                    width: AtStyle.toolbarButtonSize
-                    height: AtStyle.toolbarButtonSize
-
-                    shape: "sidebar-left"
-                    contentColor: paneOpen ? AtStyle.text : AtStyle.text2
-                    visible: Boolean(root.leftPaneName)
-                    toolTipTitle: root.paneToggleTitle(root.leftPaneName, root.leftPaneTitle)
-
-                    navigation.name: "ToggleLeftPane"
-                    navigation.panel: navPanel
-                    navigation.order: 1
-
-                    onClicked: {
-                        root.shell.togglePanel(root.uri, root.leftPaneName)
-                    }
-                }
-
-                AtToolButton {
-                    pill: true
-                    width: AtStyle.toolbarButtonSize
-                    height: AtStyle.toolbarButtonSize
-
-                    shape: "home"
-                    checked: root.isHome
-                    checkedStyle: "soft"
-                    toolTipTitle: qsTrc("appshell", "Home")
-
-                    navigation.name: "Home"
-                    navigation.panel: navPanel
-                    navigation.order: 2
-
-                    onClicked: {
-                        root.pageRequested("musescore://home")
-                    }
-                }
-            }
-        }
-
-        // Capsule B: Document Identity Capsule (title + semantic modified dot + concentric parts selector)
-        AtGlassSurface {
-            id: docCapsule
-
-            readonly property bool hasParts: root.isScorePage && root.context.hasProject
-            readonly property real rightPad: hasParts ? 3 : 12
-            readonly property real leftPad: 12
-            readonly property real maxAllowedWidth: Math.max(72, root.activeCenterLeft - AtStyle.chromeGap
-                                                             - (leftZone.x + navCapsule.width + leftZone.spacing))
-            readonly property real nonTitleWidth: leftPad + rightPad
-                                                  + (modifiedDot.visible ? modifiedDot.width + 6 : 0)
-                                                  + (subtitleLabel.visible ? subtitleLabel.implicitWidth + 6 : 0)
-                                                  + (partsDivider.visible ? partsDivider.implicitWidth : 0)
-                                                  + (partsButton.visible ? partsButton.implicitWidth : 0)
+        Row {
+            id: leftRow
 
             anchors.verticalCenter: parent.verticalCenter
+            spacing: 7
 
-            visible: Boolean(root.resolvedTitle) || hasParts
+            // Capsule A: [ Left Pane Toggle | Home ]
+            Item {
+                id: navCapsule
 
-            tier: "pill"
-            backdrop: root.glassBackdrop
-            interactive: true
+                anchors.verticalCenter: parent.verticalCenter
+                height: AtStyle.toolbarCapsuleHeight
+                width: navRow.implicitWidth + 6
 
-            height: AtStyle.toolbarCapsuleHeight
-            width: Math.min(maxAllowedWidth, docContentRow.implicitWidth + leftPad + rightPad)
+                PointHandler {
+                    id: navPress
+                    enabled: !AtStyle.highContrastEffective
+                    acceptedButtons: Qt.LeftButton
+                }
 
-            MouseArea {
-                anchors.fill: parent
-                acceptedButtons: Qt.AllButtons
-                onWheel: function(wheel) { wheel.accepted = true }
+                AtSpring {
+                    id: navScaleSpring
+                    target: (navPress.active && !AtStyle.reduceMotion) ? 1.055 : 1.0
+                    preset: navPress.active ? AtStyle.springPress : AtStyle.springBouncy
+                }
+
+                scale: navScaleSpring.value
+
+                MouseArea {
+                    anchors.fill: parent
+                    acceptedButtons: Qt.AllButtons
+                    onWheel: function(wheel) { wheel.accepted = true }
+                }
+
+                Row {
+                    id: navRow
+
+                    anchors.centerIn: parent
+                    spacing: 2
+
+                    AtToolButton {
+                        readonly property bool paneOpen: Boolean(root.leftPaneName)
+                                                         && root.shell.isPanelOpen(root.uri, root.leftPaneName,
+                                                                                   root.shell.panelsRevision)
+
+                        pill: true
+                        width: AtStyle.toolbarButtonSize
+                        height: AtStyle.toolbarButtonSize
+
+                        shape: "sidebar-left"
+                        contentColor: paneOpen ? AtStyle.text : AtStyle.text2
+                        visible: Boolean(root.leftPaneName)
+                        toolTipTitle: root.paneToggleTitle(root.leftPaneName, root.leftPaneTitle)
+
+                        navigation.name: "ToggleLeftPane"
+                        navigation.panel: navPanel
+                        navigation.order: 1
+
+                        onClicked: {
+                            root.shell.togglePanel(root.uri, root.leftPaneName)
+                        }
+                    }
+
+                    AtToolButton {
+                        pill: true
+                        width: AtStyle.toolbarButtonSize
+                        height: AtStyle.toolbarButtonSize
+
+                        shape: "home"
+                        checked: root.isHome
+                        checkedStyle: "soft"
+                        toolTipTitle: qsTrc("appshell", "Home")
+
+                        navigation.name: "Home"
+                        navigation.panel: navPanel
+                        navigation.order: 2
+
+                        onClicked: {
+                            root.pageRequested("musescore://home")
+                        }
+                    }
+                }
             }
 
-            Row {
-                id: docContentRow
+            // Capsule B: Document Identity Capsule (title + semantic modified dot + concentric parts selector)
+            Item {
+                id: docCapsule
 
-                anchors.left: parent.left
-                anchors.leftMargin: docCapsule.leftPad
+                readonly property bool hasParts: root.isScorePage && root.context.hasProject
+                readonly property real rightPad: hasParts ? 3 : 12
+                readonly property real leftPad: 12
+                readonly property real availableDocWidth: root.activeCenterLeft - AtStyle.chromeGap
+                                                          - (leftZone.x + navCapsule.width + leftRow.spacing)
+                readonly property real maxAllowedWidth: Math.max(0, availableDocWidth)
+                readonly property real nonTitleWidth: leftPad + rightPad
+                                                      + (modifiedDot.visible ? modifiedDot.width + 6 : 0)
+                                                      + (subtitleLabel.visible ? subtitleLabel.implicitWidth + 6 : 0)
+                                                      + (partsDivider.visible ? partsDivider.implicitWidth : 0)
+                                                      + (partsButton.visible ? partsButton.implicitWidth : 0)
+
                 anchors.verticalCenter: parent.verticalCenter
 
-                spacing: 0
+                visible: (Boolean(root.resolvedTitle) || hasParts) && availableDocWidth >= 68
 
-                Item {
+                height: AtStyle.toolbarCapsuleHeight
+                width: visible ? Math.min(maxAllowedWidth, docContentRow.implicitWidth + leftPad + rightPad) : 0
+
+                PointHandler {
+                    id: docPress
+                    enabled: !AtStyle.highContrastEffective
+                    acceptedButtons: Qt.LeftButton
+                }
+
+                AtSpring {
+                    id: docScaleSpring
+                    target: (docPress.active && !AtStyle.reduceMotion) ? 1.04 : 1.0
+                    preset: docPress.active ? AtStyle.springPress : AtStyle.springBouncy
+                }
+
+                scale: docScaleSpring.value
+
+                MouseArea {
+                    anchors.fill: parent
+                    acceptedButtons: Qt.AllButtons
+                    onWheel: function(wheel) { wheel.accepted = true }
+                }
+
+                Row {
+                    id: docContentRow
+
+                    anchors.left: parent.left
+                    anchors.leftMargin: docCapsule.leftPad
                     anchors.verticalCenter: parent.verticalCenter
-                    width: titleLabel.width
-                    height: titleLabel.implicitHeight
 
-                    StyledTextLabel {
-                        id: titleLabel
+                    spacing: 0
 
-                        width: Math.min(implicitWidth, Math.max(36, docCapsule.maxAllowedWidth - docCapsule.nonTitleWidth))
-                        horizontalAlignment: Text.AlignLeft
-                        elide: Text.ElideRight
+                    Item {
+                        anchors.verticalCenter: parent.verticalCenter
+                        width: titleLabel.width
+                        height: titleLabel.implicitHeight
 
-                        font: AtStyle.font(13.5, Font.DemiBold)
-                        color: AtStyle.text
-                        text: root.resolvedTitle
-                    }
+                        StyledTextLabel {
+                            id: titleLabel
 
-                    MouseArea {
-                        anchors.fill: parent
-                        hoverEnabled: true
-                        acceptedButtons: Qt.NoButton
+                            width: Math.min(implicitWidth, Math.max(36, docCapsule.maxAllowedWidth - docCapsule.nonTitleWidth))
+                            horizontalAlignment: Text.AlignLeft
+                            elide: Text.ElideRight
 
-                        onContainsMouseChanged: {
-                            if (titleLabel.truncated && containsMouse) {
-                                ui.tooltip.show(titleLabel, root.resolvedTitle, "", "")
-                            } else {
-                                ui.tooltip.hide(titleLabel)
+                            font: AtStyle.font(13.5, Font.DemiBold)
+                            color: AtStyle.text
+                            text: root.resolvedTitle
+                        }
+
+                        MouseArea {
+                            anchors.fill: parent
+                            hoverEnabled: true
+                            acceptedButtons: Qt.NoButton
+
+                            onContainsMouseChanged: {
+                                if (titleLabel.truncated && containsMouse) {
+                                    ui.tooltip.show(titleLabel, root.resolvedTitle, "", "")
+                                } else {
+                                    ui.tooltip.hide(titleLabel)
+                                }
                             }
                         }
                     }
-                }
 
-                Item {
-                    visible: modifiedDot.visible
-                    width: 6
-                    height: 1
-                }
-
-                //! NOTE: 5px semantic dot replaces raw "*" for unsaved changes
-                Rectangle {
-                    id: modifiedDot
-
-                    anchors.verticalCenter: parent.verticalCenter
-                    visible: root.isTitleModified
-
-                    width: 5
-                    height: 5
-                    radius: 2.5
-                    color: AtStyle.warning
-                }
-
-                Item {
-                    visible: subtitleLabel.visible
-                    width: 6
-                    height: 1
-                }
-
-                StyledTextLabel {
-                    id: subtitleLabel
-
-                    anchors.verticalCenter: parent.verticalCenter
-
-                    visible: Boolean(root.resolvedSubtitle)
-                    text: root.resolvedSubtitle
-                    font: AtStyle.font(12, Font.Normal)
-                    color: AtStyle.text2
-                }
-
-                AtDivider {
-                    id: partsDivider
-
-                    anchors.verticalCenter: parent.verticalCenter
-                    visible: partsButton.visible
-                    lineHeight: 14
-                    sideMargin: 6
-                }
-
-                AtToolButton {
-                    id: partsButton
-
-                    anchors.verticalCenter: parent.verticalCenter
-
-                    pill: true
-                    height: AtStyle.toolbarButtonSize
-
-                    visible: docCapsule.hasParts
-
-                    text: Boolean(root.context.partName) ? root.context.partName : qsTrc("engraving", "Full score")
-                    textFont: AtStyle.font(12, Font.Medium)
-                    contentColor: AtStyle.text2
-                    hasMenuArrow: true
-
-                    checked: partsMenu.isMenuOpened
-                    checkedStyle: "soft"
-
-                    toolTipTitle: qsTrc("notation", "Parts")
-
-                    navigation.name: "Parts"
-                    navigation.panel: navPanel
-                    navigation.order: 3
-
-                    onClicked: {
-                        var items = []
-                        for (var i = 0; i < notations.count; ++i) {
-                            items.push({ id: "notation_" + i, title: notations.objectAt(i).title,
-                                         checkable: true, checked: i === notationsModel.currentIndex })
-                        }
-
-                        items.push({ id: "", title: "" })
-                        items.push({ id: "parts", title: qsTrc("appshell", "Manage parts…") })
-
-                        partsMenu.toggleOpened(items)
+                    Item {
+                        visible: modifiedDot.visible
+                        width: 6
+                        height: 1
                     }
 
-                    StyledMenuLoader {
-                        id: partsMenu
+                    //! NOTE: 5px semantic dot replaces raw "*" for unsaved changes
+                    Rectangle {
+                        id: modifiedDot
 
-                        onHandleMenuItem: function(itemId) {
-                            if (itemId === "parts") {
-                                paneActions.trigger("parts")
-                            } else if (itemId.indexOf("notation_") === 0) {
-                                notationsModel.setCurrentNotation(parseInt(itemId.substring(9)))
+                        anchors.verticalCenter: parent.verticalCenter
+                        visible: root.isTitleModified
+
+                        width: 5
+                        height: 5
+                        radius: 2.5
+                        color: AtStyle.warning
+                    }
+
+                    Item {
+                        visible: subtitleLabel.visible
+                        width: 6
+                        height: 1
+                    }
+
+                    StyledTextLabel {
+                        id: subtitleLabel
+
+                        anchors.verticalCenter: parent.verticalCenter
+
+                        visible: Boolean(root.resolvedSubtitle)
+                        text: root.resolvedSubtitle
+                        font: AtStyle.font(12, Font.Normal)
+                        color: AtStyle.text2
+                    }
+
+                    AtDivider {
+                        id: partsDivider
+
+                        anchors.verticalCenter: parent.verticalCenter
+                        visible: partsButton.visible
+                        lineHeight: 14
+                        sideMargin: 6
+                    }
+
+                    AtToolButton {
+                        id: partsButton
+
+                        anchors.verticalCenter: parent.verticalCenter
+
+                        pill: true
+                        height: AtStyle.toolbarButtonSize
+
+                        visible: docCapsule.hasParts
+
+                        text: Boolean(root.context.partName) ? root.context.partName : qsTrc("engraving", "Full score")
+                        textFont: AtStyle.font(12, Font.Medium)
+                        contentColor: AtStyle.text2
+                        hasMenuArrow: true
+
+                        checked: (root.shell && root.shell.glassPopover)
+                                 ? (root.shell.glassPopover.isOpened && root.shell.glassPopover.anchorItem === partsButton)
+                                 : partsMenu.isMenuOpened
+                        checkedStyle: "soft"
+
+                        toolTipTitle: qsTrc("notation", "Parts")
+
+                        navigation.name: "Parts"
+                        navigation.panel: navPanel
+                        navigation.order: 3
+
+                        onClicked: {
+                            var items = []
+                            for (var i = 0; i < notations.count; ++i) {
+                                items.push({ id: "notation_" + i, title: notations.objectAt(i).title,
+                                             checkable: true, checked: i === notationsModel.currentIndex })
+                            }
+
+                            items.push({ id: "", title: "" })
+                            items.push({ id: "parts", title: qsTrc("appshell", "Manage parts…") })
+
+                            if (root.shell && root.shell.glassPopover) {
+                                root.shell.glassPopover.toggleMenu(partsButton, items, function(itemId) {
+                                    if (itemId === "parts") {
+                                        paneActions.trigger("parts")
+                                    } else if (itemId.indexOf("notation_") === 0) {
+                                        notationsModel.setCurrentNotation(parseInt(itemId.substring(9)))
+                                    }
+                                }, { placement: "below", align: "right", minWidth: 168 })
+                            } else {
+                                partsMenu.toggleOpened(items)
+                            }
+                        }
+
+                        StyledMenuLoader {
+                            id: partsMenu
+
+                            onHandleMenuItem: function(itemId) {
+                                if (itemId === "parts") {
+                                    paneActions.trigger("parts")
+                                } else if (itemId.indexOf("notation_") === 0) {
+                                    notationsModel.setCurrentNotation(parseInt(itemId.substring(9)))
+                                }
                             }
                         }
                     }
@@ -501,13 +553,15 @@ Item {
         AtSegmented {
             id: modeSwitcher
 
+            readonly property real availableCenterWidth: Math.max(120, root.rightZoneLeft - AtStyle.chromeGap - root.navRightEdge)
+
             anchors.centerIn: parent
 
             glassTrack: true
             pill: true
             trackPadding: 3
             segmentHeight: AtStyle.toolbarButtonSize
-            segmentWidth: 74
+            segmentWidth: Math.min(74, Math.max(50, Math.floor((availableCenterWidth - 10) / 3)))
             segmentSpacing: 2
 
             navigationPanel: navPanel
@@ -637,9 +691,9 @@ Item {
         }
     }
 
-    // ---------- right zone: Home actions (Open other glass pill + Accent Glass New capsule) ----------
+    // ---------- right zone: Home unified Liquid Glass merging cluster (Open other + Accent New) ----------
 
-    Row {
+    AtGlassGroup {
         id: homeZone
 
         anchors.right: parent.right
@@ -647,125 +701,154 @@ Item {
         anchors.verticalCenter: parent.verticalCenter
 
         visible: root.isHome
-        spacing: AtStyle.chromeGap
+        tier: "pill"
+        backdrop: root.glassBackdrop
+        accentTint: AtStyle.accentGlassTint
+        mergeK: 16.0
+        interactive: true
 
-        AtGlassSurface {
-            id: openOtherCapsule
+        width: homeRow.width
+        height: AtStyle.toolbarCapsuleHeight
+        shapes: [openOtherCapsule, newScoreCapsule]
 
-            anchors.verticalCenter: parent.verticalCenter
-
-            tier: "pill"
-            backdrop: root.glassBackdrop
-            interactive: true
-            height: AtStyle.toolbarCapsuleHeight
-            width: openOtherButton.implicitWidth + 6
-
-            MouseArea {
-                anchors.fill: parent
-                acceptedButtons: Qt.AllButtons
-                onWheel: function(wheel) { wheel.accepted = true }
-            }
-
-            AtToolButton {
-                id: openOtherButton
-
-                anchors.centerIn: parent
-
-                pill: true
-                height: AtStyle.toolbarButtonSize
-
-                text: qsTrc("project", "Open other…")
-                textFont: AtStyle.font(13, Font.Medium)
-                contentColor: AtStyle.text
-
-                navigation.name: "OpenOther"
-                navigation.panel: navPanel
-                navigation.order: 20
-
-                onClicked: {
-                    paneActions.trigger("file-open")
-                }
-            }
-        }
-
-        AtGlassSurface {
-            id: newScoreCapsule
+        Row {
+            id: homeRow
 
             anchors.verticalCenter: parent.verticalCenter
+            spacing: 7
 
-            tier: "pill"
-            backdrop: root.glassBackdrop
-            accentTint: AtStyle.accentGlassTint
-            interactive: true
-            pressed: newScoreButton.mouseArea.pressed
-            height: AtStyle.toolbarCapsuleHeight
-            width: newScoreContent.implicitWidth + 28
+            Item {
+                id: openOtherCapsule
 
-            MouseArea {
-                anchors.fill: parent
-                acceptedButtons: Qt.AllButtons
-                onWheel: function(wheel) { wheel.accepted = true }
-            }
+                anchors.verticalCenter: parent.verticalCenter
+                height: AtStyle.toolbarCapsuleHeight
+                width: openOtherButton.implicitWidth + 6
 
-            FlatButton {
-                id: newScoreButton
-
-                anchors.fill: parent
-                minWidth: 0
-                margins: 0
-                transparent: true
-                isClickOnKeyNavTriggered: true
-
-                navigation.name: "NewScore"
-                navigation.panel: navPanel
-                navigation.order: 21
-                navigation.accessible.name: qsTrc("project", "New")
-
-                backgroundItem: Item {
-                    NavigationFocusBorder {
-                        navigationCtrl: newScoreButton.navigation
-                        border.color: AtStyle.focusRing
-                        border.width: AtStyle.highContrastEffective ? 2.5 : 2
-                    }
+                PointHandler {
+                    id: openOtherPress
+                    enabled: !AtStyle.highContrastEffective
+                    acceptedButtons: Qt.LeftButton
                 }
 
-                contentItem: Item {
-                    implicitWidth: newScoreContent.implicitWidth
-                    implicitHeight: newScoreContent.implicitHeight
+                AtSpring {
+                    id: openOtherScale
+                    target: (openOtherPress.active && !AtStyle.reduceMotion) ? 1.05 : 1.0
+                    preset: openOtherPress.active ? AtStyle.springPress : AtStyle.springBouncy
                 }
 
-                Row {
-                    id: newScoreContent
+                scale: openOtherScale.value
+
+                MouseArea {
+                    anchors.fill: parent
+                    acceptedButtons: Qt.AllButtons
+                    onWheel: function(wheel) { wheel.accepted = true }
+                }
+
+                AtToolButton {
+                    id: openOtherButton
 
                     anchors.centerIn: parent
-                    spacing: 5
 
-                    AtIcon {
-                        anchors.verticalCenter: parent.verticalCenter
-                        width: 13
-                        height: 13
-                        name: "plus"
-                        color: "#FFFFFF"
-                    }
+                    pill: true
+                    height: AtStyle.toolbarButtonSize
 
-                    StyledTextLabel {
-                        anchors.verticalCenter: parent.verticalCenter
-                        text: qsTrc("project", "New")
-                        font: AtStyle.font(13, Font.DemiBold)
-                        color: "#FFFFFF"
+                    text: qsTrc("project", "Open other…")
+                    textFont: AtStyle.font(13, Font.Medium)
+                    contentColor: AtStyle.text
+
+                    navigation.name: "OpenOther"
+                    navigation.panel: navPanel
+                    navigation.order: 20
+
+                    onClicked: {
+                        paneActions.trigger("file-open")
                     }
                 }
+            }
 
-                onClicked: {
-                    paneActions.trigger("file-new")
+            Item {
+                id: newScoreCapsule
+
+                readonly property real glassAccentWeight: 1.0
+
+                anchors.verticalCenter: parent.verticalCenter
+                height: AtStyle.toolbarCapsuleHeight
+                width: newScoreContent.implicitWidth + 28
+
+                AtSpring {
+                    id: newScoreScale
+                    target: (newScoreButton.mouseArea.pressed && !AtStyle.reduceMotion) ? 1.065 : 1.0
+                    preset: newScoreButton.mouseArea.pressed ? AtStyle.springPress : AtStyle.springBouncy
+                }
+
+                scale: newScoreScale.value
+
+                MouseArea {
+                    anchors.fill: parent
+                    acceptedButtons: Qt.AllButtons
+                    onWheel: function(wheel) { wheel.accepted = true }
+                }
+
+                FlatButton {
+                    id: newScoreButton
+
+                    anchors.fill: parent
+                    minWidth: 0
+                    margins: 0
+                    transparent: true
+                    isClickOnKeyNavTriggered: true
+
+                    navigation.name: "NewScore"
+                    navigation.panel: navPanel
+                    navigation.order: 21
+                    navigation.accessible.name: qsTrc("project", "New")
+
+                    backgroundItem: Item {
+                        NavigationFocusBorder {
+                            navigationCtrl: newScoreButton.navigation
+                            border.color: AtStyle.focusRing
+                            border.width: AtStyle.highContrastEffective ? 2.5 : 2
+                        }
+                    }
+
+                    contentItem: Item {
+                        implicitWidth: newScoreContent.implicitWidth
+                        implicitHeight: newScoreContent.implicitHeight
+                    }
+
+                    Row {
+                        id: newScoreContent
+
+                        anchors.centerIn: parent
+                        spacing: 5
+
+                        AtIcon {
+                            anchors.verticalCenter: parent.verticalCenter
+                            width: 13
+                            height: 13
+                            name: "plus"
+                            color: "#FFFFFF"
+                        }
+
+                        StyledTextLabel {
+                            anchors.verticalCenter: parent.verticalCenter
+                            text: qsTrc("project", "New")
+                            font: AtStyle.font(13, Font.DemiBold)
+                            color: "#FFFFFF"
+                        }
+                    }
+
+                    onClicked: {
+                        paneActions.trigger("file-new")
+                    }
                 }
             }
         }
     }
 
-    // ---------- right zone: Score & Preview (Capsule C playback + Capsule D utility) ----------
+    // ---------- right zone: Score & Preview unified Liquid Glass cluster (playback buds from utility) ----------
 
-    Row {
+    AtGlassGroup {
         id: scoreZone
 
         anchors.right: parent.right
@@ -773,22 +856,55 @@ Item {
         anchors.verticalCenter: parent.verticalCenter
 
         visible: root.isScorePage
-        spacing: AtStyle.chromeGap
+        tier: "pill"
+        backdrop: root.glassBackdrop
+        mergeK: 16.0
+        interactive: true
 
-        // Capsule C: Playback transport + tabular readout
-        AtGlassSurface {
+        readonly property bool playbackOpen: root.shell.isPanelOpen(root.uri, "playbackToolBar", root.shell.panelsRevision)
+
+        AtSpring {
+            id: playbackBudSpring
+            target: scoreZone.playbackOpen ? 1.0 : 0.0
+            preset: AtStyle.springMorph
+        }
+
+        readonly property real playbackBud: Math.max(0.0, Math.min(1.0, playbackBudSpring.value))
+        readonly property real playbackFullW: playbackControls.implicitWidth + 6
+        readonly property real utilityFullW: utilityRow.implicitWidth + 6
+        readonly property real clusterGap: 7
+
+        width: utilityFullW + (playbackBud > 0.005 ? (playbackFullW + clusterGap) * playbackBud : 0)
+        height: AtStyle.toolbarCapsuleHeight
+        shapes: [playbackCapsule, utilityCapsule]
+
+        // Capsule C: Playback transport + tabular readout (buds organically out of utilityCapsule)
+        Item {
             id: playbackCapsule
 
+            visible: scoreZone.playbackBud > 0.008
+            enabled: scoreZone.playbackOpen
+
+            // Slides seamlessly out of utilityCapsule's left edge with smooth-min liquid bridge
+            x: Math.round((utilityCapsule.x - scoreZone.clusterGap - width) * scoreZone.playbackBud
+                          + utilityCapsule.x * (1.0 - scoreZone.playbackBud))
             anchors.verticalCenter: parent.verticalCenter
-
-            //! NOTE: View > Toolbars > Playback controls
-            visible: root.shell.isPanelOpen(root.uri, "playbackToolBar", root.shell.panelsRevision)
-
-            tier: "pill"
-            backdrop: root.glassBackdrop
-            interactive: true
             height: AtStyle.toolbarCapsuleHeight
-            width: playbackControls.implicitWidth + 6
+            width: Math.max(24, scoreZone.playbackFullW * (0.28 + 0.72 * scoreZone.playbackBud))
+
+            PointHandler {
+                id: playbackPress
+                enabled: !AtStyle.highContrastEffective
+                acceptedButtons: Qt.LeftButton
+            }
+
+            AtSpring {
+                id: playbackScaleSpring
+                target: (playbackPress.active && !AtStyle.reduceMotion) ? 1.038 : 1.0
+                preset: playbackPress.active ? AtStyle.springPress : AtStyle.springBouncy
+            }
+
+            scale: playbackScaleSpring.value
 
             MouseArea {
                 anchors.fill: parent
@@ -800,6 +916,7 @@ Item {
                 id: playbackControls
 
                 anchors.centerIn: parent
+                opacity: Math.max(0.0, Math.min(1.0, (scoreZone.playbackBud - 0.32) / 0.58))
 
                 navigationPanel: navPanel
                 navigationOrderStart: 30
@@ -807,16 +924,28 @@ Item {
         }
 
         // Capsule D: [ Mixer | Undo | Redo | Right Pane Toggle ]
-        AtGlassSurface {
+        Item {
             id: utilityCapsule
 
+            anchors.right: parent.right
             anchors.verticalCenter: parent.verticalCenter
 
-            tier: "pill"
-            backdrop: root.glassBackdrop
-            interactive: true
             height: AtStyle.toolbarCapsuleHeight
-            width: utilityRow.implicitWidth + 6
+            width: scoreZone.utilityFullW
+
+            PointHandler {
+                id: utilityPress
+                enabled: !AtStyle.highContrastEffective
+                acceptedButtons: Qt.LeftButton
+            }
+
+            AtSpring {
+                id: utilityScaleSpring
+                target: (utilityPress.active && !AtStyle.reduceMotion) ? 1.05 : 1.0
+                preset: utilityPress.active ? AtStyle.springPress : AtStyle.springBouncy
+            }
+
+            scale: utilityScaleSpring.value
 
             MouseArea {
                 anchors.fill: parent

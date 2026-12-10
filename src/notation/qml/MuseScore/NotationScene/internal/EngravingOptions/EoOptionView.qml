@@ -115,34 +115,21 @@ FocusScope {
         }
     }
 
-    //! NOTE: active option highlight inside the card with concentric 8px radius and left accent bar
+    //! NOTE: clean Apple rounded vibrancy row highlight (modified state stays on the 6px accent dot)
     Rectangle {
         anchors.fill: parent
         anchors.topMargin: 2
         anchors.bottomMargin: 2
 
-        radius: AtStyle.controlRadius
-        color: root.isActive ? AtStyle.cell
-                             : (rowHover.hovered && root.sids.length > 0 ? AtStyle.controlHover : "transparent")
+        radius: AtStyle.concentric(14, 4)
+        color: root.isActive
+               ? Utils.colorWithAlpha(AtStyle.accent, AtStyle.dark ? 0.13 : 0.075)
+               : (rowHover.hovered && root.sids.length > 0 ? AtStyle.controlHover : "transparent")
         visible: root.isActive || (rowHover.hovered && root.sids.length > 0)
 
         Behavior on color {
             enabled: !AtStyle.reduceMotion
             ColorAnimation { duration: AtStyle.motionFast }
-        }
-
-        Rectangle {
-            anchors.left: parent.left
-            anchors.leftMargin: 2
-            anchors.top: parent.top
-            anchors.bottom: parent.bottom
-            anchors.topMargin: 7
-            anchors.bottomMargin: 7
-
-            width: 3
-            radius: 1.5
-            color: AtStyle.accent
-            visible: root.isActive
         }
     }
 

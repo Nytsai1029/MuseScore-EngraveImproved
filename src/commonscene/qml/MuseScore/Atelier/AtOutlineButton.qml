@@ -45,18 +45,16 @@ FlatButton {
 
     textFont: AtStyle.font(13, Font.Medium)
 
+    AtSpring {
+        id: pressSpring
+        target: (root.mouseArea.pressed && root.enabled && !AtStyle.reduceMotion) ? 1.06 : 1.0
+        preset: root.mouseArea.pressed ? AtStyle.springPress : AtStyle.springBouncy
+    }
+
     backgroundItem: Rectangle {
         radius: root.effectiveRadius
 
-        scale: root.mouseArea.pressed && root.enabled && !AtStyle.reduceMotion ? 0.965 : 1.0
-
-        Behavior on scale {
-            enabled: !AtStyle.reduceMotion
-            NumberAnimation {
-                duration: AtStyle.motionFast
-                easing.type: Easing.OutCubic
-            }
-        }
+        scale: pressSpring.value
 
         color: {
             if (root.checked) {
@@ -135,15 +133,7 @@ FlatButton {
         anchors.centerIn: parent
         spacing: 5
 
-        scale: root.mouseArea.pressed && root.enabled && !AtStyle.reduceMotion ? 0.965 : 1.0
-
-        Behavior on scale {
-            enabled: !AtStyle.reduceMotion
-            NumberAnimation {
-                duration: AtStyle.motionFast
-                easing.type: Easing.OutCubic
-            }
-        }
+        scale: pressSpring.value
 
         AtIcon {
             id: iconItem

@@ -25,9 +25,10 @@ import QtQuick.Window
 import Muse.GraphicalEffects 1.0
 
 //! NOTE: Single shared dirty-driven Liquid Glass backdrop pipeline for all Z1 Atelier surfaces.
-//! Captures Z0 at 1.0x logical with hardware mipmaps (exposed ungraded as rawTextureProvider / rawTexture
-//! for crisp bevel refraction & live local-luma sampling), then runs a 2-pass neutral 17-tap separable
-//! Gaussian (sigma = 16px logical) into blurredTex, and freezes to live: false (0.00 ms GPU) at rest.
+//! Captures Z0 at 1.0x logical with hardware mipmaps (rawTextureProvider), then runs a Nyquist-safe
+//! 2-pass 17-tap separable Gaussian at 0.5x logical (sigma = 8px @ mip0, with hardware mipmaps on
+//! blurredTex providing silky 10-18px frosted clarity and 40px band-limited localLuma with zero scroll
+//! aliasing or strobing), and freezes to live: false (0.00 ms GPU) at rest.
 //! Must be a sibling of sourceItem (never an ancestor or descendant) to prevent recursive sampling.
 Item {
     id: root
@@ -111,22 +112,20 @@ Item {
                                                   && root.Window.window.visible
             readonly property bool liveActive: windowVisible && (burstLive || root.continuousLive)
 
-            // 1.0x logical capture matches 2x Retina backing mip1 1:1 (even on odd heights) and lets
-            // hardware mipmap generation build an exact 4x4 box prefilter at mip2 = floor(N / 4).
+            // 1.0x logical capture + 0.5x separable Gaussian (avoids 4x box-mip aliasing on 1px staff lines).
+            // Hardware mipmaps on blurredTex expose smooth multi-scale frost & band-limited localLuma.
             readonly property int captureWidth: Math.max(64, Math.round(root.width))
             readonly property int captureHeight: Math.max(64, Math.round(root.height))
-            readonly property int blurWidth: Math.max(64, Math.floor(captureWidth / 4))
-            readonly property int blurHeight: Math.max(64, Math.floor(captureHeight / 4))
-            readonly property real captureMipLod: Math.max(0.0,
-                                                           Math.log(Math.max(captureWidth / blurWidth,
-                                                                             captureHeight / blurHeight)) / Math.LN2)
+            readonly property int blurWidth: Math.max(64, Math.floor(captureWidth / 2))
+            readonly property int blurHeight: Math.max(64, Math.floor(captureHeight / 2))
+            readonly property real captureMipLod: 1.0
 
             function triggerBurst(ms, force) {
                 if (!windowVisible) {
                     return
                 }
 
-                var duration = Math.max(320, ms)
+                var duration = Math.max(420, ms)
                 var wasLive = liveActive
                 burstLive = true
 
@@ -252,7 +251,7 @@ Item {
                     hideSource: true
                     live: pipeline.liveActive
                     smooth: true
-                    mipmap: false
+                    mipmap: true
                 }
             }
         }
