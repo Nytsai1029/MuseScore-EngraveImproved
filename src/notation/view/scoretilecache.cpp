@@ -415,7 +415,7 @@ QSGNode* ScoreTileCache::sync(QSGNode* oldNode, QQuickWindow* window, const Sync
                     }
                     root->m_wallpaperBgNode->setTexture(tex.get());
                     root->m_wallpaperBgNode->setRect(clipRect);
-                    root->m_wallpaperBgNode->setFiltering(QSGTexture::Nearest);
+                    root->m_wallpaperBgNode->setFiltering(params.mipmapEnabled ? QSGTexture::Linear : QSGTexture::Nearest);
                     root->m_wallpaperBgNode->setMipmapFiltering(tex->hasMipmaps() ? QSGTexture::Linear : QSGTexture::None);
                     root->m_wallpaperTex = std::move(tex);
                     if (created) {
@@ -698,10 +698,14 @@ QSGNode* ScoreTileCache::sync(QSGNode* oldNode, QQuickWindow* window, const Sync
     }
 
     // Remount Layer 1 QSGImageNodes ONLY when the visible tile set or texture generation changed.
+    // Enable Linear filtering whenever mipmapEnabled is active so 1.0x backdrop captures receive true
+    // trilinear downsampling (preventing Nearest-neighbor row-dropping flicker on scrolling staff lines)
+    // while keeping 1:1 physical-pixel-snapped sharpness unchanged on the main Retina view.
+    const bool wantTileLinear = useLiveScaledTiles || params.mipmapEnabled;
     if (desiredMounted != root->m_mountedTiles) {
         root->clearMountedTiles();
         const qreal tileNodeSpan = static_cast<qreal>(tilePhys) / dpr;
-        const QSGTexture::Filtering tileFilter = useLiveScaledTiles ? QSGTexture::Linear : QSGTexture::Nearest;
+        const QSGTexture::Filtering tileFilter = wantTileLinear ? QSGTexture::Linear : QSGTexture::Nearest;
 
         for (const MountedTileInfo& info : desiredMounted) {
             auto it = root->m_tileMap.find(info.coord);
@@ -721,10 +725,10 @@ QSGNode* ScoreTileCache::sync(QSGNode* oldNode, QQuickWindow* window, const Sync
         }
 
         root->m_mountedTiles = std::move(desiredMounted);
-        root->m_mountedLinear = useLiveScaledTiles;
+        root->m_mountedLinear = wantTileLinear;
         m_hadVisualChange = true;
-    } else if (root->m_mountedLinear != useLiveScaledTiles) {
-        root->updateMountedFiltering(useLiveScaledTiles);
+    } else if (root->m_mountedLinear != wantTileLinear) {
+        root->updateMountedFiltering(wantTileLinear);
         m_hadVisualChange = true;
     }
 
@@ -829,7 +833,7 @@ QSGNode* ScoreTileCache::sync(QSGNode* oldNode, QQuickWindow* window, const Sync
                                                     static_cast<qreal>(physTop) / dpr,
                                                     static_cast<qreal>(physW) / dpr,
                                                     static_cast<qreal>(physH) / dpr));
-                root->m_overlayNode->setFiltering(QSGTexture::Nearest);
+                root->m_overlayNode->setFiltering(params.mipmapEnabled ? QSGTexture::Linear : QSGTexture::Nearest);
                 root->m_overlayNode->setMipmapFiltering(tex->hasMipmaps() ? QSGTexture::Linear : QSGTexture::None);
                 root->m_overlayTex = std::move(tex);
                 if (created) {
@@ -854,7 +858,7 @@ QSGNode* ScoreTileCache::sync(QSGNode* oldNode, QQuickWindow* window, const Sync
                                 || root->m_continuousPanelRevision != params.continuousPanel.imageRevision
                                 || root->m_continuousPanelMipmap != params.mipmapEnabled;
 
-        const bool wantPanelLinear = params.continuousPanel.interactiveScaled;
+        const bool wantPanelLinear = params.continuousPanel.interactiveScaled || params.mipmapEnabled;
         if (needUpload) {
             QQuickWindow::CreateTextureOptions opts = QQuickWindow::TextureHasAlphaChannel;
             if (params.mipmapEnabled) {
