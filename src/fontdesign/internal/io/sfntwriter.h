@@ -61,12 +61,19 @@ public:
         int lsb = 0;
     };
 
+    //! OpenType GSUB LookupType 4（Ligature）条目：components（>= 2 个 glyph ID）→ ligatureGlyph
+    struct Ligature {
+        std::vector<uint16_t> components;
+        uint16_t ligatureGlyph = 0;
+    };
+
     struct Input {
         Metrics metrics;
         NameStrings names;
         std::vector<GlyphMetrics> glyphMetrics; // 与 CFF 字形顺序一致
         std::map<char32_t, uint16_t> cmap;      // codepoint → glyph index
         std::vector<uint8_t> cffTable;
+        std::vector<Ligature> ligatures;        // 为空时不写出 GSUB 表
     };
 
     static muse::Ret write(const Input& input, std::vector<uint8_t>& out);

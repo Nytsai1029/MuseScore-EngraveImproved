@@ -113,6 +113,148 @@ Ret checkExportLimits(const CffWriter::Input& input)
 
     return make_ok();
 }
+
+bool isHexDigit(char c)
+{
+    return (c >= '0' && c <= '9') || (c >= 'A' && c <= 'F') || (c >= 'a' && c <= 'f');
+}
+
+bool isGenericUniName(const std::string& name)
+{
+    if (name.empty()) {
+        return true;
+    }
+    if (name.size() >= 7 && name.compare(0, 3, "uni") == 0) {
+        for (size_t i = 3; i < name.size(); ++i) {
+            if (!isHexDigit(name[i])) {
+                return false;
+            }
+        }
+        return true;
+    }
+    return false;
+}
+
+std::vector<SfntWriter::Ligature> collectLigatures(const FontDesignProject& project,
+                                                   const CffWriter::Input& cffIn)
+{
+    std::map<char32_t, uint16_t> nonEmptyByCode;
+    std::map<std::string, uint16_t> nonEmptyByName;
+
+    for (size_t i = 1; i < cffIn.glyphs.size(); ++i) {
+        const CffWriter::GlyphInput& g = cffIn.glyphs[i];
+        if (g.outline.isEmpty()) {
+            continue;
+        }
+        const uint16_t gid = static_cast<uint16_t>(i);
+        if (g.codepoint != 0) {
+            nonEmptyByCode[g.codepoint] = gid;
+        }
+        if (!g.name.empty()) {
+            nonEmptyByName.emplace(g.name, gid);
+        }
+    }
+
+    std::vector<SfntWriter::Ligature> out;
+
+    // 1. 23 组标准 SMuFL 组合力度（U+E527..U+E53D）
+    constexpr char32_t DYN_P = 0xE520;
+    constexpr char32_t DYN_M = 0xE521;
+    constexpr char32_t DYN_F = 0xE522;
+    constexpr char32_t DYN_R = 0xE523;
+    constexpr char32_t DYN_S = 0xE524;
+    constexpr char32_t DYN_Z = 0xE525;
+
+    struct StandardDynamicLigature {
+        char32_t components[6];
+        size_t count;
+        char32_t target;
+    };
+
+    static constexpr StandardDynamicLigature STANDARD_DYNAMIC_LIGATURES[] = {
+        { { DYN_P, DYN_P, DYN_P, DYN_P, DYN_P, DYN_P }, 6, 0xE527 }, // dynamicPPPPPP
+        { { DYN_P, DYN_P, DYN_P, DYN_P, DYN_P, 0 },     5, 0xE528 }, // dynamicPPPPP
+        { { DYN_P, DYN_P, DYN_P, DYN_P, 0, 0 },         4, 0xE529 }, // dynamicPPPP
+        { { DYN_P, DYN_P, DYN_P, 0, 0, 0 },             3, 0xE52A }, // dynamicPPP
+        { { DYN_P, DYN_P, 0, 0, 0, 0 },                 2, 0xE52B }, // dynamicPP
+        { { DYN_M, DYN_P, 0, 0, 0, 0 },                 2, 0xE52C }, // dynamicMP
+        { { DYN_M, DYN_F, 0, 0, 0, 0 },                 2, 0xE52D }, // dynamicMF
+        { { DYN_P, DYN_F, 0, 0, 0, 0 },                 2, 0xE52E }, // dynamicPF
+        { { DYN_F, DYN_F, 0, 0, 0, 0 },                 2, 0xE52F }, // dynamicFF
+        { { DYN_F, DYN_F, DYN_F, 0, 0, 0 },             3, 0xE530 }, // dynamicFFF
+        { { DYN_F, DYN_F, DYN_F, DYN_F, 0, 0 },         4, 0xE531 }, // dynamicFFFF
+        { { DYN_F, DYN_F, DYN_F, DYN_F, DYN_F, 0 },     5, 0xE532 }, // dynamicFFFFF
+        { { DYN_F, DYN_F, DYN_F, DYN_F, DYN_F, DYN_F }, 6, 0xE533 }, // dynamicFFFFFF
+        { { DYN_F, DYN_P, 0, 0, 0, 0 },                 2, 0xE534 }, // dynamicFortePiano
+        { { DYN_F, DYN_Z, 0, 0, 0, 0 },                 2, 0xE535 }, // dynamicForzando
+        { { DYN_S, DYN_F, 0, 0, 0, 0 },                 2, 0xE536 }, // dynamicSforzando1
+        { { DYN_S, DYN_F, DYN_P, 0, 0, 0 },             3, 0xE537 }, // dynamicSforzandoPiano
+        { { DYN_S, DYN_F, DYN_P, DYN_P, 0, 0 },         4, 0xE538 }, // dynamicSforzandoPianissimo
+        { { DYN_S, DYN_F, DYN_Z, 0, 0, 0 },             3, 0xE539 }, // dynamicSforzato
+        { { DYN_S, DYN_F, DYN_Z, DYN_P, 0, 0 },         4, 0xE53A }, // dynamicSforzatoPiano
+        { { DYN_S, DYN_F, DYN_F, DYN_Z, 0, 0 },         4, 0xE53B }, // dynamicSforzatoFF
+        { { DYN_R, DYN_F, 0, 0, 0, 0 },                 2, 0xE53C }, // dynamicRinforzando1
+        { { DYN_R, DYN_F, DYN_Z, 0, 0, 0 },             3, 0xE53D }, // dynamicRinforzando2
+    };
+
+    for (const StandardDynamicLigature& rule : STANDARD_DYNAMIC_LIGATURES) {
+        const auto targetIt = nonEmptyByCode.find(rule.target);
+        if (targetIt == nonEmptyByCode.end()) {
+            continue;
+        }
+        SfntWriter::Ligature lig;
+        lig.ligatureGlyph = targetIt->second;
+        lig.components.reserve(rule.count);
+        bool allFound = true;
+        for (size_t k = 0; k < rule.count; ++k) {
+            const auto compIt = nonEmptyByCode.find(rule.components[k]);
+            if (compIt == nonEmptyByCode.end()) {
+                allFound = false;
+                break;
+            }
+            lig.components.push_back(compIt->second);
+        }
+        if (allFound) {
+            out.push_back(std::move(lig));
+        }
+    }
+
+    // 2. metadata.ligatures 中的有效自定义连字
+    for (const auto& pair : project.metadata().ligatures) {
+        const std::string& ligName = pair.first;
+        const LigatureInfo& info = pair.second;
+        if (info.codepoint == 0 || info.componentGlyphs.size() < 2) {
+            continue;
+        }
+        const auto targetIt = nonEmptyByCode.find(info.codepoint);
+        if (targetIt == nonEmptyByCode.end()) {
+            continue;
+        }
+        const uint16_t targetGid = targetIt->second;
+        const std::string& targetName = cffIn.glyphs[targetGid].name;
+        if (targetName != ligName && !isGenericUniName(targetName)) {
+            continue;
+        }
+
+        SfntWriter::Ligature lig;
+        lig.ligatureGlyph = targetGid;
+        lig.components.reserve(info.componentGlyphs.size());
+        bool allFound = true;
+        for (const std::string& compName : info.componentGlyphs) {
+            const auto compIt = nonEmptyByName.find(compName);
+            if (compIt == nonEmptyByName.end()) {
+                allFound = false;
+                break;
+            }
+            lig.components.push_back(compIt->second);
+        }
+        if (allFound) {
+            out.push_back(std::move(lig));
+        }
+    }
+
+    return out;
+}
 }
 
 Ret FontExporter::buildFontBytes(const FontDesignProject& project, std::vector<uint8_t>& out, Report* report)
@@ -184,6 +326,7 @@ Ret FontExporter::buildFontBytes(const FontDesignProject& project, std::vector<u
     }
 
     sfntIn.cffTable = std::move(cff);
+    sfntIn.ligatures = collectLigatures(project, cffIn);
 
     Ret sfntRet = SfntWriter::write(sfntIn, out);
     if (!sfntRet) {

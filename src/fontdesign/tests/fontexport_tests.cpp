@@ -22,6 +22,9 @@
 #include <gtest/gtest.h>
 
 #include <clocale>
+#include <cstring>
+#include <map>
+#include <utility>
 
 #include <QTemporaryDir>
 
@@ -322,4 +325,341 @@ TEST_F(FontDesign_FontExportTests, ExportedFontCarriesVendorIdAndGlyphNames)
         }
     }
     EXPECT_TRUE(foundName);
+}
+
+namespace {
+uint16_t readU16BE(const std::vector<uint8_t>& buf, size_t at)
+{
+    return static_cast<uint16_t>((static_cast<uint16_t>(buf[at]) << 8) | buf[at + 1]);
+}
+
+uint32_t readU32BE(const std::vector<uint8_t>& buf, size_t at)
+{
+    return (uint32_t(buf[at]) << 24) | (uint32_t(buf[at + 1]) << 16)
+           | (uint32_t(buf[at + 2]) << 8) | uint32_t(buf[at + 3]);
+}
+
+uint32_t sfntChecksum(const uint8_t* data, size_t len)
+{
+    uint32_t sum = 0;
+    size_t i = 0;
+    for (; i + 3 < len; i += 4) {
+        sum += (uint32_t(data[i]) << 24) | (uint32_t(data[i + 1]) << 16)
+               | (uint32_t(data[i + 2]) << 8) | uint32_t(data[i + 3]);
+    }
+    if (i < len) {
+        uint32_t tail = 0;
+        for (int s = 24; i < len; ++i, s -= 8) {
+            tail |= uint32_t(data[i]) << s;
+        }
+        sum += tail;
+    }
+    return sum;
+}
+
+struct ParsedGsub {
+    bool present = false;
+    bool checksumOk = false;
+    bool wholeFontChecksumOk = false;
+    bool coverageSorted = false;
+    bool ligatureSetsDescending = false;
+    std::string scriptTag;
+    std::string featureTag;
+    // component glyph IDs -> target ligature glyph ID
+    std::vector<std::pair<std::vector<uint16_t>, uint16_t> > rules;
+};
+
+ParsedGsub parseGsubLiga(const std::vector<uint8_t>& font)
+{
+    ParsedGsub out;
+    if (font.size() < 12) {
+        return out;
+    }
+    out.wholeFontChecksumOk = (sfntChecksum(font.data(), font.size()) == 0xB1B0AFBAu);
+
+    const uint16_t numTables = readU16BE(font, 4);
+    uint32_t gsubOff = 0;
+    uint32_t gsubLen = 0;
+    uint32_t gsubSum = 0;
+    for (uint16_t i = 0; i < numTables; ++i) {
+        const size_t rec = 12 + size_t(i) * 16;
+        if (rec + 16 > font.size()) {
+            return out;
+        }
+        if (std::memcmp(font.data() + rec, "GSUB", 4) == 0) {
+            out.present = true;
+            gsubSum = readU32BE(font, rec + 4);
+            gsubOff = readU32BE(font, rec + 8);
+            gsubLen = readU32BE(font, rec + 12);
+            break;
+        }
+    }
+    if (!out.present || gsubOff + gsubLen > font.size() || gsubLen < 10) {
+        return out;
+    }
+    out.checksumOk = (sfntChecksum(font.data() + gsubOff, gsubLen) == gsubSum);
+
+    const uint16_t maj = readU16BE(font, gsubOff + 0);
+    const uint16_t minv = readU16BE(font, gsubOff + 2);
+    if (maj != 1 || minv != 0) {
+        return out;
+    }
+    const size_t scriptListPos = gsubOff + readU16BE(font, gsubOff + 4);
+    const size_t featureListPos = gsubOff + readU16BE(font, gsubOff + 6);
+    const size_t lookupListPos = gsubOff + readU16BE(font, gsubOff + 8);
+
+    if (readU16BE(font, scriptListPos) >= 1) {
+        out.scriptTag.assign(reinterpret_cast<const char*>(font.data() + scriptListPos + 2), 4);
+    }
+    if (readU16BE(font, featureListPos) >= 1) {
+        out.featureTag.assign(reinterpret_cast<const char*>(font.data() + featureListPos + 2), 4);
+    }
+
+    const uint16_t lookupCount = readU16BE(font, lookupListPos);
+    if (lookupCount < 1) {
+        return out;
+    }
+    const size_t lookupPos = lookupListPos + readU16BE(font, lookupListPos + 2);
+    const uint16_t lookupType = readU16BE(font, lookupPos);
+    const uint16_t subtableCount = readU16BE(font, lookupPos + 4);
+    if (lookupType != 4 || subtableCount < 1) {
+        return out;
+    }
+
+    const size_t subPos = lookupPos + readU16BE(font, lookupPos + 6);
+    const uint16_t substFormat = readU16BE(font, subPos);
+    const size_t covPos = subPos + readU16BE(font, subPos + 2);
+    const uint16_t ligSetCount = readU16BE(font, subPos + 4);
+    if (substFormat != 1 || readU16BE(font, covPos) != 1 || readU16BE(font, covPos + 2) != ligSetCount) {
+        return out;
+    }
+
+    out.coverageSorted = true;
+    out.ligatureSetsDescending = true;
+    uint16_t prevFirst = 0;
+    for (uint16_t i = 0; i < ligSetCount; ++i) {
+        const uint16_t firstGlyph = readU16BE(font, covPos + 4 + size_t(i) * 2);
+        if (i > 0 && firstGlyph <= prevFirst) {
+            out.coverageSorted = false;
+        }
+        prevFirst = firstGlyph;
+
+        const size_t setPos = subPos + readU16BE(font, subPos + 6 + size_t(i) * 2);
+        const uint16_t ligCount = readU16BE(font, setPos);
+        size_t prevCompCount = SIZE_MAX;
+        for (uint16_t j = 0; j < ligCount; ++j) {
+            const size_t ligPos = setPos + readU16BE(font, setPos + 2 + size_t(j) * 2);
+            const uint16_t targetGlyph = readU16BE(font, ligPos);
+            const uint16_t compCount = readU16BE(font, ligPos + 2);
+            if (compCount > prevCompCount) {
+                out.ligatureSetsDescending = false;
+            }
+            prevCompCount = compCount;
+
+            std::vector<uint16_t> comps;
+            comps.reserve(compCount);
+            comps.push_back(firstGlyph);
+            for (uint16_t k = 1; k < compCount; ++k) {
+                comps.push_back(readU16BE(font, ligPos + 4 + size_t(k - 1) * 2));
+            }
+            out.rules.emplace_back(std::move(comps), targetGlyph);
+        }
+    }
+
+    return out;
+}
+
+std::map<char32_t, uint16_t> readCmapFromSfnt(const std::vector<uint8_t>& font,
+                                              const std::vector<char32_t>& codepoints)
+{
+    std::map<char32_t, uint16_t> result;
+    if (font.size() < 12) {
+        return result;
+    }
+    const uint16_t numTables = readU16BE(font, 4);
+    uint32_t cmapOff = 0;
+    uint32_t cmapLen = 0;
+    for (uint16_t i = 0; i < numTables; ++i) {
+        const size_t rec = 12 + size_t(i) * 16;
+        if (rec + 16 > font.size()) {
+            return result;
+        }
+        if (std::memcmp(font.data() + rec, "cmap", 4) == 0) {
+            cmapOff = readU32BE(font, rec + 8);
+            cmapLen = readU32BE(font, rec + 12);
+            break;
+        }
+    }
+    if (cmapOff == 0 || cmapOff + cmapLen > font.size() || cmapLen < 4) {
+        return result;
+    }
+
+    const uint16_t numSubtables = readU16BE(font, cmapOff + 2);
+    for (uint16_t i = 0; i < numSubtables; ++i) {
+        const size_t subRec = cmapOff + 4 + size_t(i) * 8;
+        if (subRec + 8 > font.size()) {
+            break;
+        }
+        const size_t subOff = cmapOff + readU32BE(font, subRec + 4);
+        if (subOff + 2 > font.size()) {
+            continue;
+        }
+        const uint16_t fmt = readU16BE(font, subOff);
+        if (fmt == 12 && subOff + 16 <= font.size()) {
+            const uint32_t numGroups = readU32BE(font, subOff + 12);
+            for (char32_t cp : codepoints) {
+                for (uint32_t g = 0; g < numGroups; ++g) {
+                    const size_t gp = subOff + 16 + size_t(g) * 12;
+                    if (gp + 12 > font.size()) {
+                        break;
+                    }
+                    const uint32_t startCp = readU32BE(font, gp);
+                    const uint32_t endCp = readU32BE(font, gp + 4);
+                    const uint32_t startGid = readU32BE(font, gp + 8);
+                    if (cp >= startCp && cp <= endCp) {
+                        result[cp] = static_cast<uint16_t>(startGid + (cp - startCp));
+                        break;
+                    }
+                }
+            }
+            return result;
+        }
+    }
+    return result;
+}
+}
+
+TEST_F(FontDesign_FontExportTests, ExportsGsubLigaForStandardDynamics)
+{
+    FontDesignProject project;
+    ASSERT_TRUE(project.load(fontsRoot() + "/leland/Leland.otf",
+                             fontsRoot() + "/leland/leland_metadata.json", m_db));
+
+    std::vector<uint8_t> bytes;
+    ASSERT_TRUE(FontExporter::buildFontBytes(project, bytes));
+
+    const ParsedGsub gsub = parseGsubLiga(bytes);
+    ASSERT_TRUE(gsub.present);
+    EXPECT_TRUE(gsub.checksumOk);
+    EXPECT_TRUE(gsub.wholeFontChecksumOk);
+    EXPECT_EQ(gsub.scriptTag, "DFLT");
+    EXPECT_EQ(gsub.featureTag, "liga");
+    EXPECT_TRUE(gsub.coverageSorted);
+    EXPECT_TRUE(gsub.ligatureSetsDescending);
+
+    const std::vector<char32_t> cps = {
+        0xE520, 0xE521, 0xE522, 0xE523, 0xE524, 0xE525,
+        0xE527, 0xE528, 0xE529, 0xE52A, 0xE52B, 0xE52C, 0xE52D, 0xE52E,
+        0xE52F, 0xE530, 0xE534, 0xE536, 0xE537, 0xE538, 0xE539, 0xE53D
+    };
+    const auto gids = readCmapFromSfnt(bytes, cps);
+    ASSERT_TRUE(gids.count(0xE521) && gids.count(0xE520) && gids.count(0xE52C));
+
+    auto findTarget = [&](const std::vector<char32_t>& seq) -> uint16_t {
+        std::vector<uint16_t> compGids;
+        for (char32_t cp : seq) {
+            auto it = gids.find(cp);
+            if (it == gids.end()) {
+                return 0;
+            }
+            compGids.push_back(it->second);
+        }
+        for (const auto& rule : gsub.rules) {
+            if (rule.first == compGids) {
+                return rule.second;
+            }
+        }
+        return 0;
+    };
+
+    EXPECT_EQ(findTarget({ 0xE521, 0xE520 }), gids.at(0xE52C)); // m + p -> dynamicMP
+    EXPECT_EQ(findTarget({ 0xE521, 0xE522 }), gids.at(0xE52D)); // m + f -> dynamicMF
+    EXPECT_EQ(findTarget({ 0xE520, 0xE520 }), gids.at(0xE52B)); // p + p -> dynamicPP
+    EXPECT_EQ(findTarget({ 0xE520, 0xE520, 0xE520 }), gids.at(0xE52A)); // ppp -> dynamicPPP
+    EXPECT_EQ(findTarget({ 0xE522, 0xE522 }), gids.at(0xE52F)); // f + f -> dynamicFF
+    EXPECT_EQ(findTarget({ 0xE524, 0xE522, 0xE520, 0xE520 }), gids.at(0xE538)); // sfpp
+    EXPECT_EQ(findTarget({ 0xE523, 0xE522, 0xE525 }), gids.at(0xE53D)); // rfz
+}
+
+TEST_F(FontDesign_FontExportTests, GsubSkipsEmptyGlyphsAndValidatesMetadataLigatures)
+{
+    QTemporaryDir dir;
+    ASSERT_TRUE(dir.isValid());
+
+    NewFontParams params;
+    params.fontName = "GsubProbe";
+    params.fontVersion = 1.0;
+    params.upem = 1000.0;
+    params.folder = io::path_t(dir.path().toStdString());
+
+    FontDesignProject project;
+    ASSERT_TRUE(project.createNew(params, m_db));
+
+    auto makeBox = [](double w) {
+        GlyphOutline o;
+        o.contours().push_back(GlyphOutline::rectContour(RectF(0, 0, w, 200)));
+        return o;
+    };
+
+    // 仅有一个非连字符头时不应写出 GSUB 表
+    project.undoStack().push(std::make_unique<ReplaceOutlineCommand>(&project, 0xE0A4, makeBox(300)));
+    {
+        std::vector<uint8_t> minimalBytes;
+        ASSERT_TRUE(FontExporter::buildFontBytes(project, minimalBytes));
+        EXPECT_FALSE(parseGsubLiga(minimalBytes).present);
+    }
+
+    // 绘制 m, p, f, dynamicMF（非空），但 dynamicMP 留空槽位
+    project.undoStack().push(std::make_unique<ReplaceOutlineCommand>(&project, 0xE520, makeBox(250))); // dynamicPiano
+    project.undoStack().push(std::make_unique<ReplaceOutlineCommand>(&project, 0xE521, makeBox(350))); // dynamicMezzo
+    project.undoStack().push(std::make_unique<ReplaceOutlineCommand>(&project, 0xE522, makeBox(280))); // dynamicForte
+    project.undoStack().push(std::make_unique<ReplaceOutlineCommand>(&project, 0xE52D, makeBox(580))); // dynamicMF
+    project.ensureGlyph(0xE52C); // dynamicMP 存在但无轮廓
+
+    // 有效的自定义 metadata.ligatures 条目（PUA 0xF600，通用名 uniF600）
+    project.undoStack().push(std::make_unique<ReplaceOutlineCommand>(&project, 0xF600, makeBox(700)));
+    LigatureInfo customLig;
+    customLig.codepoint = 0xF600;
+    customLig.componentGlyphs = { "dynamicMezzo", "dynamicPiano", "dynamicForte" };
+    project.metadata().ligatures["customMpf"] = customLig;
+
+    // 指向已有名冲突字形（0xE0A4 = noteheadBlack）的脏 metadata.ligatures 条目必须被忽略
+    LigatureInfo bogusLig;
+    bogusLig.codepoint = 0xE0A4;
+    bogusLig.componentGlyphs = { "dynamicForte", "dynamicPiano" };
+    project.metadata().ligatures["bogusDynamicFp"] = bogusLig;
+
+    std::vector<uint8_t> bytes;
+    ASSERT_TRUE(FontExporter::buildFontBytes(project, bytes));
+
+    const ParsedGsub gsub = parseGsubLiga(bytes);
+    ASSERT_TRUE(gsub.present);
+    EXPECT_TRUE(gsub.checksumOk);
+    EXPECT_TRUE(gsub.wholeFontChecksumOk);
+    EXPECT_TRUE(gsub.coverageSorted);
+    EXPECT_TRUE(gsub.ligatureSetsDescending);
+
+    const auto gids = readCmapFromSfnt(bytes, { 0xE0A4, 0xE520, 0xE521, 0xE522, 0xE52C, 0xE52D, 0xF600 });
+    ASSERT_TRUE(gids.count(0xE520) && gids.count(0xE521) && gids.count(0xE522)
+                && gids.count(0xE52D) && gids.count(0xF600));
+
+    auto hasRule = [&](const std::vector<char32_t>& seq, char32_t targetCp) {
+        std::vector<uint16_t> compGids;
+        for (char32_t cp : seq) {
+            compGids.push_back(gids.at(cp));
+        }
+        const uint16_t targetGid = gids.at(targetCp);
+        for (const auto& rule : gsub.rules) {
+            if (rule.first == compGids && rule.second == targetGid) {
+                return true;
+            }
+        }
+        return false;
+    };
+
+    EXPECT_TRUE(hasRule({ 0xE521, 0xE522 }, 0xE52D));             // m+f -> dynamicMF
+    EXPECT_TRUE(hasRule({ 0xE521, 0xE520, 0xE522 }, 0xF600));     // customMpf
+    EXPECT_FALSE(hasRule({ 0xE521, 0xE520 }, 0xE52C));            // 空轮廓 dynamicMP 不生成连字
+    EXPECT_FALSE(hasRule({ 0xE522, 0xE520 }, 0xE0A4));            // 字形名冲突的脏条目被忽略
+    EXPECT_EQ(gsub.rules.size(), size_t(2));
 }
