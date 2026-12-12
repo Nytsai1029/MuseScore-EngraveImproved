@@ -196,6 +196,8 @@ MenuItem* AppMenuModel::makeFileMenu()
         recentScoresList = appendClearRecentSection(recentScoresList);
     }
 
+    const bool isAtelier = uiConfiguration() && uiConfiguration()->currentSkin() == "atelier";
+
     MenuItemList fileItems {
         makeMenuItem("file-new"),
         makeMenuItem("file-open"),
@@ -209,12 +211,16 @@ MenuItem* AppMenuModel::makeFileMenu()
         makeMenuItem("file-export"),
         makeSeparator(),
         makeMenuItem("project-properties"),
-        makeMenuItem("parts", TranslatableString("action", "Parts…")),
-        makeSeparator(),
-        makeMenuItem("print"),
-        makeSeparator(),
-        makeMenuItem("quit", MenuItemRole::QuitRole)
     };
+
+    if (!isAtelier) {
+        fileItems.push_back(makeMenuItem("parts", TranslatableString("action", "Parts…")));
+    }
+
+    fileItems.push_back(makeSeparator());
+    fileItems.push_back(makeMenuItem("print"));
+    fileItems.push_back(makeSeparator());
+    fileItems.push_back(makeMenuItem("quit", MenuItemRole::QuitRole));
 
     return makeMenu(TranslatableString("appshell/menu/file", "&File"), fileItems, "menu-file");
 }

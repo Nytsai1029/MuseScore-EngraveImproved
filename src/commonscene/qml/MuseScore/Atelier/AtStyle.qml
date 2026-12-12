@@ -344,11 +344,13 @@ QtObject {
     readonly property int motionPopover: reduceMotion ? 0 : 180
 
     // iOS 26 physics spring presets (SwiftUI-equivalent response in seconds & dampingFraction)
-    readonly property var springSnappy: ({ response: 0.30, damping: 0.74 })
-    readonly property var springPress:  ({ response: 0.20, damping: 0.70 })
-    readonly property var springBouncy: ({ response: 0.36, damping: 0.62 })
-    readonly property var springSmooth: ({ response: 0.40, damping: 0.86 })
-    readonly property var springMorph:  ({ response: 0.38, damping: 0.74 })
+    readonly property var springSnappy:  ({ response: 0.30, damping: 0.74 })
+    readonly property var springPress:   ({ response: 0.20, damping: 0.70 })
+    readonly property var springBouncy:  ({ response: 0.36, damping: 0.62 })
+    readonly property var springSmooth:  ({ response: 0.36, damping: 0.85 })
+    readonly property var springMorph:   ({ response: 0.32, damping: 0.80 })
+    readonly property var springPopover: ({ response: 0.27, damping: 0.75 })
+    readonly property var springRetract: ({ response: 0.16, damping: 1.00 })
 
     //! NOTE: Concentric inner corner radius rule (Apple HIG: inner = outer - inset, clamped >= 4)
     function concentric(outerRadius, inset) {

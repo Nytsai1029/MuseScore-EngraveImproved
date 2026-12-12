@@ -256,21 +256,101 @@ bool AbstractNotationPaintView::canReceiveAction(const ActionCode& actionCode) c
     return hasFocus();
 }
 
-void AbstractNotationPaintView::onCurrentNotationChanged()
+void AbstractNotationPaintView::applyNotation(INotationPtr newNotation)
 {
-    TRACEFUNC;
+    if (m_notation == newNotation) {
+        return;
+    }
 
     if (m_notation) {
         onUnloadNotation(m_notation);
     }
 
-    setNotation(globalContext()->currentNotation());
+    setNotation(newNotation);
 
     if (!m_notation) {
         return;
     }
 
     onLoadNotation(m_notation);
+    if (m_inputController) {
+        m_inputController->onNotationChanged();
+    }
+}
+
+void AbstractNotationPaintView::onCurrentNotationChanged()
+{
+    TRACEFUNC;
+
+    if (m_hasPinnedNotation) {
+        return;
+    }
+
+    applyNotation(globalContext()->currentNotation());
+}
+
+QVariant AbstractNotationPaintView::pinnedNotation() const
+{
+    return m_hasPinnedNotation ? QVariant::fromValue(m_pinnedNotation) : QVariant();
+}
+
+void AbstractNotationPaintView::setPinnedNotation(const QVariant& value)
+{
+    INotationWeakPtr weakPtr = value.value<INotationWeakPtr>();
+    const bool hasPinned = !weakPtr.expired();
+
+    m_pinnedNotation = weakPtr;
+    m_hasPinnedNotation = hasPinned;
+    emit pinnedNotationChanged();
+
+    if (!m_loadCalled) {
+        return;
+    }
+
+    watchPinnedNotationLifetime();
+    applyNotation(hasPinned ? weakPtr.lock() : globalContext()->currentNotation());
+}
+
+void AbstractNotationPaintView::watchPinnedNotationLifetime()
+{
+    m_pinnedMasterReceiver.disconnectAll();
+
+    if (!m_hasPinnedNotation) {
+        return;
+    }
+
+    IMasterNotationPtr masterNotation = globalContext()->currentMasterNotation();
+    if (!masterNotation) {
+        return;
+    }
+
+    masterNotation->excerptsChanged().onNotify(&m_pinnedMasterReceiver, [this]() {
+        if (m_hasPinnedNotation && !isPinnedNotationStillValid()) {
+            applyNotation(nullptr);
+            emit pinnedNotationInvalidated();
+        }
+    });
+}
+
+bool AbstractNotationPaintView::isPinnedNotationStillValid() const
+{
+    INotationPtr pinned = m_pinnedNotation.lock();
+    IMasterNotationPtr masterNotation = globalContext()->currentMasterNotation();
+    if (!pinned || !masterNotation) {
+        return false;
+    }
+
+    if (masterNotation->notation() == pinned) {
+        return true;
+    }
+
+    for (const IExcerptNotationPtr& excerpt : masterNotation->excerpts()) {
+        if (excerpt && excerpt->notation() == pinned) {
+            return true;
+        }
+    }
+
+    return false;
 }
 
 void AbstractNotationPaintView::onLoadNotation(INotationPtr)
@@ -1124,11 +1204,23 @@ QSGNode* AbstractNotationPaintView::updatePaintNode(QSGNode* oldNode, UpdatePain
 void AbstractNotationPaintView::onNotationSetup()
 {
     TRACEFUNC;
-    onCurrentNotationChanged();
+    if (m_hasPinnedNotation) {
+        watchPinnedNotationLifetime();
+        applyNotation(m_pinnedNotation.lock());
+    } else {
+        onCurrentNotationChanged();
+    }
     onPlayingChanged();
 
     globalContext()->currentNotationChanged().onNotify(this, [this]() {
         onCurrentNotationChanged();
+    });
+
+    globalContext()->currentMasterNotationChanged().onNotify(this, [this]() {
+        if (m_hasPinnedNotation && !isPinnedNotationStillValid()) {
+            applyNotation(nullptr);
+            emit pinnedNotationInvalidated();
+        }
     });
 
     playbackController()->isPlayingChanged().onNotify(this, [this]() {

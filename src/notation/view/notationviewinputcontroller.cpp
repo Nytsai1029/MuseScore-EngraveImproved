@@ -27,6 +27,7 @@
 #include <QApplication>
 #include <QMimeData>
 #include <QQuickItem>
+#include <QQuickWindow>
 #include <QTimer>
 #include <QtMath>
 
@@ -300,7 +301,36 @@ void NotationViewInputController::setReadonly(bool readonly)
 
 INotationPtr NotationViewInputController::currentNotation() const
 {
+    if (m_view) {
+        if (INotationPtr viewNotation = m_view->currentNotation()) {
+            return viewNotation;
+        }
+    }
+
     return globalContext()->currentNotation();
+}
+
+bool NotationViewInputController::canReceiveAction(const muse::actions::ActionCode&) const
+{
+    if (!m_view) {
+        return true;
+    }
+
+    QQuickItem* item = m_view->asItem();
+    QQuickWindow* win = item ? item->window() : nullptr;
+
+    if (m_view->isPinnedNotation()) {
+        return win && win->isActive();
+    }
+
+    if (win && !win->isActive() && qApp) {
+        const QWindow* focusWin = qApp->focusWindow();
+        if (focusWin && focusWin != win && (focusWin->type() == Qt::Window)) {
+            return false;
+        }
+    }
+
+    return true;
 }
 
 INotationStylePtr NotationViewInputController::notationStyle() const
@@ -505,7 +535,7 @@ int NotationViewInputController::zoomPercentageFromScaling(qreal scaling) const
 
 void NotationViewInputController::setViewMode(const ViewMode& viewMode)
 {
-    auto notation = globalContext()->currentNotation();
+    auto notation = currentNotation();
     if (notation) {
         notation->viewState()->setViewMode(viewMode);
         notation->painting()->setViewMode(viewMode);

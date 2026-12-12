@@ -120,6 +120,70 @@ AtelierShellView {
         scoresOpener.openScoreInPage(scorePath, displayName, pageUri)
     }
 
+    property var openPartWindows: ({})
+    property int partWindowCascade: 0
+
+    Component {
+        id: partWindowComponent
+        AtelierPartWindow {}
+    }
+
+    function openPartWindow(partData) {
+        if (!partData || !partData.valid || !partData.key) {
+            return
+        }
+
+        var existing = openPartWindows[partData.key]
+        if (existing) {
+            existing.show()
+            existing.raise()
+            existing.requestActivate()
+            return
+        }
+
+        var offset = (partWindowCascade % 6) * 28
+        partWindowCascade += 1
+
+        var props = {
+            partKey: partData.key,
+            partTitle: partData.title,
+            pinnedNotation: partData.notation
+        }
+
+        if (root.appWindow) {
+            props.x = root.appWindow.x + 60 + offset
+            props.y = root.appWindow.y + 60 + offset
+        }
+
+        var win = partWindowComponent.createObject(root, props)
+        if (!win) {
+            return
+        }
+
+        openPartWindows[partData.key] = win
+        win.closed.connect(function(key) {
+            if (openPartWindows[key] === win) {
+                delete openPartWindows[key]
+            }
+        })
+        win.show()
+        win.raise()
+        win.requestActivate()
+    }
+
+    function closeAllPartWindows() {
+        var keys = Object.keys(openPartWindows)
+        for (var i = 0; i < keys.length; ++i) {
+            var win = openPartWindows[keys[i]]
+            if (win) {
+                win.close()
+            }
+        }
+        openPartWindows = ({})
+    }
+
+    Component.onDestruction: closeAllPartWindows()
+
     ScoresPageModel {
         id: scoresOpener
     }

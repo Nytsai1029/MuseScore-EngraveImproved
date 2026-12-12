@@ -22,7 +22,9 @@
 
 #include "notationswitchlistmodel.h"
 
+#include "containers.h"
 #include "log.h"
+#include "translation.h"
 
 using namespace mu::notation;
 using namespace mu::project;
@@ -33,9 +35,30 @@ NotationSwitchListModel::NotationSwitchListModel(QObject* parent)
     m_notationChangedReceiver = std::make_unique<muse::async::Asyncable>();
 }
 
+bool NotationSwitchListModel::includeAllParts() const
+{
+    return m_includeAllParts;
+}
+
+void NotationSwitchListModel::setIncludeAllParts(bool include)
+{
+    if (m_includeAllParts == include) {
+        return;
+    }
+
+    m_includeAllParts = include;
+    emit includeAllPartsChanged();
+
+    if (m_loaded) {
+        onCurrentProjectChanged();
+    }
+}
+
 void NotationSwitchListModel::load()
 {
     TRACEFUNC;
+
+    m_loaded = true;
 
     onCurrentProjectChanged();
     context()->currentProjectChanged().onNotify(m_notationChangedReceiver.get(), [this]() {
@@ -63,6 +86,12 @@ void NotationSwitchListModel::onCurrentProjectChanged()
         loadNotations();
     });
 
+    if (m_includeAllParts && project->masterNotation()->parts()) {
+        project->masterNotation()->parts()->partsChanged().onNotify(this, [this]() {
+            loadNotations();
+        });
+    }
+
     listenProjectSavingStatusChanged();
 }
 
@@ -83,6 +112,7 @@ void NotationSwitchListModel::loadNotations()
 
     beginResetModel();
     m_notations.clear();
+    m_excerpts.clear();
 
     IMasterNotationPtr masterNotation = currentMasterNotation();
     if (!masterNotation) {
@@ -91,15 +121,34 @@ void NotationSwitchListModel::loadNotations()
     }
 
     m_notations << masterNotation->notation();
-    listenNotationOpeningStatus(masterNotation->notation());
+    m_excerpts << nullptr;
 
-    for (const IExcerptNotationPtr& excerpt: masterNotation->excerpts()) {
-        if (excerpt->notation()->isOpen()) {
+    if (m_includeAllParts) {
+        ExcerptNotationList excerpts = masterNotation->excerpts();
+        const ExcerptNotationList& potentialExcerpts = masterNotation->potentialExcerpts();
+        excerpts.insert(excerpts.end(), potentialExcerpts.begin(), potentialExcerpts.end());
+        masterNotation->sortExcerpts(excerpts);
+
+        for (const IExcerptNotationPtr& excerpt : excerpts) {
+            if (!excerpt || !excerpt->notation()) {
+                continue;
+            }
             m_notations << excerpt->notation();
+            m_excerpts << excerpt;
+            listenExcerptNotationTitleChanged(excerpt);
         }
+    } else {
+        listenNotationOpeningStatus(masterNotation->notation());
 
-        listenNotationOpeningStatus(excerpt->notation());
-        listenExcerptNotationTitleChanged(excerpt);
+        for (const IExcerptNotationPtr& excerpt: masterNotation->excerpts()) {
+            if (excerpt->notation()->isOpen()) {
+                m_notations << excerpt->notation();
+                m_excerpts << excerpt;
+            }
+
+            listenNotationOpeningStatus(excerpt->notation());
+            listenExcerptNotationTitleChanged(excerpt);
+        }
     }
 
     endResetModel();
@@ -107,6 +156,8 @@ void NotationSwitchListModel::loadNotations()
     if (!m_notations.contains(context()->currentNotation())) {
         constexpr int MASTER_NOTATION_INDEX = 0;
         setCurrentNotation(MASTER_NOTATION_INDEX);
+    } else {
+        onCurrentNotationChanged();
     }
 }
 
@@ -227,13 +278,69 @@ QHash<int, QByteArray> NotationSwitchListModel::roleNames() const
     return roles;
 }
 
-void NotationSwitchListModel::setCurrentNotation(int index)
+INotationPtr NotationSwitchListModel::ensureNotationOpen(int index)
 {
     if (!isIndexValid(index)) {
+        return nullptr;
+    }
+
+    INotationPtr targetNotation = m_notations[index];
+    if (!m_includeAllParts || index == 0) {
+        return targetNotation;
+    }
+
+    IMasterNotationPtr masterNotation = currentMasterNotation();
+    if (!masterNotation) {
+        return nullptr;
+    }
+
+    IExcerptNotationPtr excerpt = (index < m_excerpts.size()) ? m_excerpts[index] : nullptr;
+    if (!excerpt) {
+        return targetNotation;
+    }
+
+    ExcerptNotationList newExcerpts = masterNotation->excerpts();
+    if (!muse::contains(newExcerpts, excerpt)) {
+        newExcerpts.push_back(excerpt);
+        masterNotation->setExcerpts(newExcerpts);
+    }
+
+    if (!targetNotation->isOpen()) {
+        masterNotation->setExcerptIsOpen(targetNotation, true);
+    }
+
+    return targetNotation;
+}
+
+void NotationSwitchListModel::setCurrentNotation(int index)
+{
+    INotationPtr target = ensureNotationOpen(index);
+    if (!target) {
         return;
     }
 
-    context()->setCurrentNotation(m_notations[index]);
+    context()->setCurrentNotation(target);
+}
+
+QVariantMap NotationSwitchListModel::preparePartWindow(int index)
+{
+    QVariantMap result;
+    result.insert(QStringLiteral("valid"), false);
+
+    INotationPtr target = ensureNotationOpen(index);
+    if (!target) {
+        return result;
+    }
+
+    const QString title = isMasterNotation(target)
+                          ? muse::qtrc("engraving", "Full score")
+                          : target->name();
+
+    result.insert(QStringLiteral("valid"), true);
+    result.insert(QStringLiteral("key"), QString::number(reinterpret_cast<quintptr>(target.get()), 16));
+    result.insert(QStringLiteral("title"), title);
+    result.insert(QStringLiteral("notation"), QVariant::fromValue(INotationWeakPtr(target)));
+    return result;
 }
 
 void NotationSwitchListModel::closeNotation(int index)

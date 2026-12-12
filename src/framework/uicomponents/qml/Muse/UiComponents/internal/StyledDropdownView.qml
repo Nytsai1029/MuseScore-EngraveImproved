@@ -134,6 +134,7 @@ DropdownView {
         popupPosition: root.popupPosition
         isOpened: root.isOpened
         nativeGlassActive: root.nativeGlassActive
+        animationEnabled: ui.theme.skin === "atelier"
 
         onCloseRequested: {
             root.close()

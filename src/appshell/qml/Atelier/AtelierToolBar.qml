@@ -152,12 +152,14 @@ Item {
 
     AtelierActionsModel {
         id: paneActions
-        actionCodes: ["toggle-mixer", "file-new", "file-open", "parts"]
+        actionCodes: ["toggle-mixer", "file-new", "file-open"]
         Component.onCompleted: load()
     }
 
     NotationSwitchListModel {
         id: notationsModel
+
+        includeAllParts: true
 
         property int currentIndex: 0
 
@@ -490,22 +492,39 @@ Item {
 
                         onClicked: {
                             var items = []
+                            var openNewWindowTitle = qsTrc("appshell", "Open in new window")
                             for (var i = 0; i < notations.count; ++i) {
-                                items.push({ id: "notation_" + i, title: notations.objectAt(i).title,
-                                             checkable: true, checked: i === notationsModel.currentIndex })
+                                var partLabel = (i === 0) ? qsTrc("engraving", "Full score") : notations.objectAt(i).title
+                                items.push({
+                                    id: "notation_" + i,
+                                    title: partLabel,
+                                    checkable: true,
+                                    checked: i === notationsModel.currentIndex,
+                                    contextItems: [
+                                        { id: "open-new-window", title: openNewWindowTitle, iconName: "popout" }
+                                    ]
+                                })
                             }
-
-                            items.push({ id: "", title: "" })
-                            items.push({ id: "parts", title: qsTrc("appshell", "Manage parts…") })
 
                             if (root.shell && root.shell.glassPopover) {
                                 root.shell.glassPopover.toggleMenu(partsButton, items, function(itemId) {
-                                    if (itemId === "parts") {
-                                        paneActions.trigger("parts")
-                                    } else if (itemId.indexOf("notation_") === 0) {
+                                    if (itemId.indexOf("notation_") === 0) {
                                         notationsModel.setCurrentNotation(parseInt(itemId.substring(9)))
                                     }
-                                }, { placement: "below", align: "right", minWidth: 168 })
+                                }, {
+                                    placement: "below",
+                                    align: "right",
+                                    minWidth: 168,
+                                    onContextAction: function(parentItemId, actionId) {
+                                        if (actionId === "open-new-window" && parentItemId.indexOf("notation_") === 0) {
+                                            var idx = parseInt(parentItemId.substring(9))
+                                            var partData = notationsModel.preparePartWindow(idx)
+                                            if (partData && partData.valid) {
+                                                root.shell.openPartWindow(partData)
+                                            }
+                                        }
+                                    }
+                                })
                             } else {
                                 partsMenu.toggleOpened(items)
                             }
@@ -515,9 +534,7 @@ Item {
                             id: partsMenu
 
                             onHandleMenuItem: function(itemId) {
-                                if (itemId === "parts") {
-                                    paneActions.trigger("parts")
-                                } else if (itemId.indexOf("notation_") === 0) {
+                                if (itemId.indexOf("notation_") === 0) {
                                     notationsModel.setCurrentNotation(parseInt(itemId.substring(9)))
                                 }
                             }
@@ -866,7 +883,7 @@ Item {
         AtSpring {
             id: playbackBudSpring
             target: scoreZone.playbackOpen ? 1.0 : 0.0
-            preset: AtStyle.springMorph
+            preset: scoreZone.playbackOpen ? AtStyle.springMorph : AtStyle.springRetract
         }
 
         readonly property real playbackBud: Math.max(0.0, Math.min(1.0, playbackBudSpring.value))
@@ -918,6 +935,7 @@ Item {
                 anchors.centerIn: parent
                 opacity: Math.max(0.0, Math.min(1.0, (scoreZone.playbackBud - 0.32) / 0.58))
 
+                glassPopover: root.shell ? root.shell.glassPopover : null
                 navigationPanel: navPanel
                 navigationOrderStart: 30
             }

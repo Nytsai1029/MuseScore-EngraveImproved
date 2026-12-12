@@ -189,7 +189,7 @@ MenuView {
         isOpened: root.isOpened
         nativeGlassActive: root.nativeGlassActive
 
-        animationEnabled: false //! NOTE disabled - because trouble with simultaneous opening of submenu
+        animationEnabled: ui.theme.skin === "atelier" //! NOTE Atelier uses non-blocking 120Hz spring open animation
         closeOnEscape: false
 
         navigationSection.onNavigationEvent: function(event) {

@@ -10994,6 +10994,11 @@ This action cannot be undone.</source>
         <translation>显示%1</translation>
     </message>
     <message>
+        <location filename="../../src/appshell/qml/Atelier/AtelierToolBar.qml" line="495"/>
+        <source>Open in new window</source>
+        <translation>在新窗口中打开</translation>
+    </message>
+    <message>
         <location filename="../../src/appshell/qml/Atelier/AtelierToolBar.qml" line="208"/>
         <source>Manage parts…</source>
         <translation>管理分谱…</translation>

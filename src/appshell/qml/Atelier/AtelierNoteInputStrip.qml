@@ -619,7 +619,10 @@ Item {
                             icon: btn.hasMusicGlyph ? IconCode.NONE : (Boolean(cell.item) ? cell.item.icon : IconCode.NONE)
                             hasMenuArrow: btn.hasMenu && Boolean(cell.item) && cell.item.code === "add"
 
-                            checked: (Boolean(cell.item) && cell.item.checked) || menuLoader.isMenuOpened
+                            checked: (Boolean(cell.item) && cell.item.checked)
+                                     || (root.glassPopover
+                                         ? (root.glassPopover.isOpened && root.glassPopover.anchorItem === btn.button)
+                                         : menuLoader.isMenuOpened)
 
                             toolTipTitle: Boolean(cell.item) ? cell.item.title : ""
                             toolTipDescription: Boolean(cell.item) ? cell.item.description : ""
@@ -631,7 +634,13 @@ Item {
 
                             onClicked: {
                                 if (btn.hasMenu) {
-                                    menuLoader.toggleOpened(cell.item.subitems)
+                                    if (root.glassPopover) {
+                                        root.glassPopover.toggleMenu(btn.button, cell.item.subitems, function(itemId) {
+                                            noteInputModel.handleMenuItem(itemId)
+                                        }, { placement: "below", align: "left", anchorRadius: btn.radius, minWidth: 176 })
+                                    } else {
+                                        menuLoader.toggleOpened(cell.item.subitems)
+                                    }
                                 } else {
                                     Qt.callLater(noteInputModel.handleMenuItem, cell.item.id)
                                 }
@@ -645,15 +654,13 @@ Item {
                                 visible: btn.hasMusicGlyph
                                 z: 1
 
-                                scale: btn.button.mouseArea.pressed && btn.enabled && !AtStyle.reduceMotion ? 0.965 : 1.0
-
-                                Behavior on scale {
-                                    enabled: !AtStyle.reduceMotion
-                                    NumberAnimation {
-                                        duration: AtStyle.motionFast
-                                        easing.type: Easing.OutCubic
-                                    }
+                                AtSpring {
+                                    id: glyphPressSpring
+                                    target: (btn.button.mouseArea.pressed && btn.enabled && !AtStyle.reduceMotion) ? 1.045 : 1.0
+                                    preset: btn.button.mouseArea.pressed ? AtStyle.springPress : AtStyle.springBouncy
                                 }
+
+                                scale: glyphPressSpring.value
 
                                 Text {
                                     text: btn.hasMusicGlyph ? btn.glyphMetrics.glyph : ""

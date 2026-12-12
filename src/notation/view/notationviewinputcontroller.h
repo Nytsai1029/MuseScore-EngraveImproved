@@ -91,6 +91,8 @@ public:
 
     virtual INotationInteractionPtr notationInteraction() const = 0;
     virtual INotationPlaybackPtr notationPlayback() const = 0;
+    virtual INotationPtr currentNotation() const { return nullptr; }
+    virtual bool isPinnedNotation() const { return false; }
 
     virtual QQuickItem* asItem() = 0;
 };
@@ -110,6 +112,8 @@ public:
     NotationViewInputController(IControlledView* view, const muse::modularity::ContextPtr& iocCtx);
 
     void init();
+    void onNotationChanged();
+    bool canReceiveAction(const muse::actions::ActionCode& code) const override;
 
     //! NOTE Without a given type, the view starts with the zoom from the preferences
     void initZoom(std::optional<ZoomType> zoomType = std::nullopt);
@@ -161,8 +165,6 @@ private:
     INotationStylePtr notationStyle() const;
     INotationInteractionPtr viewInteraction() const;
     const INotationInteraction::HitElementContext& hitElementContext() const;
-
-    void onNotationChanged();
 
     void doZoomToPageWidth();
     void doZoomToWholePage();

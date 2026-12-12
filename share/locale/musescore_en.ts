@@ -6933,18 +6933,18 @@ followed by dashes</translation>
         <translation type="unfinished">&amp;Preferences</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierHomePage.qml" line="464"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierHomePage.qml" line="463"/>
         <location filename="../../src/appshell/internal/applicationuiactions.cpp" line="236"/>
         <source>Preferences…</source>
         <translation type="unfinished">Preferences…</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/view/appmenumodel.cpp" line="212"/>
+        <location filename="../../src/appshell/view/appmenumodel.cpp" line="217"/>
         <source>Parts…</source>
         <translation type="unfinished">Parts…</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/view/appmenumodel.cpp" line="269"/>
+        <location filename="../../src/appshell/view/appmenumodel.cpp" line="275"/>
         <location filename="../../src/appshell_web/view/appmenumodel.cpp" line="159"/>
         <location filename="../../src/fontdesign/internal/fontdesignuiactions.cpp" line="39"/>
         <location filename="../../src/notation/internal/notationuiactions.cpp" line="637"/>
@@ -6954,14 +6954,14 @@ followed by dashes</translation>
         <translation type="unfinished">Undo</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/view/appmenumodel.cpp" line="270"/>
+        <location filename="../../src/appshell/view/appmenumodel.cpp" line="276"/>
         <location filename="../../src/appshell_web/view/appmenumodel.cpp" line="160"/>
         <location filename="../../src/notation/view/internal/undoredotoolbarmodel.cpp" line="77"/>
         <source>Undo ‘%1’</source>
         <translation type="unfinished">Undo ‘%1’</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/view/appmenumodel.cpp" line="275"/>
+        <location filename="../../src/appshell/view/appmenumodel.cpp" line="281"/>
         <location filename="../../src/appshell_web/view/appmenumodel.cpp" line="165"/>
         <location filename="../../src/fontdesign/internal/fontdesignuiactions.cpp" line="45"/>
         <location filename="../../src/notation/internal/notationuiactions.cpp" line="644"/>
@@ -6971,7 +6971,7 @@ followed by dashes</translation>
         <translation type="unfinished">Redo</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/view/appmenumodel.cpp" line="276"/>
+        <location filename="../../src/appshell/view/appmenumodel.cpp" line="282"/>
         <location filename="../../src/appshell_web/view/appmenumodel.cpp" line="166"/>
         <location filename="../../src/notation/view/internal/undoredotoolbarmodel.cpp" line="85"/>
         <source>Redo ‘%1’</source>
@@ -11001,13 +11001,13 @@ followed by dashes</translation>
         <translation type="unfinished">Home menu</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierHomePage.qml" line="411"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierHomePage.qml" line="410"/>
         <location filename="../../src/appshell/qml/HomePage/HomeMenu.qml" line="71"/>
         <source>Scores</source>
         <translation type="unfinished">Scores</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierHomePage.qml" line="427"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierHomePage.qml" line="426"/>
         <location filename="../../src/appshell/qml/HomePage/HomeMenu.qml" line="72"/>
         <location filename="../../src/appshell/qml/HomePage/PluginsPage.qml" line="76"/>
         <location filename="../../src/appshell/qml/HomePage/PluginsPage.qml" line="100"/>
@@ -11030,8 +11030,8 @@ followed by dashes</translation>
     <message>
         <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="63"/>
         <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="65"/>
-        <location filename="../../src/appshell/qml/Atelier/AtelierHomePage.qml" line="419"/>
-        <location filename="../../src/appshell/qml/Atelier/AtelierToolBar.qml" line="112"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierHomePage.qml" line="418"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierToolBar.qml" line="117"/>
         <location filename="../../src/appshell/qml/HomePage/HomeMenu.qml" line="73"/>
         <location filename="../../src/appshell/view/internal/maintoolbarmodel.cpp" line="94"/>
         <source>Font design</source>
@@ -11054,36 +11054,40 @@ followed by dashes</translation>
         <translation type="unfinished">All</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierToolBar.qml" line="136"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierToolBar.qml" line="141"/>
         <source>Hide %1</source>
         <translation type="unfinished">Hide %1</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierToolBar.qml" line="136"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierToolBar.qml" line="141"/>
         <source>Show %1</source>
         <translation type="unfinished">Show %1</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierToolBar.qml" line="145"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierToolBar.qml" line="150"/>
         <location filename="../../src/appshell/qml/MainToolBar.qml" line="92"/>
         <location filename="../../src/appshell/qml/WindowContent.qml" line="66"/>
         <source>Main toolbar</source>
         <translation type="unfinished">Main toolbar</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierToolBar.qml" line="465"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierToolBar.qml" line="495"/>
+        <source>Open in new window</source>
+        <translation type="unfinished">Open in new window</translation>
+    </message>
+    <message>
         <source>Manage parts…</source>
         <translation type="unfinished">Manage parts…</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="676"/>
-        <location filename="../../src/appshell/qml/Atelier/AtelierToolBar.qml" line="525"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="684"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierToolBar.qml" line="590"/>
         <location filename="../../src/project/qml/MuseScore/Project/AtelierScoresPage.qml" line="468"/>
         <source>Input</source>
         <translation type="unfinished">Input</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierToolBar.qml" line="527"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierToolBar.qml" line="592"/>
         <location filename="../../src/project/qml/MuseScore/Project/AtelierScoresPage.qml" line="499"/>
         <source>Preview</source>
         <translation type="unfinished">Preview</translation>
@@ -11174,17 +11178,17 @@ followed by dashes</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="43"/>
-        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="600"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="599"/>
         <location filename="../../src/appshell/qml/FontDesignPage/FontDesignPage.qml" line="40"/>
         <source>Glyphs</source>
         <translation type="unfinished">Glyphs</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="45"/>
-        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="659"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="657"/>
         <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="106"/>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="423"/>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="592"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="424"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="600"/>
         <location filename="../../src/appshell/qml/FontDesignPage/FontDesignPage.qml" line="56"/>
         <location filename="../../src/appshell/qml/NotationPage/NotationPage.qml" line="365"/>
         <location filename="../../src/appshell_web/qml/NotationFrame.qml" line="68"/>
@@ -11197,7 +11201,7 @@ followed by dashes</translation>
         <translation type="unfinished">Font design tools</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="721"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="719"/>
         <source>Fit</source>
         <extracomment>A button which fits the glyph to the view</extracomment>
         <translation type="unfinished">Fit</translation>
@@ -11208,19 +11212,19 @@ followed by dashes</translation>
         <translation type="unfinished">Library</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="425"/>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="752"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="426"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="760"/>
         <location filename="../../src/appshell/qml/NotationPage/NotationPage.qml" line="396"/>
         <source>Selection filter</source>
         <translation type="unfinished">Selection filter</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="641"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="649"/>
         <source>Notes, dynamics and text are entered in Input.</source>
         <translation type="unfinished">Notes, dynamics and text are entered in Input.</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="642"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="650"/>
         <source>Offsets and ledger lines are in Engrave.</source>
         <translation type="unfinished">Offsets and ledger lines are in Engrave.</translation>
     </message>
@@ -11229,40 +11233,40 @@ followed by dashes</translation>
         <translation type="unfinished">Stem, beam, ledger lines and offsets are in Engrave.</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="676"/>
-        <location filename="../../src/appshell/qml/Atelier/AtelierToolBar.qml" line="526"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="684"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierToolBar.qml" line="591"/>
         <location filename="../../src/project/qml/MuseScore/Project/AtelierScoresPage.qml" line="484"/>
         <source>Engrave</source>
         <translation type="unfinished">Engrave</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierPreviewPage.qml" line="425"/>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="511"/>
-        <location filename="../../src/appshell/qml/Atelier/AtelierToolBar.qml" line="848"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierPreviewPage.qml" line="448"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="518"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierToolBar.qml" line="991"/>
         <location filename="../../src/appshell/qml/NotationPage/NotationPage.qml" line="457"/>
         <source>Mixer</source>
         <translation type="unfinished">Mixer</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="512"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="519"/>
         <location filename="../../src/appshell/qml/NotationPage/NotationPage.qml" line="510"/>
         <source>Piano keyboard</source>
         <translation type="unfinished">Piano keyboard</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="513"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="520"/>
         <location filename="../../src/appshell/qml/NotationPage/NotationPage.qml" line="544"/>
         <source>Timeline</source>
         <translation type="unfinished">Timeline</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="515"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="522"/>
         <location filename="../../src/appshell/qml/NotationPage/NotationPage.qml" line="574"/>
         <source>Drumset tools</source>
         <translation type="unfinished">Drumset tools</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="514"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="521"/>
         <location filename="../../src/appshell/qml/NotationPage/NotationPage.qml" line="600"/>
         <source>Percussion</source>
         <translation type="unfinished">Percussion</translation>
@@ -11358,8 +11362,8 @@ This action will not delete any of your scores.</translation>
         <translation type="unfinished">Do you want to restore the session?</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierToolBar.qml" line="104"/>
-        <location filename="../../src/appshell/qml/Atelier/AtelierToolBar.qml" line="294"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierToolBar.qml" line="109"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierToolBar.qml" line="325"/>
         <location filename="../../src/appshell/view/internal/maintoolbarmodel.cpp" line="91"/>
         <source>Home</source>
         <translation type="unfinished">Home</translation>
@@ -11435,69 +11439,69 @@ This action cannot be undone.</translation>
         <translation type="unfinished">Engrave tools</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="200"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="201"/>
         <source>Nudge left</source>
         <translation type="unfinished">Nudge left</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="219"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="220"/>
         <source>Nudge up</source>
         <translation type="unfinished">Nudge up</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="238"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="239"/>
         <source>Nudge down</source>
         <translation type="unfinished">Nudge down</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="257"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="258"/>
         <source>Nudge right</source>
         <translation type="unfinished">Nudge right</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="281"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="282"/>
         <source>Space before note −</source>
         <translation type="unfinished">Space before note −</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="300"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="301"/>
         <source>Space before note +</source>
         <translation type="unfinished">Space before note +</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="383"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="384"/>
         <source>Step %1 sp</source>
         <translation type="unfinished">Step %1 sp</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="384"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="385"/>
         <source>Press [ or ] to switch step</source>
         <translation type="unfinished">Press [ or ] to switch step</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="485"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="486"/>
         <source>Snap dragged elements to the canvas grid</source>
         <translation type="unfinished">Snap dragged elements to the canvas grid</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="506"/>
         <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="507"/>
-        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="514"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="508"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="515"/>
         <source>Overlays</source>
         <translation type="unfinished">Overlays</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="581"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="582"/>
         <source>Margins</source>
         <translation type="unfinished">Margins</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="601"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="602"/>
         <source>Ledger guides</source>
         <translation type="unfinished">Ledger guides</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="607"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="608"/>
         <source>Show guide lines at the ledger line positions above and below each staff</source>
         <translation type="unfinished">Show guide lines at the ledger line positions above and below each staff</translation>
     </message>
@@ -11510,7 +11514,7 @@ This action cannot be undone.</translation>
     </message>
     <message numerus="yes">
         <location filename="../../src/appshell/qml/Atelier/AtelierPagesPane.qml" line="94"/>
-        <location filename="../../src/appshell/qml/Atelier/AtelierPreviewPage.qml" line="360"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierPreviewPage.qml" line="358"/>
         <source>%n page(s)</source>
         <extracomment>The number of pages of the score
 ----------
@@ -11547,18 +11551,18 @@ The name of the score and the number of its pages, e.g. &quot;Träumerei · 2 pa
         <translation type="unfinished">Staff space</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierPreviewStatusBar.qml" line="73"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierPreviewStatusBar.qml" line="74"/>
         <source>Page %1 of %2</source>
         <extracomment>The page which is shown, and the number of pages; e.g. &quot;Page 2 of 5&quot;</extracomment>
         <translation type="unfinished">Page %1 of %2</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierPreviewStrip.qml" line="167"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierPreviewStrip.qml" line="168"/>
         <source>Separate window</source>
         <translation type="unfinished">Separate window</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierPreviewStrip.qml" line="171"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierPreviewStrip.qml" line="172"/>
         <source>Show the preview as a separate window</source>
         <translation type="unfinished">Show the preview as a separate window</translation>
     </message>
@@ -11568,13 +11572,13 @@ The name of the score and the number of its pages, e.g. &quot;Träumerei · 2 pa
         <translation type="unfinished">Show as separate window</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierStatusBar.qml" line="451"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierStatusBar.qml" line="484"/>
         <source>Nudge %1 sp · ⌘ 1 sp · ⇧ 0.25 sp</source>
         <extracomment>%1 is the current Engrave nudge step in staff spaces (e.g. 0.1)</extracomment>
         <translation type="unfinished">Nudge %1 sp · ⌘ 1 sp · ⇧ 0.25 sp</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierStatusBar.qml" line="452"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierStatusBar.qml" line="485"/>
         <source>Nudge %1 sp · Ctrl 1 sp · Shift 0.25 sp</source>
         <translation type="unfinished">Nudge %1 sp · Ctrl 1 sp · Shift 0.25 sp</translation>
     </message>
@@ -11746,54 +11750,54 @@ Published under the &lt;a href=&quot;%1&quot;&gt;GNU General Public License vers
 <context>
     <name>appshell/menu/add</name>
     <message>
-        <location filename="../../src/appshell/view/appmenumodel.cpp" line="321"/>
+        <location filename="../../src/appshell/view/appmenumodel.cpp" line="327"/>
         <location filename="../../src/appshell_web/view/appmenumodel.cpp" line="205"/>
         <source>&amp;Notes</source>
         <translation type="unfinished">&amp;Notes</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/view/appmenumodel.cpp" line="322"/>
+        <location filename="../../src/appshell/view/appmenumodel.cpp" line="328"/>
         <location filename="../../src/appshell_web/view/appmenumodel.cpp" line="206"/>
         <source>&amp;Intervals</source>
         <translation type="unfinished">&amp;Intervals</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/view/appmenumodel.cpp" line="323"/>
+        <location filename="../../src/appshell/view/appmenumodel.cpp" line="329"/>
         <location filename="../../src/appshell_web/view/appmenumodel.cpp" line="207"/>
         <source>T&amp;uplets</source>
         <translation type="unfinished">T&amp;uplets</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/view/appmenumodel.cpp" line="325"/>
+        <location filename="../../src/appshell/view/appmenumodel.cpp" line="331"/>
         <location filename="../../src/appshell_web/view/appmenumodel.cpp" line="209"/>
         <source>&amp;Measures</source>
         <translation type="unfinished">&amp;Measures</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/view/appmenumodel.cpp" line="326"/>
+        <location filename="../../src/appshell/view/appmenumodel.cpp" line="332"/>
         <location filename="../../src/appshell_web/view/appmenumodel.cpp" line="210"/>
         <source>&amp;Frames</source>
         <translation type="unfinished">&amp;Frames</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/view/appmenumodel.cpp" line="327"/>
+        <location filename="../../src/appshell/view/appmenumodel.cpp" line="333"/>
         <location filename="../../src/appshell_web/view/appmenumodel.cpp" line="211"/>
         <source>&amp;Text</source>
         <translation type="unfinished">&amp;Text</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/view/appmenumodel.cpp" line="328"/>
+        <location filename="../../src/appshell/view/appmenumodel.cpp" line="334"/>
         <location filename="../../src/appshell_web/view/appmenumodel.cpp" line="212"/>
         <source>&amp;Lines</source>
         <translation type="unfinished">&amp;Lines</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/view/appmenumodel.cpp" line="329"/>
+        <location filename="../../src/appshell/view/appmenumodel.cpp" line="335"/>
         <source>&amp;Chords and fretboard diagrams</source>
         <translation type="unfinished">&amp;Chords and fretboard diagrams</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/view/appmenumodel.cpp" line="333"/>
+        <location filename="../../src/appshell/view/appmenumodel.cpp" line="339"/>
         <location filename="../../src/appshell_web/view/appmenumodel.cpp" line="215"/>
         <source>&amp;Add</source>
         <translation type="unfinished">&amp;Add</translation>
@@ -11810,47 +11814,47 @@ Published under the &lt;a href=&quot;%1&quot;&gt;GNU General Public License vers
 <context>
     <name>appshell/menu/diagnostics</name>
     <message>
-        <location filename="../../src/appshell/view/appmenumodel.cpp" line="479"/>
+        <location filename="../../src/appshell/view/appmenumodel.cpp" line="485"/>
         <source>&amp;System</source>
         <translation type="unfinished">&amp;System</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/view/appmenumodel.cpp" line="491"/>
+        <location filename="../../src/appshell/view/appmenumodel.cpp" line="497"/>
         <source>&amp;MuseSampler</source>
         <translation type="unfinished">&amp;MuseSampler</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/view/appmenumodel.cpp" line="537"/>
+        <location filename="../../src/appshell/view/appmenumodel.cpp" line="543"/>
         <source>A&amp;ctions</source>
         <translation type="unfinished">A&amp;ctions</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/view/appmenumodel.cpp" line="538"/>
+        <location filename="../../src/appshell/view/appmenumodel.cpp" line="544"/>
         <source>&amp;Accessibility</source>
         <translation type="unfinished">&amp;Accessibility</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/view/appmenumodel.cpp" line="539"/>
+        <location filename="../../src/appshell/view/appmenumodel.cpp" line="545"/>
         <source>&amp;Engraving</source>
         <translation type="unfinished">&amp;Engraving</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/view/appmenumodel.cpp" line="540"/>
+        <location filename="../../src/appshell/view/appmenumodel.cpp" line="546"/>
         <source>E&amp;xtensions</source>
         <translation type="unfinished">E&amp;xtensions</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/view/appmenumodel.cpp" line="541"/>
+        <location filename="../../src/appshell/view/appmenumodel.cpp" line="547"/>
         <source>Auto&amp;bot</source>
         <translation type="unfinished">Auto&amp;bot</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/view/appmenumodel.cpp" line="542"/>
+        <location filename="../../src/appshell/view/appmenumodel.cpp" line="548"/>
         <source>&amp;VST</source>
         <translation type="unfinished">&amp;VST</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/view/appmenumodel.cpp" line="546"/>
+        <location filename="../../src/appshell/view/appmenumodel.cpp" line="552"/>
         <location filename="../../src/appshell_web/view/appmenumodel.cpp" line="291"/>
         <source>&amp;Diagnostics</source>
         <translation type="unfinished">&amp;Diagnostics</translation>
@@ -11859,7 +11863,7 @@ Published under the &lt;a href=&quot;%1&quot;&gt;GNU General Public License vers
 <context>
     <name>appshell/menu/edit</name>
     <message>
-        <location filename="../../src/appshell/view/appmenumodel.cpp" line="253"/>
+        <location filename="../../src/appshell/view/appmenumodel.cpp" line="259"/>
         <location filename="../../src/appshell_web/view/appmenumodel.cpp" line="143"/>
         <source>&amp;Edit</source>
         <translation type="unfinished">&amp;Edit</translation>
@@ -11868,12 +11872,12 @@ Published under the &lt;a href=&quot;%1&quot;&gt;GNU General Public License vers
 <context>
     <name>appshell/menu/file</name>
     <message>
-        <location filename="../../src/appshell/view/appmenumodel.cpp" line="202"/>
+        <location filename="../../src/appshell/view/appmenumodel.cpp" line="204"/>
         <source>Open &amp;recent</source>
         <translation type="unfinished">Open &amp;recent</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/view/appmenumodel.cpp" line="207"/>
+        <location filename="../../src/appshell/view/appmenumodel.cpp" line="209"/>
         <source>Save o&amp;ther</source>
         <translation type="unfinished">Save o&amp;ther</translation>
     </message>
@@ -11882,7 +11886,7 @@ Published under the &lt;a href=&quot;%1&quot;&gt;GNU General Public License vers
         <translation type="unfinished">Pu&amp;blish online</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/view/appmenumodel.cpp" line="219"/>
+        <location filename="../../src/appshell/view/appmenumodel.cpp" line="225"/>
         <location filename="../../src/appshell_web/view/appmenumodel.cpp" line="120"/>
         <source>&amp;File</source>
         <translation type="unfinished">&amp;File</translation>
@@ -11891,13 +11895,13 @@ Published under the &lt;a href=&quot;%1&quot;&gt;GNU General Public License vers
 <context>
     <name>appshell/menu/format</name>
     <message>
-        <location filename="../../src/appshell/view/appmenumodel.cpp" line="349"/>
+        <location filename="../../src/appshell/view/appmenumodel.cpp" line="355"/>
         <location filename="../../src/appshell_web/view/appmenumodel.cpp" line="231"/>
         <source>Str&amp;etch</source>
         <translation type="unfinished">Str&amp;etch</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/view/appmenumodel.cpp" line="360"/>
+        <location filename="../../src/appshell/view/appmenumodel.cpp" line="366"/>
         <location filename="../../src/appshell_web/view/appmenumodel.cpp" line="239"/>
         <source>F&amp;ormat</source>
         <translation type="unfinished">F&amp;ormat</translation>
@@ -11906,7 +11910,7 @@ Published under the &lt;a href=&quot;%1&quot;&gt;GNU General Public License vers
 <context>
     <name>appshell/menu/help</name>
     <message>
-        <location filename="../../src/appshell/view/appmenumodel.cpp" line="465"/>
+        <location filename="../../src/appshell/view/appmenumodel.cpp" line="471"/>
         <source>&amp;Help</source>
         <translation type="unfinished">&amp;Help</translation>
     </message>
@@ -11914,7 +11918,7 @@ Published under the &lt;a href=&quot;%1&quot;&gt;GNU General Public License vers
 <context>
     <name>appshell/menu/plugins</name>
     <message>
-        <location filename="../../src/appshell/view/appmenumodel.cpp" line="414"/>
+        <location filename="../../src/appshell/view/appmenumodel.cpp" line="420"/>
         <source>&amp;Plugins</source>
         <translation type="unfinished">&amp;Plugins</translation>
     </message>
@@ -11922,19 +11926,19 @@ Published under the &lt;a href=&quot;%1&quot;&gt;GNU General Public License vers
 <context>
     <name>appshell/menu/tools</name>
     <message>
-        <location filename="../../src/appshell/view/appmenumodel.cpp" line="385"/>
+        <location filename="../../src/appshell/view/appmenumodel.cpp" line="391"/>
         <location filename="../../src/appshell_web/view/appmenumodel.cpp" line="264"/>
         <source>&amp;Voices</source>
         <translation type="unfinished">&amp;Voices</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/view/appmenumodel.cpp" line="386"/>
+        <location filename="../../src/appshell/view/appmenumodel.cpp" line="392"/>
         <location filename="../../src/appshell_web/view/appmenumodel.cpp" line="265"/>
         <source>&amp;Measures</source>
         <translation type="unfinished">&amp;Measures</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/view/appmenumodel.cpp" line="409"/>
+        <location filename="../../src/appshell/view/appmenumodel.cpp" line="415"/>
         <location filename="../../src/appshell_web/view/appmenumodel.cpp" line="282"/>
         <source>&amp;Tools</source>
         <translation type="unfinished">&amp;Tools</translation>
@@ -11943,25 +11947,25 @@ Published under the &lt;a href=&quot;%1&quot;&gt;GNU General Public License vers
 <context>
     <name>appshell/menu/view</name>
     <message>
-        <location filename="../../src/appshell/view/appmenumodel.cpp" line="303"/>
+        <location filename="../../src/appshell/view/appmenumodel.cpp" line="309"/>
         <location filename="../../src/appshell_web/view/appmenumodel.cpp" line="187"/>
         <source>&amp;Toolbars</source>
         <translation type="unfinished">&amp;Toolbars</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/view/appmenumodel.cpp" line="307"/>
+        <location filename="../../src/appshell/view/appmenumodel.cpp" line="313"/>
         <location filename="../../src/appshell_web/view/appmenumodel.cpp" line="191"/>
         <source>W&amp;orkspaces</source>
         <translation type="unfinished">W&amp;orkspaces</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/view/appmenumodel.cpp" line="311"/>
+        <location filename="../../src/appshell/view/appmenumodel.cpp" line="317"/>
         <location filename="../../src/appshell_web/view/appmenumodel.cpp" line="195"/>
         <source>&amp;Show</source>
         <translation type="unfinished">&amp;Show</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/view/appmenumodel.cpp" line="315"/>
+        <location filename="../../src/appshell/view/appmenumodel.cpp" line="321"/>
         <location filename="../../src/appshell_web/view/appmenumodel.cpp" line="199"/>
         <source>&amp;View</source>
         <translation type="unfinished">&amp;View</translation>
@@ -13533,8 +13537,10 @@ Fret %1 on strings %2</source>
 Fret %1 on strings %2</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierToolBar.qml" line="443"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierToolBar.qml" line="477"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierToolBar.qml" line="497"/>
         <location filename="../../src/engraving/dom/check.cpp" line="145"/>
+        <location filename="../../src/notation/view/notationswitchlistmodel.cpp" line="336"/>
         <source>Full score</source>
         <translation type="unfinished">Full score</translation>
     </message>
@@ -13637,12 +13643,12 @@ Fret %1 on strings %2</translation>
         <translation type="unfinished">Start and end of %1</translation>
     </message>
     <message>
-        <location filename="../../src/engraving/dom/cmd.cpp" line="3651"/>
+        <location filename="../../src/engraving/dom/cmd.cpp" line="3662"/>
         <source>Current contents of measures will be replaced</source>
         <translation type="unfinished">Current contents of measures will be replaced</translation>
     </message>
     <message>
-        <location filename="../../src/engraving/dom/cmd.cpp" line="3652"/>
+        <location filename="../../src/engraving/dom/cmd.cpp" line="3663"/>
         <source>Continue with inserting measure repeat?</source>
         <translation type="unfinished">Continue with inserting measure repeat?</translation>
     </message>
@@ -14127,7 +14133,7 @@ Fret %1 on strings %2</translation>
         <translation type="unfinished">Value %1</translation>
     </message>
     <message>
-        <location filename="../../src/engraving/dom/systemlock.cpp" line="155"/>
+        <location filename="../../src/engraving/dom/systemlock.cpp" line="156"/>
         <source>Start measure: %1; End measure: %2</source>
         <translation type="unfinished">Start measure: %1; End measure: %2</translation>
     </message>
@@ -24363,7 +24369,7 @@ Fret %1 on strings %2</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="520"/>
-        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="725"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="723"/>
         <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignCentral.qml" line="144"/>
         <source>Fit glyph to view</source>
         <translation type="unfinished">Fit glyph to view</translation>
@@ -24507,7 +24513,7 @@ Fret %1 on strings %2</translation>
     <message>
         <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignCentral.qml" line="532"/>
         <location filename="../../src/fontdesign/view/addglyphsourcemodel.cpp" line="218"/>
-        <location filename="../../src/fontdesign/view/fontlintmodel.cpp" line="101"/>
+        <location filename="../../src/fontdesign/view/fontlintmodel.cpp" line="102"/>
         <source>No font project is open</source>
         <translation type="unfinished">No font project is open</translation>
     </message>
@@ -24585,7 +24591,7 @@ Fret %1 on strings %2</translation>
     </message>
     <message>
         <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontDesignHomeSection.qml" line="359"/>
-        <location filename="../../src/fontdesign/view/fontdesignpagemodel.cpp" line="344"/>
+        <location filename="../../src/fontdesign/view/fontdesignpagemodel.cpp" line="345"/>
         <location filename="../../src/fontdesign/view/projectspagemodel.cpp" line="87"/>
         <source>New window</source>
         <translation type="unfinished">New window</translation>
@@ -24924,33 +24930,33 @@ Fret %1 on strings %2</translation>
         <translation type="unfinished">Horizontal offset for aligning repeat-dot pairs or similar repeated marks.</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/internal/fontdesignprojectscenario.cpp" line="48"/>
-        <location filename="../../src/fontdesign/internal/fontdesignprojectscenario.cpp" line="69"/>
+        <location filename="../../src/fontdesign/internal/fontdesignprojectscenario.cpp" line="50"/>
+        <location filename="../../src/fontdesign/internal/fontdesignprojectscenario.cpp" line="71"/>
         <source>Unable to save font</source>
         <translation type="unfinished">Unable to save font</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/internal/fontdesignprojectscenario.cpp" line="56"/>
+        <location filename="../../src/fontdesign/internal/fontdesignprojectscenario.cpp" line="58"/>
         <source>Replace existing files?</source>
         <translation type="unfinished">Replace existing files?</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/internal/fontdesignprojectscenario.cpp" line="57"/>
+        <location filename="../../src/fontdesign/internal/fontdesignprojectscenario.cpp" line="59"/>
         <source>Saving this font will replace files that do not belong to it:</source>
         <translation type="unfinished">Saving this font will replace files that do not belong to it:</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/internal/fontdesignprojectscenario.cpp" line="74"/>
+        <location filename="../../src/fontdesign/internal/fontdesignprojectscenario.cpp" line="76"/>
         <source>Original font kept</source>
         <translation type="unfinished">Original font kept</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/internal/fontdesignprojectscenario.cpp" line="75"/>
+        <location filename="../../src/fontdesign/internal/fontdesignprojectscenario.cpp" line="77"/>
         <source>This font was not created in Font design. Saving rebuilds it from its outlines, advance widths and metadata only, so the original files were kept as:</source>
         <translation type="unfinished">This font was not created in Font design. Saving rebuilds it from its outlines, advance widths and metadata only, so the original files were kept as:</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/internal/fontdesignprojectscenario.cpp" line="105"/>
+        <location filename="../../src/fontdesign/internal/fontdesignprojectscenario.cpp" line="107"/>
         <source>The font “%1” has unsaved changes.</source>
         <translation type="unfinished">The font “%1” has unsaved changes.</translation>
     </message>
@@ -24971,128 +24977,128 @@ Fret %1 on strings %2</translation>
         <translation type="unfinished">Unable to save metadata</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/internal/fontdesignprojectscenario.cpp" line="90"/>
+        <location filename="../../src/fontdesign/internal/fontdesignprojectscenario.cpp" line="92"/>
         <source>Font saved with warnings</source>
         <translation type="unfinished">Font saved with warnings</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/view/fontdesignpagemodel.cpp" line="159"/>
-        <location filename="../../src/fontdesign/view/fontdesignpagemodel.cpp" line="166"/>
-        <location filename="../../src/fontdesign/view/fontdesignpagemodel.cpp" line="173"/>
-        <location filename="../../src/fontdesign/view/fontdesignpagemodel.cpp" line="180"/>
-        <location filename="../../src/fontdesign/view/fontdesignpagemodel.cpp" line="188"/>
+        <location filename="../../src/fontdesign/view/fontdesignpagemodel.cpp" line="160"/>
+        <location filename="../../src/fontdesign/view/fontdesignpagemodel.cpp" line="167"/>
+        <location filename="../../src/fontdesign/view/fontdesignpagemodel.cpp" line="174"/>
+        <location filename="../../src/fontdesign/view/fontdesignpagemodel.cpp" line="181"/>
+        <location filename="../../src/fontdesign/view/fontdesignpagemodel.cpp" line="189"/>
         <source>Cannot install font</source>
         <translation type="unfinished">Cannot install font</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/view/fontdesignpagemodel.cpp" line="160"/>
+        <location filename="../../src/fontdesign/view/fontdesignpagemodel.cpp" line="161"/>
         <source>Font name must not contain “Text” (reserved for text companion fonts).</source>
         <translation type="unfinished">Font name must not contain “Text” (reserved for text companion fonts).</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/view/fontdesignpagemodel.cpp" line="167"/>
+        <location filename="../../src/fontdesign/view/fontdesignpagemodel.cpp" line="168"/>
         <source>Font name contains invalid path characters.</source>
         <translation type="unfinished">Font name contains invalid path characters.</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/view/fontdesignpagemodel.cpp" line="174"/>
+        <location filename="../../src/fontdesign/view/fontdesignpagemodel.cpp" line="175"/>
         <source>Notation configuration is unavailable.</source>
         <translation type="unfinished">Notation configuration is unavailable.</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/view/fontdesignpagemodel.cpp" line="181"/>
+        <location filename="../../src/fontdesign/view/fontdesignpagemodel.cpp" line="182"/>
         <source>User music fonts path is not configured.</source>
         <translation type="unfinished">User music fonts path is not configured.</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/view/fontdesignpagemodel.cpp" line="189"/>
+        <location filename="../../src/fontdesign/view/fontdesignpagemodel.cpp" line="190"/>
         <source>Failed to create font directory.</source>
         <translation type="unfinished">Failed to create font directory.</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/view/fontdesignpagemodel.cpp" line="198"/>
+        <location filename="../../src/fontdesign/view/fontdesignpagemodel.cpp" line="199"/>
         <source>Overwrite installed font?</source>
         <translation type="unfinished">Overwrite installed font?</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/view/fontdesignpagemodel.cpp" line="199"/>
+        <location filename="../../src/fontdesign/view/fontdesignpagemodel.cpp" line="200"/>
         <source>A font with this name is already installed. Replace it?</source>
         <translation type="unfinished">A font with this name is already installed. Replace it?</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/view/fontdesignpagemodel.cpp" line="223"/>
+        <location filename="../../src/fontdesign/view/fontdesignpagemodel.cpp" line="224"/>
         <source>Unable to install font</source>
         <translation type="unfinished">Unable to install font</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/view/fontdesignpagemodel.cpp" line="229"/>
+        <location filename="../../src/fontdesign/view/fontdesignpagemodel.cpp" line="230"/>
         <source>Font written but metadata failed</source>
         <translation type="unfinished">Font written but metadata failed</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/view/fontdesignpagemodel.cpp" line="236"/>
-        <location filename="../../src/fontdesign/view/fontdesignpagemodel.cpp" line="241"/>
-        <location filename="../../src/fontdesign/view/fontdesignpagemodel.cpp" line="245"/>
+        <location filename="../../src/fontdesign/view/fontdesignpagemodel.cpp" line="237"/>
+        <location filename="../../src/fontdesign/view/fontdesignpagemodel.cpp" line="242"/>
+        <location filename="../../src/fontdesign/view/fontdesignpagemodel.cpp" line="246"/>
         <source>Font installed</source>
         <translation type="unfinished">Font installed</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/view/fontdesignpagemodel.cpp" line="237"/>
+        <location filename="../../src/fontdesign/view/fontdesignpagemodel.cpp" line="238"/>
         <source>A font with this name was already loaded. Restart MuseScore to see the updated glyphs.</source>
         <translation type="unfinished">A font with this name was already loaded. Restart MuseScore to see the updated glyphs.</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/view/fontdesignpagemodel.cpp" line="242"/>
+        <location filename="../../src/fontdesign/view/fontdesignpagemodel.cpp" line="243"/>
         <source>The font is available under Format → Style → Score → Musical symbol font.</source>
         <translation type="unfinished">The font is available under Format → Style → Score → Musical symbol font.</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/view/fontdesignpagemodel.cpp" line="246"/>
+        <location filename="../../src/fontdesign/view/fontdesignpagemodel.cpp" line="247"/>
         <source>Files were written, but the font scanner is unavailable. Restart MuseScore to use the font.</source>
         <translation type="unfinished">Files were written, but the font scanner is unavailable. Restart MuseScore to use the font.</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/view/fontdesignpagemodel.cpp" line="256"/>
+        <location filename="../../src/fontdesign/view/fontdesignpagemodel.cpp" line="257"/>
         <source>Installed with validation warnings</source>
         <translation type="unfinished">Installed with validation warnings</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/view/fontdesignpagemodel.cpp" line="267"/>
+        <location filename="../../src/fontdesign/view/fontdesignpagemodel.cpp" line="268"/>
         <source>OpenType font</source>
         <translation type="unfinished">OpenType font</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/view/fontdesignpagemodel.cpp" line="274"/>
+        <location filename="../../src/fontdesign/view/fontdesignpagemodel.cpp" line="275"/>
         <source>Export font</source>
         <translation type="unfinished">Export font</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/view/fontdesignpagemodel.cpp" line="284"/>
+        <location filename="../../src/fontdesign/view/fontdesignpagemodel.cpp" line="285"/>
         <source>Unable to export font</source>
         <translation type="unfinished">Unable to export font</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/view/fontdesignpagemodel.cpp" line="295"/>
+        <location filename="../../src/fontdesign/view/fontdesignpagemodel.cpp" line="296"/>
         <source>Replace existing metadata?</source>
         <translation type="unfinished">Replace existing metadata?</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/view/fontdesignpagemodel.cpp" line="296"/>
+        <location filename="../../src/fontdesign/view/fontdesignpagemodel.cpp" line="297"/>
         <source>The font was exported. A metadata file with the same name already exists. Replace it?</source>
         <translation type="unfinished">The font was exported. A metadata file with the same name already exists. Replace it?</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/view/fontdesignpagemodel.cpp" line="307"/>
+        <location filename="../../src/fontdesign/view/fontdesignpagemodel.cpp" line="308"/>
         <source>Font exported but metadata failed</source>
         <translation type="unfinished">Font exported but metadata failed</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/view/fontdesignpagemodel.cpp" line="317"/>
+        <location filename="../../src/fontdesign/view/fontdesignpagemodel.cpp" line="318"/>
         <source>Font exported with warnings</source>
         <translation type="unfinished">Font exported with warnings</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/internal/fontdesignprojectscenario.cpp" line="104"/>
+        <location filename="../../src/fontdesign/internal/fontdesignprojectscenario.cpp" line="106"/>
         <source>Save changes?</source>
         <translation type="unfinished">Save changes?</translation>
     </message>
@@ -25101,44 +25107,44 @@ Fret %1 on strings %2</translation>
         <translation type="unfinished">The current font has unsaved metadata changes.</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/view/fontdesignpagemodel.cpp" line="328"/>
+        <location filename="../../src/fontdesign/view/fontdesignpagemodel.cpp" line="329"/>
         <location filename="../../src/fontdesign/view/projectspagemodel.cpp" line="45"/>
         <source>SMuFL fonts</source>
         <translation type="unfinished">SMuFL fonts</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/view/fontdesignpagemodel.cpp" line="331"/>
-        <location filename="../../src/fontdesign/view/fontdesignpagemodel.cpp" line="341"/>
+        <location filename="../../src/fontdesign/view/fontdesignpagemodel.cpp" line="332"/>
+        <location filename="../../src/fontdesign/view/fontdesignpagemodel.cpp" line="342"/>
         <location filename="../../src/fontdesign/view/projectspagemodel.cpp" line="48"/>
         <location filename="../../src/fontdesign/view/projectspagemodel.cpp" line="84"/>
         <source>Open font</source>
         <translation type="unfinished">Open font</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/view/fontdesignpagemodel.cpp" line="342"/>
+        <location filename="../../src/fontdesign/view/fontdesignpagemodel.cpp" line="343"/>
         <location filename="../../src/fontdesign/view/projectspagemodel.cpp" line="85"/>
         <source>A font is already open. Where do you want to open the new one?</source>
         <translation type="unfinished">A font is already open. Where do you want to open the new one?</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/view/fontdesignpagemodel.cpp" line="343"/>
+        <location filename="../../src/fontdesign/view/fontdesignpagemodel.cpp" line="344"/>
         <location filename="../../src/fontdesign/view/projectspagemodel.cpp" line="86"/>
         <source>This window</source>
         <translation type="unfinished">This window</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/view/fontdesignpagemodel.cpp" line="361"/>
+        <location filename="../../src/fontdesign/view/fontdesignpagemodel.cpp" line="362"/>
         <location filename="../../src/fontdesign/view/projectspagemodel.cpp" line="104"/>
         <source>Unable to open font</source>
         <translation type="unfinished">Unable to open font</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/view/glyphbrowsermodel.cpp" line="80"/>
+        <location filename="../../src/fontdesign/view/glyphbrowsermodel.cpp" line="81"/>
         <source>All symbols</source>
         <translation type="unfinished">All symbols</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/view/glyphbrowsermodel.cpp" line="84"/>
+        <location filename="../../src/fontdesign/view/glyphbrowsermodel.cpp" line="85"/>
         <source>Optional glyphs (U+F400+)</source>
         <translation type="unfinished">Optional glyphs (U+F400+)</translation>
     </message>
@@ -25409,117 +25415,117 @@ Fret %1 on strings %2</translation>
         <translation type="unfinished">Select a target codepoint in the glyph browser first</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/view/canvas/glyphcanvas.cpp" line="1033"/>
+        <location filename="../../src/fontdesign/view/canvas/glyphcanvas.cpp" line="1034"/>
         <source>Images</source>
         <translation type="unfinished">Images</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/view/canvas/glyphcanvas.cpp" line="1036"/>
+        <location filename="../../src/fontdesign/view/canvas/glyphcanvas.cpp" line="1037"/>
         <source>Import reference image</source>
         <translation type="unfinished">Import reference image</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/view/canvas/glyphcanvas.cpp" line="1043"/>
+        <location filename="../../src/fontdesign/view/canvas/glyphcanvas.cpp" line="1044"/>
         <source>Unable to import image</source>
         <translation type="unfinished">Unable to import image</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/view/canvas/glyphcanvas.cpp" line="1044"/>
+        <location filename="../../src/fontdesign/view/canvas/glyphcanvas.cpp" line="1045"/>
         <source>The file could not be read as an image.</source>
         <translation type="unfinished">The file could not be read as an image.</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/view/fontlintmodel.cpp" line="119"/>
+        <location filename="../../src/fontdesign/view/fontlintmodel.cpp" line="120"/>
         <source>Font name is empty</source>
         <translation type="unfinished">Font name is empty</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/view/fontlintmodel.cpp" line="122"/>
+        <location filename="../../src/fontdesign/view/fontlintmodel.cpp" line="123"/>
         <source>Font name contains “Text” — the installer skips such folders (reserved for text companion fonts)</source>
         <translation type="unfinished">Font name contains “Text” — the installer skips such folders (reserved for text companion fonts)</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/view/fontlintmodel.cpp" line="126"/>
+        <location filename="../../src/fontdesign/view/fontlintmodel.cpp" line="127"/>
         <source>Font name contains invalid path characters</source>
         <translation type="unfinished">Font name contains invalid path characters</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/view/fontlintmodel.cpp" line="134"/>
+        <location filename="../../src/fontdesign/view/fontlintmodel.cpp" line="135"/>
         <source>Missing core glyph %1</source>
         <translation type="unfinished">Missing core glyph %1</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/view/fontlintmodel.cpp" line="144"/>
+        <location filename="../../src/fontdesign/view/fontlintmodel.cpp" line="145"/>
         <source>%1 has no outline</source>
         <translation type="unfinished">%1 has no outline</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/view/fontlintmodel.cpp" line="149"/>
+        <location filename="../../src/fontdesign/view/fontlintmodel.cpp" line="150"/>
         <source>%1 has no advance width</source>
         <translation type="unfinished">%1 has no advance width</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/view/fontlintmodel.cpp" line="163"/>
+        <location filename="../../src/fontdesign/view/fontlintmodel.cpp" line="164"/>
         <source>%1 has %2 contour(s) with wrong winding direction — holes may render filled (use “Correct path directions”)</source>
         <translation type="unfinished">%1 has %2 contour(s) with wrong winding direction — holes may render filled (use “Correct path directions”)</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/view/fontlintmodel.cpp" line="183"/>
+        <location filename="../../src/fontdesign/view/fontlintmodel.cpp" line="184"/>
         <source>Optional glyphs share codepoint %1: %2</source>
         <translation type="unfinished">Optional glyphs share codepoint %1: %2</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/view/fontlintmodel.cpp" line="187"/>
+        <location filename="../../src/fontdesign/view/fontlintmodel.cpp" line="188"/>
         <source>Optional glyph %1 lies in the recommended range (optional glyphs start at U+F400)</source>
         <translation type="unfinished">Optional glyph %1 lies in the recommended range (optional glyphs start at U+F400)</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/view/fontlintmodel.cpp" line="196"/>
+        <location filename="../../src/fontdesign/view/fontlintmodel.cpp" line="197"/>
         <source>%1 “%2” has no valid codepoint</source>
         <translation type="unfinished">%1 “%2” has no valid codepoint</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/view/fontlintmodel.cpp" line="199"/>
+        <location filename="../../src/fontdesign/view/fontlintmodel.cpp" line="200"/>
         <source>%1 “%2” is declared at %3, but the font has no glyph there</source>
         <translation type="unfinished">%1 “%2” is declared at %3, but the font has no glyph there</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/view/fontlintmodel.cpp" line="205"/>
+        <location filename="../../src/fontdesign/view/fontlintmodel.cpp" line="206"/>
         <source>Optional glyph</source>
         <translation type="unfinished">Optional glyph</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/view/fontlintmodel.cpp" line="208"/>
+        <location filename="../../src/fontdesign/view/fontlintmodel.cpp" line="209"/>
         <source>Ligature</source>
         <translation type="unfinished">Ligature</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/view/fontlintmodel.cpp" line="212"/>
+        <location filename="../../src/fontdesign/view/fontlintmodel.cpp" line="213"/>
         <source>Alternate</source>
         <translation type="unfinished">Alternate</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/view/fontlintmodel.cpp" line="217"/>
+        <location filename="../../src/fontdesign/view/fontlintmodel.cpp" line="218"/>
         <source>Stylistic set glyph</source>
         <translation type="unfinished">Stylistic set glyph</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/view/fontlintmodel.cpp" line="232"/>
+        <location filename="../../src/fontdesign/view/fontlintmodel.cpp" line="233"/>
         <source>Ligature “%1” refers to an unknown component glyph “%2”</source>
         <translation type="unfinished">Ligature “%1” refers to an unknown component glyph “%2”</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/view/fontlintmodel.cpp" line="250"/>
+        <location filename="../../src/fontdesign/view/fontlintmodel.cpp" line="251"/>
         <source>Metadata entries kept unchanged because no glyph in the font matches their name: %1</source>
         <translation type="unfinished">Metadata entries kept unchanged because no glyph in the font matches their name: %1</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/view/fontlintmodel.cpp" line="265"/>
+        <location filename="../../src/fontdesign/view/fontlintmodel.cpp" line="266"/>
         <source>All checks passed — %1 glyphs</source>
         <translation type="unfinished">All checks passed — %1 glyphs</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/view/fontlintmodel.cpp" line="268"/>
+        <location filename="../../src/fontdesign/view/fontlintmodel.cpp" line="269"/>
         <source>%1 errors · %2 warnings · %3 notes</source>
         <translation type="unfinished">%1 errors · %2 warnings · %3 notes</translation>
     </message>
@@ -25590,7 +25596,7 @@ Fret %1 on strings %2</translation>
         <translation type="unfinished">Glyph %1 has outline coordinates outside the supported range (±%2 font units).</translation>
     </message>
     <message>
-        <location filename="../../src/fontdesign/internal/io/fontexporter.cpp" line="230"/>
+        <location filename="../../src/fontdesign/internal/io/fontexporter.cpp" line="220"/>
         <source>The exported font failed validation (glyph count mismatch).</source>
         <translation type="unfinished">The exported font failed validation (glyph count mismatch).</translation>
     </message>
@@ -25758,10 +25764,10 @@ Fret %1 on strings %2</translation>
         <translation type="unfinished">Delete</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="696"/>
-        <location filename="../../src/commonscene/qml/MuseScore/Atelier/AtTabs.qml" line="361"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="704"/>
+        <location filename="../../src/commonscene/qml/MuseScore/Atelier/AtTabs.qml" line="357"/>
         <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontLintDialog.qml" line="171"/>
-        <location filename="../../src/framework/uicomponents/qml/Muse/UiComponents/PopupPanel.qml" line="258"/>
+        <location filename="../../src/framework/uicomponents/qml/Muse/UiComponents/PopupPanel.qml" line="290"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/NotationSwitchButton.qml" line="75"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PartsBottomPanel.qml" line="52"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/PartsDialog.qml" line="118"/>
@@ -26036,7 +26042,7 @@ Fret %1 on strings %2</translation>
         <translation type="unfinished">B♯♯</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="371"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="372"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/internal/FretFrameGapsSection.qml" line="53"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/internal/FretFrameGapsSection.qml" line="66"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/frames/internal/VerticalGapsSection.qml" line="67"/>
@@ -26228,7 +26234,7 @@ Fret %1 on strings %2</translation>
         <translation type="unfinished">This setting can be changed at any time in Preferences</translation>
     </message>
     <message>
-        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="677"/>
+        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="664"/>
         <location filename="../../src/palette/qml/MuseScore/Palette/PalettesPanel.qml" line="136"/>
         <location filename="../../src/project/qml/MuseScore/Project/AtelierScoresPage.qml" line="550"/>
         <location filename="../../src/project/qml/MuseScore/Project/internal/NewScore/TitleListView.qml" line="123"/>
@@ -27077,7 +27083,7 @@ pickup measure</translation>
         <translation type="unfinished">Show empty staves</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="482"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="483"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/general/appearance/internal/AppearanceOffsetSection.qml" line="69"/>
         <source>Snap to grid</source>
         <translation type="unfinished">Snap to grid</translation>
@@ -27146,7 +27152,7 @@ pickup measure</translation>
         <translation type="unfinished">Cue size</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="461"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="462"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/general/GeneralInspectorView.qml" line="112"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/general/GeneralModeView.qml" line="139"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/general/GeneralShowGroup.qml" line="88"/>
@@ -27639,9 +27645,9 @@ pickup measure</translation>
         <translation type="unfinished">Hold line</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="552"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="553"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/general/GeneralShowGroup.qml" line="56"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/InspectorForm.qml" line="303"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/InspectorForm.qml" line="292"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/bends/BendSettings.qml" line="74"/>
         <location filename="../../src/inspector/models/score/scoredisplaysettingsmodel.cpp" line="34"/>
         <source>Show</source>
@@ -29259,7 +29265,7 @@ pickup measure</translation>
         <translation type="unfinished">Page settings</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="563"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="564"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/score/ScoreDisplayInspectorView.qml" line="53"/>
         <source>Invisible</source>
         <extracomment>Invisible elements</extracomment>
@@ -29271,13 +29277,13 @@ pickup measure</translation>
         <translation type="unfinished">Invisible elements</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="569"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="570"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/score/ScoreDisplayInspectorView.qml" line="67"/>
         <source>Formatting</source>
         <translation type="unfinished">Formatting</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="575"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="576"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/score/ScoreDisplayInspectorView.qml" line="80"/>
         <source>Frames</source>
         <translation type="unfinished">Frames</translation>
@@ -29293,7 +29299,7 @@ pickup measure</translation>
         <translation type="unfinished">Sound flags</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="587"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="588"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/score/ScoreDisplayInspectorView.qml" line="120"/>
         <source>Guides</source>
         <extracomment>Alignment guides shown while dragging</extracomment>
@@ -30083,8 +30089,8 @@ pickup measure</translation>
         <translation type="unfinished">Choose your instruments by adding them to this list</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="424"/>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="726"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="425"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="734"/>
         <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/InstrumentsView.qml" line="55"/>
         <location filename="../../src/stubs/instrumentsscene/qml/MuseScore/InstrumentsScene/InstrumentsDialog.qml" line="37"/>
         <source>Instruments</source>
@@ -30642,8 +30648,8 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
 <context>
     <name>notation</name>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="426"/>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="775"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="427"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="783"/>
         <location filename="../../src/appshell/qml/NotationPage/NotationPage.qml" line="424"/>
         <source>History</source>
         <translation type="unfinished">History</translation>
@@ -31626,7 +31632,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Scroll right</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierNoteInputStrip.qml" line="115"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierNoteInputStrip.qml" line="166"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/NoteInputBarCustomisePopup.qml" line="60"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/NoteInputBar.qml" line="187"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/NoteInputBar.qml" line="195"/>
@@ -31655,7 +31661,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Parts actions</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierToolBar.qml" line="451"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierToolBar.qml" line="487"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PartsTopPanel.qml" line="55"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/PartsDialog.qml" line="37"/>
         <source>Parts</source>
@@ -31731,7 +31737,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Notation toolbar</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierNoteInputStrip.qml" line="53"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierNoteInputStrip.qml" line="56"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/NoteInputBar.qml" line="46"/>
         <source>Note input toolbar</source>
         <translation type="unfinished">Note input toolbar</translation>
@@ -31782,25 +31788,25 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Undo redo toolbar</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="708"/>
-        <location filename="../../src/appshell/qml/Atelier/AtelierPreviewStatusBar.qml" line="229"/>
-        <location filename="../../src/appshell/qml/Atelier/AtelierStatusBar.qml" line="533"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewCard.qml" line="509"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="706"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierPreviewStatusBar.qml" line="246"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierStatusBar.qml" line="576"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewCard.qml" line="601"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/ZoomControl.qml" line="58"/>
         <source>Zoom out</source>
         <translation type="unfinished">Zoom out</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierPreviewStatusBar.qml" line="64"/>
-        <location filename="../../src/appshell/qml/Atelier/AtelierStatusBar.qml" line="558"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierPreviewStatusBar.qml" line="65"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierStatusBar.qml" line="605"/>
         <source>Zoom</source>
         <translation type="unfinished">Zoom</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="739"/>
-        <location filename="../../src/appshell/qml/Atelier/AtelierPreviewStatusBar.qml" line="258"/>
-        <location filename="../../src/appshell/qml/Atelier/AtelierStatusBar.qml" line="586"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewCard.qml" line="546"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="737"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierPreviewStatusBar.qml" line="275"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierStatusBar.qml" line="639"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewCard.qml" line="638"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/ZoomControl.qml" line="78"/>
         <source>Zoom in</source>
         <translation type="unfinished">Zoom in</translation>
@@ -31811,31 +31817,31 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Zoom menu</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/view/appmenumodel.cpp" line="661"/>
+        <location filename="../../src/appshell/view/appmenumodel.cpp" line="667"/>
         <location filename="../../src/appshell_web/view/appmenumodel.cpp" line="367"/>
         <source>Insert &amp;after selection…</source>
         <translation type="unfinished">Insert &amp;after selection…</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/view/appmenumodel.cpp" line="662"/>
+        <location filename="../../src/appshell/view/appmenumodel.cpp" line="668"/>
         <location filename="../../src/appshell_web/view/appmenumodel.cpp" line="368"/>
         <source>Insert &amp;before selection…</source>
         <translation type="unfinished">Insert &amp;before selection…</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/view/appmenumodel.cpp" line="664"/>
+        <location filename="../../src/appshell/view/appmenumodel.cpp" line="670"/>
         <location filename="../../src/appshell_web/view/appmenumodel.cpp" line="370"/>
         <source>Insert at &amp;start of score…</source>
         <translation type="unfinished">Insert at &amp;start of score…</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/view/appmenumodel.cpp" line="665"/>
+        <location filename="../../src/appshell/view/appmenumodel.cpp" line="671"/>
         <location filename="../../src/appshell_web/view/appmenumodel.cpp" line="371"/>
         <source>Insert at &amp;end of score…</source>
         <translation type="unfinished">Insert at &amp;end of score…</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/view/appmenumodel.cpp" line="679"/>
+        <location filename="../../src/appshell/view/appmenumodel.cpp" line="685"/>
         <location filename="../../src/notation/view/noteinputbarmodel.cpp" line="652"/>
         <source>Insert at end of score</source>
         <translation type="unfinished">Insert at end of score</translation>
@@ -32198,7 +32204,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Smooth panning</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="2333"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="2343"/>
         <source>Sorry, instrument change on the web is not supported at this time.</source>
         <translation type="unfinished">Sorry, instrument change on the web is not supported at this time.</translation>
     </message>
@@ -32274,19 +32280,19 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Percentage</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierPreviewStatusBar.qml" line="53"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierPreviewStatusBar.qml" line="54"/>
         <location filename="../../src/notation/notationtypes.h" line="286"/>
         <source>Page width</source>
         <translation type="unfinished">Page width</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierPreviewStatusBar.qml" line="52"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierPreviewStatusBar.qml" line="53"/>
         <location filename="../../src/notation/notationtypes.h" line="287"/>
         <source>Whole page</source>
         <translation type="unfinished">Whole page</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierPreviewStatusBar.qml" line="54"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierPreviewStatusBar.qml" line="55"/>
         <location filename="../../src/notation/notationtypes.h" line="288"/>
         <source>Two pages</source>
         <translation type="unfinished">Two pages</translation>
@@ -32442,17 +32448,17 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Add</translation>
     </message>
     <message>
-        <location filename="../../src/notation/view/notationswitchlistmodel.cpp" line="289"/>
+        <location filename="../../src/notation/view/notationswitchlistmodel.cpp" line="396"/>
         <source>Close tab</source>
         <translation type="unfinished">Close tab</translation>
     </message>
     <message>
-        <location filename="../../src/notation/view/notationswitchlistmodel.cpp" line="294"/>
+        <location filename="../../src/notation/view/notationswitchlistmodel.cpp" line="401"/>
         <source>Close other tabs</source>
         <translation type="unfinished">Close other tabs</translation>
     </message>
     <message>
-        <location filename="../../src/notation/view/notationswitchlistmodel.cpp" line="299"/>
+        <location filename="../../src/notation/view/notationswitchlistmodel.cpp" line="406"/>
         <source>Close all tabs</source>
         <translation type="unfinished">Close all tabs</translation>
     </message>
@@ -34204,39 +34210,39 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Dialog buttons</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoSidebar.qml" line="354"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoSidebar.qml" line="324"/>
         <source>Search options</source>
         <translation type="unfinished">Search options</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoSidebar.qml" line="418"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoSidebar.qml" line="396"/>
         <source>All</source>
         <translation type="unfinished">All</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoSidebar.qml" line="455"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoSidebar.qml" line="433"/>
         <source>Changed</source>
         <translation type="unfinished">Changed</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoSidebar.qml" line="483"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoSidebar.qml" line="461"/>
         <source>Changed only (%1)</source>
         <translation type="unfinished">Changed only (%1)</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoSidebar.qml" line="979"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoSidebar.qml" line="957"/>
         <source>Open Page settings for paper size, margins and staff scale</source>
         <translation type="unfinished">Open Page settings for paper size, margins and staff scale</translation>
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoAllValuesView.qml" line="109"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoSidebar.qml" line="484"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoSidebar.qml" line="462"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="366"/>
         <source>Changed only</source>
         <translation type="unfinished">Changed only</translation>
     </message>
     <message numerus="yes">
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/EngravingOptionsDialog.qml" line="898"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/EngravingOptionsDialog.qml" line="874"/>
         <source>%n option(s)</source>
         <extracomment>%n is the number of options which a search has found</extracomment>
         <translation type="unfinished">
@@ -34245,49 +34251,49 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         </translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/EngravingOptionsDialog.qml" line="916"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/EngravingOptionsDialog.qml" line="892"/>
         <source>Search results</source>
         <translation type="unfinished">Search results</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/EngravingOptionsDialog.qml" line="917"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/EngravingOptionsDialog.qml" line="893"/>
         <source>Changed options</source>
         <translation type="unfinished">Changed options</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/EngravingOptionsDialog.qml" line="968"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/EngravingOptionsDialog.qml" line="944"/>
         <source>Style file</source>
         <translation type="unfinished">Style file</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/EngravingOptionsDialog.qml" line="979"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/EngravingOptionsDialog.qml" line="955"/>
         <source>Load style (.mss)…</source>
         <translation type="unfinished">Load style (.mss)…</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/EngravingOptionsDialog.qml" line="980"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/EngravingOptionsDialog.qml" line="956"/>
         <source>Save style (.mss)…</source>
         <translation type="unfinished">Save style (.mss)…</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/EngravingOptionsDialog.qml" line="981"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/EngravingOptionsDialog.qml" line="957"/>
         <source>Set as default style…</source>
         <translation type="unfinished">Set as default style…</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/EngravingOptionsDialog.qml" line="983"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoSidebar.qml" line="963"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoSidebar.qml" line="984"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/EngravingOptionsDialog.qml" line="959"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoSidebar.qml" line="941"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoSidebar.qml" line="962"/>
         <source>Page settings…</source>
         <translation type="unfinished">Page settings…</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/EngravingOptionsDialog.qml" line="984"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/EngravingOptionsDialog.qml" line="960"/>
         <source>Classic style dialog…</source>
         <translation type="unfinished">Classic style dialog…</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/EngravingOptionsDialog.qml" line="1021"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/EngravingOptionsDialog.qml" line="997"/>
         <source>Reset page</source>
         <translation type="unfinished">Reset page</translation>
     </message>
@@ -34377,8 +34383,8 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoAllValuesView.qml" line="286"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoGridView.qml" line="500"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoGridView.qml" line="517"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoOptionView.qml" line="268"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewCard.qml" line="458"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoOptionView.qml" line="255"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewCard.qml" line="549"/>
         <source>Reset to default</source>
         <translation type="unfinished">Reset to default</translation>
     </message>
@@ -45138,17 +45144,17 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">‘Default’: all strokes stop short of both stems. ‘Traditional’: all strokes join the two stems like beams. ‘Traditional alternative’: only the outer stroke joins the stems, the others stop short of them. Not used on tablature staves.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewCard.qml" line="306"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewCard.qml" line="396"/>
         <source>Drag handle</source>
         <translation type="unfinished">Drag handle</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewCard.qml" line="383"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewCard.qml" line="474"/>
         <source>Compare</source>
         <translation type="unfinished">Compare</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewCard.qml" line="423"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewCard.qml" line="514"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="293"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="176"/>
         <source>Default</source>
@@ -46005,7 +46011,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Show change guides</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewCard.qml" line="528"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewCard.qml" line="620"/>
         <source>Reset zoom</source>
         <translation type="unfinished">Reset zoom</translation>
     </message>
@@ -48200,7 +48206,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
 <context>
     <name>notation/layoutconsistency</name>
     <message numerus="yes">
-        <location filename="../../src/appshell/qml/Atelier/AtelierStatusBar.qml" line="208"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierStatusBar.qml" line="241"/>
         <source>Layout differs from the saved one (%n place(s))</source>
         <extracomment>%n is the number of places where the layout differs from the saved one</extracomment>
         <translation type="unfinished">
@@ -48209,28 +48215,28 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         </translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierStatusBar.qml" line="263"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierStatusBar.qml" line="296"/>
         <source>After opening, this score is not laid out as it was when it was saved. This is a defect of the program; the places are listed below.</source>
         <translation type="unfinished">After opening, this score is not laid out as it was when it was saved. This is a defect of the program; the places are listed below.</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierStatusBar.qml" line="268"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierStatusBar.qml" line="301"/>
         <source>This score was saved by another version (%1). Its layout has changed in the places listed below.</source>
         <translation type="unfinished">This score was saved by another version (%1). Its layout has changed in the places listed below.</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierStatusBar.qml" line="272"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierStatusBar.qml" line="305"/>
         <source>This score was saved by another version. Its layout has changed in the places listed below.</source>
         <translation type="unfinished">This score was saved by another version. Its layout has changed in the places listed below.</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierStatusBar.qml" line="392"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierStatusBar.qml" line="425"/>
         <source>Showing the first %1 of %2 places.</source>
         <extracomment>%1 is the number of displayed places, %2 is the total number of differences</extracomment>
         <translation type="unfinished">Showing the first %1 of %2 places.</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierStatusBar.qml" line="416"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierStatusBar.qml" line="449"/>
         <source>Do not show again for this score</source>
         <translation type="unfinished">Do not show again for this score</translation>
     </message>
@@ -49038,7 +49044,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Unknown note input mode</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationnoteinput.cpp" line="401"/>
+        <location filename="../../src/notation/internal/notationnoteinput.cpp" line="402"/>
         <source>Normal mode</source>
         <translation type="unfinished">Normal mode</translation>
     </message>
@@ -49135,8 +49141,8 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
     </message>
     <message>
         <location filename="../../src/palette/qml/MuseScore/Palette/internal/PalettesPanelHeader.qml" line="125"/>
-        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="461"/>
-        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="466"/>
+        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="448"/>
+        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="453"/>
         <source>Add palettes</source>
         <translation type="unfinished">Add palettes</translation>
     </message>
@@ -49161,56 +49167,56 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
     </message>
     <message>
         <location filename="../../src/palette/qml/MuseScore/Palette/internal/PaletteTree.qml" line="766"/>
-        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="648"/>
+        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="635"/>
         <location filename="../../src/palette/view/palettemodel.cpp" line="885"/>
         <source>Untitled palette</source>
         <translation type="unfinished">Untitled palette</translation>
     </message>
     <message>
         <location filename="../../src/palette/qml/MuseScore/Palette/internal/TreePaletteHeader.qml" line="168"/>
-        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="625"/>
+        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="612"/>
         <source>Hide/Delete palette</source>
         <translation type="unfinished">Hide/Delete palette</translation>
     </message>
     <message>
         <location filename="../../src/palette/qml/MuseScore/Palette/internal/TreePaletteHeader.qml" line="168"/>
-        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="625"/>
+        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="612"/>
         <source>Hide palette</source>
         <translation type="unfinished">Hide palette</translation>
     </message>
     <message>
         <location filename="../../src/palette/qml/MuseScore/Palette/internal/TreePaletteHeader.qml" line="169"/>
-        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="626"/>
+        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="613"/>
         <source>Insert new palette</source>
         <translation type="unfinished">Insert new palette</translation>
     </message>
     <message>
         <location filename="../../src/palette/qml/MuseScore/Palette/internal/TreePaletteHeader.qml" line="171"/>
-        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="628"/>
+        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="615"/>
         <source>Enable editing</source>
         <translation type="unfinished">Enable editing</translation>
     </message>
     <message>
         <location filename="../../src/palette/qml/MuseScore/Palette/internal/TreePaletteHeader.qml" line="173"/>
-        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="630"/>
+        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="617"/>
         <source>Reset palette</source>
         <translation type="unfinished">Reset palette</translation>
     </message>
     <message>
         <location filename="../../src/palette/qml/MuseScore/Palette/internal/TreePaletteHeader.qml" line="174"/>
-        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="631"/>
+        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="618"/>
         <source>Save palette…</source>
         <translation type="unfinished">Save palette…</translation>
     </message>
     <message>
         <location filename="../../src/palette/qml/MuseScore/Palette/internal/TreePaletteHeader.qml" line="175"/>
-        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="632"/>
+        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="619"/>
         <source>Load palette…</source>
         <translation type="unfinished">Load palette…</translation>
     </message>
     <message>
         <location filename="../../src/palette/qml/MuseScore/Palette/internal/TreePaletteHeader.qml" line="177"/>
-        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="634"/>
+        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="621"/>
         <source>Palette properties…</source>
         <translation type="unfinished">Palette properties…</translation>
     </message>
@@ -50283,12 +50289,12 @@ failed: %2</translation>
         <translation type="unfinished">Search results</translation>
     </message>
     <message>
-        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="209"/>
+        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="218"/>
         <source>Palettes</source>
         <translation type="unfinished">Palettes</translation>
     </message>
     <message>
-        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="609"/>
+        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="596"/>
         <source>Palette options</source>
         <translation type="unfinished">Palette options</translation>
     </message>
@@ -52535,14 +52541,14 @@ failed: %2</translation>
         <translation type="unfinished">Score manager (online)</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierToolBar.qml" line="728"/>
-        <location filename="../../src/appshell/qml/Atelier/AtelierToolBar.qml" line="759"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierToolBar.qml" line="821"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierToolBar.qml" line="852"/>
         <location filename="../../src/project/qml/MuseScore/Project/ScoresPage.qml" line="228"/>
         <source>New</source>
         <translation type="unfinished">New</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierToolBar.qml" line="682"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierToolBar.qml" line="772"/>
         <location filename="../../src/project/qml/MuseScore/Project/ScoresPage.qml" line="240"/>
         <source>Open other…</source>
         <translation type="unfinished">Open other…</translation>
@@ -54194,7 +54200,7 @@ The score will be saved as:
 <context>
     <name>publish</name>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierPreviewStrip.qml" line="58"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierPreviewStrip.qml" line="59"/>
         <location filename="../../src/appshell/qml/PublishPage/PublishToolBar.qml" line="31"/>
         <source>Publish toolbar</source>
         <translation type="unfinished">Publish toolbar</translation>
@@ -54802,7 +54808,7 @@ The score will be saved as:
     </message>
     <message>
         <location filename="../../src/braille/internal/notationbraille.cpp" line="738"/>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="3013"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="3023"/>
         <source>Add slur</source>
         <translation type="unfinished">Add slur</translation>
     </message>
@@ -54828,7 +54834,7 @@ The score will be saved as:
         <translation type="unfinished">Corrupt score</translation>
     </message>
     <message>
-        <location filename="../../src/engraving/dom/cmd.cpp" line="2877"/>
+        <location filename="../../src/engraving/dom/cmd.cpp" line="2888"/>
         <source>Reset all positions</source>
         <translation type="unfinished">Reset all positions</translation>
     </message>
@@ -54929,7 +54935,7 @@ The score will be saved as:
     <message>
         <location filename="../../src/engraving/tests/voiceswitching_tests.cpp" line="119"/>
         <location filename="../../src/inspector/models/inspectormodelwithvoiceandpositionoptions.cpp" line="163"/>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6298"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6309"/>
         <source>Change voice</source>
         <translation type="unfinished">Change voice</translation>
     </message>
@@ -55130,12 +55136,12 @@ The score will be saved as:
         <translation type="unfinished">Display transposed</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="657"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="667"/>
         <source>Toggle visible</source>
         <translation type="unfinished">Toggle visible</translation>
     </message>
     <message numerus="yes">
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="1273"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="1283"/>
         <source>Drag element(s)</source>
         <translation type="unfinished">
             <numerusform>Drag element(s)</numerusform>
@@ -55143,129 +55149,129 @@ The score will be saved as:
         </translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="2031"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="2041"/>
         <source>Drop element: %1</source>
         <translation type="unfinished">Drop element: %1</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="2296"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="2306"/>
         <source>Move range</source>
         <translation type="unfinished">Move range</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="2297"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="2307"/>
         <source>Copy range</source>
         <translation type="unfinished">Copy range</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="2406"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="2416"/>
         <source>Apply palette element: %1</source>
         <translation type="unfinished">Apply palette element: %1</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="3521"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="3531"/>
         <source>Add chord symbol to fretboard diagram</source>
         <translation type="unfinished">Add chord symbol to fretboard diagram</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="4089"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="4099"/>
         <source>Move chord/rest to staff</source>
         <translation type="unfinished">Move chord/rest to staff</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="4119"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="4129"/>
         <source>Move chord/rest</source>
         <translation type="unfinished">Move chord/rest</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="4169"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="4179"/>
         <source>Toggle snap to previous</source>
         <translation type="unfinished">Toggle snap to previous</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="4210"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="4220"/>
         <source>Toggle snap to next</source>
         <translation type="unfinished">Toggle snap to next</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="4350"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="4360"/>
         <source>Change vertical position</source>
         <translation type="unfinished">Change vertical position</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="4353"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="4363"/>
         <source>Change pitch</source>
         <translation type="unfinished">Change pitch</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="4366"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="4376"/>
         <source>Move lyrics</source>
         <translation type="unfinished">Move lyrics</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="4378"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="4388"/>
         <source>Nudge element</source>
         <translation type="unfinished">Nudge element</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="4449"/>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="4558"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="4459"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="4568"/>
         <source>Nudge</source>
         <translation type="unfinished">Nudge</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="4537"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="4547"/>
         <source>Change space before note</source>
         <translation type="unfinished">Change space before note</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="4682"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="4692"/>
         <source>Edit text</source>
         <translation type="unfinished">Edit text</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5110"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5121"/>
         <source>Keystroke edit</source>
         <extracomment>Means: an editing operation triggered by a keystroke</extracomment>
         <translation type="unfinished">Keystroke edit</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5190"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5201"/>
         <source>Move element anchors</source>
         <translation type="unfinished">Move element anchors</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5236"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5247"/>
         <source>Split measure</source>
         <translation type="unfinished">Split measure</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5251"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5262"/>
         <source>Join measures</source>
         <translation type="unfinished">Join measures</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5404"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5415"/>
         <source>Add horizontal frame</source>
         <translation type="unfinished">Add horizontal frame</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5405"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5416"/>
         <source>Add vertical frame</source>
         <translation type="unfinished">Add vertical frame</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5406"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5417"/>
         <source>Add text frame</source>
         <translation type="unfinished">Add text frame</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5407"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5418"/>
         <source>Add fretboard diagram legend</source>
         <translation type="unfinished">Add fretboard diagram legend</translation>
     </message>
     <message numerus="yes">
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5408"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5419"/>
         <source>Add %n measure(s)</source>
         <translation type="unfinished">
             <numerusform>Add %n measure(s)</numerusform>
@@ -55273,240 +55279,240 @@ The score will be saved as:
         </translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5475"/>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5510"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5486"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5521"/>
         <source>Repeat selection</source>
         <translation type="unfinished">Repeat selection</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5532"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5543"/>
         <source>Paste</source>
         <translation type="unfinished">Paste</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5602"/>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5643"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5613"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5654"/>
         <source>Delete</source>
         <translation type="unfinished">Delete</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5631"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5642"/>
         <source>Reset</source>
         <translation type="unfinished">Reset</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5659"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5670"/>
         <source>Flip direction</source>
         <translation type="unfinished">Flip direction</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5672"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5683"/>
         <source>Flip horizontally</source>
         <translation type="unfinished">Flip horizontally</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5732"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5743"/>
         <source>Add ottava</source>
         <translation type="unfinished">Add ottava</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5739"/>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5779"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5750"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5790"/>
         <location filename="../../src/notation/view/internal/dynamicpopupmodel.cpp" line="207"/>
         <source>Add hairpin</source>
         <translation type="unfinished">Add hairpin</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5840"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5851"/>
         <source>Add brackets</source>
         <translation type="unfinished">Add brackets</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5845"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5856"/>
         <source>Add braces</source>
         <translation type="unfinished">Add braces</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5850"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5861"/>
         <source>Add parentheses</source>
         <translation type="unfinished">Add parentheses</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5877"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5888"/>
         <source>Toggle accidental</source>
         <translation type="unfinished">Toggle accidental</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5920"/>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8421"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5931"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8432"/>
         <source>Toggle articulation</source>
         <translation type="unfinished">Toggle articulation</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5937"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5948"/>
         <source>Toggle augmentation dots</source>
         <translation type="unfinished">Toggle augmentation dots</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5971"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5982"/>
         <source>Add grace note</source>
         <translation type="unfinished">Add grace note</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5998"/>
-        <location filename="../../src/notation/internal/notationnoteinput.cpp" line="711"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6009"/>
+        <location filename="../../src/notation/internal/notationnoteinput.cpp" line="712"/>
         <source>Add tuplet</source>
         <translation type="unfinished">Add tuplet</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6019"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6030"/>
         <source>Set beam type</source>
         <translation type="unfinished">Set beam type</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6031"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6042"/>
         <source>Decrease duration</source>
         <translation type="unfinished">Decrease duration</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6032"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6043"/>
         <source>Increase duration</source>
         <translation type="unfinished">Increase duration</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6049"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6060"/>
         <location filename="../../src/notation/view/internal/dynamicpopupmodel.cpp" line="199"/>
         <source>Change hairpin type</source>
         <translation type="unfinished">Change hairpin type</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6092"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6103"/>
         <location filename="../../src/notation/view/internal/dynamicpopupmodel.cpp" line="159"/>
         <source>Add dynamic</source>
         <translation type="unfinished">Add dynamic</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6143"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6154"/>
         <source>Toggle layout break</source>
         <translation type="unfinished">Toggle layout break</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6150"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6161"/>
         <source>Move measure to previous system</source>
         <translation type="unfinished">Move measure to previous system</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6157"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6168"/>
         <source>Move measure to next system</source>
         <translation type="unfinished">Move measure to next system</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6164"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6175"/>
         <source>Lock/unlock selected system(s)</source>
         <translation type="unfinished">Lock/unlock selected system(s)</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6171"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6182"/>
         <source>Lock/unlock all systems</source>
         <translation type="unfinished">Lock/unlock all systems</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6178"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6189"/>
         <source>Create system from selection</source>
         <translation type="unfinished">Create system from selection</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6185"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6196"/>
         <source>Apply system lock to selection</source>
         <translation type="unfinished">Apply system lock to selection</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6195"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6206"/>
         <source>Measures per system</source>
         <translation type="unfinished">Measures per system</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6208"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6219"/>
         <source>Fit music (reflow systems)</source>
         <translation type="unfinished">Fit music (reflow systems)</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6221"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6232"/>
         <source>Transposition</source>
         <translation type="unfinished">Transposition</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6245"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6256"/>
         <source>Swap voices</source>
         <translation type="unfinished">Swap voices</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6276"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6287"/>
         <source>Add interval</source>
         <translation type="unfinished">Add interval</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6283"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6294"/>
         <source>Enter note at fret %1</source>
         <translation type="unfinished">Enter note at fret %1</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6309"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6320"/>
         <source>Change voice assignment</source>
         <translation type="unfinished">Change voice assignment</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6320"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6331"/>
         <source>Add note-anchored line</source>
         <translation type="unfinished">Add note-anchored line</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6403"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6414"/>
         <source>Add text</source>
         <translation type="unfinished">Add text</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6471"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6482"/>
         <source>Add image</source>
         <translation type="unfinished">Add image</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6490"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6501"/>
         <source>Add figured bass</source>
         <translation type="unfinished">Add figured bass</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6505"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6516"/>
         <source>Increase layout stretch</source>
         <translation type="unfinished">Increase layout stretch</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6506"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6517"/>
         <source>Decrease layout stretch</source>
         <translation type="unfinished">Decrease layout stretch</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6529"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6540"/>
         <source>Add time signature</source>
         <translation type="unfinished">Add time signature</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6540"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6551"/>
         <source>Explode</source>
         <translation type="unfinished">Explode</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6551"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6562"/>
         <source>Implode</source>
         <translation type="unfinished">Implode</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6562"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6573"/>
         <source>Realize chord symbols</source>
         <translation type="unfinished">Realize chord symbols</translation>
     </message>
     <message numerus="yes">
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6608"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6619"/>
         <source>Delete %n measure(s)</source>
         <translation type="unfinished">
             <numerusform>Delete %n measure(s)</numerusform>
@@ -55514,190 +55520,190 @@ The score will be saved as:
         </translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6619"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6630"/>
         <source>Delete range</source>
         <translation type="unfinished">Delete range</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6626"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6637"/>
         <source>Remove empty trailing measures</source>
         <translation type="unfinished">Remove empty trailing measures</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6637"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6648"/>
         <source>Fill with slashes</source>
         <translation type="unfinished">Fill with slashes</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6648"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6659"/>
         <source>Toggle rhythmic slash notation</source>
         <translation type="unfinished">Toggle rhythmic slash notation</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6655"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6666"/>
         <source>Change enharmonic spelling</source>
         <translation type="unfinished">Change enharmonic spelling</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6662"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6673"/>
         <source>Optimize enharmonic spelling</source>
         <translation type="unfinished">Optimize enharmonic spelling</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6669"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6680"/>
         <source>Regroup rhythms</source>
         <translation type="unfinished">Regroup rhythms</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6676"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6687"/>
         <source>Resequence rehearsal marks</source>
         <translation type="unfinished">Resequence rehearsal marks</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6683"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6694"/>
         <source>Reset layout stretch</source>
         <translation type="unfinished">Reset layout stretch</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6690"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6701"/>
         <source>Reset text style overrides</source>
         <translation type="unfinished">Reset text style overrides</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6697"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6708"/>
         <source>Reset beams</source>
         <translation type="unfinished">Reset beams</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6714"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6725"/>
         <source>Reset shapes and positions</source>
         <translation type="unfinished">Reset shapes and positions</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6734"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6745"/>
         <source>Reset to default layout</source>
         <translation type="unfinished">Reset to default layout</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6761"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6772"/>
         <source>Set score view settings</source>
         <translation type="unfinished">Set score view settings</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6932"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6943"/>
         <source>Navigate to lyrics</source>
         <translation type="unfinished">Navigate to lyrics</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="7061"/>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="7120"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="7072"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="7131"/>
         <source>Navigate to next syllable</source>
         <translation type="unfinished">Navigate to next syllable</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="7299"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="7310"/>
         <source>Navigate to verse</source>
         <translation type="unfinished">Navigate to verse</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="7356"/>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="7446"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="7367"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="7457"/>
         <source>Navigate to next chord symbol</source>
         <translation type="unfinished">Navigate to next chord symbol</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="7489"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="7500"/>
         <source>Navigate to chord symbol</source>
         <translation type="unfinished">Navigate to chord symbol</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="7546"/>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="7592"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="7557"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="7603"/>
         <source>Navigate to next figured bass</source>
         <translation type="unfinished">Navigate to next figured bass</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="7640"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="7651"/>
         <source>Navigate to figured bass</source>
         <translation type="unfinished">Navigate to figured bass</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="7939"/>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="7946"/>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8006"/>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8066"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="7950"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="7957"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8017"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8077"/>
         <source>Enter lyrics extension line</source>
         <translation type="unfinished">Enter lyrics extension line</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8091"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8102"/>
         <source>Add lyrics verse</source>
         <translation type="unfinished">Add lyrics verse</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8139"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8150"/>
         <source>Enter guitar bend</source>
         <translation type="unfinished">Enter guitar bend</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8212"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8223"/>
         <source>Add fretboard diagram</source>
         <translation type="unfinished">Add fretboard diagram</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8345"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8356"/>
         <source>Format text</source>
         <translation type="unfinished">Format text</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8365"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8376"/>
         <source>Toggle subscript</source>
         <translation type="unfinished">Toggle subscript</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8367"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8378"/>
         <source>Toggle superscript</source>
         <translation type="unfinished">Toggle superscript</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8369"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8380"/>
         <source>Toggle subscript/superscript</source>
         <translation type="unfinished">Toggle subscript/superscript</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8426"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8437"/>
         <source>Toggle ornament</source>
         <translation type="unfinished">Toggle ornament</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8431"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8442"/>
         <source>Toggle automatic placement</source>
         <translation type="unfinished">Toggle automatic placement</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8442"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8453"/>
         <source>Add clef</source>
         <translation type="unfinished">Add clef</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8447"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8458"/>
         <source>Add accidental</source>
         <translation type="unfinished">Add accidental</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8452"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8463"/>
         <source>Transpose semitone</source>
         <translation type="unfinished">Transpose semitone</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8458"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8469"/>
         <source>Transpose diatonically</source>
         <translation type="unfinished">Transpose diatonically</translation>
     </message>
     <message>
         <location filename="../../src/notation/internal/notationmidiinput.cpp" line="320"/>
-        <location filename="../../src/notation/internal/notationnoteinput.cpp" line="454"/>
-        <location filename="../../src/notation/internal/notationnoteinput.cpp" line="491"/>
+        <location filename="../../src/notation/internal/notationnoteinput.cpp" line="455"/>
+        <location filename="../../src/notation/internal/notationnoteinput.cpp" line="492"/>
         <source>Enter note</source>
         <translation type="unfinished">Enter note</translation>
     </message>
@@ -55707,32 +55713,32 @@ The score will be saved as:
         <translation type="unfinished">Realtime advance</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationnoteinput.cpp" line="450"/>
+        <location filename="../../src/notation/internal/notationnoteinput.cpp" line="451"/>
         <source>Add note to chord</source>
         <translation type="unfinished">Add note to chord</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationnoteinput.cpp" line="452"/>
+        <location filename="../../src/notation/internal/notationnoteinput.cpp" line="453"/>
         <source>Insert note</source>
         <translation type="unfinished">Insert note</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationnoteinput.cpp" line="478"/>
+        <location filename="../../src/notation/internal/notationnoteinput.cpp" line="479"/>
         <source>Pad note</source>
         <translation type="unfinished">Pad note</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationnoteinput.cpp" line="516"/>
+        <location filename="../../src/notation/internal/notationnoteinput.cpp" line="517"/>
         <source>Delete note</source>
         <translation type="unfinished">Delete note</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationnoteinput.cpp" line="921"/>
+        <location filename="../../src/notation/internal/notationnoteinput.cpp" line="933"/>
         <source>Double note input duration</source>
         <translation type="unfinished">Double note input duration</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationnoteinput.cpp" line="934"/>
+        <location filename="../../src/notation/internal/notationnoteinput.cpp" line="946"/>
         <source>Halve note input duration</source>
         <translation type="unfinished">Halve note input duration</translation>
     </message>

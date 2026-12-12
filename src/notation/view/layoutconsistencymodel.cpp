@@ -183,7 +183,7 @@ void LayoutConsistencyModel::updateFromReport(const LayoutFingerprintReport& rep
     muse::String shownPart;
     if (score && !score->isMaster()) {
         Excerpt* excerpt = score->excerpt();
-        if (!excerpt) {
+        if (!excerpt || !excerpt->hasFileName()) {
             emit stateChanged();
             return;
         }

@@ -312,7 +312,7 @@ Item {
             AtSpring {
                 id: leftPaneSpring
                 target: leftPane.isOpenState ? 1.0 : 0.0
-                preset: AtStyle.springSmooth
+                preset: leftPane.isOpenState ? AtStyle.springSmooth : AtStyle.springRetract
             }
 
             readonly property real openProgress: Math.max(0.0, Math.min(1.0, leftPaneSpring.value))
@@ -379,7 +379,7 @@ Item {
             AtSpring {
                 id: rightPaneSpring
                 target: rightPane.isOpenState ? 1.0 : 0.0
-                preset: AtStyle.springSmooth
+                preset: rightPane.isOpenState ? AtStyle.springSmooth : AtStyle.springRetract
             }
 
             readonly property real openProgress: Math.max(0.0, Math.min(1.0, rightPaneSpring.value))
@@ -456,7 +456,7 @@ Item {
             AtSpring {
                 id: drawerSpring
                 target: drawer.isOpenState ? 1.0 : 0.0
-                preset: AtStyle.springSmooth
+                preset: drawer.isOpenState ? AtStyle.springSmooth : AtStyle.springRetract
             }
 
             readonly property real openProgress: Math.max(0.0, Math.min(1.0, drawerSpring.value))

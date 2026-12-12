@@ -65,6 +65,7 @@ class AbstractNotationPaintView : public muse::uicomponents::QuickPaintedView, p
     Q_PROPERTY(QRectF viewport READ viewport_property NOTIFY viewportChanged)
 
     Q_PROPERTY(bool publishMode READ publishMode WRITE setPublishMode NOTIFY publishModeChanged)
+    Q_PROPERTY(QVariant pinnedNotation READ pinnedNotation WRITE setPinnedNotation NOTIFY pinnedNotationChanged)
 
     Q_PROPERTY(bool isMainView READ isMainView WRITE setIsMainView NOTIFY isMainViewChanged)
 
@@ -147,6 +148,8 @@ public:
 
     INotationInteractionPtr notationInteraction() const override;
     INotationPlaybackPtr notationPlayback() const override;
+    INotationPtr currentNotation() const override { return notation(); }
+    bool isPinnedNotation() const override { return m_hasPinnedNotation; }
 
     QQuickItem* asItem() override;
 
@@ -163,6 +166,9 @@ public:
 
     bool publishMode() const;
     void setPublishMode(bool arg);
+
+    QVariant pinnedNotation() const;
+    void setPinnedNotation(const QVariant& notation);
 
     bool isMainView() const;
     void setIsMainView(bool isMainView);
@@ -199,6 +205,8 @@ signals:
     void matrixChanged();
     void viewportChanged();
     void publishModeChanged();
+    void pinnedNotationChanged();
+    void pinnedNotationInvalidated();
 
     void activeFocusRequested();
 
@@ -264,6 +272,9 @@ private:
 
     bool canReceiveAction(const muse::actions::ActionCode& actionCode) const override;
     void onCurrentNotationChanged();
+    void applyNotation(INotationPtr newNotation);
+    void watchPinnedNotationLifetime();
+    bool isPinnedNotationStillValid() const;
     bool isInited() const;
 
     bool doMoveCanvas(qreal dx, qreal dy);
@@ -323,6 +334,9 @@ private:
     void onViewportInsetsChanged(const muse::RectF& previousSafeRect);
 
     INotationPtr m_notation;
+    bool m_hasPinnedNotation = false;
+    INotationWeakPtr m_pinnedNotation;
+    muse::async::Asyncable m_pinnedMasterReceiver;
     muse::draw::Transform m_matrix;
 
     bool m_loadCalled = false;
