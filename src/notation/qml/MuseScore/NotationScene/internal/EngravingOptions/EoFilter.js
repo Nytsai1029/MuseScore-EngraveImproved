@@ -104,25 +104,41 @@ function words(text) {
     })
 }
 
+//! NOTE: Bounded string-only memoization caches so per-keystroke filtering never re-scans
+//! the 67 bilingual synonym groups or re-runs camelCase regexes across ~1,200 options.
+//! IMPORTANT: Never store QObject / JS object keys in WeakMap/WeakSet here — in Qt 6.10 QV4,
+//! WeakMapCtor::construct skips MemoryManager::registerWeakMap() when setProtoFromNewTarget()
+//! succeeds, leaving dangling Heap::Base* pointers in ESTable::m_keys after GC (SIGSEGV on
+//! re-opening the dialog), and QV4's ESTable is an O(N) linear scan anyway.
+var _splitCache = Object.create(null)
+var _splitCacheCount = 0
+var _expandCache = Object.create(null)
+var _expandCacheCount = 0
+
 //! NOTE: splits camelCase, PascalCase, kebab-case and snake_case tokens while keeping the original token intact
 function splitCamelCase(text) {
     if (!Boolean(text)) {
         return ""
     }
     var raw = String(text)
+    var cached = _splitCache[raw]
+    if (cached !== undefined) {
+        return cached
+    }
+
     var split = raw
         .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
         .replace(/([A-Z]+)([A-Z][a-z])/g, "$1 $2")
         .replace(/[_-]+/g, " ")
-    return split !== raw ? (raw + " " + split) : raw
+    var result = split !== raw ? (raw + " " + split) : raw
+    if (_splitCacheCount >= 2048) {
+        _splitCache = Object.create(null)
+        _splitCacheCount = 0
+    }
+    _splitCache[raw] = result
+    ++_splitCacheCount
+    return result
 }
-
-//! NOTE: Memoization caches (bounded / WeakMap-backed) so per-keystroke filtering never re-scans
-//! the 67 bilingual synonym groups or re-runs camelCase regexes across ~900 options.
-var _expandCache = Object.create(null)
-var _expandCacheCount = 0
-var _optionSidsCache = (typeof WeakMap === "function") ? new WeakMap() : null
-var _searchedTextCache = (typeof WeakMap === "function") ? new WeakMap() : null
 
 //! NOTE: expands normalized lowercase text with bilingual engraving synonyms (memoized by input text)
 function expandSearchText(rawText) {
@@ -167,48 +183,35 @@ function expandSearchText(rawText) {
     return expanded
 }
 
-//! NOTE: the names of the style values of an option; none for a picture or a paragraph
-function optionSids(option) {
+function collectOptionSids(option, out) {
     if (!Boolean(option)) {
-        return []
+        return
     }
-    if (_optionSidsCache) {
-        try {
-            var cached = _optionSidsCache.get(option)
-            if (cached !== undefined) {
-                return cached
-            }
-        } catch (e) {
-        }
-    }
-
-    var result = []
 
     if (option.kind === "grid") {
         var cells = option.cells
         for (var c = 0; Boolean(cells) && c < cells.length; ++c) {
             if (cells[c].kind !== "gap") {
-                result = result.concat(optionSids(cells[c]))
+                collectOptionSids(cells[c], out)
             }
         }
-    } else {
-        if (Boolean(option.sid)) {
-            result.push(option.sid)
-        }
-
-        var extra = option.extraSids
-        for (var i = 0; Boolean(extra) && i < extra.length; ++i) {
-            result.push(extra[i])
-        }
+        return
     }
 
-    if (_optionSidsCache) {
-        try {
-            _optionSidsCache.set(option, result)
-        } catch (e) {
-        }
+    if (Boolean(option.sid)) {
+        out.push(option.sid)
     }
 
+    var extra = option.extraSids
+    for (var i = 0; Boolean(extra) && i < extra.length; ++i) {
+        out.push(extra[i])
+    }
+}
+
+//! NOTE: the names of the style values of an option; none for a picture or a paragraph
+function optionSids(option) {
+    var result = []
+    collectOptionSids(option, result)
     return result
 }
 
@@ -216,7 +219,7 @@ function sectionSids(section) {
     var result = []
 
     for (var i = 0; i < section.options.length; ++i) {
-        result = result.concat(optionSids(section.options[i]))
+        collectOptionSids(section.options[i], result)
     }
 
     return result
@@ -226,10 +229,28 @@ function pageSids(page) {
     var result = []
 
     for (var i = 0; i < page.sections.length; ++i) {
-        result = result.concat(sectionSids(page.sections[i]))
+        var options = page.sections[i].options
+        for (var j = 0; j < options.length; ++j) {
+            collectOptionSids(options[j], result)
+        }
     }
 
     return result
+}
+
+function appendList(dst, list) {
+    if (!Boolean(list)) {
+        return
+    }
+    if (typeof list === "string") {
+        dst.push(list)
+        return
+    }
+    for (var i = 0; i < list.length; ++i) {
+        if (Boolean(list[i])) {
+            dst.push(list[i])
+        }
+    }
 }
 
 function joined(texts) {
@@ -239,18 +260,8 @@ function joined(texts) {
 }
 
 //! NOTE: the text in which an option is searched: its own, split Sid tokens, bilingual synonyms,
-//! the titles of its choices, and the titles/code/group of its section and page (memoized per option)
+//! the titles of its choices, and the titles/code/group of its section and page
 function searchedText(option, section, page) {
-    if (_searchedTextCache && Boolean(option)) {
-        try {
-            var entry = _searchedTextCache.get(option)
-            if (entry !== undefined && entry.section === section && entry.page === page) {
-                return entry.text
-            }
-        } catch (e) {
-        }
-    }
-
     var texts = [
         option.fullTitle,
         option.hint,
@@ -260,7 +271,8 @@ function searchedText(option, section, page) {
         splitCamelCase(page.code),
         page.group
     ]
-    texts = texts.concat(option.keywords, page.keywords)
+    appendList(texts, option.keywords)
+    appendList(texts, page.keywords)
 
     var extra = option.extraSids
     for (var e = 0; Boolean(extra) && e < extra.length; ++e) {
@@ -269,7 +281,7 @@ function searchedText(option, section, page) {
 
     if (Boolean(option.grid)) {
         texts.push(option.grid.hint)
-        texts = texts.concat(option.grid.keywords)
+        appendList(texts, option.grid.keywords)
     }
 
     var choices = option.choices
@@ -285,14 +297,7 @@ function searchedText(option, section, page) {
         texts.push(splitCamelCase(curves[j].distanceSid))
     }
 
-    var result = expandSearchText(joined(texts))
-    if (_searchedTextCache && Boolean(option)) {
-        try {
-            _searchedTextCache.set(option, { section: section, page: page, text: result })
-        } catch (e) {
-        }
-    }
-    return result
+    return expandSearchText(joined(texts))
 }
 
 function hasAllWords(text, searchWords) {

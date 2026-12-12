@@ -26,13 +26,18 @@
 #include <cmath>
 #include <functional>
 #include <map>
+#include <memory>
 #include <set>
+#include <vector>
 
 #include <QDir>
 #include <QDirIterator>
 #include <QFile>
 #include <QFileInfo>
 #include <QJSEngine>
+#include <QObject>
+#include <QQmlComponent>
+#include <QQmlEngine>
 #include <QRegularExpression>
 #include <QString>
 #include <QStringList>
@@ -599,6 +604,129 @@ TEST_F(Notation_EngravingOptionsPagesTests, eoFilterCollectsGridSidsAndSearchesG
     EXPECT_TRUE(result.property("camelMatch").toBool());
     EXPECT_TRUE(result.property("sidMatch").toBool());
     EXPECT_TRUE(result.property("slurZhMatch").toBool());
+}
+
+/**
+ * @TEST_CASE eoFilterAvoidsWeakMapAndSurvivesGcAcrossSessions
+ * @details EoFilter.js (.pragma library) must not retain object references in WeakMap/WeakSet
+ *          (Qt 6.10 QV4::WeakMapCtor::construct skips registerWeakMap when setProtoFromNewTarget succeeds,
+ *          leaving dangling keys after GC) and must survive repeated dialog open/close + GC cycles.
+ */
+TEST_F(Notation_EngravingOptionsPagesTests, eoFilterAvoidsWeakMapAndSurvivesGcAcrossSessions)
+{
+    const QString rawSource = readText(OPTIONS_DIR + "/EoFilter.js");
+    ASSERT_FALSE(rawSource.isEmpty());
+
+    // Guardrail: never re-introduce WeakMap / WeakSet into executable code of the .pragma library filter module
+    QString codeOnly = rawSource;
+    codeOnly.remove(QRegularExpression(R"(/\*[\s\S]*?\*/)"));
+    codeOnly.remove(QRegularExpression(R"(//[^\n]*)"));
+    EXPECT_FALSE(codeOnly.contains(QRegularExpression(R"(\bWeak(?:Map|Set)\b)")))
+        << "EoFilter.js must not use WeakMap/WeakSet (crashes on Qt 6.10 QV4 after GC)";
+
+    QString source = rawSource;
+    source.replace(".pragma library", "");
+
+    QQmlEngine engine;
+    const QJSValue loadResult = engine.evaluate(source, "EoFilter.js");
+    ASSERT_FALSE(loadResult.isError()) << loadResult.toString().toStdString();
+
+    QQmlComponent optionComp(&engine);
+    optionComp.setData(R"qml(
+        import QtQml
+        QtObject {
+            property string kind: "number"
+            property string sid: ""
+            property var extraSids: []
+            property bool visible: true
+            property string fullTitle: ""
+            property string hint: ""
+            property var keywords: []
+        }
+    )qml", QUrl());
+    ASSERT_TRUE(optionComp.isReady()) << "status=" << optionComp.status()
+                                      << " err=" << optionComp.errorString().toStdString();
+
+    const QJSValue runBatch = engine.evaluate(R"js(
+        (function(qOptions, roundIndex) {
+            var page = {
+                code: "slurs",
+                title: "Slurs",
+                group: "Notes and rests",
+                keywords: ["curve"],
+                sections: []
+            };
+            var section = {
+                title: "Collision avoidance",
+                visible: true,
+                options: qOptions
+            };
+            page.sections.push(section);
+
+            var sids = pageSids(page);
+            var shownCount = shownOptionCountOfPage(page, ["连音线", "距离"], false, null);
+
+            // Also exercise undefined optional fields, splitCamelCase caching, and plain JS objects
+            var minimalOpt = {
+                kind: "toggle",
+                sid: "ledgerLineAutoCut",
+                visible: true,
+                fullTitle: "Auto-cut ledger lines"
+            };
+            var minimalSection = { title: "Ledger lines", visible: true, options: [minimalOpt] };
+            var minimalPage = { code: "notes", title: "Notes", group: "Notes", sections: [minimalSection] };
+            var minimalShown = isOptionShown(minimalOpt, minimalSection, minimalPage, ["加线", "裁切"], false, null);
+            var minimalSids = optionSids(minimalOpt);
+            var splitFirst = splitCamelCase("ledgerLineAutoCut");
+            var splitSecond = splitCamelCase("ledgerLineAutoCut");
+
+            return {
+                round: roundIndex,
+                sidCount: sids.length,
+                shownCount: shownCount,
+                minimalShown: minimalShown,
+                minimalSidCount: minimalSids.length,
+                splitStable: splitFirst === splitSecond && splitFirst.indexOf("ledger Line Auto Cut") >= 0
+            };
+        })
+    )js");
+    ASSERT_TRUE(runBatch.isCallable()) << runBatch.toString().toStdString();
+
+    constexpr int ROUNDS = 5;
+    constexpr int OPTIONS_PER_ROUND = 128;
+
+    for (int round = 0; round < ROUNDS; ++round) {
+        std::vector<std::unique_ptr<QObject>> ownedOptions;
+        ownedOptions.reserve(OPTIONS_PER_ROUND);
+
+        QJSValue jsOptions = engine.newArray(OPTIONS_PER_ROUND);
+        for (int i = 0; i < OPTIONS_PER_ROUND; ++i) {
+            std::unique_ptr<QObject> opt(optionComp.create());
+            ASSERT_NE(opt, nullptr);
+            opt->setProperty("sid", QStringLiteral("slurMinDistance_%1_%2").arg(round).arg(i));
+            opt->setProperty("fullTitle", QStringLiteral("Autoplace min. distance %1").arg(i));
+
+            QQmlEngine::setObjectOwnership(opt.get(), QQmlEngine::CppOwnership);
+            jsOptions.setProperty(static_cast<quint32>(i), engine.newQObject(opt.get()));
+            ownedOptions.push_back(std::move(opt));
+        }
+
+        const QJSValue res = runBatch.call({ jsOptions, round });
+        ASSERT_FALSE(res.isError()) << "round " << round << ": " << res.toString().toStdString();
+        EXPECT_EQ(res.property("sidCount").toInt(), OPTIONS_PER_ROUND);
+        EXPECT_EQ(res.property("shownCount").toInt(), OPTIONS_PER_ROUND);
+        EXPECT_TRUE(res.property("minimalShown").toBool());
+        EXPECT_EQ(res.property("minimalSidCount").toInt(), 1);
+        EXPECT_TRUE(res.property("splitStable").toBool());
+
+        // Destroy the dialog's QML QtObject option wrappers and force full GC before the next "dialog open"
+        jsOptions = QJSValue();
+        ownedOptions.clear();
+        engine.collectGarbage();
+        // Allocate temporary JS objects to trigger block reuse in QV4's BlockAllocator
+        engine.evaluate("(function() { var tmp = []; for (var k = 0; k < 2000; ++k) { tmp.push({ a: k, b: k + 1 }); } })()");
+        engine.collectGarbage();
+    }
 }
 
 /**
