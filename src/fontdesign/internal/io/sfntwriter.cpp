@@ -410,6 +410,176 @@ std::vector<uint8_t> buildPost()
     return out;
 }
 
+void patchU16(std::vector<uint8_t>& buf, size_t at, uint16_t v)
+{
+    buf[at] = static_cast<uint8_t>((v >> 8) & 0xFF);
+    buf[at + 1] = static_cast<uint8_t>(v & 0xFF);
+}
+
+//! GSUB v1.0：DFLT 脚本 → DefaultLangSys → liga 特性 → LookupType 4 (LigatureSubstFormat1)。
+std::vector<uint8_t> buildGsub(const std::vector<SfntWriter::Ligature>& ligatures,
+                               uint16_t numGlyphs, bool& overflow)
+{
+    overflow = false;
+
+    std::map<uint16_t, std::vector<SfntWriter::Ligature> > groups;
+    for (const SfntWriter::Ligature& lig : ligatures) {
+        if (lig.components.size() < 2 || lig.ligatureGlyph == 0 || lig.ligatureGlyph >= numGlyphs) {
+            continue;
+        }
+        bool valid = true;
+        for (uint16_t gid : lig.components) {
+            if (gid == 0 || gid >= numGlyphs) {
+                valid = false;
+                break;
+            }
+        }
+        if (!valid) {
+            continue;
+        }
+
+        auto& list = groups[lig.components.front()];
+        const bool duplicate = std::any_of(list.begin(), list.end(), [&](const SfntWriter::Ligature& existing) {
+            return existing.components == lig.components;
+        });
+        if (!duplicate) {
+            list.push_back(lig);
+        }
+    }
+
+    if (groups.empty()) {
+        return {};
+    }
+
+    for (auto& pair : groups) {
+        auto& list = pair.second;
+        // OpenType LookupType 4 顺序匹配首个命中项：长序列必须排在短前缀之前
+        std::sort(list.begin(), list.end(), [](const SfntWriter::Ligature& a, const SfntWriter::Ligature& b) {
+            if (a.components.size() != b.components.size()) {
+                return a.components.size() > b.components.size();
+            }
+            return a.components < b.components;
+        });
+    }
+
+    const uint16_t ligSetCount = static_cast<uint16_t>(groups.size());
+
+    // LigatureSubstFormat1 subtable
+    std::vector<uint8_t> subtable;
+    appendU16(subtable, 1); // substFormat = 1
+    const size_t covOffsetPos = subtable.size();
+    appendU16(subtable, 0); // coverageOffset placeholder
+    appendU16(subtable, ligSetCount);
+    const size_t ligSetOffsetsPos = subtable.size();
+    for (uint16_t i = 0; i < ligSetCount; ++i) {
+        appendU16(subtable, 0); // ligatureSetOffset placeholder
+    }
+
+    // CoverageFormat1（glyphArray 按 std::map 键严格升序）
+    if (subtable.size() > 0xFFFF) {
+        overflow = true;
+        return {};
+    }
+    patchU16(subtable, covOffsetPos, static_cast<uint16_t>(subtable.size()));
+    appendU16(subtable, 1); // coverageFormat = 1
+    appendU16(subtable, ligSetCount);
+    for (const auto& pair : groups) {
+        appendU16(subtable, pair.first);
+    }
+
+    size_t setIdx = 0;
+    for (const auto& pair : groups) {
+        if (subtable.size() > 0xFFFF) {
+            overflow = true;
+            return {};
+        }
+        patchU16(subtable, ligSetOffsetsPos + setIdx * 2, static_cast<uint16_t>(subtable.size()));
+        ++setIdx;
+
+        const auto& list = pair.second;
+        const uint16_t ligCount = static_cast<uint16_t>(list.size());
+
+        std::vector<uint8_t> ligSet;
+        appendU16(ligSet, ligCount);
+        const size_t ligOffsetsPos = ligSet.size();
+        for (uint16_t j = 0; j < ligCount; ++j) {
+            appendU16(ligSet, 0); // ligatureOffset placeholder
+        }
+
+        for (size_t j = 0; j < list.size(); ++j) {
+            if (ligSet.size() > 0xFFFF) {
+                overflow = true;
+                return {};
+            }
+            patchU16(ligSet, ligOffsetsPos + j * 2, static_cast<uint16_t>(ligSet.size()));
+            const SfntWriter::Ligature& lig = list[j];
+            appendU16(ligSet, lig.ligatureGlyph);
+            appendU16(ligSet, static_cast<uint16_t>(lig.components.size()));
+            for (size_t k = 1; k < lig.components.size(); ++k) {
+                appendU16(ligSet, lig.components[k]);
+            }
+        }
+
+        subtable.insert(subtable.end(), ligSet.begin(), ligSet.end());
+    }
+
+    // ScriptList (20 bytes): DFLT -> DefaultLangSys -> feature 0
+    std::vector<uint8_t> scriptList;
+    appendU16(scriptList, 1); // scriptCount
+    scriptList.insert(scriptList.end(), { 'D', 'F', 'L', 'T' });
+    appendU16(scriptList, 8); // scriptOffset
+    // Script table (at offset 8)
+    appendU16(scriptList, 4); // defaultLangSysOffset (8 + 4 = 12)
+    appendU16(scriptList, 0); // langSysCount
+    // LangSys table (at offset 12)
+    appendU16(scriptList, 0);      // lookupOrderOffset
+    appendU16(scriptList, 0xFFFF); // requiredFeatureIndex (none)
+    appendU16(scriptList, 1);      // featureIndexCount
+    appendU16(scriptList, 0);      // featureIndices[0]
+
+    // FeatureList (14 bytes): liga -> lookup 0
+    std::vector<uint8_t> featureList;
+    appendU16(featureList, 1); // featureCount
+    featureList.insert(featureList.end(), { 'l', 'i', 'g', 'a' });
+    appendU16(featureList, 8); // featureOffset
+    // Feature table (at offset 8)
+    appendU16(featureList, 0); // featureParamsOffset
+    appendU16(featureList, 1); // lookupIndexCount
+    appendU16(featureList, 0); // lookupListIndices[0]
+
+    // LookupList: 1 lookup (LookupType 4, Ligature Substitution)
+    std::vector<uint8_t> lookupList;
+    appendU16(lookupList, 1); // lookupCount
+    appendU16(lookupList, 4); // lookupOffsets[0]
+    // Lookup table (at offset 4)
+    appendU16(lookupList, 4); // lookupType = 4 (Ligature)
+    appendU16(lookupList, 0); // lookupFlag = 0
+    appendU16(lookupList, 1); // subTableCount = 1
+    appendU16(lookupList, 8); // subtableOffsets[0] (4 + 8 = 12)
+    lookupList.insert(lookupList.end(), subtable.begin(), subtable.end());
+
+    // GSUB v1.0 header (10 bytes)
+    const size_t scriptListOffset = 10;
+    const size_t featureListOffset = scriptListOffset + scriptList.size();
+    const size_t lookupListOffset = featureListOffset + featureList.size();
+    if (lookupListOffset > 0xFFFF) {
+        overflow = true;
+        return {};
+    }
+
+    std::vector<uint8_t> out;
+    out.reserve(lookupListOffset + lookupList.size());
+    appendU16(out, 1); // majorVersion
+    appendU16(out, 0); // minorVersion
+    appendU16(out, static_cast<uint16_t>(scriptListOffset));
+    appendU16(out, static_cast<uint16_t>(featureListOffset));
+    appendU16(out, static_cast<uint16_t>(lookupListOffset));
+    out.insert(out.end(), scriptList.begin(), scriptList.end());
+    out.insert(out.end(), featureList.begin(), featureList.end());
+    out.insert(out.end(), lookupList.begin(), lookupList.end());
+    return out;
+}
+
 struct Table {
     char tag[4];
     std::vector<uint8_t> data;
@@ -451,6 +621,17 @@ Ret SfntWriter::write(const Input& input, std::vector<uint8_t>& out)
 
     std::vector<Table> tables;
     tables.push_back({ { 'C', 'F', 'F', ' ' }, input.cffTable });
+    if (!input.ligatures.empty()) {
+        bool gsubOverflow = false;
+        std::vector<uint8_t> gsub = buildGsub(input.ligatures, numGlyphs, gsubOverflow);
+        if (gsubOverflow) {
+            return make_ret(Ret::Code::UnknownError,
+                            std::string("sfnt: GSUB ligature table exceeds 16-bit offset limit"));
+        }
+        if (!gsub.empty()) {
+            tables.push_back({ { 'G', 'S', 'U', 'B' }, std::move(gsub) });
+        }
+    }
     tables.push_back({ { 'O', 'S', '/', '2' }, buildOS2(input.metrics) });
     std::vector<uint8_t> cmap = buildCmap(input.cmap);
     if (cmap.empty()) {
