@@ -18,9 +18,13 @@ jobs:
       - name: Check public documentation
         run: |
           test -s README.md
-          test -s docs/releases/beta.md
+          test -s README.zh-CN.md
+          test -s docs/releases/alpha.md
+          test -s examples/README.md
+          test -s examples/Träumerei.msdz
+          test -s examples/Träumerei.png
           grep -q "MuseScore Engrave Improved" README.md
-          grep -q "Beta" docs/releases/beta.md
+          grep -q "Alpha" docs/releases/alpha.md
 
       - name: Check local artifact ignore rules
         run: |
