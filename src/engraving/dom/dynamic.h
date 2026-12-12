@@ -131,6 +131,7 @@ public:
 
     void findAdjacentHairpins();
 
+    IEngravingFontPtr dynamicEngravingFont() const;
     Shape symShapeWithCutouts(SymId id) const override;
 
     static Dyn dynInfo(DynamicType type);

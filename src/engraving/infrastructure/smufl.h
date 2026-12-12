@@ -23,10 +23,12 @@
 #define MU_ENGRAVING_SMUFL_H
 
 #include <array>
+#include <functional>
 #include <map>
+#include <vector>
 
 #include "types/string.h"
-#include "types/symid.h"
+#include "../types/symid.h"
 
 namespace mu::engraving {
 class Smufl
@@ -42,8 +44,19 @@ public:
         bool isValid() const { return smuflCode != 0 || musicSymBlockCode != 0; }
     };
 
+    struct DynamicLigatureRun {
+        size_t start = 0;
+        size_t length = 0;
+        SymId symId = SymId::noSym;
+        char32_t code = 0;
+    };
+
     static const Code code(SymId id);
     static char32_t smuflCode(SymId id);
+
+    static muse::String composeDynamicLigatures(const muse::String& text,
+                                                const std::function<bool(SymId, char32_t)>& hasGlyph,
+                                                std::vector<DynamicLigatureRun>* foldedRuns = nullptr);
 
     static const std::map<muse::String, std::vector<SymId> >& smuflRanges();
     static constexpr const char* SMUFL_ALL_SYMBOLS = "All symbols";

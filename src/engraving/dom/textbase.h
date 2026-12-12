@@ -28,6 +28,7 @@
 
 #include "modularity/ioc.h"
 #include "../iengravingfontsprovider.h"
+#include "../infrastructure/smufl.h"
 
 #include "engravingitem.h"
 #include "property.h"
@@ -237,6 +238,8 @@ public:
     TextFragment split(int column);
     void draw(muse::draw::Painter*, const TextBase*) const;
     muse::draw::Font font(const TextBase*) const;
+    String renderedText(const TextBase*, const muse::draw::Font& resolvedFont,
+                        std::vector<Smufl::DynamicLigatureRun>* foldedRuns = nullptr) const;
     int columns() const;
     void changeFormat(FormatId id, const FormatValue& data);
 };

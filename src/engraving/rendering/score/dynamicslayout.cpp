@@ -86,10 +86,13 @@ void DynamicsLayout::doLayoutDynamic(Dynamic* item, Dynamic::LayoutData* ldata, 
 
     // Use SMuFL optical center for dynamic if available
     SymId symId = TConv::symId(item->dynamicType());
-    double opticalCenter = item->symSmuflAnchor(symId, SmuflAnchorId::opticalCenter).x();
+    IEngravingFontPtr dynFont = item->dynamicEngravingFont();
+    const double symMag = item->magS();
+    double opticalCenter = dynFont->smuflAnchor(symId, SmuflAnchorId::opticalCenter, symMag).x();
     if (symId != SymId::noSym && opticalCenter && conf.styleB(Sid::dynamicsUseOpticalCenter)) {
-        double symWidth = item->symBbox(symId).width();
-        double offset = symWidth / 2 - opticalCenter + item->symBbox(symId).left();
+        const RectF symBox = dynFont->bbox(symId, symMag);
+        double symWidth = symBox.width();
+        double offset = symWidth / 2 - opticalCenter + symBox.left();
         double spatiumScaling = item->spatium() / conf.spatium();
         offset *= spatiumScaling;
         ldata->moveX(offset);

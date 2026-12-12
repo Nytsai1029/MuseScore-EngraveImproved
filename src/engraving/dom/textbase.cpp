@@ -849,6 +849,66 @@ bool TextFragment::operator ==(const TextFragment& f) const
     return format == f.format && text == f.text;
 }
 
+static IEngravingFontPtr primaryMusicSymbolFont(const TextBase* t, const IEngravingFontsProvider* fonts)
+{
+    if (!fonts) {
+        return nullptr;
+    }
+    if (t->isDynamic() && t->style().styleB(Sid::dynamicsOverrideFont)) {
+        return fonts->fontByName(t->style().styleSt(Sid::dynamicsFont).toStdString());
+    }
+    return fonts->fontByName(t->style().styleSt(Sid::musicalSymbolFont).toStdString());
+}
+
+static String composeScoreTextDynamicLigatures(const String& text, Font::Type fontType,
+                                               const IEngravingFont* engravingFont,
+                                               const FontMetrics* fm,
+                                               std::vector<Smufl::DynamicLigatureRun>* foldedRuns = nullptr)
+{
+    if (fontType == Font::Type::MusicSymbol && engravingFont) {
+        return Smufl::composeDynamicLigatures(text, [engravingFont](SymId id, char32_t) {
+            return engravingFont->isValid(id);
+        }, foldedRuns);
+    }
+    if (fontType == Font::Type::MusicSymbolText && fm) {
+        return Smufl::composeDynamicLigatures(text, [fm](SymId, char32_t code) {
+            return fm->inFontUcs4(code) && !fm->tightBoundingRect(String::fromUcs4(code)).isEmpty();
+        }, foldedRuns);
+    }
+    if (foldedRuns) {
+        foldedRuns->clear();
+    }
+    return text;
+}
+
+static double fragmentPrefixWidth(const FontMetrics& fm,
+                                  const String& displayText,
+                                  const std::vector<Smufl::DynamicLigatureRun>& runs,
+                                  size_t logicalIdx)
+{
+    if (runs.empty()) {
+        return fm.width(displayText.left(logicalIdx));
+    }
+
+    size_t delta = 0;
+    for (const Smufl::DynamicLigatureRun& run : runs) {
+        if (logicalIdx <= run.start) {
+            break;
+        }
+        const size_t runEnd = run.start + run.length;
+        if (logicalIdx < runEnd) {
+            const size_t displayStart = run.start - delta;
+            const double xStart = displayStart > 0 ? fm.width(displayText.left(displayStart)) : 0.0;
+            const double xEnd = fm.width(displayText.left(displayStart + 1));
+            const double ratio = static_cast<double>(logicalIdx - run.start) / static_cast<double>(run.length);
+            return xStart + (xEnd - xStart) * ratio;
+        }
+        delta += run.length - 1;
+    }
+
+    return fm.width(displayText.left(logicalIdx - delta));
+}
+
 //---------------------------------------------------------
 //   draw
 //---------------------------------------------------------
@@ -856,12 +916,13 @@ bool TextFragment::operator ==(const TextFragment& f) const
 void TextFragment::draw(Painter* p, const TextBase* t) const
 {
     Font f(font(t));
+    const String drawText = renderedText(t, f);
     f.setPointSizeF(f.pointSizeF() * MScore::pixelRatio);
 #ifndef Q_OS_MACOS
-    TextBase::drawTextWorkaround(p, f, pos, text);
+    TextBase::drawTextWorkaround(p, f, pos, drawText);
 #else
     p->setFont(f);
-    p->drawText(pos, text);
+    p->drawText(pos, drawText);
 #endif
 }
 
@@ -907,6 +968,7 @@ Font TextFragment::font(const TextBase* t) const
     String family;
     Font::Type fontType = Font::Type::Unknown;
     if (format.fontFamily() == "ScoreText") {
+        IEngravingFontPtr scoreFont;
         if (t->isDynamic()
             || t->isStringTunings()
             || t->isPlayTechAnnotation()
@@ -915,17 +977,13 @@ Font TextFragment::font(const TextBase* t) const
             || t->textStyleType() == TextStyleType::TUPLET
             || t->textStyleType() == TextStyleType::PEDAL
             ) {
-            std::string fontName = engravingFonts()->fontByName(t->style().styleSt(Sid::musicalSymbolFont).toStdString())->family();
-            family = String::fromStdString(fontName);
+            scoreFont = primaryMusicSymbolFont(t, engravingFonts().get());
+            family = String::fromStdString(scoreFont->family());
             fontType = Font::Type::MusicSymbol;
             if (!t->isStringTunings()) {
                 m = MUSICAL_SYMBOLS_DEFAULT_FONT_SIZE;
                 if (t->isDynamic()) {
                     m *= t->getProperty(Pid::DYNAMICS_SIZE).toDouble() * spatiumScaling;
-                    if (t->style().styleB(Sid::dynamicsOverrideFont)) {
-                        std::string fontName2 = engravingFonts()->fontByName(t->style().styleSt(Sid::dynamicsFont).toStdString())->family();
-                        family = String::fromStdString(fontName2);
-                    }
                 } else {
                     for (const auto& a : *textStyle(t->textStyleType())) {
                         if (a.type == TextStylePropertyType::MusicalSymbolsScale) {
@@ -955,16 +1013,22 @@ Font TextFragment::font(const TextBase* t) const
         // check if all symbols are available
         font.setFamily(family, fontType);
         font.setNoFontMerging(true);
+        assert(m > 0.0);
+        font.setPointSizeF(m * t->mag());
         FontMetrics fm(font);
 
+        const String checkText = muse::RealIsNull(t->textLetterSpacing())
+                                 ? composeScoreTextDynamicLigatures(text, fontType, scoreFont.get(), &fm)
+                                 : text;
+
         bool fail = false;
-        for (size_t i = 0; i < text.size(); ++i) {
-            const Char& c = text.at(i);
+        for (size_t i = 0; i < checkText.size(); ++i) {
+            const Char& c = checkText.at(i);
             if (c.isHighSurrogate()) {
-                if (i + 1 == text.size()) {
+                if (i + 1 == checkText.size()) {
                     ASSERT_X("bad string");
                 }
-                const Char& c2 = text.at(i + 1);
+                const Char& c2 = checkText.at(i + 1);
                 ++i;
                 char32_t v = Char::surrogateToUcs4(c, c2);
                 if (!fm.inFontUcs4(v)) {
@@ -1000,6 +1064,33 @@ Font TextFragment::font(const TextBase* t) const
     font.setPointSizeF(m * t->mag());
     font.setLetterSpacing(t->textLetterSpacing());
     return font;
+}
+
+String TextFragment::renderedText(const TextBase* t, const Font& resolvedFont,
+                                  std::vector<Smufl::DynamicLigatureRun>* foldedRuns) const
+{
+    if (foldedRuns) {
+        foldedRuns->clear();
+    }
+    if (format.fontFamily() != u"ScoreText" || text.size() < 2 || !muse::RealIsNull(resolvedFont.letterSpacing())) {
+        return text;
+    }
+
+    const Font::Type fontType = resolvedFont.type();
+    if (fontType == Font::Type::MusicSymbol) {
+        IEngravingFontPtr ef = primaryMusicSymbolFont(t, engravingFonts().get());
+        if (!ef || String::fromStdString(ef->family()) != resolvedFont.family().id()) {
+            ef = engravingFonts() ? engravingFonts()->fallbackFont() : nullptr;
+        }
+        return composeScoreTextDynamicLigatures(text, fontType, ef.get(), nullptr, foldedRuns);
+    }
+
+    if (fontType == Font::Type::MusicSymbolText) {
+        FontMetrics fm(resolvedFont);
+        return composeScoreTextDynamicLigatures(text, fontType, nullptr, &fm, foldedRuns);
+    }
+
+    return text;
 }
 
 //---------------------------------------------------------
@@ -1107,22 +1198,25 @@ void TextBlock::layout(const TextBase* t)
                 f.pos.setY(0.0);
             }
 
+            const String displayText = f.renderedText(t, fragmentFont);
+
             // Optimization: don't calculate character position
             // for the next fragment if there is no next fragment
             if (fi != fiLast) {
-                const double w  = fm.width(f.text);
+                const double w  = fm.width(displayText);
                 x += w;
             }
 
             double yOffset = musicSymbolBaseLineAdjust(t, f, fi);
             f.pos.ry() -= yOffset;
 
-            RectF textBRect = fm.tightBoundingRect(f.text).translated(f.pos);
-            bool useDynamicSymShape = fragmentFont.type() == Font::Type::MusicSymbol && t->isDynamic();
+            RectF textBRect = fm.tightBoundingRect(displayText).translated(f.pos);
+            bool useDynamicSymShape = fragmentFont.type() == Font::Type::MusicSymbol && t->isDynamic()
+                                      && muse::RealIsNull(fragmentFont.letterSpacing());
             if (useDynamicSymShape) {
                 const Dynamic* dyn = toDynamic(t);
                 SymId symId = TConv::symId(dyn->dynamicType());
-                if (symId != SymId::noSym) {
+                if (symId != SymId::noSym && dyn->dynamicEngravingFont()->isValid(symId)) {
                     m_shape.add(dyn->symShapeWithCutouts(symId).translated(f.pos));
                 } else {
                     m_shape.add(textBRect, t);
@@ -1196,7 +1290,10 @@ double TextBlock::xpos(size_t column, const TextBase* t) const
         if (column == col) {
             return f.pos.x();
         }
-        FontMetrics fm(f.font(t));
+        Font fragmentFont = f.font(t);
+        FontMetrics fm(fragmentFont);
+        std::vector<Smufl::DynamicLigatureRun> runs;
+        const String displayText = f.renderedText(t, fragmentFont, &runs);
         size_t idx = 0;
         for (size_t i = 0; i < f.text.size(); ++i) {
             ++idx;
@@ -1205,7 +1302,7 @@ double TextBlock::xpos(size_t column, const TextBase* t) const
             }
             ++col;
             if (column == col) {
-                return f.pos.x() + fm.width(f.text.left(idx));
+                return f.pos.x() + fragmentPrefixWidth(fm, displayText, runs, idx);
             }
         }
     }
@@ -1296,14 +1393,17 @@ int TextBlock::column(double x, TextBase* t) const
         if (x <= f.pos.x()) {
             return col;
         }
+        Font fragmentFont = f.font(t);
+        FontMetrics fm(fragmentFont);
+        std::vector<Smufl::DynamicLigatureRun> runs;
+        const String displayText = f.renderedText(t, fragmentFont, &runs);
         double px = 0.0;
         for (size_t i = 0; i < f.text.size(); ++i) {
             ++idx;
             if (f.text.at(i).isHighSurrogate()) {
                 continue;
             }
-            FontMetrics fm(f.font(t));
-            double xo = fm.width(f.text.left(idx));
+            double xo = fragmentPrefixWidth(fm, displayText, runs, static_cast<size_t>(idx));
             if (x <= f.pos.x() + px + (xo - px) * .5) {
                 return col;
             }

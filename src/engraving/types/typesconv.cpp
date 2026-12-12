@@ -1372,7 +1372,7 @@ static const std::vector<DynamicItem> DYNAMIC_TYPES = {
 
     { DynamicType::FP,      "fp",               SymId::dynamicFortePiano,          muse::TranslatableString("engraving/dynamictype",
                                                                                                             "fp (Fortepiano)") },
-    { DynamicType::PF,      "pf",               SymId::noSym,                      muse::TranslatableString("engraving/dynamictype",
+    { DynamicType::PF,      "pf",               SymId::dynamicPF,                  muse::TranslatableString("engraving/dynamictype",
                                                                                                             "pf (Pianoforte)") },
 
     { DynamicType::SF,      "sf",               SymId::dynamicSforzando1,          muse::TranslatableString("engraving/dynamictype",
