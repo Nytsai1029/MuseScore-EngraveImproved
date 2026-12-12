@@ -24,6 +24,7 @@
 
 #include "engraving/dom/dynamic.h"
 #include "engraving/dom/factory.h"
+#include "engraving/infrastructure/smufl.h"
 #include "engraving/types/symnames.h"
 #include "engraving/types/typesconv.h"
 
@@ -86,7 +87,10 @@ QString DynamicPopupModel::fontFamily() const
         return QString();
     }
 
-    return QString::fromStdString(m_item->score()->engravingFont()->family());
+    IEngravingFontPtr engravingFont = m_item->isDynamic()
+                                      ? toDynamic(m_item)->dynamicEngravingFont()
+                                      : m_item->score()->engravingFont();
+    return QString::fromStdString(engravingFont->family());
 }
 
 QVariantList DynamicPopupModel::pages() const
@@ -117,6 +121,10 @@ QString DynamicPopupModel::xmlTextToQString(const std::string& text, IEngravingF
         pos = endPos + endTag.length();
     }
 
+    str = Smufl::composeDynamicLigatures(str, [&engravingFont](SymId id, char32_t) {
+        return engravingFont && engravingFont->isValid(id);
+    });
+
     return str.toQString();
 }
 
@@ -130,7 +138,9 @@ void DynamicPopupModel::init()
         return;
     }
 
-    IEngravingFontPtr engravingFont = m_item->score()->engravingFont();
+    IEngravingFontPtr engravingFont = m_item->isDynamic()
+                                      ? toDynamic(m_item)->dynamicEngravingFont()
+                                      : m_item->score()->engravingFont();
 
     for (const QList<DynamicPopupModel::PageItem>& page : DYN_POPUP_PAGES) {
         QVariantList variantPage;

@@ -6483,12 +6483,14 @@ void TLayout::computeTextHighResShape(const TextBase* item, TextBase::LayoutData
     for (const TextBlock& block : ldata->blocks) {
         double y = block.y();
         for (const TextFragment& fragment : block.fragments()) {
-            FontMetrics fontMetrics = FontMetrics(fragment.font(item));
+            Font fragmentFont = fragment.font(item);
+            FontMetrics fontMetrics(fragmentFont);
+            const String displayText = fragment.renderedText(item, fragmentFont);
             double x = fragment.pos.x();
-            size_t textSize = fragment.text.size();
+            size_t textSize = displayText.size();
             for (size_t i = 0; i < textSize; ++i) {
-                Char character = fragment.text.at(i);
-                RectF characterBoundingRect = fontMetrics.tightBoundingRect(fragment.text.at(i));
+                Char character = displayText.at(i);
+                RectF characterBoundingRect = fontMetrics.tightBoundingRect(character);
                 characterBoundingRect.translate(x, y);
                 shape.add(characterBoundingRect);
                 if (i + 1 < textSize) {

@@ -622,11 +622,19 @@ void Dynamic::findAdjacentHairpins()
     }
 }
 
+IEngravingFontPtr Dynamic::dynamicEngravingFont() const
+{
+    if (style().styleB(Sid::dynamicsOverrideFont)) {
+        return score()->engravingFonts()->fontByName(style().styleSt(Sid::dynamicsFont).toStdString());
+    }
+    return score()->engravingFont();
+}
+
 Shape Dynamic::symShapeWithCutouts(SymId id) const
 {
     Staff* stf = staff();
     double staffMag = stf ? stf->staffMag(tick()) : 1.0;
-    Shape shape = score()->engravingFont()->shapeWithCutouts(id, magS() * staffMag * dynamicsSize());
+    Shape shape = dynamicEngravingFont()->shapeWithCutouts(id, magS() * staffMag * dynamicsSize());
     for (ShapeElement& element : shape.elements()) {
         element.setItem(this);
     }
