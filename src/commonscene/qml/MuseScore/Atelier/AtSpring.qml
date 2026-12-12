@@ -44,6 +44,16 @@ QtObject {
         _prv.active = false
     }
 
+    function restart(fromValue, initialVelocity) {
+        if (!root.enabled || AtStyle.reduceMotion) {
+            snap(root.target)
+            return
+        }
+        _prv.value = fromValue
+        _prv.velocity = initialVelocity !== undefined ? initialVelocity : 0
+        _prv.active = true
+    }
+
     function impulse(dv) {
         if (!root.enabled || AtStyle.reduceMotion) {
             return

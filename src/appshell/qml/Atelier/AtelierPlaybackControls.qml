@@ -35,6 +35,7 @@ Item {
 
     property NavigationPanel navigationPanel: null
     property int navigationOrderStart: 0
+    property var glassPopover: null
 
     implicitWidth: contentRow.implicitWidth
     implicitHeight: contentRow.implicitHeight
@@ -99,20 +100,29 @@ Item {
                 iconFont: ui.theme.toolbarIconsFont
 
                 contentColor: Boolean(item) && item.code === "play" ? AtStyle.text : AtStyle.text2
-                checked: (Boolean(item) && (item.code === "play" ? btn.isPlaying : item.checked)) || menuLoader.isMenuOpened
+                checked: (Boolean(item) && (item.code === "play" ? btn.isPlaying : item.checked))
+                         || (root.glassPopover
+                             ? (root.glassPopover.isOpened && root.glassPopover.anchorItem === btn)
+                             : menuLoader.isMenuOpened)
                 checkedStyle: "soft"
 
                 toolTipTitle: Boolean(item) ? item.title : ""
                 toolTipDescription: Boolean(item) ? item.description : ""
                 toolTipShortcut: Boolean(item) ? item.shortcuts : ""
 
-                navigation.name: Boolean(item) ? item.id : ""
+                navigation.name: Boolean(item) ? (item.id || (btn.hasMenu ? "playback-settings" : item.code)) : ""
                 navigation.panel: root.navigationPanel
                 navigation.order: root.navigationOrderStart + model.index
 
                 onClicked: {
                     if (btn.hasMenu) {
-                        menuLoader.toggleOpened(item.subitems)
+                        if (root.glassPopover) {
+                            root.glassPopover.toggleMenu(btn, item.subitems, function(itemId) {
+                                playbackModel.handleMenuItem(itemId)
+                            }, { placement: "below", align: "right", minWidth: 196 })
+                        } else {
+                            menuLoader.toggleOpened(item.subitems)
+                        }
                         return
                     }
 

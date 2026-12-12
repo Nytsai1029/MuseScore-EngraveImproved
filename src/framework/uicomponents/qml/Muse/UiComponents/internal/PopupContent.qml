@@ -20,7 +20,7 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import QtQuick 2.15
+import QtQuick
 
 import Muse.Ui 1.0
 import Muse.UiComponents 1.0
@@ -61,6 +61,96 @@ FocusScope {
     readonly property bool isAtelierTinted: isAtelier && ui.theme.glassAppearance === "tinted"
     readonly property bool isAtelierReduceTransparency: isAtelier && ui.theme.reduceTransparency
     readonly property bool useNativeGlass: isAtelier && nativeGlassActive && !isAtelierHighContrast && !isAtelierReduceTransparency
+    readonly property bool useAtelierSpring: isAtelier && animationEnabled
+
+    readonly property real springTravelX: {
+        if (!useAtelierSpring || ui.theme.reduceMotion) {
+            return 0
+        }
+        if (root.popupPosition & PopupPosition.Left) {
+            return 7
+        }
+        if (root.popupPosition & PopupPosition.Right) {
+            return -7
+        }
+        return 0
+    }
+
+    readonly property real springTravelY: {
+        if (!useAtelierSpring || ui.theme.reduceMotion) {
+            return 0
+        }
+        if (root.popupPosition & PopupPosition.Bottom) {
+            return -7
+        }
+        if (root.popupPosition & PopupPosition.Top) {
+            return 7
+        }
+        return 0
+    }
+
+    QtObject {
+        id: atelierSpring
+
+        property real value: 0.0
+        property real velocity: 0.0
+        property real target: 0.0
+        property bool active: false
+
+        function snap(v) {
+            value = v
+            target = v
+            velocity = 0.0
+            active = false
+        }
+
+        function launch(fromVal, toVal, initialVel) {
+            target = toVal
+            if (ui.theme.reduceMotion) {
+                snap(toVal)
+                return
+            }
+            value = fromVal
+            velocity = initialVel !== undefined ? initialVel : 0.0
+            active = true
+        }
+
+        function step(rawDt) {
+            var dt = (rawDt > 0) ? Math.min(rawDt, 0.05) : (1.0 / 60.0)
+            var response = 0.27
+            var damping = 0.76
+            var w = (2.0 * Math.PI) / response
+            var k = w * w
+            var c = 2.0 * damping * w
+
+            var subSteps = Math.max(1, Math.ceil(dt / 0.004))
+            var h = dt / subSteps
+            var v = value
+            var vel = velocity
+            var tgt = target
+
+            for (var i = 0; i < subSteps; ++i) {
+                var accel = k * (tgt - v) - c * vel
+                vel += accel * h
+                v += vel * h
+            }
+
+            if (Math.abs(tgt - v) < 0.0005 && Math.abs(vel) < 0.006) {
+                value = tgt
+                velocity = 0.0
+                active = false
+                return
+            }
+
+            value = v
+            velocity = vel
+        }
+    }
+
+    FrameAnimation {
+        running: root.useAtelierSpring && atelierSpring.active && !ui.theme.reduceMotion
+        onTriggered: atelierSpring.step(frameTime)
+    }
 
     readonly property color atelierTopColor: {
         if (isAtelierHighContrast) {
@@ -130,18 +220,45 @@ FocusScope {
             effectiveOpacity = 0.0
         }
         var s = contentContainer.scale
-        var cx = root.x + contentContainer.x + contentContainer.width * 0.5
-        var cy = root.y + contentContainer.y + contentContainer.height * 0.5
         var w = contentContainer.width * s
         var h = contentContainer.height * s
-        root.nativeGlassRegionChanged(cx - w * 0.5, cy - h * 0.5, w, h, contentBackground.radius * s, effectiveOpacity)
+        var origin = contentContainer.transformOrigin
+        var ox = 0.5
+        var oy = 0.5
+        if (origin === Item.TopLeft || origin === Item.Left || origin === Item.BottomLeft) {
+            ox = 0.0
+        } else if (origin === Item.TopRight || origin === Item.Right || origin === Item.BottomRight) {
+            ox = 1.0
+        }
+        if (origin === Item.TopLeft || origin === Item.Top || origin === Item.TopRight) {
+            oy = 0.0
+        } else if (origin === Item.BottomLeft || origin === Item.Bottom || origin === Item.BottomRight) {
+            oy = 1.0
+        }
+        var rx = root.x + contentContainer.x + contentContainer.width * ox * (1.0 - s)
+        var ry = root.y + contentContainer.y + contentContainer.height * oy * (1.0 - s)
+        root.nativeGlassRegionChanged(rx, ry, w, h, contentBackground.radius * s, effectiveOpacity)
     }
 
     onXChanged: syncNativeGlassRegion()
     onYChanged: syncNativeGlassRegion()
-    onIsOpenedChanged: syncNativeGlassRegion()
+    onIsOpenedChanged: {
+        if (root.useAtelierSpring) {
+            if (root.isOpened) {
+                atelierSpring.launch(0.0, 1.0, 1.35)
+            } else {
+                atelierSpring.snap(0.0)
+            }
+        }
+        syncNativeGlassRegion()
+    }
     onUseNativeGlassChanged: syncNativeGlassRegion()
-    Component.onCompleted: syncNativeGlassRegion()
+    Component.onCompleted: {
+        if (root.useAtelierSpring) {
+            atelierSpring.snap(root.isOpened ? 1.0 : 0.0)
+        }
+        syncNativeGlassRegion()
+    }
 
     //! NOTE: must to be inside QQuickItem to define a window by parent
     property NavigationSection navigationSection: NavigationSection {
@@ -165,16 +282,21 @@ FocusScope {
 
     Item {
         id: contentContainer
-        x: root.padding
-        y: root.padding
+        x: root.padding + (root.useAtelierSpring ? root.springTravelX * (1.0 - atelierSpring.value) : 0)
+        y: root.padding + (root.useAtelierSpring ? root.springTravelY * (1.0 - atelierSpring.value) : 0)
         width: contentBody.width + root.margins * 2
         height: contentBody.height + root.margins * 2
 
         implicitWidth: contentBody.implicitWidth + root.margins * 2
         implicitHeight: contentBody.implicitHeight + root.margins * 2
 
-        scale: root.animationEnabled ? (root.isAtelier ? (ui.theme.reduceMotion ? 1.0 : 0.90) : 0.7) : 1.0
-        opacity: root.animationEnabled ? (root.isAtelier ? 0.0 : 0.5) : 1.0
+        scale: root.useAtelierSpring
+               ? (ui.theme.reduceMotion ? 1.0 : (0.88 + 0.12 * atelierSpring.value))
+               : (root.animationEnabled ? 0.7 : 1.0)
+        opacity: root.useAtelierSpring
+                 ? (ui.theme.reduceMotion ? (root.isOpened ? 1.0 : 0.0)
+                                          : Math.max(0.0, Math.min(1.0, atelierSpring.value / 0.36)))
+                 : (root.animationEnabled ? 0.5 : 1.0)
         transformOrigin: {
             if (!root.isAtelier) {
                 return Item.Center
@@ -357,17 +479,17 @@ FocusScope {
     states: [
         State {
             name: "OPENED"
-            when: root.isOpened
+            when: !root.useAtelierSpring && root.isOpened
             PropertyChanges { target: contentContainer; scale: 1.0; opacity: 1.0 }
         },
 
         State {
             name: "CLOSED"
-            when: !root.isOpened
+            when: !root.useAtelierSpring && !root.isOpened
             PropertyChanges {
                 target: contentContainer
-                scale: root.animationEnabled ? (root.isAtelier ? (ui.theme.reduceMotion ? 1.0 : 0.90) : 0.7) : 1.0
-                opacity: root.animationEnabled ? (root.isAtelier ? 0.0 : 0.5) : 1.0
+                scale: root.animationEnabled ? 0.7 : 1.0
+                opacity: root.animationEnabled ? 0.5 : 1.0
             }
         }
     ]
@@ -375,18 +497,10 @@ FocusScope {
     transitions: [
         Transition {
             to: "OPENED"
-            ParallelAnimation {
-                NumberAnimation {
-                    properties: "scale"
-                    easing.type: root.isAtelier ? Easing.OutBack : Easing.OutQuint
-                    easing.overshoot: root.isAtelier ? 1.15 : 0.0
-                    duration: root.animationEnabled ? (root.isAtelier ? (ui.theme.reduceMotion ? 0 : 240) : 300) : 0
-                }
-                NumberAnimation {
-                    properties: "opacity"
-                    easing.type: Easing.OutCubic
-                    duration: root.animationEnabled ? (root.isAtelier ? (ui.theme.reduceMotion ? 0 : 150) : 300) : 0
-                }
+            NumberAnimation {
+                properties: "scale, opacity"
+                easing.type: Easing.OutQuint
+                duration: root.animationEnabled && !root.useAtelierSpring ? 300 : 0
             }
         },
         Transition {
@@ -394,7 +508,7 @@ FocusScope {
             NumberAnimation {
                 properties: "scale, opacity"
                 easing.type: Easing.OutCubic
-                duration: root.animationEnabled ? (root.isAtelier ? (ui.theme.reduceMotion ? 0 : 140) : 300) : 0
+                duration: root.animationEnabled && !root.useAtelierSpring ? 300 : 0
             }
         }
     ]

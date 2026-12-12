@@ -35,6 +35,8 @@ class NotationSwitchListModel : public QAbstractListModel, public muse::Injectab
 {
     Q_OBJECT
 
+    Q_PROPERTY(bool includeAllParts READ includeAllParts WRITE setIncludeAllParts NOTIFY includeAllPartsChanged)
+
     muse::Inject<context::IGlobalContext> context = { this };
     muse::Inject<muse::actions::IActionsDispatcher> dispatcher = { this };
 
@@ -45,8 +47,12 @@ public:
     int rowCount(const QModelIndex& parent = QModelIndex()) const override;
     QHash<int, QByteArray> roleNames() const override;
 
+    bool includeAllParts() const;
+    void setIncludeAllParts(bool include);
+
     Q_INVOKABLE void load();
     Q_INVOKABLE void setCurrentNotation(int index);
+    Q_INVOKABLE QVariantMap preparePartWindow(int index);
     Q_INVOKABLE void closeNotation(int index);
     Q_INVOKABLE void closeOtherNotations(int index);
     Q_INVOKABLE void closeAllNotations();
@@ -56,6 +62,7 @@ public:
 
 signals:
     void currentNotationIndexChanged(int index);
+    void includeAllPartsChanged();
 
 private:
     void onCurrentProjectChanged();
@@ -63,6 +70,7 @@ private:
 
     INotationPtr currentNotation() const;
     IMasterNotationPtr currentMasterNotation() const;
+    INotationPtr ensureNotationOpen(int index);
 
     void loadNotations();
     void listenProjectSavingStatusChanged();
@@ -78,7 +86,10 @@ private:
         RoleNeedSave
     };
 
+    bool m_includeAllParts = false;
+    bool m_loaded = false;
     QList<INotationPtr> m_notations;
+    QList<IExcerptNotationPtr> m_excerpts;
     std::unique_ptr<muse::async::Asyncable> m_notationChangedReceiver;
 };
 }
