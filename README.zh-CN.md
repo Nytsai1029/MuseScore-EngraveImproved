@@ -40,7 +40,7 @@
 </p>
 
 <sub>
-  注：<code>Träumerei.msdz</code> 使用了外部 / 系统字体（音乐字体 <code>Finale Legacy</code>，文本字体 <code>Palatino</code>、<code>Century OS MT Std</code>、<code>CenturyNo1SB-Bold</code>）。若本机未安装对应字体，打开工程时会自动回退到替代字体；<code>Träumerei.png</code> 为当前版本下的参考导出效果。
+  注：<code>Träumerei.msdz</code> 使用了外部 / 系统字体（音乐字体 <code>Chaconne Ex</code>，文本字体 <code>Palatino</code>、<code>Century OS MT Std</code>、<code>CenturyNo1SB-Bold</code>）。若本机未安装对应字体，打开工程时会自动回退到替代字体；<code>Träumerei.png</code> 为当前版本下的参考导出效果。
 </sub>
 
 ## 为什么做这个分支
