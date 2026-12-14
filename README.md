@@ -40,7 +40,7 @@ The [`examples/`](examples/) directory includes an engraving showcase ([`Träume
 </p>
 
 <sub>
-  Note: <code>Träumerei.msdz</code> uses external/system fonts (<code>Finale Legacy</code>, <code>Palatino</code>, <code>Century OS MT Std</code>, <code>CenturyNo1SB-Bold</code>). Opening it without those fonts installed will substitute fallback fonts; <code>Träumerei.png</code> shows the intended reference output.
+  Note: <code>Träumerei.msdz</code> uses external/system fonts (<code>Chaconne Ex</code>, <code>Palatino</code>, <code>Century OS MT Std</code>, <code>CenturyNo1SB-Bold</code>). Opening it without those fonts installed will substitute fallback fonts; <code>Träumerei.png</code> shows the intended reference output.
 </sub>
 
 ## Why This Fork

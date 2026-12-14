@@ -15,4 +15,4 @@ This folder holds example `.msdz` scores prepared with **MuseScore Engrave Impro
 </p>
 
 > [!NOTE]
-> `Träumerei.msdz` uses external/system fonts (`Finale Legacy` for music symbols; `Palatino`, `Century OS MT Std`, and `CenturyNo1SB-Bold` for text). If those fonts are not installed on your system, MuseScore will substitute fallback fonts when opening the `.msdz` file; `Träumerei.png` shows the intended reference output.
+> `Träumerei.msdz` uses external/system fonts (`Chaconne Ex` for music symbols; `Palatino`, `Century OS MT Std`, and `CenturyNo1SB-Bold` for text). If those fonts are not installed on your system, MuseScore will substitute fallback fonts when opening the `.msdz` file; `Träumerei.png` shows the intended reference output.
