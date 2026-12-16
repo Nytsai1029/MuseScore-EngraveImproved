@@ -807,8 +807,10 @@ bool ProjectActionsController::shouldRetryLoadAfterError(const Ret& ret, const m
     case engraving::Err::FileOld300Format:
         return askIfUserAgreesToOpenProjectWithIncompatibleVersion(ret.text());
     case engraving::Err::FileTooNew:
-        warnFileTooNew(filepath);
-        return configuration()->disableVersionChecking();
+        if (configuration()->disableVersionChecking()) {
+            return true;
+        }
+        return askIfUserAgreesToOpenNewerProject(io::filename(filepath).toString());
     case engraving::Err::FileCorrupted:
         return askIfUserAgreesToOpenCorruptedProject(io::filename(filepath).toString(), ret.text());
     case engraving::Err::FileCriticallyCorrupted:
@@ -834,12 +836,28 @@ bool ProjectActionsController::askIfUserAgreesToOpenProjectWithIncompatibleVersi
     return btn == openAnywayBtn.btn;
 }
 
-void ProjectActionsController::warnFileTooNew(const muse::io::path_t& filepath)
+bool ProjectActionsController::askIfUserAgreesToOpenNewerProject(const String& projectName)
 {
-    interactive()->error(muse::qtrc("project", "Cannot read file %1").arg(io::toNativeSeparators(filepath).toQString()).toStdString(),
-                         muse::mtrc("project", "This file was saved using a newer version of MuseScore Studio. "
-                                               "Please visit <a href=\"%1\">MuseScore.org</a> to obtain the latest version.")
-                         .arg(u"https://musescore.org").toStdString());
+    std::string title = muse::mtrc("project", "File “%1” was saved in a newer version").arg(projectName).toStdString();
+    std::string body = muse::mtrc("project",
+                                  "This file was saved using a newer version of MuseScore Studio. "
+                                  "Opening it anyway may cause missing elements, display issues, or problems when saving. "
+                                  "Please visit <a href=\"%1\">MuseScore.org</a> to obtain the latest version.")
+                       .arg(u"https://musescore.org").toStdString();
+
+    IInteractive::ButtonData cancelBtn = interactive()->buttonData(IInteractive::Button::Cancel);
+    cancelBtn.accent = true;
+
+    IInteractive::ButtonData openAnywayBtn(IInteractive::Button::CustomButton, muse::trc("project", "Open anyway"));
+    openAnywayBtn.role = IInteractive::ButtonRole::ContinueRole;
+
+    int btn = interactive()->warningSync(
+        title,
+        IInteractive::Text(body, IInteractive::TextFormat::RichText),
+        { cancelBtn, openAnywayBtn },
+        cancelBtn.btn).button();
+
+    return btn == openAnywayBtn.btn;
 }
 
 bool ProjectActionsController::askIfUserAgreesToOpenCorruptedProject(const String& projectName, const std::string& errorText)

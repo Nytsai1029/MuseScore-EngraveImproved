@@ -37174,6 +37174,16 @@ failed: %2</source>
         <translation>仍然打开</translation>
     </message>
     <message>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="841"/>
+        <source>File “%1” was saved in a newer version</source>
+        <translation>文件“%1”使用较新版本保存</translation>
+    </message>
+    <message>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="842"/>
+        <source>This file was saved using a newer version of MuseScore Studio. Opening it anyway may cause missing elements, display issues, or problems when saving. Please visit &lt;a href=&quot;%1&quot;&gt;MuseScore.org&lt;/a&gt; to obtain the latest version.</source>
+        <translation>此文件使用较新版本的 MuseScore Studio 保存。仍然打开可能导致部分元素缺失、显示异常或保存时出现问题。请访问 &lt;a href=&quot;%1&quot;&gt;MuseScore.org&lt;/a&gt; 以获取最新版本。</translation>
+    </message>
+    <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1846"/>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1890"/>
         <source>Cannot read file %1</source>

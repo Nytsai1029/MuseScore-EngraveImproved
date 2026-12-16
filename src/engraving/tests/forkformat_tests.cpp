@@ -41,6 +41,8 @@
 #include "officialexport/officiallayoutbaker.h"
 #include "rw/mscsaver.h"
 #include "rw/rwregister.h"
+#include "style/defaultstyle.h"
+#include "style/style.h"
 #include "types/constants.h"
 
 #include "utils/scorerw.h"
@@ -124,16 +126,49 @@ ByteArray scoreXml(Score* score)
     return data;
 }
 
-//! The file with another root element, written next to the test binary
-String writeWithRoot(const ByteArray& xml, const std::string& root, const String& fileName)
+ByteArray replaceRoot(const ByteArray& xml, const std::string& root)
 {
     std::string text(xml.constChar(), xml.size());
     const std::string oldRoot = rootElement(xml);
     EXPECT_FALSE(oldRoot.empty());
     text.replace(text.find(oldRoot), oldRoot.size(), root);
+    return ByteArray(text.c_str(), text.size());
+}
 
+//! The file with another root element, written next to the test binary
+String writeWithRoot(const ByteArray& xml, const std::string& root, const String& fileName)
+{
     const std::string path = std::filesystem::absolute(fileName.toStdString()).string();
-    EXPECT_TRUE(File::writeFile(path, ByteArray(text.c_str(), text.size())));
+    EXPECT_TRUE(File::writeFile(path, replaceRoot(xml, root)));
+    return String::fromStdString(path);
+}
+
+ByteArray makeStyleXml(const std::string& root, const std::string& body)
+{
+    const std::string xml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
+                            + root + "\n"
+                            + "  <Style>\n"
+                            + body
+                            + "  </Style>\n"
+                            + "</museScore>\n";
+    return ByteArray(xml.c_str(), xml.size());
+}
+
+String writeContainer(const ByteArray& scoreData, const ByteArray& styleData, const String& fileName)
+{
+    const std::string path = std::filesystem::absolute(fileName.toStdString()).string();
+
+    MscWriter::Params params;
+    params.filePath = String::fromStdString(path);
+    params.mode = MscIoMode::Zip;
+
+    MscWriter writer(params);
+    EXPECT_TRUE(writer.open());
+    writer.writeScoreFile(scoreData);
+    writer.writeStyleFile(styleData);
+    writer.close();
+    EXPECT_FALSE(writer.hasError());
+
     return String::fromStdString(path);
 }
 
@@ -330,4 +365,107 @@ TEST_F(Engraving_ForkFormatTests, fileReadsTheSameWithoutMarker)
     const ByteArray fromUnmarked = scoreXml(unmarked.get());
     EXPECT_FALSE(fromMarked.empty());
     EXPECT_TRUE(fromMarked == fromUnmarked);
+}
+
+//! A newer MuseScore Studio container whose style uses an unknown enum tag is refused cleanly without crashing,
+//! and opens with a safe fallback when ignoreVersionError is true.
+TEST_F(Engraving_ForkFormatTests, tooNewMsczWithIncompatibleStyleIsRejectedWithoutCrashing)
+{
+    std::unique_ptr<MasterScore> score(ScoreRW::readScore(SIMPLE_SCORE));
+    ASSERT_TRUE(score);
+
+    leaveTestMode();
+    const ByteArray xml = scoreXml(score.get());
+    enterTestMode();
+
+    const std::string root470 = "<museScore version=\"4.70\">";
+    const ByteArray scoreData = replaceRoot(xml, root470);
+    const ByteArray styleData = makeStyleXml(root470, "    <measureNumberHPlacement>0</measureNumberHPlacement>\n");
+    const String path = writeContainer(scoreData, styleData, u"forkFormat-tooNew470.mscz");
+
+    std::unique_ptr<MasterScore> reopened;
+    const Ret refused = load(reopened, path, false);
+    EXPECT_FALSE(refused);
+    EXPECT_EQ(refused.code(), static_cast<int>(Err::FileTooNew));
+
+    const Ret forced = load(reopened, path, true);
+    EXPECT_TRUE(forced);
+    EXPECT_EQ(reopened->mscVersion(), 470);
+    EXPECT_NE(reopened->firstMeasure(), nullptr);
+    EXPECT_EQ(reopened->style().styleV(Sid::measureNumberHPlacement).value<AlignH>(), AlignH::HCENTER);
+}
+
+//! A container with a newer fork format version and an incompatible style enum tag is refused before parsing style.
+TEST_F(Engraving_ForkFormatTests, tooNewForkContainerWithIncompatibleStyleIsRejected)
+{
+    std::unique_ptr<MasterScore> score(ScoreRW::readScore(SIMPLE_SCORE));
+    ASSERT_TRUE(score);
+
+    leaveTestMode();
+    const ByteArray xml = scoreXml(score.get());
+    enterTestMode();
+
+    const int tooNew = Constants::FORK_FORMAT_VERSION + 1;
+    const std::string forkRoot = markedRoot(tooNew);
+    const ByteArray scoreData = replaceRoot(xml, forkRoot);
+    const ByteArray styleData = makeStyleXml(forkRoot, "    <measureNumberHPlacement>0</measureNumberHPlacement>\n");
+    const String path = writeContainer(scoreData, styleData, u"forkFormat-tooNewForkContainer.mscz");
+
+    std::unique_ptr<MasterScore> reopened;
+    const Ret refused = load(reopened, path, false);
+    EXPECT_FALSE(refused);
+    EXPECT_EQ(refused.code(), static_cast<int>(Err::FileTooNew));
+}
+
+//! Standalone style reading rejects newer MuseScore/fork versions unless ignoreVersionError is true.
+TEST_F(Engraving_ForkFormatTests, tooNewStandaloneStyleRespectsIgnoreFlag)
+{
+    const std::string body = "    <measureNumberHPlacement>0</measureNumberHPlacement>\n";
+
+    // Newer MuseScore version (4.70) with incompatible enum tag
+    {
+        ByteArray styleData = makeStyleXml("<museScore version=\"4.70\">", body);
+        MStyle style = DefaultStyle::baseStyle();
+
+        Buffer rejectBuf(&styleData);
+        ASSERT_TRUE(rejectBuf.open(IODevice::ReadOnly));
+        EXPECT_FALSE(style.read(&rejectBuf, false));
+        EXPECT_EQ(style.styleV(Sid::measureNumberHPlacement).value<AlignH>(), AlignH::LEFT);
+
+        Buffer forceBuf(&styleData);
+        ASSERT_TRUE(forceBuf.open(IODevice::ReadOnly));
+        EXPECT_TRUE(style.read(&forceBuf, true));
+        EXPECT_EQ(style.styleV(Sid::measureNumberHPlacement).value<AlignH>(), AlignH::HCENTER);
+    }
+
+    // Newer major version with single minor digit ("5.0" -> 500, not 50)
+    {
+        ByteArray styleData = makeStyleXml("<museScore version=\"5.0\">", body);
+        MStyle style = DefaultStyle::baseStyle();
+
+        Buffer rejectBuf(&styleData);
+        ASSERT_TRUE(rejectBuf.open(IODevice::ReadOnly));
+        EXPECT_FALSE(style.read(&rejectBuf, false));
+
+        Buffer forceBuf(&styleData);
+        ASSERT_TRUE(forceBuf.open(IODevice::ReadOnly));
+        EXPECT_TRUE(style.read(&forceBuf, true));
+        EXPECT_EQ(style.styleV(Sid::measureNumberHPlacement).value<AlignH>(), AlignH::HCENTER);
+    }
+
+    // Newer fork format version
+    {
+        const int tooNew = Constants::FORK_FORMAT_VERSION + 1;
+        ByteArray styleData = makeStyleXml(markedRoot(tooNew), body);
+        MStyle style = DefaultStyle::baseStyle();
+
+        Buffer rejectBuf(&styleData);
+        ASSERT_TRUE(rejectBuf.open(IODevice::ReadOnly));
+        EXPECT_FALSE(style.read(&rejectBuf, false));
+
+        Buffer forceBuf(&styleData);
+        ASSERT_TRUE(forceBuf.open(IODevice::ReadOnly));
+        EXPECT_TRUE(style.read(&forceBuf, true));
+        EXPECT_EQ(style.styleV(Sid::measureNumberHPlacement).value<AlignH>(), AlignH::HCENTER);
+    }
 }
