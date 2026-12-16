@@ -22,6 +22,8 @@
 
 #include "style.h"
 
+#include <algorithm>
+
 #include "types/constants.h"
 #include "compat/pageformat.h"
 #include "rw/compat/readchordlisthook.h"
@@ -332,17 +334,26 @@ bool MStyle::readTextStyleValCompat(XmlReader& e)
 
 void MStyle::readVersion(String versionTag)
 {
-    versionTag.remove(u".");
-    m_version = versionTag.toInt();
+    const StringList sl = versionTag.split(u'.');
+    if (sl.size() >= 2) {
+        m_version = sl[0].toInt() * 100 + sl[1].toInt();
+    } else if (sl.size() == 1 && !sl[0].empty()) {
+        m_version = sl[0].toInt() * 100;
+    } else {
+        m_version = 0;
+    }
 }
 
 bool MStyle::read(IODevice* device, bool ign)
 {
-    UNUSED(ign);
     XmlReader e(device);
     while (e.readNextStartElement()) {
         if (e.name() == "museScore") {
             readVersion(e.attribute("version"));
+            const int forkFormatVersion = std::max(0, e.intAttribute(Constants::FORK_FORMAT_VERSION_ATTRIBUTE, 0));
+            if (!ign && (m_version > Constants::MSC_VERSION || forkFormatVersion > Constants::FORK_FORMAT_VERSION)) {
+                return false;
+            }
             while (e.readNextStartElement()) {
                 if (e.name() == "Style") {
                     read(e, nullptr);

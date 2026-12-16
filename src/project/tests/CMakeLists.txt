@@ -22,10 +22,13 @@ set(MODULE_TEST project_test)
 
 set(MODULE_TEST_SRC
     ${CMAKE_CURRENT_LIST_DIR}/mocks/projectconfigurationmock.h
+    ${CMAKE_CURRENT_LIST_DIR}/projectactionscontrollertest.cpp
     ${CMAKE_CURRENT_LIST_DIR}/templatesrepositorytest.cpp
 )
 
 set(MODULE_TEST_LINK project)
+
+set(MODULE_TEST_INCLUDE ${PROJECT_SOURCE_DIR}/src/project)
 
 include(SetupGTest)
 

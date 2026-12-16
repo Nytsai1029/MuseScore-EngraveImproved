@@ -103,7 +103,7 @@ private:
 
     bool shouldRetryLoadAfterError(const muse::Ret& ret, const muse::io::path_t& filepath);
     bool askIfUserAgreesToOpenProjectWithIncompatibleVersion(const std::string& errorText);
-    void warnFileTooNew(const muse::io::path_t& filepath);
+    bool askIfUserAgreesToOpenNewerProject(const muse::String& projectName);
     bool askIfUserAgreesToOpenCorruptedProject(const muse::String& projectName, const std::string& errorText);
     void warnProjectCriticallyCorrupted(const muse::String& projectName, const std::string& errorText);
     void warnProjectCannotBeOpened(const muse::Ret& ret, const muse::io::path_t& filepath);

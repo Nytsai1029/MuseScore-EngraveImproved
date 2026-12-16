@@ -53,6 +53,18 @@ using namespace muse::io;
 using namespace mu::engraving;
 using namespace mu::engraving::rw;
 
+static int parseMscVersion(const String& version)
+{
+    const StringList sl = version.split(u'.');
+    if (sl.size() >= 2) {
+        return sl[0].toInt() * 100 + sl[1].toInt();
+    }
+    if (sl.size() == 1 && !sl[0].empty()) {
+        return sl[0].toInt() * 100;
+    }
+    return 0;
+}
+
 //! forkFormatVersion: see Constants::FORK_FORMAT_VERSION. A file of a later format of the fork is too new
 //! like a file of a later MuseScore Studio is.
 static RetVal<IReaderPtr> makeReader(int version, int forkFormatVersion, bool ignoreVersionError)
@@ -91,13 +103,27 @@ Ret MscLoader::loadMscz(MasterScore* masterScore, const MscReader& mscReader, Se
 
     ScoreLoad sl;
 
+    // Read score header and check version before parsing auxiliary files (style, chord list, images)
+    ByteArray scoreData = mscReader.readScoreFile();
+    String docName = masterScore->fileInfo()->fileName().toString();
+
+    XmlReader xml(scoreData);
+    xml.setDocName(docName);
+
+    RetVal<IReaderPtr> reader = readMasterScoreHeader(masterScore, xml, ignoreVersionError);
+    if (!reader.ret) {
+        return reader.ret;
+    }
+
     // Read style
     {
         ByteArray styleData = mscReader.readStyleFile();
         if (!styleData.empty()) {
             Buffer buf(&styleData);
             buf.open(IODevice::ReadOnly);
-            masterScore->style().read(&buf);
+            if (!masterScore->style().read(&buf, ignoreVersionError)) {
+                return make_ret(Err::FileTooNew);
+            }
             if (inOut) {
                 inOut->originalSpatium = masterScore->style().spatium();
             }
@@ -149,15 +175,8 @@ Ret MscLoader::loadMscz(MasterScore* masterScore, const MscReader& mscReader, Se
 
     // Read score
     {
-        ByteArray scoreData = mscReader.readScoreFile();
-        String docName = masterScore->fileInfo()->fileName().toString();
-
         compat::ReadStyleHook styleHook(masterScore, scoreData, docName);
-
-        XmlReader xml(scoreData);
-        xml.setDocName(docName);
-
-        ret = readMasterScore(masterScore, xml, ignoreVersionError, inOut, &styleHook);
+        ret = readMasterScoreBody(masterScore, xml, reader.val, inOut, &styleHook);
     }
 
     // Read excerpts
@@ -175,25 +194,31 @@ Ret MscLoader::loadMscz(MasterScore* masterScore, const MscReader& mscReader, Se
             ByteArray excerptStyleData = mscReader.readExcerptStyleFile(excerptFileName);
             Buffer excerptStyleBuf(&excerptStyleData);
             excerptStyleBuf.open(IODevice::ReadOnly);
-            partScore->style().read(&excerptStyleBuf);
+            if (!partScore->style().read(&excerptStyleBuf, ignoreVersionError)) {
+                delete ex;
+                ret = make_ret(Err::FileTooNew);
+                break;
+            }
 
             ByteArray excerptData = mscReader.readExcerptFile(excerptFileName);
 
-            XmlReader xml(excerptData);
-            xml.setDocName(excerptFileName);
+            XmlReader partXml(excerptData);
+            partXml.setDocName(excerptFileName);
 
             ReadInOutData partReadInData;
             partReadInData.links = inOut->links;
 
-            RetVal<IReaderPtr> reader = makeReader(masterScore->mscVersion(), masterScore->forkFormatVersion(),
-                                                   ignoreVersionError);
-            if (!reader.ret) {
-                ret = reader.ret;
+            RetVal<IReaderPtr> partReader = makeReader(masterScore->mscVersion(), masterScore->forkFormatVersion(),
+                                                       ignoreVersionError);
+            if (!partReader.ret) {
+                delete ex;
+                ret = partReader.ret;
                 break;
             }
 
-            ret = reader.val->readScore(partScore, xml, &partReadInData);
+            ret = partReader.val->readScore(partScore, partXml, &partReadInData);
             if (!ret) {
+                delete ex;
                 break;
             }
 
@@ -237,49 +262,68 @@ Ret MscLoader::loadMscz(MasterScore* masterScore, const MscReader& mscReader, Se
     return ret;
 }
 
-Ret MscLoader::readMasterScore(MasterScore* score, XmlReader& e, bool ignoreVersionError, ReadInOutData* out,
-                               compat::ReadStyleHook* styleHook)
+RetVal<IReaderPtr> MscLoader::readMasterScoreHeader(MasterScore* score, XmlReader& e, bool ignoreVersionError)
 {
     while (e.readNextStartElement()) {
         if (e.name() == "museScore") {
             const String version = e.attribute("version");
-            const StringList sl = version.split(u'.');
-            score->setMscVersion(sl[0].toInt() * 100 + sl[1].toInt());
+            score->setMscVersion(parseMscVersion(version));
             score->setForkFormatVersion(std::max(0, e.intAttribute(Constants::FORK_FORMAT_VERSION_ATTRIBUTE, 0)));
 
             RetVal<IReaderPtr> reader = makeReader(score->mscVersion(), score->forkFormatVersion(), ignoreVersionError);
             if (!reader.ret) {
-                return reader.ret;
+                return reader;
             }
 
             IF_ASSERT_FAILED(reader.val) {
-                return make_ret(Err::FileUnknownError);
+                return RetVal<IReaderPtr>(make_ret(Err::FileUnknownError));
             }
 
-            //! NOTE We need to achieve that the default style corresponds to the version in which the score is created.
-            //! The values that the user changed will be written on over (only they are stored in the `mscz` file)
-            //! For version 4.0 (400), this does not need to be done,
-            //! because starting from version 4.0 the entire style is stored in a file,
-            //! respectively, the entire style will be loaded, which was when the score was created.
-            if (styleHook && (score->mscVersion() < 400 || (MScore::testMode && MScore::useRead302InTestMode))) {
-                styleHook->setupDefaultStyle();
-            }
-
-            if (score->mscVersion() >= 400) {
-                //! NOTE: make sure we have a chord list
-                //! Load the default chord list otherwise
-                score->checkChordList();
-            }
-
-            Ret ret = reader.val->readScore(score, e, out);
-
-            score->setExcerptsChanged(false);
-
-            return ret;
-        } else {
-            e.unknown();
+            return reader;
         }
+
+        e.unknown();
     }
 
-    return make_ret(Err::FileCriticallyCorrupted, e.errorString());
+    return RetVal<IReaderPtr>(make_ret(Err::FileCriticallyCorrupted, e.errorString()));
+}
+
+Ret MscLoader::readMasterScoreBody(MasterScore* score, XmlReader& e, const IReaderPtr& reader, ReadInOutData* out,
+                                   compat::ReadStyleHook* styleHook)
+{
+    IF_ASSERT_FAILED(reader) {
+        return make_ret(Err::FileUnknownError);
+    }
+
+    //! NOTE We need to achieve that the default style corresponds to the version in which the score is created.
+    //! The values that the user changed will be written on over (only they are stored in the `mscz` file)
+    //! For version 4.0 (400), this does not need to be done,
+    //! because starting from version 4.0 the entire style is stored in a file,
+    //! respectively, the entire style will be loaded, which was when the score was created.
+    if (styleHook && (score->mscVersion() < 400 || (MScore::testMode && MScore::useRead302InTestMode))) {
+        styleHook->setupDefaultStyle();
+    }
+
+    if (score->mscVersion() >= 400) {
+        //! NOTE: make sure we have a chord list
+        //! Load the default chord list otherwise
+        score->checkChordList();
+    }
+
+    Ret ret = reader->readScore(score, e, out);
+
+    score->setExcerptsChanged(false);
+
+    return ret;
+}
+
+Ret MscLoader::readMasterScore(MasterScore* score, XmlReader& e, bool ignoreVersionError, ReadInOutData* out,
+                               compat::ReadStyleHook* styleHook)
+{
+    RetVal<IReaderPtr> reader = readMasterScoreHeader(score, e, ignoreVersionError);
+    if (!reader.ret) {
+        return reader.ret;
+    }
+
+    return readMasterScoreBody(score, e, reader.val, out, styleHook);
 }

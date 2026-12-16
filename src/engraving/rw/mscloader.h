@@ -22,7 +22,10 @@
 #ifndef MU_ENGRAVING_MSCLOADER_H
 #define MU_ENGRAVING_MSCLOADER_H
 
+#include <memory>
+
 #include "global/types/ret.h"
+#include "global/types/retval.h"
 
 #include "../infrastructure/mscreader.h"
 #include "../types/types.h"
@@ -32,6 +35,8 @@ class ReadStyleHook;
 }
 
 namespace mu::engraving::rw {
+class IReader;
+using IReaderPtr = std::shared_ptr<IReader>;
 struct ReadInOutData;
 }
 
@@ -48,6 +53,9 @@ public:
 
 private:
     friend class MasterScore;
+    muse::RetVal<rw::IReaderPtr> readMasterScoreHeader(MasterScore* score, XmlReader&, bool ignoreVersionError);
+    muse::Ret readMasterScoreBody(MasterScore* score, XmlReader&, const rw::IReaderPtr& reader,
+                                  rw::ReadInOutData* out = nullptr, compat::ReadStyleHook* styleHook = nullptr);
     muse::Ret readMasterScore(MasterScore* score, XmlReader&, bool ignoreVersionError, rw::ReadInOutData* out = nullptr,
                               compat::ReadStyleHook* styleHook = nullptr);
 };
