@@ -46,6 +46,7 @@ ShaderEffect {
 
     property vector4d lensParams: Qt.vector4d(0.58, 5.2, 1.48, 0.0)
     property vector4d clarityParams: Qt.vector4d(0.38, 1.0, 1.48, 0.032)
+    property vector4d toneRange: Qt.vector4d(0.05, 0.35, 0.0, 0.0)
     property vector4d adaptParams: Qt.vector4d(0.66, 0.035, 0.0, 1.0)
 
     property vector4d shape0: Qt.vector4d(0, 0, 0, 0)

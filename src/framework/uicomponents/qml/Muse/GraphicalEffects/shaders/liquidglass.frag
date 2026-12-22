@@ -18,7 +18,8 @@ layout(std140, binding = 0) uniform buf {
     vec4 contactColor;
     vec4 lensParams;      // x: bevelHeightRatio, y: baseThicknessPx, z: ior, w: dispersion
     vec4 clarityParams;   // x: interiorBlurMix, y: edgeClarity, z: vibrancySat, w: darkFloorLift
-    vec4 adaptParams;     // x: adaptiveAlphaMax, y: paperTintStrength, z: reserved, w: darkMode
+    vec4 toneRange;       // x: darkest, y: brightest backdrop of the bold glass; z, w: reserved
+    vec4 adaptParams;     // x: adaptiveAlphaMax, y: paperTintStrength, z: boldness, w: darkMode
     vec2 itemSize;
     vec2 hoverPos;
     float qt_Opacity;
@@ -75,6 +76,27 @@ void sdSquircleBoxGrad(vec2 p, vec2 halfSize, float r, out vec2 normal2D, out fl
     gradLen = 1.0;
 }
 
+// The bold glass keeps the light and the dark of what is behind it in a range where the labels stay readable.
+// It is a curve and not a layer of paint over the picture, so the colors stay, and black does not turn grey.
+// The rim, where no label is, stays clear (clearness: 1 at the edge, 0 inside).
+vec3 toneMapBackdrop(vec3 bg, float darkMode, float clearness) {
+    float luma = max(dot(bg, LUMA_WEIGHTS), 1e-4);
+    float darkest = mix(toneRange.x, (darkMode > 0.5) ? toneRange.x : 0.22, clearness);
+    float brightest = mix(toneRange.y, (darkMode > 0.5) ? 0.74 : 1.0, clearness);
+    float mapped = darkest + (brightest - darkest) * ((darkMode > 0.5) ? pow(luma, 0.82) : luma);
+    // Colors are scaled where there is light to scale, and lifted where it is too dark for that
+    vec3 scaled = bg * min(mapped / luma, 1.0);
+    return clamp(scaled + vec3(mapped - dot(scaled, LUMA_WEIGHTS)), 0.0, 1.0);
+}
+
+// How far (in logical px) the bold lens looks inwards at the depth u (0: edge, 1: end of the bevel).
+// The slope never reaches 1 px per px, so the picture is stretched towards the edge but never folded:
+// nothing can be seen twice.
+float lensReach(float u, float bevel) {
+    float om = 1.0 - u;
+    return bevel * 0.42 * om * om * sqrt(sqrt(om));
+}
+
 vec4 evalDualShadow(vec2 p, vec2 halfSize, float r) {
     vec4 outShadow = vec4(0.0);
 
@@ -106,7 +128,7 @@ vec4 evalDualShadow(vec2 p, vec2 halfSize, float r) {
     return outShadow;
 }
 
-vec3 applyAdaptiveGlassBody(vec3 bg, vec2 glassUv, float localLuma, float frostFactor) {
+vec3 applyAdaptiveGlassBody(vec3 bg, vec2 glassUv, float localLuma, float frostFactor, float clearness) {
     float darkMode = adaptParams.w;
 
     // Luma-preserving vibrancy saturation boost
@@ -146,6 +168,15 @@ vec3 applyAdaptiveGlassBody(vec3 bg, vec2 glassUv, float localLuma, float frostF
     effectiveAlpha *= frostFactor;
 
     vec3 color = mix(vibrantBg, effectiveTintRgb, effectiveAlpha);
+
+    float bold = adaptParams.z;
+    if (bold > 0.001) {
+        // Near white, the vibrancy would turn the faint color of the canvas into a blue sheet
+        vec3 toned = toneMapBackdrop((darkMode > 0.5) ? vibrantBg : mix(bg, vibrantBg, 0.30), darkMode, clearness);
+        // The glass has a color of its own, the same over paper and over the canvas
+        toned *= mix((darkMode > 0.5) ? vec3(0.925, 0.972, 1.085) : vec3(0.994, 0.998, 1.004), vec3(1.0), clearness * 0.7);
+        color = mix(color, mix(vibrantBg, toned, frostFactor), bold);
+    }
 
     if (accentTint.a > 0.001) {
         vec4 scaledAccent = accentTint * frostFactor;
@@ -189,7 +220,7 @@ void main() {
     vec2 baseUv = uvRect.xy + glassUv * uvRect.zw;
     float depthInside = max(-d, 0.0);
     // Keep meniscus refraction strictly in the outer rim (<= 22% of smaller dimension)
-    float safeBevel = clamp(min(bevelWidth, minHalf * 0.44), 1.0, max(minHalf * 0.85, 1.0));
+    float safeBevel = clamp(min(bevelWidth, minHalf * mix(0.44, 0.66, adaptParams.z)), 1.0, max(minHalf * 0.85, 1.0));
 
     // Single L1-cached mip-3.0 fetch from the 2D Gaussian-band-limited blurredTex (source)
     // for rock-steady, flicker-free local luminance during scrolling.
@@ -209,7 +240,7 @@ void main() {
             bg = mix(condensingBg, fullInterior, mFrost);
         }
 
-        vec3 color = applyAdaptiveGlassBody(bg, glassUv, localLuma, mFrost);
+        vec3 color = applyAdaptiveGlassBody(bg, glassUv, localLuma, mFrost, 0.0);
 
         // Flat-face Schlick Fresnel F0 = 0.04 subtle sheen matching bevel u == 1.0
         float flatSpec = ((darkMode > 0.5) ? 0.007 : 0.010) * mAlpha;
@@ -268,6 +299,8 @@ void main() {
     float glassHeight = baseThickness + (safeBevel * bevelHeightRatio) * h;
     vec2 dispPx = T.xy * (glassHeight / max(-T.z, 0.30));
     vec2 uvPerPx = uvRect.zw / safeSize;
+    float bold = adaptParams.z;
+    dispPx = mix(dispPx, -normal2D * lensReach(u, safeBevel), bold);
     vec2 dispUv = dispPx * uvPerPx * mLens;
 
     // Refract smoothly through the band-limited 0.5x Gaussian backdrop (zero scroll flicker),
@@ -303,8 +336,20 @@ void main() {
     }
     vec3 bevelBg = mix(interiorBg, refractedEdge, clarityParams.y);
     vec3 bg = mix(bevelBg, interiorBg, smoothstep(0.18, 0.94, u));
+    if (bold > 0.001) {
+        // The rim is clear glass: the picture in it is sharp, and split a little into its colors
+        vec3 clear;
+        clear.r = textureLod(rawSource, clamp(baseUv + dispUv * (1.0 - dispScale), vec2(0.002), vec2(0.998)), 0.0).r;
+        clear.g = textureLod(rawSource, uvG, 0.0).g;
+        clear.b = textureLod(rawSource, clamp(baseUv + dispUv * (1.0 + dispScale), vec2(0.002), vec2(0.998)), 0.0).b;
+        vec3 boldBg = mix(mix(refractedBlur, clear, 0.86), interiorBg, smoothstep(0.30, 1.0, u));
+        bg = mix(bg, boldBg, bold * mLens);
+    }
 
-    vec3 color = applyAdaptiveGlassBody(bg, glassUv, localLuma, mFrost);
+    // The clear rim ends well before the end of the bevel, so that it is a line of light and not a frame
+    float rimClearness = 1.0 - smoothstep(0.0, 0.62, u);
+    rimClearness *= rimClearness;
+    vec3 color = applyAdaptiveGlassBody(bg, glassUv, localLuma, mFrost, rimClearness);
 
     float pureWhiteFactor = (darkMode > 0.5) ? 0.0 : smoothstep(0.92, 0.99, localLuma);
 
@@ -320,7 +365,7 @@ void main() {
     float align2 = max(dot(normal2D, LIGHT_DIR_BOT), 0.0);
     float spec1 = pow(max(align1, 1e-4), 3.0);
     float spec2 = pow(max(align2, 1e-4), 3.0) * 0.55;
-    float dualSpec = clamp(0.06 + spec1 + spec2, 0.0, 1.30);
+    float dualSpec = clamp(0.06 + (spec1 + spec2) * mix(1.0, 1.60, adaptParams.z), 0.0, 1.70);
 
     float specTopA = specularTopColor.a;
     vec3 specTopRgb = (specTopA > 0.001) ? clamp(specularTopColor.rgb / specTopA, 0.0, 1.0) : vec3(1.0);
@@ -328,6 +373,8 @@ void main() {
     vec3 specBotRgb = (specBotA > 0.001) ? clamp(specularBotColor.rgb / specBotA, 0.0, 1.0) : specTopRgb;
     float primaryMix = clamp(spec1 / max(spec1 + spec2, 0.001), 0.0, 1.0);
     vec3 specRgb = mix(specBotRgb, specTopRgb, primaryMix);
+    float backdropPeak = max(max(refractedBlur.r, refractedBlur.g), max(refractedBlur.b, 0.08));
+    specRgb = mix(specRgb, specRgb * mix(vec3(1.0), refractedBlur / backdropPeak, 0.55), bold);
 
     // Razor-crisp ~1px luminous inner specular rim right along the squircle boundary
     float innerRimMask = smoothstep(-1.45, -0.70, edgeDist) * (1.0 - smoothstep(-0.42, 0.14, edgeDist));
@@ -363,6 +410,7 @@ void main() {
     // Outer boundary finish: luminous fine rim in Dark mode (zero dark outline),
     // ultra-delicate separation hairline in Light mode (gently lifted only over pure white paper)
     float outerRimMask = smoothstep(-0.36, 0.14, edgeDist);
+    outerRimMask *= mix(1.0, (darkMode > 0.5) ? 0.22 + 0.95 * clamp(spec1 + spec2, 0.0, 1.0) : 1.0, bold);
     vec3 outerRgb = (outerBorderColor.a > 0.001)
                     ? clamp(outerBorderColor.rgb / outerBorderColor.a, 0.0, 1.0)
                     : vec3(0.0);

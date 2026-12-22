@@ -194,16 +194,16 @@ Item {
                                                 ? tintBottom
                                                 : (AtStyle.dark ? "#F222252E" : "#EEF1F4F9")
 
-        readonly property real bevelWidth: root.tier === "strip" ? 11.0 : 10.0
+        readonly property real bevelWidth: AtStyle.glassBevel(root.tier)
 
         readonly property vector4d lensParams: {
             var tinted = AtStyle.isTinted
             if (root.tier === "strip") {
                 return tinted ? Qt.vector4d(0.44, 4.8, 1.45, 0.0)
-                              : Qt.vector4d(0.54, 5.6, 1.47, 0.0)
+                              : Qt.vector4d(0.54, 5.6, 1.47, AtStyle.glassDispersion(root.tier))
             }
             return tinted ? Qt.vector4d(0.46, 4.4, 1.46, 0.0)
-                          : Qt.vector4d(0.58, 5.2, 1.48, 0.0)
+                          : Qt.vector4d(0.58, 5.2, 1.48, AtStyle.glassDispersion(root.tier))
         }
 
         readonly property vector4d clarityParams: {
@@ -222,11 +222,11 @@ Item {
             var dark = AtStyle.dark
             var darkFlag = dark ? 1.0 : 0.0
             if (root.tier === "strip") {
-                return dark ? Qt.vector4d(tinted ? 0.80 : 0.68, 0.0, 0.0, darkFlag)
-                            : Qt.vector4d(tinted ? 0.74 : 0.60, tinted ? 0.050 : 0.035, 0.0, darkFlag)
+                return dark ? Qt.vector4d(tinted ? 0.80 : 0.68, 0.0, AtStyle.glassBoldness, darkFlag)
+                            : Qt.vector4d(tinted ? 0.74 : 0.60, tinted ? 0.050 : 0.035, AtStyle.glassBoldness, darkFlag)
             }
-            return dark ? Qt.vector4d(tinted ? 0.78 : 0.66, 0.0, 0.0, darkFlag)
-                        : Qt.vector4d(tinted ? 0.72 : 0.58, tinted ? 0.050 : 0.035, 0.0, darkFlag)
+            return dark ? Qt.vector4d(tinted ? 0.78 : 0.66, 0.0, AtStyle.glassBoldness, darkFlag)
+                        : Qt.vector4d(tinted ? 0.72 : 0.58, tinted ? 0.050 : 0.035, AtStyle.glassBoldness, darkFlag)
         }
 
         readonly property real contactOffsetY: 1.0
@@ -321,6 +321,7 @@ Item {
             contactColor: root.useGpuShadows ? prv.contactColor : "transparent"
             lensParams: prv.lensParams
             clarityParams: prv.clarityParams
+            toneRange: AtStyle.glassToneRange(root.tier)
             adaptParams: prv.adaptParams
             shape0: prv.shape0
             shape1: prv.shape1
