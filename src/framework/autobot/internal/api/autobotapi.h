@@ -87,6 +87,9 @@ public:
     Q_INVOKABLE void mouseMove(double x, double y);
     Q_INVOKABLE void mouseRelease(double x, double y);
 
+    //! NOTE Like two fingers on a trackpad, which move the content by dx and dy pixels
+    Q_INVOKABLE void scroll(double x, double y, double dx, double dy);
+
     //! NOTE How smoothly the main window is drawn between the two calls (see FrameTimingRecorder).
     //! Only means something with UITEST_GPU=1, while the window can be seen on the screen
     Q_INVOKABLE void startFrameTiming();
