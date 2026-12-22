@@ -260,6 +260,11 @@ public:
     void setColumnOffset(Spatium v) { m_columnOffset = v; }
     Spatium clampedColumnOffset(Spatium wanted) const;
 
+    //! NOTE Only in scores from before format 2 of the fork (see CompatUtils): turning auto-place off for a note of the
+    //! segment took the distances to the segments beside it down to nothing. Such scores keep their layout
+    bool ignoresCollisions() const { return m_ignoresCollisions; }
+    void setIgnoresCollisions(bool v) { m_ignoresCollisions = v; }
+
     //! Whether there is a note or rest that is seen, and the nearest segment of the measure of which this is true
     bool isColumn() const;
     const Segment* neighbourColumn(bool next) const;
@@ -401,6 +406,7 @@ private:
     Fraction m_ticks;   // { Fraction(0, 1) };
     Spatium m_extraLeadingSpace;
     Spatium m_columnOffset;
+    bool m_ignoresCollisions = false;
     double m_stretch = 1.0;
     double m_widthOffset = 0.0; // part of the segment width that will not be stretched during system justification
 

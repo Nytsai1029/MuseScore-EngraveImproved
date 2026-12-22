@@ -179,6 +179,40 @@ void CompatUtils::doCompatibilityConversions(MasterScore* masterScore)
         convertTextLineToNoteAnchoredLine(masterScore);
         convertLaissezVibArticToTie(masterScore);
     }
+
+    // The format of the fork: files from before it had a number can be told from official ones by their name only
+    const int forkFormatVersion = masterScore->forkFormatVersion();
+    const bool isOldForkFile = forkFormatVersion == 0 && masterScore->fileInfo()
+                               && muse::io::suffix(masterScore->fileInfo()->path()) == "msdz";
+    if (forkFormatVersion == 1 || isOldForkFile) {
+        keepSpacingOfNotesWithoutAutoplace(masterScore);
+    }
+}
+
+//! Turning auto-place off for a note used to take away the distances its segment kept to its neighbours. Now it does not,
+//! but the notes of a finished score must not move because of that
+void CompatUtils::keepSpacingOfNotesWithoutAutoplace(MasterScore* masterScore)
+{
+    for (Score* score : masterScore->scoreList()) {
+        for (Segment* segment = score->firstSegment(SegmentType::ChordRest); segment;
+             segment = segment->next1(SegmentType::ChordRest)) {
+            for (const EngravingItem* item : segment->elist()) {
+                if (!item || !item->isChordRest()) {
+                    continue;
+                }
+                bool hasAutoplace = item->autoplace();
+                if (item->isChord()) {
+                    for (const Note* note : toChord(item)->notes()) {
+                        hasAutoplace = hasAutoplace && note->autoplace();
+                    }
+                }
+                if (!hasAutoplace) {
+                    segment->setIgnoresCollisions(true);
+                    break;
+                }
+            }
+        }
+    }
 }
 
 void CompatUtils::replaceStaffTextWithPlayTechniqueAnnotation(MasterScore* score)

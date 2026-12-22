@@ -441,10 +441,15 @@ static bool isMoved(const Segment* column)
     return !column->columnOffset().isZero() || !column->extraLeadingSpace().isZero();
 }
 
+static bool canReset(const Segment* column)
+{
+    return isMoved(column) || column->ignoresCollisions();
+}
+
 bool NotationNoteSpacing::canResetSpacing() const
 {
     const std::vector<Segment*> columns = selectedColumns();
-    return std::any_of(columns.begin(), columns.end(), isMoved);
+    return std::any_of(columns.begin(), columns.end(), canReset);
 }
 
 void NotationNoteSpacing::resetSpacing()
@@ -452,7 +457,7 @@ void NotationNoteSpacing::resetSpacing()
     change(TranslatableString("undoableAction", "Reset note spacing"), [this]() {
         bool changed = false;
         for (Segment* column : selectedColumns()) {
-            changed |= isMoved(column);
+            changed |= canReset(column);
             column->undoResetSpacing();
         }
         return changed;

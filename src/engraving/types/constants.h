@@ -116,6 +116,7 @@ struct Constants
 //         with a format number of its own: see LayoutFingerprintFile
 
 //    2  - <columnOffset> of a <Segment>: moves the notes of a segment without the ones after it
+//       - <ignoreCollisions> of a <Segment>: what auto-place off did to its spacing before, see CompatUtils
 
     constexpr static int DIVISION = 480;
     constexpr static BeatsPerSecond DEFAULT_TEMPO = 2.0; //default tempo is equal 120 bpm

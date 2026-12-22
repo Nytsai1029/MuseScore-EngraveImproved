@@ -2685,7 +2685,8 @@ void TWrite::write(const Segment* item, XmlWriter& xml, WriteContext&)
     }
     item->setWritten(true);
     const bool writeColumnOffset = !item->columnOffset().isZero() && !item->score()->officialCompat();
-    if (item->extraLeadingSpace().isZero() && !writeColumnOffset) {
+    const bool writeIgnoreCollisions = item->ignoresCollisions() && !item->score()->officialCompat();
+    if (item->extraLeadingSpace().isZero() && !writeColumnOffset && !writeIgnoreCollisions) {
         return;
     }
     xml.startElement(item);
@@ -2694,6 +2695,9 @@ void TWrite::write(const Segment* item, XmlWriter& xml, WriteContext&)
     }
     if (writeColumnOffset) {
         xml.tag("columnOffset", item->columnOffset().val());
+    }
+    if (writeIgnoreCollisions) {
+        xml.tag("ignoreCollisions", true);
     }
     xml.endElement();
 }

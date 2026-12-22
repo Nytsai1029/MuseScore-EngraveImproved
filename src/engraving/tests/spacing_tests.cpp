@@ -253,6 +253,16 @@ TEST_F(Engraving_SpacingTests, stemsOfCrossStaffBeamsAreEven)
     delete score;
 }
 
+// Close together, and the last system not stretched to the width of the page
+static void spaceClosely(MasterScore* score)
+{
+    score->style().set(Sid::spacingDensity, 2.5);
+    score->style().set(Sid::lastSystemFillLimit, 1.0);
+    score->style().set(Sid::minMeasureWidth, Spatium(4.0));
+    score->setLayoutAll();
+    score->doLayout();
+}
+
 // An accidental which needs more room widens the distance it is in. The others stay as they are
 TEST_F(Engraving_SpacingTests, onlyTheStepWithTheAccidentalGetsWider)
 {
@@ -260,12 +270,7 @@ TEST_F(Engraving_SpacingTests, onlyTheStepWithTheAccidentalGetsWider)
     ASSERT_TRUE(score);
     const double sp = score->style().spatium();
 
-    // Close together, and not stretched to the width of the page
-    score->style().set(Sid::spacingDensity, 2.5);
-    score->style().set(Sid::lastSystemFillLimit, 1.0);
-    score->style().set(Sid::minMeasureWidth, Spatium(4.0));
-    score->setLayoutAll();
-    score->doLayout();
+    spaceClosely(score);
 
     const std::vector<std::vector<double> > beams = stemDistances(score->lastMeasure(), LEFT_HAND);
     ASSERT_EQ(beams.size(), 2u);
@@ -369,4 +374,54 @@ TEST_F(Engraving_SpacingTests, draggedNoteStaysUnderThePointer)
 
         delete score;
     }
+}
+
+// Turning auto-place off used to take the distances to the notes beside away. A score saved then keeps its layout,
+// also when it is saved again, until the spacing there is reset
+TEST_F(Engraving_SpacingTests, scoreFromBeforeFormat2KeepsItsSpacing)
+{
+    auto columns = [](MasterScore* score) {
+        std::vector<double> positions;
+        spaceClosely(score);
+        for (const Segment* segment = score->lastMeasure()->first(SegmentType::ChordRest); segment;
+             segment = segment->next(SegmentType::ChordRest)) {
+            positions.push_back(segment->x());
+        }
+        return positions;
+    };
+
+    MasterScore* plain = readCrossStaffBeams(false);
+    MasterScore* score = ScoreRW::readScore(SPACING_DATA_DIR + u"autoplaceOffFormat1.mscx");
+    ASSERT_TRUE(plain && score);
+    EXPECT_EQ(score->forkFormatVersion(), 1);
+    const std::vector<double> spaced = columns(plain);
+    const std::vector<double> before = columns(score);
+    ASSERT_EQ(before.size(), spaced.size());
+
+    // The accidental does not keep the note away from the one before it
+    Segment* segment = score->lastMeasure()->first(SegmentType::ChordRest)->next(SegmentType::ChordRest);
+    EXPECT_TRUE(segment->ignoresCollisions());
+    EXPECT_FALSE(segment->next(SegmentType::ChordRest)->ignoresCollisions());
+    EXPECT_GT((spaced[1] - spaced[0]) - (before[1] - before[0]), 0.5 * score->style().spatium());
+
+    ASSERT_TRUE(ScoreRW::saveScore(score, u"autoplaceOffFormat2.mscx"));
+    MasterScore* reopened = ScoreRW::readScore(u"autoplaceOffFormat2.mscx", true);
+    ASSERT_TRUE(reopened);
+    const std::vector<double> after = columns(reopened);
+    ASSERT_EQ(after.size(), before.size());
+    for (size_t i = 0; i < before.size(); ++i) {
+        EXPECT_NEAR(after[i], before[i], 1e-6) << "column " << i;
+    }
+    delete reopened;
+
+    score->startCmd(TranslatableString::untranslatable("test"));
+    segment->undoResetSpacing();
+    score->endCmd();
+    const std::vector<double> reset = columns(score);
+    for (size_t i = 0; i < reset.size(); ++i) {
+        EXPECT_NEAR(reset[i], spaced[i], 1e-6) << "column " << i;
+    }
+
+    delete score;
+    delete plain;
 }

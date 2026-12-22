@@ -21037,6 +21037,11 @@ Fret %1 on strings %2</source>
         <source>column offset</source>
         <translation>列偏移</translation>
     </message>
+    <message>
+        <location filename="../../src/engraving/dom/property.cpp" line="93"/>
+        <source>ignore collisions</source>
+        <translation>忽略碰撞</translation>
+    </message>
 </context>
 <context>
     <name>engraving/scoreorder</name>
