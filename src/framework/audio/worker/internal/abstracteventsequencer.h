@@ -23,8 +23,10 @@
 #ifndef MUSE_AUDIO_ABSTRACTEVENTSEQUENCER_H
 #define MUSE_AUDIO_ABSTRACTEVENTSEQUENCER_H
 
+#include <functional>
 #include <map>
 #include <set>
+#include <variant>
 
 #include "global/async/asyncable.h"
 #include "mpe/events.h"
@@ -38,7 +40,18 @@ class AbstractEventSequencer : public async::Asyncable
 {
 public:
     using EventType = std::variant<Types...>;
-    using EventSequence = std::set<EventType>;
+
+    //! NOTE Some events can only be compared with a specialization of std::less. The standard library may take
+    //! std::less itself for a plain `<` and pass over the specialization (libc++ 22 does so in std::set),
+    //! but it always calls a comparator of our own
+    struct EventLess {
+        bool operator()(const EventType& first, const EventType& second) const
+        {
+            return std::less<EventType> {}(first, second);
+        }
+    };
+
+    using EventSequence = std::set<EventType, EventLess>;
     using EventSequenceMap = std::map<msecs_t, EventSequence>;
 
     typedef typename EventSequenceMap::const_iterator SequenceIterator;
