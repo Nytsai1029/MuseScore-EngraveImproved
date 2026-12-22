@@ -10,6 +10,7 @@
         <file>qml/MuseScore/Atelier/AtStripButton.qml</file>
         <file>qml/MuseScore/Atelier/AtStyle.qml</file>
         <file>qml/MuseScore/Atelier/AtSpring.qml</file>
+        <file>qml/MuseScore/Atelier/AtCapsuleRim.qml</file>
         <file>qml/MuseScore/Atelier/AtGlassBackdrop.qml</file>
         <file>qml/MuseScore/Atelier/AtGlassSurface.qml</file>
         <file>qml/MuseScore/Atelier/AtGlassGroup.qml</file>

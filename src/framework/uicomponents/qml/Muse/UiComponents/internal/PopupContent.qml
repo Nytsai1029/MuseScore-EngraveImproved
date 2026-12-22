@@ -89,67 +89,23 @@ FocusScope {
         return 0
     }
 
-    QtObject {
+    SpringValue {
         id: atelierSpring
 
-        property real value: 0.0
-        property real velocity: 0.0
-        property real target: 0.0
-        property bool active: false
-
-        function snap(v) {
-            value = v
-            target = v
-            velocity = 0.0
-            active = false
-        }
+        response: 0.27
+        dampingFraction: 0.76
+        animated: !ui.theme.reduceMotion
 
         function launch(fromVal, toVal, initialVel) {
-            target = toVal
-            if (ui.theme.reduceMotion) {
-                snap(toVal)
-                return
-            }
-            value = fromVal
-            velocity = initialVel !== undefined ? initialVel : 0.0
-            active = true
+            atelierSpring.snap(fromVal)
+            atelierSpring.target = toVal
+            atelierSpring.restart(fromVal, initialVel)
         }
 
-        function step(rawDt) {
-            var dt = (rawDt > 0) ? Math.min(rawDt, 0.05) : (1.0 / 60.0)
-            var response = 0.27
-            var damping = 0.76
-            var w = (2.0 * Math.PI) / response
-            var k = w * w
-            var c = 2.0 * damping * w
-
-            var subSteps = Math.max(1, Math.ceil(dt / 0.004))
-            var h = dt / subSteps
-            var v = value
-            var vel = velocity
-            var tgt = target
-
-            for (var i = 0; i < subSteps; ++i) {
-                var accel = k * (tgt - v) - c * vel
-                vel += accel * h
-                v += vel * h
-            }
-
-            if (Math.abs(tgt - v) < 0.0005 && Math.abs(vel) < 0.006) {
-                value = tgt
-                velocity = 0.0
-                active = false
-                return
-            }
-
-            value = v
-            velocity = vel
+        function reset(val) {
+            atelierSpring.target = val
+            atelierSpring.snap(val)
         }
-    }
-
-    FrameAnimation {
-        running: root.useAtelierSpring && atelierSpring.active && !ui.theme.reduceMotion
-        onTriggered: atelierSpring.step(frameTime)
     }
 
     readonly property color atelierTopColor: {
@@ -206,6 +162,14 @@ FocusScope {
     signal closeRequested()
     signal nativeGlassRegionChanged(real x, real y, real width, real height, real radius, real opacity)
 
+    //! NOTE: the place, the size and the opacity change together in each frame of the motion, and each update goes
+    //! to the window system, so they are sent once, when all of them have changed
+    function scheduleNativeGlassRegionSync() {
+        if (root.isAtelier) {
+            Qt.callLater(root.syncNativeGlassRegion)
+        }
+    }
+
     function syncNativeGlassRegion() {
         if (!root.isAtelier) {
             return
@@ -240,14 +204,14 @@ FocusScope {
         root.nativeGlassRegionChanged(rx, ry, w, h, contentBackground.radius * s, effectiveOpacity)
     }
 
-    onXChanged: syncNativeGlassRegion()
-    onYChanged: syncNativeGlassRegion()
+    onXChanged: scheduleNativeGlassRegionSync()
+    onYChanged: scheduleNativeGlassRegionSync()
     onIsOpenedChanged: {
         if (root.useAtelierSpring) {
             if (root.isOpened) {
                 atelierSpring.launch(0.0, 1.0, 1.35)
             } else {
-                atelierSpring.snap(0.0)
+                atelierSpring.reset(0.0)
             }
         }
         syncNativeGlassRegion()
@@ -255,7 +219,7 @@ FocusScope {
     onUseNativeGlassChanged: syncNativeGlassRegion()
     Component.onCompleted: {
         if (root.useAtelierSpring) {
-            atelierSpring.snap(root.isOpened ? 1.0 : 0.0)
+            atelierSpring.reset(root.isOpened ? 1.0 : 0.0)
         }
         syncNativeGlassRegion()
     }
@@ -316,12 +280,12 @@ FocusScope {
             return Item.Center
         }
 
-        onXChanged: root.syncNativeGlassRegion()
-        onYChanged: root.syncNativeGlassRegion()
-        onWidthChanged: root.syncNativeGlassRegion()
-        onHeightChanged: root.syncNativeGlassRegion()
-        onScaleChanged: root.syncNativeGlassRegion()
-        onOpacityChanged: root.syncNativeGlassRegion()
+        onXChanged: root.scheduleNativeGlassRegionSync()
+        onYChanged: root.scheduleNativeGlassRegionSync()
+        onWidthChanged: root.scheduleNativeGlassRegionSync()
+        onHeightChanged: root.scheduleNativeGlassRegionSync()
+        onScaleChanged: root.scheduleNativeGlassRegionSync()
+        onOpacityChanged: root.scheduleNativeGlassRegionSync()
 
         StyledRectangularShadow {
             anchors.fill: contentBackground
@@ -349,7 +313,7 @@ FocusScope {
             gradient: root.isAtelier ? root.atelierGradient : null
             radius: root.isAtelier ? root.atelierRadius : 4
 
-            onRadiusChanged: root.syncNativeGlassRegion()
+            onRadiusChanged: root.scheduleNativeGlassRegionSync()
 
             Item {
                 id: contentBody

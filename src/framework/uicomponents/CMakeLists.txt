@@ -91,6 +91,8 @@ set(MODULE_SRC
     ${CMAKE_CURRENT_LIST_DIR}/view/quickpaintedview.h
     ${CMAKE_CURRENT_LIST_DIR}/view/springmotion.cpp
     ${CMAKE_CURRENT_LIST_DIR}/view/springmotion.h
+    ${CMAKE_CURRENT_LIST_DIR}/view/springvalue.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/view/springvalue.h
     ${CMAKE_CURRENT_LIST_DIR}/view/widgetview.cpp
     ${CMAKE_CURRENT_LIST_DIR}/view/widgetview.h
     ${CMAKE_CURRENT_LIST_DIR}/view/buttonboxmodel.h
@@ -134,6 +136,7 @@ setup_module()
 qt_add_shaders(${MODULE} "${MODULE}_shaders"
     FILES
         "qml/Muse/GraphicalEffects/shaders/roundcorners.frag"
+        "qml/Muse/GraphicalEffects/shaders/capsulerim.frag"
         "qml/Muse/GraphicalEffects/shaders/liquidglass.frag"
         "qml/Muse/GraphicalEffects/shaders/liquidglass_group.frag"
         "qml/Muse/GraphicalEffects/shaders/separableblur.frag"

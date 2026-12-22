@@ -348,6 +348,7 @@ Item {
             id: filterThumbSpring
             target: root.modifiedOnly ? (filterTrack.width / 2 + 1) : 2
             preset: AtStyle.springSnappy
+            epsilon: AtStyle.springPixelEpsilon
         }
 
         //! NOTE: borderless spring-driven Apple pill thumb with velocity-coupled stretch

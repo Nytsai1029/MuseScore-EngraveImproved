@@ -23,6 +23,7 @@ set(MODULE_TEST muse_uicomponents_tests)
 set(MODULE_TEST_SRC
     ${CMAKE_CURRENT_LIST_DIR}/doubleinputvalidator_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/springmotion_tests.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/springvalue_tests.cpp
     )
 
 set(MODULE_TEST_LINK

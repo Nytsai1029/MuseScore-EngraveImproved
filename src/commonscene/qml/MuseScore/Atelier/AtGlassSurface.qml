@@ -49,6 +49,10 @@ Item {
     property bool shadowEnabled: true
     property bool clipContent: false
 
+    //! NOTE: off for content which stays away from the corners. The content is then drawn right into the window,
+    //! while round corners need a picture of the size of the surface, made again each time that the size changes
+    property bool clipCorners: true
+
     default property alias contentData: contentLayer.data
 
     readonly property bool isSoftwareBackend: !ui.isEffectsAllowed || GraphicsInfo.api === GraphicsInfo.Software
@@ -540,6 +544,7 @@ Item {
                  : Math.max(0.0, Math.min(1.0, (root.materialize - 0.24) / 0.70))
         clip: root.clipContent
         layer.enabled: root.clipContent
+                       && root.clipCorners
                        && !root.isSoftwareBackend
                        && root.radius > 0
                        && root.width > 0

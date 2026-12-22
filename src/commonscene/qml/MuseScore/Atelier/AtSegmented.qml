@@ -20,7 +20,6 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 import QtQuick
-import QtQuick.Shapes
 import QtQuick.Window
 
 import Muse.Ui 1.0
@@ -88,6 +87,7 @@ Rectangle {
         id: thumbXSpring
         target: prv.thumbX
         preset: AtStyle.springSnappy
+        epsilon: AtStyle.springPixelEpsilon
         enabled: prv.animateThumb && prv.fluidMotion
     }
 
@@ -95,6 +95,7 @@ Rectangle {
         id: thumbWidthSpring
         target: prv.thumbWidth
         preset: AtStyle.springSnappy
+        epsilon: AtStyle.springPixelEpsilon
         enabled: prv.animateThumb && prv.fluidMotion
     }
 
@@ -134,50 +135,6 @@ Rectangle {
         readonly property real morphScaleX: (1.0 + velocityStretch) * pressScaleSpring.value
         readonly property real morphScaleY: (1.0 / Math.sqrt(1.0 + velocityStretch)) * pressScaleSpring.value
         readonly property real morphGlow: Math.max(0.0, Math.min(1.0, lensBloomSpring.value))
-
-        function roundedRectSubpath(x, y, rw, rh, rr) {
-            if (rw <= 0.1 || rh <= 0.1) {
-                return ""
-            }
-            var cr = Math.max(0, Math.min(rr, rw * 0.5, rh * 0.5))
-            var x1 = x + rw
-            var y1 = y + rh
-            if (cr <= 0.05) {
-                return "M " + x + " " + y
-                       + " H " + x1 + " V " + y1 + " H " + x + " Z"
-            }
-            var hasH = (rw - 2 * cr) > 0.05
-            var hasV = (rh - 2 * cr) > 0.05
-            var d = "M " + (x + cr) + " " + y
-            if (hasH) {
-                d += " H " + (x1 - cr)
-            }
-            d += " A " + cr + " " + cr + " 0 0 1 " + x1 + " " + (y + cr)
-            if (hasV) {
-                d += " V " + (y1 - cr)
-            }
-            d += " A " + cr + " " + cr + " 0 0 1 " + (x1 - cr) + " " + y1
-            if (hasH) {
-                d += " H " + (x + cr)
-            }
-            d += " A " + cr + " " + cr + " 0 0 1 " + x + " " + (y1 - cr)
-            if (hasV) {
-                d += " V " + (y + cr)
-            }
-            d += " A " + cr + " " + cr + " 0 0 1 " + (x + cr) + " " + y + " Z"
-            return d
-        }
-
-        function capsuleRingPath(w, h, r, thickness) {
-            if (w <= thickness * 2 + 0.5 || h <= thickness * 2 + 0.5) {
-                return ""
-            }
-            var outer = roundedRectSubpath(0, 0, w, h, r)
-            var inner = roundedRectSubpath(thickness, thickness,
-                                           w - 2 * thickness, h - 2 * thickness,
-                                           Math.max(0, r - thickness))
-            return outer + " " + inner
-        }
 
         function syncThumb(allowAnimate) {
             if (!alive) {
@@ -291,62 +248,22 @@ Rectangle {
         }
 
         // Opposing dual-angle specular rim emerges strictly during active press/glide (iOS 26 liquid lens)
-        Shape {
-            id: thumbSpecularRim
-
+        AtCapsuleRim {
             anchors.fill: parent
             anchors.margins: 0.75
 
             visible: prv.useSculptedGlass && prv.morphGlow > 0.01 && width > 4 && height > 4
-            smooth: true
-            antialiasing: true
             opacity: prv.morphGlow * 0.92
-            preferredRendererType: prv.isGpuBackend ? Shape.CurveRenderer : Shape.GeometryRenderer
 
-            readonly property real diagSpan: (width + height) * 0.5
-
-            ShapePath {
-                fillRule: ShapePath.OddEvenFill
-                strokeColor: "transparent"
-                strokeWidth: -1
-
-                fillGradient: LinearGradient {
-                    x1: thumbSpecularRim.width * 0.5 - thumbSpecularRim.diagSpan * 0.5
-                    y1: thumbSpecularRim.height * 0.5 - thumbSpecularRim.diagSpan * 0.5
-                    x2: thumbSpecularRim.width * 0.5 + thumbSpecularRim.diagSpan * 0.5
-                    y2: thumbSpecularRim.height * 0.5 + thumbSpecularRim.diagSpan * 0.5
-
-                    GradientStop {
-                        position: 0.0
-                        color: AtStyle.dark ? Qt.rgba(1, 1, 1, 0.56) : Qt.rgba(1, 1, 1, 0.98)
-                    }
-                    GradientStop {
-                        position: 0.24
-                        color: AtStyle.dark ? Qt.rgba(1, 1, 1, 0.18) : Qt.rgba(1, 1, 1, 0.45)
-                    }
-                    GradientStop {
-                        position: 0.50
-                        color: "transparent"
-                    }
-                    GradientStop {
-                        position: 0.76
-                        color: AtStyle.dark ? Qt.rgba(1, 1, 1, 0.12) : Qt.rgba(1, 1, 1, 0.36)
-                    }
-                    GradientStop {
-                        position: 1.0
-                        color: AtStyle.dark ? Qt.rgba(220 / 255, 234 / 255, 1, 0.34) : Qt.rgba(1, 1, 1, 0.84)
-                    }
-                }
-
-                PathSvg {
-                    path: thumbSpecularRim.visible
-                          ? prv.capsuleRingPath(thumbSpecularRim.width,
-                                                thumbSpecularRim.height,
-                                                Math.max(0, thumb.radius - 0.75),
-                                                1.1)
-                          : ""
-                }
-            }
+            isGpuBackend: prv.isGpuBackend
+            radius: Math.max(0, thumb.radius - 0.75)
+            thickness: 1.1
+            stops: Qt.vector3d(0.24, 0.50, 0.76)
+            colors: AtStyle.dark
+                    ? [ Qt.rgba(1, 1, 1, 0.56), Qt.rgba(1, 1, 1, 0.18), Qt.rgba(1, 1, 1, 0),
+                        Qt.rgba(1, 1, 1, 0.12), Qt.rgba(220 / 255, 234 / 255, 1, 0.34) ]
+                    : [ Qt.rgba(1, 1, 1, 0.98), Qt.rgba(1, 1, 1, 0.45), Qt.rgba(1, 1, 1, 0),
+                        Qt.rgba(1, 1, 1, 0.36), Qt.rgba(1, 1, 1, 0.84) ]
         }
     }
 
