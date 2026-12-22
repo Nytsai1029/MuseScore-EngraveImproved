@@ -86,7 +86,7 @@ Rectangle {
     AtSpring {
         id: thumbXSpring
         target: prv.thumbX
-        preset: AtStyle.springSnappy
+        preset: prv.dragging ? AtStyle.springDrag : AtStyle.springSnappy
         epsilon: AtStyle.springPixelEpsilon
         enabled: prv.animateThumb && prv.fluidMotion
     }
@@ -123,6 +123,74 @@ Rectangle {
         property bool pressedCurrent: false
         property real thumbX: 0
         property real thumbWidth: 0
+
+        //! NOTE: the thumb can be taken and moved to another segment
+        property bool canDrag: false
+        property bool dragging: false
+        property bool wasDragged: false
+        property real dragStartX: 0
+        property real dragGrabX: 0
+
+        function startDrag(x) {
+            canDrag = hasThumb && repeater.count > 1
+            wasDragged = false
+            dragStartX = x
+            dragGrabX = x - thumbXSpring.value
+        }
+
+        function nearestEnabledIndex(x) {
+            var nearest = -1
+            var nearestDistance = 0
+            for (var i = 0; i < repeater.count; ++i) {
+                var item = repeater.itemAt(i)
+                if (!Boolean(item) || !item.isEnabled) {
+                    continue
+                }
+                var distance = Math.abs(row.x + item.x + item.width / 2 - x)
+                if (nearest < 0 || distance < nearestDistance) {
+                    nearest = i
+                    nearestDistance = distance
+                }
+            }
+            return nearest
+        }
+
+        function drag(x) {
+            if (!canDrag || (!dragging && Math.abs(x - dragStartX) < 4)) {
+                return
+            }
+
+            dragging = true
+            animateThumb = true
+
+            var index = nearestEnabledIndex(x - dragGrabX + thumbWidth / 2)
+            if (index >= 0) {
+                thumbWidth = repeater.itemAt(index).width
+            }
+            thumbX = Math.max(row.x, Math.min(row.x + row.width - thumbWidth, x - dragGrabX))
+        }
+
+        function endDrag(isAccepted) {
+            canDrag = false
+            if (!dragging) {
+                return
+            }
+
+            var index = isAccepted ? nearestEnabledIndex(thumbX + thumbWidth / 2) : -1
+            dragging = false
+            wasDragged = true
+
+            if (index >= 0 && index !== root.currentIndex) {
+                root.activated(root.model[index].value)
+            }
+
+            //! NOTE: to the segment which has been chosen, or back if nothing has changed
+            Qt.callLater(function() {
+                if (prv && prv.alive && !prv.dragging) {
+                    prv.syncThumb(true)
+                }
+            })
+        }
 
         readonly property bool fluidMotion: !AtStyle.reduceMotion && ui.isEffectsAllowed
         readonly property bool useSculptedGlass: !AtStyle.highContrastEffective && !AtStyle.reduceTransparency
@@ -228,7 +296,10 @@ Rectangle {
         radius: root.pill ? height / 2 : root.segmentRadius
 
         // Calm borderless Apple lozenge at rest; blooms luminously when pressed or gliding
-        color: AtStyle.segmentedThumb
+        //! NOTE: and it gets clear, so that the labels are seen through it
+        color: Qt.rgba(AtStyle.segmentedThumb.r, AtStyle.segmentedThumb.g, AtStyle.segmentedThumb.b,
+                       AtStyle.segmentedThumb.a * (1.0 - 0.45 * prv.morphGlow * AtStyle.glassBoldness
+                                                   * (lens.isLensShown ? 1.0 : 0.0)))
         border.width: AtStyle.highContrastEffective ? 1 : 0
         border.color: AtStyle.segmentedThumbBorder
 
@@ -434,6 +505,23 @@ Rectangle {
                     hoverEnabled: true
                     enabled: segment.isEnabled
 
+                    preventStealing: true
+
+                    onPressed: function(mouse) {
+                        if (segment.isCurrent) {
+                            prv.startDrag(mouseArea.mapToItem(root, mouse.x, mouse.y).x)
+                        }
+                    }
+
+                    onPositionChanged: function(mouse) {
+                        if (mouseArea.pressed && prv.canDrag) {
+                            prv.drag(mouseArea.mapToItem(root, mouse.x, mouse.y).x)
+                        }
+                    }
+
+                    onReleased: prv.endDrag(true)
+                    onCanceled: prv.endDrag(false)
+
                     onPressedChanged: {
                         if (segment.isCurrent) {
                             prv.pressedCurrent = pressed
@@ -443,11 +531,31 @@ Rectangle {
                     }
 
                     onClicked: {
+                        //! NOTE: the button has been released after the thumb was moved, that is not a click
+                        if (prv.wasDragged) {
+                            prv.wasDragged = false
+                            return
+                        }
+
                         navCtrl.requestActiveByInteraction()
                         root.activated(modelData.value)
                     }
                 }
             }
         }
+    }
+
+    AtThumbLens {
+        id: lens
+
+        anchors.fill: parent
+
+        content: row
+        thumb: Qt.rect(thumb.x - thumb.width * (prv.morphScaleX - 1) / 2,
+                       thumb.y - thumb.height * (prv.morphScaleY - 1) / 2,
+                       thumb.width * prv.morphScaleX,
+                       thumb.height * prv.morphScaleY)
+        radius: thumb.radius * prv.morphScaleY
+        strength: thumb.visible ? prv.morphGlow : 0
     }
 }

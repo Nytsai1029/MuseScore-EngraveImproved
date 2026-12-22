@@ -24,6 +24,7 @@ import QtQuick.Window 2.15
 
 import Muse.Ui 1.0
 import Muse.UiComponents 1.0
+import Muse.GraphicalEffects 1.0
 import MuseScore.AppShell 1.0
 import MuseScore.Atelier 1.0
 import MuseScore.Project 1.0
@@ -322,13 +323,33 @@ AtelierShellView {
         z: 15
 
         enabled: false
-        visible: root.pageKind !== "devtools" && !AtStyle.highContrastEffective
+        visible: root.pageKind !== "devtools" && !AtStyle.highContrastEffective && !scrollEdgeBlur.active
 
         gradient: Gradient {
             GradientStop { position: 0.0; color: AtStyle.scrollEdgeTop }
             GradientStop { position: 0.55; color: Utils.colorWithAlpha(AtStyle.scrollEdgeTop, AtStyle.scrollEdgeTop.a * 0.45) }
             GradientStop { position: 0.84; color: Utils.colorWithAlpha(AtStyle.scrollEdgeTop, AtStyle.scrollEdgeTop.a * 0.06) }
             GradientStop { position: 1.0; color: "transparent" }
+        }
+    }
+
+    //! NOTE: the bold glass: what is scrolled under the toolbar goes out of focus. It ends where the panes start
+    Loader {
+        id: scrollEdgeBlur
+
+        anchors.top: parent.top
+        width: parent.width
+        height: AtStyle.toolBarHeight
+        z: 15
+
+        enabled: false
+        active: root.pageKind !== "devtools" && AtStyle.glassBoldness > 0
+                && sharedGlassBackdrop.active && Boolean(sharedGlassBackdrop.textureProvider)
+
+        sourceComponent: ScrollEdgeEffect {
+            source: sharedGlassBackdrop.textureProvider
+            uvRect: Qt.vector4d(0, 0, 1, scrollEdgeBlur.height / Math.max(1, root.height))
+            tint: AtStyle.scrollEdgeTop
         }
     }
 
@@ -368,11 +389,24 @@ AtelierShellView {
 
     // ---------- Z2 in-window Liquid Glass button-to-popover morphing overlay ----------
 
+    //! NOTE: a menu lies on the panes, so it has its own picture of what is under it: the page with its panes.
+    //! It is only made while a menu is shown
+    AtGlassBackdrop {
+        id: menuBackdrop
+
+        anchors.fill: parent
+        z: 3
+
+        sourceItem: AtStyle.glassBoldness > 0 ? body : null
+        captureWanted: sharedGlassPopover.visible
+        continuousLive: sharedGlassPopover.visible
+    }
+
     AtGlassPopover {
         id: sharedGlassPopover
 
         anchors.fill: parent
         z: 50
-        backdrop: sharedGlassBackdrop
+        backdrop: menuBackdrop.active ? menuBackdrop : sharedGlassBackdrop
     }
 }

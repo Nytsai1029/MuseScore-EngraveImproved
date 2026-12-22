@@ -184,9 +184,20 @@ Item {
             anchors.leftMargin: 1
             anchors.right: parent.right
             anchors.rightMargin: 1
+            id: searchDivider
+
             anchors.bottom: parent.bottom
             height: 1
-            color: AtStyle.dividerHairline
+            readonly property color lineColor: AtStyle.dividerHairline
+            readonly property color endColor: AtStyle.glassBoldness > 0 && !AtStyle.highContrastEffective
+                                              ? "transparent" : lineColor
+            gradient: Gradient {
+                orientation: Gradient.Horizontal
+                GradientStop { position: 0.0; color: searchDivider.endColor }
+                GradientStop { position: 0.25; color: searchDivider.lineColor }
+                GradientStop { position: 0.75; color: searchDivider.lineColor }
+                GradientStop { position: 1.0; color: searchDivider.endColor }
+            }
         }
     }
 
@@ -428,7 +439,16 @@ Item {
             anchors.leftMargin: 5
             anchors.rightMargin: 7
             height: 1
-            color: AtStyle.dividerHairline
+            readonly property color lineColor: AtStyle.dividerHairline
+            readonly property color endColor: AtStyle.glassBoldness > 0 && !AtStyle.highContrastEffective
+                                              ? "transparent" : lineColor
+            gradient: Gradient {
+                orientation: Gradient.Horizontal
+                GradientStop { position: 0.0; color: addPalettesDivider.endColor }
+                GradientStop { position: 0.25; color: addPalettesDivider.lineColor }
+                GradientStop { position: 0.75; color: addPalettesDivider.lineColor }
+                GradientStop { position: 1.0; color: addPalettesDivider.endColor }
+            }
         }
 
         FlatButton {
@@ -493,10 +513,21 @@ Item {
         }
 
         Rectangle {
+            id: railDivider
+
             anchors.right: parent.right
             width: 1
             height: parent.height
-            color: AtStyle.dividerHairline
+            readonly property color lineColor: AtStyle.dividerHairline
+            readonly property color endColor: AtStyle.glassBoldness > 0 && !AtStyle.highContrastEffective
+                                              ? "transparent" : lineColor
+            gradient: Gradient {
+                orientation: Gradient.Vertical
+                GradientStop { position: 0.0; color: railDivider.endColor }
+                GradientStop { position: 0.25; color: railDivider.lineColor }
+                GradientStop { position: 0.75; color: railDivider.lineColor }
+                GradientStop { position: 1.0; color: railDivider.endColor }
+            }
         }
     }
 

@@ -135,14 +135,28 @@ FocusScope {
             radius: baseDiameter / 2
 
             // Iconic iOS 26 switch: pressing inflates knob into a slight translucent liquid lens droplet
-            color: Qt.rgba(1, 1, 1, 1.0 - 0.16 * Math.max(0, Math.min(1, knobStretchSpring.value)))
-            border.width: knobStretchSpring.value > 0.05 && !AtStyle.highContrastEffective ? 0.75 : 0
+            readonly property real clearness: Math.max(0, Math.min(1, knobStretchSpring.value))
+            readonly property bool isLens: AtStyle.useGpuGlass && AtStyle.glassBoldness > 0
+
+            color: Qt.rgba(1, 1, 1, 1.0 - (knob.isLens ? 0.52 : 0.16) * knob.clearness)
+            border.width: !knob.isLens && knob.clearness > 0.05 && !AtStyle.highContrastEffective ? 0.75 : 0
             border.color: Qt.rgba(1, 1, 1, 0.85 * Math.max(0, Math.min(1, knobStretchSpring.value)))
 
             transform: Scale {
                 origin.x: knob.width * 0.5
                 origin.y: knob.height * 0.5
                 yScale: 1.0 + 0.14 * knobStretchSpring.value
+            }
+
+            AtCapsuleRim {
+                anchors.fill: parent
+
+                visible: knob.isLens && knob.clearness > 0.02
+                opacity: knob.clearness
+
+                thickness: 1.4
+                colors: [ Qt.rgba(1, 1, 1, 1), Qt.rgba(1, 1, 1, 0.75), Qt.rgba(1, 1, 1, 0.25),
+                          Qt.rgba(1, 1, 1, 0.60), Qt.rgba(1, 1, 1, 0.95) ]
             }
         }
     }

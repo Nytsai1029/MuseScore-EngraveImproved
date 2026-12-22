@@ -74,6 +74,13 @@ Item {
         enabled: prv.animateThumb && !AtStyle.reduceMotion
     }
 
+    AtSpring {
+        id: lensSpring
+        target: Math.abs(tabXSpring.velocity) > 65 ? 1.0 : 0.0
+        preset: AtStyle.springSmooth
+        enabled: !AtStyle.reduceMotion && AtStyle.glassBoldness > 0
+    }
+
     QtObject {
         id: prv
 
@@ -196,6 +203,18 @@ Item {
                 origin.y: thumb.height * 0.5
                 xScale: 1.0 + prv.velocityStretch
                 yScale: 1.0 / Math.sqrt(1.0 + prv.velocityStretch)
+            }
+
+            AtCapsuleRim {
+                anchors.fill: parent
+
+                visible: tabLens.isLensShown
+                opacity: Math.min(1, lensSpring.value)
+
+                radius: thumb.radius
+                colors: [ Qt.rgba(1, 1, 1, AtStyle.dark ? 0.56 : 0.98), Qt.rgba(1, 1, 1, AtStyle.dark ? 0.18 : 0.45),
+                          Qt.rgba(1, 1, 1, 0), Qt.rgba(1, 1, 1, AtStyle.dark ? 0.12 : 0.36),
+                          Qt.rgba(1, 1, 1, AtStyle.dark ? 0.34 : 0.84) ]
             }
         }
 
@@ -341,6 +360,17 @@ Item {
                     }
                 }
             }
+        }
+
+        AtThumbLens {
+            id: tabLens
+
+            anchors.fill: parent
+
+            content: tabRow
+            thumb: Qt.rect(thumb.x - thumb.width * prv.velocityStretch / 2, thumb.y,
+                           thumb.width * (1.0 + prv.velocityStretch), thumb.height)
+            strength: thumb.visible ? lensSpring.value : 0
         }
     }
 
