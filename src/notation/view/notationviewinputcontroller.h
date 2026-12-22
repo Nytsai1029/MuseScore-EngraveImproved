@@ -194,6 +194,7 @@ private:
     void setViewMode(const ViewMode& viewMode);
 
     void startDragElements(ElementType elementsType, const muse::PointF& elementsOffset);
+    void showElementPopupWhenReleased(ElementType type);
 
     void togglePopupForItemIfSupports(const EngravingItem* item);
     void updateShadowNotePopupVisibility(bool forceHide = false);
@@ -269,5 +270,7 @@ private:
     bool m_shouldSelectOnLeftClickRelease = false;
     bool m_shouldStartEditOnLeftClickRelease = false;
     bool m_ignoreNextMouseContextMenuEvent = false;
+    bool m_isLeftButtonPressed = false;
+    std::optional<ElementType> m_elementPopupOnRelease;
 };
 }
