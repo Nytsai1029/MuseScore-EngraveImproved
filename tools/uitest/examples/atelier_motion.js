@@ -37,6 +37,11 @@ function statusBar(control)
 function measure(name, pauseMsec, actions)
 {
     api.autobot.startFrameTiming()
+
+    // The times are counted from the first frame on, so it has to be there before the first action,
+    // or the stall which the action makes would not be seen
+    api.autobot.sleep(40)
+
     for (let i = 0; i < actions.length; ++i) {
         actions[i]()
         api.autobot.sleep(pauseMsec)
@@ -62,7 +67,9 @@ function measureAll()
     measure("idle", 600, [function() {}])
     measure("zoom step", 500, [zoomIn, zoomOut])
     measure("zoom fast", 60, repeat(6, zoomIn).concat(repeat(6, zoomOut)))
-    measure("zoom menu", 450, [function() { statusBar("Zoom") }, function() { api.navigation.escape() }])
+    // The button closes the menu too. (Escape would also clear the selection in the score,
+    // and the properties of what is selected take their own time)
+    measure("zoom menu", 450, [function() { statusBar("Zoom") }, function() { statusBar("Zoom") }])
 
     measure("left pane", 500, [function() { toolBar("ToggleLeftPane") }, function() { toolBar("ToggleLeftPane") }])
     measure("right pane", 500, [function() { toolBar("ToggleRightPane") }, function() { toolBar("ToggleRightPane") }])
