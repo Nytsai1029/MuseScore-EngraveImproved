@@ -3465,6 +3465,13 @@
                       </property>
                      </widget>
                     </item>
+                    <item row="5" column="0" colspan="2">
+                     <widget class="QCheckBox" name="crossStaffBeamEvenStems">
+                      <property name="text">
+                       <string>Space the stems of cross-staff beams evenly</string>
+                      </property>
+                     </widget>
+                    </item>
                    </layout>
                   </widget>
                  </item>

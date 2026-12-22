@@ -206,6 +206,17 @@ EoPage {
                         "Under a beam which crosses between staves, a stem-up note followed by a stem-down note is " +
                         "set a notehead’s width further apart, and the opposite pair as much closer, so that the " +
                         "stems rather than the noteheads are evenly spaced.")
+            enabled: !Boolean(page.value("crossStaffBeamEvenStems"))
+        }
+
+        EoToggle {
+            sid: "crossStaffBeamEvenStems"
+            music: "\\staves 2 << { \\staff 2 c'16[ \\crossStaff up g'16 \\crossStaff off c'16 \\crossStaff up g'16] } " +
+                   "\\\\ { \\staff 2 g16 r8. } >>"
+            title: qsTrc("EditStyleBase", "Space the stems of cross-staff beams evenly")
+            hint: qsTrc("notation/engravingoptions",
+                        "The stems under a beam which crosses between staves stand at equal distances, whatever the " +
+                        "other voices do. Where an accidental or a clef needs more room, only that distance gets wider.")
         }
     }
 
