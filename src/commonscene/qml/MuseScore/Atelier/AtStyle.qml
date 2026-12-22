@@ -353,9 +353,9 @@ QtObject {
     function glassBevel(tier) {
         switch (tier) {
         case "pane": return isTinted ? 13.0 : 16.0
-        case "popover": return isTinted ? 12.0 : 18.0
-        case "strip": return isTinted ? 11.0 : 16.0
-        default: return isTinted ? 10.0 : 14.0
+        case "popover": return isTinted ? 12.0 : 14.0
+        case "strip": return isTinted ? 11.0 : 13.0
+        default: return isTinted ? 10.0 : 11.0
         }
     }
 
@@ -366,16 +366,14 @@ QtObject {
 
     //! NOTE: the darkest and the brightest that the picture behind the bold glass may be, so that the labels
     //! have a contrast of 4.5 : 1 at least over white paper, over the canvas and over dense notes.
-    //! The third number is how clear the rim is. The large panes lie over the edge of the page: they are frosted up
-    //! to their edge, and darker in the dark theme, so that the page does not seem to run on into them
+    //! The third number is how clear the rim is. Every surface at rest is frosted up to its edge, or the notes
+    //! would seem to run on into it. Clear glass is only for the thumb of a control while it is moved (AtThumbLens)
     function glassToneRange(tier) {
+        var rimClearness = 0.15
         if (tier === "pane") {
-            return dark ? Qt.vector4d(0.090, 0.205, 0.15, 0.0) : Qt.vector4d(0.790, 0.950, 0.15, 0.0)
+            return dark ? Qt.vector4d(0.090, 0.205, rimClearness, 0.0) : Qt.vector4d(0.790, 0.950, rimClearness, 0.0)
         }
-        if (tier === "popover") {
-            return dark ? Qt.vector4d(0.090, 0.270, 1.0, 0.0) : Qt.vector4d(0.790, 0.958, 1.0, 0.0)
-        }
-        return dark ? Qt.vector4d(0.080, 0.330, 1.0, 0.0) : Qt.vector4d(0.750, 0.968, 1.0, 0.0)
+        return dark ? Qt.vector4d(0.090, 0.235, rimClearness, 0.0) : Qt.vector4d(0.780, 0.958, rimClearness, 0.0)
     }
 
     //! NOTE: for the epsilon of a spring whose value is a number of pixels: less can not be seen

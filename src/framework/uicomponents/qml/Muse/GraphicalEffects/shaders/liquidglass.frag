@@ -337,8 +337,8 @@ void main() {
     vec3 bevelBg = mix(interiorBg, refractedEdge, clarityParams.y);
     vec3 bg = mix(bevelBg, interiorBg, smoothstep(0.18, 0.94, u));
     if (bold > 0.001) {
-        // The rim is clear glass: the picture in it is sharp, and split a little into its colors.
-        // The rim of a large pane is frosted (toneRange.z), or the notes would seem to run on into the pane
+        // A clear rim shows a sharp picture, split a little into its colors. A frosted one (toneRange.z) does not,
+        // or the notes would seem to run on into the surface
         vec3 clear;
         clear.r = textureLod(rawSource, clamp(baseUv + dispUv * (1.0 - dispScale), vec2(0.002), vec2(0.998)), 0.0).r;
         clear.g = textureLod(rawSource, uvG, 0.0).g;
