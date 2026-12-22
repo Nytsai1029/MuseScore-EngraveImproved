@@ -601,12 +601,26 @@ void AbstractNotationPaintView::onViewSizeChanged()
     onPlaybackCursorRectChanged();
 }
 
-void AbstractNotationPaintView::onViewportInsetsChanged(const RectF& previousSafeRect)
+void AbstractNotationPaintView::onViewportInsetsChanged(const RectF& previousInsetsSafeRect)
 {
     TRACEFUNC;
 
     if (!notation() || !m_inputController) {
         return;
+    }
+
+    RectF previousSafeRect = previousInsetsSafeRect;
+
+    const bool isGliding = m_insetGlide.isActive && isMatrixInited() && !m_deferInsetZoomUpdate;
+    if (isGliding) {
+        if (m_matrix == m_insetGlide.shownMatrix) {
+            m_matrix = m_insetGlide.startMatrix;
+            previousSafeRect = m_insetGlide.startSafeRect;
+        } else {
+            //! NOTE The canvas has been scrolled or zoomed on the way: go on from there
+            m_insetGlide.startMatrix = m_matrix;
+            m_insetGlide.startSafeRect = previousInsetsSafeRect;
+        }
     }
 
     const RectF currentSafeRect = safeViewRect();
@@ -636,6 +650,10 @@ void AbstractNotationPaintView::onViewportInsetsChanged(const RectF& previousSaf
 
     ensureViewportInsideScrollableArea();
 
+    if (isGliding) {
+        m_insetGlide.shownMatrix = m_matrix;
+    }
+
     scheduleRedraw();
 
     emit horizontalScrollChanged();
@@ -643,6 +661,41 @@ void AbstractNotationPaintView::onViewportInsetsChanged(const RectF& previousSaf
     emit viewportChanged();
 
     onPlaybackCursorRectChanged();
+}
+
+bool AbstractNotationPaintView::insetsGliding() const
+{
+    return m_insetGlide.isActive;
+}
+
+void AbstractNotationPaintView::setInsetsGliding(bool gliding)
+{
+    if (m_insetGlide.isActive == gliding) {
+        return;
+    }
+
+    m_insetGlide.isActive = gliding;
+    m_insetGlide.startMatrix = m_matrix;
+    m_insetGlide.shownMatrix = m_matrix;
+    m_insetGlide.startSafeRect = safeViewRect();
+
+    if (!gliding && !m_zoomGlide.isActive) {
+        settleZoom();
+    }
+
+    emit insetsGlidingChanged();
+}
+
+//! NOTE Nothing more will come, so the sharp tiles do not have to wait
+void AbstractNotationPaintView::settleZoom()
+{
+    if (!m_isInteractiveZoom) {
+        return;
+    }
+
+    m_zoomSettleTimer.stop();
+    m_isInteractiveZoom = false;
+    scheduleRedraw();
 }
 
 void AbstractNotationPaintView::updateLoopMarkers()
@@ -1904,10 +1957,7 @@ void AbstractNotationPaintView::advanceZoomGlide(double sec)
     m_zoomGlide.shownMatrix = m_matrix;
 
     if (isLast) {
-        // Nothing more will come, so the sharp tiles do not have to wait
-        m_zoomSettleTimer.stop();
-        m_isInteractiveZoom = false;
-        scheduleRedraw();
+        settleZoom();
     }
 }
 

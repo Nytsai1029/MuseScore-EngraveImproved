@@ -55,6 +55,7 @@ FocusScope {
     property alias bottomViewportInset: notationView.bottomViewportInset
     property alias deferInsetZoomUpdate: notationView.deferInsetZoomUpdate
     property alias glideZoomSteps: notationView.glideZoomSteps
+    property alias insetsGliding: notationView.insetsGliding
 
     //! NOTE: the tabs of the open scores and parts above the view
     property alias tabPanelAllowed: tabPanel.allowed

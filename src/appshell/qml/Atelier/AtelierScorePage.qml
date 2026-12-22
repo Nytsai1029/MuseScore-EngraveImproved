@@ -76,8 +76,15 @@ Item {
     readonly property string engraveUri: "musescore://engrave"
     readonly property string pageUri: root.isEngrave ? root.engraveUri : root.inputUri
 
-    //! NOTE: the tools of the Engrave mode are created when the mode is opened for the first time
+    //! NOTE: the tools of the Engrave mode are created when the mode is opened for the first time,
+    //! or little by little while nothing else happens, so that the mode is there at once
     property bool engraveNeeded: false
+
+    Timer {
+        interval: 2500
+        running: root.visible && !root.engraveNeeded && Boolean(root.notationView)
+        onTriggered: root.engraveNeeded = true
+    }
 
     function updateMode() {
         if (root.shell.currentPageUri === root.engraveUri) {
@@ -95,6 +102,10 @@ Item {
             root.updateMode()
         }
     }
+
+    //! NOTE: what is around the panes moves together with them. Not on the software renderer,
+    //! which leaves traces of the icons that move
+    readonly property bool layoutGlides: GraphicsInfo.api !== GraphicsInfo.Software
 
     //! NOTE: the paint view of the score (for the popups of the properties)
     property var notationView: null
@@ -198,15 +209,16 @@ Item {
                 //! NOTE: the open parts are chosen in the toolbar
                 tabPanelAllowed: false
 
-                leftViewportInset: leftPane.isOpenState
-                                   ? (leftResizer.paneWidth + AtStyle.windowMargin + AtStyle.chromeGap)
-                                   : 0
-                rightViewportInset: rightPane.isOpenState
-                                    ? (rightResizer.paneWidth + AtStyle.windowMargin + AtStyle.chromeGap)
-                                    : 0
+                //! NOTE: the score moves together with the panes, and ends at the same place as without the motion
+                insetsGliding: leftPaneSpring.running || rightPaneSpring.running || drawerSpring.running
+
+                leftViewportInset: leftPane.layoutProgress
+                                   * (leftResizer.paneWidth + AtStyle.windowMargin + AtStyle.chromeGap)
+                rightViewportInset: rightPane.layoutProgress
+                                    * (rightResizer.paneWidth + AtStyle.windowMargin + AtStyle.chromeGap)
                 topViewportInset: AtStyle.toolBarHeight
                                   + (strip.visible ? strip.height + AtStyle.chromeGap : AtStyle.chromeGap)
-                bottomViewportInset: (drawer.isOpenState ? drawer.targetHeight + AtStyle.chromeGap : 0)
+                bottomViewportInset: drawer.layoutProgress * (drawer.height + AtStyle.chromeGap)
                                      + (statusBar.visible
                                         ? AtStyle.statusBarHeight + AtStyle.windowMargin + AtStyle.chromeGap
                                         : AtStyle.windowMargin)
@@ -244,12 +256,10 @@ Item {
                                                                          Math.floor(root.width - minCenterWidth
                                                                                     - 2 * AtStyle.windowMargin - AtStyle.chromeGap)))
 
-        readonly property real leftOccupied: leftPane.isOpenState
-                                             ? (AtStyle.windowMargin + leftResizer.paneWidth + AtStyle.chromeGap)
-                                             : AtStyle.windowMargin
-        readonly property real rightOccupied: rightPane.isOpenState
-                                              ? (AtStyle.windowMargin + rightResizer.paneWidth + AtStyle.chromeGap)
-                                              : AtStyle.windowMargin
+        readonly property real leftOccupied: AtStyle.windowMargin
+                                             + leftPane.layoutProgress * (leftResizer.paneWidth + AtStyle.chromeGap)
+        readonly property real rightOccupied: AtStyle.windowMargin
+                                              + rightPane.layoutProgress * (rightResizer.paneWidth + AtStyle.chromeGap)
         readonly property real centerSpanX: leftOccupied
         readonly property real centerSpanWidth: Math.max(200, root.width - leftOccupied - rightOccupied)
 
@@ -293,6 +303,7 @@ Item {
                 height: Boolean(item) ? item.implicitHeight : 0
 
                 active: root.engraveNeeded
+                asynchronous: !root.isEngrave
                 visible: root.isEngrave
 
                 sourceComponent: AtelierEngraveStrip {
@@ -317,6 +328,7 @@ Item {
             }
 
             readonly property real openProgress: Math.max(0.0, Math.min(1.0, leftPaneSpring.value))
+            readonly property real layoutProgress: root.layoutGlides ? openProgress : (isOpenState ? 1.0 : 0.0)
             readonly property real slideOffset: AtStyle.reduceMotion ? 0 : -(1.0 - leftPaneSpring.value) * 12
 
             tier: "pane"
@@ -359,6 +371,7 @@ Item {
                 anchors.fill: parent
 
                 active: root.engraveNeeded
+                asynchronous: !root.isEngrave
                 visible: root.isEngrave
 
                 sourceComponent: AtelierLayoutPane {
@@ -384,6 +397,7 @@ Item {
             }
 
             readonly property real openProgress: Math.max(0.0, Math.min(1.0, rightPaneSpring.value))
+            readonly property real layoutProgress: root.layoutGlides ? openProgress : (isOpenState ? 1.0 : 0.0)
             readonly property real slideOffset: AtStyle.reduceMotion ? 0 : (1.0 - rightPaneSpring.value) * 12
 
             tier: "pane"
@@ -420,6 +434,7 @@ Item {
 
                 shell: root.shell
                 pageUri: root.pageUri
+                pageVisible: root.visible
 
                 entries: [
                     { name: "inspectorPanel", title: qsTrc("appshell", "Properties"), component: propertiesComp },
@@ -461,6 +476,7 @@ Item {
             }
 
             readonly property real openProgress: Math.max(0.0, Math.min(1.0, drawerSpring.value))
+            readonly property real layoutProgress: root.layoutGlides ? openProgress : (isOpenState ? 1.0 : 0.0)
             readonly property real slideOffset: AtStyle.reduceMotion ? 0 : (1.0 - drawerSpring.value) * 16
 
             tier: "pane"
@@ -510,6 +526,8 @@ Item {
 
                 shell: root.shell
                 pageUri: root.pageUri
+                pageVisible: root.visible
+                keepPanels: false
                 alwaysShowTabs: true
 
                 property real mixerHeight: 368
@@ -595,7 +613,7 @@ Item {
 
                 width: parent.width
 
-                visible: rightStack.openEntries.length === 1 || parent.infoParts.length > 0
+                visible: rightStack.shownEntries.length === 1 || parent.infoParts.length > 0
                 height: visible ? implicitHeight : 0
 
                 title: parent.infoParts.length > 0 ? parent.infoParts[0] : qsTrc("appshell", "Properties")
@@ -733,7 +751,7 @@ Item {
                 id: instrumentsHeader
                 width: parent.width
                 title: qsTrc("instruments", "Instruments")
-                visible: rightStack.openEntries.length === 1
+                visible: rightStack.shownEntries.length === 1
                 height: visible ? implicitHeight : 0
                 scrolled: layoutPanel.isScrolled
             }
@@ -759,7 +777,7 @@ Item {
                 id: selectionFilterHeader
                 width: parent.width
                 title: qsTrc("appshell", "Selection filter")
-                visible: rightStack.openEntries.length === 1
+                visible: rightStack.shownEntries.length === 1
                 height: visible ? implicitHeight : 0
             }
 
@@ -782,7 +800,7 @@ Item {
                 id: historyHeader
                 width: parent.width
                 title: qsTrc("notation", "History")
-                visible: rightStack.openEntries.length === 1
+                visible: rightStack.shownEntries.length === 1
                 height: visible ? implicitHeight : 0
             }
 

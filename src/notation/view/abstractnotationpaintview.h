@@ -76,6 +76,7 @@ class AbstractNotationPaintView : public muse::uicomponents::QuickPaintedView, p
     Q_PROPERTY(qreal topViewportInset READ topViewportInset WRITE setTopViewportInset NOTIFY viewportInsetsChanged)
     Q_PROPERTY(qreal bottomViewportInset READ bottomViewportInset WRITE setBottomViewportInset NOTIFY viewportInsetsChanged)
     Q_PROPERTY(bool deferInsetZoomUpdate READ deferInsetZoomUpdate WRITE setDeferInsetZoomUpdate NOTIFY deferInsetZoomUpdateChanged)
+    Q_PROPERTY(bool insetsGliding READ insetsGliding WRITE setInsetsGliding NOTIFY insetsGlidingChanged)
     Q_PROPERTY(bool glideZoomSteps READ glideZoomSteps WRITE setGlideZoomSteps NOTIFY glideZoomStepsChanged)
     Q_PROPERTY(int contentRevision READ contentRevision NOTIFY contentRevisionChanged)
 
@@ -193,6 +194,10 @@ public:
     bool deferInsetZoomUpdate() const;
     void setDeferInsetZoomUpdate(bool defer);
 
+    //! NOTE On while the insets go from one place to another in many small changes (a pane opens or closes)
+    bool insetsGliding() const;
+    void setInsetsGliding(bool gliding);
+
     bool glideZoomSteps() const;
     void setGlideZoomSteps(bool glide);
 
@@ -221,6 +226,7 @@ signals:
     void isMainViewChanged(bool isMainView);
     void viewportInsetsChanged();
     void deferInsetZoomUpdateChanged();
+    void insetsGlidingChanged();
     void glideZoomStepsChanged();
     void contentRevisionChanged();
 
@@ -410,6 +416,19 @@ private:
         muse::draw::Transform startMatrix;
         muse::draw::Transform shownMatrix;
     };
+
+    void settleZoom();
+
+    //! NOTE Like the glide of the zoom: each frame is made from the start, so many small changes of the insets
+    //! end at the same place as one change
+    struct InsetGlide {
+        bool isActive = false;
+        muse::draw::Transform startMatrix;
+        muse::draw::Transform shownMatrix;
+        muse::RectF startSafeRect;
+    };
+
+    InsetGlide m_insetGlide;
 
     bool m_glideZoomSteps = false;
     ZoomGlide m_zoomGlide;
