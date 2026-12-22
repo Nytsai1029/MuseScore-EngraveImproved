@@ -72,7 +72,8 @@ function measureAll()
     measure("zoom menu", 450, [function() { statusBar("Zoom") }, function() { statusBar("Zoom") }])
 
     measure("left pane", 500, [function() { toolBar("ToggleLeftPane") }, function() { toolBar("ToggleLeftPane") }])
-    measure("right pane", 500, [function() { toolBar("ToggleRightPane") }, function() { toolBar("ToggleRightPane") }])
+    // By the action: two buttons of the toolbar have the same name, and one of them is hidden
+    measure("right pane", 500, [function() { dispatch("inspector") }, function() { dispatch("inspector") }])
     measure("mixer", 500, [function() { toolBar("Mixer") }, function() { toolBar("Mixer") }])
 
     measure("mode switch", 600, [
