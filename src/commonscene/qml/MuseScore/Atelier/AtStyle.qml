@@ -345,8 +345,9 @@ QtObject {
 
     // iOS 26 physics spring presets (SwiftUI-equivalent response in seconds & dampingFraction)
     //! NOTE: the optics of the Liquid Glass, for each tier of surfaces. The Standard glass is bold: a wide clear rim
-    //! which bends what is behind it, and a tone curve in place of a grey layer. The Tinted glass is calm
-    readonly property real glassBoldness: isTinted ? 0.0 : 1.0
+    //! which bends what is behind it, and a tone curve in place of a grey layer. The Tinted glass is calm,
+    //! and there is nothing bold without the glass itself (Reduce Transparency, High Contrast, software renderer)
+    readonly property real glassBoldness: (isTinted || !useGpuGlass) ? 0.0 : 1.0
 
     //! NOTE: logical px. The shader keeps the rim away from the labels on small surfaces
     function glassBevel(tier) {
