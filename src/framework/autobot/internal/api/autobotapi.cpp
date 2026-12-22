@@ -28,6 +28,7 @@
 #include <QDateTime>
 #include <QGuiApplication>
 #include <QImage>
+#include <QMouseEvent>
 #include <QQuickWindow>
 #include <QWidget>
 
@@ -261,6 +262,39 @@ QStringList AutobotApi::saveScreenshots(const QString& dirPath) const
     }
 
     return paths;
+}
+
+void AutobotApi::mousePress(double x, double y)
+{
+    m_isMousePressed = true;
+    sendMouseEvent(QEvent::MouseButtonPress, x, y);
+}
+
+void AutobotApi::mouseMove(double x, double y)
+{
+    sendMouseEvent(QEvent::MouseMove, x, y);
+}
+
+void AutobotApi::mouseRelease(double x, double y)
+{
+    m_isMousePressed = false;
+    sendMouseEvent(QEvent::MouseButtonRelease, x, y);
+}
+
+void AutobotApi::sendMouseEvent(int type, double x, double y)
+{
+    QWindow* window = mainWindow()->qWindow();
+    if (!window) {
+        LOGE() << "no main window";
+        return;
+    }
+
+    const QPointF pos(x, y);
+    const Qt::MouseButton button = type == QEvent::MouseMove ? Qt::NoButton : Qt::LeftButton;
+    const Qt::MouseButtons buttons = m_isMousePressed ? Qt::LeftButton : Qt::NoButton;
+
+    QMouseEvent event(static_cast<QEvent::Type>(type), pos, window->mapToGlobal(pos), button, buttons, Qt::NoModifier);
+    QCoreApplication::sendEvent(window, &event);
 }
 
 void AutobotApi::startFrameTiming()
