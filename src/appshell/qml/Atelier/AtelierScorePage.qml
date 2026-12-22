@@ -103,9 +103,19 @@ Item {
         }
     }
 
-    //! NOTE: what is around the panes moves together with them. Not on the software renderer,
-    //! which leaves traces of the icons that move
-    readonly property bool layoutGlides: GraphicsInfo.api !== GraphicsInfo.Software
+    //! NOTE: what is around the panes moves together with them. Not on the software renderer, which leaves traces
+    //! of the icons that move, and not while the page opens: the first place of the score is found from the place
+    //! where the panes will be
+    readonly property bool layoutGlides: root.isLayoutReady && GraphicsInfo.api !== GraphicsInfo.Software
+    readonly property bool panesMove: leftPaneSpring.running || rightPaneSpring.running || drawerSpring.running
+    property bool isLayoutReady: false
+
+    Timer {
+        interval: 600
+        repeat: true
+        running: root.visible && !root.isLayoutReady
+        onTriggered: root.isLayoutReady = !root.panesMove
+    }
 
     //! NOTE: the paint view of the score (for the popups of the properties)
     property var notationView: null
@@ -210,7 +220,7 @@ Item {
                 tabPanelAllowed: false
 
                 //! NOTE: the score moves together with the panes, and ends at the same place as without the motion
-                insetsGliding: leftPaneSpring.running || rightPaneSpring.running || drawerSpring.running
+                insetsGliding: root.layoutGlides && root.panesMove
 
                 leftViewportInset: leftPane.layoutProgress
                                    * (leftResizer.paneWidth + AtStyle.windowMargin + AtStyle.chromeGap)
