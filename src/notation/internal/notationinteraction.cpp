@@ -100,6 +100,7 @@
 #include "notationerrors.h"
 #include "notation.h"
 #include "notationnoteinput.h"
+#include "notationnotespacing.h"
 #include "notationselection.h"
 #include "notationselectionfilter.h"
 #include "scorecallbacks.h"
@@ -231,6 +232,7 @@ NotationInteraction::NotationInteraction(Notation* notation, INotationUndoStackP
     : muse::Injectable(notation->iocContext()), m_notation(notation), m_undoStack(undoStack), m_editData(&m_scoreCallbacks)
 {
     m_noteInput = std::make_shared<NotationNoteInput>(notation, this, m_undoStack, iocContext());
+    m_noteSpacing = std::make_shared<NotationNoteSpacing>(notation, this, iocContext());
     m_selection = std::make_shared<NotationSelection>(notation);
 
     m_selectionFilter = std::make_shared<NotationSelectionFilter>(notation, [this]() {
@@ -395,6 +397,8 @@ void NotationInteraction::paint(Painter* painter)
     drawGripPoints(painter);
     drawLasso(painter);
     drawDrop(painter);
+
+    m_noteSpacing->paint(painter, currentScaling(painter), m_getViewRectFunc ? m_getViewRectFunc() : RectF());
 }
 
 bool NotationInteraction::hasActiveVisualOverlay() const
@@ -436,7 +440,7 @@ bool NotationInteraction::hasActiveVisualOverlay() const
         return true;
     }
 
-    return false;
+    return m_noteSpacing->isActive();
 }
 
 muse::RectF NotationInteraction::activeOverlayLogicalRect() const
@@ -452,6 +456,7 @@ muse::RectF NotationInteraction::activeOverlayLogicalRect() const
         || (m_lasso && !m_lasso->isEmpty())
         || m_dropData.elementDropData.has_value()
         || m_dropData.rangeDropData.has_value()
+        || m_noteSpacing->isActive()
         || (m_selection && m_selection->isRange())) {
         return RectF();
     }
@@ -501,6 +506,11 @@ muse::RectF NotationInteraction::activeOverlayLogicalRect() const
 INotationNoteInputPtr NotationInteraction::noteInput() const
 {
     return m_noteInput;
+}
+
+INotationNoteSpacingPtr NotationInteraction::noteSpacing() const
+{
+    return m_noteSpacing;
 }
 
 mu::engraving::ShadowNote* NotationInteraction::shadowNote() const
@@ -5572,6 +5582,12 @@ void NotationInteraction::deleteSelection()
         return;
     }
 
+    //! NOTE What is removed with the note spacing tool is the spacing the user gave the notes, not the notes
+    if (m_noteSpacing->isActive()) {
+        m_noteSpacing->resetSpacing();
+        return;
+    }
+
     if (isTextEditingStarted()) {
         startEdit(TranslatableString("undoableAction", "Delete"));
 
@@ -8555,6 +8571,7 @@ muse::async::Channel<NotationInteraction::ShowItemRequest> NotationInteraction::
 
 void NotationInteraction::setGetViewRectFunc(const std::function<RectF()>& func)
 {
+    m_getViewRectFunc = func;
     static_cast<NotationNoteInput*>(m_noteInput.get())->setGetViewRectFunc(func);
 }
 

@@ -31,6 +31,8 @@ class NotationInteractionMock : public INotationInteraction
 public:
     MOCK_METHOD(INotationNoteInputPtr, noteInput, (), (const, override));
 
+    MOCK_METHOD(INotationNoteSpacingPtr, noteSpacing, (), (const, override));
+
     MOCK_METHOD(mu::engraving::ShadowNote*, shadowNote, (), (const, override));
     MOCK_METHOD(bool, showShadowNote, (const muse::PointF&), (override));
     MOCK_METHOD(void, hideShadowNote, (), (override));

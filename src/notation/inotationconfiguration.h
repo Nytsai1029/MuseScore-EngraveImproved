@@ -232,6 +232,14 @@ public:
     virtual void setEngraveNudgeStep(double stepSp) = 0;
     virtual muse::async::Notification engraveNudgeStepChanged() const = 0;
 
+    //! NOTE The tool of the Engrave mode: the elements one by one, or the space between the notes.
+    //! With the latter, either the notes at one time are moved, or all the notes after them too. Not saved
+    virtual bool isNoteSpacingToolSelected() const = 0;
+    virtual void setIsNoteSpacingToolSelected(bool selected) = 0;
+    virtual bool isNoteSpacingOfOneColumn() const = 0;
+    virtual void setIsNoteSpacingOfOneColumn(bool oneColumn) = 0;
+    virtual muse::async::Notification noteSpacingToolChanged() const = 0;
+
     //! NOTE Whether the guide lines which continue the staff above and below it are shown in the Engrave mode
     virtual bool isLedgerGuidesVisible() const = 0;
     virtual void setIsLedgerGuidesVisible(bool visible) = 0;

@@ -48,6 +48,10 @@ using namespace mu::commonscene;
 
 static constexpr int PIXELSSTEPSFACTOR = 5;
 
+// In pixels: how near a column of notes the note spacing tool takes hold of it, and an even spacing attracts it
+static constexpr double NOTE_COLUMN_TOLERANCE = 4.0;
+static constexpr double NOTE_COLUMN_SNAP = 5.0;
+
 static PointF fitZoomFocusPoint(const IControlledView* view, const RectF& safe)
 {
     const bool hasInsets = !muse::RealIsNull(safe.left()) || !muse::RealIsNull(safe.top())
@@ -778,8 +782,15 @@ void NotationViewInputController::mousePressEvent(QMouseEvent* event)
     ctx.isHitGrip = viewInteraction()->isHitGrip(logicPos);
     ctx.event = event;
 
+    // Note spacing tool
+    bool consumed = mousePress_considerNoteColumn(ctx);
+    if (consumed) {
+        shouldSeek = false;
+        return;
+    }
+
     // Grip
-    bool consumed = mousePress_considerGrip(ctx);
+    consumed = mousePress_considerGrip(ctx);
     if (consumed) {
         return;
     }
@@ -833,6 +844,29 @@ void NotationViewInputController::handleClickInNoteInputMode(QMouseEvent* event,
     const bool insert = keyState & Qt::ControlModifier;
     dispatcher()->dispatch("put-note", ActionData::make_arg3<PointF, bool, bool>(logicPos, replace, insert));
     shouldSeek = false;
+}
+
+bool NotationViewInputController::mousePress_considerNoteColumn(const ClickContext& ctx)
+{
+    const INotationNoteSpacingPtr noteSpacing = viewInteraction()->noteSpacing();
+    if (m_readonly || !noteSpacing || !noteSpacing->isActive() || ctx.event->button() != Qt::LeftButton) {
+        return false;
+    }
+
+    INotationNoteSpacing::ColumnSelectType type = INotationNoteSpacing::ColumnSelectType::Replace;
+    if (ctx.event->modifiers() & Qt::ShiftModifier) {
+        type = INotationNoteSpacing::ColumnSelectType::Range;
+    } else if (ctx.event->modifiers() & Qt::ControlModifier) {
+        type = INotationNoteSpacing::ColumnSelectType::Add;
+    }
+
+    if (!noteSpacing->selectColumnAt(ctx.logicClickPos, NOTE_COLUMN_TOLERANCE / m_view->currentScaling(), type)) {
+        return false;
+    }
+
+    viewInteraction()->setHitElementContext(INotationInteraction::HitElementContext());
+    m_mouseDownInfo.dragAction = MouseDownInfo::MoveNoteColumn;
+    return true;
 }
 
 bool NotationViewInputController::mousePress_considerGrip(const ClickContext& ctx)
@@ -1095,7 +1129,9 @@ void NotationViewInputController::mouseMoveEvent(QMouseEvent* event)
 
     const QPointF physicalDragDelta = event->pos() - m_mouseDownInfo.physicalBeginPoint;
 
+    const INotationNoteSpacingPtr noteSpacing = viewInteraction()->noteSpacing();
     const bool isDragStarted = m_isCanvasDragged
+                               || (noteSpacing && noteSpacing->isDragStarted())
                                || viewInteraction()->isDragStarted()
                                || viewInteraction()->isOutgoingDragStarted();
     if (!isDragStarted) {
@@ -1135,6 +1171,14 @@ void NotationViewInputController::mouseMoveEvent(QMouseEvent* event)
 
         const bool canDrop = viewInteraction()->updateDropRange(logicPos, preserveMeasureAlignment);
         m_view->asItem()->setCursor(canDrop ? Qt::DragCopyCursor : QCursor());
+        return;
+    }
+    case MouseDownInfo::MoveNoteColumn: {
+        INotationNoteSpacing::DragOptions options;
+        options.columnOnly = configuration()->isNoteSpacingOfOneColumn() != bool(event->modifiers() & Qt::AltModifier);
+        options.snapDistance = (event->modifiers() & Qt::ControlModifier) ? 0.0 : NOTE_COLUMN_SNAP / m_view->currentScaling();
+        viewInteraction()->noteSpacing()->drag(physicalDragDelta.x() / m_view->currentScaling(), options);
+        m_view->asItem()->setCursor(Qt::SizeHorCursor);
         return;
     }
     case MouseDownInfo::Nothing:
@@ -1280,6 +1324,11 @@ void NotationViewInputController::mouseReleaseEvent(QMouseEvent* event)
         m_view->asItem()->setCursor(QCursor());
     };
 
+    if (m_mouseDownInfo.dragAction == MouseDownInfo::MoveNoteColumn) {
+        interaction->noteSpacing()->endDrag();
+        return;
+    }
+
     if (m_mouseDownInfo.dragAction == MouseDownInfo::PasteRangeOnRelease) {
         INotationSelectionPtr selection = interaction->selection();
         if (!selection->isRange() || !selection->canCopy()) {
@@ -1393,6 +1442,15 @@ void NotationViewInputController::mouseDoubleClickEvent(QMouseEvent* event)
     });
 
     m_tripleClickPending = true;
+
+    if (const INotationNoteSpacingPtr noteSpacing = viewInteraction()->noteSpacing(); noteSpacing && noteSpacing->isActive()) {
+        if (event->button() == Qt::LeftButton && noteSpacing->canResetSpacing()
+            && noteSpacing->selectColumnAt(m_view->toLogical(event->pos()), NOTE_COLUMN_TOLERANCE / m_view->currentScaling(),
+                                           INotationNoteSpacing::ColumnSelectType::Replace)) {
+            noteSpacing->resetSpacing();
+            return;
+        }
+    }
 
     if (viewInteraction()->isTextEditingStarted()) {
         viewInteraction()->selectText(mu::engraving::SelectTextType::Word);

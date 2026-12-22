@@ -49,6 +49,10 @@ void EngraveModeModel::load()
         emit isLedgerGuidesVisibleChanged();
     });
 
+    configuration()->noteSpacingToolChanged().onNotify(this, [this]() {
+        emit noteSpacingToolChanged();
+    });
+
     globalContext()->currentNotationChanged().onNotify(this, [this]() {
         onCurrentNotationChanged();
     });
@@ -70,9 +74,14 @@ void EngraveModeModel::onCurrentNotationChanged()
         notation->undoStack()->stackChanged().onNotify(&m_notationReceiver, [this]() {
             emit selectionStateChanged();
         });
+
+        notation->style()->styleChanged().onNotify(&m_notationReceiver, [this]() {
+            emit evenStemsChanged();
+        });
     }
 
     emit selectionStateChanged();
+    emit evenStemsChanged();
 }
 
 double EngraveModeModel::nudgeStep() const
@@ -117,6 +126,74 @@ void EngraveModeModel::setIsLedgerGuidesVisible(bool visible)
     }
 
     configuration()->setIsLedgerGuidesVisible(visible);
+}
+
+bool EngraveModeModel::isNoteSpacing() const
+{
+    return configuration()->isNoteSpacingToolSelected();
+}
+
+void EngraveModeModel::setIsNoteSpacing(bool noteSpacing)
+{
+    configuration()->setIsNoteSpacingToolSelected(noteSpacing);
+}
+
+bool EngraveModeModel::isNoteSpacingOfOneColumn() const
+{
+    return configuration()->isNoteSpacingOfOneColumn();
+}
+
+void EngraveModeModel::setIsNoteSpacingOfOneColumn(bool oneColumn)
+{
+    configuration()->setIsNoteSpacingOfOneColumn(oneColumn);
+}
+
+INotationNoteSpacingPtr EngraveModeModel::noteSpacing() const
+{
+    INotationPtr notation = globalContext()->currentNotation();
+    return notation ? notation->interaction()->noteSpacing() : nullptr;
+}
+
+bool EngraveModeModel::canSpaceEvenly() const
+{
+    return noteSpacing() && noteSpacing()->canSpaceEvenly();
+}
+
+void EngraveModeModel::spaceEvenly()
+{
+    if (noteSpacing()) {
+        noteSpacing()->spaceEvenly();
+    }
+}
+
+bool EngraveModeModel::canResetSpacing() const
+{
+    return noteSpacing() && noteSpacing()->canResetSpacing();
+}
+
+void EngraveModeModel::resetSpacing()
+{
+    if (noteSpacing()) {
+        noteSpacing()->resetSpacing();
+    }
+}
+
+bool EngraveModeModel::isEvenStems() const
+{
+    INotationPtr notation = globalContext()->currentNotation();
+    return notation && notation->style()->styleValue(StyleId::crossStaffBeamEvenStems).toBool();
+}
+
+void EngraveModeModel::toggleEvenStems()
+{
+    INotationPtr notation = globalContext()->currentNotation();
+    if (!notation) {
+        return;
+    }
+
+    notation->undoStack()->prepareChanges(muse::TranslatableString("undoableAction", "Edit style"));
+    notation->style()->setStyleValue(StyleId::crossStaffBeamEvenStems, !isEvenStems());
+    notation->undoStack()->commitChanges();
 }
 
 bool EngraveModeModel::hasSelection() const

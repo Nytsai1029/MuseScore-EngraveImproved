@@ -1330,10 +1330,16 @@ void AbstractNotationPaintView::onNotationSetup()
         scheduleRedraw();
     });
 
+    configuration()->noteSpacingToolChanged().onNotify(this, [this]() {
+        scheduleRedraw();
+    });
+
     //! NOTE The ledger guides are shown in the Engrave mode only, which is another page with this same view
     interactive()->currentUri().ch.onReceive(this, [this](const muse::Uri&) {
         if (configuration()->isLedgerGuidesVisible()) {
             invalidateScoreCache();
+        }
+        if (configuration()->isLedgerGuidesVisible() || configuration()->isNoteSpacingToolSelected()) {
             scheduleRedraw();
         }
     });
