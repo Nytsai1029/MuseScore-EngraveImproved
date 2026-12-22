@@ -32,7 +32,7 @@ FocusableControl {
     property bool useCustomStates: false
     // HACK: Workaround debug assert failure "coreIndex >= 0" (https://bugreports.qt.io/browse/QTBUG-124476)
     //property alias radius: background.radius
-    property double radius: 0
+    property double radius: ui.theme.skin === "atelier" ? 8 : 0
     background.radius: radius
 
     property color normalColor: "transparent"

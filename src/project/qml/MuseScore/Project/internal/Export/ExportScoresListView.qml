@@ -35,10 +35,10 @@ Rectangle {
     property alias navigation: navPanel
     readonly property bool atelierStyle: ui.theme.skin === "atelier"
 
-    radius: atelierStyle ? AtStyle.controlRadius : 0
-    color: atelierStyle ? AtStyle.cardSurface : ui.theme.textFieldColor
-    border.width: 1
-    border.color: atelierStyle ? AtStyle.cardBorder : ui.theme.strokeColor
+    //! NOTE: in the Atelier skin, the dialog has a card around the list
+    color: atelierStyle ? "transparent" : ui.theme.textFieldColor
+    border.width: atelierStyle ? 0 : 1
+    border.color: ui.theme.strokeColor
 
     function focusOnFirst() {
         listView.itemAtIndex(0).requestActiveFocus()

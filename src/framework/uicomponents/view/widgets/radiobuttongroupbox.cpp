@@ -44,6 +44,20 @@ void RadioButtonGroupBox::paintEvent(QPaintEvent*)
     QStyleOptionGroupBox styleOption;
     initStyleOption(&styleOption);
 
+    if (uiConfiguration() && uiConfiguration()->currentSkin() == "atelier") {
+        // This box may lie on the card of another one, so the unwanted checkbox is left out instead of covered up.
+        const QRect indicatorRect = style()->subControlRect(QStyle::CC_GroupBox, &styleOption, QStyle::SC_GroupBoxCheckBox, this);
+
+        painter.save();
+        painter.setClipRegion(QRegion(rect()).subtracted(indicatorRect.adjusted(-2, -2, 2, 2)));
+        painter.drawComplexControl(QStyle::CC_GroupBox, styleOption);
+        painter.restore();
+
+        styleOption.rect = indicatorRect;
+        painter.drawPrimitive(QStyle::PE_IndicatorRadioButton, styleOption);
+        return;
+    }
+
     // Paint the default QGroupBox-style control, which includes an unwanted checkbox that we'll cover up afterwards.
     painter.drawComplexControl(QStyle::CC_GroupBox, styleOption);
 

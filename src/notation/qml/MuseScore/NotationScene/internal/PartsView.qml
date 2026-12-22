@@ -35,7 +35,8 @@ Item {
     QtObject {
         id: prv
 
-        readonly property int sideMargin: 36
+        readonly property bool isAtelier: ui.theme.skin === "atelier"
+        readonly property int sideMargin: isAtelier ? 16 : 36
         property string currentItemNavigationName: ""
     }
 
@@ -43,11 +44,12 @@ Item {
         id: header
 
         anchors.top: parent.top
+        anchors.topMargin: prv.isAtelier ? 12 : 0
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.leftMargin: prv.sideMargin
 
-        spacing: 16
+        spacing: prv.isAtelier ? 10 : 16
 
         StyledTextLabel {
             width: parent.width
@@ -58,7 +60,10 @@ Item {
             font.capitalization: Font.AllUppercase
         }
 
-        SeparatorLine { anchors.margins: -prv.sideMargin }
+        SeparatorLine {
+            anchors.margins: -prv.sideMargin
+            anchors.rightMargin: prv.isAtelier ? 0 : -prv.sideMargin
+        }
     }
 
     StyledListView {

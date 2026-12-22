@@ -52,6 +52,8 @@ Item {
         anchors.left: parent.left
         anchors.leftMargin: root.sideMargin
 
+        //! NOTE: in the Atelier skin, the title is in the header of the dialog
+        visible: ui.theme.skin !== "atelier"
         text: qsTrc("notation", "Parts")
         font: ui.theme.headerBoldFont
     }
@@ -61,6 +63,8 @@ Item {
 
         anchors.right: parent.right
         anchors.rightMargin: root.sideMargin
+
+        backgroundRadius: ui.theme.skin === "atelier" ? height / 2 : ui.theme.controlRadius
 
         navigation.name: "CreateNewPartButton"
         navigation.panel: root.navigationPanel

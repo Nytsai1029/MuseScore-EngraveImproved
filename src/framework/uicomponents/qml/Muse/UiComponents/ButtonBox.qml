@@ -171,6 +171,10 @@ Container {
                     root.moveItem(buttonInfo.index, i)
                 }
 
+                if (ui.theme.skin === "atelier") {
+                    prv.makeCapsule(buttonInfo.button)
+                }
+
                 buttonInfo.button.navigation.panel = root.navigationPanel
                 buttonInfo.button.navigation.column = i
 
@@ -192,6 +196,12 @@ Container {
             }
 
             insertSeparator(lastLeftSideButtonType)
+        }
+
+        function makeCapsule(button) {
+            if (button.backgroundRadius !== undefined) {
+                button.backgroundRadius = Qt.binding(function() { return button.height / 2 })
+            }
         }
 
         function buttonInfo(buttonType) {
