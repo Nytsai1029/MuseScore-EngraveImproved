@@ -37,7 +37,10 @@ using namespace mu::notation;
 
 static const std::string module_name("appshell");
 
-static const Settings::Key HAS_COMPLETED_FIRST_LAUNCH_SETUP(module_name, "application/hasCompletedFirstLaunchSetup");
+//! NOTE Only the versions before Atelier became the skin of a first run wrote the old key: UiConfiguration tells
+//! by it the installs which keep their skin
+static const Settings::Key HAS_COMPLETED_FIRST_LAUNCH_SETUP_OLD(module_name, "application/hasCompletedFirstLaunchSetup");
+static const Settings::Key HAS_COMPLETED_FIRST_LAUNCH_SETUP(module_name, "application/hasCompletedFirstLaunchSetupEI");
 
 static const Settings::Key STARTUP_MODE_TYPE(module_name, "application/startup/modeStart");
 static const Settings::Key STARTUP_SCORE_PATH(module_name, "application/startup/startScore");
@@ -63,6 +66,7 @@ static const std::string SESSION_RESOURCE_NAME("SESSION");
 
 void AppShellConfiguration::init()
 {
+    settings()->setDefaultValue(HAS_COMPLETED_FIRST_LAUNCH_SETUP_OLD, Val(false));
     settings()->setDefaultValue(HAS_COMPLETED_FIRST_LAUNCH_SETUP, Val(false));
 
     settings()->setDefaultValue(STARTUP_MODE_TYPE, Val(StartupModeType::StartEmpty));
@@ -83,7 +87,8 @@ bool AppShellConfiguration::hasCompletedFirstLaunchSetup() const
 #ifdef Q_OS_WASM
     return true;
 #else
-    return settings()->value(HAS_COMPLETED_FIRST_LAUNCH_SETUP).toBool();
+    return settings()->value(HAS_COMPLETED_FIRST_LAUNCH_SETUP).toBool()
+           || settings()->value(HAS_COMPLETED_FIRST_LAUNCH_SETUP_OLD).toBool();
 #endif
 }
 

@@ -49,6 +49,9 @@ using namespace muse::async;
 
 static const Settings::Key UI_THEMES_KEY("ui", "ui/application/themes");
 static const Settings::Key UI_CURRENT_SKIN_CODE_KEY("ui", "ui/application/currentSkinCode");
+//! NOTE See AppShellConfiguration: the first one is all that the versions before "default_skin" wrote
+static const Settings::Key OLD_FIRST_LAUNCH_SETUP_KEY("appshell", "application/hasCompletedFirstLaunchSetup");
+static const Settings::Key FIRST_LAUNCH_SETUP_KEY("appshell", "application/hasCompletedFirstLaunchSetupEI");
 static const Settings::Key UI_CURRENT_THEME_CODE_KEY("ui", "ui/application/currentThemeCode");
 static const Settings::Key UI_CUSTOM_COLORS_KEY("ui", "ui/application/customColors");
 static const Settings::Key UI_FOLLOW_SYSTEM_THEME_KEY("ui", "ui/application/followSystemTheme");
@@ -128,7 +131,14 @@ void UiConfiguration::init()
         m_skinsRequiringRestart.push_back(skinCode.toString());
     }
 
-    settings()->setDefaultValue(UI_CURRENT_SKIN_CODE_KEY, Val(DEFAULT_SKIN_CODE));
+    const bool isSkinStored = !settings()->value(UI_CURRENT_SKIN_CODE_KEY).isNull();
+    settings()->setDefaultValue(UI_CURRENT_SKIN_CODE_KEY, m_config.value("default_skin", Val(DEFAULT_SKIN_CODE)));
+
+    //! NOTE An install from before "default_skin" where no skin was ever chosen keeps the one it had
+    if (!isSkinStored && settings()->value(OLD_FIRST_LAUNCH_SETUP_KEY).toBool()
+        && !settings()->value(FIRST_LAUNCH_SETUP_KEY).toBool()) {
+        settings()->setLocalValue(UI_CURRENT_SKIN_CODE_KEY, Val(DEFAULT_SKIN_CODE));
+    }
 
     //! NOTE The skin in effect is the one which was selected when the app started
     m_currentSkin = selectedSkin();

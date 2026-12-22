@@ -34,7 +34,7 @@ StyledDialogView {
 
     readonly property bool isAtelier: ui.theme.skin === "atelier"
 
-    title: qsTrc("appshell/about", "About MuseScore Studio")
+    title: qsTrc("appshell/about", "About MuseScore Engrave Improved")
 
     contentHeight: isAtelier ? 484 : 424
     contentWidth: isAtelier ? 488 : 480

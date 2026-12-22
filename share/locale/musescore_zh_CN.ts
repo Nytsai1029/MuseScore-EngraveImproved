@@ -1919,8 +1919,8 @@
     </message>
     <message>
         <location filename="../../src/notation/view/widgets/editstyle.ui" line="353"/>
-        <source>MuseScore Studio will change the style to suit the font better</source>
-        <translation>MuseScore Studio将更改样式以更好地适应字体</translation>
+        <source>MuseScore Engrave Improved will change the style to suit the font better</source>
+        <translation>MuseScore Engrave Improved 将更改样式以更好地适应字体</translation>
     </message>
     <message>
         <location filename="../../src/notation/view/widgets/editstyle.ui" line="356"/>
@@ -6362,8 +6362,8 @@ followed by dashes</source>
     </message>
     <message>
         <location filename="../../src/appshell/internal/applicationuiactions.cpp" line="66"/>
-        <source>&amp;About MuseScore Studio…</source>
-        <translation>关于&amp;MuseScore Studio…</translation>
+        <source>&amp;About MuseScore Engrave Improved…</source>
+        <translation>关于 &amp;MuseScore Engrave Improved…</translation>
     </message>
     <message>
         <location filename="../../src/appshell/internal/applicationuiactions.cpp" line="71"/>
@@ -10832,8 +10832,8 @@ followed by dashes</source>
         <location filename="../../src/appshell/qml/platform/win/AppTitleBar.qml" line="93"/>
         <location filename="../../src/appshell/view/mainwindowtitleprovider.cpp" line="104"/>
         <location filename="../../src/appshell_web/view/mainwindowtitleprovider.cpp" line="104"/>
-        <source>MuseScore Studio</source>
-        <translation>MuseScore Studio</translation>
+        <source>MuseScore Engrave Improved</source>
+        <translation>MuseScore Engrave Improved</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Preferences/internal/MidiDevicesSection.qml" line="79"/>
@@ -10881,13 +10881,13 @@ This action will not delete any of your scores.</source>
     </message>
     <message>
         <location filename="../../src/appshell/internal/applicationactioncontroller.cpp" line="356"/>
-        <source>Would you like to restart MuseScore Studio now?</source>
-        <translation>您是否要立即重启MuseScore Studio？</translation>
+        <source>Would you like to restart MuseScore Engrave Improved now?</source>
+        <translation>您是否要立即重启 MuseScore Engrave Improved？</translation>
     </message>
     <message>
         <location filename="../../src/appshell/internal/applicationactioncontroller.cpp" line="357"/>
-        <source>MuseScore Studio needs to be restarted for these changes to take effect.</source>
-        <translation>MuseScore Studio需要重新启动以使这些更改生效。</translation>
+        <source>MuseScore Engrave Improved needs to be restarted for these changes to take effect.</source>
+        <translation>MuseScore Engrave Improved 需要重新启动以使这些更改生效。</translation>
     </message>
     <message>
         <location filename="../../src/appshell/internal/applicationactioncontroller.cpp" line="362"/>
@@ -11265,8 +11265,8 @@ The name of the score and the number of its pages, e.g. &quot;Träumerei · 2 pa
     <name>appshell/about</name>
     <message>
         <location filename="../../src/appshell/qml/AboutDialog.qml" line="33"/>
-        <source>About MuseScore Studio</source>
-        <translation>关于MuseScore Studio</translation>
+        <source>About MuseScore Engrave Improved</source>
+        <translation>关于 MuseScore Engrave Improved</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/AboutDialog.qml" line="85"/>
@@ -11374,8 +11374,8 @@ Published under the &lt;a href=&quot;%1&quot;&gt;GNU General Public License vers
     </message>
     <message>
         <location filename="../../src/appshell/qml/FirstLaunchSetup/ThemesPage.qml" line="34"/>
-        <source>Welcome to MuseScore Studio</source>
-        <translation>欢迎使用MuseScore Studio</translation>
+        <source>Welcome to MuseScore Engrave Improved</source>
+        <translation>欢迎使用 MuseScore Engrave Improved</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/FirstLaunchSetup/ThemesPage.qml" line="35"/>
@@ -12604,9 +12604,9 @@ Published under the &lt;a href=&quot;%1&quot;&gt;GNU General Public License vers
     </message>
     <message>
         <location filename="../../src/appshell/view/preferences/appearancepreferencesmodel.cpp" line="146"/>
-        <source>%1 is used the next time MuseScore Studio starts.</source>
+        <source>%1 is used the next time MuseScore Engrave Improved starts.</source>
         <extracomment>%1 is the name of a look of the user interface, e.g. &quot;Atelier&quot;</extracomment>
-        <translation>%1 将在下次启动 MuseScore Studio 时生效。</translation>
+        <translation>%1 将在下次启动 MuseScore Engrave Improved 时生效。</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Preferences/internal/SkinSection.qml" line="272"/>
@@ -13013,8 +13013,8 @@ Published under the &lt;a href=&quot;%1&quot;&gt;GNU General Public License vers
     </message>
     <message>
         <location filename="../../src/framework/diagnostics/internal/savediagnosticfilesscenario.cpp" line="39"/>
-        <source>This will create a .zip file with information about your MuseScore Studio setup to help developers diagnose any problems you are having. You can inspect the contents of this file before sending it to anyone.</source>
-        <translation>这将创建一个.zip文件，其中包含有关您的MuseScore Studio设置的信息，以帮助开发人员诊断您遇到的任何问题。 在发送给任何人之前，您可以检查此文件的内容。</translation>
+        <source>This will create a .zip file with information about your MuseScore Engrave Improved setup to help developers diagnose any problems you are having. You can inspect the contents of this file before sending it to anyone.</source>
+        <translation>这将创建一个.zip文件，其中包含有关您的 MuseScore Engrave Improved 设置的信息，以帮助开发人员诊断您遇到的任何问题。 在发送给任何人之前，您可以检查此文件的内容。</translation>
     </message>
     <message>
         <location filename="../../src/framework/diagnostics/internal/savediagnosticfilesscenario.cpp" line="53"/>
@@ -34787,8 +34787,8 @@ failed.</source>
     </message>
     <message>
         <location filename="../../src/palette/view/widgets/customizekitdialog.cpp" line="620"/>
-        <source>MuseScore Studio may not be able to load this drumset file.</source>
-        <translation>MuseScore Studio 可能无法加载此鼓组文件。</translation>
+        <source>MuseScore Engrave Improved may not be able to load this drumset file.</source>
+        <translation>MuseScore Engrave Improved 可能无法加载此鼓组文件。</translation>
     </message>
     <message>
         <location filename="../../src/palette/view/widgets/customizekitdialog.cpp" line="653"/>
@@ -37122,8 +37122,8 @@ failed: %2</source>
     </message>
     <message>
         <location filename="../../src/notation/internal/notationactioncontroller.cpp" line="2408"/>
-        <source>This file contains errors that could cause MuseScore Studio to malfunction. Please fix those at the earliest, to prevent crashes and further corruptions.</source>
-        <translation>此文件包含可致MuseScore Studio发生故障的错误。请尽快修复这些错误，以防止崩溃和进一步的损坏。</translation>
+        <source>This file contains errors that could cause MuseScore Engrave Improved to malfunction. Please fix those at the earliest, to prevent crashes and further corruptions.</source>
+        <translation>此文件包含可致 MuseScore Engrave Improved 发生故障的错误。请尽快修复这些错误，以防止崩溃和进一步的损坏。</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="106"/>
@@ -37257,8 +37257,8 @@ failed: %2</source>
     </message>
     <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1856"/>
-        <source>This file contains errors that could cause MuseScore Studio to malfunction.</source>
-        <translation>此文件包含错误，可致MuseScore Studio发生故障。</translation>
+        <source>This file contains errors that could cause MuseScore Engrave Improved to malfunction.</source>
+        <translation>此文件包含错误，可致 MuseScore Engrave Improved 发生故障。</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1871"/>
@@ -37277,8 +37277,8 @@ failed: %2</source>
     </message>
     <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1898"/>
-        <source>This file could not be opened. Please make sure that MuseScore Studio has permission to read this file.</source>
-        <translation>无法打开此文件。请确保 MuseScore Studio 有权限来读此文件。</translation>
+        <source>This file could not be opened. Please make sure that MuseScore Engrave Improved has permission to read this file.</source>
+        <translation>无法打开此文件。请确保 MuseScore Engrave Improved 有权限来读此文件。</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1905"/>
@@ -38025,8 +38025,8 @@ failed: %2</source>
     </message>
     <message>
         <location filename="../../src/project/qml/MuseScore/Project/internal/Migration/MigrationContentForPre362.qml" line="157"/>
-        <source>Please note: score layouts will be affected by improvements to MuseScore Studio</source>
-        <translation>请注意：乐谱版面将被MuseScore Studio的改进特性所影响</translation>
+        <source>Please note: score layouts will be affected by improvements to MuseScore Engrave Improved</source>
+        <translation>请注意：乐谱版面将被 MuseScore Engrave Improved 的改进特性所影响</translation>
     </message>
     <message>
         <location filename="../../src/project/qml/MuseScore/Project/internal/Migration/MigrationContentForPre362.qml" line="162"/>
@@ -54479,8 +54479,8 @@ The score will be saved as:
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ScorePage.qml" line="54"/>
-        <source>MuseScore Studio will change the style to suit the font better.</source>
-        <translation>MuseScore Studio 将更改样式以更好地适应字体。</translation>
+        <source>MuseScore Engrave Improved will change the style to suit the font better.</source>
+        <translation>MuseScore Engrave Improved 将更改样式以更好地适应字体。</translation>
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ScorePage.qml" line="282"/>

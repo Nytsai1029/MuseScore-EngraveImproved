@@ -9,7 +9,30 @@
 
 	<key>UTExportedTypeDeclarations</key>
 	<array>
-		<!-- MuseScore documents -->
+		<dict>
+			<key>UTTypeIdentifier</key>
+			<string>${MACOSX_BUNDLE_GUI_IDENTIFIER}.msdz</string>
+			<key>UTTypeDescription</key>
+			<string>MuseScore Engrave Improved File</string>
+			<key>UTTypeIconFile</key>
+			<string>MsczIcon.icns</string>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.data</string>
+				<string>public.content</string>
+			</array>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>msdz</string>
+				</array>
+			</dict>
+		</dict>
+	</array>
+	<key>UTImportedTypeDeclarations</key>
+	<array>
+		<!-- Documents of the official MuseScore Studio, which exports these types -->
 		<dict>
 			<key>UTTypeIdentifier</key>
 			<string>org.musescore.mscz</string>
@@ -133,6 +156,26 @@
 	<array>
 		<dict>
 			<key>CFBundleTypeName</key>
+			<string>MuseScore Engrave Improved File</string>
+			<key>CFBundleTypeIconFile</key>
+			<string>MsczIcon.icns</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>${MACOSX_BUNDLE_GUI_IDENTIFIER}.msdz</string>
+			</array>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>msdz</string>
+			</array>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>LSHandlerRank</key>
+			<string>Owner</string>
+			<key>LSTypeIsPackage</key>
+			<false/>
+		</dict>
+		<dict>
+			<key>CFBundleTypeName</key>
 			<string>MuseScore File</string>
 			<key>CFBundleTypeIconFile</key>
 			<string>MsczIcon.icns</string>
@@ -147,7 +190,7 @@
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>LSHandlerRank</key>
-			<string>Owner</string>
+			<string>Alternate</string>
 			<key>LSTypeIsPackage</key>
 			<false/>
 		</dict>
@@ -167,7 +210,7 @@
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>LSHandlerRank</key>
-			<string>Owner</string>
+			<string>Alternate</string>
 			<key>LSTypeIsPackage</key>
 			<false/>
 		</dict>
@@ -185,7 +228,7 @@
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>LSHandlerRank</key>
-			<string>Owner</string>
+			<string>Alternate</string>
 			<key>LSTypeIsPackage</key>
 			<false/>
 		</dict>
@@ -205,7 +248,7 @@
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>LSHandlerRank</key>
-			<string>Owner</string>
+			<string>Alternate</string>
 			<key>LSTypeIsPackage</key>
 			<false/>
 		</dict>
@@ -225,7 +268,7 @@
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>LSHandlerRank</key>
-			<string>Owner</string>
+			<string>Alternate</string>
 			<key>LSTypeIsPackage</key>
 			<false/>
 		</dict>

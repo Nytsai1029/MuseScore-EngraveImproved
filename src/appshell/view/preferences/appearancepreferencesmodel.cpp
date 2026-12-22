@@ -147,7 +147,7 @@ QString AppearancePreferencesModel::skinRestartText() const
     }
 
     //: %1 is the name of a look of the user interface, e.g. "Atelier"
-    return muse::qtrc("appshell/preferences", "%1 is used the next time MuseScore Studio starts.")
+    return muse::qtrc("appshell/preferences", "%1 is used the next time MuseScore Engrave Improved starts.")
            .arg(titleForSkin(uiConfiguration()->selectedSkin()));
 }
 

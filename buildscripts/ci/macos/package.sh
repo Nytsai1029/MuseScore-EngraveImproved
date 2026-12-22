@@ -66,22 +66,22 @@ VERSION_MAJOR="$(cut -d'.' -f1 <<<"$BUILD_VERSION")"
 VERSION_MINOR="$(cut -d'.' -f2 <<<"$BUILD_VERSION")"
 VERSION_PATCH="$(cut -d'.' -f3 <<<"$BUILD_VERSION")"
 
-APP_LONGER_NAME="MuseScore $VERSION_MAJOR"
+APP_LONGER_NAME="MuseScore Engrave Improved $VERSION_MAJOR"
 PACKAGE_VERSION="$BUILD_VERSION"
 if [ "$BUILD_MODE" == "devel" ]; then
-    APP_LONGER_NAME="MuseScore $BUILD_VERSION Devel"
+    APP_LONGER_NAME="MuseScore Engrave Improved $BUILD_VERSION Devel"
     PACKAGE_VERSION="${VERSION_MAJOR}.${VERSION_MINOR}b-${BUILD_REVISION}"
 fi
 if [ "$BUILD_MODE" == "nightly" ]; then
-    APP_LONGER_NAME="MuseScore $BUILD_VERSION Nightly"
+    APP_LONGER_NAME="MuseScore Engrave Improved $BUILD_VERSION Nightly"
     PACKAGE_VERSION="${VERSION_MAJOR}.${VERSION_MINOR}b-${BUILD_REVISION}"
 fi
 if [ "$BUILD_MODE" == "testing" ]; then
-    APP_LONGER_NAME="MuseScore $BUILD_VERSION Testing"
+    APP_LONGER_NAME="MuseScore Engrave Improved $BUILD_VERSION Testing"
     PACKAGE_VERSION="${VERSION_MAJOR}.${VERSION_MINOR}b-${BUILD_REVISION}"
 fi
 if [ "$BUILD_MODE" == "stable" ]; then
-    APP_LONGER_NAME="MuseScore $VERSION_MAJOR"
+    APP_LONGER_NAME="MuseScore Engrave Improved $VERSION_MAJOR"
     PACKAGE_VERSION="${VERSION_MAJOR}.${VERSION_MINOR}.${VERSION_PATCH}"
 fi
 

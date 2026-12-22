@@ -153,7 +153,7 @@ ColumnLayout {
 
         StyledTextLabel {
             id: affectedLabel
-            text: qsTrc("project/migration", "Please note: score layouts will be affected by improvements to MuseScore Studio")
+            text: qsTrc("project/migration", "Please note: score layouts will be affected by improvements to MuseScore Engrave Improved")
         }
     }
 }

@@ -31,7 +31,7 @@ import "../shared"
 Page {
     id: root
 
-    title: qsTrc("appshell/gettingstarted", "Welcome to MuseScore Studio")
+    title: qsTrc("appshell/gettingstarted", "Welcome to MuseScore Engrave Improved")
     explanation: qsTrc("appshell/gettingstarted", "Let’s get started by choosing a theme.")
 
     titleContentSpacing: model.isFollowSystemThemeAvailable ? 24 : 28
