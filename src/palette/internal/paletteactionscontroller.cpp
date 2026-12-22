@@ -29,6 +29,7 @@ using namespace muse::actions;
 
 static const muse::UriQuery MASTER_PALETTE_URI("musescore://palette/masterpalette?modal=false");
 static const muse::UriQuery SPECIAL_CHARACTERS_URI("musescore://palette/specialcharacters?modal=false");
+static const muse::UriQuery ATELIER_SPECIAL_CHARACTERS_URI("musescore://palette/atelierspecialcharacters?modal=false");
 static const muse::UriQuery TIME_SIGNATURE_PROPERTIES_URI("musescore://palette/timesignatureproperties");
 static const muse::UriQuery CUSTOMIZE_KIT_URI("musescore://palette/customizekit");
 
@@ -79,12 +80,15 @@ void PaletteActionsController::toggleMasterPalette(const ActionData& args)
 
 void PaletteActionsController::toggleSpecialCharactersDialog()
 {
-    if (interactive()->isOpened(SPECIAL_CHARACTERS_URI.uri()).val) {
-        interactive()->close(SPECIAL_CHARACTERS_URI.uri());
+    const bool isAtelier = uiConfiguration()->currentSkin() == "atelier";
+    const UriQuery& uri = isAtelier ? ATELIER_SPECIAL_CHARACTERS_URI : SPECIAL_CHARACTERS_URI;
+
+    if (interactive()->isOpened(uri.uri()).val) {
+        interactive()->close(uri.uri());
     } else {
         auto notation = globalContext()->currentNotation();
         if (notation && notation->interaction()->isTextEditingStarted()) {
-            interactive()->open(SPECIAL_CHARACTERS_URI);
+            interactive()->open(uri);
         }
     }
 }

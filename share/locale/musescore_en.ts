@@ -11080,7 +11080,7 @@ followed by dashes</translation>
         <translation type="unfinished">Manage parts…</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="684"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="713"/>
         <location filename="../../src/appshell/qml/Atelier/AtelierToolBar.qml" line="590"/>
         <location filename="../../src/project/qml/MuseScore/Project/AtelierScoresPage.qml" line="468"/>
         <source>Input</source>
@@ -11161,7 +11161,7 @@ followed by dashes</translation>
     <message>
         <location filename="../../src/appshell/qml/Atelier/AtelierLayoutPane.qml" line="129"/>
         <location filename="../../src/appshell/qml/Atelier/AtelierLayoutPane.qml" line="146"/>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="104"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="125"/>
         <location filename="../../src/appshell/qml/NotationPage/NotationPage.qml" line="330"/>
         <location filename="../../src/appshell_web/qml/NotationFrame.qml" line="65"/>
         <source>Layout</source>
@@ -11186,9 +11186,9 @@ followed by dashes</translation>
     <message>
         <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="45"/>
         <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="657"/>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="106"/>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="424"/>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="600"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="127"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="450"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="629"/>
         <location filename="../../src/appshell/qml/FontDesignPage/FontDesignPage.qml" line="56"/>
         <location filename="../../src/appshell/qml/NotationPage/NotationPage.qml" line="365"/>
         <location filename="../../src/appshell_web/qml/NotationFrame.qml" line="68"/>
@@ -11207,24 +11207,24 @@ followed by dashes</translation>
         <translation type="unfinished">Fit</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="104"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="125"/>
         <source>Library</source>
         <translation type="unfinished">Library</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="426"/>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="760"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="452"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="789"/>
         <location filename="../../src/appshell/qml/NotationPage/NotationPage.qml" line="396"/>
         <source>Selection filter</source>
         <translation type="unfinished">Selection filter</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="649"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="678"/>
         <source>Notes, dynamics and text are entered in Input.</source>
         <translation type="unfinished">Notes, dynamics and text are entered in Input.</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="650"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="679"/>
         <source>Offsets and ledger lines are in Engrave.</source>
         <translation type="unfinished">Offsets and ledger lines are in Engrave.</translation>
     </message>
@@ -11233,40 +11233,40 @@ followed by dashes</translation>
         <translation type="unfinished">Stem, beam, ledger lines and offsets are in Engrave.</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="684"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="713"/>
         <location filename="../../src/appshell/qml/Atelier/AtelierToolBar.qml" line="591"/>
         <location filename="../../src/project/qml/MuseScore/Project/AtelierScoresPage.qml" line="484"/>
         <source>Engrave</source>
         <translation type="unfinished">Engrave</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierPreviewPage.qml" line="448"/>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="518"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierPreviewPage.qml" line="469"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="547"/>
         <location filename="../../src/appshell/qml/Atelier/AtelierToolBar.qml" line="991"/>
         <location filename="../../src/appshell/qml/NotationPage/NotationPage.qml" line="457"/>
         <source>Mixer</source>
         <translation type="unfinished">Mixer</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="519"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="548"/>
         <location filename="../../src/appshell/qml/NotationPage/NotationPage.qml" line="510"/>
         <source>Piano keyboard</source>
         <translation type="unfinished">Piano keyboard</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="520"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="549"/>
         <location filename="../../src/appshell/qml/NotationPage/NotationPage.qml" line="544"/>
         <source>Timeline</source>
         <translation type="unfinished">Timeline</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="522"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="551"/>
         <location filename="../../src/appshell/qml/NotationPage/NotationPage.qml" line="574"/>
         <source>Drumset tools</source>
         <translation type="unfinished">Drumset tools</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="521"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="550"/>
         <location filename="../../src/appshell/qml/NotationPage/NotationPage.qml" line="600"/>
         <source>Percussion</source>
         <translation type="unfinished">Percussion</translation>
@@ -11514,7 +11514,7 @@ This action cannot be undone.</translation>
     </message>
     <message numerus="yes">
         <location filename="../../src/appshell/qml/Atelier/AtelierPagesPane.qml" line="94"/>
-        <location filename="../../src/appshell/qml/Atelier/AtelierPreviewPage.qml" line="358"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierPreviewPage.qml" line="376"/>
         <source>%n page(s)</source>
         <extracomment>The number of pages of the score
 ----------
@@ -25608,6 +25608,7 @@ Fret %1 on strings %2</translation>
         <location filename="../../src/appshell/qml/AboutDialog.qml" line="320"/>
         <location filename="../../src/appshell/qml/Preferences/internal/PreferencesButtonsPanel.qml" line="360"/>
         <location filename="../../src/appshell/qml/Preferences/internal/PreferencesButtonsPanel.qml" line="378"/>
+        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/AtelierInstrumentsDialog.qml" line="145"/>
         <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/InstrumentsDialog.qml" line="112"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/AtelierPageSettingsDialog.qml" line="1161"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoFooter.qml" line="238"/>
@@ -25619,13 +25620,15 @@ Fret %1 on strings %2</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/FirstLaunchSetup/FirstLaunchSetupDialog.qml" line="125"/>
-        <location filename="../../src/project/qml/MuseScore/Project/NewScoreDialog.qml" line="173"/>
+        <location filename="../../src/project/qml/MuseScore/Project/AtelierNewScoreDialog.qml" line="463"/>
+        <location filename="../../src/project/qml/MuseScore/Project/NewScoreDialog.qml" line="156"/>
         <source>Back</source>
         <translation type="unfinished">Back</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/FirstLaunchSetup/FirstLaunchSetupDialog.qml" line="181"/>
-        <location filename="../../src/project/qml/MuseScore/Project/NewScoreDialog.qml" line="184"/>
+        <location filename="../../src/project/qml/MuseScore/Project/AtelierNewScoreDialog.qml" line="464"/>
+        <location filename="../../src/project/qml/MuseScore/Project/NewScoreDialog.qml" line="167"/>
         <source>Next</source>
         <translation type="unfinished">Next</translation>
     </message>
@@ -25684,10 +25687,12 @@ Fret %1 on strings %2</translation>
         <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/NewFontDialog.qml" line="188"/>
         <location filename="../../src/framework/cloud/qml/Muse/Cloud/RequireAuthorizationDialog.qml" line="75"/>
         <location filename="../../src/framework/ui/qml/Muse/Ui/internal/ProgressDialog.qml" line="137"/>
+        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/AtelierInstrumentsDialog.qml" line="144"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/AtelierPageSettingsDialog.qml" line="1080"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoFooter.qml" line="218"/>
         <location filename="../../src/palette/qml/MuseScore/Palette/internal/CreateCustomPalettePopup.qml" line="86"/>
-        <location filename="../../src/project/qml/MuseScore/Project/NewScoreDialog.qml" line="163"/>
+        <location filename="../../src/project/qml/MuseScore/Project/AtelierNewScoreDialog.qml" line="462"/>
+        <location filename="../../src/project/qml/MuseScore/Project/NewScoreDialog.qml" line="146"/>
         <location filename="../../src/framework/global/internal/interactive.cpp" line="69"/>
         <source>Cancel</source>
         <translation type="unfinished">Cancel</translation>
@@ -25764,8 +25769,8 @@ Fret %1 on strings %2</translation>
         <translation type="unfinished">Delete</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="704"/>
-        <location filename="../../src/commonscene/qml/MuseScore/Atelier/AtTabs.qml" line="357"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="733"/>
+        <location filename="../../src/commonscene/qml/MuseScore/Atelier/AtTabs.qml" line="389"/>
         <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontLintDialog.qml" line="171"/>
         <location filename="../../src/framework/uicomponents/qml/Muse/UiComponents/PopupPanel.qml" line="290"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/NotationSwitchButton.qml" line="75"/>
@@ -26234,9 +26239,11 @@ Fret %1 on strings %2</translation>
         <translation type="unfinished">This setting can be changed at any time in Preferences</translation>
     </message>
     <message>
-        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="664"/>
+        <location filename="../../src/palette/qml/MuseScore/Palette/AtelierSpecialCharactersDialog.qml" line="348"/>
+        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="695"/>
         <location filename="../../src/palette/qml/MuseScore/Palette/PalettesPanel.qml" line="136"/>
         <location filename="../../src/project/qml/MuseScore/Project/AtelierScoresPage.qml" line="550"/>
+        <location filename="../../src/project/qml/MuseScore/Project/internal/NewScore/AtelierTemplatesList.qml" line="148"/>
         <location filename="../../src/project/qml/MuseScore/Project/internal/NewScore/TitleListView.qml" line="123"/>
         <location filename="../../src/project/qml/MuseScore/Project/internal/ScoresPage/ScoreGridItem.qml" line="231"/>
         <location filename="../../src/project/qml/MuseScore/Project/ScoresGridView.qml" line="200"/>
@@ -26282,7 +26289,8 @@ Fret %1 on strings %2</translation>
         <translation type="unfinished">Don’t ask again</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/MuseScore/Project/NewScoreDialog.qml" line="196"/>
+        <location filename="../../src/project/qml/MuseScore/Project/AtelierNewScoreDialog.qml" line="465"/>
+        <location filename="../../src/project/qml/MuseScore/Project/NewScoreDialog.qml" line="179"/>
         <source>Done</source>
         <translation type="unfinished">Done</translation>
     </message>
@@ -30023,80 +30031,96 @@ pickup measure</translation>
 <context>
     <name>instruments</name>
     <message>
+        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/AtelierInstrumentPicker.qml" line="184"/>
         <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/ChooseInstrumentsPage.qml" line="176"/>
         <source>Add selected instruments to score</source>
         <translation type="unfinished">Add selected instruments to score</translation>
     </message>
     <message>
+        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/AtelierInstrumentsOnScore.qml" line="108"/>
         <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/ChooseInstrumentsPage.qml" line="240"/>
         <source>Move selected instruments up</source>
         <translation type="unfinished">Move selected instruments up</translation>
     </message>
     <message>
+        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/AtelierInstrumentsOnScore.qml" line="127"/>
         <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/ChooseInstrumentsPage.qml" line="255"/>
         <source>Move selected instruments down</source>
         <translation type="unfinished">Move selected instruments down</translation>
     </message>
     <message>
+        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/AtelierInstrumentsDialog.qml" line="35"/>
         <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/InstrumentsDialog.qml" line="39"/>
         <source>Add or remove instruments</source>
         <translation type="unfinished">Add or remove instruments</translation>
     </message>
     <message>
+        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/AtelierInstrumentsDialog.qml" line="36"/>
         <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/InstrumentsDialog.qml" line="40"/>
         <location filename="../../src/stubs/instrumentsscene/qml/MuseScore/InstrumentsScene/InstrumentsDialog.qml" line="38"/>
         <source>Select instrument</source>
         <translation type="unfinished">Select instrument</translation>
     </message>
     <message>
+        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/AtelierInstrumentFamilies.qml" line="86"/>
         <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/FamilyView.qml" line="70"/>
         <source>Family</source>
         <translation type="unfinished">Family</translation>
     </message>
     <message>
+        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/AtelierInstrumentsOnScore.qml" line="79"/>
         <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/InstrumentsOnScoreView.qml" line="48"/>
         <source>Your score</source>
         <translation type="unfinished">Your score</translation>
     </message>
     <message>
+        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/AtelierInstrumentsOnScore.qml" line="177"/>
         <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/InstrumentsOnScoreView.qml" line="73"/>
         <source>Order:</source>
         <translation type="unfinished">Order:</translation>
     </message>
     <message>
+        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/AtelierInstrumentsOnScore.qml" line="146"/>
         <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/InstrumentsOnScoreView.qml" line="89"/>
         <source>Remove selected instruments from score</source>
         <translation type="unfinished">Remove selected instruments from score</translation>
     </message>
     <message>
+        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/AtelierInstrumentsOnScore.qml" line="272"/>
         <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/InstrumentsOnScoreView.qml" line="134"/>
         <source>Soloist:</source>
         <translation type="unfinished">Soloist:</translation>
     </message>
     <message>
+        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/AtelierInstrumentsOnScore.qml" line="288"/>
         <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/InstrumentsOnScoreView.qml" line="146"/>
         <source>Undo soloist</source>
         <translation type="unfinished">Undo soloist</translation>
     </message>
     <message>
+        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/AtelierInstrumentsOnScore.qml" line="288"/>
         <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/InstrumentsOnScoreView.qml" line="146"/>
         <source>Make soloist</source>
         <translation type="unfinished">Make soloist</translation>
     </message>
     <message>
+        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/AtelierInstrumentsOnScore.qml" line="340"/>
         <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/InstrumentsOnScoreView.qml" line="182"/>
         <source>Choose your instruments by adding them to this list</source>
         <translation type="unfinished">Choose your instruments by adding them to this list</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="425"/>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="734"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="451"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="763"/>
+        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/AtelierInstrumentPicker.qml" line="87"/>
         <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/InstrumentsView.qml" line="55"/>
+        <location filename="../../src/project/qml/MuseScore/Project/AtelierNewScoreDialog.qml" line="174"/>
         <location filename="../../src/stubs/instrumentsscene/qml/MuseScore/InstrumentsScene/InstrumentsDialog.qml" line="37"/>
         <source>Instruments</source>
         <translation type="unfinished">Instruments</translation>
     </message>
     <message>
+        <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/AtelierInstrumentPicker.qml" line="157"/>
         <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/InstrumentsView.qml" line="137"/>
         <source>traits</source>
         <translation type="unfinished">traits</translation>
@@ -30648,8 +30672,8 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
 <context>
     <name>notation</name>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="427"/>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="783"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="453"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="812"/>
         <location filename="../../src/appshell/qml/NotationPage/NotationPage.qml" line="424"/>
         <source>History</source>
         <translation type="unfinished">History</translation>
@@ -31632,7 +31656,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Scroll right</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierNoteInputStrip.qml" line="166"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierNoteInputStrip.qml" line="122"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/NoteInputBarCustomisePopup.qml" line="60"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/NoteInputBar.qml" line="187"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/NoteInputBar.qml" line="195"/>
@@ -31662,23 +31686,23 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
     </message>
     <message>
         <location filename="../../src/appshell/qml/Atelier/AtelierToolBar.qml" line="487"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PartsTopPanel.qml" line="55"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PartsTopPanel.qml" line="57"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/PartsDialog.qml" line="37"/>
         <source>Parts</source>
         <translation type="unfinished">Parts</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PartsTopPanel.qml" line="60"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PartsTopPanel.qml" line="62"/>
         <source>Create new part</source>
         <translation type="unfinished">Create new part</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PartsView.qml" line="55"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PartsView.qml" line="57"/>
         <source>Name</source>
         <translation type="unfinished">Name</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PartsView.qml" line="81"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/PartsView.qml" line="86"/>
         <source>Parts view</source>
         <translation type="unfinished">Parts view</translation>
     </message>
@@ -31737,7 +31761,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Notation toolbar</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierNoteInputStrip.qml" line="56"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierNoteInputStrip.qml" line="55"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/NoteInputBar.qml" line="46"/>
         <source>Note input toolbar</source>
         <translation type="unfinished">Note input toolbar</translation>
@@ -34215,28 +34239,28 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Search options</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoSidebar.qml" line="396"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoSidebar.qml" line="397"/>
         <source>All</source>
         <translation type="unfinished">All</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoSidebar.qml" line="433"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoSidebar.qml" line="434"/>
         <source>Changed</source>
         <translation type="unfinished">Changed</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoSidebar.qml" line="461"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoSidebar.qml" line="462"/>
         <source>Changed only (%1)</source>
         <translation type="unfinished">Changed only (%1)</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoSidebar.qml" line="957"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoSidebar.qml" line="958"/>
         <source>Open Page settings for paper size, margins and staff scale</source>
         <translation type="unfinished">Open Page settings for paper size, margins and staff scale</translation>
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoAllValuesView.qml" line="109"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoSidebar.qml" line="462"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoSidebar.qml" line="463"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="366"/>
         <source>Changed only</source>
         <translation type="unfinished">Changed only</translation>
@@ -34282,8 +34306,8 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/EngravingOptionsDialog.qml" line="959"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoSidebar.qml" line="941"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoSidebar.qml" line="962"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoSidebar.qml" line="942"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoSidebar.qml" line="963"/>
         <source>Page settings…</source>
         <translation type="unfinished">Page settings…</translation>
     </message>
@@ -49129,20 +49153,20 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
     </message>
     <message>
         <location filename="../../src/palette/qml/MuseScore/Palette/internal/PaletteGridView.qml" line="500"/>
-        <location filename="../../src/palette/view/widgets/palettewidget.cpp" line="1127"/>
+        <location filename="../../src/palette/view/widgets/palettewidget.cpp" line="1158"/>
         <source>Delete</source>
         <translation type="unfinished">Delete</translation>
     </message>
     <message>
         <location filename="../../src/palette/qml/MuseScore/Palette/internal/PaletteGridView.qml" line="501"/>
-        <location filename="../../src/palette/view/widgets/palettewidget.cpp" line="1128"/>
+        <location filename="../../src/palette/view/widgets/palettewidget.cpp" line="1159"/>
         <source>Properties…</source>
         <translation type="unfinished">Properties…</translation>
     </message>
     <message>
         <location filename="../../src/palette/qml/MuseScore/Palette/internal/PalettesPanelHeader.qml" line="125"/>
-        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="448"/>
-        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="453"/>
+        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="468"/>
+        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="473"/>
         <source>Add palettes</source>
         <translation type="unfinished">Add palettes</translation>
     </message>
@@ -49167,56 +49191,56 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
     </message>
     <message>
         <location filename="../../src/palette/qml/MuseScore/Palette/internal/PaletteTree.qml" line="766"/>
-        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="635"/>
+        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="666"/>
         <location filename="../../src/palette/view/palettemodel.cpp" line="885"/>
         <source>Untitled palette</source>
         <translation type="unfinished">Untitled palette</translation>
     </message>
     <message>
         <location filename="../../src/palette/qml/MuseScore/Palette/internal/TreePaletteHeader.qml" line="168"/>
-        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="612"/>
+        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="643"/>
         <source>Hide/Delete palette</source>
         <translation type="unfinished">Hide/Delete palette</translation>
     </message>
     <message>
         <location filename="../../src/palette/qml/MuseScore/Palette/internal/TreePaletteHeader.qml" line="168"/>
-        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="612"/>
+        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="643"/>
         <source>Hide palette</source>
         <translation type="unfinished">Hide palette</translation>
     </message>
     <message>
         <location filename="../../src/palette/qml/MuseScore/Palette/internal/TreePaletteHeader.qml" line="169"/>
-        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="613"/>
+        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="644"/>
         <source>Insert new palette</source>
         <translation type="unfinished">Insert new palette</translation>
     </message>
     <message>
         <location filename="../../src/palette/qml/MuseScore/Palette/internal/TreePaletteHeader.qml" line="171"/>
-        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="615"/>
+        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="646"/>
         <source>Enable editing</source>
         <translation type="unfinished">Enable editing</translation>
     </message>
     <message>
         <location filename="../../src/palette/qml/MuseScore/Palette/internal/TreePaletteHeader.qml" line="173"/>
-        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="617"/>
+        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="648"/>
         <source>Reset palette</source>
         <translation type="unfinished">Reset palette</translation>
     </message>
     <message>
         <location filename="../../src/palette/qml/MuseScore/Palette/internal/TreePaletteHeader.qml" line="174"/>
-        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="618"/>
+        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="649"/>
         <source>Save palette…</source>
         <translation type="unfinished">Save palette…</translation>
     </message>
     <message>
         <location filename="../../src/palette/qml/MuseScore/Palette/internal/TreePaletteHeader.qml" line="175"/>
-        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="619"/>
+        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="650"/>
         <source>Load palette…</source>
         <translation type="unfinished">Load palette…</translation>
     </message>
     <message>
         <location filename="../../src/palette/qml/MuseScore/Palette/internal/TreePaletteHeader.qml" line="177"/>
-        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="621"/>
+        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="652"/>
         <source>Palette properties…</source>
         <translation type="unfinished">Palette properties…</translation>
     </message>
@@ -50239,42 +50263,48 @@ failed: %2</translation>
         <translation type="unfinished">Beam selector</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/palettewidget.cpp" line="1145"/>
+        <location filename="../../src/palette/view/widgets/palettewidget.cpp" line="1176"/>
         <source>Delete palette cell</source>
         <translation type="unfinished">Delete palette cell</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/palettewidget.cpp" line="1146"/>
+        <location filename="../../src/palette/view/widgets/palettewidget.cpp" line="1177"/>
         <source>Are you sure you want to delete palette cell “%1”?</source>
         <translation type="unfinished">Are you sure you want to delete palette cell “%1”?</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="501"/>
+        <location filename="../../src/palette/view/specialcharactersmodel.cpp" line="165"/>
+        <location filename="../../src/palette/view/specialcharactersmodel.cpp" line="166"/>
+        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="107"/>
         <source>Common symbols</source>
         <translation type="unfinished">Common symbols</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="520"/>
+        <location filename="../../src/palette/view/specialcharactersmodel.cpp" line="167"/>
+        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="126"/>
         <source>Musical symbols</source>
         <translation type="unfinished">Musical symbols</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="539"/>
+        <location filename="../../src/palette/view/specialcharactersmodel.cpp" line="168"/>
+        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="145"/>
         <source>Music text</source>
         <translation type="unfinished">Music text</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="562"/>
+        <location filename="../../src/palette/view/specialcharactersmodel.cpp" line="169"/>
+        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="168"/>
         <source>Unicode symbols</source>
         <translation type="unfinished">Unicode symbols</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="897"/>
+        <location filename="../../src/palette/view/specialcharactersmodel.cpp" line="147"/>
+        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="356"/>
         <source>All glyphs</source>
         <translation type="unfinished">All glyphs</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="908"/>
+        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="367"/>
         <source>Other</source>
         <translation type="unfinished">Other</translation>
     </message>
@@ -50289,12 +50319,12 @@ failed: %2</translation>
         <translation type="unfinished">Search results</translation>
     </message>
     <message>
-        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="218"/>
+        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="229"/>
         <source>Palettes</source>
         <translation type="unfinished">Palettes</translation>
     </message>
     <message>
-        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="596"/>
+        <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="627"/>
         <source>Palette options</source>
         <translation type="unfinished">Palette options</translation>
     </message>
@@ -50303,1522 +50333,1532 @@ failed: %2</translation>
         <source>Search symbols</source>
         <translation type="unfinished">Search symbols</translation>
     </message>
+    <message>
+        <location filename="../../src/palette/qml/MuseScore/Palette/AtelierSpecialCharactersDialog.qml" line="37"/>
+        <source>Special characters</source>
+        <translation type="unfinished">Special characters</translation>
+    </message>
+    <message>
+        <location filename="../../src/palette/qml/MuseScore/Palette/AtelierSpecialCharactersDialog.qml" line="118"/>
+        <source>Search by name or code</source>
+        <translation type="unfinished">Search by name or code</translation>
+    </message>
 </context>
 <context>
     <name>palette/unicodeRanges</name>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="116"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="91"/>
         <source>Basic Latin</source>
         <extracomment>For strings in the &quot;palette/unicodeRanges&quot; context, it may help to refer to https://en.wikipedia.org/wiki/Unicode_block or translated versions of this resource.</extracomment>
         <translation type="unfinished">Basic Latin</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="117"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="92"/>
         <source>Latin-1 Supplement</source>
         <translation type="unfinished">Latin-1 Supplement</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="118"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="93"/>
         <source>Latin Extended-A</source>
         <translation type="unfinished">Latin Extended-A</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="119"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="94"/>
         <source>Latin Extended-B</source>
         <translation type="unfinished">Latin Extended-B</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="120"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="95"/>
         <source>IPA Extensions</source>
         <translation type="unfinished">IPA Extensions</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="121"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="96"/>
         <source>Spacing Modifier Letters</source>
         <translation type="unfinished">Spacing Modifier Letters</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="122"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="97"/>
         <source>Combining Diacritical Marks</source>
         <translation type="unfinished">Combining Diacritical Marks</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="123"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="98"/>
         <source>Greek and Coptic</source>
         <translation type="unfinished">Greek and Coptic</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="124"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="99"/>
         <source>Cyrillic</source>
         <translation type="unfinished">Cyrillic</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="125"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="100"/>
         <source>Cyrillic Supplement</source>
         <translation type="unfinished">Cyrillic Supplement</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="126"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="101"/>
         <source>Armenian</source>
         <translation type="unfinished">Armenian</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="127"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="102"/>
         <source>Hebrew</source>
         <translation type="unfinished">Hebrew</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="128"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="103"/>
         <source>Arabic</source>
         <translation type="unfinished">Arabic</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="129"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="104"/>
         <source>Syriac</source>
         <translation type="unfinished">Syriac</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="130"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="105"/>
         <source>Arabic Supplement</source>
         <translation type="unfinished">Arabic Supplement</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="131"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="106"/>
         <source>Thaana</source>
         <translation type="unfinished">Thaana</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="132"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="107"/>
         <source>NKo</source>
         <translation type="unfinished">NKo</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="133"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="108"/>
         <source>Samaritan</source>
         <translation type="unfinished">Samaritan</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="134"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="109"/>
         <source>Mandaic</source>
         <translation type="unfinished">Mandaic</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="135"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="110"/>
         <source>Syriac Supplement</source>
         <translation type="unfinished">Syriac Supplement</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="136"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="111"/>
         <source>Arabic Extended-A</source>
         <translation type="unfinished">Arabic Extended-A</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="137"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="112"/>
         <source>Devanagari</source>
         <translation type="unfinished">Devanagari</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="138"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="113"/>
         <source>Bengali</source>
         <translation type="unfinished">Bengali</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="139"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="114"/>
         <source>Gurmukhi</source>
         <translation type="unfinished">Gurmukhi</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="140"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="115"/>
         <source>Gujarati</source>
         <translation type="unfinished">Gujarati</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="141"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="116"/>
         <source>Oriya</source>
         <translation type="unfinished">Oriya</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="142"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="117"/>
         <source>Tamil</source>
         <translation type="unfinished">Tamil</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="143"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="118"/>
         <source>Telugu</source>
         <translation type="unfinished">Telugu</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="144"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="119"/>
         <source>Kannada</source>
         <translation type="unfinished">Kannada</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="145"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="120"/>
         <source>Malayalam</source>
         <translation type="unfinished">Malayalam</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="146"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="121"/>
         <source>Sinhala</source>
         <translation type="unfinished">Sinhala</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="147"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="122"/>
         <source>Thai</source>
         <translation type="unfinished">Thai</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="148"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="123"/>
         <source>Lao</source>
         <translation type="unfinished">Lao</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="149"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="124"/>
         <source>Tibetan</source>
         <translation type="unfinished">Tibetan</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="150"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="125"/>
         <source>Myanmar</source>
         <translation type="unfinished">Myanmar</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="151"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="126"/>
         <source>Georgian</source>
         <translation type="unfinished">Georgian</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="152"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="127"/>
         <source>Hangul Jamo</source>
         <translation type="unfinished">Hangul Jamo</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="153"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="128"/>
         <source>Ethiopic</source>
         <translation type="unfinished">Ethiopic</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="154"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="129"/>
         <source>Ethiopic Supplement</source>
         <translation type="unfinished">Ethiopic Supplement</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="155"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="130"/>
         <source>Cherokee</source>
         <translation type="unfinished">Cherokee</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="156"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="131"/>
         <source>Unified Canadian Aboriginal Syllabics</source>
         <translation type="unfinished">Unified Canadian Aboriginal Syllabics</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="157"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="132"/>
         <source>Ogham</source>
         <translation type="unfinished">Ogham</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="158"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="133"/>
         <source>Runic</source>
         <translation type="unfinished">Runic</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="159"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="134"/>
         <source>Tagalog</source>
         <translation type="unfinished">Tagalog</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="160"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="135"/>
         <source>Hanunoo</source>
         <translation type="unfinished">Hanunoo</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="161"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="136"/>
         <source>Buhid</source>
         <translation type="unfinished">Buhid</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="162"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="137"/>
         <source>Tagbanwa</source>
         <translation type="unfinished">Tagbanwa</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="163"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="138"/>
         <source>Khmer</source>
         <translation type="unfinished">Khmer</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="164"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="139"/>
         <source>Mongolian</source>
         <translation type="unfinished">Mongolian</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="165"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="140"/>
         <source>Unified Canadian Aboriginal Syllabics Extended</source>
         <translation type="unfinished">Unified Canadian Aboriginal Syllabics Extended</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="166"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="141"/>
         <source>Limbu</source>
         <translation type="unfinished">Limbu</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="167"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="142"/>
         <source>Tai Le</source>
         <translation type="unfinished">Tai Le</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="168"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="143"/>
         <source>New Tai Lue</source>
         <translation type="unfinished">New Tai Lue</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="169"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="144"/>
         <source>Khmer Symbols</source>
         <translation type="unfinished">Khmer Symbols</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="170"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="145"/>
         <source>Buginese</source>
         <translation type="unfinished">Buginese</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="171"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="146"/>
         <source>Tai Tham</source>
         <translation type="unfinished">Tai Tham</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="172"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="147"/>
         <source>Combining Diacritical Marks Extended</source>
         <translation type="unfinished">Combining Diacritical Marks Extended</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="173"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="148"/>
         <source>Balinese</source>
         <translation type="unfinished">Balinese</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="174"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="149"/>
         <source>Sundanese</source>
         <translation type="unfinished">Sundanese</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="175"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="150"/>
         <source>Batak</source>
         <translation type="unfinished">Batak</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="176"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="151"/>
         <source>Lepcha</source>
         <translation type="unfinished">Lepcha</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="177"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="152"/>
         <source>Ol Chiki</source>
         <translation type="unfinished">Ol Chiki</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="178"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="153"/>
         <source>Cyrillic Extended-C</source>
         <translation type="unfinished">Cyrillic Extended-C</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="179"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="154"/>
         <source>Georgian Extended</source>
         <translation type="unfinished">Georgian Extended</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="180"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="155"/>
         <source>Sundanese Supplement</source>
         <translation type="unfinished">Sundanese Supplement</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="181"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="156"/>
         <source>Vedic Extensions</source>
         <translation type="unfinished">Vedic Extensions</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="182"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="157"/>
         <source>Phonetic Extensions</source>
         <translation type="unfinished">Phonetic Extensions</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="183"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="158"/>
         <source>Phonetic Extensions Supplement</source>
         <translation type="unfinished">Phonetic Extensions Supplement</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="184"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="159"/>
         <source>Combining Diacritical Marks Supplement</source>
         <translation type="unfinished">Combining Diacritical Marks Supplement</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="185"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="160"/>
         <source>Latin Extended Additional</source>
         <translation type="unfinished">Latin Extended Additional</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="186"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="161"/>
         <source>Greek Extended</source>
         <translation type="unfinished">Greek Extended</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="187"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="162"/>
         <source>General Punctuation</source>
         <translation type="unfinished">General Punctuation</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="188"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="163"/>
         <source>Superscripts and Subscripts</source>
         <translation type="unfinished">Superscripts and Subscripts</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="189"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="164"/>
         <source>Currency Symbols</source>
         <translation type="unfinished">Currency Symbols</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="190"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="165"/>
         <source>Combining Diacritical Marks for Symbols</source>
         <translation type="unfinished">Combining Diacritical Marks for Symbols</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="191"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="166"/>
         <source>Letterlike Symbols</source>
         <translation type="unfinished">Letterlike Symbols</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="192"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="167"/>
         <source>Number Forms</source>
         <translation type="unfinished">Number Forms</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="193"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="168"/>
         <source>Arrows</source>
         <translation type="unfinished">Arrows</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="194"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="169"/>
         <source>Mathematical Operators</source>
         <translation type="unfinished">Mathematical Operators</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="195"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="170"/>
         <source>Miscellaneous Technical</source>
         <translation type="unfinished">Miscellaneous Technical</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="196"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="171"/>
         <source>Control Pictures</source>
         <translation type="unfinished">Control Pictures</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="197"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="172"/>
         <source>Optical Character Recognition</source>
         <translation type="unfinished">Optical Character Recognition</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="198"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="173"/>
         <source>Enclosed Alphanumerics</source>
         <translation type="unfinished">Enclosed Alphanumerics</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="199"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="174"/>
         <source>Box Drawing</source>
         <translation type="unfinished">Box Drawing</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="200"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="175"/>
         <source>Block Elements</source>
         <translation type="unfinished">Block Elements</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="201"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="176"/>
         <source>Geometric Shapes</source>
         <translation type="unfinished">Geometric Shapes</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="202"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="177"/>
         <source>Miscellaneous Symbols</source>
         <translation type="unfinished">Miscellaneous Symbols</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="203"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="178"/>
         <source>Dingbats</source>
         <translation type="unfinished">Dingbats</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="204"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="179"/>
         <source>Miscellaneous Mathematical Symbols-A</source>
         <translation type="unfinished">Miscellaneous Mathematical Symbols-A</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="205"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="180"/>
         <source>Supplemental Arrows-A</source>
         <translation type="unfinished">Supplemental Arrows-A</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="206"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="181"/>
         <source>Braille Patterns</source>
         <translation type="unfinished">Braille Patterns</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="207"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="182"/>
         <source>Supplemental Arrows-B</source>
         <translation type="unfinished">Supplemental Arrows-B</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="208"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="183"/>
         <source>Miscellaneous Mathematical Symbols-B</source>
         <translation type="unfinished">Miscellaneous Mathematical Symbols-B</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="209"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="184"/>
         <source>Supplemental Mathematical Operators</source>
         <translation type="unfinished">Supplemental Mathematical Operators</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="210"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="185"/>
         <source>Miscellaneous Symbols and Arrows</source>
         <translation type="unfinished">Miscellaneous Symbols and Arrows</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="211"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="186"/>
         <source>Glagolitic</source>
         <translation type="unfinished">Glagolitic</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="212"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="187"/>
         <source>Latin Extended-C</source>
         <translation type="unfinished">Latin Extended-C</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="213"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="188"/>
         <source>Coptic</source>
         <translation type="unfinished">Coptic</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="214"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="189"/>
         <source>Georgian Supplement</source>
         <translation type="unfinished">Georgian Supplement</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="215"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="190"/>
         <source>Tifinagh</source>
         <translation type="unfinished">Tifinagh</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="216"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="191"/>
         <source>Ethiopic Extended</source>
         <translation type="unfinished">Ethiopic Extended</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="217"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="192"/>
         <source>Cyrillic Extended-A</source>
         <translation type="unfinished">Cyrillic Extended-A</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="218"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="193"/>
         <source>Supplemental Punctuation</source>
         <translation type="unfinished">Supplemental Punctuation</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="219"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="194"/>
         <source>CJK Radicals Supplement</source>
         <translation type="unfinished">CJK Radicals Supplement</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="220"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="195"/>
         <source>Kangxi Radicals</source>
         <translation type="unfinished">Kangxi Radicals</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="221"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="196"/>
         <source>Ideographic Description Characters</source>
         <translation type="unfinished">Ideographic Description Characters</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="222"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="197"/>
         <source>CJK Symbols and Punctuation</source>
         <translation type="unfinished">CJK Symbols and Punctuation</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="223"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="198"/>
         <source>Hiragana</source>
         <translation type="unfinished">Hiragana</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="224"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="199"/>
         <source>Katakana</source>
         <translation type="unfinished">Katakana</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="225"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="200"/>
         <source>Bopomofo</source>
         <translation type="unfinished">Bopomofo</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="226"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="201"/>
         <source>Hangul Compatibility Jamo</source>
         <translation type="unfinished">Hangul Compatibility Jamo</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="227"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="202"/>
         <source>Kanbun</source>
         <translation type="unfinished">Kanbun</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="228"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="203"/>
         <source>Bopomofo Extended</source>
         <translation type="unfinished">Bopomofo Extended</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="229"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="204"/>
         <source>CJK Strokes</source>
         <translation type="unfinished">CJK Strokes</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="230"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="205"/>
         <source>Katakana Phonetic Extensions</source>
         <translation type="unfinished">Katakana Phonetic Extensions</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="231"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="206"/>
         <source>Enclosed CJK Letters and Months</source>
         <translation type="unfinished">Enclosed CJK Letters and Months</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="232"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="207"/>
         <source>CJK Compatibility</source>
         <translation type="unfinished">CJK Compatibility</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="233"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="208"/>
         <source>CJK Unified Ideographs Extension A</source>
         <translation type="unfinished">CJK Unified Ideographs Extension A</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="234"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="209"/>
         <source>Yijing Hexagram Symbols</source>
         <translation type="unfinished">Yijing Hexagram Symbols</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="235"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="210"/>
         <source>CJK Unified Ideographs</source>
         <translation type="unfinished">CJK Unified Ideographs</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="236"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="211"/>
         <source>Yi Syllables</source>
         <translation type="unfinished">Yi Syllables</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="237"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="212"/>
         <source>Yi Radicals</source>
         <translation type="unfinished">Yi Radicals</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="238"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="213"/>
         <source>Lisu</source>
         <translation type="unfinished">Lisu</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="239"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="214"/>
         <source>Vai</source>
         <translation type="unfinished">Vai</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="240"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="215"/>
         <source>Cyrillic Extended-B</source>
         <translation type="unfinished">Cyrillic Extended-B</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="241"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="216"/>
         <source>Bamum</source>
         <translation type="unfinished">Bamum</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="242"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="217"/>
         <source>Modifier Tone Letters</source>
         <translation type="unfinished">Modifier Tone Letters</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="243"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="218"/>
         <source>Latin Extended-D</source>
         <translation type="unfinished">Latin Extended-D</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="244"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="219"/>
         <source>Syloti Nagri</source>
         <translation type="unfinished">Syloti Nagri</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="245"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="220"/>
         <source>Common Indic Number Forms</source>
         <translation type="unfinished">Common Indic Number Forms</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="246"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="221"/>
         <source>Phags-pa</source>
         <translation type="unfinished">Phags-pa</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="247"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="222"/>
         <source>Saurashtra</source>
         <translation type="unfinished">Saurashtra</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="248"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="223"/>
         <source>Devanagari Extended</source>
         <translation type="unfinished">Devanagari Extended</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="249"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="224"/>
         <source>Kayah Li</source>
         <translation type="unfinished">Kayah Li</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="250"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="225"/>
         <source>Rejang</source>
         <translation type="unfinished">Rejang</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="251"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="226"/>
         <source>Hangul Jamo Extended-A</source>
         <translation type="unfinished">Hangul Jamo Extended-A</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="252"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="227"/>
         <source>Javanese</source>
         <translation type="unfinished">Javanese</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="253"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="228"/>
         <source>Myanmar Extended-B</source>
         <translation type="unfinished">Myanmar Extended-B</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="254"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="229"/>
         <source>Cham</source>
         <translation type="unfinished">Cham</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="255"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="230"/>
         <source>Myanmar Extended-A</source>
         <translation type="unfinished">Myanmar Extended-A</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="256"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="231"/>
         <source>Tai Viet</source>
         <translation type="unfinished">Tai Viet</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="257"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="232"/>
         <source>Meetei Mayek Extensions</source>
         <translation type="unfinished">Meetei Mayek Extensions</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="258"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="233"/>
         <source>Ethiopic Extended-A</source>
         <translation type="unfinished">Ethiopic Extended-A</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="259"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="234"/>
         <source>Latin Extended-E</source>
         <translation type="unfinished">Latin Extended-E</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="260"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="235"/>
         <source>Cherokee Supplement</source>
         <translation type="unfinished">Cherokee Supplement</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="261"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="236"/>
         <source>Meetei Mayek</source>
         <translation type="unfinished">Meetei Mayek</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="262"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="237"/>
         <source>Hangul Syllables</source>
         <translation type="unfinished">Hangul Syllables</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="263"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="238"/>
         <source>Hangul Jamo Extended-B</source>
         <translation type="unfinished">Hangul Jamo Extended-B</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="264"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="239"/>
         <source>High Surrogates</source>
         <translation type="unfinished">High Surrogates</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="265"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="240"/>
         <source>High Private Use Surrogates</source>
         <translation type="unfinished">High Private Use Surrogates</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="266"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="241"/>
         <source>Low Surrogates</source>
         <translation type="unfinished">Low Surrogates</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="267"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="242"/>
         <source>Private Use Area</source>
         <translation type="unfinished">Private Use Area</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="268"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="243"/>
         <source>CJK Compatibility Ideographs</source>
         <translation type="unfinished">CJK Compatibility Ideographs</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="269"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="244"/>
         <source>Alphabetic Presentation Forms</source>
         <translation type="unfinished">Alphabetic Presentation Forms</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="270"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="245"/>
         <source>Arabic Presentation Forms-A</source>
         <translation type="unfinished">Arabic Presentation Forms-A</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="271"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="246"/>
         <source>Variation Selectors</source>
         <translation type="unfinished">Variation Selectors</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="272"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="247"/>
         <source>Vertical Forms</source>
         <translation type="unfinished">Vertical Forms</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="273"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="248"/>
         <source>Combining Half Marks</source>
         <translation type="unfinished">Combining Half Marks</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="274"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="249"/>
         <source>CJK Compatibility Forms</source>
         <translation type="unfinished">CJK Compatibility Forms</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="275"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="250"/>
         <source>Small Form Variants</source>
         <translation type="unfinished">Small Form Variants</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="276"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="251"/>
         <source>Arabic Presentation Forms-B</source>
         <translation type="unfinished">Arabic Presentation Forms-B</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="277"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="252"/>
         <source>Halfwidth and Fullwidth Forms</source>
         <translation type="unfinished">Halfwidth and Fullwidth Forms</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="278"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="253"/>
         <source>Specials</source>
         <translation type="unfinished">Specials</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="279"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="254"/>
         <source>Linear B Syllabary</source>
         <translation type="unfinished">Linear B Syllabary</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="280"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="255"/>
         <source>Linear B Ideograms</source>
         <translation type="unfinished">Linear B Ideograms</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="281"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="256"/>
         <source>Aegean Numbers</source>
         <translation type="unfinished">Aegean Numbers</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="282"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="257"/>
         <source>Ancient Greek Numbers</source>
         <translation type="unfinished">Ancient Greek Numbers</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="283"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="258"/>
         <source>Ancient Symbols</source>
         <translation type="unfinished">Ancient Symbols</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="284"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="259"/>
         <source>Phaistos Disc</source>
         <translation type="unfinished">Phaistos Disc</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="285"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="260"/>
         <source>Lycian</source>
         <translation type="unfinished">Lycian</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="286"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="261"/>
         <source>Carian</source>
         <translation type="unfinished">Carian</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="287"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="262"/>
         <source>Coptic Epact Numbers</source>
         <translation type="unfinished">Coptic Epact Numbers</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="288"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="263"/>
         <source>Old Italic</source>
         <translation type="unfinished">Old Italic</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="289"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="264"/>
         <source>Gothic</source>
         <translation type="unfinished">Gothic</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="290"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="265"/>
         <source>Old Permic</source>
         <translation type="unfinished">Old Permic</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="291"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="266"/>
         <source>Ugaritic</source>
         <translation type="unfinished">Ugaritic</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="292"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="267"/>
         <source>Old Persian</source>
         <translation type="unfinished">Old Persian</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="293"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="268"/>
         <source>Deseret</source>
         <translation type="unfinished">Deseret</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="294"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="269"/>
         <source>Shavian</source>
         <translation type="unfinished">Shavian</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="295"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="270"/>
         <source>Osmanya</source>
         <translation type="unfinished">Osmanya</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="296"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="271"/>
         <source>Osage</source>
         <translation type="unfinished">Osage</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="297"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="272"/>
         <source>Elbasan</source>
         <translation type="unfinished">Elbasan</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="298"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="273"/>
         <source>Caucasian Albanian</source>
         <translation type="unfinished">Caucasian Albanian</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="299"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="274"/>
         <source>Linear A</source>
         <translation type="unfinished">Linear A</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="300"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="275"/>
         <source>Cypriot Syllabary</source>
         <translation type="unfinished">Cypriot Syllabary</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="301"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="276"/>
         <source>Imperial Aramaic</source>
         <translation type="unfinished">Imperial Aramaic</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="302"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="277"/>
         <source>Palmyrene</source>
         <translation type="unfinished">Palmyrene</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="303"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="278"/>
         <source>Nabataean</source>
         <translation type="unfinished">Nabataean</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="304"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="279"/>
         <source>Hatran</source>
         <translation type="unfinished">Hatran</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="305"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="280"/>
         <source>Phoenician</source>
         <translation type="unfinished">Phoenician</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="306"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="281"/>
         <source>Lydian</source>
         <translation type="unfinished">Lydian</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="307"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="282"/>
         <source>Meroitic Hieroglyphs</source>
         <translation type="unfinished">Meroitic Hieroglyphs</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="308"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="283"/>
         <source>Meroitic Cursive</source>
         <translation type="unfinished">Meroitic Cursive</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="309"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="284"/>
         <source>Kharoshthi</source>
         <translation type="unfinished">Kharoshthi</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="310"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="285"/>
         <source>Old South Arabian</source>
         <translation type="unfinished">Old South Arabian</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="311"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="286"/>
         <source>Old North Arabian</source>
         <translation type="unfinished">Old North Arabian</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="312"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="287"/>
         <source>Manichaean</source>
         <translation type="unfinished">Manichaean</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="313"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="288"/>
         <source>Avestan</source>
         <translation type="unfinished">Avestan</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="314"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="289"/>
         <source>Inscriptional Parthian</source>
         <translation type="unfinished">Inscriptional Parthian</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="315"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="290"/>
         <source>Inscriptional Pahlavi</source>
         <translation type="unfinished">Inscriptional Pahlavi</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="316"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="291"/>
         <source>Psalter Pahlavi</source>
         <translation type="unfinished">Psalter Pahlavi</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="317"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="292"/>
         <source>Old Turkic</source>
         <translation type="unfinished">Old Turkic</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="318"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="293"/>
         <source>Old Hungarian</source>
         <translation type="unfinished">Old Hungarian</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="319"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="294"/>
         <source>Hanifi Rohingya</source>
         <translation type="unfinished">Hanifi Rohingya</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="320"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="295"/>
         <source>Rumi Numeral Symbols</source>
         <translation type="unfinished">Rumi Numeral Symbols</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="321"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="296"/>
         <source>Yezidi</source>
         <translation type="unfinished">Yezidi</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="322"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="297"/>
         <source>Old Sogdian</source>
         <translation type="unfinished">Old Sogdian</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="323"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="298"/>
         <source>Sogdian</source>
         <translation type="unfinished">Sogdian</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="324"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="299"/>
         <source>Chorasmian</source>
         <translation type="unfinished">Chorasmian</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="325"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="300"/>
         <source>Elymaic</source>
         <translation type="unfinished">Elymaic</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="326"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="301"/>
         <source>Brahmi</source>
         <translation type="unfinished">Brahmi</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="327"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="302"/>
         <source>Kaithi</source>
         <translation type="unfinished">Kaithi</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="328"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="303"/>
         <source>Sora Sompeng</source>
         <translation type="unfinished">Sora Sompeng</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="329"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="304"/>
         <source>Chakma</source>
         <translation type="unfinished">Chakma</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="330"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="305"/>
         <source>Mahajani</source>
         <translation type="unfinished">Mahajani</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="331"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="306"/>
         <source>Sharada</source>
         <translation type="unfinished">Sharada</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="332"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="307"/>
         <source>Sinhala Archaic Numbers</source>
         <translation type="unfinished">Sinhala Archaic Numbers</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="333"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="308"/>
         <source>Khojki</source>
         <translation type="unfinished">Khojki</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="334"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="309"/>
         <source>Multani</source>
         <translation type="unfinished">Multani</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="335"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="310"/>
         <source>Khudawadi</source>
         <translation type="unfinished">Khudawadi</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="336"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="311"/>
         <source>Grantha</source>
         <translation type="unfinished">Grantha</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="337"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="312"/>
         <source>Newa</source>
         <translation type="unfinished">Newa</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="338"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="313"/>
         <source>Tirhuta</source>
         <translation type="unfinished">Tirhuta</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="339"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="314"/>
         <source>Siddham</source>
         <translation type="unfinished">Siddham</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="340"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="315"/>
         <source>Modi</source>
         <translation type="unfinished">Modi</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="341"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="316"/>
         <source>Mongolian Supplement</source>
         <translation type="unfinished">Mongolian Supplement</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="342"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="317"/>
         <source>Takri</source>
         <translation type="unfinished">Takri</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="343"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="318"/>
         <source>Ahom</source>
         <translation type="unfinished">Ahom</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="344"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="319"/>
         <source>Dogra</source>
         <translation type="unfinished">Dogra</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="345"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="320"/>
         <source>Warang Citi</source>
         <translation type="unfinished">Warang Citi</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="346"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="321"/>
         <source>Dives Akuru</source>
         <translation type="unfinished">Dives Akuru</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="347"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="322"/>
         <source>Nandinagari</source>
         <translation type="unfinished">Nandinagari</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="348"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="323"/>
         <source>Zanabazer Square</source>
         <translation type="unfinished">Zanabazer Square</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="349"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="324"/>
         <source>Soyombo</source>
         <translation type="unfinished">Soyombo</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="350"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="325"/>
         <source>Pau Cin Hau</source>
         <translation type="unfinished">Pau Cin Hau</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="351"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="326"/>
         <source>Bhaiksuki</source>
         <translation type="unfinished">Bhaiksuki</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="352"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="327"/>
         <source>Marchen</source>
         <translation type="unfinished">Marchen</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="353"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="328"/>
         <source>Masaram Gondi</source>
         <translation type="unfinished">Masaram Gondi</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="354"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="329"/>
         <source>Gunjala Gondi</source>
         <translation type="unfinished">Gunjala Gondi</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="355"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="330"/>
         <source>Makasar</source>
         <translation type="unfinished">Makasar</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="356"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="331"/>
         <source>Lisu Supplement</source>
         <translation type="unfinished">Lisu Supplement</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="357"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="332"/>
         <source>Tamil Supplement</source>
         <translation type="unfinished">Tamil Supplement</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="358"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="333"/>
         <source>Cuneiform</source>
         <translation type="unfinished">Cuneiform</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="359"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="334"/>
         <source>Cuneiform Numbers and Punctuation</source>
         <translation type="unfinished">Cuneiform Numbers and Punctuation</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="360"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="335"/>
         <source>Early Dynastic Cuneiform</source>
         <translation type="unfinished">Early Dynastic Cuneiform</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="361"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="336"/>
         <source>Egyptian Hieroglyphs</source>
         <translation type="unfinished">Egyptian Hieroglyphs</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="362"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="337"/>
         <source>Egyptian Hieroglyph Format Controls</source>
         <translation type="unfinished">Egyptian Hieroglyph Format Controls</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="363"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="338"/>
         <source>Anatolian Hieroglyphs</source>
         <translation type="unfinished">Anatolian Hieroglyphs</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="364"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="339"/>
         <source>Bamum Supplement</source>
         <translation type="unfinished">Bamum Supplement</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="365"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="340"/>
         <source>Mro</source>
         <translation type="unfinished">Mro</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="366"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="341"/>
         <source>Bassa Vah</source>
         <translation type="unfinished">Bassa Vah</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="367"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="342"/>
         <source>Pahawh Hmong</source>
         <translation type="unfinished">Pahawh Hmong</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="368"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="343"/>
         <source>Medefaidrin</source>
         <translation type="unfinished">Medefaidrin</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="369"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="344"/>
         <source>Miao</source>
         <translation type="unfinished">Miao</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="370"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="345"/>
         <source>Ideographic Symbols and Punctuation</source>
         <translation type="unfinished">Ideographic Symbols and Punctuation</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="371"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="346"/>
         <source>Tangut Components</source>
         <translation type="unfinished">Tangut Components</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="372"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="347"/>
         <source>Khitan Small Script</source>
         <translation type="unfinished">Khitan Small Script</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="373"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="348"/>
         <source>Tangut Supplement</source>
         <translation type="unfinished">Tangut Supplement</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="374"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="349"/>
         <source>Kana Supplement</source>
         <translation type="unfinished">Kana Supplement</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="375"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="350"/>
         <source>Kana Extended-A</source>
         <translation type="unfinished">Kana Extended-A</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="376"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="351"/>
         <source>Small Kana Extension</source>
         <translation type="unfinished">Small Kana Extension</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="377"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="352"/>
         <source>Nushu</source>
         <translation type="unfinished">Nushu</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="378"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="353"/>
         <source>Duployan</source>
         <translation type="unfinished">Duployan</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="379"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="354"/>
         <source>Shorthand Format Controls</source>
         <translation type="unfinished">Shorthand Format Controls</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="380"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="355"/>
         <source>Byzantine Musical Symbols</source>
         <translation type="unfinished">Byzantine Musical Symbols</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="381"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="356"/>
         <source>Musical Symbols</source>
         <translation type="unfinished">Musical Symbols</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="382"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="357"/>
         <source>Ancient Greek Musical Notation</source>
         <translation type="unfinished">Ancient Greek Musical Notation</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="383"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="358"/>
         <source>Tai Xuan Jing Symbols</source>
         <translation type="unfinished">Tai Xuan Jing Symbols</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="384"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="359"/>
         <source>Counting Rod Numerals</source>
         <translation type="unfinished">Counting Rod Numerals</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="385"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="360"/>
         <source>Mathematical Alphanumeric Symbols</source>
         <translation type="unfinished">Mathematical Alphanumeric Symbols</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="386"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="361"/>
         <source>Sutton SignWriting</source>
         <translation type="unfinished">Sutton SignWriting</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="387"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="362"/>
         <source>Glagolitic Supplement</source>
         <translation type="unfinished">Glagolitic Supplement</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="388"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="363"/>
         <source>Nyiakeng Puachue Hmong</source>
         <translation type="unfinished">Nyiakeng Puachue Hmong</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="389"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="364"/>
         <source>Wancho</source>
         <translation type="unfinished">Wancho</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="390"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="365"/>
         <source>Mende Kikakui</source>
         <translation type="unfinished">Mende Kikakui</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="391"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="366"/>
         <source>Adlam</source>
         <translation type="unfinished">Adlam</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="392"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="367"/>
         <source>Indic Siyaq Numbers</source>
         <translation type="unfinished">Indic Siyaq Numbers</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="393"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="368"/>
         <source>Ottoman Siyaq Numbers</source>
         <translation type="unfinished">Ottoman Siyaq Numbers</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="394"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="369"/>
         <source>Arabic Mathematical Alphabetic Symbols</source>
         <translation type="unfinished">Arabic Mathematical Alphabetic Symbols</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="395"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="370"/>
         <source>Mahjong Tiles</source>
         <translation type="unfinished">Mahjong Tiles</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="396"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="371"/>
         <source>Domino Tiles</source>
         <translation type="unfinished">Domino Tiles</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="397"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="372"/>
         <source>Playing Cards</source>
         <translation type="unfinished">Playing Cards</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="398"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="373"/>
         <source>Enclosed Alphanumeric Supplement</source>
         <translation type="unfinished">Enclosed Alphanumeric Supplement</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="399"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="374"/>
         <source>Enclosed Ideographic Supplement</source>
         <translation type="unfinished">Enclosed Ideographic Supplement</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="400"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="375"/>
         <source>Miscellaneous Symbols and Pictographs</source>
         <translation type="unfinished">Miscellaneous Symbols and Pictographs</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="401"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="376"/>
         <source>Emoticons (Emoji)</source>
         <translation type="unfinished">Emoticons (Emoji)</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="402"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="377"/>
         <source>Ornamental Dingbats</source>
         <translation type="unfinished">Ornamental Dingbats</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="403"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="378"/>
         <source>Transport and Map Symbols</source>
         <translation type="unfinished">Transport and Map Symbols</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="404"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="379"/>
         <source>Alchemical Symbols</source>
         <translation type="unfinished">Alchemical Symbols</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="405"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="380"/>
         <source>Geometric Shapes Extended</source>
         <translation type="unfinished">Geometric Shapes Extended</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="406"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="381"/>
         <source>Supplemental Arrows-C</source>
         <translation type="unfinished">Supplemental Arrows-C</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="407"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="382"/>
         <source>Supplemental Symbols and Pictographs</source>
         <translation type="unfinished">Supplemental Symbols and Pictographs</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="408"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="383"/>
         <source>Chess Symbols</source>
         <translation type="unfinished">Chess Symbols</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="409"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="384"/>
         <source>Symbols and Pictographs Extended-A</source>
         <translation type="unfinished">Symbols and Pictographs Extended-A</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="410"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="385"/>
         <source>Symbols for Legacy Computing</source>
         <translation type="unfinished">Symbols for Legacy Computing</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="411"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="386"/>
         <source>CJK Unified Ideographs Extension B</source>
         <translation type="unfinished">CJK Unified Ideographs Extension B</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="412"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="387"/>
         <source>CJK Unified Ideographs Extension C</source>
         <translation type="unfinished">CJK Unified Ideographs Extension C</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="413"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="388"/>
         <source>CJK Unified Ideographs Extension D</source>
         <translation type="unfinished">CJK Unified Ideographs Extension D</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="414"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="389"/>
         <source>CJK Compatibility Ideographs Supplement</source>
         <translation type="unfinished">CJK Compatibility Ideographs Supplement</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="415"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="390"/>
         <source>Tags</source>
         <translation type="unfinished">Tags</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="416"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="391"/>
         <source>Variation Selectors Supplement</source>
         <translation type="unfinished">Variation Selectors Supplement</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="417"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="392"/>
         <source>Supplementary Private Use Area-A</source>
         <translation type="unfinished">Supplementary Private Use Area-A</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/specialcharactersdialog.cpp" line="418"/>
+        <location filename="../../src/palette/view/specialcharacters.h" line="393"/>
         <source>Supplementary Private Use Area-B</source>
         <translation type="unfinished">Supplementary Private Use Area-B</translation>
     </message>
@@ -52323,28 +52363,34 @@ failed: %2</translation>
         <translation type="unfinished">Views</translation>
     </message>
     <message>
+        <location filename="../../src/project/qml/MuseScore/Project/internal/NewScore/AtelierScoreDetails.qml" line="168"/>
         <location filename="../../src/project/qml/MuseScore/Project/internal/NewScore/GeneralInfoView.qml" line="68"/>
         <source>Title</source>
         <translation type="unfinished">Title</translation>
     </message>
     <message>
+        <location filename="../../src/project/qml/MuseScore/Project/internal/NewScore/AtelierScoreDetails.qml" line="169"/>
         <location filename="../../src/project/qml/MuseScore/Project/internal/NewScore/GeneralInfoView.qml" line="70"/>
         <location filename="../../src/project/internal/notationproject.cpp" line="82"/>
         <source>Untitled score</source>
         <translation type="unfinished">Untitled score</translation>
     </message>
     <message>
+        <location filename="../../src/project/qml/MuseScore/Project/internal/NewScore/AtelierScoreDetails.qml" line="182"/>
         <location filename="../../src/project/qml/MuseScore/Project/internal/NewScore/GeneralInfoView.qml" line="82"/>
         <location filename="../../src/project/view/projectpropertiesmodel.cpp" line="50"/>
         <source>Composer</source>
         <translation type="unfinished">Composer</translation>
     </message>
     <message>
+        <location filename="../../src/project/qml/MuseScore/Project/internal/NewScore/AtelierScoreDetails.qml" line="183"/>
         <location filename="../../src/project/qml/MuseScore/Project/internal/NewScore/GeneralInfoView.qml" line="84"/>
         <source>Composer / arranger</source>
         <translation type="unfinished">Composer / arranger</translation>
     </message>
     <message>
+        <location filename="../../src/project/qml/MuseScore/Project/internal/NewScore/AtelierScoreDetails.qml" line="175"/>
+        <location filename="../../src/project/qml/MuseScore/Project/internal/NewScore/AtelierScoreDetails.qml" line="176"/>
         <location filename="../../src/project/qml/MuseScore/Project/internal/NewScore/GeneralInfoView.qml" line="108"/>
         <location filename="../../src/project/qml/MuseScore/Project/internal/NewScore/GeneralInfoView.qml" line="110"/>
         <location filename="../../src/project/view/projectpropertiesmodel.cpp" line="49"/>
@@ -52352,12 +52398,14 @@ failed: %2</translation>
         <translation type="unfinished">Subtitle</translation>
     </message>
     <message>
+        <location filename="../../src/project/qml/MuseScore/Project/internal/NewScore/AtelierScoreDetails.qml" line="189"/>
         <location filename="../../src/project/qml/MuseScore/Project/internal/NewScore/GeneralInfoView.qml" line="123"/>
         <location filename="../../src/project/view/projectpropertiesmodel.cpp" line="52"/>
         <source>Lyricist</source>
         <translation type="unfinished">Lyricist</translation>
     </message>
     <message>
+        <location filename="../../src/project/qml/MuseScore/Project/internal/NewScore/AtelierScoreDetails.qml" line="207"/>
         <location filename="../../src/project/qml/MuseScore/Project/internal/NewScore/GeneralInfoView.qml" line="139"/>
         <location filename="../../src/project/view/projectpropertiesmodel.cpp" line="54"/>
         <source>Copyright</source>
@@ -52384,7 +52432,8 @@ failed: %2</translation>
         <translation type="unfinished">Recent scores list</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/MuseScore/Project/NewScoreDialog.qml" line="37"/>
+        <location filename="../../src/project/qml/MuseScore/Project/AtelierNewScoreDialog.qml" line="38"/>
+        <location filename="../../src/project/qml/MuseScore/Project/NewScoreDialog.qml" line="34"/>
         <location filename="../../src/project/qml/MuseScore/Project/ScoresListView.qml" line="105"/>
         <location filename="../../src/project/view/recentscoresmodel.cpp" line="68"/>
         <source>New score</source>
@@ -52569,7 +52618,7 @@ failed: %2</translation>
     </message>
     <message>
         <location filename="../../src/notation/internal/notationactioncontroller.cpp" line="2600"/>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="865"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="867"/>
         <source>File “%1” is corrupted</source>
         <translation type="unfinished">File “%1” is corrupted</translation>
     </message>
@@ -52597,12 +52646,12 @@ failed: %2</translation>
         <translation type="unfinished">This score is invalid.</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="457"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="459"/>
         <source>Do you want to save changes to the score “%1” before closing?</source>
         <translation type="unfinished">Do you want to save changes to the score “%1” before closing?</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="460"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="462"/>
         <source>Your changes will be lost if you don’t save them.</source>
         <translation type="unfinished">Your changes will be lost if you don’t save them.</translation>
     </message>
@@ -52619,27 +52668,27 @@ failed: %2</translation>
         <translation type="unfinished">Save as…</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="690"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="692"/>
         <source>Revert to last saved</source>
         <translation type="unfinished">Revert to last saved</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="671"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="673"/>
         <source>This score has become corrupted and contains errors</source>
         <translation type="unfinished">This score has become corrupted and contains errors</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="675"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="677"/>
         <source>You can continue saving it locally, although the file may become unusable. You can try to fix the errors manually, or get help for this issue on MuseScore.org.</source>
         <translation type="unfinished">You can continue saving it locally, although the file may become unusable. You can try to fix the errors manually, or get help for this issue on MuseScore.org.</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="677"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="679"/>
         <source>You can continue saving it locally, although the file may become unusable. To preserve your score, revert to the last saved version, or fix the errors manually. You can also get help for this issue on MuseScore.org.</source>
         <translation type="unfinished">You can continue saving it locally, although the file may become unusable. To preserve your score, revert to the last saved version, or fix the errors manually. You can also get help for this issue on MuseScore.org.</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="685"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="687"/>
         <source>Save anyway</source>
         <translation type="unfinished">Save anyway</translation>
     </message>
@@ -52652,44 +52701,44 @@ failed: %2</translation>
         <translation type="unfinished">This score is corrupted. You can get help for this issue on MuseScore.org.</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="887"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="889"/>
         <source>Get help</source>
         <translation type="unfinished">Get help</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="744"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="746"/>
         <source>Try again</source>
         <translation type="unfinished">Try again</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="759"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="761"/>
         <source>Revert to last saved?</source>
         <translation type="unfinished">Revert to last saved?</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="760"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="762"/>
         <source>Your changes will be lost. This action cannot be undone.</source>
         <translation type="unfinished">Your changes will be lost. This action cannot be undone.</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="829"/>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="851"/>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="870"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="831"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="853"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="872"/>
         <source>Open anyway</source>
         <translation type="unfinished">Open anyway</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="841"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="843"/>
         <source>File “%1” was saved in a newer version</source>
         <translation type="unfinished">File “%1” was saved in a newer version</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="842"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="844"/>
         <source>This file was saved using a newer version of MuseScore Studio. Opening it anyway may cause missing elements, display issues, or problems when saving. Please visit &lt;a href=&quot;%1&quot;&gt;MuseScore.org&lt;/a&gt; to obtain the latest version.</source>
         <translation type="unfinished">This file was saved using a newer version of MuseScore Studio. Opening it anyway may cause missing elements, display issues, or problems when saving. Please visit &lt;a href=&quot;%1&quot;&gt;MuseScore.org&lt;/a&gt; to obtain the latest version.</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="901"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="903"/>
         <source>Cannot read file %1</source>
         <translation type="unfinished">Cannot read file %1</translation>
     </message>
@@ -52698,117 +52747,117 @@ failed: %2</translation>
         <translation type="unfinished">This file was saved using a newer version of MuseScore Studio. Please visit &lt;a href=&quot;%1&quot;&gt;MuseScore.org&lt;/a&gt; to obtain the latest version.</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="867"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="869"/>
         <source>This file contains errors that could cause MuseScore Studio to malfunction.</source>
         <translation type="unfinished">This file contains errors that could cause MuseScore Studio to malfunction.</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="882"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="884"/>
         <source>File “%1” is corrupted and cannot be opened</source>
         <translation type="unfinished">File “%1” is corrupted and cannot be opened</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="884"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="886"/>
         <source>Get help for this issue on MuseScore.org.</source>
         <translation type="unfinished">Get help for this issue on MuseScore.org.</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="906"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="908"/>
         <source>This file does not exist or cannot be accessed at the moment.</source>
         <translation type="unfinished">This file does not exist or cannot be accessed at the moment.</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="909"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="911"/>
         <source>This file could not be opened. Please make sure that MuseScore Studio has permission to read this file.</source>
         <translation type="unfinished">This file could not be opened. Please make sure that MuseScore Studio has permission to read this file.</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="916"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="918"/>
         <source>An error occurred while reading this file.</source>
         <translation type="unfinished">An error occurred while reading this file.</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="968"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="970"/>
         <source>All supported files</source>
         <translation type="unfinished">All supported files</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="969"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="971"/>
         <source>MuseScore files</source>
         <translation type="unfinished">MuseScore files</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="970"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="972"/>
         <source>MusicXML files</source>
         <translation type="unfinished">MusicXML files</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="971"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="973"/>
         <source>MIDI files</source>
         <translation type="unfinished">MIDI files</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="972"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="974"/>
         <source>MuseData files</source>
         <translation type="unfinished">MuseData files</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="973"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="975"/>
         <source>Capella files</source>
         <translation type="unfinished">Capella files</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="974"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="976"/>
         <source>BB files (experimental)</source>
         <translation type="unfinished">BB files (experimental)</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="975"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="977"/>
         <source>Overture / Score Writer files (experimental)</source>
         <translation type="unfinished">Overture / Score Writer files (experimental)</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="976"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="978"/>
         <source>Bagpipe Music Writer files (experimental)</source>
         <translation type="unfinished">Bagpipe Music Writer files (experimental)</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="977"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="979"/>
         <source>Guitar Pro files</source>
         <translation type="unfinished">Guitar Pro files</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="978"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="980"/>
         <source>Power Tab Editor files (experimental)</source>
         <translation type="unfinished">Power Tab Editor files (experimental)</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="979"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="981"/>
         <source>MEI files</source>
         <translation type="unfinished">MEI files</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="980"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="982"/>
         <source>TablEdit files (experimental)</source>
         <translation type="unfinished">TablEdit files (experimental)</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="981"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="983"/>
         <source>Uncompressed MuseScore folders (experimental)</source>
         <translation type="unfinished">Uncompressed MuseScore folders (experimental)</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="982"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="984"/>
         <source>MuseScore developer files</source>
         <translation type="unfinished">MuseScore developer files</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="983"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="985"/>
         <source>MuseScore backup files</source>
         <translation type="unfinished">MuseScore backup files</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="995"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="997"/>
         <source>Open</source>
         <translation type="unfinished">Open</translation>
     </message>
@@ -52974,19 +53023,19 @@ failed: %2</translation>
         <translation type="unfinished">Select all</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/MuseScore/Project/ExportDialog.qml" line="123"/>
+        <location filename="../../src/project/qml/MuseScore/Project/ExportDialog.qml" line="124"/>
         <location filename="../../src/project/qml/MuseScore/Project/ExportPanel.qml" line="195"/>
         <source>Clear selection</source>
         <translation type="unfinished">Clear selection</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/MuseScore/Project/ExportDialog.qml" line="142"/>
+        <location filename="../../src/project/qml/MuseScore/Project/ExportDialog.qml" line="144"/>
         <location filename="../../src/project/qml/MuseScore/Project/ExportPanel.qml" line="252"/>
         <source>Export settings</source>
         <translation type="unfinished">Export settings</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/MuseScore/Project/ExportDialog.qml" line="179"/>
+        <location filename="../../src/project/qml/MuseScore/Project/ExportDialog.qml" line="181"/>
         <location filename="../../src/project/qml/MuseScore/Project/ExportPanel.qml" line="310"/>
         <source>Export…</source>
         <translation type="unfinished">Export…</translation>
@@ -53425,26 +53474,31 @@ failed: %2</translation>
     <name>project/newscore</name>
     <message>
         <location filename="../../src/project/qml/MuseScore/Project/internal/NewScore/AdditionalInfoView.qml" line="71"/>
+        <location filename="../../src/project/qml/MuseScore/Project/internal/NewScore/AtelierScoreDetails.qml" line="138"/>
         <source>Score options</source>
         <translation type="unfinished">Score options</translation>
     </message>
     <message>
         <location filename="../../src/project/qml/MuseScore/Project/internal/NewScore/AdditionalInfoView.qml" line="91"/>
+        <location filename="../../src/project/qml/MuseScore/Project/internal/NewScore/AtelierScoreDetails.qml" line="242"/>
         <source>Key signature</source>
         <translation type="unfinished">Key signature</translation>
     </message>
     <message>
         <location filename="../../src/project/qml/MuseScore/Project/internal/NewScore/AdditionalInfoView.qml" line="129"/>
+        <location filename="../../src/project/qml/MuseScore/Project/internal/NewScore/AtelierScoreDetails.qml" line="260"/>
         <source>Time signature</source>
         <translation type="unfinished">Time signature</translation>
     </message>
     <message>
         <location filename="../../src/project/qml/MuseScore/Project/internal/NewScore/AdditionalInfoView.qml" line="164"/>
+        <location filename="../../src/project/qml/MuseScore/Project/internal/NewScore/AtelierScoreDetails.qml" line="278"/>
         <source>Tempo</source>
         <translation type="unfinished">Tempo</translation>
     </message>
     <message>
         <location filename="../../src/project/qml/MuseScore/Project/internal/NewScore/AdditionalInfoView.qml" line="199"/>
+        <location filename="../../src/project/qml/MuseScore/Project/internal/NewScore/AtelierScoreDetails.qml" line="296"/>
         <source>Measures</source>
         <translation type="unfinished">Measures</translation>
     </message>
@@ -53459,26 +53513,32 @@ failed: %2</translation>
         <translation type="unfinished">Create from template</translation>
     </message>
     <message>
+        <location filename="../../src/project/qml/MuseScore/Project/AtelierNewScoreDialog.qml" line="230"/>
         <location filename="../../src/project/qml/MuseScore/Project/internal/NewScore/CreateFromTemplatePage.qml" line="69"/>
         <source>Category</source>
         <translation type="unfinished">Category</translation>
     </message>
     <message>
+        <location filename="../../src/project/qml/MuseScore/Project/AtelierNewScoreDialog.qml" line="175"/>
+        <location filename="../../src/project/qml/MuseScore/Project/internal/NewScore/AtelierTemplatesList.qml" line="103"/>
         <location filename="../../src/project/qml/MuseScore/Project/internal/NewScore/CreateFromTemplatePage.qml" line="96"/>
         <source>Template</source>
         <translation type="unfinished">Template</translation>
     </message>
     <message>
+        <location filename="../../src/project/qml/MuseScore/Project/AtelierNewScoreDialog.qml" line="440"/>
         <location filename="../../src/project/qml/MuseScore/Project/internal/NewScore/CreateFromTemplatePage.qml" line="148"/>
         <source>Zoom in</source>
         <translation type="unfinished">Zoom in</translation>
     </message>
     <message>
+        <location filename="../../src/project/qml/MuseScore/Project/AtelierNewScoreDialog.qml" line="426"/>
         <location filename="../../src/project/qml/MuseScore/Project/internal/NewScore/CreateFromTemplatePage.qml" line="161"/>
         <source>Zoom out</source>
         <translation type="unfinished">Zoom out</translation>
     </message>
     <message>
+        <location filename="../../src/project/qml/MuseScore/Project/internal/NewScore/AtelierScoreDetails.qml" line="128"/>
         <location filename="../../src/project/qml/MuseScore/Project/internal/NewScore/GeneralInfoView.qml" line="48"/>
         <source>General score info</source>
         <translation type="unfinished">General score info</translation>
@@ -53536,6 +53596,7 @@ failed: %2</translation>
         <translation type="unfinished">Hint: You can also add &amp; delete measures after you have created your score</translation>
     </message>
     <message>
+        <location filename="../../src/project/qml/MuseScore/Project/internal/NewScore/AtelierScoreDetails.qml" line="160"/>
         <location filename="../../src/project/qml/MuseScore/Project/internal/NewScore/ScoreInfoPage.qml" line="71"/>
         <source>Additional score information</source>
         <translation type="unfinished">Additional score information</translation>
@@ -54089,7 +54150,7 @@ The score will be saved as:
         <translation type="unfinished">You can replace the &lt;a href=&quot;%1&quot;&gt;online score&lt;/a&gt;, or save this as a new file to avoid losing changes in the current online version.</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="740"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="742"/>
         <source>Save as…</source>
         <translation type="unfinished">Save as…</translation>
     </message>
@@ -54098,17 +54159,17 @@ The score will be saved as:
         <translation type="unfinished">Log in or create a free account on MuseScore.com to open this score.</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="633"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="635"/>
         <source>Save as .msdz</source>
         <translation type="unfinished">Save as .msdz</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="637"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="639"/>
         <source>Save this score as an MSDZ file?</source>
         <translation type="unfinished">Save this score as an MSDZ file?</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="638"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="640"/>
         <source>This version saves MuseScore files with the .msdz extension. The opened .mscz file will not be overwritten.
 
 Current file:
@@ -54137,27 +54198,27 @@ The score will be saved as:
         <translation type="unfinished">Your changes will be saved to a local file until the connection resumes.</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="655"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="657"/>
         <source>Please add at least one instrument to enable saving.</source>
         <translation type="unfinished">Please add at least one instrument to enable saving.</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="710"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="712"/>
         <source>An unknown error occurred while saving this file.</source>
         <translation type="unfinished">An unknown error occurred while saving this file.</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="718"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="720"/>
         <source>Your score could not be saved</source>
         <translation type="unfinished">Your score could not be saved</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="728"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="730"/>
         <source>An error occurred while saving your score</source>
         <translation type="unfinished">An error occurred while saving your score</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="730"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="732"/>
         <source>To preserve your score, try saving it again. If this message still appears, please save your score as new copy. You can also get help for this issue on %1.&lt;br/&gt;&lt;br/&gt;Error details (please cite when asking for support): %2</source>
         <translation type="unfinished">To preserve your score, try saving it again. If this message still appears, please save your score as new copy. You can also get help for this issue on %1.&lt;br/&gt;&lt;br/&gt;Error details (please cite when asking for support): %2</translation>
     </message>

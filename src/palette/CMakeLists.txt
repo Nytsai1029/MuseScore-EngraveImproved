@@ -69,6 +69,9 @@ set(MODULE_SRC
     ${CMAKE_CURRENT_LIST_DIR}/view/palettecellpropertiesmodel.cpp
     ${CMAKE_CURRENT_LIST_DIR}/view/palettespanelcontextmenumodel.h
     ${CMAKE_CURRENT_LIST_DIR}/view/palettespanelcontextmenumodel.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/view/specialcharacters.h
+    ${CMAKE_CURRENT_LIST_DIR}/view/specialcharactersmodel.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/view/specialcharactersmodel.h
     ${CMAKE_CURRENT_LIST_DIR}/view/drumsetpanelview.h
     ${CMAKE_CURRENT_LIST_DIR}/view/drumsetpanelview.cpp
 

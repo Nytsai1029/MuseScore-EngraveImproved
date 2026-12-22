@@ -4,3 +4,4 @@ PalettePropertiesDialog 1.0 PalettePropertiesDialog.qml
 PaletteCellPropertiesDialog 1.0 PaletteCellPropertiesDialog.qml
 DrumsetPanel 1.0 DrumsetPanel.qml
 PaletteLibrary 1.0 PaletteLibrary.qml
+AtelierSpecialCharactersDialog 1.0 AtelierSpecialCharactersDialog.qml

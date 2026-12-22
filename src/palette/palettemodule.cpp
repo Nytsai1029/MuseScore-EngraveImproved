@@ -43,6 +43,7 @@
 #include "view/palettecellpropertiesmodel.h"
 #include "view/palettespanelcontextmenumodel.h"
 #include "view/drumsetpanelview.h"
+#include "view/specialcharactersmodel.h"
 
 #include "view/widgets/masterpalette.h"
 #include "view/widgets/specialcharactersdialog.h"
@@ -95,6 +96,8 @@ void PaletteModule::resolveImports()
         ir->registerWidgetUri<KeyEditor>(Uri("musescore://notation/keysignatures"));
         ir->registerWidgetUri<TimeDialog>(Uri("musescore://notation/timesignatures"));
 
+        ir->registerQmlUri(Uri("musescore://palette/atelierspecialcharacters"),
+                           "MuseScore/Palette/AtelierSpecialCharactersDialog.qml");
         ir->registerQmlUri(Uri("musescore://palette/properties"), "MuseScore/Palette/PalettePropertiesDialog.qml");
         ir->registerQmlUri(Uri("musescore://palette/cellproperties"), "MuseScore/Palette/PaletteCellPropertiesDialog.qml");
     }
@@ -125,6 +128,7 @@ void PaletteModule::registerUiTypes()
     qmlRegisterType<PaletteRootModel>("MuseScore.Palette", 1, 0, "PaletteRootModel");
     qmlRegisterType<PalettePropertiesModel>("MuseScore.Palette", 1, 0, "PalettePropertiesModel");
     qmlRegisterType<PaletteCellPropertiesModel>("MuseScore.Palette", 1, 0, "PaletteCellPropertiesModel");
+    qmlRegisterType<SpecialCharactersModel>("MuseScore.Palette", 1, 0, "SpecialCharactersModel");
     qmlRegisterType<DrumsetPanelView>("MuseScore.Palette", 1, 0, "DrumsetPanelView");
 
     ioc()->resolve<muse::ui::IUiEngine>(moduleName())->addSourceImportPath(palette_QML_IMPORT);
