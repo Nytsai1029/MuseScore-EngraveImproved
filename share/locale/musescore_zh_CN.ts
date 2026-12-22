@@ -4982,6 +4982,12 @@ followed by dashes</source>
         <source>Prefer the same string when transposing</source>
         <translation>移调时优先保持在同一根弦上</translation>
     </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="216"/>
+        <location filename="../../src/notation/view/widgets/editstyle.ui" line="3471"/>
+        <source>Space the stems of cross-staff beams evenly</source>
+        <translation>跨谱表符杠的符干等距</translation>
+    </message>
 </context>
 <context>
     <name>FontStyleSelect</name>
@@ -55024,6 +55030,11 @@ The score will be saved as:
         <location filename="../../src/notation/view/engravingoptions/engravingoptionsmodel.cpp" line="987"/>
         <source>Saved as default style</source>
         <translation>已保存为默认样式</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="217"/>
+        <source>The stems under a beam which crosses between staves stand at equal distances, whatever the other voices do. Where an accidental or a clef needs more room, only that distance gets wider.</source>
+        <translation>跨谱表符杠下的符干保持等距，不受其他声部影响。变音记号或谱号需要更多空间时，只加宽该处的间距。</translation>
     </message>
 </context>
 <context>

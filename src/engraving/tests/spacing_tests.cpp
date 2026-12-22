@@ -30,6 +30,8 @@
 #include "dom/mscore.h"
 #include "dom/segment.h"
 
+#include "rendering/score/horizontalspacing.h"
+
 #include "style/styledef.h"
 
 #include "utils/scorerw.h"
@@ -178,6 +180,100 @@ TEST_F(Engraving_SpacingTests, tupletAgainstSixteenthsIsEvenlyPlaced)
     for (size_t i = 2; i < positions.size(); ++i) {
         EXPECT_NEAR(positions[i] - positions[i - 1], gap, 1e-6 * gap) << "note " << i;
     }
+
+    delete score;
+}
+
+// The distances from stem to stem under each beam of a voice
+static std::vector<std::vector<double> > stemDistances(const Measure* measure, track_idx_t track)
+{
+    std::vector<std::vector<double> > beams;
+    const Beam* beam = nullptr;
+    double previous = 0.0;
+    for (const Segment* segment = measure->first(SegmentType::ChordRest); segment;
+         segment = segment->next(SegmentType::ChordRest)) {
+        const EngravingItem* item = segment->element(track);
+        if (!item || !item->isChord()) {
+            continue;
+        }
+        const Chord* chord = toChord(item);
+        const double x = segment->x() + rendering::score::HorizontalSpacing::stemCenterX(chord);
+        if (chord->beam() == beam) {
+            beams.back().push_back(x - previous);
+        } else {
+            beam = chord->beam();
+            beams.push_back({});
+        }
+        previous = x;
+    }
+    return beams;
+}
+
+static MasterScore* readCrossStaffBeams(bool evenStems)
+{
+    MasterScore* score = ScoreRW::readScore(SPACING_DATA_DIR + u"crossStaffBeams.mscx");
+    if (score) {
+        score->style().set(Sid::crossStaffBeamEvenStems, evenStems);
+        score->setLayoutAll();
+        score->doLayout();
+    }
+    return score;
+}
+
+// The other voices of the measures: a short note under each beam, a clef change in the middle of a beam,
+// and shorter notes within one step of it. None of them may keep the stems from standing evenly
+TEST_F(Engraving_SpacingTests, stemsOfCrossStaffBeamsAreEven)
+{
+    MasterScore* score = readCrossStaffBeams(true);
+    ASSERT_TRUE(score);
+    const double sp = score->style().spatium();
+
+    int measureNumber = 1;
+    for (Measure* measure = score->firstMeasure(); measureNumber <= 3; measure = measure->nextMeasure(), ++measureNumber) {
+        ASSERT_TRUE(measure);
+        const std::vector<std::vector<double> > beams = stemDistances(measure, LEFT_HAND);
+        ASSERT_EQ(beams.size(), 2u);
+        for (const std::vector<double>& distances : beams) {
+            ASSERT_EQ(distances.size(), 3u);
+            EXPECT_GT(distances.front(), sp) << "measure " << measureNumber;
+            for (double distance : distances) {
+                EXPECT_NEAR(distance, distances.front(), 0.001 * sp) << "measure " << measureNumber;
+            }
+        }
+    }
+    delete score;
+
+    // It is a choice: without it, the short note keeps the first distance from being corrected
+    score = readCrossStaffBeams(false);
+    ASSERT_TRUE(score);
+    const std::vector<double> distances = stemDistances(score->firstMeasure(), LEFT_HAND).front();
+    EXPECT_GT(std::abs(distances[0] - distances[1]), 0.5 * sp);
+    delete score;
+}
+
+// An accidental which needs more room widens the distance it is in. The others stay as they are
+TEST_F(Engraving_SpacingTests, onlyTheStepWithTheAccidentalGetsWider)
+{
+    MasterScore* score = readCrossStaffBeams(true);
+    ASSERT_TRUE(score);
+    const double sp = score->style().spatium();
+
+    // Close together, and not stretched to the width of the page
+    score->style().set(Sid::spacingDensity, 2.5);
+    score->style().set(Sid::lastSystemFillLimit, 1.0);
+    score->style().set(Sid::minMeasureWidth, Spatium(4.0));
+    score->setLayoutAll();
+    score->doLayout();
+
+    const std::vector<std::vector<double> > beams = stemDistances(score->lastMeasure(), LEFT_HAND);
+    ASSERT_EQ(beams.size(), 2u);
+    const double plain = beams.back().front();
+    EXPECT_NEAR(beams.back()[1], plain, 0.001 * sp);
+    EXPECT_NEAR(beams.back()[2], plain, 0.001 * sp);
+
+    EXPECT_GT(beams.front()[0], plain + 0.2 * sp);
+    EXPECT_NEAR(beams.front()[1], plain, 0.001 * sp);
+    EXPECT_NEAR(beams.front()[2], plain, 0.001 * sp);
 
     delete score;
 }

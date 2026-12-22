@@ -329,6 +329,7 @@ EditStyle::EditStyle(QWidget* parent)
         { StyleId::spacingRatioSparse,      false, spacingRatioSparse,      0 },
         { StyleId::keepEqualDurationSpacing, false, keepEqualDurationSpacing, 0 },
         { StyleId::crossStaffBeamSpacingOffset, false, crossStaffBeamSpacingOffset, 0 },
+        { StyleId::crossStaffBeamEvenStems, false, crossStaffBeamEvenStems, 0 },
 
         { StyleId::barWidth,                false, barWidth,                resetBarWidth },
         { StyleId::endBarWidth,             false, endBarWidth,             resetEndBarWidth },

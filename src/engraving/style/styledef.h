@@ -265,6 +265,7 @@ enum class Sid {
     spacingRatioSparse,      // R used for sparse (note-sparse) systems
     keepEqualDurationSpacing, // Japanese engraving spacing: equal note values get equal spacing within a system (width follows density)
     crossStaffBeamSpacingOffset, // when false, drop the ±notehead spacing offset for cross-staff beamed notes
+    crossStaffBeamEvenStems, // the stems of a cross-staff beam are spaced evenly, whatever the other voices do
     // Horizontal spacing: space of a quarter note, density thresholds of the adaptive spacing ratio
     spacingQuarterNoteSpace,
     spacingRatioSparseThreshold,

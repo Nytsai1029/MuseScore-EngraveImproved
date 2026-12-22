@@ -23,6 +23,7 @@
 
 #include "horizontalspacing.h"
 #include "parenthesislayout.h"
+#include "stemlayout.h"
 
 #include "dom/barline.h"
 #include "dom/beam.h"
@@ -700,8 +701,16 @@ std::vector<HorizontalSpacing::SegmentPosition> HorizontalSpacing::spaceSegments
                     record.leadPart = leadingSpacePart(nextSeg, nextSeg->extraLeadingSpace().toMM(ctx.spatium), chordRestSegWidth);
                     pinState.records[i + 1].leadOwner = int(i);
                 }
-                if (nextSeg->isChordRestType() && !shouldIgnoreCollisionBoxes(curSeg, nextSeg)) {
-                    applyCrossBeamSpacingCorrection(curSeg, nextSeg, chordRestSegWidth);
+                // A clef in between stands in the space before the note, and leaves the beam as it is
+                Segment* nextNoteSeg = nextSeg;
+                if (!upstreamRules && nextSeg->isClefType()) {
+                    nextNoteSeg = nextSeg->nextActive();
+                    while (nextNoteSeg && (nextNoteSeg->isClefType() || ignoreSegmentForSpacing(nextNoteSeg))) {
+                        nextNoteSeg = nextNoteSeg->nextActive();
+                    }
+                }
+                if (nextNoteSeg && nextNoteSeg->isChordRestType() && !shouldIgnoreCollisionBoxes(curSeg, nextNoteSeg)) {
+                    applyCrossBeamSpacingCorrection(curSeg, nextNoteSeg, ctx, chordRestSegWidth);
                 }
             }
 
@@ -1129,16 +1138,15 @@ void HorizontalSpacing::checkCollisionsWithCrossStaffStems(const Segment* thisSe
 
 double HorizontalSpacing::chordRestSegmentNaturalWidth(Segment* segment, HorizontalSpacingContext& ctx)
 {
-    double durationStretch = 0.0;
-    if (!crossRhythmDurationStretch(segment, ctx, durationStretch)) {
-        durationStretch = computeSegmentDurationStretch(segment, segment->prev(SegmentType::ChordRest),
-                                                        ctx.spacingRatio);
+    double segTotalStretch = durationStretch(segment, ctx);
+    if (const EvenStemCorrection* correction = evenStemCorrection(segment, ctx)) {
+        segTotalStretch *= correction->stretchFactor;
     }
 
     Measure* measure = segment->measure();
     double userStretch = std::clamp(measure->userStretch(), 0.1, 10.0); // TODO: enforce via UI, not here
 
-    double segTotalStretch = durationStretch * userStretch;
+    segTotalStretch *= userStretch;
     segment->setStretch(segTotalStretch);
 
     const double quarterNoteSpace = measure->style().styleS(Sid::spacingQuarterNoteSpace).val();
@@ -1147,6 +1155,16 @@ double HorizontalSpacing::chordRestSegmentNaturalWidth(Segment* segment, Horizon
     double naturalWidth = defaultQuarterNoteSpace * segTotalStretch * ctx.stretchReduction / ctx.spacingDensity;
 
     return naturalWidth;
+}
+
+double HorizontalSpacing::durationStretch(const Segment* segment, HorizontalSpacingContext& ctx)
+{
+    double stretch = 0.0;
+    if (!crossRhythmDurationStretch(segment, ctx, stretch)) {
+        stretch = computeSegmentDurationStretch(segment, segment->prev(SegmentType::ChordRest), ctx.spacingRatio);
+    }
+
+    return stretch;
 }
 
 bool HorizontalSpacing::crossRhythmDurationStretch(const Segment* segment, HorizontalSpacingContext& ctx,
@@ -1429,7 +1447,127 @@ bool HorizontalSpacing::needsCueSizeSpacing(const Segment* segment)
     return hasCueSizedCR;
 }
 
-void HorizontalSpacing::applyCrossBeamSpacingCorrection(Segment* thisSeg, Segment* nextSeg, double& width)
+double HorizontalSpacing::stemCenterX(const Chord* chord)
+{
+    const double x = chord->ldata()->pos().x() + StemLayout::stemPosX(chord);
+    const Stem* stem = chord->stem();
+    const double stemWidth = stem ? stem->lineWidthMag() : chord->style().styleMM(Sid::stemWidth) * chord->mag();
+    return chord->up() ? x - 0.5 * stemWidth : x + 0.5 * stemWidth;
+}
+
+const HorizontalSpacing::EvenStemCorrection* HorizontalSpacing::evenStemCorrection(const Segment* segment,
+                                                                                   HorizontalSpacingContext& ctx)
+{
+    const Measure* measure = segment->measure();
+    if (!segment->style().styleB(Sid::crossStaffBeamEvenStems) || segment->score()->officialCompat()
+        || measure->isMMRest()) {
+        return nullptr;
+    }
+
+    auto corrections = ctx.evenStemCorrections.find(measure);
+    if (corrections == ctx.evenStemCorrections.end()) {
+        corrections = ctx.evenStemCorrections.emplace(measure, computeEvenStemCorrections(measure, ctx)).first;
+    }
+
+    auto correction = corrections->second.find(segment);
+    return correction != corrections->second.end() ? &correction->second : nullptr;
+}
+
+// Spacing sets the noteheads evenly. Under a beam with stems both ways, the stems then come in pairs: a stem up is on
+// the right of its head, a stem down on the left. What the eye follows there are the stems, so each segment gets the
+// difference between the two as a width offset. Justification leaves the width offsets alone, so the stems stay
+// even in a stretched system. Where something else needs more room (an accidental, a clef), only that step gets wider:
+// the others are not stretched to match it.
+HorizontalSpacing::EvenStemCorrections HorizontalSpacing::computeEvenStemCorrections(const Measure* measure,
+                                                                                     HorizontalSpacingContext& ctx)
+{
+    struct Step {
+        std::vector<const Segment*> segments;
+        Fraction ticks;
+        double stretch = 0.0;
+        double widthOffset = 0.0;
+    };
+
+    std::unordered_map<const Segment*, std::vector<EvenStemCorrection> > found;
+    std::unordered_set<const Beam*> seenBeams;
+
+    for (const Segment* segment = measure->first(SegmentType::ChordRest); segment;
+         segment = segment->next(SegmentType::ChordRest)) {
+        for (const EngravingItem* item : segment->elist()) {
+            const Beam* beam = item && item->isChordRest() ? toChordRest(item)->beam() : nullptr;
+            if (!beam || !item->staff()->show() || !seenBeams.insert(beam).second || !beam->cross()) {
+                continue;
+            }
+
+            std::vector<const Chord*> chords; // a rest under the beam has no stem
+            bool hasStemsBothWays = false;
+            for (const ChordRest* chordRest : beam->elements()) {
+                if (chordRest->isChord() && !chordRest->isGrace() && chordRest->measure() == measure) {
+                    chords.push_back(toChord(chordRest));
+                    hasStemsBothWays = hasStemsBothWays || chords.back()->up() != chords.front()->up();
+                }
+            }
+            if (!hasStemsBothWays) {
+                continue;
+            }
+
+            std::vector<Step> steps;
+            for (size_t i = 1; i < chords.size(); ++i) {
+                const Chord* from = chords[i - 1];
+                const Chord* to = chords[i];
+
+                Step step;
+                for (const Segment* s = from->segment(); s && s != to->segment(); s = s->next(SegmentType::ChordRest)) {
+                    if (!ignoreSegmentForSpacing(s)) {
+                        step.segments.push_back(s);
+                        step.stretch += durationStretch(s, ctx);
+                    }
+                }
+                if (step.segments.empty() || step.stretch <= 0.0) {
+                    continue;
+                }
+                step.ticks = to->tick() - from->tick();
+                step.widthOffset = stemCenterX(from) - stemCenterX(to);
+                steps.push_back(std::move(step));
+            }
+
+            for (const Step& step : steps) {
+                double widest = step.stretch;
+                for (const Step& other : steps) {
+                    if (other.ticks == step.ticks) {
+                        widest = std::max(widest, other.stretch);
+                    }
+                }
+                for (const Segment* s : step.segments) {
+                    EvenStemCorrection correction;
+                    correction.stretchFactor = widest / step.stretch;
+                    correction.widthOffset = step.widthOffset * durationStretch(s, ctx) / step.stretch;
+                    correction.isWholeStep = step.segments.size() == 1;
+                    found[s].push_back(correction);
+                }
+            }
+        }
+    }
+
+    EvenStemCorrections corrections;
+    for (const auto& [segment, ofBeams] : found) {
+        // Two beams at once: what suits both, or nothing if they pull in opposite directions
+        EvenStemCorrection result = ofBeams.front();
+        for (size_t i = 1; i < ofBeams.size(); ++i) {
+            const EvenStemCorrection& other = ofBeams[i];
+            const bool isOpposite = result.widthOffset * other.widthOffset < 0.0;
+            result.widthOffset = isOpposite ? 0.0 : (result.widthOffset * i + other.widthOffset) / (i + 1);
+            result.stretchFactor = std::max(result.stretchFactor, other.stretchFactor);
+            result.isWholeStep = result.isWholeStep && other.isWholeStep;
+        }
+        corrections.emplace(segment, result);
+    }
+
+    return corrections;
+}
+
+void HorizontalSpacing::applyCrossBeamSpacingCorrection(Segment* thisSeg, Segment* nextSeg, HorizontalSpacingContext& ctx,
+                                                        double& width)
 {
     CrossBeamSpacing crossBeamSpacing = computeCrossBeamSpacing(thisSeg, nextSeg);
 
@@ -1441,7 +1579,17 @@ void HorizontalSpacing::applyCrossBeamSpacingCorrection(Segment* thisSeg, Segmen
 
     // The ±notehead offset (push apart for up→down, tuck together for down→up) is optional. The
     // anti-overlap safety below (preventCrossStaffKerning / ensureMinStemDistance) always applies.
-    if (style.styleB(Sid::crossStaffBeamSpacingOffset)) {
+    if (const EvenStemCorrection* correction = evenStemCorrection(thisSeg, ctx)) {
+        thisSeg->addWidthOffset(correction->widthOffset);
+        width += correction->widthOffset;
+        if (correction->isWholeStep && correction->widthOffset > 0.0) {
+            double minStemDistance = displacement;
+            if (crossBeamSpacing.hasOpposingBeamlets) {
+                minStemDistance = style.styleMM(Sid::beamMinLen) * 2.0 + paddingTable.at(ElementType::BEAM).at(ElementType::BEAM);
+            }
+            width = std::max(width, correction->widthOffset + minStemDistance);
+        }
+    } else if (style.styleB(Sid::crossStaffBeamSpacingOffset)) {
         if (crossBeamSpacing.upDown && crossBeamSpacing.canBeAdjusted) {
             thisSeg->addWidthOffset(displacement);
             width += displacement;

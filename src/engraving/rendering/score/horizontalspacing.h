@@ -57,6 +57,9 @@ public:
     static void justifySystem(System* system, double curSysWidth, double targetSystemWidth);
     static double computeAdaptiveSpacingRatio(System* system, double targetSystemWidth);
 
+    //! Where the middle of the stem stands in its segment. An offset the user gave to the chord does not count
+    static double stemCenterX(const Chord* chord);
+
     static double minHorizontalDistance(const Shape& f, const Shape& s, double spatium, double squeezeFactor = 1.0);
     //! NOTE Temporary solution
     static double shapeSpatium(const Shape& s);
@@ -70,6 +73,14 @@ public:
                                            const KerningClearance& clearance);
 
 private:
+    //! What makes the stems of a cross-staff beam stand evenly
+    struct EvenStemCorrection {
+        double widthOffset = 0.0;   // from the noteheads being evenly spaced to the stems being so
+        double stretchFactor = 1.0; // brings a step of the beam which another voice splits up to the width of the others
+        bool isWholeStep = false;   // from one stem right to the next
+    };
+    using EvenStemCorrections = std::unordered_map<const Segment*, EvenStemCorrection>;
+
     struct HorizontalSpacingContext {
         System* system = nullptr;
         double spatium = 0.0;
@@ -84,6 +95,8 @@ private:
         bool overrideMinMeasureWidth = false;
         // Japanese engraving spacing: duration stretches of the segments that lie in a cross-rhythm, worked out once per measure
         std::unordered_map<const Measure*, std::unordered_map<const Segment*, double> > crossRhythmStretches;
+        // Sid::crossStaffBeamEvenStems: what the segments under a cross-staff beam need, worked out once per measure
+        std::unordered_map<const Measure*, EvenStemCorrections> evenStemCorrections;
 
         // Official export: see pinSegment()
         const SegmentPins* pins = nullptr;
@@ -159,13 +172,16 @@ private:
     static bool crossRhythmDurationStretch(const Segment* segment, HorizontalSpacingContext& ctx,
                                            double& durationStretch);
     static std::unordered_map<const Segment*, double> computeCrossRhythmStretches(const Measure* measure, double slope);
+    static double durationStretch(const Segment* segment, HorizontalSpacingContext& ctx);
     static double computeSegmentDurationStretch(const Segment* curSeg, const Segment* prevSeg, double spacingRatio = 0.0);
     static double durationStretchForMMRests(const Segment* segment);
     static double durationStretchForTicks(double slope, const Fraction& ticks);
     static bool needsCueSizeSpacing(const Segment* segment);
     static bool needsHeaderSpacingExceptions(const Segment* seg, const Segment* nextSeg);
 
-    static void applyCrossBeamSpacingCorrection(Segment* thisSeg, Segment* nextSeg, double& width);
+    static void applyCrossBeamSpacingCorrection(Segment* thisSeg, Segment* nextSeg, HorizontalSpacingContext& ctx, double& width);
+    static const EvenStemCorrection* evenStemCorrection(const Segment* segment, HorizontalSpacingContext& ctx);
+    static EvenStemCorrections computeEvenStemCorrections(const Measure* measure, HorizontalSpacingContext& ctx);
     static CrossBeamSpacing computeCrossBeamSpacing(Segment* thisSeg, Segment* nextSeg);
     static double minStemDistOnNonAdjacentCross(const Segment* thisSeg, const Segment* nextSeg);
 

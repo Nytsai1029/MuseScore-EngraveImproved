@@ -246,6 +246,7 @@ const std::array<StyleDef::StyleValue, size_t(Sid::STYLES)> StyleDef::styleValue
     styleDef(spacingRatioSparse,                         2.0),
     styleDef(keepEqualDurationSpacing,                   false),
     styleDef(crossStaffBeamSpacingOffset,                true),
+    styleDef(crossStaffBeamEvenStems,                    false),
     styleDef(spacingQuarterNoteSpace,                    Spatium(3.5)),
     styleDef(spacingRatioSparseThreshold,                0.1),
     styleDef(spacingRatioDenseThreshold,                 0.4),
