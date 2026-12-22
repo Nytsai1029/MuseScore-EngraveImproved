@@ -18,7 +18,7 @@ layout(std140, binding = 0) uniform buf {
     vec4 contactColor;
     vec4 lensParams;      // x: bevelHeightRatio, y: baseThicknessPx, z: ior, w: dispersion
     vec4 clarityParams;   // x: interiorBlurMix, y: edgeClarity, z: vibrancySat, w: darkFloorLift
-    vec4 toneRange;       // x: darkest, y: brightest backdrop of the bold glass; z, w: reserved
+    vec4 toneRange;       // x: darkest, y: brightest backdrop of the bold glass; z: how clear its rim is; w: reserved
     vec4 adaptParams;     // x: adaptiveAlphaMax, y: paperTintStrength, z: boldness, w: darkMode
     vec2 itemSize;
     vec2 hoverPos;
@@ -337,18 +337,19 @@ void main() {
     vec3 bevelBg = mix(interiorBg, refractedEdge, clarityParams.y);
     vec3 bg = mix(bevelBg, interiorBg, smoothstep(0.18, 0.94, u));
     if (bold > 0.001) {
-        // The rim is clear glass: the picture in it is sharp, and split a little into its colors
+        // The rim is clear glass: the picture in it is sharp, and split a little into its colors.
+        // The rim of a large pane is frosted (toneRange.z), or the notes would seem to run on into the pane
         vec3 clear;
         clear.r = textureLod(rawSource, clamp(baseUv + dispUv * (1.0 - dispScale), vec2(0.002), vec2(0.998)), 0.0).r;
         clear.g = textureLod(rawSource, uvG, 0.0).g;
         clear.b = textureLod(rawSource, clamp(baseUv + dispUv * (1.0 + dispScale), vec2(0.002), vec2(0.998)), 0.0).b;
-        vec3 boldBg = mix(mix(refractedBlur, clear, 0.86), interiorBg, smoothstep(0.30, 1.0, u));
+        vec3 boldBg = mix(mix(refractedBlur, clear, 0.86 * toneRange.z), interiorBg, smoothstep(0.30, 1.0, u));
         bg = mix(bg, boldBg, bold * mLens);
     }
 
     // The clear rim ends well before the end of the bevel, so that it is a line of light and not a frame
     float rimClearness = 1.0 - smoothstep(0.0, 0.62, u);
-    rimClearness *= rimClearness;
+    rimClearness *= rimClearness * toneRange.z;
     vec3 color = applyAdaptiveGlassBody(bg, glassUv, localLuma, mFrost, rimClearness);
 
     float pureWhiteFactor = (darkMode > 0.5) ? 0.0 : smoothstep(0.92, 0.99, localLuma);

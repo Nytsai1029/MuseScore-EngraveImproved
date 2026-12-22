@@ -51,7 +51,7 @@ ShaderEffect {
     // Packed optical parameter vectors (std140 aligned)
     property vector4d lensParams: Qt.vector4d(0.58, 5.2, 1.46, 0.0)
     property vector4d clarityParams: Qt.vector4d(0.38, 1.0, 1.48, 0.032)
-    property vector4d toneRange: Qt.vector4d(0.05, 0.35, 0.0, 0.0)
+    property vector4d toneRange: Qt.vector4d(0.05, 0.35, 1.0, 0.0)
     property vector4d adaptParams: Qt.vector4d(0.66, 0.035, 0.0, 1.0)
 
     property vector2d itemSize: Qt.vector2d(Math.max(1, root.width - root.shadowPad.z),
