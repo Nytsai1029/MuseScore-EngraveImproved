@@ -110,6 +110,10 @@ set(MODULE_SRC
     ${CMAKE_CURRENT_LIST_DIR}/view/internal/splashscreen/loadingscreenview.h
     ${CMAKE_CURRENT_LIST_DIR}/view/internal/splashscreen/newinstanceloadingscreenview.cpp
     ${CMAKE_CURRENT_LIST_DIR}/view/internal/splashscreen/newinstanceloadingscreenview.h
+    ${CMAKE_CURRENT_LIST_DIR}/view/internal/splashscreen/rastrumclef.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/view/internal/splashscreen/rastrumclef.h
+    ${CMAKE_CURRENT_LIST_DIR}/view/internal/splashscreen/rastrumclefdata.h
+    ${CMAKE_CURRENT_LIST_DIR}/view/internal/splashscreen/splashmotion.h
     )
 
 set(MODULE_LINK
@@ -122,6 +126,7 @@ if (OS_IS_MAC)
     set(MODULE_SRC ${MODULE_SRC}
         ${CMAKE_CURRENT_LIST_DIR}/view/internal/platform/macos/macosappmenumodelhook.mm
         ${CMAKE_CURRENT_LIST_DIR}/view/internal/platform/macos/macosappmenumodelhook.h
+        ${CMAKE_CURRENT_LIST_DIR}/view/internal/splashscreen/splashmotion.mm
     )
 
     if (${Qt6_VERSION} VERSION_LESS "6.9.0")
@@ -133,6 +138,7 @@ if (OS_IS_MAC)
 
     set_source_files_properties(
         ${CMAKE_CURRENT_LIST_DIR}/view/internal/platform/macos/macosappmenumodelhook.mm
+        ${CMAKE_CURRENT_LIST_DIR}/view/internal/splashscreen/splashmotion.mm
         PROPERTIES
         SKIP_UNITY_BUILD_INCLUSION ON
         SKIP_PRECOMPILE_HEADERS ON
@@ -141,6 +147,7 @@ endif(OS_IS_MAC)
 
 if (NOT OS_IS_MAC)
     set(MODULE_SRC ${MODULE_SRC}
+        ${CMAKE_CURRENT_LIST_DIR}/view/internal/splashscreen/splashmotion_stub.cpp
         ${CMAKE_CURRENT_LIST_DIR}/view/navigableappmenumodel.cpp
         ${CMAKE_CURRENT_LIST_DIR}/view/navigableappmenumodel.h
     )

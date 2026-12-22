@@ -32,19 +32,18 @@
 #include <QPainter>
 #include <QPainterPath>
 #include <QScreen>
-#include <QSvgRenderer>
 
 #include "translation.h"
 
 using namespace mu::appshell;
-
-static const QString newInstanceLogoPath(":/qml/resources/mu_logo.svg");
 
 static constexpr int atelierCapsuleHeight = 68;
 static constexpr int atelierCapsuleMinWidth = 340;
 static constexpr int atelierCapsuleMaxWidth = 400;
 static constexpr qreal atelierCapsuleRadius = 20.0;
 static constexpr int newInstanceShadowMargin = 16;
+static constexpr qreal atelierCapsulePadding = 20.0;
+static constexpr qreal atelierCapsuleClefWidth = 78.0; // with its staff and the space to the text
 
 namespace new_instance_loading_detail {
 bool usesNativeWindowShadow()
@@ -105,18 +104,19 @@ NewInstanceLoadingScreenView::NewInstanceLoadingScreenView(bool forNewScore, con
     }
 
     if (m_isAtelier) {
-        m_logoRenderer = new QSvgRenderer(newInstanceLogoPath, this);
         m_shadowMargin = new_instance_loading_detail::usesNativeWindowShadow() ? 0 : newInstanceShadowMargin;
 
         QFont font(QString::fromStdString(uiConfiguration()->fontFamily()));
         font.setPixelSize(14);
         font.setWeight(QFont::DemiBold);
         const qreal textW = std::ceil(QFontMetricsF(font).horizontalAdvance(m_message));
-        const int targetWidth = std::clamp(static_cast<int>(20 + 28 + 12 + textW + 24),
+        const int targetWidth = std::clamp(static_cast<int>(atelierCapsuleClefWidth + textW + 24),
                                            atelierCapsuleMinWidth,
                                            atelierCapsuleMaxWidth);
         m_dialogSize = QSize(targetWidth, atelierCapsuleHeight);
         resize(m_dialogSize.width() + 2 * m_shadowMargin, m_dialogSize.height() + 2 * m_shadowMargin);
+
+        m_hasMotion = !uiConfiguration()->isReduceMotion() && SplashMotion::isAvailable();
     } else {
         resize(m_dialogSize);
     }
@@ -144,6 +144,39 @@ QRectF NewInstanceLoadingScreenView::cardRect() const
 qreal NewInstanceLoadingScreenView::cornerRadius() const
 {
     return m_isAtelier ? atelierCapsuleRadius : 0.0;
+}
+
+void NewInstanceLoadingScreenView::startMotion()
+{
+    if (m_hasMotion && !m_motion) {
+        m_motion = std::make_unique<SplashMotion>(window()->windowHandle(), clef(), SplashMotion::Bar());
+    }
+}
+
+bool NewInstanceLoadingScreenView::isRightToLeft() const
+{
+    return languagesService()->currentLanguage().direction == Qt::RightToLeft;
+}
+
+RastrumClef NewInstanceLoadingScreenView::clef() const
+{
+    const bool isDark = uiConfiguration()->isDarkMode();
+    const bool isHighContrast = uiConfiguration()->isHighContrast() || uiConfiguration()->isIncreaseContrast();
+    const QRectF card = cardRect();
+
+    // The staff always comes from the left, also in a right-to-left interface.
+    RastrumClef::Look look = RastrumClef::lookFor(isDark, isHighContrast ? QColor(isDark ? Qt::white : Qt::black) : QColor());
+    look.height = 50.0;
+    look.fiveStrands = false;
+    if (isRightToLeft()) {
+        look.position = QPointF(card.right() - 28.0, card.center().y() - 2.5);
+        look.staffLeft = card.right() - atelierCapsuleClefWidth + 8.0;
+        look.staffFade = 24.0;
+    } else {
+        look.position = QPointF(card.left() + 48.0, card.center().y() - 2.5);
+        look.staffLeft = card.left() + 2.0; // inside of the rim
+    }
+    return RastrumClef(look);
 }
 
 bool NewInstanceLoadingScreenView::event(QEvent* event)
@@ -199,7 +232,7 @@ void NewInstanceLoadingScreenView::drawAtelier(QPainter* painter)
     const bool highContrastEffective = uiConfiguration()->isHighContrast() || uiConfiguration()->isIncreaseContrast();
     const bool reduceTransparency = uiConfiguration()->isReduceTransparency();
     const bool isTinted = (uiConfiguration()->glassAppearance().val == "tinted");
-    const bool isRtl = (languagesService()->currentLanguage().direction == Qt::RightToLeft);
+    const bool isRtl = isRightToLeft();
 
     const QRectF card = cardRect();
     QPainterPath cardPath;
@@ -244,17 +277,6 @@ void NewInstanceLoadingScreenView::drawAtelier(QPainter* painter)
         painter->fillRect(card, sheen);
     }
 
-    // 2. 28x28 G-clef medallion + elided loading title
-    constexpr qreal padX = 20.0;
-    constexpr qreal logoSize = 28.0;
-    const QRectF logoRect(isRtl ? (card.right() - padX - logoSize) : (card.left() + padX),
-                          card.center().y() - logoSize * 0.5,
-                          logoSize,
-                          logoSize);
-    if (m_logoRenderer && m_logoRenderer->isValid()) {
-        m_logoRenderer->render(painter, logoRect);
-    }
-
     QFont font(QString::fromStdString(uiConfiguration()->fontFamily()));
     font.setPixelSize(14);
     font.setWeight(QFont::DemiBold);
@@ -264,15 +286,23 @@ void NewInstanceLoadingScreenView::drawAtelier(QPainter* painter)
                                ? (isDark ? QColor("#FFFFFF") : QColor("#000000"))
                                : (isDark ? QColor::fromRgbF(248.0 / 255.0, 249.0 / 255.0, 252.0 / 255.0, 0.94)
                                          : QColor::fromRgbF(18.0 / 255.0, 20.0 / 255.0, 26.0 / 255.0, 0.90));
+
+    // 2. The clef with its staff + elided loading title
+    if (m_hasMotion) {
+        clef().paintBegin(painter);
+    } else {
+        clef().paint(painter);
+    }
+
     painter->setPen(textPrimary);
 
-    const qreal textLeft = isRtl ? (card.left() + padX) : (logoRect.right() + 12.0);
-    const qreal textRight = isRtl ? (logoRect.left() - 12.0) : (card.right() - padX);
+    const qreal textLeft = card.left() + (isRtl ? atelierCapsulePadding : atelierCapsuleClefWidth);
+    const qreal textRight = card.right() - (isRtl ? atelierCapsuleClefWidth : atelierCapsulePadding);
     const QRectF textRect(textLeft, card.top() + 8.0, std::max<qreal>(40.0, textRight - textLeft), card.height() - 16.0);
 
     const QFontMetricsF fm(font);
     const QString elided = fm.elidedText(m_message, Qt::ElideMiddle, textRect.width());
-    painter->drawText(textRect, (isRtl ? Qt::AlignRight : Qt::AlignLeft) | Qt::AlignVCenter, elided);
+    painter->drawText(textRect, (isRtl ? Qt::AlignRight : Qt::AlignLeft) | Qt::AlignAbsolute | Qt::AlignVCenter, elided);
 
     painter->restore(); // end clip
 

@@ -11404,27 +11404,27 @@ This action will not delete any of your scores.</translation>
         <translation type="unfinished">DevTools</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/view/internal/splashscreen/loadingscreenview.cpp" line="112"/>
+        <location filename="../../src/appshell/view/internal/splashscreen/loadingscreenview.cpp" line="116"/>
         <source>Loading…‎</source>
         <translation type="unfinished">Loading…‎</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/view/internal/splashscreen/loadingscreenview.cpp" line="211"/>
+        <location filename="../../src/appshell/view/internal/splashscreen/loadingscreenview.cpp" line="268"/>
         <source>Version %1</source>
         <translation type="unfinished">Version %1</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/view/internal/splashscreen/newinstanceloadingscreenview.cpp" line="93"/>
+        <location filename="../../src/appshell/view/internal/splashscreen/newinstanceloadingscreenview.cpp" line="92"/>
         <source>Loading new score…‎</source>
         <translation type="unfinished">Loading new score…‎</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/view/internal/splashscreen/newinstanceloadingscreenview.cpp" line="97"/>
+        <location filename="../../src/appshell/view/internal/splashscreen/newinstanceloadingscreenview.cpp" line="96"/>
         <source>Loading “%1”…‎</source>
         <translation type="unfinished">Loading “%1”…‎</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/view/internal/splashscreen/newinstanceloadingscreenview.cpp" line="103"/>
+        <location filename="../../src/appshell/view/internal/splashscreen/newinstanceloadingscreenview.cpp" line="102"/>
         <source>Loading score…‎</source>
         <translation type="unfinished">Loading score…‎</translation>
     </message>

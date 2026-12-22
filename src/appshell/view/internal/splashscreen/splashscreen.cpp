@@ -31,6 +31,7 @@
 
 #include "loadingscreenview.h"
 #include "newinstanceloadingscreenview.h"
+#include "splashmotion.h"
 
 using namespace mu::appshell;
 
@@ -68,6 +69,30 @@ SplashScreen::SplashScreen(SplashScreen::SplashScreenType type, bool forNewScore
 SplashScreen::~SplashScreen()
 {
     clearAtelierChrome();
+}
+
+void SplashScreen::setVisible(bool visible)
+{
+    QWidget::setVisible(visible);
+
+    if (!visible) {
+        return;
+    }
+
+    // From here on the main thread is busy until the main window is there.
+    // The window has to come on the screen now, not when the event loop gets its first turn.
+    QCoreApplication::processEvents(QEventLoop::ExcludeUserInputEvents);
+
+    qreal radius = 0.0;
+    if (m_loadingView) {
+        m_loadingView->startMotion();
+        radius = m_loadingView->cornerRadius();
+    } else if (m_newInstanceView) {
+        m_newInstanceView->startMotion();
+        radius = m_newInstanceView->cornerRadius();
+    }
+
+    SplashMotion::present(windowHandle(), radius);
 }
 
 void SplashScreen::repaint()

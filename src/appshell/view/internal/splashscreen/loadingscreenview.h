@@ -23,6 +23,8 @@
 #ifndef MU_APPSHELL_LOADINGSCREENVIEW_H
 #define MU_APPSHELL_LOADINGSCREENVIEW_H
 
+#include <memory>
+
 #include <QRectF>
 #include <QWidget>
 
@@ -30,6 +32,9 @@
 #include "ui/iuiconfiguration.h"
 #include "languages/ilanguagesservice.h"
 #include "global/iapplication.h"
+
+#include "rastrumclef.h"
+#include "splashmotion.h"
 
 class QSvgRenderer;
 class QTimer;
@@ -50,11 +55,19 @@ public:
     QRectF cardRect() const;
     qreal cornerRadius() const;
 
+    //! To be called when the view is on the screen
+    void startMotion();
+
 private:
     bool event(QEvent* event) override;
     void draw(QPainter* painter);
     void drawLegacy(QPainter* painter);
     void drawAtelier(QPainter* painter);
+
+    bool isRightToLeft() const;
+    RastrumClef clef() const;
+    QRectF progressTrackRect() const;
+    QColor progressColor() const;
 
     bool m_isAtelier = false;
     bool m_nativeGlassActive = false;
@@ -63,7 +76,8 @@ private:
 
     QString m_message;
     QSvgRenderer* m_backgroundRenderer = nullptr;
-    QSvgRenderer* m_logoRenderer = nullptr;
+    std::unique_ptr<SplashMotion> m_motion;
+    bool m_hasMotion = false;
     QTimer* m_pulseTimer = nullptr;
 };
 }
