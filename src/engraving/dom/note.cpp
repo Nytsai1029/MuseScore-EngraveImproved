@@ -2753,7 +2753,9 @@ void Note::editDrag(EditData& editData)
     if (editData.modifiers & ShiftModifier) {
         const Spatium deltaSp = Spatium(editData.delta.x() / spatium());
         EngravingItem* leadingItem = prevNoteDistanceLeadingItem();
-        if (leadingItem) {
+        if (leadingItem && leadingItem->isSegment()) {
+            toSegment(leadingItem)->nudge(deltaSp, ColumnMove::ThisAndFollowing);
+        } else if (leadingItem) {
             leadingItem->undoChangeProperty(Pid::LEADING_SPACE, extraLeadingOf(leadingItem) + deltaSp);
         }
     } else if (ch->notes().size() == 1) {
@@ -3042,7 +3044,7 @@ bool Note::nudgeLeadingSpace(Spatium delta)
     }
 
     if (leadingItem->isSegment()) {
-        return toSegment(leadingItem)->nudge(delta, autoplace() ? ColumnMove::ThisAndFollowing : ColumnMove::ThisColumn);
+        return toSegment(leadingItem)->nudge(delta, ColumnMove::ThisAndFollowing, autoplace());
     }
 
     const Spatium currentExtra = extraLeadingOf(leadingItem);
@@ -3075,9 +3077,8 @@ void Note::horizontalDrag(EditData& ed)
         if (!ned->columnDrag) {
             ned->columnDrag = ColumnDrag(toSegment(leadingItem));
         }
-        // With auto-place off, the note moves freely between its neighbours, and nothing moves with it
-        ned->columnDrag->moveTo(ed.moveDelta.x(), autoplace() ? ColumnMove::ThisAndFollowing : ColumnMove::ThisColumn,
-                                Spatium(0.0));
+        // With auto-place off, the note can be moved as far as to the notes before it
+        ned->columnDrag->moveTo(ed.moveDelta.x(), ColumnMove::ThisAndFollowing, autoplace());
         triggerLayout();
         return;
     }

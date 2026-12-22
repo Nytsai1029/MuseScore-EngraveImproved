@@ -22,46 +22,46 @@
 #include "columndrag.h"
 
 #include <algorithm>
-#include <cmath>
+#include <cfloat>
 
 using namespace mu::engraving;
 
 ColumnDrag::ColumnDrag(Segment* segment)
-    : m_segment(segment), m_startX(segment->pageX()), m_previousX(m_startX), m_previousLeadingSpace(segment->extraLeadingSpace())
+    : m_segment(segment), m_startDistance(distanceToPrevious())
 {
 }
 
-void ColumnDrag::moveTo(double distance, ColumnMove move, Spatium leastLeadingSpace)
+double ColumnDrag::distanceToPrevious() const
+{
+    const Segment* previous = m_segment->neighbourColumn(false);
+    return m_segment->x() - (previous ? previous->x() : 0.0);
+}
+
+double ColumnDrag::distanceTo(double pageX) const
+{
+    return pageX - m_segment->pageX() + distanceToPrevious() - m_startDistance;
+}
+
+bool ColumnDrag::moveTo(double distance, ColumnMove move, bool keepAutomaticSpace)
 {
     if (!m_segment) {
-        return;
+        return false;
     }
 
-    const double spatium = m_segment->spatium();
-    const double x = m_segment->pageX();
-    const double missing = (m_startX + distance - x) / spatium;
-
-    if (move == ColumnMove::ThisColumn) {
-        const Spatium current = m_segment->columnOffset();
-        const Spatium wanted = m_segment->clampedColumnOffset(current + Spatium(missing));
-        if (!muse::RealIsEqual(wanted.val(), current.val())) {
-            m_segment->undoChangeProperty(Pid::COLUMN_OFFSET, wanted);
-        }
-        return;
+    const bool isColumnOnly = move == ColumnMove::ThisColumn;
+    const Spatium current = isColumnOnly ? m_segment->columnOffset() : m_segment->extraLeadingSpace();
+    Spatium wanted = current + Spatium((m_startDistance + distance - distanceToPrevious()) / m_segment->spatium());
+    if (isColumnOnly) {
+        wanted = m_segment->clampedColumnOffset(wanted);
+    } else {
+        const Spatium least = m_segment->clampedLeadingSpace(Spatium(-DBL_MAX), keepAutomaticSpace);
+        wanted = std::max(wanted, std::min(least, current));
     }
 
-    // In a justified system, the space given to a note is taken from all the others, those before it included, so the
-    // note moves less than its leading space grows. How much less shows after each move
-    const Spatium current = m_segment->extraLeadingSpace();
-    const double given = current.val() - m_previousLeadingSpace.val();
-    if (std::abs(given) > 0.02) {
-        m_gain = std::clamp((x - m_previousX) / (given * spatium), 0.1, 1.0);
+    if (muse::RealIsEqual(wanted.val(), current.val())) {
+        return false;
     }
-    m_previousX = x;
-    m_previousLeadingSpace = current;
 
-    const Spatium wanted = std::max(current + Spatium(missing / m_gain), std::min(leastLeadingSpace, current));
-    if (!muse::RealIsEqual(wanted.val(), current.val())) {
-        m_segment->undoChangeProperty(Pid::LEADING_SPACE, wanted);
-    }
+    m_segment->undoChangeProperty(isColumnOnly ? Pid::COLUMN_OFFSET : Pid::LEADING_SPACE, wanted);
+    return true;
 }

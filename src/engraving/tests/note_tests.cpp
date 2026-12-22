@@ -1124,8 +1124,8 @@ TEST_F(Engraving_NoteTests, dotAutoplaceRoundTrip)
 
 //---------------------------------------------------------
 ///   nudgeLeadingSpaceAutoplaceAndDragConsistency
-///   Nudging adds space with autoplace ON (floor 0), and with autoplace OFF moves the notes of the segment alone,
-///   as far as the notes next to them. Grace notes and rests too, and horizontalDrag does the same
+///   Nudging adds space with autoplace ON (floor 0), and with autoplace OFF moves the notes as far as to the ones
+///   before them. Grace notes and rests too, and horizontalDrag does the same
 //---------------------------------------------------------
 
 TEST_F(Engraving_NoteTests, nudgeLeadingSpaceAutoplaceAndDragConsistency)
@@ -1172,7 +1172,7 @@ TEST_F(Engraving_NoteTests, nudgeLeadingSpaceAutoplaceAndDragConsistency)
     score->doLayout();
     EXPECT_NEAR(seg->extraLeadingSpace().val(), 0.0, 1e-6);
 
-    // 4. Autoplace OFF moves the notes of this segment alone, to the notes next to it and not beyond
+    // 4. Autoplace OFF moves the notes of this segment, and those after them along, as far as to what is before them
     Segment* rs = firstRest->segment();
     ASSERT_TRUE(rs);
     const double xAuto = seg->x();
@@ -1186,16 +1186,10 @@ TEST_F(Engraving_NoteTests, nudgeLeadingSpaceAutoplaceAndDragConsistency)
 
     note->nudgeLeadingSpace(Spatium(0.5));
     score->doLayout();
-    EXPECT_NEAR(seg->columnOffset().val(), 0.5, 1e-6);
-    EXPECT_DOUBLE_EQ(seg->extraLeadingSpace().val(), 0.0);
+    EXPECT_NEAR(seg->extraLeadingSpace().val(), 0.5, 1e-6);
+    EXPECT_TRUE(seg->columnOffset().isZero());
     EXPECT_NEAR(seg->x(), xAuto + 0.5 * sp, 1e-6);
-    EXPECT_NEAR(rs->x(), xRest, 1e-6);
-
-    note->nudgeLeadingSpace(Spatium(20.0));
-    score->doLayout();
-    EXPECT_NEAR(seg->x(), xRest, 1e-6);
-    EXPECT_NEAR(rs->x(), xRest, 1e-6);
-    EXPECT_FALSE(note->nudgeLeadingSpace(Spatium(1.0)));
+    EXPECT_NEAR(rs->x(), xRest + 0.5 * sp, 0.1 * sp); // less, as the system is justified
 
     note->nudgeLeadingSpace(Spatium(-50.0));
     score->doLayout();
@@ -1214,15 +1208,14 @@ TEST_F(Engraving_NoteTests, nudgeLeadingSpaceAutoplaceAndDragConsistency)
         EditData ed;
         ed.modifiers = NoModifier;
         item->startDrag(ed);
-        const double x = seg->pageX();
-        for (double distance : { 0.3, 0.8, 90.0, 1.2, 0.4 }) {
+        const double x = seg->x();
+        for (double distance : { 0.3, 0.8, -90.0, 1.2, 0.4 }) {
             ed.evtDelta = PointF(distance * sp, 0.0) - ed.moveDelta;
             ed.moveDelta = PointF(distance * sp, 0.0);
             ed.delta = ed.moveDelta;
             item->drag(ed);
             score->doLayout();
-            EXPECT_NEAR(seg->pageX(), distance > 10.0 ? rs->pageX() : x + distance * sp, 1e-6) << distance;
-            EXPECT_NEAR(rs->x(), xRest, 1e-6) << distance;
+            EXPECT_NEAR(seg->x(), distance < -10.0 ? seg->minColumnX() : x + distance * sp, 1e-6) << distance;
         }
         item->endDrag(ed);
     }
@@ -1263,9 +1256,10 @@ TEST_F(Engraving_NoteTests, nudgeLeadingSpaceAutoplaceAndDragConsistency)
     EXPECT_NEAR(rs->extraLeadingSpace().val(), 0.0, 1e-6);
 
     firstRest->setAutoplace(false);
-    firstRest->nudgeLeadingSpace(Spatium(-50.0));
-    score->doLayout();
-    EXPECT_NEAR(rs->extraLeadingSpace().val(), 0.0, 1e-6);
+    while (firstRest->nudgeLeadingSpace(Spatium(-50.0))) {
+        score->doLayout();
+    }
+    EXPECT_LT(rs->extraLeadingSpace().val(), -0.5);
     EXPECT_NEAR(rs->x(), seg->x(), 1e-6);
 
     delete score;

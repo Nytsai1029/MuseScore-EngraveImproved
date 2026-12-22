@@ -639,7 +639,7 @@ void NotationConfigurationStub::setIsNoteSpacingToolSelected(bool)
 
 bool NotationConfigurationStub::isNoteSpacingOfOneColumn() const
 {
-    return true;
+    return false;
 }
 
 void NotationConfigurationStub::setIsNoteSpacingOfOneColumn(bool)

@@ -165,8 +165,12 @@ private:
     static void checkLyricsAgainstRightMargin(std::vector<SegmentPosition>& segPositions, const HorizontalSpacingContext& ctx);
     static double spaceLyricsAgainstBarlines(Segment* firstSeg, Segment* secondSeg, const HorizontalSpacingContext& ctx);
     static void checkLargeTimeSigAgainstRightMargin(std::vector<SegmentPosition>& segPositions);
-    static void applyColumnOffsets(std::vector<SegmentPosition>& placedSegments, size_t startIndex,
-                                   const HorizontalSpacingContext& ctx);
+    static void applyMovements(std::vector<SegmentPosition>& placedSegments, size_t startIndex,
+                               const HorizontalSpacingContext& ctx);
+    static double moveWithFollowing(std::vector<SegmentPosition>& placedSegments, size_t index, size_t startIndex,
+                                    double distance, const HorizontalSpacingContext& ctx);
+    static void addWidthOffsetBefore(const std::vector<SegmentPosition>& placedSegments, size_t index, size_t startIndex,
+                                     double offset);
     static void moveRightAlignedSegments(std::vector<SegmentPosition>& placedSegments, const HorizontalSpacingContext& ctx);
     static void checkCollisionsWithCrossStaffStems(const Segment* thisSeg, const Segment* nextSeg, staff_idx_t staffIdx,
                                                    double& curMinDist);

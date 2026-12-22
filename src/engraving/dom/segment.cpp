@@ -176,6 +176,7 @@ Segment::Segment(const Segment& s)
     m_segmentType        = s.m_segmentType;
     m_tick               = s.m_tick;
     m_extraLeadingSpace  = s.m_extraLeadingSpace;
+    m_rigidLeadingSpace  = s.m_rigidLeadingSpace;
     m_columnOffset       = s.m_columnOffset;
     m_ignoresCollisions  = s.m_ignoresCollisions;
 
@@ -1172,6 +1173,16 @@ void Segment::undoResetSpacing()
     }
 }
 
+void Segment::undoChangeProperty(Pid id, const PropertyValue& v, PropertyFlags ps)
+{
+    if (id == Pid::LEADING_SPACE) {
+        const Spatium space = v.value<Spatium>();
+        const Spatium rigid = space.isZero() ? Spatium(0.0) : m_rigidLeadingSpace + (space - m_extraLeadingSpace);
+        EngravingItem::undoChangeProperty(Pid::RIGID_LEADING_SPACE, rigid, propertyFlags(Pid::RIGID_LEADING_SPACE));
+    }
+    EngravingItem::undoChangeProperty(id, v, ps);
+}
+
 bool Segment::isColumn() const
 {
     if (!isChordRestType() || !isActive()) {
@@ -1230,6 +1241,8 @@ PropertyValue Segment::getProperty(Pid propertyId) const
         return m_tick;
     case Pid::LEADING_SPACE:
         return extraLeadingSpace();
+    case Pid::RIGID_LEADING_SPACE:
+        return rigidLeadingSpace();
     case Pid::COLUMN_OFFSET:
         return columnOffset();
     case Pid::IGNORE_COLLISIONS:
@@ -1247,6 +1260,7 @@ PropertyValue Segment::propertyDefault(Pid propertyId) const
 {
     switch (propertyId) {
     case Pid::LEADING_SPACE:
+    case Pid::RIGID_LEADING_SPACE:
     case Pid::COLUMN_OFFSET:
         return Spatium(0.0);
     case Pid::IGNORE_COLLISIONS:
@@ -1265,6 +1279,9 @@ bool Segment::setProperty(Pid propertyId, const PropertyValue& v)
     switch (propertyId) {
     case Pid::TICK:
         setRtick(v.value<Fraction>());
+        break;
+    case Pid::RIGID_LEADING_SPACE:
+        setRigidLeadingSpace(v.value<Spatium>());
         break;
     case Pid::IGNORE_COLLISIONS:
         setIgnoresCollisions(v.toBool());

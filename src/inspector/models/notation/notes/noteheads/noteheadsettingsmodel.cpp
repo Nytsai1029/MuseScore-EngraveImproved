@@ -24,10 +24,14 @@
 #include <algorithm>
 #include <limits>
 #include <set>
+#include <utility>
+#include <vector>
 
 #include "engraving/types/types.h"
 #include "engraving/dom/note.h"
 #include "engraving/dom/chord.h"
+#include "engraving/dom/columndrag.h"
+#include "engraving/dom/score.h"
 #include "engraving/dom/segment.h"
 
 #include "types/commontypes.h"
@@ -237,6 +241,7 @@ void NoteheadSettingsModel::applyPrevNoteDistance(const QVariant& newValue)
 
     beginCommand(muse::TranslatableString("undoableAction", "Edit %1").arg(propertyUserName(Pid::PREV_NOTE_DISTANCE)));
     std::set<const EngravingItem*> moved; // the notes of a chord move together
+    std::vector<std::pair<ColumnDrag, double> > moves;
     for (EngravingItem* item : m_elementList) {
         if (!item || !item->isNote()) {
             continue;
@@ -248,7 +253,21 @@ void NoteheadSettingsModel::applyPrevNoteDistance(const QVariant& newValue)
             continue;
         }
         const double targetSp = std::max(requestedSp, note->minPrevNoteDistance().val());
-        note->nudgeLeadingSpace(Spatium(targetSp - note->prevNoteDistance().val()));
+        const Spatium delta(targetSp - note->prevNoteDistance().val());
+        if (leadingItem->isSegment()) {
+            moves.emplace_back(ColumnDrag(toSegment(leadingItem)), delta.toMM(leadingItem->spatium()));
+        } else {
+            note->nudgeLeadingSpace(delta);
+        }
+    }
+
+    // In a justified system, the other notes make room, so the distance is right only after some corrections
+    static constexpr int PASSES = 3;
+    for (int pass = 0; pass < PASSES && !moves.empty(); ++pass) {
+        for (auto& [move, distance] : moves) {
+            move.moveTo(distance, ColumnMove::ThisAndFollowing);
+        }
+        moves.front().first.segment()->score()->update();
     }
     updateNotation();
     endCommand();

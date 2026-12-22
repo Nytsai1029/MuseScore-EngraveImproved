@@ -189,7 +189,7 @@ static PointF handlePos(const MasterScore* score, const Segment* column)
     return column->canvasPos() + PointF(0.5 * score->noteHeadWidth(), 2.0 * column->spatium());
 }
 
-TEST_F(Notation_NoteSpacingTests, DraggedColumnSnapsToAnEvenSpacingAndMovesNothingElse)
+TEST_F(Notation_NoteSpacingTests, ColumnOnItsOwnSnapsToAnEvenSpacingAndMovesNothingElse)
 {
     EngravingPreviewRenderer renderer(nullptr);
     ASSERT_TRUE(renderer.setMusic(QStringLiteral("c''8 d''8 e''8 f''8 g''2")));
@@ -212,6 +212,7 @@ TEST_F(Notation_NoteSpacingTests, DraggedColumnSnapsToAnEvenSpacingAndMovesNothi
 
     // Away from the even place, it stays where the pointer is
     INotationNoteSpacing::DragOptions options;
+    options.columnOnly = true;
     options.snapDistance = 0.2 * sp;
     spacing->drag(0.7 * sp, options);
     EXPECT_TRUE(spacing->isDragStarted());
@@ -241,6 +242,68 @@ TEST_F(Notation_NoteSpacingTests, DraggedColumnSnapsToAnEvenSpacingAndMovesNothi
     for (size_t i = 0; i < before.size(); ++i) {
         EXPECT_NEAR(after[i], before[i], 1e-6) << i;
     }
+}
+
+// Unless it is moved on its own, a column takes what follows along, so only the distance before it changes
+TEST_F(Notation_NoteSpacingTests, DraggedColumnTakesTheNextOnesAlong)
+{
+    EngravingPreviewRenderer renderer(nullptr);
+    ASSERT_TRUE(renderer.setMusic(QStringLiteral("c''8 d''8 e''8 f''8 g''2")));
+    MasterScore* score = const_cast<MasterScore*>(renderer.score());
+    score->doLayout();
+
+    Notation notation(nullptr, score);
+    INotationNoteSpacingPtr spacing = notation.interaction()->noteSpacing();
+    const std::vector<Segment*> columns = columnsOf(score);
+    ASSERT_EQ(columns.size(), 5u);
+    const double sp = columns.front()->spatium();
+    const Measure* measure = score->firstMeasure();
+
+    auto distances = [&columns, measure]() {
+        std::vector<double> between;
+        for (size_t i = 1; i < columns.size(); ++i) {
+            between.push_back(columns[i]->x() - columns[i - 1]->x());
+        }
+        between.push_back(measure->width() - columns.back()->x());
+        return between;
+    };
+    const std::vector<double> before = distances();
+
+    // The last one too: the measure gets wider
+    INotationNoteSpacing::DragOptions options;
+    for (size_t moved : { 1, 4 }) {
+        const double width = measure->width();
+        ASSERT_TRUE(spacing->selectColumnAt(handlePos(score, columns[moved]), 0.1 * sp,
+                                            INotationNoteSpacing::ColumnSelectType::Replace));
+        for (int step = 1; step <= 3; ++step) {
+            spacing->drag(0.3 * step * sp, options);
+        }
+        spacing->endDrag();
+        const std::vector<double> after = distances();
+        for (size_t i = 0; i < before.size(); ++i) {
+            EXPECT_NEAR(after[i], before[i] + (i == moved - 1 ? 0.9 * sp : 0.0), 1e-6)
+                << "column " << moved << ", " << i;
+        }
+        EXPECT_NEAR(measure->width(), width + 0.9 * sp, 1e-6);
+
+        // So does a step with the arrow keys
+        spacing->nudge(MoveDirection::Left, 0.9, false);
+        const std::vector<double> back = distances();
+        for (size_t i = 0; i < before.size(); ++i) {
+            EXPECT_NEAR(back[i], before[i], 1e-6) << "column " << moved << ", " << i;
+        }
+    }
+
+    // It snaps to the distance after it, which does not change
+    ASSERT_TRUE(spacing->selectColumnAt(handlePos(score, columns[1]), 0.1 * sp,
+                                        INotationNoteSpacing::ColumnSelectType::Replace));
+    spacing->nudge(MoveDirection::Right, 1.0, false);
+    options.snapDistance = 0.2 * sp;
+    const double even = before[1] - distances()[0];
+    spacing->drag(even + 0.15 * sp, options);
+    EXPECT_NEAR(distances()[0], before[1], 1e-6);
+    EXPECT_NEAR(distances()[1], before[1], 1e-6);
+    spacing->endDrag();
 }
 
 TEST_F(Notation_NoteSpacingTests, SpaceEvenlyFollowsTheStemsOfACrossStaffBeam)

@@ -37,7 +37,7 @@ class System;
 //! What moves with the notes of a segment
 enum class ColumnMove {
     ThisColumn,        // the notes at the same time only: Pid::COLUMN_OFFSET
-    ThisAndFollowing   // the rest of the system too: Pid::LEADING_SPACE
+    ThisAndFollowing   // everything after them too, so that only the distance before them changes: Pid::LEADING_SPACE
 };
 
 //-------------------------------------------------------------------
@@ -253,6 +253,12 @@ public:
 
     Spatium extraLeadingSpace() const { return m_extraLeadingSpace; }
     void setExtraLeadingSpace(Spatium v) { m_extraLeadingSpace = v; }
+    //! NOTE The part of the leading space that moves this segment and everything after it, and leaves all other
+    //! distances alone: whatever is added or taken away by undoChangeProperty(). The rest, which comes from official
+    //! scores and older ones of the fork, keeps to upstream's rule: it takes part in the spacing of the notes, so that
+    //! it can change the distances after it, and does not go below a least distance in a justified system
+    Spatium rigidLeadingSpace() const { return m_rigidLeadingSpace; }
+    void setRigidLeadingSpace(Spatium v) { m_rigidLeadingSpace = v; }
     Spatium clampedLeadingSpace(Spatium wanted, bool autoplaceEnabled) const;
 
     //! NOTE Moves this segment alone: unlike the leading space, it leaves the segments after it where they are
@@ -270,7 +276,7 @@ public:
     const Segment* neighbourColumn(bool next) const;
     Segment* neighbourColumn(bool next) { return const_cast<Segment*>(std::as_const(*this).neighbourColumn(next)); }
     //! Moves the segment by the distance, as far as it can go. Returns whether it moved
-    bool nudge(Spatium delta, ColumnMove move, bool keepAutomaticSpace = true);
+    bool nudge(Spatium delta, ColumnMove move, bool keepAutomaticSpace = false);
     void undoResetSpacing();
 
     //! How far this segment can be moved until it meets its neighbours, from the start of the measure
@@ -280,6 +286,8 @@ public:
     PropertyValue getProperty(Pid propertyId) const override;
     bool setProperty(Pid propertyId, const PropertyValue&) override;
     PropertyValue propertyDefault(Pid) const override;
+    using EngravingObject::undoChangeProperty;
+    void undoChangeProperty(Pid id, const PropertyValue& v, PropertyFlags ps) override;
 
     bool operator<(const Segment&) const;
     bool operator>(const Segment&) const;
@@ -405,6 +413,7 @@ private:
     Fraction m_tick;    // { Fraction(0, 1) };
     Fraction m_ticks;   // { Fraction(0, 1) };
     Spatium m_extraLeadingSpace;
+    Spatium m_rigidLeadingSpace;
     Spatium m_columnOffset;
     bool m_ignoresCollisions = false;
     double m_stretch = 1.0;

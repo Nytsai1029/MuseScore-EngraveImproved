@@ -24,7 +24,9 @@
 #include "segment.h"
 
 namespace mu::engraving {
-//! NOTE Moves the notes of a segment so that they stay under the pointer. The score has to be laid out between two moves.
+//! NOTE Changes the distance of the notes of a segment to the ones before them by as much as the pointer moves. In a
+//! justified system, the notes before make room too, so near its end the notes themselves move less than their distance
+//! grows. The score has to be laid out between two moves
 class ColumnDrag
 {
 public:
@@ -32,17 +34,19 @@ public:
     explicit ColumnDrag(Segment* segment);
 
     Segment* segment() const { return m_segment; }
-    double startX() const { return m_startX; }
 
-    //! Brings the segment to where it stood at the start (on the page), plus the distance.
-    //! The leading space does not go below the least one
-    void moveTo(double distance, ColumnMove move, Spatium leastLeadingSpace);
+    //! How far the pointer has to move until the segment stands at this place on the page
+    double distanceTo(double pageX) const;
+
+    //! The distance is counted from the start, and ends at the notes beside the segment. If the segment keeps its
+    //! automatic space, it does not get closer to the notes before it than without leading space.
+    //! Returns whether something changed
+    bool moveTo(double distance, ColumnMove move, bool keepAutomaticSpace = false);
 
 private:
+    double distanceToPrevious() const;
+
     Segment* m_segment = nullptr;
-    double m_startX = 0.0;
-    double m_previousX = 0.0;
-    Spatium m_previousLeadingSpace;
-    double m_gain = 1.0;
+    double m_startDistance = 0.0;
 };
 }
