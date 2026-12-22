@@ -951,8 +951,14 @@ void PaletteWidget::paintEvent(QPaintEvent* /*event*/)
         painter.setBrush(m_paintOptions.backgroundColor);
     }
 
-    painter.setPen(configuration()->gridColor());
-    painter.drawRoundedRect(RectF(0, 0, width(), height()), 2, 2);
+    //! NOTE In the Atelier skin, each cell is a tile, as in the panels in QML.
+    //! A palette with a background of its own (the drumset, on the color of the paper) stays as it is
+    const bool drawTiles = uiConfiguration()->currentSkin() == "atelier" && !m_paintOptions.backgroundColor.isValid();
+
+    if (!drawTiles) {
+        painter.setPen(configuration()->gridColor());
+        painter.drawRoundedRect(RectF(0, 0, width(), height()), 2, 2);
+    }
 
     //
     // draw grid
@@ -966,7 +972,7 @@ void PaletteWidget::paintEvent(QPaintEvent* /*event*/)
     int rightBorder = width() % hgridM;
     int hhgrid = hgridM + (rightBorder / columns());
 
-    if (drawGrid()) {
+    if (drawGrid() && !drawTiles) {
         for (int row = 1; row < rows(); ++row) {
             int x2 = row < rows() - 1 ? columns() * hhgrid : width();
             int y  = row * vgridM;
@@ -1000,7 +1006,29 @@ void PaletteWidget::paintEvent(QPaintEvent* /*event*/)
             continue;
         }
 
-        if (currentCell->focused) {
+        if (drawTiles) {
+            const RectF tile = r.adjusted(2, 2, -2, -2);
+            QColor tileColor = uiConfiguration()->isDarkMode() ? QColor(255, 255, 255, idx == m_currentIdx ? 31 : 14)
+                               : QColor(15, 23, 42, idx == m_currentIdx ? 22 : 9);
+            if (idx == m_selectedIdx || idx == m_pressedIndex) {
+                tileColor = c;
+                tileColor.setAlphaF(0.45);
+            }
+
+            painter.setNoPen();
+            painter.setBrush(tileColor);
+            painter.drawRoundedRect(tile, 9, 9);
+
+            if (currentCell->focused) {
+                painter.setPen(muse::draw::Pen(selectionColor, 2));
+                painter.setBrush(BrushStyle::NoBrush);
+                painter.drawRoundedRect(tile.adjusted(1, 1, -1, -1), 8, 8);
+            }
+
+            painter.setBrush(BrushStyle::NoBrush);
+        }
+
+        if (currentCell->focused && !drawTiles) {
             painter.setPen(QColor(uiConfiguration()->currentTheme().values[muse::ui::FONT_PRIMARY_COLOR].toString()));
             painter.setBrush(QColor(Qt::transparent));
 
@@ -1011,7 +1039,9 @@ void PaletteWidget::paintEvent(QPaintEvent* /*event*/)
             r.adjust(borderWidth, borderWidth, -borderWidth, -borderWidth);
         }
 
-        if (idx == m_selectedIdx) {
+        if (drawTiles) {
+            // the state is shown by the tile
+        } else if (idx == m_selectedIdx) {
             c.setAlphaF(0.5f);
             painter.fillRect(r, c);
         } else if (idx == m_pressedIndex) {
@@ -1054,8 +1084,9 @@ void PaletteWidget::paintEvent(QPaintEvent* /*event*/)
 
         if (drawStaff) {
             qreal y = r.y() + vgridM * .5 - dy + yOffset() * _spatium * cellMag;
-            qreal x = r.x() + 3;
-            qreal w = hhgrid - 6;
+            const qreal staffMargin = drawTiles ? 8 : 3;
+            qreal x = r.x() + staffMargin;
+            qreal w = hhgrid - 2 * staffMargin;
             for (int i = 0; i < 5; ++i) {
                 qreal yy = y + i * magS;
                 painter.setPen(linesColor);

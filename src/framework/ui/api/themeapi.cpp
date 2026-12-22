@@ -23,10 +23,13 @@
 #include "themeapi.h"
 
 #include <QAbstractItemView>
+#include <QAbstractScrollArea>
+#include <QAbstractSpinBox>
 #include <QApplication>
 #include <QDialog>
 #include <QEvent>
 #include <QGroupBox>
+#include <QHeaderView>
 #include <QLineEdit>
 #include <QMenu>
 #include <QPainterPath>
@@ -34,6 +37,8 @@
 #include <QPointer>
 #include <QStyleFactory>
 #include <QStyleOption>
+#include <QPushButton>
+#include <QTabBar>
 #include <QTextEdit>
 #include <QToolBar>
 #include <QVariant>
@@ -54,6 +59,10 @@ static const qreal DEFAULT_CONTROL_HEIGHT = 30.0;
 static const qreal DEFAULT_CONTROL_RADIUS = 3.0;
 
 static const int GROUP_BOX_LABEL_SPACING = 2;
+static const int ATELIER_TAB_PANE_GAP = 8;
+static const int ATELIER_CARD_PADDING = 6;
+static const int ATELIER_TAB_TRACK_PADDING = 3;
+static const int ATELIER_SCROLL_BAR_WIDTH = 6;
 
 static bool isAtelierTheme(const ThemeApi* theme)
 {
@@ -107,6 +116,21 @@ static QColor atelierControlBorderColor(const ThemeApi* theme, bool hovered = fa
         return QColor(255, 255, 255, hovered ? 56 : 33);
     }
     return QColor(15, 23, 42, hovered ? 56 : 36);
+}
+
+//! NOTE A list or a tree with a frame, which is drawn as a card; the list of an open combo box is not one
+static bool isAtelierCardView(const ThemeApi* theme, const QWidget* widget)
+{
+    const QAbstractItemView* view = qobject_cast<const QAbstractItemView*>(widget);
+    return view && isAtelierTheme(theme) && view->frameShape() == QFrame::StyledPanel
+           && !(view->parentWidget() && view->parentWidget()->inherits("QComboBoxPrivateContainer"));
+}
+
+//! NOTE The text box of several lines, which looks like the field of one line
+static bool isAtelierTextBox(const ThemeApi* theme, const QWidget* widget)
+{
+    const QTextEdit* textEdit = qobject_cast<const QTextEdit*>(widget);
+    return textEdit && isAtelierTheme(theme) && textEdit->frameShape() == QFrame::StyledPanel;
 }
 
 static void drawTopSpecularHighlight(QPainter* painter, const QRectF& rect, qreal radius, bool dark)
@@ -769,7 +793,16 @@ void ProxyStyle::polish(QWidget* widget)
         widget->setAttribute(Qt::WA_Hover, true);
     }
 
+    if (isAtelierCardView(m_theme, widget) || isAtelierTextBox(m_theme, widget)) {
+        // The round background is drawn with the frame, see `PE_Frame`
+        qobject_cast<QAbstractScrollArea*>(widget)->viewport()->setAutoFillBackground(false);
+    }
+
     if (isAtelierTheme(m_theme)) {
+        if (QHeaderView* header = qobject_cast<QHeaderView*>(widget)) {
+            header->viewport()->setAutoFillBackground(false);
+        }
+
         if (QDialog* dialog = qobject_cast<QDialog*>(widget)) {
             static const char* CHROME_FILTER_PROP = "_atelierDialogChromeInstalled";
             if (!dialog->property(CHROME_FILTER_PROP).toBool()) {
@@ -821,7 +854,10 @@ void ProxyStyle::drawPrimitive(QStyle::PrimitiveElement element, const QStyleOpt
         QColor paletteColor = widget ? widget->palette().color(QPalette::Button) : QColor();
         const QColor background = paletteColor.isValid() ? paletteColor : m_theme->buttonColor();
 
-        drawButtonBackground(painter, option->rect, styleState, accentButton, flat, background);
+        const QPushButton* pushButton = qobject_cast<const QPushButton*>(widget);
+        const bool isCapsule = pushButton && !pushButton->text().isEmpty();
+
+        drawButtonBackground(painter, option->rect, styleState, accentButton, flat, background, isCapsule);
     } break;
     case QStyle::PE_FrameDefaultButton: {
         auto buttonOption = qstyleoption_cast<const QStyleOptionButton*>(option);
@@ -853,6 +889,14 @@ void ProxyStyle::drawPrimitive(QStyle::PrimitiveElement element, const QStyleOpt
         drawRadioButtonIndicator(painter, option->rect, styleState, selected);
     } break;
 
+    case QStyle::PE_PanelLineEdit: {
+        // The text of a spin box lies on the field which is drawn with the box, see `CC_SpinBox`
+        const bool isInSpinBox = widget && qobject_cast<const QAbstractSpinBox*>(widget->parentWidget());
+        if (!isInSpinBox || !isAtelierTheme(m_theme)) {
+            QProxyStyle::drawPrimitive(element, option, painter, widget);
+        }
+    } break;
+
     case QStyle::PE_FrameLineEdit: {
         const bool editing = option->state & State_HasFocus;
 
@@ -861,7 +905,10 @@ void ProxyStyle::drawPrimitive(QStyle::PrimitiveElement element, const QStyleOpt
 
     case QStyle::PE_FrameFocusRect: {
         bool isTreeWidget = option->styleObject && option->styleObject->inherits("QTreeWidget");
-        if (isTreeWidget) {
+        if (isTreeWidget && isAtelierTheme(m_theme)) {
+            drawRoundedRect(painter, QRectF(option->rect).adjusted(2, 1, -2, -1), 6, NO_FILL,
+                            QPen(m_theme->focusColor(), m_theme->navCtrlBorderWidth()));
+        } else if (isTreeWidget) {
             drawRoundedRect(painter, option->rect, 1, NO_FILL, QPen(m_theme->fontPrimaryColor(), m_theme->navCtrlBorderWidth()));
         }
 
@@ -920,8 +967,27 @@ void ProxyStyle::drawPrimitive(QStyle::PrimitiveElement element, const QStyleOpt
         }
     } break;
 
+    case QStyle::PE_FrameTabWidget: {
+        if (isAtelierTheme(m_theme)) {
+            drawRoundedRect(painter, option->rect, 12.0, QBrush(atelierCardSurfaceColor(m_theme)),
+                            QPen(atelierCardBorderColor(m_theme), 1.0));
+        } else {
+            QProxyStyle::drawPrimitive(element, option, painter, widget);
+        }
+    } break;
+    case QStyle::PE_FrameTabBarBase: {
+        if (!isAtelierTheme(m_theme)) {
+            QProxyStyle::drawPrimitive(element, option, painter, widget);
+        }
+    } break;
+
     case QStyle::PE_Frame: {
-        if (qobject_cast<const QTextEdit*>(widget) != nullptr) {
+        if (isAtelierCardView(m_theme, widget)) {
+            drawRoundedRect(painter, option->rect, 12.0, QBrush(atelierCardSurfaceColor(m_theme)),
+                            QPen(atelierCardBorderColor(m_theme), 1.0));
+        } else if (isAtelierTextBox(m_theme, widget)) {
+            drawLineEditBackground(painter, option->rect, styleState, option->state & State_HasFocus);
+        } else if (qobject_cast<const QTextEdit*>(widget) != nullptr) {
             if (isAtelierTheme(m_theme)) {
                 QColor penBorderColor = atelierControlBorderColor(m_theme, styleState.hovered);
                 if (!styleState.enabled) {
@@ -946,6 +1012,87 @@ void ProxyStyle::drawPrimitive(QStyle::PrimitiveElement element, const QStyleOpt
     painter->restore();
 }
 
+void ProxyStyle::drawControl(QStyle::ControlElement element, const QStyleOption* option, QPainter* painter, const QWidget* widget) const
+{
+    if (isAtelierTheme(m_theme)) {
+        switch (element) {
+        case CE_TabBarTabShape:
+            if (const QStyleOptionTab* tab = qstyleoption_cast<const QStyleOptionTab*>(option)) {
+                drawAtelierTab(painter, tab);
+                return;
+            }
+            break;
+        case CE_TabBarTabLabel:
+            if (const QStyleOptionTab* tab = qstyleoption_cast<const QStyleOptionTab*>(option)) {
+                QStyleOptionTab label(*tab);
+                label.state &= ~State_HasFocus;
+                if (!(tab->state & State_Selected)) {
+                    label.palette.setColor(QPalette::WindowText, m_theme->fontSecondaryColor());
+                }
+                QProxyStyle::drawControl(element, &label, painter, widget);
+                return;
+            }
+            break;
+        case CE_Splitter:
+        case CE_HeaderEmptyArea:
+            return;
+        case CE_HeaderSection: {
+            // The titles of the columns lie on the card of the table, with a line under them
+            painter->save();
+            painter->setPen(QPen(atelierCardBorderColor(m_theme), 1.0));
+            painter->drawLine(option->rect.bottomLeft(), option->rect.bottomRight());
+            painter->restore();
+            return;
+        }
+        case CE_ShapedFrame:
+            if (const QStyleOptionFrame* frame = qstyleoption_cast<const QStyleOptionFrame*>(option)) {
+                if (frame->frameShape == QFrame::HLine || frame->frameShape == QFrame::VLine) {
+                    const QPoint center = option->rect.center();
+                    painter->save();
+                    painter->setPen(QPen(atelierCardBorderColor(m_theme), 1.0));
+                    if (frame->frameShape == QFrame::HLine) {
+                        painter->drawLine(option->rect.left(), center.y(), option->rect.right(), center.y());
+                    } else {
+                        painter->drawLine(center.x(), option->rect.top(), center.x(), option->rect.bottom());
+                    }
+                    painter->restore();
+                    return;
+                }
+            }
+            break;
+        default:
+            break;
+        }
+    }
+
+    QProxyStyle::drawControl(element, option, painter, widget);
+}
+
+QRect ProxyStyle::subElementRect(QStyle::SubElement element, const QStyleOption* option, const QWidget* widget) const
+{
+    const QRect rect = QProxyStyle::subElementRect(element, option, widget);
+
+    if (isAtelierTheme(m_theme)) {
+        switch (element) {
+        case SE_TabWidgetTabPane:
+            return rect.adjusted(0, ATELIER_TAB_PANE_GAP, 0, 0);
+        case SE_TabWidgetTabContents: {
+            const QRect pane = subElementRect(SE_TabWidgetTabPane, option, widget);
+            return pane.adjusted(ATELIER_CARD_PADDING, ATELIER_CARD_PADDING, -ATELIER_CARD_PADDING, -ATELIER_CARD_PADDING);
+        }
+        case SE_ShapedFrameContents:
+            if (isAtelierCardView(m_theme, widget) || isAtelierTextBox(m_theme, widget)) {
+                return option->rect.adjusted(ATELIER_CARD_PADDING, ATELIER_CARD_PADDING, -ATELIER_CARD_PADDING, -ATELIER_CARD_PADDING);
+            }
+            break;
+        default:
+            break;
+        }
+    }
+
+    return rect;
+}
+
 void ProxyStyle::drawComplexControl(QStyle::ComplexControl control, const QStyleOptionComplex* option, QPainter* painter,
                                     const QWidget* widget) const
 {
@@ -957,6 +1104,12 @@ void ProxyStyle::drawComplexControl(QStyle::ComplexControl control, const QStyle
 
     switch (control) {
     case CC_ScrollBar: {
+        const QStyleOptionSlider* slider = qstyleoption_cast<const QStyleOptionSlider*>(option);
+        if (slider && isAtelierTheme(m_theme)) {
+            drawAtelierScrollBar(painter, slider, widget);
+            break;
+        }
+
         QProxyStyle::drawComplexControl(control, option, painter, widget);
 
         if (m_theme->configuration()->isHighContrast()) {
@@ -973,6 +1126,12 @@ void ProxyStyle::drawComplexControl(QStyle::ComplexControl control, const QStyle
     } break;
 
     case CC_SpinBox: {
+        const QStyleOptionSpinBox* spinBox = qstyleoption_cast<const QStyleOptionSpinBox*>(option);
+        if (spinBox && isAtelierTheme(m_theme)) {
+            drawAtelierSpinBox(painter, spinBox, styleState, widget);
+            break;
+        }
+
         QProxyStyle::drawComplexControl(control, option, painter, widget);
 
         QRect spinBoxFrame = QProxyStyle::subControlRect(CC_SpinBox, option, SC_SpinBoxFrame, widget);
@@ -1055,6 +1214,39 @@ QRect ProxyStyle::subControlRect(QStyle::ComplexControl control, const QStyleOpt
             return visualRect(option->direction, option->rect, rect);
         }
         break;
+    case QStyle::CC_ScrollBar: {
+        // A scroll bar without arrows
+        const QStyleOptionSlider* slider = qstyleoption_cast<const QStyleOptionSlider*>(option);
+        if (!slider || !isAtelierTheme(m_theme)) {
+            break;
+        }
+
+        const bool horizontal = slider->orientation == Qt::Horizontal;
+        const int length = horizontal ? option->rect.width() : option->rect.height();
+        const int range = slider->maximum - slider->minimum;
+        int handleLength = length;
+        if (range > 0) {
+            handleLength = static_cast<int>(static_cast<qint64>(slider->pageStep) * length / (range + slider->pageStep));
+            handleLength = std::min(length, std::max(handleLength, 28));
+        }
+        const int handleStart = sliderPositionFromValue(slider->minimum, slider->maximum, slider->sliderPosition,
+                                                        length - handleLength, slider->upsideDown);
+
+        const auto part = [&](int start, int size) {
+            const QRect rect = horizontal ? QRect(start, 0, size, option->rect.height()) : QRect(0, start, option->rect.width(), size);
+            return visualRect(option->direction, option->rect, rect.translated(option->rect.topLeft()));
+        };
+
+        switch (subControl) {
+        case SC_ScrollBarSlider: return part(handleStart, handleLength);
+        case SC_ScrollBarSubPage: return part(0, handleStart);
+        case SC_ScrollBarAddPage: return part(handleStart + handleLength, length - handleStart - handleLength);
+        case SC_ScrollBarGroove: return option->rect;
+        case SC_ScrollBarSubLine:
+        case SC_ScrollBarAddLine: return QRect();
+        default: break;
+        }
+    } break;
     default:
         break;
     }
@@ -1078,6 +1270,29 @@ int ProxyStyle::pixelMetric(QStyle::PixelMetric metric, const QStyleOption* opti
         return 32;
     default:
         break;
+    }
+
+    if (isAtelierTheme(m_theme)) {
+        switch (metric) {
+        case PM_ScrollBarExtent:
+            return ATELIER_SCROLL_BAR_WIDTH + 6;
+        case PM_ScrollView_ScrollBarSpacing:
+        case PM_TabBarTabOverlap:
+        case PM_TabBarBaseOverlap:
+        case PM_TabBarTabShiftHorizontal:
+        case PM_TabBarTabShiftVertical:
+            return 0;
+        case PM_TabBarTabHSpace:
+            return 32;
+        case PM_TabBarTabVSpace:
+            return 14;
+        case PM_SplitterWidth:
+            return 10;
+        case PM_FocusFrameHMargin: // the text of the items of a view
+            return qobject_cast<const QAbstractItemView*>(widget) ? 8 : QProxyStyle::pixelMetric(metric, option, widget);
+        default:
+            break;
+        }
     }
 
     return QProxyStyle::pixelMetric(metric, option, widget);
@@ -1123,7 +1338,15 @@ QSize ProxyStyle::sizeFromContents(QStyle::ContentsType type, const QStyleOption
 
         return commonStyleSize + QSize(0, option->fontMetrics.height());
     } break;
+    case CT_TabWidget:
+        if (isAtelierTheme(m_theme)) {
+            return proxyStyleSize + QSize(2 * ATELIER_CARD_PADDING, ATELIER_TAB_PANE_GAP + 2 * ATELIER_CARD_PADDING);
+        }
+        break;
     case CT_ItemViewItem:
+        if (isAtelierTheme(m_theme)) {
+            return commonStyleSize.expandedTo(QSize(26, 26));
+        }
         return commonStyleSize.expandedTo(QSize(20, 20));
     case CT_MenuItem:
         if (const QStyleOptionMenuItem* optionMenuItem = qstyleoption_cast<const QStyleOptionMenuItem*>(option)) {
@@ -1173,6 +1396,11 @@ int ProxyStyle::styleHint(QStyle::StyleHint hint, const QStyleOption* option, co
         return false;
     case SH_ItemView_ScrollMode:
         return QAbstractItemView::ScrollPerPixel;
+    case SH_TabBar_Alignment:
+        if (isAtelierTheme(m_theme)) {
+            return Qt::AlignCenter;
+        }
+        break;
     default:
         break;
     }
@@ -1185,10 +1413,10 @@ int ProxyStyle::styleHint(QStyle::StyleHint hint, const QStyleOption* option, co
 // ====================================================
 
 void ProxyStyle::drawButtonBackground(QPainter* painter, const QRect& rect, const StyleState& styleState, bool accentButton, bool flat,
-                                      const QColor& defaultBackground) const
+                                      const QColor& defaultBackground, bool isCapsule) const
 {
     if (isAtelierTheme(m_theme)) {
-        const qreal radius = m_theme->controlRadius();
+        const qreal radius = isCapsule ? rect.height() / 2.0 : m_theme->controlRadius();
         const bool dark = m_theme->isDark();
         const bool highContrast = m_theme->isHighContrast() || m_theme->increaseContrast();
 
@@ -1546,7 +1774,9 @@ void ProxyStyle::drawIndicatorIcon(QPainter* painter, const QRect& rect, const S
     }
 
     painter->drawText(rect, Qt::AlignCenter, iconCodeToChar(code));
-    drawRoundedRect(painter, rect, 1, NO_FILL, QPen(m_theme->strokeColor(), m_theme->borderWidth())); //does nothing apparently
+    if (!isAtelierTheme(m_theme)) {
+        drawRoundedRect(painter, rect, 1, NO_FILL, QPen(m_theme->strokeColor(), m_theme->borderWidth())); //does nothing apparently
+    }
 }
 
 void ProxyStyle::drawViewItemBackground(QPainter* painter, const QRect& rect, const StyleState& styleState, bool selected) const
@@ -1602,6 +1832,125 @@ void ProxyStyle::drawViewItemBackground(QPainter* painter, const QRect& rect, co
     if (styleState.focused) {
         drawRoundedRect(painter, rect, 1, NO_FILL, QPen(m_theme->fontPrimaryColor(), m_theme->navCtrlBorderWidth()));
     }
+}
+
+//! NOTE The tabs share one track, on which the current one is a thumb, as in the segmented controls in QML
+void ProxyStyle::drawAtelierTab(QPainter* painter, const QStyleOptionTab* option) const
+{
+    const bool dark = m_theme->isDark();
+    const bool highContrast = m_theme->isHighContrast() || m_theme->increaseContrast();
+    const bool enabled = option->state & State_Enabled;
+    const bool isLeftToRight = option->direction == Qt::LeftToRight;
+    const bool isFirst = option->position == QStyleOptionTab::OnlyOneTab || option->position == QStyleOptionTab::Beginning;
+    const bool isLast = option->position == QStyleOptionTab::OnlyOneTab || option->position == QStyleOptionTab::End;
+
+    painter->save();
+    painter->setRenderHint(QPainter::Antialiasing, true);
+
+    // The part of the track under this tab: its ends which are not the ends of the track are cut off
+    const QRectF rect(option->rect);
+    const qreal radius = rect.height() / 2.0;
+    QRectF track = rect;
+    if (!(isLeftToRight ? isFirst : isLast)) {
+        track.setLeft(track.left() - rect.height());
+    }
+    if (!(isLeftToRight ? isLast : isFirst)) {
+        track.setRight(track.right() + rect.height());
+    }
+
+    painter->setClipRect(option->rect);
+    drawRoundedRect(painter, track, radius, dark ? QColor(255, 255, 255, highContrast ? 36 : 19) : QColor(15, 23, 42, highContrast ? 23 : 14));
+
+    const QRectF thumb = rect.adjusted(ATELIER_TAB_TRACK_PADDING, ATELIER_TAB_TRACK_PADDING,
+                                       -ATELIER_TAB_TRACK_PADDING, -ATELIER_TAB_TRACK_PADDING);
+    const qreal thumbRadius = thumb.height() / 2.0;
+
+    if (option->state & State_Selected) {
+        drawRoundedRect(painter, thumb, thumbRadius, dark ? QColor(255, 255, 255, 46) : QColor(255, 255, 255, 240),
+                        highContrast ? QPen(atelierCardBorderColor(m_theme), 1.0) : NO_BORDER);
+    } else if (enabled && (option->state & State_MouseOver)) {
+        drawRoundedRect(painter, thumb, thumbRadius, dark ? QColor(255, 255, 255, 22) : QColor(15, 23, 42, 14));
+    }
+
+    if ((option->state & State_KeyboardFocusChange) && (option->state & State_HasFocus)) {
+        drawRoundedRect(painter, thumb, thumbRadius, NO_FILL, QPen(m_theme->focusColor(), m_theme->navCtrlBorderWidth()));
+    }
+
+    painter->restore();
+}
+
+void ProxyStyle::drawAtelierScrollBar(QPainter* painter, const QStyleOptionSlider* option, const QWidget* widget) const
+{
+    if (option->maximum <= option->minimum) {
+        return;
+    }
+
+    const bool isHandleActive = option->activeSubControls & SC_ScrollBarSlider;
+    const bool hovered = option->state & State_MouseOver;
+    const bool pressed = isHandleActive && (option->state & State_Sunken);
+
+    QColor color = m_theme->fontPrimaryColor();
+    color.setAlphaF((m_theme->isHighContrast() || m_theme->increaseContrast()) ? 0.90 : pressed ? 0.55 : hovered ? 0.42 : 0.26);
+
+    const QRectF handle = subControlRect(CC_ScrollBar, option, SC_ScrollBarSlider, widget);
+    const qreal half = ATELIER_SCROLL_BAR_WIDTH / 2.0;
+    const QRectF bar = option->orientation == Qt::Horizontal
+                       ? QRectF(handle.left() + 2, handle.center().y() - half, handle.width() - 4, ATELIER_SCROLL_BAR_WIDTH)
+                       : QRectF(handle.center().x() - half, handle.top() + 2, ATELIER_SCROLL_BAR_WIDTH, handle.height() - 4);
+
+    painter->save();
+    painter->setRenderHint(QPainter::Antialiasing, true);
+    drawRoundedRect(painter, bar, half, color);
+    painter->restore();
+}
+
+void ProxyStyle::drawAtelierSpinBox(QPainter* painter, const QStyleOptionSpinBox* option, const StyleState& styleState,
+                                    const QWidget* widget) const
+{
+    const bool dark = m_theme->isDark();
+    const qreal radius = m_theme->controlRadius();
+    const QRect frame = option->rect;
+
+    painter->save();
+    painter->setRenderHint(QPainter::Antialiasing, true);
+
+    drawLineEditBackground(painter, frame, styleState, option->state & State_HasFocus);
+
+    const auto drawStep = [&](SubControl step, QAbstractSpinBox::StepEnabledFlag flag, PrimitiveElement arrow) {
+        const QRect rect = subControlRect(CC_SpinBox, option, step, widget);
+        const bool isActive = option->activeSubControls == step;
+
+        StyleState stepState;
+        stepState.enabled = styleState.enabled && (option->stepEnabled & flag);
+        stepState.hovered = isActive && styleState.hovered;
+        stepState.pressed = isActive && styleState.pressed;
+
+        if (stepState.enabled && (stepState.hovered || stepState.pressed)) {
+            QPainterPath clip;
+            clip.addRoundedRect(QRectF(frame).adjusted(1, 1, -1, -1), radius - 1, radius - 1);
+            painter->save();
+            painter->setClipPath(clip);
+            painter->fillRect(rect, dark ? QColor(255, 255, 255, stepState.pressed ? 44 : 24)
+                              : QColor(15, 23, 42, stepState.pressed ? 30 : 16));
+            painter->restore();
+        }
+
+        painter->save();
+        drawIndicatorIcon(painter, rect, stepState, arrow);
+        painter->restore();
+    };
+
+    if (option->buttonSymbols != QAbstractSpinBox::NoButtons) {
+        const QRect up = subControlRect(CC_SpinBox, option, SC_SpinBoxUp, widget);
+        painter->setPen(QPen(atelierCardBorderColor(m_theme), 1.0));
+        const qreal x = option->direction == Qt::LeftToRight ? up.left() - 0.5 : up.right() + 1.5;
+        painter->drawLine(QPointF(x, frame.top() + 2), QPointF(x, frame.bottom() - 1));
+
+        drawStep(SC_SpinBoxUp, QAbstractSpinBox::StepUpEnabled, PE_IndicatorSpinUp);
+        drawStep(SC_SpinBoxDown, QAbstractSpinBox::StepDownEnabled, PE_IndicatorSpinDown);
+    }
+
+    painter->restore();
 }
 
 void ProxyStyle::drawToolbarGrip(QPainter* painter, const QRect& rect, bool horizontal) const

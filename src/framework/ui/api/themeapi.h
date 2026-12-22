@@ -32,6 +32,10 @@
 #include "ui/iuiconfiguration.h"
 #include "async/asyncable.h"
 
+class QStyleOptionSlider;
+class QStyleOptionSpinBox;
+class QStyleOptionTab;
+
 namespace muse::api {
 class ProxyStyle;
 class ThemeApi : public api::ApiObject, public async::Asyncable
@@ -273,6 +277,8 @@ public:
     void unpolish(QWidget* widget) override;
 
     void drawPrimitive(PrimitiveElement element, const QStyleOption* option, QPainter* painter, const QWidget* widget) const override;
+    void drawControl(ControlElement element, const QStyleOption* option, QPainter* painter, const QWidget* widget = nullptr) const override;
+    QRect subElementRect(SubElement element, const QStyleOption* option, const QWidget* widget = nullptr) const override;
     void drawComplexControl(ComplexControl control, const QStyleOptionComplex* option, QPainter* painter,
                             const QWidget* widget = nullptr) const override;
     QRect subControlRect(QStyle::ComplexControl control, const QStyleOptionComplex* option, QStyle::SubControl subControl,
@@ -293,7 +299,7 @@ private:
     };
 
     void drawButtonBackground(QPainter* painter, const QRect& rect, const StyleState& styleState, bool accentButton, bool flat,
-                              const QColor& defaultBackground) const;
+                              const QColor& defaultBackground, bool isCapsule = false) const;
     void drawCheckboxIndicator(QPainter* painter, const QRect& rect, const StyleState& styleState, bool checked, bool indeterminate,
                                bool inMenu) const;
     void drawRadioButtonIndicator(QPainter* painter, const QRect& rect, const StyleState& styleState, bool selected) const;
@@ -301,6 +307,9 @@ private:
     void drawIndicatorIcon(QPainter* painter, const QRect& rect, const StyleState& styleState, QStyle::PrimitiveElement element) const;
     void drawViewItemBackground(QPainter* painter, const QRect& rect, const StyleState& styleState, bool selected) const;
     void drawToolbarGrip(QPainter* painter, const QRect& rect, bool horizontal) const;
+    void drawAtelierTab(QPainter* painter, const QStyleOptionTab* option) const;
+    void drawAtelierSpinBox(QPainter* painter, const QStyleOptionSpinBox* option, const StyleState& styleState, const QWidget* widget) const;
+    void drawAtelierScrollBar(QPainter* painter, const QStyleOptionSlider* option, const QWidget* widget) const;
 
     ThemeApi* m_theme = nullptr;
 };

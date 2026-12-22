@@ -25,10 +25,15 @@
 
 #include <QGroupBox>
 
+#include "modularity/ioc.h"
+#include "ui/iuiconfiguration.h"
+
 namespace muse::uicomponents {
 class RadioButtonGroupBox : public QGroupBox
 {
     Q_OBJECT
+
+    muse::GlobalInject<ui::IUiConfiguration> uiConfiguration;
 
 public:
     explicit RadioButtonGroupBox(QWidget* parent = nullptr);

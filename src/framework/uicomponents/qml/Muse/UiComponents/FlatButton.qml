@@ -409,6 +409,7 @@ FocusScope {
                 Layout.alignment: Qt.AlignHCenter
                 text: root.text
                 font: root.contentTextFont
+                opacity: atelierPrv.isAtelier || enabled ? 1.0 : ui.theme.itemOpacityDisabled
                 color: root.isSolidAccent ? "#FFFFFF" : ui.theme.fontPrimaryColor
                 textFormat: root.textFormat
                 wrapMode: Text.Wrap
@@ -447,6 +448,7 @@ FocusScope {
                 Layout.alignment: Qt.AlignVCenter
                 text: root.text
                 font: root.contentTextFont
+                opacity: atelierPrv.isAtelier || enabled ? 1.0 : ui.theme.itemOpacityDisabled
                 color: root.isSolidAccent ? "#FFFFFF" : ui.theme.fontPrimaryColor
                 textFormat: root.textFormat
                 wrapMode: Text.Wrap

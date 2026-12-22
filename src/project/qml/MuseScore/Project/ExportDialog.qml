@@ -107,6 +107,7 @@ StyledDialogView {
                     Layout.fillWidth: true
 
                     text: qsTrc("project/export", "Select all")
+                    backgroundRadius: root.isAtelier ? height / 2 : ui.theme.controlRadius
 
                     navigation.name: "Select all"
                     navigation.panel: leftButtonsNavPanel
@@ -121,6 +122,7 @@ StyledDialogView {
                     Layout.fillWidth: true
 
                     text: qsTrc("project/export", "Clear selection")
+                    backgroundRadius: root.isAtelier ? height / 2 : ui.theme.controlRadius
 
                     navigation.name: "Clear selection"
                     navigation.panel: leftButtonsNavPanel
