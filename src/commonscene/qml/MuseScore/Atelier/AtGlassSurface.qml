@@ -200,15 +200,7 @@ Item {
                                                   : AtStyle.outerHairline
 
         // Convex squircle meniscus bevel cap in logical pixels (shader further caps to 22% of smaller edge)
-        readonly property real bevelWidth: {
-            switch (root.tier) {
-            case "pane": return 13.0
-            case "popover": return 12.0
-            case "strip": return 11.0
-            case "pill":
-            default: return 10.0
-            }
-        }
+        readonly property real bevelWidth: AtStyle.glassBevel(root.tier)
 
         // vec4(bevelHeightRatio, baseThicknessPx, ior, dispersionScale)
         readonly property vector4d lensParams: {
@@ -216,17 +208,17 @@ Item {
             switch (root.tier) {
             case "pane":
                 return tinted ? Qt.vector4d(0.36, 5.4, 1.44, 0.008)
-                              : Qt.vector4d(0.46, 6.4, 1.45, 0.012)
+                              : Qt.vector4d(0.46, 6.4, 1.45, AtStyle.glassDispersion(root.tier))
             case "popover":
                 return tinted ? Qt.vector4d(0.42, 5.5, 1.45, 0.006)
-                              : Qt.vector4d(0.52, 6.2, 1.46, 0.010)
+                              : Qt.vector4d(0.52, 6.2, 1.46, AtStyle.glassDispersion(root.tier))
             case "strip":
                 return tinted ? Qt.vector4d(0.44, 4.8, 1.45, 0.0)
-                              : Qt.vector4d(0.54, 5.6, 1.47, 0.0)
+                              : Qt.vector4d(0.54, 5.6, 1.47, AtStyle.glassDispersion(root.tier))
             case "pill":
             default:
                 return tinted ? Qt.vector4d(0.46, 4.4, 1.46, 0.0)
-                              : Qt.vector4d(0.58, 5.2, 1.48, 0.0)
+                              : Qt.vector4d(0.58, 5.2, 1.48, AtStyle.glassDispersion(root.tier))
             }
         }
 
@@ -251,25 +243,25 @@ Item {
             }
         }
 
-        // vec4(adaptiveAlphaMax, paperTintStrength, reserved=0.0, darkMode)
+        // vec4(adaptiveAlphaMax, paperTintStrength, boldness, darkMode)
         readonly property vector4d adaptParams: {
             var tinted = AtStyle.isTinted
             var dark = AtStyle.dark
             var darkFlag = dark ? 1.0 : 0.0
             switch (root.tier) {
             case "pane":
-                return dark ? Qt.vector4d(tinted ? 0.90 : 0.79, 0.0, 0.0, darkFlag)
-                            : Qt.vector4d(tinted ? 0.87 : 0.75, tinted ? 0.045 : 0.032, 0.0, darkFlag)
+                return dark ? Qt.vector4d(tinted ? 0.90 : 0.79, 0.0, AtStyle.glassBoldness, darkFlag)
+                            : Qt.vector4d(tinted ? 0.87 : 0.75, tinted ? 0.045 : 0.032, AtStyle.glassBoldness, darkFlag)
             case "popover":
-                return dark ? Qt.vector4d(tinted ? 0.88 : 0.78, 0.0, 0.0, darkFlag)
-                            : Qt.vector4d(tinted ? 0.84 : 0.74, tinted ? 0.045 : 0.032, 0.0, darkFlag)
+                return dark ? Qt.vector4d(tinted ? 0.88 : 0.78, 0.0, AtStyle.glassBoldness, darkFlag)
+                            : Qt.vector4d(tinted ? 0.84 : 0.74, tinted ? 0.045 : 0.032, AtStyle.glassBoldness, darkFlag)
             case "strip":
-                return dark ? Qt.vector4d(tinted ? 0.80 : 0.68, 0.0, 0.0, darkFlag)
-                            : Qt.vector4d(tinted ? 0.74 : 0.60, tinted ? 0.050 : 0.035, 0.0, darkFlag)
+                return dark ? Qt.vector4d(tinted ? 0.80 : 0.68, 0.0, AtStyle.glassBoldness, darkFlag)
+                            : Qt.vector4d(tinted ? 0.74 : 0.60, tinted ? 0.050 : 0.035, AtStyle.glassBoldness, darkFlag)
             case "pill":
             default:
-                return dark ? Qt.vector4d(tinted ? 0.78 : 0.66, 0.0, 0.0, darkFlag)
-                            : Qt.vector4d(tinted ? 0.72 : 0.58, tinted ? 0.050 : 0.035, 0.0, darkFlag)
+                return dark ? Qt.vector4d(tinted ? 0.78 : 0.66, 0.0, AtStyle.glassBoldness, darkFlag)
+                            : Qt.vector4d(tinted ? 0.72 : 0.58, tinted ? 0.050 : 0.035, AtStyle.glassBoldness, darkFlag)
             }
         }
 
@@ -458,6 +450,7 @@ Item {
             contactColor: root.useGpuShadows ? prv.contactColor : "transparent"
             lensParams: prv.lensParams
             clarityParams: prv.clarityParams
+            toneRange: AtStyle.glassToneRange(root.tier)
             adaptParams: prv.adaptParams
             itemSize: Qt.vector2d(Math.max(1, root.width), Math.max(1, root.height))
             hoverPos: prv.effectiveHoverPos

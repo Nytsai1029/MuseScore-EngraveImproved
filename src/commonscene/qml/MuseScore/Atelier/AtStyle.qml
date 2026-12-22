@@ -344,6 +344,35 @@ QtObject {
     readonly property int motionPopover: reduceMotion ? 0 : 180
 
     // iOS 26 physics spring presets (SwiftUI-equivalent response in seconds & dampingFraction)
+    //! NOTE: the optics of the Liquid Glass, for each tier of surfaces. The Standard glass is bold: a wide clear rim
+    //! which bends what is behind it, and a tone curve in place of a grey layer. The Tinted glass is calm
+    readonly property real glassBoldness: isTinted ? 0.0 : 1.0
+
+    //! NOTE: logical px. The shader keeps the rim away from the labels on small surfaces
+    function glassBevel(tier) {
+        switch (tier) {
+        case "pane": return isTinted ? 13.0 : 22.0
+        case "popover": return isTinted ? 12.0 : 18.0
+        case "strip": return isTinted ? 11.0 : 16.0
+        default: return isTinted ? 10.0 : 14.0
+        }
+    }
+
+    //! NOTE: how the bold rim splits the light into its colors (a part of the displacement)
+    function glassDispersion(tier) {
+        return (tier === "pill" || tier === "popover") ? 0.06 : 0.0
+    }
+
+    //! NOTE: the darkest and the brightest that the picture behind the bold glass may be, so that the labels
+    //! have a contrast of 4.5 : 1 at least over white paper, over black notes, and over the canvas
+    function glassToneRange(tier) {
+        var many = tier === "pane" || tier === "popover"
+        if (dark) {
+            return many ? Qt.vector4d(0.090, 0.270, 0.0, 0.0) : Qt.vector4d(0.080, 0.330, 0.0, 0.0)
+        }
+        return many ? Qt.vector4d(0.740, 0.958, 0.0, 0.0) : Qt.vector4d(0.660, 0.968, 0.0, 0.0)
+    }
+
     //! NOTE: for the epsilon of a spring whose value is a number of pixels: less can not be seen
     readonly property real springPixelEpsilon: 0.1
 
