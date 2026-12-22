@@ -38,6 +38,15 @@ Item {
     property int dirtyRevision: 0
     property bool continuousLive: false
 
+    //! NOTE: off while nobody looks through the glass: the picture is not made then
+    property bool captureWanted: true
+    onCaptureWantedChanged: {
+        if (captureWanted) {
+            layoutRevision++
+            markDirty(320, true)
+        }
+    }
+
     readonly property bool active: AtStyle.useGpuGlass
                                    && GraphicsInfo.api !== GraphicsInfo.Software
                                    && Boolean(sourceItem)
@@ -110,7 +119,8 @@ Item {
             readonly property bool windowVisible: root.active
                                                   && Boolean(root.Window.window)
                                                   && root.Window.window.visible
-            readonly property bool liveActive: windowVisible && (burstLive || root.continuousLive)
+            readonly property bool liveActive: windowVisible && root.captureWanted
+                                               && (burstLive || root.continuousLive)
 
             // 1.0x logical capture + 0.5x separable Gaussian (avoids 4x box-mip aliasing on 1px staff lines).
             // Hardware mipmaps on blurredTex expose smooth multi-scale frost & band-limited localLuma.

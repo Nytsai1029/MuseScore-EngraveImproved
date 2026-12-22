@@ -364,19 +364,20 @@ QtObject {
     }
 
     //! NOTE: the darkest and the brightest that the picture behind the bold glass may be, so that the labels
-    //! have a contrast of 4.5 : 1 at least over white paper, over black notes, and over the canvas
+    //! have a contrast of 4.5 : 1 at least over white paper, over the canvas and over dense notes
     function glassToneRange(tier) {
         var many = tier === "pane" || tier === "popover"
         if (dark) {
             return many ? Qt.vector4d(0.090, 0.270, 0.0, 0.0) : Qt.vector4d(0.080, 0.330, 0.0, 0.0)
         }
-        return many ? Qt.vector4d(0.740, 0.958, 0.0, 0.0) : Qt.vector4d(0.660, 0.968, 0.0, 0.0)
+        return many ? Qt.vector4d(0.790, 0.958, 0.0, 0.0) : Qt.vector4d(0.750, 0.968, 0.0, 0.0)
     }
 
     //! NOTE: for the epsilon of a spring whose value is a number of pixels: less can not be seen
     readonly property real springPixelEpsilon: 0.1
 
     readonly property var springSnappy:  ({ response: 0.30, damping: 0.74 })
+    readonly property var springDrag:    ({ response: 0.12, damping: 1.00 })
     readonly property var springPress:   ({ response: 0.20, damping: 0.70 })
     readonly property var springBouncy:  ({ response: 0.36, damping: 0.62 })
     readonly property var springSmooth:  ({ response: 0.36, damping: 0.85 })

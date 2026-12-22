@@ -40,6 +40,9 @@ Item {
 
     default property alias trailingContent: trailing.data
 
+    //! NOTE: over the content, which goes under the shadow of the header when it is scrolled
+    z: 1
+
     implicitHeight: column.y + column.height + (subtitleLabel.visible ? 12 : 8)
 
     Column {
@@ -88,7 +91,9 @@ Item {
         width: parent.width
         height: 1
 
-        opacity: root.scrolled || root.separatorVisible ? 1.0 : 0.0
+        readonly property bool isSoftEdge: AtStyle.glassBoldness > 0 && !AtStyle.highContrastEffective
+
+        opacity: (root.scrolled && !isSoftEdge) || (root.separatorVisible && !root.scrolled) ? 1.0 : 0.0
         visible: opacity > 0.001
 
         color: {
@@ -113,6 +118,29 @@ Item {
         Behavior on color {
             enabled: !AtStyle.reduceMotion
             ColorAnimation {
+                duration: AtStyle.motionFast
+                easing.type: Easing.OutCubic
+            }
+        }
+    }
+
+    Rectangle {
+        anchors.top: parent.bottom
+        width: parent.width
+        height: 14
+
+        opacity: root.scrolled && AtStyle.glassBoldness > 0 && !AtStyle.highContrastEffective ? 1.0 : 0.0
+        visible: opacity > 0.001
+
+        gradient: Gradient {
+            GradientStop { position: 0.0; color: AtStyle.dark ? Qt.rgba(0, 0, 0, 0.30) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.10) }
+            GradientStop { position: 0.4; color: AtStyle.dark ? Qt.rgba(0, 0, 0, 0.11) : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.035) }
+            GradientStop { position: 1.0; color: "transparent" }
+        }
+
+        Behavior on opacity {
+            enabled: !AtStyle.reduceMotion
+            NumberAnimation {
                 duration: AtStyle.motionFast
                 easing.type: Easing.OutCubic
             }
