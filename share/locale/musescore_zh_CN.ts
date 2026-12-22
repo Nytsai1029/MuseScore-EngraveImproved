@@ -34849,6 +34849,16 @@ failed: %2</source>
         <source>Search symbols</source>
         <translation>搜索符号</translation>
     </message>
+    <message>
+        <location filename="../../src/palette/qml/MuseScore/Palette/AtelierSpecialCharactersDialog.qml" line="37"/>
+        <source>Special characters</source>
+        <translation>特殊字符</translation>
+    </message>
+    <message>
+        <location filename="../../src/palette/qml/MuseScore/Palette/AtelierSpecialCharactersDialog.qml" line="118"/>
+        <source>Search by name or code</source>
+        <translation>按名称或编码搜索</translation>
+    </message>
 </context>
 <context>
     <name>palette/unicodeRanges</name>

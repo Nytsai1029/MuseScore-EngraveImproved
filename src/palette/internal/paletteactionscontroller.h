@@ -27,6 +27,7 @@
 #include "actions/actionable.h"
 #include "actions/iactionsdispatcher.h"
 #include "ui/iuiactionsregister.h"
+#include "ui/iuiconfiguration.h"
 #include "async/asyncable.h"
 #include "iinteractive.h"
 #include "context/iglobalcontext.h"
@@ -37,6 +38,7 @@ class PaletteActionsController : public muse::actions::Actionable, public muse::
     INJECT(muse::actions::IActionsDispatcher, dispatcher)
     INJECT(muse::IInteractive, interactive)
     INJECT(context::IGlobalContext, globalContext)
+    INJECT(muse::ui::IUiConfiguration, uiConfiguration)
 
 public:
     void init();

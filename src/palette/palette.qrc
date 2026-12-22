@@ -1,6 +1,7 @@
 <RCC>
     <qresource prefix="/">
         <file>qml/MuseScore/Palette/qmldir</file>
+        <file>qml/MuseScore/Palette/AtelierSpecialCharactersDialog.qml</file>
         <file>qml/MuseScore/Palette/PalettesPanel.qml</file>
         <file>qml/MuseScore/Palette/PaletteLibrary.qml</file>
         <file>qml/MuseScore/Palette/internal/PalettesPanelHeader.qml</file>
@@ -13,6 +14,7 @@
         <file>qml/MuseScore/Palette/internal/PaletteTree.qml</file>
         <file>qml/MuseScore/Palette/internal/PlaceholderManager.qml</file>
         <file>qml/MuseScore/Palette/internal/TreePaletteHeader.qml</file>
+        <file>qml/MuseScore/Palette/internal/SpecialCharacterGlyph.qml</file>
         <file>qml/MuseScore/Palette/internal/utils.js</file>
         <file>qml/MuseScore/Palette/PaletteCellPropertiesDialog.qml</file>
         <file>qml/MuseScore/Palette/PalettePropertiesDialog.qml</file>
