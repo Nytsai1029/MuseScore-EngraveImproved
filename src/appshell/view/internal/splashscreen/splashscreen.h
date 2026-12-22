@@ -45,6 +45,8 @@ public:
     explicit SplashScreen(SplashScreenType type, bool forNewScore = false, const QString& openingFileName = QString());
     ~SplashScreen() override;
 
+    void setVisible(bool visible) override;
+
 private:
     bool event(QEvent* event) override;
     void showEvent(QShowEvent* event) override;

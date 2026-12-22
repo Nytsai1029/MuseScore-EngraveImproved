@@ -37,14 +37,17 @@
 
 #include "translation.h"
 
+#include "muse_framework_config.h"
+
 using namespace mu::appshell;
 
 static const QString legacyLoadingImagePath(":/resources/LoadingScreen.svg");
-static const QString loadingLogoPath(":/qml/resources/mu_logo.svg");
 
 static constexpr QSize legacyLoadingScreenSize(810, 406);
 static constexpr QSize atelierCardSize(580, 324);
 static constexpr qreal atelierCornerRadius = 24.0;
+static constexpr qreal atelierPadding = 36.0;
+static constexpr qreal progressSegmentShare = 0.38;
 static constexpr int loadingSoftwareShadowMargin = 16;
 static constexpr qreal loadingTwoPi = 6.28318530717958647692;
 
@@ -53,9 +56,10 @@ static constexpr QRectF messageRect(48, 230, 0, 0);
 
 static const QString website("www.musescore.org");
 static constexpr QRectF websiteRect(legacyLoadingScreenSize.width() - 48, legacyLoadingScreenSize.height() - 48, 0, 0);
-static const QString customVersionText("Designed for Engraving (Base on 4.6.5)");
+static const QString customVersionText("Designed for Engraving (Based on 4.6.5)");
+static const QString atelierTitleText(MUSE_APP_TITLE);
 static const QString atelierBadgeText("Atelier · Designed for Engraving");
-static const QString atelierVersionText("Base on 4.6.5");
+static const QString atelierVersionText("Based on 4.6.5");
 
 static const QColor versionNumberColor("#19F3FF");
 static constexpr qreal versionNumberSpacing = 5.0;
@@ -112,11 +116,12 @@ LoadingScreenView::LoadingScreenView(QWidget* parent)
     m_message = muse::qtrc("appshell", "Loading…\u200e");
 
     if (m_isAtelier) {
-        m_logoRenderer = new QSvgRenderer(loadingLogoPath, this);
         m_shadowMargin = loading_screen_detail::usesNativeWindowShadow() ? 0 : loadingSoftwareShadowMargin;
         resize(atelierCardSize.width() + 2 * m_shadowMargin, atelierCardSize.height() + 2 * m_shadowMargin);
 
-        if (!uiConfiguration()->isReduceMotion()) {
+        const bool isReduceMotion = uiConfiguration()->isReduceMotion();
+        m_hasMotion = !isReduceMotion && SplashMotion::isAvailable();
+        if (!m_hasMotion && !isReduceMotion) {
             m_pulseTimer = new QTimer(this);
             m_pulseTimer->setInterval(32);
             connect(m_pulseTimer, &QTimer::timeout, this, [this]() {
@@ -153,6 +158,58 @@ QRectF LoadingScreenView::cardRect() const
 qreal LoadingScreenView::cornerRadius() const
 {
     return m_isAtelier ? atelierCornerRadius : 0.0;
+}
+
+void LoadingScreenView::startMotion()
+{
+    if (!m_hasMotion || m_motion) {
+        return;
+    }
+
+    const QRectF track = progressTrackRect();
+    m_motion = std::make_unique<SplashMotion>(window()->windowHandle(), clef(),
+                                              SplashMotion::Bar { track, track.width() * progressSegmentShare, progressColor() });
+}
+
+bool LoadingScreenView::isRightToLeft() const
+{
+    return languagesService()->currentLanguage().direction == Qt::RightToLeft;
+}
+
+RastrumClef LoadingScreenView::clef() const
+{
+    const bool isDark = uiConfiguration()->isDarkMode();
+    const bool isHighContrast = uiConfiguration()->isHighContrast() || uiConfiguration()->isIncreaseContrast();
+    const QRectF card = cardRect();
+
+    // The staff always comes from the left, also in a right-to-left interface; only the clef and the text change sides.
+    RastrumClef::Look look = RastrumClef::lookFor(isDark, isHighContrast ? QColor(isDark ? Qt::white : Qt::black) : QColor());
+    look.height = 244.0;
+    look.position = QPointF(isRightToLeft() ? card.left() + 136.0 : card.right() - 120.0, card.top() + 137.0);
+    look.staffLeft = card.left() + 2.0; // inside of the rim
+    return RastrumClef(look);
+}
+
+QRectF LoadingScreenView::progressTrackRect() const
+{
+    constexpr qreal trackW = 86.0;
+    constexpr qreal trackH = 3.0;
+    const QRectF card = cardRect();
+    return QRectF(isRightToLeft() ? (card.right() - atelierPadding - trackW) : (card.left() + atelierPadding),
+                  card.bottom() - 28.0 - trackH * 0.5, trackW, trackH);
+}
+
+QColor LoadingScreenView::progressColor() const
+{
+    const bool isDark = uiConfiguration()->isDarkMode();
+    if (uiConfiguration()->isHighContrast() || uiConfiguration()->isIncreaseContrast()) {
+        return isDark ? Qt::white : Qt::black;
+    }
+
+    const muse::ui::ThemeInfo& theme = uiConfiguration()->currentTheme();
+    const QColor accent = loading_screen_detail::resolveThemeColor(theme, muse::ui::ACCENT_COLOR,
+                                                                   isDark ? QColor("#4C88FF") : QColor("#2557C7"));
+    return isDark ? loading_screen_detail::resolveThemeColor(theme, muse::ui::LINK_COLOR, accent.lighter(128)) : accent;
 }
 
 bool LoadingScreenView::event(QEvent* event)
@@ -219,14 +276,13 @@ void LoadingScreenView::drawAtelier(QPainter* painter)
     const bool highContrastEffective = isHighContrast || increaseContrast;
     const bool reduceTransparency = uiConfiguration()->isReduceTransparency();
     const bool isTinted = (uiConfiguration()->glassAppearance().val == "tinted");
-    const bool isRtl = (languagesService()->currentLanguage().direction == Qt::RightToLeft);
+    const bool isRtl = isRightToLeft();
 
     const muse::ui::ThemeInfo& theme = uiConfiguration()->currentTheme();
     const QColor accent = loading_screen_detail::resolveThemeColor(theme, muse::ui::ACCENT_COLOR,
                                                                    isDark ? QColor("#4C88FF") : QColor("#2557C7"));
-    const QColor accentInk = isDark
-                             ? loading_screen_detail::resolveThemeColor(theme, muse::ui::LINK_COLOR, accent.lighter(128))
-                             : accent;
+    const QColor accentInk = progressColor();
+    const RastrumClef clef = this->clef();
 
     const QRectF card = cardRect();
     QPainterPath cardPath;
@@ -237,7 +293,7 @@ void LoadingScreenView::drawAtelier(QPainter* painter)
         loading_screen_detail::drawFallbackShadow(painter, card, atelierCornerRadius, isDark);
     }
 
-    // 1. Clipped Liquid Glass surface & atmospheric engraving motif
+    // 1. Clipped Liquid Glass surface
     painter->save();
     painter->setClipPath(cardPath);
 
@@ -272,8 +328,8 @@ void LoadingScreenView::drawAtelier(QPainter* painter)
         sheen.setColorAt(0.55, QColor::fromRgbF(1.0, 1.0, 1.0, 0.0));
         painter->fillRect(card, sheen);
 
-        // Gentle radial studio accent glow in top-right
-        QRadialGradient glow(QPointF(card.right() - 88.0, card.top() + 58.0), 250.0);
+        // Gentle radial accent glow behind the clef
+        QRadialGradient glow(clef.bounds().center(), 250.0);
         QColor glowCenter = accent;
         glowCenter.setAlphaF(isDark ? 0.12 : 0.085);
         QColor glowEdge = accent;
@@ -281,54 +337,6 @@ void LoadingScreenView::drawAtelier(QPainter* painter)
         glow.setColorAt(0.0, glowCenter);
         glow.setColorAt(1.0, glowEdge);
         painter->fillRect(card, glow);
-
-        // Delicate 5-line engraving staff watermark sweeping across the lower-right
-        const qreal staffLeft = card.left() + 170.0;
-        const qreal staffRight = card.right();
-        const qreal staffCenterY = card.top() + 188.0;
-        const qreal staffSpace = 13.0;
-        const QColor staffBase = isDark ? QColor(232, 240, 255) : QColor(24, 42, 86);
-        const qreal staffPeakAlpha = isDark ? 0.105 : 0.095;
-
-        QLinearGradient staffGrad(QPointF(staffLeft, 0.0), QPointF(staffRight, 0.0));
-        staffGrad.setColorAt(0.0, QColor(staffBase.red(), staffBase.green(), staffBase.blue(), 0));
-        staffGrad.setColorAt(0.35, QColor::fromRgbF(staffBase.redF(), staffBase.greenF(), staffBase.blueF(), staffPeakAlpha));
-        staffGrad.setColorAt(0.85, QColor::fromRgbF(staffBase.redF(), staffBase.greenF(), staffBase.blueF(), staffPeakAlpha * 0.85));
-        staffGrad.setColorAt(1.0, QColor::fromRgbF(staffBase.redF(), staffBase.greenF(), staffBase.blueF(), staffPeakAlpha * 0.30));
-
-        painter->setPen(QPen(QBrush(staffGrad), 1.0));
-        for (int i = -2; i <= 2; ++i) {
-            const qreal ly = staffCenterY + i * staffSpace;
-            painter->drawLine(QPointF(staffLeft, ly), QPointF(staffRight, ly));
-        }
-    }
-
-    // Subtle divider above footer band
-    const qreal footerSepY = card.bottom() - 62.0;
-    const QColor dividerColor = highContrastEffective
-                                ? (isDark ? QColor(255, 255, 255, 110) : QColor(0, 0, 0, 90))
-                                : (isDark ? QColor(255, 255, 255, 22) : QColor(15, 23, 42, 20));
-    painter->setPen(QPen(dividerColor, 1.0));
-    painter->drawLine(QPointF(card.left() + 36.0, footerSepY), QPointF(card.right() - 36.0, footerSepY));
-
-    // 2. Hero top-left: 56x56 squircle medallion + title block + accent capsule
-    constexpr qreal padX = 36.0;
-    constexpr qreal padTop = 38.0;
-    constexpr qreal logoSize = 56.0;
-    const QRectF logoRect(isRtl ? (card.right() - padX - logoSize) : (card.left() + padX),
-                          card.top() + padTop,
-                          logoSize,
-                          logoSize);
-
-    // Subtle lift shadow under the squircle medallion
-    if (!highContrastEffective) {
-        QPainterPath logoShadow;
-        logoShadow.addRoundedRect(logoRect.adjusted(1.0, 3.0, -1.0, 3.5), 13.0, 13.0);
-        painter->fillPath(logoShadow, QColor::fromRgbF(6.0 / 255.0, 14.0 / 255.0, 38.0 / 255.0, isDark ? 0.34 : 0.15));
-    }
-
-    if (m_logoRenderer && m_logoRenderer->isValid()) {
-        m_logoRenderer->render(painter, logoRect);
     }
 
     const QString family = QString::fromStdString(uiConfiguration()->fontFamily());
@@ -345,19 +353,30 @@ void LoadingScreenView::drawAtelier(QPainter* painter)
                                 : (isDark ? QColor::fromRgbF(235.0 / 255.0, 237.0 / 255.0, 245.0 / 255.0, 0.50)
                                           : QColor::fromRgbF(18.0 / 255.0, 20.0 / 255.0, 26.0 / 255.0, 0.44));
 
-    const qreal titleAreaLeft = isRtl ? (card.left() + padX) : (logoRect.right() + 18.0);
-    const qreal titleAreaWidth = card.width() - 2.0 * padX - logoSize - 18.0;
+    // 2. The staff which winds into the clef
+    if (m_hasMotion) {
+        clef.paintBegin(painter);
+    } else {
+        clef.paint(painter);
+    }
 
-    // Title: "MuseScore Studio" (24px DemiBold)
+    // 3. Title and accent capsule below the staff
+    // Absolute, because the painter mirrors the alignment by itself in a right-to-left interface
+    const Qt::Alignment textSide = (isRtl ? Qt::AlignRight : Qt::AlignLeft) | Qt::AlignAbsolute;
+    const Qt::Alignment oppositeSide = (isRtl ? Qt::AlignLeft : Qt::AlignRight) | Qt::AlignAbsolute;
+    const qreal titleAreaLeft = card.left() + atelierPadding;
+    const qreal titleAreaWidth = card.width() - 2.0 * atelierPadding;
+
+    // Title (25px DemiBold)
     QFont titleFont(family);
-    titleFont.setPixelSize(24);
+    titleFont.setPixelSize(25);
     titleFont.setWeight(QFont::DemiBold);
     titleFont.setLetterSpacing(QFont::AbsoluteSpacing, -0.3);
     painter->setFont(titleFont);
     painter->setPen(textPrimary);
 
-    const QRectF titleRect(titleAreaLeft, logoRect.top() + 1.0, titleAreaWidth, 30.0);
-    painter->drawText(titleRect, (isRtl ? Qt::AlignRight : Qt::AlignLeft) | Qt::AlignVCenter, QStringLiteral("MuseScore Studio"));
+    const QRectF titleRect(titleAreaLeft, card.top() + 182.0, titleAreaWidth, 36.0);
+    painter->drawText(titleRect, textSide | Qt::AlignVCenter, atelierTitleText);
 
     // Accent capsule badge: "Atelier · Designed for Engraving" (height 22px, radius 11px)
     QFont badgeFont(family);
@@ -367,7 +386,7 @@ void LoadingScreenView::drawAtelier(QPainter* painter)
     const qreal badgeW = std::ceil(badgeFm.horizontalAdvance(atelierBadgeText)) + 20.0;
     constexpr qreal badgeH = 22.0;
     const qreal badgeX = isRtl ? (titleRect.right() - badgeW) : titleAreaLeft;
-    const QRectF badgeRect(badgeX, logoRect.top() + 35.0, badgeW, badgeH);
+    const QRectF badgeRect(badgeX, titleRect.bottom() + 6.0, badgeW, badgeH);
 
     QPainterPath badgePath;
     badgePath.addRoundedRect(badgeRect, badgeH * 0.5, badgeH * 0.5);
@@ -386,48 +405,26 @@ void LoadingScreenView::drawAtelier(QPainter* painter)
     painter->setPen(highContrastEffective ? textPrimary : accentInk);
     painter->drawText(badgeRect, Qt::AlignCenter, atelierBadgeText);
 
-    // 3. Bottom footer bar: subtle loading indicator + "Loading…" on left, version on right
-    const qreal footerCenterY = card.bottom() - 31.0;
-
-    // Pulsing glass dot + slim 3px progress track + Loading…
-    const qreal pulse = 0.5 + 0.5 * std::sin(m_pulsePhase * loadingTwoPi);
-    constexpr qreal dotDiameter = 7.0;
-    const qreal dotX = isRtl ? (card.right() - padX - dotDiameter) : (card.left() + padX);
-    const QPointF dotCenter(dotX + dotDiameter * 0.5, footerCenterY);
-
-    if (!highContrastEffective) {
-        QColor halo = accentInk;
-        halo.setAlphaF(0.16 + 0.18 * pulse);
-        painter->setPen(Qt::NoPen);
-        painter->setBrush(halo);
-        const qreal haloR = 5.5 + 1.5 * pulse;
-        painter->drawEllipse(dotCenter, haloR, haloR);
-    }
-
-    painter->setPen(Qt::NoPen);
-    painter->setBrush(highContrastEffective ? textPrimary : accentInk);
-    painter->drawEllipse(dotCenter, dotDiameter * 0.5, dotDiameter * 0.5);
-
-    // Slim 3px progress track beside dot
-    constexpr qreal trackW = 86.0;
-    constexpr qreal trackH = 3.0;
-    const qreal trackX = isRtl ? (dotX - 12.0 - trackW) : (dotX + dotDiameter + 12.0);
-    const QRectF trackRect(trackX, footerCenterY - trackH * 0.5, trackW, trackH);
+    // 4. Bottom footer: subtle loading indicator + "Loading…" on left, version on right
+    // Slim 3px progress track
+    const QRectF trackRect = progressTrackRect();
+    const qreal footerCenterY = trackRect.center().y();
 
     QPainterPath trackPath;
-    trackPath.addRoundedRect(trackRect, trackH * 0.5, trackH * 0.5);
+    trackPath.addRoundedRect(trackRect, trackRect.height() * 0.5, trackRect.height() * 0.5);
     const QColor trackBg = highContrastEffective
                            ? (isDark ? QColor(255, 255, 255, 70) : QColor(0, 0, 0, 60))
                            : (isDark ? QColor(255, 255, 255, 28) : QColor(15, 23, 42, 24));
     painter->fillPath(trackPath, trackBg);
 
-    const qreal indicatorW = trackW * 0.38;
-    const qreal travel = trackW - indicatorW;
-    const qreal segPos = 0.5 - 0.5 * std::cos(m_pulsePhase * loadingTwoPi);
-    const qreal segX = trackRect.left() + travel * segPos;
-    QPainterPath segPath;
-    segPath.addRoundedRect(QRectF(segX, trackRect.top(), indicatorW, trackH), trackH * 0.5, trackH * 0.5);
-    painter->fillPath(segPath, highContrastEffective ? textPrimary : accentInk);
+    if (!m_hasMotion) {
+        const qreal indicatorW = trackRect.width() * progressSegmentShare;
+        const qreal segPos = 0.5 - 0.5 * std::cos(m_pulsePhase * loadingTwoPi);
+        const QRectF segment(trackRect.left() + (trackRect.width() - indicatorW) * segPos, trackRect.top(), indicatorW, trackRect.height());
+        QPainterPath segPath;
+        segPath.addRoundedRect(segment, trackRect.height() * 0.5, trackRect.height() * 0.5);
+        painter->fillPath(segPath, accentInk);
+    }
 
     // Localized "Loading…" label
     QFont statusFont(family);
@@ -436,10 +433,10 @@ void LoadingScreenView::drawAtelier(QPainter* painter)
     painter->setFont(statusFont);
     painter->setPen(textSecondary);
 
-    const qreal statusLeft = isRtl ? (card.left() + padX) : (trackRect.right() + 12.0);
-    const qreal statusWidth = isRtl ? (trackRect.left() - 12.0 - statusLeft) : (card.right() - padX - statusLeft - 120.0);
+    const qreal statusLeft = isRtl ? (card.left() + atelierPadding) : (trackRect.right() + 12.0);
+    const qreal statusWidth = isRtl ? (trackRect.left() - 12.0 - statusLeft) : (card.right() - atelierPadding - statusLeft - 120.0);
     const QRectF statusRect(statusLeft, footerCenterY - 11.0, std::max<qreal>(80.0, statusWidth), 22.0);
-    painter->drawText(statusRect, (isRtl ? Qt::AlignRight : Qt::AlignLeft) | Qt::AlignVCenter, m_message);
+    painter->drawText(statusRect, textSide | Qt::AlignVCenter, m_message);
 
     // Right: Version footer
     QFont versionFont(family);
@@ -448,12 +445,12 @@ void LoadingScreenView::drawAtelier(QPainter* painter)
     painter->setFont(versionFont);
     painter->setPen(textTertiary);
 
-    const QRectF verRect(card.left() + padX, footerCenterY - 11.0, card.width() - 2.0 * padX, 22.0);
-    painter->drawText(verRect, (isRtl ? Qt::AlignLeft : Qt::AlignRight) | Qt::AlignVCenter, atelierVersionText);
+    const QRectF verRect(card.left() + atelierPadding, footerCenterY - 11.0, card.width() - 2.0 * atelierPadding, 22.0);
+    painter->drawText(verRect, oppositeSide | Qt::AlignVCenter, atelierVersionText);
 
     painter->restore(); // end card clip
 
-    // 4. Double optical border (inner specular rim + outer lock hairline)
+    // 5. Double optical border (inner specular rim + outer lock hairline)
     if (!highContrastEffective) {
         const QRectF innerRect = card.adjusted(1.0, 1.0, -1.0, -1.0);
         QPainterPath innerPath;
