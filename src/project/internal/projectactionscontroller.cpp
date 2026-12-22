@@ -44,6 +44,7 @@ using namespace muse::actions;
 static const muse::Uri NOTATION_PAGE_URI("musescore://notation");
 static const muse::Uri HOME_PAGE_URI("musescore://home");
 static const muse::Uri NEW_SCORE_URI("musescore://project/newscore");
+static const muse::Uri ATELIER_NEW_SCORE_URI("musescore://project/ateliernewscore");
 static const muse::Uri PROJECT_PROPERTIES_URI("musescore://project/properties");
 
 static constexpr int RETRY_SAVE_BTN_ID = int(IInteractive::Button::CustomButton);
@@ -391,7 +392,8 @@ void ProjectActionsController::newProject()
         return;
     }
 
-    auto promise = interactive()->open(NEW_SCORE_URI);
+    const bool isAtelier = uiConfiguration() && uiConfiguration()->currentSkin() == "atelier";
+    auto promise = interactive()->open(isAtelier ? ATELIER_NEW_SCORE_URI : NEW_SCORE_URI);
     promise.onResolve(this, [this](const Val&) {
         extensionsProvider()->performPointAsync(EXEC_ONPOST_PROJECT_CREATED);
 

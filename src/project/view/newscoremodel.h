@@ -48,8 +48,9 @@ public:
     Q_INVOKABLE QString preferredScoreCreationMode() const;
     Q_INVOKABLE bool createScore(const QVariant& info);
 
-private:
     project::ProjectCreateOptions parseOptions(const QVariantMap& info) const;
+
+private:
     notation::DurationType noteIconToDurationType(int noteIconCode) const;
     void updatePreferredScoreCreationMode(bool isScoreCreatedFromInstruments);
 };

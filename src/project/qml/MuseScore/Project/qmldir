@@ -10,3 +10,4 @@ ScoresGridView 1.0 ScoresGridView.qml
 Message 1.0 Message.qml
 ExportPanel 1.0 ExportPanel.qml
 AtelierScoresPage 1.0 AtelierScoresPage.qml
+AtelierNewScoreDialog 1.0 AtelierNewScoreDialog.qml

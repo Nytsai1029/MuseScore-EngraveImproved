@@ -233,6 +233,7 @@ FlatButton {
             anchors.verticalCenter: parent.verticalCenter
             iconCode: root.icon
             font: root.iconFont
+            opacity: 1.0 // the button is dimmed as a whole when it is disabled
             color: root.effectiveContentColor
             visible: !isEmpty && !Boolean(root.shape)
 
@@ -246,6 +247,7 @@ FlatButton {
             anchors.verticalCenter: parent.verticalCenter
             text: root.text
             font: root.textFont
+            opacity: 1.0
             color: root.effectiveContentColor
             visible: !isEmpty
 

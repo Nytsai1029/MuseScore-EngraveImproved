@@ -26,6 +26,7 @@
 
 #include "global/modularity/ioc.h"
 #include "global/iinteractive.h"
+#include "ui/iuiconfiguration.h"
 #include "notation/iinstrumentsrepository.h"
 
 #include "global/async/asyncable.h"
@@ -36,6 +37,7 @@ class SelectInstrumentsScenario : public notation::ISelectInstrumentsScenario, p
 {
     muse::Inject<muse::IInteractive> interactive;
     muse::Inject<notation::IInstrumentsRepository> instrumentsRepository;
+    muse::Inject<muse::ui::IUiConfiguration> uiConfiguration;
 
 public:
     muse::async::Promise<notation::PartInstrumentListScoreOrder> selectInstruments() const override;

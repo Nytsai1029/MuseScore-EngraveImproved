@@ -2,6 +2,9 @@
     <qresource prefix="/">
         <file>qml/MuseScore/CommonScene/qmldir</file>
         <file>qml/MuseScore/CommonScene/TempoView.qml</file>
+        <file>qml/MuseScore/Atelier/AtDialogButtons.qml</file>
+        <file>qml/MuseScore/Atelier/AtDialogFrame.qml</file>
+        <file>qml/MuseScore/Atelier/AtDialogTitle.qml</file>
         <file>qml/MuseScore/Atelier/AtDivider.qml</file>
         <file>qml/MuseScore/Atelier/AtIcon.qml</file>
         <file>qml/MuseScore/Atelier/AtIconCatalog.js</file>

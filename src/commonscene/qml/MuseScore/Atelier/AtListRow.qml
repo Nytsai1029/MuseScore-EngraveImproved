@@ -95,6 +95,7 @@ FlatButton {
 
         NavigationFocusBorder {
             navigationCtrl: root.navigation
+            drawOutsideParent: !root.drawFocusBorderInsideRect
             border.color: AtStyle.focusRing
             border.width: AtStyle.highContrastEffective ? 2.5 : 2
         }

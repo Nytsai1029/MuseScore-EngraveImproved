@@ -69,7 +69,7 @@ GridView {
             height: root.cellHeight - prv.spacing
             width: root.cellWidth - prv.spacing
 
-            radius: 3
+            radius: ui.theme.skin === "atelier" ? 10 : 3
             isSelected: modelData.titleMajor === currentSignature.titleMajor
 
             navigation.name: keySignature.text

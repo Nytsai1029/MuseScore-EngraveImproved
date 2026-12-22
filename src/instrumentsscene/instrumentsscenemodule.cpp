@@ -75,6 +75,8 @@ void InstrumentsSceneModule::resolveImports()
     if (ir) {
         ir->registerUri(Uri("musescore://instruments/select"),
                         ContainerMeta(ContainerType::QmlDialog, "MuseScore/InstrumentsScene/InstrumentsDialog.qml"));
+        ir->registerUri(Uri("musescore://instruments/atelierselect"),
+                        ContainerMeta(ContainerType::QmlDialog, "MuseScore/InstrumentsScene/AtelierInstrumentsDialog.qml"));
     }
 }
 
