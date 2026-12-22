@@ -32,6 +32,12 @@ class ChordRest;
 class Spanner;
 class System;
 
+//! What moves with the notes of a segment
+enum class ColumnMove {
+    ThisColumn,        // the notes at the same time only: Pid::COLUMN_OFFSET
+    ThisAndFollowing   // the rest of the system too: Pid::LEADING_SPACE
+};
+
 //-------------------------------------------------------------------
 //   SegmentType
 //
@@ -247,6 +253,21 @@ public:
     void setExtraLeadingSpace(Spatium v) { m_extraLeadingSpace = v; }
     Spatium clampedLeadingSpace(Spatium wanted, bool autoplaceEnabled) const;
 
+    //! NOTE Moves this segment alone: unlike the leading space, it leaves the segments after it where they are
+    Spatium columnOffset() const { return m_columnOffset; }
+    void setColumnOffset(Spatium v) { m_columnOffset = v; }
+    Spatium clampedColumnOffset(Spatium wanted) const;
+
+    //! The nearest segment of the measure with a note or rest that is seen
+    const Segment* neighbourColumn(bool next) const;
+    //! Moves the segment by the distance, as far as it can go. Returns whether it moved
+    bool nudge(Spatium delta, ColumnMove move, bool keepAutomaticSpace = true);
+    void undoResetSpacing();
+
+    //! How far this segment can be moved until it meets its neighbours, from the start of the measure
+    double minColumnX() const;
+    double maxColumnX() const;
+
     PropertyValue getProperty(Pid propertyId) const override;
     bool setProperty(Pid propertyId, const PropertyValue&) override;
     PropertyValue propertyDefault(Pid) const override;
@@ -375,6 +396,7 @@ private:
     Fraction m_tick;    // { Fraction(0, 1) };
     Fraction m_ticks;   // { Fraction(0, 1) };
     Spatium m_extraLeadingSpace;
+    Spatium m_columnOffset;
     double m_stretch = 1.0;
     double m_widthOffset = 0.0; // part of the segment width that will not be stretched during system justification
 

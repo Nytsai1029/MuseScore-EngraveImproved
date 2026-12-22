@@ -190,7 +190,8 @@ public:
     // Segment or grace Chord whose LEADING_SPACE is edited for prev-note-distance.
     EngravingItem* prevNoteDistanceLeadingItem() const;
     Spatium clampedLeadingSpace(Spatium wanted) const;
-    void nudgeLeadingSpace(Spatium delta);
+    bool nudgeLeadingSpace(Spatium delta);
+    void resetHorizontalSpacing();
 
     NoteHeadScheme headScheme() const { return m_headScheme; }
     void updateHeadGroup(const NoteHeadGroup headGroup);
@@ -477,8 +478,6 @@ private:
     void updateRelLine(int absLine, bool undoable);
 
     static std::vector<Note*> findTiedNotes(Note* startNote, bool followPartialTies = true);
-
-    void normalizeLeftDragDelta(Segment* seg, EditData& ed, NoteEditData* ned);
 
     static String tpcUserName(int tpc, int pitch, bool explicitAccidental, bool full = false);
 

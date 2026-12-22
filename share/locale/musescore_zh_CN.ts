@@ -20997,6 +20997,11 @@ Fret %1 on strings %2</source>
         <source>slant angle</source>
         <translation>倾斜角度</translation>
     </message>
+    <message>
+        <location filename="../../src/engraving/dom/property.cpp" line="92"/>
+        <source>column offset</source>
+        <translation>列偏移</translation>
+    </message>
 </context>
 <context>
     <name>engraving/scoreorder</name>

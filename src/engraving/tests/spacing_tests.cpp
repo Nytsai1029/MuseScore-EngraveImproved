@@ -25,9 +25,11 @@
 #include <cmath>
 #include <vector>
 
+#include "dom/columndrag.h"
 #include "dom/masterscore.h"
 #include "dom/measure.h"
 #include "dom/mscore.h"
+#include "dom/note.h"
 #include "dom/segment.h"
 
 #include "rendering/score/horizontalspacing.h"
@@ -276,4 +278,95 @@ TEST_F(Engraving_SpacingTests, onlyTheStepWithTheAccidentalGetsWider)
     EXPECT_NEAR(beams.front()[2], plain, 0.001 * sp);
 
     delete score;
+}
+
+// Turning auto-place off leaves everything where it is, and moving the note then moves nothing else
+TEST_F(Engraving_SpacingTests, noteWithoutAutoplaceLeavesTheOthersAlone)
+{
+    for (bool evenStems : { false, true }) {
+        MasterScore* score = readCrossStaffBeams(evenStems);
+        ASSERT_TRUE(score);
+        const double sp = score->style().spatium();
+        Measure* measure = score->firstMeasure();
+
+        auto columns = [measure]() {
+            std::vector<double> positions;
+            for (const Segment* segment = measure->first(SegmentType::ChordRest); segment;
+                 segment = segment->next(SegmentType::ChordRest)) {
+                positions.push_back(segment->x());
+            }
+            positions.push_back(measure->width());
+            return positions;
+        };
+
+        const std::vector<double> before = columns();
+        ASSERT_EQ(before.size(), 9u);
+
+        Segment* moved = measure->first(SegmentType::ChordRest)->next(SegmentType::ChordRest)->next(SegmentType::ChordRest);
+        Note* note = toChord(moved->element(LEFT_HAND))->upNote();
+        score->startCmd(TranslatableString::untranslatable("test"));
+        note->undoChangeProperty(Pid::AUTOPLACE, false);
+        score->endCmd();
+        std::vector<double> after = columns();
+        for (size_t i = 0; i < before.size(); ++i) {
+            EXPECT_NEAR(after[i], before[i], 1e-6) << "column " << i;
+        }
+
+        score->startCmd(TranslatableString::untranslatable("test"));
+        EXPECT_TRUE(note->nudgeLeadingSpace(Spatium(-0.75)));
+        score->endCmd();
+        after = columns();
+        for (size_t i = 0; i < before.size(); ++i) {
+            EXPECT_NEAR(after[i], i == 2 ? before[i] - 0.75 * sp : before[i], 1e-6) << "column " << i;
+        }
+
+        // It is saved
+        ASSERT_TRUE(ScoreRW::saveScore(score, u"crossStaffBeams-moved.mscx"));
+        MasterScore* reopened = ScoreRW::readScore(u"crossStaffBeams-moved.mscx", true);
+        ASSERT_TRUE(reopened);
+        const Segment* column = reopened->firstMeasure()->first(SegmentType::ChordRest)
+                                ->next(SegmentType::ChordRest)->next(SegmentType::ChordRest);
+        EXPECT_NEAR(column->columnOffset().val(), -0.75, 1e-9);
+        delete reopened;
+
+        // Auto-place brings it back
+        score->startCmd(TranslatableString::untranslatable("test"));
+        note->undoChangeProperty(Pid::AUTOPLACE, true);
+        score->endCmd();
+        after = columns();
+        for (size_t i = 0; i < before.size(); ++i) {
+            EXPECT_NEAR(after[i], before[i], 1e-6) << "column " << i;
+        }
+
+        delete score;
+    }
+}
+
+// The space a note gets in a justified system is taken from the notes before it too, so it has to get more than the
+// pointer has moved. The first system is stretched to the width of the page
+TEST_F(Engraving_SpacingTests, draggedNoteStaysUnderThePointer)
+{
+    for (int index : { 1, 4, 7 }) {
+        MasterScore* score = readCrossStaffBeams(true);
+        ASSERT_TRUE(score);
+        const double sp = score->style().spatium();
+        Segment* segment = score->firstMeasure()->first(SegmentType::ChordRest);
+        for (int i = 0; i < index; ++i) {
+            segment = segment->next(SegmentType::ChordRest);
+        }
+
+        ColumnDrag drag(segment);
+        const double start = segment->pageX();
+        score->startCmd(TranslatableString::untranslatable("test"));
+        for (int step = 1; step <= 20; ++step) {
+            drag.moveTo(0.1 * step * sp, ColumnMove::ThisAndFollowing, Spatium(0.0));
+            score->doLayout();
+            EXPECT_NEAR(segment->pageX(), start + 0.1 * step * sp, 0.25 * sp) << "column " << index << ", step " << step;
+        }
+        drag.moveTo(2.0 * sp, ColumnMove::ThisAndFollowing, Spatium(0.0));
+        score->endCmd();
+        EXPECT_NEAR(segment->pageX(), start + 2.0 * sp, 0.02 * sp) << "column " << index;
+
+        delete score;
+    }
 }

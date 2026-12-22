@@ -21,6 +21,8 @@
  */
 #include "noteheadsettingsmodel.h"
 
+#include <set>
+
 #include <algorithm>
 #include <limits>
 
@@ -63,7 +65,7 @@ void NoteheadSettingsModel::createProperties()
     m_ledgerLineLengthOffsetRight = buildPropertyItem(mu::engraving::Pid::LEDGER_LINE_LENGTH_OFFSET_RIGHT);
 
     // Distance to the previous note. Computed (not stored): edits are applied through the
-    // segment's leading space, and reset restores the natural spacing.
+    // segment's column offset, and reset restores the natural spacing.
     m_prevNoteDistance = buildPropertyItem(mu::engraving::Pid::PREV_NOTE_DISTANCE,
                                            [this](const mu::engraving::Pid, const QVariant& newValue) {
         applyPrevNoteDistance(newValue);
@@ -76,13 +78,8 @@ void NoteheadSettingsModel::createProperties()
             if (!item || !item->isNote()) {
                 continue;
             }
-            Chord* chord = toNote(item)->chord();
-            if (!chord) {
-                continue;
-            }
-            EngravingItem* leadingItem = toNote(item)->prevNoteDistanceLeadingItem();
-            if (leadingItem) {
-                leadingItem->undoResetProperty(Pid::LEADING_SPACE);
+            if (toNote(item)->chord()) {
+                toNote(item)->resetHorizontalSpacing();
             }
         }
         updateNotation();
@@ -190,6 +187,7 @@ void NoteheadSettingsModel::loadProperties(const mu::engraving::PropertyIdSet& p
     // auto-place is toggled, so reload it on any of those.
     if (muse::contains(propertyIdSet, Pid::PREV_NOTE_DISTANCE)
         || muse::contains(propertyIdSet, Pid::LEADING_SPACE)
+        || muse::contains(propertyIdSet, Pid::COLUMN_OFFSET)
         || muse::contains(propertyIdSet, Pid::OFFSET)
         || muse::contains(propertyIdSet, Pid::AUTOPLACE)) {
         loadPrevNoteDistance();
@@ -239,6 +237,7 @@ void NoteheadSettingsModel::applyPrevNoteDistance(const QVariant& newValue)
     const double requestedSp = newValue.toDouble();
 
     beginCommand(muse::TranslatableString("undoableAction", "Edit %1").arg(propertyUserName(Pid::PREV_NOTE_DISTANCE)));
+    std::set<const EngravingItem*> moved; // the notes of a chord move together
     for (EngravingItem* item : m_elementList) {
         if (!item || !item->isNote()) {
             continue;
@@ -246,15 +245,11 @@ void NoteheadSettingsModel::applyPrevNoteDistance(const QVariant& newValue)
         Note* note = toNote(item);
         Chord* chord = note->chord();
         EngravingItem* leadingItem = note->prevNoteDistanceLeadingItem();
-        if (!chord || !leadingItem || !note->prevChordOnStaff()) {
+        if (!chord || !leadingItem || !note->prevChordOnStaff() || !moved.insert(leadingItem).second) {
             continue;
         }
-        // Never closer than the note's own collision minimum.
         const double targetSp = std::max(requestedSp, note->minPrevNoteDistance().val());
-        const double curSp = note->prevNoteDistance().val();
-        const Spatium extra = leadingItem->getProperty(Pid::LEADING_SPACE).value<Spatium>();
-        const Spatium newLeadingSpace = extra + Spatium(targetSp - curSp);
-        leadingItem->undoChangeProperty(Pid::LEADING_SPACE, newLeadingSpace);
+        note->nudgeLeadingSpace(Spatium(targetSp - note->prevNoteDistance().val()));
     }
     updateNotation();
     endCommand();

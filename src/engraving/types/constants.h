@@ -107,13 +107,15 @@ struct Constants
     //! MuseScore Studio and builds of the fork older than the marker ignore the attribute.
     //! In a file that was read, 0 stands for no marker: an official file, or one of the fork older than it.
     //! Raise it whenever an earlier build of the fork would no longer read correctly what this one writes.
-    static constexpr int FORK_FORMAT_VERSION = 1;
+    static constexpr int FORK_FORMAT_VERSION = 2;
     static constexpr const char* FORK_FORMAT_VERSION_ATTRIBUTE = "engraveImprovedVersion";
 
 // History of the fork's format:
 //    1  - The marker itself. Everything the fork added to the file before it has no version.
 //       - The layout fingerprint (layoutfingerprint.json inside msdz) came with it, but is a file of its own
 //         with a format number of its own: see LayoutFingerprintFile
+
+//    2  - <columnOffset> of a <Segment>: moves the notes of a segment without the ones after it
 
     constexpr static int DIVISION = 480;
     constexpr static BeatsPerSecond DEFAULT_TEMPO = 2.0; //default tempo is equal 120 bpm

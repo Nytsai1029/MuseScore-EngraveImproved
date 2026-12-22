@@ -176,6 +176,7 @@ Segment::Segment(const Segment& s)
     m_segmentType        = s.m_segmentType;
     m_tick               = s.m_tick;
     m_extraLeadingSpace  = s.m_extraLeadingSpace;
+    m_columnOffset       = s.m_columnOffset;
 
     for (EngravingItem* e : s.m_annotations) {
         add(e->clone());
@@ -1133,13 +1134,83 @@ Spatium Segment::clampedLeadingSpace(Spatium wanted, bool autoplaceEnabled) cons
         return std::max(wanted, Spatium(0.0));
     }
 
-    const Segment* previous = prevActive();
-    const double minSegX = previous
-                           ? previous->pageX()
-                           + rendering::score::HorizontalSpacing::minHorizontalDistance(previous, this, 1.0)
-                           : measure()->pageX() + style().styleMM(Sid::barNoteDistance);
-    const Spatium floorLeadingSpace = m_extraLeadingSpace + Spatium((minSegX - pageX()) / spatium());
+    const Spatium floorLeadingSpace = m_extraLeadingSpace + Spatium((minColumnX() - x()) / spatium());
     return std::max(wanted, floorLeadingSpace);
+}
+
+Spatium Segment::clampedColumnOffset(Spatium wanted) const
+{
+    const double floor = m_columnOffset.val() + (minColumnX() - x()) / spatium();
+    const double ceiling = m_columnOffset.val() + (maxColumnX() - x()) / spatium();
+    return Spatium(std::clamp(wanted.val(), std::min(floor, m_columnOffset.val()), std::max(ceiling, m_columnOffset.val())));
+}
+
+bool Segment::nudge(Spatium delta, ColumnMove move, bool keepAutomaticSpace)
+{
+    const bool isColumnOnly = move == ColumnMove::ThisColumn;
+    const Pid pid = isColumnOnly ? Pid::COLUMN_OFFSET : Pid::LEADING_SPACE;
+    const Spatium current = isColumnOnly ? m_columnOffset : m_extraLeadingSpace;
+    const Spatium wanted = isColumnOnly ? clampedColumnOffset(current + delta)
+                           : clampedLeadingSpace(current + delta, keepAutomaticSpace);
+
+    // At its limit, it does not move the other way
+    if (muse::RealIsEqual(wanted.val(), current.val()) || (wanted > current) != (delta.val() > 0.0)) {
+        return false;
+    }
+
+    undoChangeProperty(pid, wanted);
+    return true;
+}
+
+void Segment::undoResetSpacing()
+{
+    for (Pid pid : { Pid::LEADING_SPACE, Pid::COLUMN_OFFSET }) {
+        if (getProperty(pid) != propertyDefault(pid)) {
+            undoResetProperty(pid);
+        }
+    }
+}
+
+const Segment* Segment::neighbourColumn(bool next) const
+{
+    for (const Segment* s = next ? this->next() : prev(); s; s = next ? s->next() : s->prev()) {
+        if (!s->isChordRestType() || !s->isActive() || !s->enabled()) {
+            continue;
+        }
+        for (const EngravingItem* item : s->elist()) {
+            if (item && item->visible() && item->staff()->show() && !(item->isRest() && toRest(item)->isGap())) {
+                return s;
+            }
+        }
+    }
+
+    return nullptr;
+}
+
+double Segment::minColumnX() const
+{
+    if (const Segment* previous = neighbourColumn(false)) {
+        return previous->x();
+    }
+
+    // The first notes of the measure: up to the barline, or what the system begins with
+    const Segment* previous = prevActive();
+    return previous ? previous->x() + previous->minRight() : 0.0;
+}
+
+double Segment::maxColumnX() const
+{
+    if (const Segment* next = neighbourColumn(true)) {
+        return next->x();
+    }
+
+    for (const Segment* s = nextActive(); s; s = s->nextActive()) {
+        if (s->isEndBarLineType()) {
+            return s->x();
+        }
+    }
+
+    return measure()->width();
 }
 
 //---------------------------------------------------------
@@ -1153,6 +1224,8 @@ PropertyValue Segment::getProperty(Pid propertyId) const
         return m_tick;
     case Pid::LEADING_SPACE:
         return extraLeadingSpace();
+    case Pid::COLUMN_OFFSET:
+        return columnOffset();
     default:
         return EngravingItem::getProperty(propertyId);
     }
@@ -1166,6 +1239,7 @@ PropertyValue Segment::propertyDefault(Pid propertyId) const
 {
     switch (propertyId) {
     case Pid::LEADING_SPACE:
+    case Pid::COLUMN_OFFSET:
         return Spatium(0.0);
     default:
         return EngravingItem::propertyDefault(propertyId);
@@ -1183,7 +1257,12 @@ bool Segment::setProperty(Pid propertyId, const PropertyValue& v)
         setRtick(v.value<Fraction>());
         break;
     case Pid::LEADING_SPACE:
-        setExtraLeadingSpace(v.value<Spatium>());
+    case Pid::COLUMN_OFFSET:
+        if (propertyId == Pid::LEADING_SPACE) {
+            setExtraLeadingSpace(v.value<Spatium>());
+        } else {
+            setColumnOffset(v.value<Spatium>());
+        }
         for (EngravingItem* e : m_elist) {
             if (e) {
                 e->setGenerated(false);

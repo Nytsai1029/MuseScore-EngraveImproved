@@ -47,36 +47,6 @@
 using namespace mu::engraving;
 using namespace mu::engraving::rendering::score;
 
-static bool segmentHasAutoplaceDisabledChordNotes(const Segment* segment)
-{
-    if (!segment) {
-        return false;
-    }
-
-    for (const EngravingItem* item : segment->elist()) {
-        if (!item || !item->isChordRest()) {
-            continue;
-        }
-
-        const ChordRest* chordRest = toChordRest(item);
-        if (!chordRest->autoplace()) {
-            return true;
-        }
-        if (!chordRest->isChord()) {
-            continue;
-        }
-
-        const Chord* chord = toChord(chordRest);
-        for (const Note* note : chord->notes()) {
-            if (note && !note->autoplace()) {
-                return true;
-            }
-        }
-    }
-
-    return false;
-}
-
 static bool shouldIgnoreCollisionBoxes(const Segment* first, const Segment* second)
 {
     if (!first || !second) {
@@ -92,11 +62,9 @@ static bool shouldIgnoreCollisionBoxes(const Segment* first, const Segment* seco
         return false;
     }
 
-    if (!first->style().styleB(Sid::autoplaceEnabled)) {
-        return true;
-    }
-
-    return segmentHasAutoplaceDisabledChordNotes(first) || segmentHasAutoplaceDisabledChordNotes(second);
+    // A note without auto-place still counts: it leaves its place through Pid::COLUMN_OFFSET, and must not change
+    // the spacing of the notes around it
+    return !first->style().styleB(Sid::autoplaceEnabled);
 }
 
 static bool shouldIgnoreHorizontalSpacingItem(const EngravingItem* item)
@@ -603,6 +571,7 @@ void HorizontalSpacing::spaceMeasureGroup(const std::vector<Measure*>& measureGr
 
     std::vector<SegmentPosition> segmentPositions = spaceSegments(segList, startSegIdx, ctx);
     moveRightAlignedSegments(segmentPositions, ctx);
+    applyColumnOffsets(segmentPositions, size_t(std::max(startSegIdx, 0)), ctx);
 
     setPositionsAndWidths(segmentPositions);
 
@@ -1037,6 +1006,68 @@ void HorizontalSpacing::checkLargeTimeSigAgainstRightMargin(std::vector<SegmentP
     double xMaxPos = xMax - cautionaryTSSegPos.segment->minRight();
     if (xMaxPos < curTSPos) {
         cautionaryTSSegPos.xPosInSystemCoords = xMaxPos;
+    }
+}
+
+//! Moves the segments the user moved on their own (Pid::COLUMN_OFFSET). It is kept in the width offsets of the segment
+//! and of the one before it, so that justification finds the same distances to stretch as without it
+void HorizontalSpacing::applyColumnOffsets(std::vector<SegmentPosition>& placedSegments, size_t startIndex,
+                                           const HorizontalSpacingContext& ctx)
+{
+    if (ctx.system->score()->officialCompat()) {
+        return;
+    }
+
+    for (size_t i = startIndex; i < placedSegments.size(); ++i) {
+        SegmentPosition& position = placedSegments[i];
+        if (position.ignoreForSpacing || !position.segment->isChordRestType() || position.segment->columnOffset().isZero()) {
+            continue;
+        }
+
+        const double offset = position.segment->columnOffset().toMM(ctx.spatium);
+        position.xPosInSystemCoords += offset;
+        position.segment->addWidthOffset(-offset);
+        for (size_t j = i; j > 0; --j) {
+            const SegmentPosition& previous = placedSegments[j - 1];
+            if (!previous.ignoreForSpacing) {
+                if (previous.segment->isChordRestType()) {
+                    previous.segment->addWidthOffset(offset);
+                }
+                break;
+            }
+        }
+    }
+}
+
+//! A segment the user moved on its own stops at its neighbours, also when they come closer in another layout
+void HorizontalSpacing::keepMovedColumnsInOrder(Measure* measure)
+{
+    bool changed = false;
+    for (Segment& segment : measure->segments()) {
+        if (!segment.isChordRestType() || segment.columnOffset().isZero() || ignoreSegmentForSpacing(&segment)
+            || segment.score()->officialCompat()) {
+            continue;
+        }
+
+        const double least = segment.minColumnX();
+        const double x = std::max(std::min(segment.x(), segment.maxColumnX()), least);
+        const double movement = x - segment.x();
+        Segment* previous = segment.prev();
+        while (previous && ignoreSegmentForSpacing(previous)) {
+            previous = previous->prev();
+        }
+        if (muse::RealIsNull(movement) || !previous) {
+            continue;
+        }
+
+        previous->setWidth(previous->width() + movement);
+        segment.setWidth(segment.width() - movement);
+        segment.mutldata()->moveX(movement);
+        changed = true;
+    }
+
+    if (changed) {
+        measure->respaceSegments();
     }
 }
 
