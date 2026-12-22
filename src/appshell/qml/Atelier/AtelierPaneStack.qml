@@ -37,6 +37,14 @@ Item {
 
     property var entries: []
 
+    //! NOTE: whether the page is shown: nothing is kept for a page which is not
+    property bool pageVisible: true
+
+    //! NOTE: the panels which have been opened are kept, so that a pane which is opened again is there at once.
+    //! Off for panels which would go on working while they can not be seen (the meters of the mixer):
+    //! they are kept until the pane has closed
+    property bool keepPanels: true
+
     //! NOTE: tabs are always shown (with the close button), even for a single panel
     property bool alwaysShowTabs: false
 
@@ -67,10 +75,22 @@ Item {
         return openEntries.length > 0 ? openEntries[0] : null
     }
 
-    readonly property Component currentComponent: Boolean(currentEntry) ? currentEntry.component : null
+    //! NOTE: the panel which can be seen. It stays while the pane closes, so the pane does not go away empty
+    property string shownName: ""
+    readonly property string openName: Boolean(currentEntry) ? currentEntry.name : ""
+    onOpenNameChanged: {
+        if (root.openName !== "") {
+            root.shownName = root.openName
+        }
+    }
+
     readonly property real preferredSize: Boolean(currentEntry) && Boolean(currentEntry.size) ? currentEntry.size : 200
-    readonly property real contentY: tabs.visible ? tabs.height : 0
-    readonly property alias currentItem: contentLoader.item
+
+    //! NOTE: like the panel, the tabs stay while the pane closes
+    property var shownEntries: []
+    readonly property bool hasTabs: root.shownEntries.length > 0
+                                    && (root.alwaysShowTabs || root.shownEntries.length > 1)
+    readonly property real contentY: root.hasTabs ? tabs.implicitHeight : 0
 
     //! NOTE: the panel which has just been opened comes to the front
     property var prevOpenNames: []
@@ -83,16 +103,21 @@ Item {
             }
         }
         prevOpenNames = names
+
+        if (openEntries.length > 0) {
+            root.shownEntries = openEntries
+        }
     }
 
     AtTabs {
         id: tabs
 
         width: parent.width
-        visible: root.hasOpenPanels && (root.alwaysShowTabs || root.openEntries.length > 1)
+        visible: root.hasTabs
+        enabled: root.hasOpenPanels
 
-        model: root.openEntries
-        currentName: Boolean(root.currentEntry) ? root.currentEntry.name : ""
+        model: root.shownEntries
+        currentName: root.shownName
 
         navigationPanel: root.tabsNavigationPanel
         navigationRow: root.tabsNavigationRow
@@ -107,16 +132,37 @@ Item {
         }
     }
 
-    Loader {
-        id: contentLoader
+    //! NOTE: the number of the entries is the model, as the list itself is made again when a panel changes its size
+    Repeater {
+        model: root.entries.length
 
-        anchors.fill: parent
-        anchors.topMargin: root.contentY
-        clip: true
+        delegate: Loader {
+            id: panelLoader
 
-        // Bind to boolean hasOpenPanels + stable Component ref (not currentEntry object)
-        // so synchronous resizeRequested -> mixerHeight -> entries updates never loop on active.
-        active: root.visible && root.hasOpenPanels
-        sourceComponent: root.currentComponent
+            readonly property var entry: root.entries[index]
+            readonly property bool isShown: Boolean(entry) && entry.name === root.shownName
+
+            property bool wasShown: false
+            onIsShownChanged: panelLoader.wasShown = panelLoader.wasShown || panelLoader.isShown
+            Component.onCompleted: panelLoader.wasShown = panelLoader.isShown
+
+            anchors.fill: parent
+            anchors.topMargin: root.contentY
+            clip: true
+
+            active: root.pageVisible && (root.keepPanels ? panelLoader.wasShown : (panelLoader.isShown && root.visible))
+            visible: panelLoader.isShown
+            enabled: panelLoader.isShown && root.hasOpenPanels
+
+            //! NOTE: the pane moves on while a panel is made for the first time
+            asynchronous: true
+            sourceComponent: Boolean(entry) ? entry.component : null
+
+            opacity: status === Loader.Ready ? 1.0 : 0.0
+            Behavior on opacity {
+                enabled: !AtStyle.reduceMotion
+                NumberAnimation { duration: AtStyle.motionFast }
+            }
+        }
     }
 }

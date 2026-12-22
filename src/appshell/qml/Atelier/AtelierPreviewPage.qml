@@ -55,13 +55,15 @@ Item {
     readonly property bool isResizingPane: Boolean(leftResizer.isResizing || leftResizer.dragging)
                                            || Boolean(rightResizer.isResizing || rightResizer.dragging)
 
-    readonly property real centerLeft: root.leftPaneOpen
-                                       ? (AtStyle.windowMargin + leftPane.width + AtStyle.chromeGap)
-                                       : AtStyle.windowMargin
-    readonly property real centerRight: root.rightPaneOpen
-                                        ? (AtStyle.windowMargin + rightPane.width + AtStyle.chromeGap)
-                                        : AtStyle.windowMargin
+    readonly property real centerLeft: AtStyle.windowMargin
+                                        + leftPane.layoutProgress * (leftPane.width + AtStyle.chromeGap)
+    readonly property real centerRight: AtStyle.windowMargin
+                                        + rightPane.layoutProgress * (rightPane.width + AtStyle.chromeGap)
     readonly property real centerWidth: Math.max(0, root.width - centerLeft - centerRight)
+
+    //! NOTE: what is around the panes moves together with them. Not on the software renderer,
+    //! which leaves traces of the icons that move
+    readonly property bool layoutGlides: GraphicsInfo.api !== GraphicsInfo.Software
 
     property var previewPaintView: null
 
@@ -201,10 +203,13 @@ Item {
                 //! NOTE: the open parts are chosen in the toolbar
                 tabPanelAllowed: false
 
-                leftViewportInset: root.leftPaneOpen ? (leftPane.width + AtStyle.windowMargin + AtStyle.chromeGap) : 0
-                rightViewportInset: root.rightPaneOpen ? (rightPane.width + AtStyle.windowMargin + AtStyle.chromeGap) : 0
+                //! NOTE: the pages move together with the panes, and end at the same place as without the motion
+                insetsGliding: previewLeftSpring.running || previewRightSpring.running || previewDrawerSpring.running
+
+                leftViewportInset: leftPane.layoutProgress * (leftPane.width + AtStyle.windowMargin + AtStyle.chromeGap)
+                rightViewportInset: rightPane.layoutProgress * (rightPane.width + AtStyle.windowMargin + AtStyle.chromeGap)
                 topViewportInset: AtStyle.toolBarHeight + (strip.visible ? strip.height + AtStyle.chromeGap : AtStyle.chromeGap)
-                bottomViewportInset: (drawer.visible ? drawer.height + AtStyle.chromeGap : 0)
+                bottomViewportInset: drawer.layoutProgress * (drawer.height + AtStyle.chromeGap)
                                      + (statusBar.visible ? AtStyle.statusBarHeight + AtStyle.windowMargin + AtStyle.chromeGap : 0)
                 deferInsetZoomUpdate: root.isResizingPane
                 glideZoomSteps: !AtStyle.reduceMotion
@@ -269,6 +274,7 @@ Item {
             }
 
             readonly property real openProgress: Math.max(0.0, Math.min(1.0, previewLeftSpring.value))
+            readonly property real layoutProgress: root.layoutGlides ? openProgress : (root.leftPaneOpen ? 1.0 : 0.0)
             readonly property real slideOffset: AtStyle.reduceMotion ? 0 : -(1.0 - previewLeftSpring.value) * 12
 
             tier: "pane"
@@ -320,6 +326,7 @@ Item {
             }
 
             readonly property real openProgress: Math.max(0.0, Math.min(1.0, previewRightSpring.value))
+            readonly property real layoutProgress: root.layoutGlides ? openProgress : (root.rightPaneOpen ? 1.0 : 0.0)
             readonly property real slideOffset: AtStyle.reduceMotion ? 0 : (1.0 - previewRightSpring.value) * 12
 
             tier: "pane"
@@ -391,6 +398,7 @@ Item {
             }
 
             readonly property real openProgress: Math.max(0.0, Math.min(1.0, previewDrawerSpring.value))
+            readonly property real layoutProgress: root.layoutGlides ? openProgress : (drawerStack.hasOpenPanels ? 1.0 : 0.0)
 
             tier: "pane"
             backdrop: root.glassBackdrop
@@ -441,6 +449,8 @@ Item {
 
                 shell: root.shell
                 pageUri: root.pageUri
+                pageVisible: root.visible
+                keepPanels: false
                 alwaysShowTabs: true
 
                 property real mixerHeight: 368

@@ -2370,3 +2370,98 @@ TEST_F(NotationViewZoomGlideTests, PinchOnTheWayHasTheLastWord)
     EXPECT_FALSE(view->isZoomGliding());
     EXPECT_NEAR(view->currentScaling(), 0.7, 1e-9);
 }
+
+class NotationViewInsetGlideTests : public NotationViewZoomGlideTests
+{
+public:
+    void SetUp() override
+    {
+        NotationViewZoomGlideTests::SetUp();
+
+        ON_CALL(*m_style, styleValue(mu::engraving::Sid::pageWidth)).WillByDefault(Return(mu::engraving::PropertyValue(8.27)));
+        ON_CALL(*m_style, styleValue(mu::engraving::Sid::pageHeight)).WillByDefault(Return(mu::engraving::PropertyValue(11.69)));
+    }
+
+    //! NOTE A pane on the left opens, while the one on the right stays open
+    static void openPane(TestNotationPaintView& view, double progress)
+    {
+        view.setRightViewportInset(296.0);
+        view.setLeftViewportInset(308.0 * progress);
+    }
+};
+
+TEST_F(NotationViewInsetGlideTests, EndsWhereOneChangeOfTheInsetsDoes)
+{
+    for (ZoomType zoomType : { ZoomType::Percentage, ZoomType::PageWidth, ZoomType::WholePage, ZoomType::TwoPages }) {
+        for (const RectF& contentRect : { RectF(0.0, 0.0, 20000.0, 20000.0), RectF(0.0, 0.0, 600.0, 800.0) }) {
+            SCOPED_TRACE(::testing::Message() << "zoom type " << static_cast<int>(zoomType)
+                                              << ", content width " << contentRect.width());
+
+            //! [GIVEN] Two views of the same place
+            auto direct = makeView(false, contentRect);
+            auto gliding = makeView(false, contentRect);
+            for (TestNotationPaintView* view : { direct.get(), gliding.get() }) {
+                view->setMatrixInited(true);
+                openPane(*view, 0.0);
+            }
+            m_viewState->setZoomType(zoomType);
+
+            //! [WHEN] The pane is open at once in one view, and moves in the other
+            openPane(*direct, 1.0);
+
+            gliding->setInsetsGliding(true);
+            for (int step = 1; step <= 24; ++step) {
+                openPane(*gliding, step / 24.0);
+            }
+            gliding->setInsetsGliding(false);
+
+            //! [THEN] They end at the same place
+            expectSameMatrix(gliding->currentMatrix(), direct->currentMatrix());
+            EXPECT_FALSE(gliding->isInteractiveZoomActive());
+
+            m_viewState->setZoomType(ZoomType::Percentage);
+        }
+    }
+}
+
+TEST_F(NotationViewInsetGlideTests, ScoreMovesALittleInEachFrame)
+{
+    auto view = makeView(false);
+    view->setMatrixInited(true);
+    openPane(*view, 0.0);
+
+    view->setInsetsGliding(true);
+    double previous = view->currentMatrix().dx();
+    for (int step = 1; step <= 24; ++step) {
+        openPane(*view, step / 24.0);
+        const double current = view->currentMatrix().dx();
+        EXPECT_GT(current, previous);
+        EXPECT_LT(current - previous, 20.0);
+        previous = current;
+    }
+    view->setInsetsGliding(false);
+}
+
+TEST_F(NotationViewInsetGlideTests, ScrollOnTheWayIsKept)
+{
+    auto still = makeView(false);
+    auto scrolled = makeView(false);
+
+    for (TestNotationPaintView* view : { still.get(), scrolled.get() }) {
+        view->setMatrixInited(true);
+        openPane(*view, 0.0);
+        view->setInsetsGliding(true);
+        openPane(*view, 0.5);
+    }
+
+    //! [WHEN] The user scrolls while the pane opens
+    scrolled->moveCanvas(0.0, -150.0);
+
+    for (TestNotationPaintView* view : { still.get(), scrolled.get() }) {
+        openPane(*view, 1.0);
+        view->setInsetsGliding(false);
+    }
+
+    EXPECT_NEAR(scrolled->currentMatrix().dx(), still->currentMatrix().dx(), 1e-6);
+    EXPECT_NEAR(scrolled->currentMatrix().dy(), still->currentMatrix().dy() - 75.0, 1e-6);
+}
