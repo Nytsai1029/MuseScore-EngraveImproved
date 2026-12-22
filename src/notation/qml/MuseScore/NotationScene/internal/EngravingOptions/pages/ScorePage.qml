@@ -51,7 +51,7 @@ EoPage {
 
         EoCustom {
             title: qsTrc("EditStyleBase", "Automatically load style settings based on font")
-            hint: qsTrc("notation/engravingoptions", "MuseScore Studio will change the style to suit the font better.")
+            hint: qsTrc("notation/engravingoptions", "MuseScore Engrave Improved will change the style to suit the font better.")
             fullWidth: false
 
             component: AtSwitch {

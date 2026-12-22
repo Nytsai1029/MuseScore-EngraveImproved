@@ -14,6 +14,9 @@
 <?define ProgIdSuffix="$(var.CPACK_PACKAGE_VERSION_MAJOR)"?>
 <?endif?>
 
+<!-- A ProgID may have at most 39 characters, including the type and ProgIdSuffix -->
+<?define ProgIdPrefix="MuseScoreEngraveImproved"?>
+
 <Wix xmlns="http://schemas.microsoft.com/wix/2006/wi" RequiredVersion="3.6.3303.0">
 
     <Product Id="$(var.CPACK_WIX_PRODUCT_GUID)"
@@ -68,7 +71,9 @@
         <Property Id="WixShellExecTarget" Value="[#CM_FP_bin.$(var.ExeName)]" />
         <CustomAction Id="LaunchApplication" BinaryKey="WixCA" DllEntry="WixShellExec" Impersonate="yes" />
 
-        <Component Id="RegisterTypes" Directory="TARGETDIR" Guid="76707452-ee26-4f9a-9650-2cf2c70a6448">
+        <!-- Share no GUID, ProgID or registry value with the installer of the official MuseScore Studio: Windows Installer
+             treats components with the same GUID as one, and uninstalling either app removes the values both have written -->
+        <Component Id="RegisterTypes" Directory="TARGETDIR" Guid="e723660b-728f-4d9c-87e1-64fa1db0f23c">
             <!-- In order to work with Default Programs -->
             <?define CapabilitiesKey="SOFTWARE\$(var.ShortProdName)\Capabilities"?>
             <RegistryKey Root="$(var.RegistryRoot)" Key="$(var.CapabilitiesKey)">
@@ -80,21 +85,17 @@
 
                 <!-- File associations -->
                 <RegistryKey Key="FileAssociations">
-                    <RegistryValue Name=".mscz" Value="MuseScore.mscz.$(var.ProgIdSuffix)" Type="string" />
-                    <RegistryValue Name=".mscx" Value="MuseScore.mscx.$(var.ProgIdSuffix)" Type="string" />
-                    <RegistryValue Name=".mscs" Value="MuseScore.mscs.$(var.ProgIdSuffix)" Type="string" />
+                    <RegistryValue Name=".msdz" Value="$(var.ProgIdPrefix).msdz.$(var.ProgIdSuffix)" Type="string" />
+                    <RegistryValue Name=".mscz" Value="$(var.ProgIdPrefix).mscz.$(var.ProgIdSuffix)" Type="string" />
+                    <RegistryValue Name=".mscx" Value="$(var.ProgIdPrefix).mscx.$(var.ProgIdSuffix)" Type="string" />
+                    <RegistryValue Name=".mscs" Value="$(var.ProgIdPrefix).mscs.$(var.ProgIdSuffix)" Type="string" />
                     <!-- TODO: Add other file types here too? -->
                 </RegistryKey>
 
                 <!-- MIME associations -->
                 <RegistryKey Key="MIMEAssociations">
-                    <RegistryValue Name="application/x-musescore" Value="MuseScore.mscz.$(var.ProgIdSuffix)" Type="string" />
-                    <RegistryValue Name="application/x-musescore+xml" Value="MuseScore.mscx.$(var.ProgIdSuffix)" Type="string" />
-                </RegistryKey>
-
-                <!-- URL associations -->
-                <RegistryKey Key="UrlAssociations">
-                    <RegistryValue Name="musescore" Value="MuseScore.Url.musescore.$(var.ProgIdSuffix)" Type="string" />
+                    <RegistryValue Name="application/x-musescore" Value="$(var.ProgIdPrefix).mscz.$(var.ProgIdSuffix)" Type="string" />
+                    <RegistryValue Name="application/x-musescore+xml" Value="$(var.ProgIdPrefix).mscx.$(var.ProgIdSuffix)" Type="string" />
                 </RegistryKey>
 
                 <!-- Open verb (TODO: this entry does not seem to be mentioned anywhere in the documentation, so does it make sense?) -->
@@ -112,6 +113,7 @@
             <!-- Extend to the "open with" list + Win7 jump menu pinning  -->
             <RegistryKey Root="$(var.RegistryRoot)" Key="SOFTWARE\Classes\Applications\$(var.ExeKey)">
                 <RegistryKey Key="SupportedTypes">
+                    <RegistryValue Name=".msdz" Value="" Type="string" />
                     <RegistryValue Name=".mscz" Value="" Type="string" />
                     <RegistryValue Name=".mscx" Value="" Type="string" />
                     <RegistryValue Name=".mscs" Value="" Type="string" />
@@ -149,71 +151,48 @@
 
             <!-- Register ProgIDs -->
             <!-- Instead of using WiX's/MSI's ProgId functionality, we use the registry directly for more control -->
+            <!-- MSDZ -->
+            <RegistryKey Root="$(var.RegistryRoot)" Key="SOFTWARE\Classes\$(var.ProgIdPrefix).msdz.$(var.ProgIdSuffix)">
+                <RegistryValue Value="MuseScore Engrave Improved File" Type="string" />
+                <RegistryValue Key="DefaultIcon" Value="[INSTALL_ROOT]bin\$(var.ExeName),1" Type="string" />
+                <RegistryValue Key="shell\open\command" Value="&quot;[INSTALL_ROOT]bin\$(var.ExeName)&quot; &quot;%1&quot;" Type="string" />
+            </RegistryKey>
+            <?ifndef MUSE_APP_IS_PRERELEASE?>
+            <RegistryValue Root="$(var.RegistryRoot)" Key="SOFTWARE\Classes\$(var.ProgIdPrefix).msdz\CurVer" Value="$(var.ProgIdPrefix).msdz.$(var.ProgIdSuffix)" Type="string" />
+            <?endif?>
+
+            <RegistryKey Root="$(var.RegistryRoot)" Key="SOFTWARE\Classes\.msdz">
+                <?ifndef MUSE_APP_IS_PRERELEASE?>
+                <RegistryValue Value="$(var.ProgIdPrefix).msdz.$(var.ProgIdSuffix)" Type="string" />
+                <?endif?>
+                <RegistryValue Key="OpenWithProgids" Name="$(var.ProgIdPrefix).msdz.$(var.ProgIdSuffix)" Value="" Type="string" />
+            </RegistryKey>
+
+            <!-- The types of the official app: only listed under "Open with"; their default handler and content type are
+                 left to the official installer -->
             <!-- MSCZ -->
-            <RegistryKey Root="$(var.RegistryRoot)" Key="SOFTWARE\Classes\MuseScore.mscz.$(var.ProgIdSuffix)">
+            <RegistryKey Root="$(var.RegistryRoot)" Key="SOFTWARE\Classes\$(var.ProgIdPrefix).mscz.$(var.ProgIdSuffix)">
                 <RegistryValue Value="MuseScore File" Type="string" />
                 <RegistryValue Key="DefaultIcon" Value="[INSTALL_ROOT]bin\$(var.ExeName),1" Type="string" />
                 <RegistryValue Key="shell\open\command" Value="&quot;[INSTALL_ROOT]bin\$(var.ExeName)&quot; &quot;%1&quot;" Type="string" />
             </RegistryKey>
-            <?ifndef MUSE_APP_IS_PRERELEASE?>
-            <RegistryValue Root="$(var.RegistryRoot)" Key="SOFTWARE\Classes\MuseScore.mscz\CurVer" Value="MuseScore.mscz.$(var.ProgIdSuffix)" Type="string" />
-            <?endif?>
-
-            <RegistryKey Root="$(var.RegistryRoot)" Key="SOFTWARE\Classes\.mscz">
-                <?ifndef MUSE_APP_IS_PRERELEASE?>
-                <RegistryValue Value="MuseScore.mscz.$(var.ProgIdSuffix)" Type="string" />
-                <?endif?>
-                <RegistryValue Name="Content Type" Value="application/x-musescore" Type="string" />
-            </RegistryKey>
+            <RegistryValue Root="$(var.RegistryRoot)" Key="SOFTWARE\Classes\.mscz\OpenWithProgids" Name="$(var.ProgIdPrefix).mscz.$(var.ProgIdSuffix)" Value="" Type="string" />
 
             <!-- MSCX -->
-            <RegistryKey Root="$(var.RegistryRoot)" Key="SOFTWARE\Classes\MuseScore.mscx.$(var.ProgIdSuffix)">
+            <RegistryKey Root="$(var.RegistryRoot)" Key="SOFTWARE\Classes\$(var.ProgIdPrefix).mscx.$(var.ProgIdSuffix)">
                 <RegistryValue Value="MuseScore Uncompressed File" Type="string" />
                 <RegistryValue Key="DefaultIcon" Value="[INSTALL_ROOT]bin\$(var.ExeName),2" Type="string" />
                 <RegistryValue Key="shell\open\command" Value="&quot;[INSTALL_ROOT]bin\$(var.ExeName)&quot; &quot;%1&quot;" Type="string" />
             </RegistryKey>
-            <?ifndef MUSE_APP_IS_PRERELEASE?>
-            <RegistryValue Root="$(var.RegistryRoot)" Key="SOFTWARE\Classes\MuseScore.mscx\CurVer" Value="MuseScore.mscx.$(var.ProgIdSuffix)" Type="string" />
-            <?endif?>
-
-            <RegistryKey Root="$(var.RegistryRoot)" Key="SOFTWARE\Classes\.mscx">
-                <?ifndef MUSE_APP_IS_PRERELEASE?>
-                <RegistryValue Value="MuseScore.mscx.$(var.ProgIdSuffix)" Type="string" />
-                <?endif?>
-                <RegistryValue Name="Content Type" Value="application/x-musescore+xml" Type="string" />
-            </RegistryKey>
+            <RegistryValue Root="$(var.RegistryRoot)" Key="SOFTWARE\Classes\.mscx\OpenWithProgids" Name="$(var.ProgIdPrefix).mscx.$(var.ProgIdSuffix)" Value="" Type="string" />
 
             <!-- MSCS -->
-            <RegistryKey Root="$(var.RegistryRoot)" Key="SOFTWARE\Classes\MuseScore.mscs.$(var.ProgIdSuffix)">
+            <RegistryKey Root="$(var.RegistryRoot)" Key="SOFTWARE\Classes\$(var.ProgIdPrefix).mscs.$(var.ProgIdSuffix)">
                 <RegistryValue Value="MuseScore Uncompressed File" Type="string" />
                 <RegistryValue Key="DefaultIcon" Value="[INSTALL_ROOT]bin\$(var.ExeName),1" Type="string" />
                 <RegistryValue Key="shell\open\command" Value="&quot;[INSTALL_ROOT]bin\$(var.ExeName)&quot; &quot;%1&quot;" Type="string" />
             </RegistryKey>
-            <?ifndef MUSE_APP_IS_PRERELEASE?>
-            <RegistryValue Root="$(var.RegistryRoot)" Key="SOFTWARE\Classes\MuseScore.mscs\CurVer" Value="MuseScore.mscs.$(var.ProgIdSuffix)" Type="string" />
-            <?endif?>
-
-            <RegistryKey Root="$(var.RegistryRoot)" Key="SOFTWARE\Classes\.mscs">
-                <?ifndef MUSE_APP_IS_PRERELEASE?>
-                <RegistryValue Value="MuseScore.mscs.$(var.ProgIdSuffix)" Type="string" />
-                <?endif?>
-                <RegistryValue Name="Content Type" Value="application/x-musescore+xml" Type="string" />
-            </RegistryKey>
-
-            <!-- musescore URL scheme -->
-            <RegistryKey Root="$(var.RegistryRoot)" Key="SOFTWARE\Classes\MuseScore.Url.musescore.$(var.ProgIdSuffix)">
-                <RegistryValue Value="MuseScore URL" Type="string" />
-                <RegistryValue Key="DefaultIcon" Value="[INSTALL_ROOT]bin\$(var.ExeName),1" Type="string" />
-                <RegistryValue Key="shell\open\command" Value="&quot;[INSTALL_ROOT]bin\$(var.ExeName)&quot; &quot;%1&quot;" Type="string" />
-            </RegistryKey>
-            <?ifndef MUSE_APP_IS_PRERELEASE?>
-            <RegistryValue Root="$(var.RegistryRoot)" Key="SOFTWARE\Classes\MuseScore.Url.musescore\CurVer" Value="MuseScore.Url.musescore.$(var.ProgIdSuffix)" Type="string" />
-            <?endif?>
-
-            <RegistryKey Root="$(var.RegistryRoot)" Key="SOFTWARE\Classes\musescore">
-                <RegistryValue Name="URL Protocol" Value="" Type="string" />
-                <RegistryValue Value="URL:MuseScore URL" Type="string" />
-            </RegistryKey>
+            <RegistryValue Root="$(var.RegistryRoot)" Key="SOFTWARE\Classes\.mscs\OpenWithProgids" Name="$(var.ProgIdPrefix).mscs.$(var.ProgIdSuffix)" Value="" Type="string" />
         </Component>
 
         <FeatureRef Id="ProductFeature">

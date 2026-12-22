@@ -1957,7 +1957,6 @@
         <translation type="unfinished">Musical symbols font:</translation>
     </message>
     <message>
-        <location filename="../../src/notation/view/widgets/editstyle.ui" line="353"/>
         <source>MuseScore Studio will change the style to suit the font better</source>
         <translation type="unfinished">MuseScore Studio will change the style to suit the font better</translation>
     </message>
@@ -4166,6 +4165,11 @@ space unit</extracomment>
         <location filename="../../src/notation/view/widgets/editstyle.ui" line="12532"/>
         <source>Reset &apos;Autoplace min. distance&apos; value</source>
         <translation type="unfinished">Reset &apos;Autoplace min. distance&apos; value</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/view/widgets/editstyle.ui" line="353"/>
+        <source>MuseScore Engrave Improved will change the style to suit the font better</source>
+        <translation type="unfinished">MuseScore Engrave Improved will change the style to suit the font better</translation>
     </message>
     <message>
         <location filename="../../src/notation/view/widgets/editstyle.ui" line="7677"/>
@@ -6697,9 +6701,13 @@ followed by dashes</translation>
         <translation type="unfinished">Full screen</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/internal/applicationuiactions.cpp" line="66"/>
         <source>&amp;About MuseScore Studio…</source>
         <translation type="unfinished">&amp;About MuseScore Studio…</translation>
+    </message>
+    <message>
+        <location filename="../../src/appshell/internal/applicationuiactions.cpp" line="66"/>
+        <source>&amp;About MuseScore Engrave Improved…</source>
+        <translation type="unfinished">&amp;About MuseScore Engrave Improved…</translation>
     </message>
     <message>
         <location filename="../../src/appshell/internal/applicationuiactions.cpp" line="71"/>
@@ -11285,9 +11293,6 @@ followed by dashes</translation>
         <translation type="unfinished">Application menu</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/platform/win/AppTitleBar.qml" line="93"/>
-        <location filename="../../src/appshell/view/mainwindowtitleprovider.cpp" line="104"/>
-        <location filename="../../src/appshell_web/view/mainwindowtitleprovider.cpp" line="104"/>
         <source>MuseScore Studio</source>
         <translation type="unfinished">MuseScore Studio</translation>
     </message>
@@ -11345,11 +11350,19 @@ This action will not delete any of your scores.</translation>
     </message>
     <message>
         <location filename="../../src/appshell/internal/applicationactioncontroller.cpp" line="365"/>
+        <source>Would you like to restart MuseScore Engrave Improved now?</source>
+        <translation type="unfinished">Would you like to restart MuseScore Engrave Improved now?</translation>
+    </message>
+    <message>
+        <location filename="../../src/appshell/internal/applicationactioncontroller.cpp" line="366"/>
+        <source>MuseScore Engrave Improved needs to be restarted for these changes to take effect.</source>
+        <translation type="unfinished">MuseScore Engrave Improved needs to be restarted for these changes to take effect.</translation>
+    </message>
+    <message>
         <source>Would you like to restart MuseScore Studio now?</source>
         <translation type="unfinished">Would you like to restart MuseScore Studio now?</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/internal/applicationactioncontroller.cpp" line="366"/>
         <source>MuseScore Studio needs to be restarted for these changes to take effect.</source>
         <translation type="unfinished">MuseScore Studio needs to be restarted for these changes to take effect.</translation>
     </message>
@@ -11624,13 +11637,24 @@ The name of the score and the number of its pages, e.g. &quot;Träumerei · 2 pa
         <source>Nudge %1 sp · Ctrl 1 sp · Shift 0.25 sp</source>
         <translation type="unfinished">Nudge %1 sp · Ctrl 1 sp · Shift 0.25 sp</translation>
     </message>
+    <message>
+        <location filename="../../src/appshell/qml/platform/win/AppTitleBar.qml" line="93"/>
+        <location filename="../../src/appshell/view/mainwindowtitleprovider.cpp" line="104"/>
+        <location filename="../../src/appshell_web/view/mainwindowtitleprovider.cpp" line="104"/>
+        <source>MuseScore Engrave Improved</source>
+        <translation type="unfinished">MuseScore Engrave Improved</translation>
+    </message>
 </context>
 <context>
     <name>appshell/about</name>
     <message>
-        <location filename="../../src/appshell/qml/AboutDialog.qml" line="37"/>
         <source>About MuseScore Studio</source>
         <translation type="unfinished">About MuseScore Studio</translation>
+    </message>
+    <message>
+        <location filename="../../src/appshell/qml/AboutDialog.qml" line="37"/>
+        <source>About MuseScore Engrave Improved</source>
+        <translation type="unfinished">About MuseScore Engrave Improved</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/AboutDialog.qml" line="148"/>
@@ -11734,9 +11758,13 @@ Published under the &lt;a href=&quot;%1&quot;&gt;GNU General Public License vers
         <translation type="unfinished">Watch video</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/FirstLaunchSetup/ThemesPage.qml" line="34"/>
         <source>Welcome to MuseScore Studio</source>
         <translation type="unfinished">Welcome to MuseScore Studio</translation>
+    </message>
+    <message>
+        <location filename="../../src/appshell/qml/FirstLaunchSetup/ThemesPage.qml" line="34"/>
+        <source>Welcome to MuseScore Engrave Improved</source>
+        <translation type="unfinished">Welcome to MuseScore Engrave Improved</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/FirstLaunchSetup/ThemesPage.qml" line="35"/>
@@ -12858,6 +12886,11 @@ Published under the &lt;a href=&quot;%1&quot;&gt;GNU General Public License vers
     </message>
     <message>
         <location filename="../../src/appshell/view/preferences/appearancepreferencesmodel.cpp" line="150"/>
+        <source>%1 is used the next time MuseScore Engrave Improved starts.</source>
+        <extracomment>%1 is the name of a look of the user interface, e.g. &quot;Atelier&quot;</extracomment>
+        <translation type="unfinished">%1 is used the next time MuseScore Engrave Improved starts.</translation>
+    </message>
+    <message>
         <source>%1 is used the next time MuseScore Studio starts.</source>
         <extracomment>%1 is the name of a look of the user interface, e.g. &quot;Atelier&quot;</extracomment>
         <translation type="unfinished">%1 is used the next time MuseScore Studio starts.</translation>
@@ -13482,6 +13515,10 @@ Published under the &lt;a href=&quot;%1&quot;&gt;GNU General Public License vers
     </message>
     <message>
         <location filename="../../src/framework/diagnostics/internal/savediagnosticfilesscenario.cpp" line="39"/>
+        <source>This will create a .zip file with information about your MuseScore Engrave Improved setup to help developers diagnose any problems you are having. You can inspect the contents of this file before sending it to anyone.</source>
+        <translation type="unfinished">This will create a .zip file with information about your MuseScore Engrave Improved setup to help developers diagnose any problems you are having. You can inspect the contents of this file before sending it to anyone.</translation>
+    </message>
+    <message>
         <source>This will create a .zip file with information about your MuseScore Studio setup to help developers diagnose any problems you are having. You can inspect the contents of this file before sending it to anyone.</source>
         <translation type="unfinished">This will create a .zip file with information about your MuseScore Studio setup to help developers diagnose any problems you are having. You can inspect the contents of this file before sending it to anyone.</translation>
     </message>
@@ -41209,9 +41246,13 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">The font of the notes, rests, clefs and every other music symbol. With ‘Automatically load style settings based on font’ on, the line thicknesses and distances which the font recommends are loaded with it.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ScorePage.qml" line="54"/>
         <source>MuseScore Studio will change the style to suit the font better.</source>
         <translation type="unfinished">MuseScore Studio will change the style to suit the font better.</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ScorePage.qml" line="54"/>
+        <source>MuseScore Engrave Improved will change the style to suit the font better.</source>
+        <translation type="unfinished">MuseScore Engrave Improved will change the style to suit the font better.</translation>
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ScorePage.qml" line="80"/>
@@ -50270,9 +50311,13 @@ failed.</translation>
         <translation type="unfinished">Drumset file too old</translation>
     </message>
     <message>
-        <location filename="../../src/palette/view/widgets/customizekitdialog.cpp" line="620"/>
         <source>MuseScore Studio may not be able to load this drumset file.</source>
         <translation type="unfinished">MuseScore Studio may not be able to load this drumset file.</translation>
+    </message>
+    <message>
+        <location filename="../../src/palette/view/widgets/customizekitdialog.cpp" line="620"/>
+        <source>MuseScore Engrave Improved may not be able to load this drumset file.</source>
+        <translation type="unfinished">MuseScore Engrave Improved may not be able to load this drumset file.</translation>
     </message>
     <message>
         <location filename="../../src/palette/view/widgets/customizekitdialog.cpp" line="653"/>
@@ -52681,6 +52726,10 @@ failed: %2</translation>
     </message>
     <message>
         <location filename="../../src/notation/internal/notationactioncontroller.cpp" line="2614"/>
+        <source>This file contains errors that could cause MuseScore Engrave Improved to malfunction. Please fix those at the earliest, to prevent crashes and further corruptions.</source>
+        <translation type="unfinished">This file contains errors that could cause MuseScore Engrave Improved to malfunction. Please fix those at the earliest, to prevent crashes and further corruptions.</translation>
+    </message>
+    <message>
         <source>This file contains errors that could cause MuseScore Studio to malfunction. Please fix those at the earliest, to prevent crashes and further corruptions.</source>
         <translation type="unfinished">This file contains errors that could cause MuseScore Studio to malfunction. Please fix those at the earliest, to prevent crashes and further corruptions.</translation>
     </message>
@@ -52795,6 +52844,11 @@ failed: %2</translation>
         <translation type="unfinished">This file was saved using a newer version of MuseScore Studio. Opening it anyway may cause missing elements, display issues, or problems when saving. Please visit &lt;a href=&quot;%1&quot;&gt;MuseScore.org&lt;/a&gt; to obtain the latest version.</translation>
     </message>
     <message>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="869"/>
+        <source>This file contains errors that could cause MuseScore Engrave Improved to malfunction.</source>
+        <translation type="unfinished">This file contains errors that could cause MuseScore Engrave Improved to malfunction.</translation>
+    </message>
+    <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="903"/>
         <source>Cannot read file %1</source>
         <translation type="unfinished">Cannot read file %1</translation>
@@ -52804,7 +52858,6 @@ failed: %2</translation>
         <translation type="unfinished">This file was saved using a newer version of MuseScore Studio. Please visit &lt;a href=&quot;%1&quot;&gt;MuseScore.org&lt;/a&gt; to obtain the latest version.</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="869"/>
         <source>This file contains errors that could cause MuseScore Studio to malfunction.</source>
         <translation type="unfinished">This file contains errors that could cause MuseScore Studio to malfunction.</translation>
     </message>
@@ -52824,97 +52877,101 @@ failed: %2</translation>
         <translation type="unfinished">This file does not exist or cannot be accessed at the moment.</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="911"/>
         <source>This file could not be opened. Please make sure that MuseScore Studio has permission to read this file.</source>
         <translation type="unfinished">This file could not be opened. Please make sure that MuseScore Studio has permission to read this file.</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="918"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="911"/>
+        <source>This file could not be opened. Please make sure that MuseScore Engrave Improved has permission to read this file.</source>
+        <translation type="unfinished">This file could not be opened. Please make sure that MuseScore Engrave Improved has permission to read this file.</translation>
+    </message>
+    <message>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="919"/>
         <source>An error occurred while reading this file.</source>
         <translation type="unfinished">An error occurred while reading this file.</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="970"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="971"/>
         <source>All supported files</source>
         <translation type="unfinished">All supported files</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="971"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="972"/>
         <source>MuseScore files</source>
         <translation type="unfinished">MuseScore files</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="972"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="973"/>
         <source>MusicXML files</source>
         <translation type="unfinished">MusicXML files</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="973"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="974"/>
         <source>MIDI files</source>
         <translation type="unfinished">MIDI files</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="974"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="975"/>
         <source>MuseData files</source>
         <translation type="unfinished">MuseData files</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="975"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="976"/>
         <source>Capella files</source>
         <translation type="unfinished">Capella files</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="976"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="977"/>
         <source>BB files (experimental)</source>
         <translation type="unfinished">BB files (experimental)</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="977"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="978"/>
         <source>Overture / Score Writer files (experimental)</source>
         <translation type="unfinished">Overture / Score Writer files (experimental)</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="978"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="979"/>
         <source>Bagpipe Music Writer files (experimental)</source>
         <translation type="unfinished">Bagpipe Music Writer files (experimental)</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="979"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="980"/>
         <source>Guitar Pro files</source>
         <translation type="unfinished">Guitar Pro files</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="980"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="981"/>
         <source>Power Tab Editor files (experimental)</source>
         <translation type="unfinished">Power Tab Editor files (experimental)</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="981"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="982"/>
         <source>MEI files</source>
         <translation type="unfinished">MEI files</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="982"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="983"/>
         <source>TablEdit files (experimental)</source>
         <translation type="unfinished">TablEdit files (experimental)</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="983"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="984"/>
         <source>Uncompressed MuseScore folders (experimental)</source>
         <translation type="unfinished">Uncompressed MuseScore folders (experimental)</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="984"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="985"/>
         <source>MuseScore developer files</source>
         <translation type="unfinished">MuseScore developer files</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="985"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="986"/>
         <source>MuseScore backup files</source>
         <translation type="unfinished">MuseScore backup files</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="997"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="998"/>
         <source>Open</source>
         <translation type="unfinished">Open</translation>
     </message>
@@ -53519,6 +53576,10 @@ failed: %2</translation>
     </message>
     <message>
         <location filename="../../src/project/qml/MuseScore/Project/internal/Migration/MigrationContentForPre362.qml" line="156"/>
+        <source>Please note: score layouts will be affected by improvements to MuseScore Engrave Improved</source>
+        <translation type="unfinished">Please note: score layouts will be affected by improvements to MuseScore Engrave Improved</translation>
+    </message>
+    <message>
         <source>Please note: score layouts will be affected by improvements to MuseScore Studio</source>
         <translation type="unfinished">Please note: score layouts will be affected by improvements to MuseScore Studio</translation>
     </message>

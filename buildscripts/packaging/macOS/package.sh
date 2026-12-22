@@ -1,11 +1,10 @@
 #!/bin/bash
 
-# LONG_NAME is used for dmg naming, LONGER_NAME is used when renaming the .app later. LONGER_NAME can't be updated
-# to "MuseScore Studio" yet, as it will prevent users from seeing the prompt asking them to replace an old version
-# of MuseScore (potentially resulting in 2 copies of version 4). This will be updated on the next major release.
+# LONG_NAME is used for dmg naming, LONGER_NAME is used when renaming the .app later. LONGER_NAME must differ from
+# the "MuseScore 4" of the official app, which would otherwise be replaced in the Applications folder.
 APPNAME=mscore
 LONG_NAME="MuseScore-Studio"
-LONGER_NAME="MuseScore 4"
+LONGER_NAME="MuseScore Engrave Improved 4"
 VERSION=0
 
 while [[ "$#" -gt 0 ]]; do
