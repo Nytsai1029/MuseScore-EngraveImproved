@@ -116,6 +116,7 @@ struct Constants
 //         with a format number of its own: see LayoutFingerprintFile
 
 //    2  - <columnOffset> of a <Segment>: moves the notes of a segment without the ones after it
+//       - <rigidLeadingSpace> of a <Segment>: the part of its <leadingSpace> that leaves all other distances alone
 //       - <ignoreCollisions> of a <Segment>: what auto-place off did to its spacing before, see CompatUtils
 
     constexpr static int DIVISION = 480;

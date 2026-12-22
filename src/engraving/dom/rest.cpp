@@ -740,7 +740,7 @@ void Rest::editDrag(EditData& editData)
 
     if (editData.modifiers & ShiftModifier) {
         const Spatium deltaSp = Spatium(editData.delta.x() / spatium());
-        seg->undoChangeProperty(Pid::LEADING_SPACE, seg->extraLeadingSpace() + deltaSp);
+        seg->nudge(deltaSp, ColumnMove::ThisAndFollowing);
     } else {
         setOffset(offset() + editData.evtDelta);
     }
@@ -755,7 +755,7 @@ void Rest::editDrag(EditData& editData)
 bool Rest::nudgeLeadingSpace(Spatium delta)
 {
     Segment* seg = segment();
-    return seg && seg->nudge(delta, autoplace() ? ColumnMove::ThisAndFollowing : ColumnMove::ThisColumn);
+    return seg && seg->nudge(delta, ColumnMove::ThisAndFollowing, autoplace());
 }
 
 //---------------------------------------------------------

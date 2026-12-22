@@ -3827,6 +3827,8 @@ void TRead::read(Segment* s, XmlReader& e, ReadContext& ctx)
             e.skipCurrentElement();
         } else if (tag == "leadingSpace") {
             s->setExtraLeadingSpace(Spatium(e.readDouble()));
+        } else if (tag == "rigidLeadingSpace") {
+            s->setRigidLeadingSpace(Spatium(e.readDouble()));
         } else if (tag == "columnOffset") {
             s->setColumnOffset(Spatium(e.readDouble()));
         } else if (tag == "ignoreCollisions") {

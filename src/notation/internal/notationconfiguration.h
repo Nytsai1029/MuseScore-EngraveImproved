@@ -349,7 +349,7 @@ private:
     muse::async::Notification m_isSnappedToGridChanged;
     muse::async::Notification m_engraveNudgeStepChanged;
     bool m_isNoteSpacingToolSelected = false;
-    bool m_isNoteSpacingOfOneColumn = true;
+    bool m_isNoteSpacingOfOneColumn = false;
     muse::async::Notification m_noteSpacingToolChanged;
     muse::async::Notification m_isLedgerGuidesVisibleChanged;
 

@@ -2692,6 +2692,9 @@ void TWrite::write(const Segment* item, XmlWriter& xml, WriteContext&)
     xml.startElement(item);
     if (!item->extraLeadingSpace().isZero()) {
         xml.tag("leadingSpace", item->extraLeadingSpace().val());
+        if (!item->rigidLeadingSpace().isZero() && !item->score()->officialCompat()) {
+            xml.tag("rigidLeadingSpace", item->rigidLeadingSpace().val());
+        }
     }
     if (writeColumnOffset) {
         xml.tag("columnOffset", item->columnOffset().val());

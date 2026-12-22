@@ -233,7 +233,7 @@ public:
     virtual muse::async::Notification engraveNudgeStepChanged() const = 0;
 
     //! NOTE The tool of the Engrave mode: the elements one by one, or the space between the notes.
-    //! With the latter, either the notes at one time are moved, or all the notes after them too. Not saved
+    //! With the latter, the notes after those which are moved go with them, or stay where they are. Not saved
     virtual bool isNoteSpacingToolSelected() const = 0;
     virtual void setIsNoteSpacingToolSelected(bool selected) = 0;
     virtual bool isNoteSpacingOfOneColumn() const = 0;

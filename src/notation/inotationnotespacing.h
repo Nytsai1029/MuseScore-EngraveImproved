@@ -53,7 +53,7 @@ public:
     virtual void selectNextColumn(MoveDirection direction) = 0;
 
     struct DragOptions {
-        bool columnOnly = true;     // or everything after it in the system too
+        bool columnOnly = false;    // or everything after it too, so that only the distance before it changes
         double snapDistance = 0.0;  // how near an even spacing attracts the column
     };
 

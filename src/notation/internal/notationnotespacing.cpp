@@ -316,7 +316,13 @@ void NotationNoteSpacing::drag(double distance, const DragOptions& options)
         places.push_back({ before->pageX() + gap(twoBefore, before) - stemShift(before, column),
                            { { twoBefore, before }, { before, column } } });
     }
-    if (options.columnOnly) {
+    if (!options.columnOnly) {
+        if (isEquallyLong(before, column, column, after)) {
+            // The column after it moves along
+            places.push_back({ before->pageX() + gap(column, after) - stemShift(before, column),
+                               { { before, column }, { column, after } } });
+        }
+    } else {
         if (isEquallyLong(before, column, column, after)) {
             places.push_back({ 0.5 * (before->pageX() + after->pageX() + stemShift(column, after) - stemShift(before, column)),
                                { { before, column }, { column, after } } });
@@ -332,16 +338,16 @@ void NotationNoteSpacing::drag(double distance, const DragOptions& options)
     double nearest = options.snapDistance;
     double snapped = distance;
     for (const Place& place : places) {
-        const double away = std::abs(place.x - m_drag->startX() - distance);
+        const double distanceToPlace = m_drag->distanceTo(place.x);
+        const double away = std::abs(distanceToPlace - distance);
         if (away < nearest) {
             nearest = away;
-            snapped = place.x - m_drag->startX();
+            snapped = distanceToPlace;
             m_evenGaps = place.evenGaps;
         }
     }
 
-    m_drag->moveTo(snapped, options.columnOnly ? ColumnMove::ThisColumn : ColumnMove::ThisAndFollowing,
-                   column->clampedLeadingSpace(Spatium(-1000.0), false));
+    m_drag->moveTo(snapped, options.columnOnly ? ColumnMove::ThisColumn : ColumnMove::ThisAndFollowing);
     score()->update();
     m_interaction->notifyAboutDragChanged();
 }
@@ -371,10 +377,23 @@ void NotationNoteSpacing::nudge(MoveDirection direction, double stepSp, bool col
         std::reverse(columns.begin(), columns.end());
     }
 
-    change(TranslatableString("undoableAction", "Change note spacing"), [&columns, delta, columnOnly]() {
+    change(TranslatableString("undoableAction", "Change note spacing"), [this, &columns, delta, columnOnly]() {
         bool changed = false;
-        for (Segment* column : columns) {
-            changed |= column->nudge(delta, columnOnly ? ColumnMove::ThisColumn : ColumnMove::ThisAndFollowing, false);
+        if (columnOnly) {
+            for (Segment* column : columns) {
+                changed |= column->nudge(delta, ColumnMove::ThisColumn);
+            }
+            return changed;
+        }
+
+        // In a justified system, the other notes make room, so the distance is right only after some corrections
+        static constexpr int PASSES = 3;
+        std::vector<ColumnDrag> moves(columns.begin(), columns.end());
+        for (int pass = 0; pass < PASSES; ++pass) {
+            for (ColumnDrag& move : moves) {
+                changed |= move.moveTo(delta.toMM(move.segment()->spatium()), ColumnMove::ThisAndFollowing);
+            }
+            score()->update();
         }
         return changed;
     });

@@ -90,11 +90,13 @@ static void useForkLayout(MasterScore* score)
     score->style().set(Sid::stemCustomLengthSecondLine, 3.25);
     score->style().set(Sid::crossStaffBeamEvenStems, true);
 
-    // Notes the user moved on their own
+    // Notes the user moved, on their own and with everything after them
     int index = 0;
     for (Segment* segment = score->firstSegment(SegmentType::ChordRest); segment; segment = segment->next1(SegmentType::ChordRest)) {
         if (++index % 5 == 0) {
             segment->setColumnOffset(Spatium(index % 2 == 0 ? 0.4 : -0.3));
+        } else if (index % 5 == 2) {
+            segment->undoChangeProperty(Pid::LEADING_SPACE, Spatium(index % 2 == 0 ? 0.6 : -0.4));
         }
     }
     score->setLayoutAll();
@@ -203,7 +205,8 @@ TEST_F(Engraving_OfficialExportTests, savedFileHasNoForkSettings)
     ASSERT_TRUE(reopened);
 
     const std::string text(xml.constChar(), xml.size());
-    for (const char* name : { "columnOffset", "crossStaffBeamEvenStems", "keepEqualDurationSpacing", "useDefaultBeamSlantRules", "useDefaultStemShorteningRules",
+    for (const char* name : { "columnOffset", "rigidLeadingSpace",
+                              "crossStaffBeamEvenStems", "keepEqualDurationSpacing", "useDefaultBeamSlantRules", "useDefaultStemShorteningRules",
                               "stemCustomLengthFirstLine", "showAlignmentGuides", "LedgerLineLength" }) {
         EXPECT_EQ(text.find(name), std::string::npos) << name;
     }

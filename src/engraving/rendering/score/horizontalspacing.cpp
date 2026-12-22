@@ -87,6 +87,19 @@ static bool shouldIgnoreCollisionBoxes(const Segment* first, const Segment* seco
     return !first->style().styleB(Sid::autoplaceEnabled) || isSpacedAsBefore(first) || isSpacedAsBefore(second);
 }
 
+//! The part of the leading space that moves a segment and everything after it: see Segment::rigidLeadingSpace
+static double rigidLeadingSpace(const Segment* segment)
+{
+    const bool isUsed = segment->isChordRestType() && !segment->score()->officialCompat();
+    return isUsed ? segment->rigidLeadingSpace().toMM(segment->spatium()) : 0.0;
+}
+
+//! The part that takes part in the spacing
+static double spacedLeadingSpace(const Segment* segment)
+{
+    return segment->extraLeadingSpace().toMM(segment->spatium()) - rigidLeadingSpace(segment);
+}
+
 static bool shouldIgnoreHorizontalSpacingItem(const EngravingItem* item)
 {
     if (!item) {
@@ -591,7 +604,7 @@ void HorizontalSpacing::spaceMeasureGroup(const std::vector<Measure*>& measureGr
 
     std::vector<SegmentPosition> segmentPositions = spaceSegments(segList, startSegIdx, ctx);
     moveRightAlignedSegments(segmentPositions, ctx);
-    applyColumnOffsets(segmentPositions, size_t(std::max(startSegIdx, 0)), ctx);
+    applyMovements(segmentPositions, size_t(std::max(startSegIdx, 0)), ctx);
 
     setPositionsAndWidths(segmentPositions);
 
@@ -644,7 +657,7 @@ std::vector<HorizontalSpacing::SegmentPosition> HorizontalSpacing::spaceSegments
         // Hung leftmost extra widens the previous CR (nextSegLeadingSpace steal) and must
         // not also shift the EndBarLine itself — at system end that pushes the barline
         // past the right margin and the extra is lost.
-        double leadingSpace = curSeg->extraLeadingSpace().toMM(ctx.spatium);
+        double leadingSpace = spacedLeadingSpace(curSeg);
         placedSegments.back().xPosInSystemCoords += leadingSpace;
         // Rigidly carry the leading-space shift into the running cursor so that every
         // following segment moves with it. Without this, a negative leading space (a note
@@ -677,8 +690,7 @@ std::vector<HorizontalSpacing::SegmentPosition> HorizontalSpacing::spaceSegments
                 }
             }
             if (nextSeg) {
-                double nextSegLeadingSpace = nextSeg->extraLeadingSpace().toMM(ctx.spatium)
-                                             + hungGraceLeftmostExtraMM(nextSeg);
+                double nextSegLeadingSpace = spacedLeadingSpace(nextSeg) + hungGraceLeftmostExtraMM(nextSeg);
                 if (!muse::RealIsNull(nextSegLeadingSpace)) {
                     nextSegLeadingSpace = std::max(nextSegLeadingSpace, -chordRestSegWidth);
                     curSeg->addWidthOffset(nextSegLeadingSpace);
@@ -1030,32 +1042,91 @@ void HorizontalSpacing::checkLargeTimeSigAgainstRightMargin(std::vector<SegmentP
     }
 }
 
-//! Moves the segments the user moved on their own (Pid::COLUMN_OFFSET). It is kept in the width offsets of the segment
-//! and of the one before it, so that justification finds the same distances to stretch as without it
-void HorizontalSpacing::applyColumnOffsets(std::vector<SegmentPosition>& placedSegments, size_t startIndex,
-                                           const HorizontalSpacingContext& ctx)
+//! Moves the segments the user moved, with everything after them (a rigid leading space) or on their own
+//! (Pid::COLUMN_OFFSET). As this comes after the spacing, it changes no other distance. It is kept in the width
+//! offsets of the segments, so that justification finds the same distances to stretch as without it
+void HorizontalSpacing::applyMovements(std::vector<SegmentPosition>& placedSegments, size_t startIndex,
+                                       const HorizontalSpacingContext& ctx)
 {
     if (ctx.system->score()->officialCompat()) {
         return;
     }
 
+    double shift = 0.0;
     for (size_t i = startIndex; i < placedSegments.size(); ++i) {
         SegmentPosition& position = placedSegments[i];
-        if (position.ignoreForSpacing || !position.segment->isChordRestType() || position.segment->columnOffset().isZero()) {
+        position.xPosInSystemCoords += shift;
+        if (position.ignoreForSpacing || !position.segment->isChordRestType()) {
             continue;
         }
 
+        const double space = rigidLeadingSpace(position.segment);
         const double offset = position.segment->columnOffset().toMM(ctx.spatium);
-        position.xPosInSystemCoords += offset;
-        position.segment->addWidthOffset(-offset);
-        for (size_t j = i; j > 0; --j) {
-            const SegmentPosition& previous = placedSegments[j - 1];
-            if (!previous.ignoreForSpacing) {
-                if (previous.segment->isChordRestType()) {
-                    previous.segment->addWidthOffset(offset);
-                }
-                break;
+        if (!muse::RealIsNull(space)) {
+            shift += moveWithFollowing(placedSegments, i, startIndex, space, ctx);
+        }
+        if (!muse::RealIsNull(offset)) {
+            position.xPosInSystemCoords += offset;
+            position.segment->addWidthOffset(-offset);
+            addWidthOffsetBefore(placedSegments, i, startIndex, offset);
+        }
+    }
+}
+
+//! Moves a segment, and the clef that stands before it, as far as to the notes before them. Returns how far it moved.
+//!
+//! The width offset takes the whole distance, also where the notes before stop the segment: these are only its places
+//! before justification, which may push it away from them again
+double HorizontalSpacing::moveWithFollowing(std::vector<SegmentPosition>& placedSegments, size_t index,
+                                            size_t startIndex, double distance, const HorizontalSpacingContext& ctx)
+{
+    const Segment* segment = placedSegments[index].segment;
+
+    size_t first = index;
+    double least = ctx.system->leftMargin();
+    bool hasPrevious = false;
+    for (size_t i = index; i > 0; --i) {
+        const SegmentPosition& previous = placedSegments[i - 1];
+        if (previous.ignoreForSpacing) {
+            continue;
+        }
+        if (previous.segment->measure() == segment->measure() && previous.segment->isColumn()) {
+            least = previous.xPosInSystemCoords;
+            break;
+        }
+        if (!hasPrevious && previous.segment->isRightAligned()) {
+            first = i - 1;
+            continue;
+        }
+        if (!hasPrevious) {
+            least = previous.xPosInSystemCoords + previous.segment->minRight();
+            hasPrevious = true;
+        }
+        if (previous.segment->measure() != segment->measure()) {
+            break;
+        }
+    }
+
+    const double x = placedSegments[index].xPosInSystemCoords;
+    const double movement = std::max(distance, std::min(least - x, 0.0));
+    for (size_t i = first; i <= index; ++i) {
+        placedSegments[i].xPosInSystemCoords += movement;
+    }
+    addWidthOffsetBefore(placedSegments, first, startIndex, distance);
+
+    return movement;
+}
+
+void HorizontalSpacing::addWidthOffsetBefore(const std::vector<SegmentPosition>& placedSegments, size_t index,
+                                             size_t startIndex, double offset)
+{
+    for (size_t i = index; i > startIndex; --i) {
+        const SegmentPosition& previous = placedSegments[i - 1];
+        if (!previous.ignoreForSpacing) {
+            if (previous.segment->isChordRestType()) {
+                previous.segment->addWidthOffset(offset);
             }
+            return;
         }
     }
 }
@@ -1832,7 +1903,7 @@ double HorizontalSpacing::computeMinMeasureWidth(Measure* m)
         return minWidth;
     }
 
-    double startPosition = firstCRSegment->x() - firstCRSegment->minLeft();
+    double startPosition = firstCRSegment->x() - firstCRSegment->minLeft() - rigidLeadingSpace(firstCRSegment);
     if (firstCRSegment->hasAccidentals()) {
         startPosition -= style.styleMM(Sid::barAccidentalDistance);
     } else {
@@ -1853,6 +1924,11 @@ void HorizontalSpacing::enforceMinimumMeasureWidths(const std::vector<Measure*> 
             continue; // minimum mmRest width is already enforced during spacing
         }
         double minWidth = computeMinMeasureWidth(measure);
+        for (const Segment& segment : measure->segments()) {
+            if (!ignoreSegmentForSpacing(&segment)) {
+                minWidth += rigidLeadingSpace(&segment); // the measure gets wider by it, or narrower
+            }
+        }
         double diff = minWidth - measure->width();
         if (diff > 0) {
             stretchMeasureToTargetWidth(measure, minWidth);
