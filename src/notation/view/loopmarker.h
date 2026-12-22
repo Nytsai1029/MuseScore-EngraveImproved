@@ -46,6 +46,9 @@ public:
 
     void paint(muse::draw::Painter* painter);
 
+    //! NOTE All that is painted
+    muse::RectF paintedRect() const;
+
 private:
     muse::RectF resolveMarkerRectByTick(muse::midi::tick_t tick) const;
 

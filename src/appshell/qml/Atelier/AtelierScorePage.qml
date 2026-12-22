@@ -211,6 +211,7 @@ Item {
                                         ? AtStyle.statusBarHeight + AtStyle.windowMargin + AtStyle.chromeGap
                                         : AtStyle.windowMargin)
                 deferInsetZoomUpdate: leftResizer.dragging || rightResizer.dragging
+                glideZoomSteps: !AtStyle.reduceMotion
 
                 Component.onCompleted: {
                     root.notationView = notationView.paintView

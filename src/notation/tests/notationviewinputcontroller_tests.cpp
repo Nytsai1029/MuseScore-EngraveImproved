@@ -1170,6 +1170,9 @@ public:
     using AbstractNotationPaintView::tileCache;
     using AbstractNotationPaintView::inputController;
     using AbstractNotationPaintView::paint;
+    using AbstractNotationPaintView::advanceZoomGlide;
+    using AbstractNotationPaintView::isZoomGliding;
+    using AbstractNotationPaintView::currentMatrix;
 
     void resetAndInit(std::optional<ZoomType> zoomType)
     {
@@ -1181,9 +1184,15 @@ public:
 
     RectF m_contentRect;
     std::optional<ZoomType> m_initialZoomType;
+    bool m_canGlide = false;
 
 protected:
     void onNotationSetup() override {}
+
+    bool canGlideZoom() const override
+    {
+        return m_canGlide;
+    }
 
     RectF notationContentRect() const override
     {
@@ -2204,4 +2213,160 @@ TEST_F(NotationViewViewportInsetsTests, TileCache_MultiSegmentSpannerSelectionIn
     paintView.invalidateSelectionTiles();
     EXPECT_FALSE(paintView.tileCache().isFullInvalidationPending());
     EXPECT_EQ(paintView.tileCache().pendingDirtyRectCount(), slur->spannerSegments().size());
+}
+
+//! NOTE Everything that a view needs to be zoomed
+class NotationViewZoomGlideTests : public NotationViewViewportInsetsTests
+{
+public:
+    void SetUp() override
+    {
+        NotationViewViewportInsetsTests::SetUp();
+
+        ON_CALL(*m_notation, viewState()).WillByDefault(Return(m_viewState));
+        ON_CALL(*m_notation, painting()).WillByDefault(Return(m_painting));
+        ON_CALL(*m_notation, interaction()).WillByDefault(Return(m_interaction));
+        ON_CALL(*m_notation, viewMode()).WillByDefault(Return(ViewMode::PAGE));
+        ON_CALL(*m_interaction, noteInput()).WillByDefault(Return(m_noteInput));
+        ON_CALL(*m_selection, isNone()).WillByDefault(Return(true));
+        ON_CALL(*m_playbackCtrl, isPlaying()).WillByDefault(Return(false));
+        ON_CALL(*m_configuration, backgroundUseColor()).WillByDefault(Return(true));
+        ON_CALL(*m_configuration, backgroundColor()).WillByDefault(Return(QColor(21, 22, 26)));
+        ON_CALL(*m_configuration, backgroundWallpaper()).WillByDefault(ReturnRef(m_emptyPixmap));
+        ON_CALL(*m_configuration, isLimitCanvasScrollArea()).WillByDefault(Return(false));
+        ON_CALL(*m_uiConfig, currentTheme()).WillByDefault(ReturnRef(m_emptyTheme));
+
+        m_ioc = std::make_unique<ScopedPaintViewIoc>(m_configuration, m_uiConfig, m_uiCtxResolver, m_dispatcher,
+                                                     m_globalContext, m_playbackCtrl);
+    }
+
+    std::unique_ptr<TestNotationPaintView> makeView(bool glide,
+                                                    const RectF& contentRect = RectF(0.0, 0.0, 20000.0, 20000.0))
+    {
+        auto view = std::make_unique<TestNotationPaintView>();
+        view->setWidth(1440.0);
+        view->setHeight(900.0);
+        view->setTileCacheEnabled(true);
+        view->load();
+        view->setNotation(m_notation);
+        view->m_canGlide = glide;
+        view->m_contentRect = contentRect;
+
+        muse::draw::Transform matrix;
+        matrix.translate(-137.0, 59.0);
+        matrix.scale(0.5, 0.5);
+        view->setMatrix(matrix);
+        return view;
+    }
+
+    static int runGlide(TestNotationPaintView& view)
+    {
+        int frames = 0;
+        while (view.isZoomGliding() && frames < 1000) {
+            view.advanceZoomGlide(1.0 / 120.0);
+            ++frames;
+        }
+        return frames;
+    }
+
+    static void expectSameMatrix(const muse::draw::Transform& actual, const muse::draw::Transform& expected)
+    {
+        EXPECT_NEAR(actual.m11(), expected.m11(), 1e-9);
+        EXPECT_NEAR(actual.m22(), expected.m22(), 1e-9);
+        EXPECT_NEAR(actual.dx(), expected.dx(), 1e-6);
+        EXPECT_NEAR(actual.dy(), expected.dy(), 1e-6);
+    }
+
+    std::shared_ptr<TestNotationViewState> m_viewState = std::make_shared<TestNotationViewState>();
+    std::shared_ptr<RecordingNotationPainting> m_painting = std::make_shared<RecordingNotationPainting>();
+    std::shared_ptr<TestNotationNoteInput> m_noteInput = std::make_shared<TestNotationNoteInput>();
+    std::shared_ptr<NiceMock<muse::ui::UiConfigurationMock> > m_uiConfig
+        = std::make_shared<NiceMock<muse::ui::UiConfigurationMock> >();
+    std::shared_ptr<TestUiContextResolver> m_uiCtxResolver = std::make_shared<TestUiContextResolver>();
+    std::shared_ptr<TestActionsDispatcher> m_dispatcher = std::make_shared<TestActionsDispatcher>();
+    std::shared_ptr<NiceMock<playback::PlaybackControllerMock> > m_playbackCtrl
+        = std::make_shared<NiceMock<playback::PlaybackControllerMock> >();
+    const QPixmap m_emptyPixmap;
+    const muse::ui::ThemeInfo m_emptyTheme;
+    std::unique_ptr<ScopedPaintViewIoc> m_ioc;
+};
+
+TEST_F(NotationViewZoomGlideTests, EndsWhereTheSameStepWithoutMotionDoes)
+{
+    //! [GIVEN] A long score, and one which is smaller than the view, so that it is kept in the middle
+    for (const RectF& contentRect : { RectF(0.0, 0.0, 20000.0, 20000.0), RectF(0.0, 0.0, 300.0, 400.0) }) {
+        //! [GIVEN] Two views of the same place, one of which shows a step of the zoom as a motion
+        auto direct = makeView(false, contentRect);
+        auto gliding = makeView(true, contentRect);
+
+        //! [WHEN] Both are zoomed in
+        direct->zoomIn();
+        gliding->zoomIn();
+
+        //! [THEN] One is there at once, and the other is on its way
+        EXPECT_FALSE(direct->isZoomGliding());
+        ASSERT_TRUE(gliding->isZoomGliding());
+        gliding->advanceZoomGlide(1.0 / 120.0);
+        EXPECT_GT(gliding->currentScaling(), 0.5);
+        EXPECT_LT(gliding->currentScaling(), direct->currentScaling());
+        EXPECT_TRUE(gliding->isInteractiveZoomActive());
+
+        //! [THEN] At the end they are at the same place, and the sharp tiles do not have to wait
+        EXPECT_LT(runGlide(*gliding), 120);
+        expectSameMatrix(gliding->currentMatrix(), direct->currentMatrix());
+        EXPECT_FALSE(gliding->isInteractiveZoomActive());
+    }
+}
+
+TEST_F(NotationViewZoomGlideTests, StepsAddUp)
+{
+    //! [GIVEN] The steps of the zoom are 5, 50, 100, 150 and 1600 percent
+    auto view = makeView(true);
+
+    //! [WHEN] The button is pressed again before the first step has ended
+    view->zoomIn();
+    view->advanceZoomGlide(1.0 / 120.0);
+    view->zoomIn();
+
+    //! [THEN] The second step goes on from the end of the first
+    runGlide(*view);
+    EXPECT_NEAR(view->currentScaling(), m_configuration->scalingFromZoomPercentage(150), 1e-9);
+
+    //! [WHEN] The other button is pressed on the way
+    view->zoomIn();
+    view->advanceZoomGlide(1.0 / 120.0);
+    view->zoomOut();
+    runGlide(*view);
+    EXPECT_NEAR(view->currentScaling(), m_configuration->scalingFromZoomPercentage(150), 1e-9);
+}
+
+TEST_F(NotationViewZoomGlideTests, ScrollOnTheWayIsKept)
+{
+    auto still = makeView(true);
+    auto scrolled = makeView(true);
+
+    for (TestNotationPaintView* view : { still.get(), scrolled.get() }) {
+        view->zoomIn();
+        view->advanceZoomGlide(1.0 / 120.0);
+    }
+
+    scrolled->moveCanvas(0.0, 200.0);
+    runGlide(*still);
+    runGlide(*scrolled);
+
+    EXPECT_NEAR(scrolled->currentScaling(), still->currentScaling(), 1e-9);
+    EXPECT_GT(scrolled->currentMatrix().dy(), still->currentMatrix().dy() + 90.0);
+}
+
+TEST_F(NotationViewZoomGlideTests, PinchOnTheWayHasTheLastWord)
+{
+    auto view = makeView(true);
+    view->zoomIn();
+    view->advanceZoomGlide(1.0 / 120.0);
+
+    view->setScaling(0.7, PointF(300.0, 300.0));
+    view->advanceZoomGlide(1.0 / 120.0);
+
+    EXPECT_FALSE(view->isZoomGliding());
+    EXPECT_NEAR(view->currentScaling(), 0.7, 1e-9);
 }

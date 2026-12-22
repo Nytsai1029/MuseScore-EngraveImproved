@@ -55,6 +55,12 @@ constexpr double INTERACTIVE_ZOOM_MAX_RATIO = 2.25;
 constexpr double INTERACTIVE_ZOOM_FILL_BUDGET_MS = 4.0;
 constexpr int INTERACTIVE_ZOOM_MAX_TILES_PER_FRAME = 2;
 
+//! NOTE How long the sharp tiles for a new zoom may be painted in one frame, while the old ones are still shown
+constexpr double REFINE_BUDGET_MS = 4.0;
+
+//! NOTE The refined tiles are drawn once out of sight, so that their textures are uploaded one frame after another
+constexpr float REFINE_PARKING_OFFSET = 1e6f;
+
 struct TileCoord {
     int col = 0;
     int row = 0;
@@ -84,6 +90,23 @@ struct MountedTileInfo {
 
     bool operator==(const MountedTileInfo& o) const { return coord == o.coord && generation == o.generation; }
 };
+
+struct TileRange {
+    int colMin = 0;
+    int colMax = -1;
+    int rowMin = 0;
+    int rowMax = -1;
+};
+
+inline uint32_t toScaleKey(qreal pixelScale)
+{
+    return static_cast<uint32_t>(std::lround(pixelScale * 10000.0));
+}
+
+inline bool isUsableZoomRatio(qreal ratio)
+{
+    return ratio >= INTERACTIVE_ZOOM_MIN_RATIO && ratio <= INTERACTIVE_ZOOM_MAX_RATIO;
+}
 
 inline void setPremultipliedVertexColor(QSGGeometry::ColoredPoint2D& v, const QColor& c)
 {
@@ -125,11 +148,17 @@ public:
 
         m_bgContainer = new QSGNode();
         m_tileTransformNode = new QSGTransformNode();
+        m_refineParkingNode = new QSGTransformNode();
         m_overlayContainer = new QSGNode();
         m_continuousPanelContainer = new QSGNode();
 
+        QMatrix4x4 parking;
+        parking.translate(REFINE_PARKING_OFFSET, REFINE_PARKING_OFFSET, 0.0f);
+        m_refineParkingNode->setMatrix(parking);
+
         appendChildNode(m_bgContainer);
         appendChildNode(m_tileTransformNode);
+        appendChildNode(m_refineParkingNode);
         appendChildNode(m_overlayContainer);
         appendChildNode(m_continuousPanelContainer);
     }
@@ -138,10 +167,38 @@ public:
     {
         // Delete child QSGImageNodes BEFORE textures owned by m_tileMap / unique_ptrs are destroyed.
         clearMountedTiles();
+        clearRefinement();
         clearOverlayNode();
         clearContinuousPanelNode();
         clearBgNodes();
         m_tileMap.clear();
+    }
+
+    void unparkRefinedTiles()
+    {
+        while (QSGNode* child = m_refineParkingNode->firstChild()) {
+            m_refineParkingNode->removeChildNode(child);
+            delete child;
+        }
+    }
+
+    void clearRefinement()
+    {
+        unparkRefinedTiles();
+        m_refineTileMap.clear();
+        m_refineScaleKey = 0;
+        m_refinePixelScale = 0.0;
+    }
+
+    //! NOTE The refined tiles take the place of the scaled ones, all at once
+    void adoptRefinement()
+    {
+        clearMountedTiles();
+        unparkRefinedTiles();
+        m_tileMap = std::move(m_refineTileMap);
+        m_scaleKey = m_refineScaleKey;
+        m_cachedPixelScale = m_refinePixelScale;
+        clearRefinement();
     }
 
     void clearBgNodes()
@@ -191,6 +248,7 @@ public:
             m_overlayNode = nullptr;
         }
         m_overlayTex.reset();
+        m_overlayFillsView = false;
     }
 
     void clearContinuousPanelNode()
@@ -206,6 +264,7 @@ public:
 
     void evictAllTiles()
     {
+        clearRefinement();
         clearMountedTiles();
         m_tileMap.clear();
         m_cachedPixelScale = 0.0;
@@ -246,10 +305,17 @@ public:
     double m_lastTilePaintMs = 0.0;
     QImage m_scratchTileImg;
 
+    QSGTransformNode* m_refineParkingNode = nullptr;
+    std::unordered_map<TileCoord, CachedTile, TileCoordHash> m_refineTileMap;
+    uint32_t m_refineScaleKey = 0;
+    qreal m_refinePixelScale = 0.0;
+
     QSGNode* m_overlayContainer = nullptr;
     QSGImageNode* m_overlayNode = nullptr;
     std::unique_ptr<QSGTexture> m_overlayTex;
     QImage m_scratchOverlayImg;
+    bool m_overlayFillsView = false;
+    QRectF m_overlayWorldRect;
 
     QSGNode* m_continuousPanelContainer = nullptr;
     QSGImageNode* m_continuousPanelNode = nullptr;
@@ -452,25 +518,167 @@ QSGNode* ScoreTileCache::sync(QSGNode* oldNode, QQuickWindow* window, const Sync
     // ---------------------------------------------------------
     const qreal dpr = params.dpr > 0.0 ? params.dpr : 1.0;
     const qreal pixelScale = params.scaling * dpr;
-    const uint32_t scaleKey = static_cast<uint32_t>(std::lround(pixelScale * 10000.0));
+    const uint32_t scaleKey = toScaleKey(pixelScale);
     const uint32_t dprKey = static_cast<uint32_t>(std::lround(dpr * 1000.0));
     const int tilePhys = std::max(64, static_cast<int>(std::lround(TILE_LOGICAL_SIZE * dpr)));
     const double invPixelScale = 1.0 / pixelScale;
+
+    // Physical-pixel snapped transform at rest guarantees 1:1 texel alignment and zero subpixel seams;
+    // while scaled tiles are shown, the exact continuous GPU scale + translation is applied instead.
+    const qreal txPhys = std::round(params.tx * dpr);
+    const qreal tyPhys = std::round(params.ty * dpr);
 
     const bool hardEvict = m_invalidateAll
                            || root->m_dprKey != dprKey
                            || root->m_styleEpoch != m_styleEpoch
                            || root->m_mipmapEnabled != params.mipmapEnabled;
-    const bool scaleMismatch = (root->m_scaleKey != scaleKey);
-    const qreal liveScaleRatio = (root->m_cachedPixelScale > 0.0)
-                                 ? (pixelScale / root->m_cachedPixelScale) : 0.0;
-    const bool useLiveScaledTiles = params.interactiveZoom
-                                    && !hardEvict
-                                    && scaleMismatch
+
+    // An edit is shown at once, so nothing stays on screen from before it (except during a zoom, as the tiles
+    // which the edit has touched are then painted again one after another)
+    const bool canKeepScaledTiles = !hardEvict
                                     && !root->m_tileMap.empty()
                                     && root->m_cachedPixelScale > 0.0
-                                    && liveScaleRatio >= INTERACTIVE_ZOOM_MIN_RATIO
-                                    && liveScaleRatio <= INTERACTIVE_ZOOM_MAX_RATIO;
+                                    && (params.interactiveZoom || m_dirtyRects.empty());
+
+    auto visibleTiles = [&](qreal tilePixelScale) {
+        TileRange range;
+        if (toScaleKey(tilePixelScale) != scaleKey) {
+            const double tileSize = static_cast<double>(tilePhys) / tilePixelScale;
+            range.colMin = static_cast<int>(std::floor(-params.tx / params.scaling / tileSize));
+            range.colMax = static_cast<int>(std::floor(((w - params.tx) / params.scaling - 1e-6) / tileSize));
+            range.rowMin = static_cast<int>(std::floor(-params.ty / params.scaling / tileSize));
+            range.rowMax = static_cast<int>(std::floor(((h - params.ty) / params.scaling - 1e-6) / tileSize));
+        } else {
+            range.colMin = static_cast<int>(std::floor((-txPhys) / tilePhys));
+            range.colMax = static_cast<int>(std::floor((w * dpr - txPhys - 1.0) / tilePhys));
+            range.rowMin = static_cast<int>(std::floor((-tyPhys) / tilePhys));
+            range.rowMax = static_cast<int>(std::floor((h * dpr - tyPhys - 1.0) / tilePhys));
+        }
+        return range;
+    };
+
+    auto paintTile = [&](const TileCoord& coord, const RectF& tileLogicalRect, qreal tilePixelScale) -> CachedTile {
+        QElapsedTimer timer;
+        timer.start();
+
+        if (root->m_scratchTileImg.width() != tilePhys || root->m_scratchTileImg.height() != tilePhys) {
+            root->m_scratchTileImg = QImage(tilePhys, tilePhys, QImage::Format_ARGB32_Premultiplied);
+            root->m_scratchTileImg.setDevicePixelRatio(1.0);
+        }
+        root->m_scratchTileImg.fill(Qt::transparent);
+
+        {
+            QPainter qp(&root->m_scratchTileImg);
+            qp.setRenderHint(QPainter::Antialiasing, true);
+            qp.setRenderHint(QPainter::TextAntialiasing, true);
+            // Match QSGDefaultPainterNode's (m_matrix * baseTransform) so worldTransform().m11() == tilePixelScale.
+            qp.setWorldTransform(QTransform(tilePixelScale, 0.0, 0.0, tilePixelScale,
+                                            -static_cast<qreal>(coord.col) * tilePhys,
+                                            -static_cast<qreal>(coord.row) * tilePhys));
+            muse::draw::Painter mup(&qp, "ScoreTile");
+            params.paintScoreTile(&mup, tileLogicalRect);
+        }
+
+        QQuickWindow::CreateTextureOptions opts = QQuickWindow::TextureHasAlphaChannel;
+        if (params.mipmapEnabled) {
+            opts |= QQuickWindow::TextureHasMipmaps;
+        }
+
+        CachedTile entry;
+        entry.texture.reset(window->createTextureFromImage(root->m_scratchTileImg, opts));
+        entry.logicalRect = tileLogicalRect;
+        entry.lastUsedTick = ++root->m_lruTick;
+        entry.generation = root->m_nextGeneration++;
+
+        root->m_lastTilePaintMs = static_cast<double>(timer.nsecsElapsed()) * 1e-6;
+        return entry;
+    };
+
+    // Paints the next sharp tiles for the scale within the budget; returns true when all the visible ones are ready.
+    auto refineTiles = [&](qreal tilePixelScale) {
+        const uint32_t refineKey = toScaleKey(tilePixelScale);
+        if (root->m_refineScaleKey != refineKey) {
+            root->clearRefinement();
+            root->m_refineScaleKey = refineKey;
+            root->m_refinePixelScale = tilePixelScale;
+        }
+
+        const double tileSize = static_cast<double>(tilePhys) / root->m_refinePixelScale;
+        const TileRange range = visibleTiles(root->m_refinePixelScale);
+        const qreal nodeSpan = static_cast<qreal>(tilePhys) / dpr;
+
+        QElapsedTimer refineTimer;
+        refineTimer.start();
+        double longestTileMs = 0.0;
+        bool painted = false;
+
+        for (int row = range.rowMin; row <= range.rowMax; ++row) {
+            for (int col = range.colMin; col <= range.colMax; ++col) {
+                const TileCoord coord { col, row };
+                const RectF rect(col * tileSize, row * tileSize, tileSize, tileSize);
+                if (root->m_refineTileMap.count(coord) || !tileIntersectsAnyPage(rect, params.pageRects)) {
+                    continue;
+                }
+
+                const double elapsedMs = static_cast<double>(refineTimer.nsecsElapsed()) * 1e-6;
+                if (painted && elapsedMs + longestTileMs > REFINE_BUDGET_MS) {
+                    return false;
+                }
+
+                CachedTile tile = paintTile(coord, rect, root->m_refinePixelScale);
+                painted = true;
+                longestTileMs = std::max(longestTileMs, root->m_lastTilePaintMs);
+
+                if (tile.texture) {
+                    QSGImageNode* parked = window->createImageNode();
+                    parked->setOwnsTexture(false);
+                    parked->setTexture(tile.texture.get());
+                    parked->setRect(QRectF(col * nodeSpan, row * nodeSpan, nodeSpan, nodeSpan));
+                    parked->setMipmapFiltering(tile.texture->hasMipmaps() ? QSGTexture::Linear : QSGTexture::None);
+                    root->m_refineParkingNode->appendChildNode(parked);
+                }
+                root->m_refineTileMap.insert_or_assign(coord, std::move(tile));
+            }
+        }
+
+        // The last textures are uploaded in this frame, so the tiles are swapped in the next one
+        return !painted;
+    };
+
+    if (!m_dirtyRects.empty()) {
+        root->clearRefinement();
+    }
+
+    if (canKeepScaledTiles && root->m_scaleKey != scaleKey) {
+        qreal refinePixelScale = 0.0;
+        if (!params.interactiveZoom) {
+            refinePixelScale = pixelScale;
+        } else if (!isUsableZoomRatio(pixelScale / root->m_cachedPixelScale)) {
+            // The zoom has gone too far for the tiles which are shown: replace them on the way. The scale goes on
+            // changing, so a set which has been started is finished as long as it is close enough
+            const bool canContinue = root->m_refinePixelScale > 0.0
+                                     && isUsableZoomRatio(pixelScale / root->m_refinePixelScale);
+            refinePixelScale = canContinue ? root->m_refinePixelScale : pixelScale;
+        }
+
+        if (refinePixelScale <= 0.0) {
+            root->clearRefinement();
+        } else if (refineTiles(refinePixelScale)) {
+            root->adoptRefinement();
+            m_hadVisualChange = true;
+        } else {
+            m_needsMoreFrames = true;
+        }
+    } else {
+        root->clearRefinement();
+    }
+
+    const bool scaleMismatch = (root->m_scaleKey != scaleKey);
+    const bool useLiveScaledTiles = canKeepScaledTiles && scaleMismatch;
+    const qreal liveScaleRatio = useLiveScaledTiles ? (pixelScale / root->m_cachedPixelScale) : 1.0;
+
+    // While the sharp tiles are on their way, no time is spent on more tiles for the old scale
+    const bool fillScaledTiles = useLiveScaledTiles && !m_needsMoreFrames;
 
     const bool fullEvict = hardEvict || (scaleMismatch && !useLiveScaledTiles);
 
@@ -514,12 +722,8 @@ QSGNode* ScoreTileCache::sync(QSGNode* oldNode, QQuickWindow* window, const Sync
 
     const qreal activePixelScale = useLiveScaledTiles ? root->m_cachedPixelScale : pixelScale;
     const double tileLogicalSize = static_cast<double>(tilePhys) / activePixelScale;
-    const qreal renderRatio = useLiveScaledTiles ? liveScaleRatio : 1.0;
+    const qreal renderRatio = liveScaleRatio;
 
-    // Physical-pixel snapped transform at rest guarantees 1:1 texel alignment and zero subpixel seams;
-    // during interactive zoom, apply exact continuous GPU scale + translation for 120 FPS smoothness.
-    const qreal txPhys = std::round(params.tx * dpr);
-    const qreal tyPhys = std::round(params.ty * dpr);
     const qreal deltaTxPhys = root->m_hasPrevTransform ? (txPhys - root->m_prevTxPhys) : 0.0;
     const qreal deltaTyPhys = root->m_hasPrevTransform ? (tyPhys - root->m_prevTyPhys) : 0.0;
 
@@ -546,64 +750,17 @@ QSGNode* ScoreTileCache::sync(QSGNode* oldNode, QQuickWindow* window, const Sync
         m_hadVisualChange = true;
     }
 
-    int colMin = 0;
-    int colMax = -1;
-    int rowMin = 0;
-    int rowMax = -1;
-    if (useLiveScaledTiles) {
-        const double visLeft = -params.tx / params.scaling;
-        const double visRight = (w - params.tx) / params.scaling;
-        const double visTop = -params.ty / params.scaling;
-        const double visBottom = (h - params.ty) / params.scaling;
-        colMin = static_cast<int>(std::floor(visLeft / tileLogicalSize));
-        colMax = static_cast<int>(std::floor((visRight - 1e-6) / tileLogicalSize));
-        rowMin = static_cast<int>(std::floor(visTop / tileLogicalSize));
-        rowMax = static_cast<int>(std::floor((visBottom - 1e-6) / tileLogicalSize));
-    } else {
-        colMin = static_cast<int>(std::floor((-txPhys) / tilePhys));
-        colMax = static_cast<int>(std::floor((w * dpr - txPhys - 1.0) / tilePhys));
-        rowMin = static_cast<int>(std::floor((-tyPhys) / tilePhys));
-        rowMax = static_cast<int>(std::floor((h * dpr - tyPhys - 1.0) / tilePhys));
-    }
+    const TileRange visible = visibleTiles(activePixelScale);
+    const int colMin = visible.colMin;
+    const int colMax = visible.colMax;
+    const int rowMin = visible.rowMin;
+    const int rowMax = visible.rowMax;
 
     auto rasterizeTile = [&](const TileCoord& coord, const RectF& tileLogicalRect) -> CachedTile* {
-        QElapsedTimer timer;
-        timer.start();
-
-        if (root->m_scratchTileImg.width() != tilePhys || root->m_scratchTileImg.height() != tilePhys) {
-            root->m_scratchTileImg = QImage(tilePhys, tilePhys, QImage::Format_ARGB32_Premultiplied);
-            root->m_scratchTileImg.setDevicePixelRatio(1.0);
-        }
-        root->m_scratchTileImg.fill(Qt::transparent);
-
-        {
-            QPainter qp(&root->m_scratchTileImg);
-            qp.setRenderHint(QPainter::Antialiasing, true);
-            qp.setRenderHint(QPainter::TextAntialiasing, true);
-            // Match QSGDefaultPainterNode's (m_matrix * baseTransform) so worldTransform().m11() == activePixelScale.
-            qp.setWorldTransform(QTransform(activePixelScale, 0.0, 0.0, activePixelScale,
-                                            -static_cast<qreal>(coord.col) * tilePhys,
-                                            -static_cast<qreal>(coord.row) * tilePhys));
-            muse::draw::Painter mup(&qp, "ScoreTile");
-            params.paintScoreTile(&mup, tileLogicalRect);
-        }
-
-        QQuickWindow::CreateTextureOptions opts = QQuickWindow::TextureHasAlphaChannel;
-        if (params.mipmapEnabled) {
-            opts |= QQuickWindow::TextureHasMipmaps;
-        }
-        std::unique_ptr<QSGTexture> tex(window->createTextureFromImage(root->m_scratchTileImg, opts));
-        if (!tex) {
+        CachedTile entry = paintTile(coord, tileLogicalRect, activePixelScale);
+        if (!entry.texture) {
             return nullptr;
         }
-
-        CachedTile entry;
-        entry.texture = std::move(tex);
-        entry.logicalRect = tileLogicalRect;
-        entry.lastUsedTick = ++root->m_lruTick;
-        entry.generation = root->m_nextGeneration++;
-
-        root->m_lastTilePaintMs = static_cast<double>(timer.nsecsElapsed()) * 1e-6;
         auto [it, _] = root->m_tileMap.insert_or_assign(coord, std::move(entry));
         return &it->second;
     };
@@ -639,7 +796,7 @@ QSGNode* ScoreTileCache::sync(QSGNode* oldNode, QQuickWindow* window, const Sync
                 // During interactive zoom-out, progressively fill newly revealed edge tiles within
                 // a tight frame budget so zooming stays locked at 120 FPS without stalling.
                 const double elapsedMs = static_cast<double>(zoomFillTimer.nsecsElapsed()) * 1e-6;
-                if (missesThisFrame < INTERACTIVE_ZOOM_MAX_TILES_PER_FRAME
+                if (fillScaledTiles && missesThisFrame < INTERACTIVE_ZOOM_MAX_TILES_PER_FRAME
                     && (missesThisFrame == 0 || elapsedMs < INTERACTIVE_ZOOM_FILL_BUDGET_MS)) {
                     cached = rasterizeTile(coord, tileLogicalRect);
                     ++missesThisFrame;
@@ -762,7 +919,20 @@ QSGNode* ScoreTileCache::sync(QSGNode* oldNode, QQuickWindow* window, const Sync
             root->clearOverlayNode();
             m_hadVisualChange = true;
         }
+    } else if (useLiveScaledTiles && root->m_overlayNode && root->m_overlayFillsView
+               && params.overlayLogicalRect.isEmpty()) {
+        // An overlay over the whole view (a selected range) is as costly as the score itself, so it is scaled together
+        // with the tiles, and painted again when they are sharp
+        const QRectF& world = root->m_overlayWorldRect;
+        const QRectF scaledRect(world.left() * params.scaling + params.tx, world.top() * params.scaling + params.ty,
+                                world.width() * params.scaling, world.height() * params.scaling);
+        if (root->m_overlayNode->rect() != scaledRect) {
+            root->m_overlayNode->setRect(scaledRect);
+            root->m_overlayNode->setFiltering(QSGTexture::Linear);
+            m_hadVisualChange = true;
+        }
     } else {
+        const bool fillsView = params.overlayLogicalRect.isEmpty();
         QRectF screenRect(0.0, 0.0, w, h);
         if (params.overlayLogicalRect.isValid() && !params.overlayLogicalRect.isEmpty()) {
             const qreal left = params.overlayLogicalRect.left() * params.scaling + txPhys / dpr;
@@ -836,6 +1006,8 @@ QSGNode* ScoreTileCache::sync(QSGNode* oldNode, QQuickWindow* window, const Sync
                 root->m_overlayNode->setFiltering(params.mipmapEnabled ? QSGTexture::Linear : QSGTexture::Nearest);
                 root->m_overlayNode->setMipmapFiltering(tex->hasMipmaps() ? QSGTexture::Linear : QSGTexture::None);
                 root->m_overlayTex = std::move(tex);
+                root->m_overlayFillsView = fillsView;
+                root->m_overlayWorldRect = overlayLogical.toQRectF();
                 if (created) {
                     root->m_overlayContainer->appendChildNode(root->m_overlayNode);
                 }

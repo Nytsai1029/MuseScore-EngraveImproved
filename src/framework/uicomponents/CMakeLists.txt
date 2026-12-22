@@ -37,6 +37,8 @@ set(MODULE_SRC
     ${CMAKE_CURRENT_LIST_DIR}/view/validators/doubleinputvalidator.h
     ${CMAKE_CURRENT_LIST_DIR}/view/validators/intinputvalidator.cpp
     ${CMAKE_CURRENT_LIST_DIR}/view/validators/intinputvalidator.h
+    ${CMAKE_CURRENT_LIST_DIR}/view/frameticker.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/view/frameticker.h
     ${CMAKE_CURRENT_LIST_DIR}/view/iconview.cpp
     ${CMAKE_CURRENT_LIST_DIR}/view/iconview.h
     ${CMAKE_CURRENT_LIST_DIR}/view/modelutils.h
@@ -87,6 +89,8 @@ set(MODULE_SRC
     ${CMAKE_CURRENT_LIST_DIR}/view/selectmultipledirectoriesmodel.h
     ${CMAKE_CURRENT_LIST_DIR}/view/quickpaintedview.cpp
     ${CMAKE_CURRENT_LIST_DIR}/view/quickpaintedview.h
+    ${CMAKE_CURRENT_LIST_DIR}/view/springmotion.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/view/springmotion.h
     ${CMAKE_CURRENT_LIST_DIR}/view/widgetview.cpp
     ${CMAKE_CURRENT_LIST_DIR}/view/widgetview.h
     ${CMAKE_CURRENT_LIST_DIR}/view/buttonboxmodel.h
