@@ -30,6 +30,7 @@
 #include <QImage>
 #include <QMouseEvent>
 #include <QQuickWindow>
+#include <QWheelEvent>
 #include <QWidget>
 
 #include "async/async.h"
@@ -279,6 +280,21 @@ void AutobotApi::mouseRelease(double x, double y)
 {
     m_isMousePressed = false;
     sendMouseEvent(QEvent::MouseButtonRelease, x, y);
+}
+
+void AutobotApi::scroll(double x, double y, double dx, double dy)
+{
+    QWindow* window = mainWindow()->qWindow();
+    if (!window) {
+        LOGE() << "no main window";
+        return;
+    }
+
+    const QPointF pos(x, y);
+    const QPointF delta(dx, dy);
+    QWheelEvent event(pos, window->mapToGlobal(pos), delta.toPoint(), (delta * 8.0).toPoint(), Qt::NoButton, Qt::NoModifier,
+                      Qt::NoScrollPhase, false);
+    QCoreApplication::sendEvent(window, &event);
 }
 
 void AutobotApi::sendMouseEvent(int type, double x, double y)
