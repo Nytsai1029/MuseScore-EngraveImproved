@@ -18,7 +18,7 @@ layout(std140, binding = 0) uniform buf {
     vec4 contactColor;
     vec4 lensParams;      // x: bevelHeightRatio, y: baseThicknessPx, z: ior, w: dispersion
     vec4 clarityParams;   // x: interiorBlurMix, y: edgeClarity, z: vibrancySat, w: darkFloorLift
-    vec4 toneRange;       // x: darkest, y: brightest backdrop of the bold glass; z, w: not used here (the rim of a group is always clear)
+    vec4 toneRange;       // x: darkest, y: brightest backdrop of the bold glass; z: how clear its rim is; w: reserved
     vec4 adaptParams;     // x: adaptiveAlphaMax, y: paperTintStrength, z: boldness, w: darkMode
     vec4 shape0;          // (cx, cy, halfW, halfH) in group local logical px; halfW <= 0 => inactive
     vec4 shape1;
@@ -381,13 +381,13 @@ void main() {
         clear.r = textureLod(rawSource, clamp(baseUv + dispUv * (1.0 - dispScale), vec2(0.002), vec2(0.998)), 0.0).r;
         clear.g = textureLod(rawSource, uvG, 0.0).g;
         clear.b = textureLod(rawSource, clamp(baseUv + dispUv * (1.0 + dispScale), vec2(0.002), vec2(0.998)), 0.0).b;
-        vec3 boldBg = mix(mix(refractedBlur, clear, 0.86), interiorBg, smoothstep(0.30, 1.0, u));
+        vec3 boldBg = mix(mix(refractedBlur, clear, 0.86 * toneRange.z), interiorBg, smoothstep(0.30, 1.0, u));
         bg = mix(bg, boldBg, bold);
     }
 
     // The clear rim ends well before the end of the bevel, so that it is a line of light and not a frame
     float rimClearness = 1.0 - smoothstep(0.0, 0.62, u);
-    rimClearness *= rimClearness;
+    rimClearness *= rimClearness * toneRange.z;
     vec3 color = applyAdaptiveGlassBody(bg, glassUv, localLuma, accentW, rimClearness);
 
     float pureWhiteFactor = (darkMode > 0.5) ? 0.0 : smoothstep(0.92, 0.99, localLuma);
