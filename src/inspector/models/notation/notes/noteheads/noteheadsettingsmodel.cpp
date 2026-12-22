@@ -21,10 +21,9 @@
  */
 #include "noteheadsettingsmodel.h"
 
-#include <set>
-
 #include <algorithm>
 #include <limits>
+#include <set>
 
 #include "engraving/types/types.h"
 #include "engraving/dom/note.h"

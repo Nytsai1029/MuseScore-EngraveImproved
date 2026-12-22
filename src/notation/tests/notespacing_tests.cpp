@@ -38,6 +38,7 @@
 
 #include "notation/internal/engravemode.h"
 #include "notation/internal/notation.h"
+#include "notation/internal/notationnotespacing.h"
 #include "notation/view/engravingoptions/engravingpreviewrenderer.h"
 
 #include "mocks/notationconfigurationmock.h"
@@ -160,4 +161,152 @@ TEST_F(Notation_NoteSpacingTests, StepEngraveNudgeCyclesThroughChipValues)
     // Intermediate values snap to the neighbouring chip
     EXPECT_DOUBLE_EQ(stepEngraveNudge(0.25, false), 0.1);
     EXPECT_DOUBLE_EQ(stepEngraveNudge(0.25, true), 1.0);
+}
+
+// The columns of a measure, as the note spacing tool sees them
+static std::vector<Segment*> columnsOf(MasterScore* score)
+{
+    std::vector<Segment*> columns;
+    for (Segment* s = score->firstMeasure()->first(SegmentType::ChordRest); s; s = s->next(SegmentType::ChordRest)) {
+        if (s->isColumn()) {
+            columns.push_back(s);
+        }
+    }
+    return columns;
+}
+
+static std::vector<double> placesOf(const std::vector<Segment*>& columns)
+{
+    std::vector<double> places;
+    for (const Segment* column : columns) {
+        places.push_back(column->pageX());
+    }
+    return places;
+}
+
+static PointF handlePos(const MasterScore* score, const Segment* column)
+{
+    return column->canvasPos() + PointF(0.5 * score->noteHeadWidth(), 2.0 * column->spatium());
+}
+
+TEST_F(Notation_NoteSpacingTests, DraggedColumnSnapsToAnEvenSpacingAndMovesNothingElse)
+{
+    EngravingPreviewRenderer renderer(nullptr);
+    ASSERT_TRUE(renderer.setMusic(QStringLiteral("c''8 d''8 e''8 f''8 g''2")));
+    MasterScore* score = const_cast<MasterScore*>(renderer.score());
+    score->doLayout();
+
+    Notation notation(nullptr, score);
+    INotationInteractionPtr interaction = notation.interaction();
+    INotationNoteSpacingPtr spacing = interaction->noteSpacing();
+    ASSERT_TRUE(spacing);
+
+    const std::vector<Segment*> columns = columnsOf(score);
+    ASSERT_EQ(columns.size(), 5u);
+    const std::vector<double> before = placesOf(columns);
+    const double sp = columns.front()->spatium();
+
+    // The notes of the column get selected
+    ASSERT_TRUE(spacing->selectColumnAt(handlePos(score, columns[1]), 0.1 * sp, INotationNoteSpacing::ColumnSelectType::Replace));
+    EXPECT_EQ(interaction->selection()->element(), toChord(columns[1]->element(0))->upNote());
+
+    // Away from the even place, it stays where the pointer is
+    INotationNoteSpacing::DragOptions options;
+    options.snapDistance = 0.2 * sp;
+    spacing->drag(0.7 * sp, options);
+    EXPECT_TRUE(spacing->isDragStarted());
+    EXPECT_NEAR(columns[1]->pageX(), before[1] + 0.7 * sp, 1e-6);
+
+    // Near it, it goes there: as far from the note before as from the one after
+    const double even = 0.5 * (before[0] + before[2]) - before[1];
+    spacing->drag(even + 0.15 * sp, options);
+    EXPECT_NEAR(columns[1]->pageX() - columns[0]->pageX(), columns[2]->pageX() - columns[1]->pageX(), 1e-6);
+
+    // Without snapping it does not
+    options.snapDistance = 0.0;
+    spacing->drag(even + 0.15 * sp, options);
+    EXPECT_NEAR(columns[1]->pageX(), before[1] + even + 0.15 * sp, 1e-6);
+    spacing->endDrag();
+    EXPECT_FALSE(spacing->isDragStarted());
+
+    std::vector<double> after = placesOf(columns);
+    for (size_t i : { 0, 2, 3, 4 }) {
+        EXPECT_NEAR(after[i], before[i], 1e-6) << i;
+    }
+
+    // One step to undo
+    interaction->undo();
+    EXPECT_FALSE(score->undoStack()->canUndo());
+    after = placesOf(columns);
+    for (size_t i = 0; i < before.size(); ++i) {
+        EXPECT_NEAR(after[i], before[i], 1e-6) << i;
+    }
+}
+
+TEST_F(Notation_NoteSpacingTests, SpaceEvenlyFollowsTheStemsOfACrossStaffBeam)
+{
+    EngravingPreviewRenderer renderer(nullptr);
+    ASSERT_TRUE(renderer.setMusic(QStringLiteral("\\staves 2 << { \\staff 2 c'16[ \\crossStaff up g'16 \\crossStaff off c'16 "
+                                                 "\\crossStaff up g'16] } \\\\ { \\staff 2 g16 r8. } >>")));
+    MasterScore* score = const_cast<MasterScore*>(renderer.score());
+    score->doLayout();
+
+    Notation notation(nullptr, score);
+    INotationInteractionPtr interaction = notation.interaction();
+    INotationNoteSpacingPtr spacing = interaction->noteSpacing();
+
+    const std::vector<Segment*> columns = columnsOf(score);
+    ASSERT_EQ(columns.size(), 4u);
+    const std::vector<double> before = placesOf(columns);
+    const double sp = columns.front()->spatium();
+    const double gap = NotationNoteSpacing::gap(columns[0], columns[1]);
+    EXPECT_GT(std::abs(NotationNoteSpacing::gap(columns[1], columns[2]) - gap), 0.1 * sp);
+
+    // From the first column to the last one
+    EXPECT_FALSE(spacing->canSpaceEvenly());
+    ASSERT_TRUE(spacing->selectColumnAt(handlePos(score, columns[0]), 0.1 * sp, INotationNoteSpacing::ColumnSelectType::Replace));
+    ASSERT_TRUE(spacing->selectColumnAt(handlePos(score, columns[3]), 0.1 * sp, INotationNoteSpacing::ColumnSelectType::Range));
+    ASSERT_TRUE(spacing->canSpaceEvenly());
+    spacing->spaceEvenly();
+
+    const double even = NotationNoteSpacing::gap(columns[0], columns[1]);
+    EXPECT_NEAR(NotationNoteSpacing::gap(columns[1], columns[2]), even, 1e-6);
+    EXPECT_NEAR(NotationNoteSpacing::gap(columns[2], columns[3]), even, 1e-6);
+    EXPECT_NEAR(columns[0]->pageX(), before[0], 1e-6);
+    EXPECT_NEAR(columns[3]->pageX(), before[3], 1e-6);
+
+    ASSERT_TRUE(spacing->canResetSpacing());
+    spacing->resetSpacing();
+    EXPECT_FALSE(spacing->canResetSpacing());
+    const std::vector<double> after = placesOf(columns);
+    for (size_t i = 0; i < before.size(); ++i) {
+        EXPECT_NEAR(after[i], before[i], 1e-6) << i;
+    }
+}
+
+TEST_F(Notation_NoteSpacingTests, NudgedColumnsKeepTheirDistance)
+{
+    EngravingPreviewRenderer renderer(nullptr);
+    ASSERT_TRUE(renderer.setMusic(QStringLiteral("c''8 d''8 e''8 f''8 g''2")));
+    MasterScore* score = const_cast<MasterScore*>(renderer.score());
+    score->doLayout();
+
+    Notation notation(nullptr, score);
+    INotationNoteSpacingPtr spacing = notation.interaction()->noteSpacing();
+    const std::vector<Segment*> columns = columnsOf(score);
+    const std::vector<double> before = placesOf(columns);
+    const double sp = columns.front()->spatium();
+
+    ASSERT_TRUE(spacing->selectColumnAt(handlePos(score, columns[1]), 0.1 * sp, INotationNoteSpacing::ColumnSelectType::Replace));
+    ASSERT_TRUE(spacing->selectColumnAt(handlePos(score, columns[2]), 0.1 * sp, INotationNoteSpacing::ColumnSelectType::Add));
+    spacing->nudge(MoveDirection::Right, 0.4, true);
+    std::vector<double> after = placesOf(columns);
+    EXPECT_NEAR(after[1], before[1] + 0.4 * sp, 1e-6);
+    EXPECT_NEAR(after[2], before[2] + 0.4 * sp, 1e-6);
+    EXPECT_NEAR(after[3], before[3], 1e-6);
+    EXPECT_NEAR(after[4], before[4], 1e-6);
+
+    // On to the next column
+    spacing->selectNextColumn(MoveDirection::Right);
+    EXPECT_EQ(notation.interaction()->selection()->element(), toChord(columns[3]->element(0))->upNote());
 }

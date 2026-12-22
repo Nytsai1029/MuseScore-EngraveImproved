@@ -42,6 +42,14 @@ class EngraveModeModel : public QObject, public muse::Injectable, public muse::a
     Q_PROPERTY(
         bool isLedgerGuidesVisible READ isLedgerGuidesVisible WRITE setIsLedgerGuidesVisible NOTIFY isLedgerGuidesVisibleChanged)
 
+    //! NOTE The tool of the Engrave mode: the elements one by one, or the space between the notes
+    Q_PROPERTY(bool isNoteSpacing READ isNoteSpacing WRITE setIsNoteSpacing NOTIFY noteSpacingToolChanged)
+    Q_PROPERTY(bool isNoteSpacingOfOneColumn READ isNoteSpacingOfOneColumn WRITE setIsNoteSpacingOfOneColumn
+               NOTIFY noteSpacingToolChanged)
+    Q_PROPERTY(bool canSpaceEvenly READ canSpaceEvenly NOTIFY selectionStateChanged)
+    Q_PROPERTY(bool canResetSpacing READ canResetSpacing NOTIFY selectionStateChanged)
+    Q_PROPERTY(bool isEvenStems READ isEvenStems NOTIFY evenStemsChanged)
+
     Q_PROPERTY(bool hasSelection READ hasSelection NOTIFY selectionStateChanged)
     Q_PROPERTY(bool hasLeadingSpaceSelection READ hasLeadingSpaceSelection NOTIFY selectionStateChanged)
     Q_PROPERTY(bool isAutoplaceOn READ isAutoplaceOn NOTIFY selectionStateChanged)
@@ -70,6 +78,12 @@ public:
     bool isSnappedToGrid() const;
     bool isLedgerGuidesVisible() const;
 
+    bool isNoteSpacing() const;
+    bool isNoteSpacingOfOneColumn() const;
+    bool canSpaceEvenly() const;
+    bool canResetSpacing() const;
+    bool isEvenStems() const;
+
     bool hasSelection() const;
     bool hasLeadingSpaceSelection() const;
     bool isAutoplaceOn() const;
@@ -79,14 +93,21 @@ public:
     Q_INVOKABLE void load();
 
     Q_INVOKABLE void toggleAutoplace();
+    Q_INVOKABLE void toggleEvenStems();
+    Q_INVOKABLE void spaceEvenly();
+    Q_INVOKABLE void resetSpacing();
     Q_INVOKABLE void addSpacer(SpacerKind kind);
 
 public slots:
     void setNudgeStep(double stepSp);
     void setIsSnappedToGrid(bool isSnapped);
     void setIsLedgerGuidesVisible(bool visible);
+    void setIsNoteSpacing(bool noteSpacing);
+    void setIsNoteSpacingOfOneColumn(bool oneColumn);
 
 signals:
+    void noteSpacingToolChanged();
+    void evenStemsChanged();
     void nudgeStepChanged();
     void isSnappedToGridChanged();
     void isLedgerGuidesVisibleChanged();
@@ -94,6 +115,7 @@ signals:
 
 private:
     void onCurrentNotationChanged();
+    INotationNoteSpacingPtr noteSpacing() const;
 
     muse::async::Asyncable m_notationReceiver;
 };

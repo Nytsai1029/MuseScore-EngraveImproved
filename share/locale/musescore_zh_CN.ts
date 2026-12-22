@@ -11225,6 +11225,41 @@ The name of the score and the number of its pages, e.g. &quot;Träumerei · 2 pa
         <source>Snap dragged elements to the canvas grid</source>
         <translation>拖动元素时对齐到画布网格</translation>
     </message>
+    <message>
+        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="207"/>
+        <source>General</source>
+        <translation>常规</translation>
+    </message>
+    <message>
+        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="208"/>
+        <source>Note spacing</source>
+        <translation>音符间距</translation>
+    </message>
+    <message>
+        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="469"/>
+        <source>This column</source>
+        <translation>仅此列</translation>
+    </message>
+    <message>
+        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="470"/>
+        <source>And what follows</source>
+        <translation>连同其后</translation>
+    </message>
+    <message>
+        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="495"/>
+        <source>Space evenly</source>
+        <translation>均匀分布</translation>
+    </message>
+    <message>
+        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="514"/>
+        <source>Reset note spacing</source>
+        <translation>重置音符间距</translation>
+    </message>
+    <message>
+        <location filename="../../src/appshell/qml/Atelier/AtelierEngraveStrip.qml" line="577"/>
+        <source>Even stems</source>
+        <translation>符干等距</translation>
+    </message>
 </context>
 <context>
     <name>appshell/about</name>
@@ -40589,6 +40624,22 @@ The score will be saved as:
         <location filename="../../src/inspector/models/notation/lines/slurandtiesettingsmodel.cpp" line="163"/>
         <source>Reset slur shape</source>
         <translation>重置圆滑线形状</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/internal/notationnotespacing.cpp" line="299"/>
+        <location filename="../../src/notation/internal/notationnotespacing.cpp" line="374"/>
+        <source>Change note spacing</source>
+        <translation>更改音符间距</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/internal/notationnotespacing.cpp" line="431"/>
+        <source>Space notes evenly</source>
+        <translation>均匀分布音符</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/internal/notationnotespacing.cpp" line="452"/>
+        <source>Reset note spacing</source>
+        <translation>重置音符间距</translation>
     </message>
 </context>
 <context>

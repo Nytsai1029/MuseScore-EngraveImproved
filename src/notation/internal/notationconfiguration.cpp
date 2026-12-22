@@ -1227,6 +1227,41 @@ muse::async::Notification NotationConfiguration::engraveNudgeStepChanged() const
     return m_engraveNudgeStepChanged;
 }
 
+bool NotationConfiguration::isNoteSpacingToolSelected() const
+{
+    return m_isNoteSpacingToolSelected;
+}
+
+void NotationConfiguration::setIsNoteSpacingToolSelected(bool selected)
+{
+    if (m_isNoteSpacingToolSelected == selected) {
+        return;
+    }
+
+    m_isNoteSpacingToolSelected = selected;
+    m_noteSpacingToolChanged.notify();
+}
+
+bool NotationConfiguration::isNoteSpacingOfOneColumn() const
+{
+    return m_isNoteSpacingOfOneColumn;
+}
+
+void NotationConfiguration::setIsNoteSpacingOfOneColumn(bool oneColumn)
+{
+    if (m_isNoteSpacingOfOneColumn == oneColumn) {
+        return;
+    }
+
+    m_isNoteSpacingOfOneColumn = oneColumn;
+    m_noteSpacingToolChanged.notify();
+}
+
+muse::async::Notification NotationConfiguration::noteSpacingToolChanged() const
+{
+    return m_noteSpacingToolChanged;
+}
+
 bool NotationConfiguration::isLedgerGuidesVisible() const
 {
     return settings()->value(ENGRAVE_LEDGER_GUIDES_VISIBLE_KEY).toBool();

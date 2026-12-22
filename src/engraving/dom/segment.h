@@ -22,6 +22,8 @@
 
 #pragma once
 
+#include <utility>
+
 #include "engravingitem.h"
 
 namespace mu::engraving {
@@ -258,8 +260,10 @@ public:
     void setColumnOffset(Spatium v) { m_columnOffset = v; }
     Spatium clampedColumnOffset(Spatium wanted) const;
 
-    //! The nearest segment of the measure with a note or rest that is seen
+    //! Whether there is a note or rest that is seen, and the nearest segment of the measure of which this is true
+    bool isColumn() const;
     const Segment* neighbourColumn(bool next) const;
+    Segment* neighbourColumn(bool next) { return const_cast<Segment*>(std::as_const(*this).neighbourColumn(next)); }
     //! Moves the segment by the distance, as far as it can go. Returns whether it moved
     bool nudge(Spatium delta, ColumnMove move, bool keepAutomaticSpace = true);
     void undoResetSpacing();

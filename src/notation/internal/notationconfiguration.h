@@ -235,6 +235,12 @@ public:
     void setEngraveNudgeStep(double stepSp) override;
     muse::async::Notification engraveNudgeStepChanged() const override;
 
+    bool isNoteSpacingToolSelected() const override;
+    void setIsNoteSpacingToolSelected(bool selected) override;
+    bool isNoteSpacingOfOneColumn() const override;
+    void setIsNoteSpacingOfOneColumn(bool oneColumn) override;
+    muse::async::Notification noteSpacingToolChanged() const override;
+
     bool isLedgerGuidesVisible() const override;
     void setIsLedgerGuidesVisible(bool visible) override;
     muse::async::Notification isLedgerGuidesVisibleChanged() const override;
@@ -342,6 +348,9 @@ private:
     muse::async::Notification m_percussionPanelMoveMidiNotesAndShortcutsChanged;
     muse::async::Notification m_isSnappedToGridChanged;
     muse::async::Notification m_engraveNudgeStepChanged;
+    bool m_isNoteSpacingToolSelected = false;
+    bool m_isNoteSpacingOfOneColumn = true;
+    muse::async::Notification m_noteSpacingToolChanged;
     muse::async::Notification m_isLedgerGuidesVisibleChanged;
 
     int m_styleDialogLastPageIndex = 0;

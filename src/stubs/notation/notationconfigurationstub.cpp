@@ -628,6 +628,30 @@ muse::async::Notification NotationConfigurationStub::engraveNudgeStepChanged() c
     return n;
 }
 
+bool NotationConfigurationStub::isNoteSpacingToolSelected() const
+{
+    return false;
+}
+
+void NotationConfigurationStub::setIsNoteSpacingToolSelected(bool)
+{
+}
+
+bool NotationConfigurationStub::isNoteSpacingOfOneColumn() const
+{
+    return true;
+}
+
+void NotationConfigurationStub::setIsNoteSpacingOfOneColumn(bool)
+{
+}
+
+muse::async::Notification NotationConfigurationStub::noteSpacingToolChanged() const
+{
+    static muse::async::Notification n;
+    return n;
+}
+
 bool NotationConfigurationStub::isLedgerGuidesVisible() const
 {
     return false;

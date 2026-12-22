@@ -210,6 +210,7 @@ private:
     };
 
     void handleClickInNoteInputMode(QMouseEvent* event, bool& shouldSeek);
+    bool mousePress_considerNoteColumn(const ClickContext& ctx);
     bool mousePress_considerGrip(const ClickContext& ctx); // returns true if event is consumed
     bool mousePress_considerDragOutgoingElement(const ClickContext& ctx);
     void mousePress_considerSelect(const ClickContext& ctx);
@@ -242,6 +243,7 @@ private:
             DragOutgoingElement,
             DragOutgoingRange,
             PasteRangeOnRelease,
+            MoveNoteColumn,
             Other,
             Nothing
         } dragAction = Other;

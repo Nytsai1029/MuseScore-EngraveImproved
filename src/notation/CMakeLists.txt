@@ -49,6 +49,7 @@ set(MODULE_SRC
     ${CMAKE_CURRENT_LIST_DIR}/inotationviewstate.h
     ${CMAKE_CURRENT_LIST_DIR}/inotationsolomutestate.h
     ${CMAKE_CURRENT_LIST_DIR}/inotationnoteinput.h
+    ${CMAKE_CURRENT_LIST_DIR}/inotationnotespacing.h
     ${CMAKE_CURRENT_LIST_DIR}/inotationselection.h
     ${CMAKE_CURRENT_LIST_DIR}/inotationselectionfilter.h
     ${CMAKE_CURRENT_LIST_DIR}/inotationinteraction.h
@@ -89,6 +90,8 @@ set(MODULE_SRC
     ${CMAKE_CURRENT_LIST_DIR}/internal/scorecallbacks.h
     ${CMAKE_CURRENT_LIST_DIR}/internal/notationnoteinput.cpp
     ${CMAKE_CURRENT_LIST_DIR}/internal/notationnoteinput.h
+    ${CMAKE_CURRENT_LIST_DIR}/internal/notationnotespacing.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/internal/notationnotespacing.h
     ${CMAKE_CURRENT_LIST_DIR}/internal/notationselection.cpp
     ${CMAKE_CURRENT_LIST_DIR}/internal/notationselection.h
     ${CMAKE_CURRENT_LIST_DIR}/internal/notationselectionfilter.cpp

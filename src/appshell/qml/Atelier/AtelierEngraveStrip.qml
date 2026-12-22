@@ -190,6 +190,39 @@ Item {
 
                 spacing: 2
 
+                // ----- Group 0: the elements one by one, or the space between the notes -----
+
+                AtSegmented {
+                    pill: true
+                    segmentWidth: 0
+                    minSegmentWidth: 48
+                    segmentHeight: 26
+                    trackPadding: 3
+                    segmentSpacing: 1
+                    fontSize: 12
+
+                    currentValue: engraveModel.isNoteSpacing
+
+                    model: [
+                        { title: qsTrc("appshell", "General"), value: false },
+                        { title: qsTrc("appshell", "Note spacing"), value: true }
+                    ]
+
+                    navigationPanel: root.navigationPanel
+                    navigationOrderStart: 0
+                    navigationNamePrefix: "EngraveTool"
+
+                    onActivated: function(value) {
+                        engraveModel.isNoteSpacing = value
+                    }
+                }
+
+                AtDivider {
+                    y: 5
+                    lineHeight: 22
+                    sideMargin: 6
+                }
+
                 // ----- Group 1: nudge & leading space -----
 
                 AtStripButton {
@@ -215,6 +248,7 @@ Item {
                     buttonWidth: 28
                     radius: 12
                     shape: "arrow-up"
+                    visible: !engraveModel.isNoteSpacing
                     enabled: engraveModel.hasSelection
 
                     toolTipTitle: qsTrc("appshell", "Nudge up")
@@ -234,6 +268,7 @@ Item {
                     buttonWidth: 28
                     radius: 12
                     shape: "arrow-down"
+                    visible: !engraveModel.isNoteSpacing
                     enabled: engraveModel.hasSelection
 
                     toolTipTitle: qsTrc("appshell", "Nudge down")
@@ -277,6 +312,7 @@ Item {
                     buttonWidth: 32
                     radius: 12
                     shape: "space-less"
+                    visible: !engraveModel.isNoteSpacing
                     enabled: engraveModel.hasLeadingSpaceSelection
 
                     toolTipTitle: qsTrc("appshell", "Space before note −")
@@ -296,6 +332,7 @@ Item {
                     buttonWidth: 32
                     radius: 12
                     shape: "space-more"
+                    visible: !engraveModel.isNoteSpacing
                     enabled: engraveModel.hasLeadingSpaceSelection
 
                     toolTipTitle: qsTrc("appshell", "Space before note +")
@@ -412,17 +449,94 @@ Item {
                     sideMargin: 6
                 }
 
+                // ----- Group 3 of the note spacing: what moves, even / reset -----
+
+                AtSegmented {
+                    y: 3
+                    visible: engraveModel.isNoteSpacing
+
+                    pill: true
+                    segmentWidth: 0
+                    minSegmentWidth: 48
+                    segmentHeight: 22
+                    trackPadding: 2
+                    segmentSpacing: 1
+                    fontSize: 11.5
+
+                    currentValue: engraveModel.isNoteSpacingOfOneColumn
+
+                    model: [
+                        { title: qsTrc("appshell", "This column"), value: true },
+                        { title: qsTrc("appshell", "And what follows"), value: false }
+                    ]
+
+                    navigationPanel: root.navigationPanel
+                    navigationOrderStart: 10
+                    navigationNamePrefix: "SpacingMove"
+
+                    onActivated: function(value) {
+                        engraveModel.isNoteSpacingOfOneColumn = value
+                    }
+                }
+
+                Item {
+                    visible: engraveModel.isNoteSpacing
+                    width: 4
+                    height: 1
+                }
+
+                AtStripButton {
+                    buttonWidth: 32
+                    radius: 12
+                    shape: "space-evenly"
+                    visible: engraveModel.isNoteSpacing
+                    enabled: engraveModel.canSpaceEvenly
+
+                    toolTipTitle: qsTrc("appshell", "Space evenly")
+                    keyHintsVisible: root.keyHintsVisible
+
+                    navigation.panel: root.navigationPanel
+                    navigation.name: "SpaceEvenly"
+                    navigation.order: 12
+
+                    onClicked: {
+                        engraveModel.spaceEvenly()
+                    }
+                }
+
+                AtStripButton {
+                    buttonWidth: 32
+                    radius: 12
+                    shape: "reset"
+                    visible: engraveModel.isNoteSpacing
+                    enabled: engraveModel.canResetSpacing
+
+                    toolTipTitle: qsTrc("appshell", "Reset note spacing")
+                    keyHint: "⌫"
+                    keyHintsVisible: root.keyHintsVisible
+
+                    navigation.panel: root.navigationPanel
+                    navigation.name: "ResetSpacing"
+                    navigation.order: 13
+
+                    onClicked: {
+                        engraveModel.resetSpacing()
+                    }
+                }
+
                 // ----- Group 3: flip / reset / tighten / widen -----
 
                 ActionButton {
                     code: "flip"
                     shape: "flip-vertical"
+                    visible: !engraveModel.isNoteSpacing
                     navigation.order: 10
                 }
 
                 ActionButton {
                     code: "reset"
                     shape: "reset"
+                    visible: !engraveModel.isNoteSpacing
                     navigation.order: 11
                 }
 
@@ -459,6 +573,26 @@ Item {
                         anchors.verticalCenter: parent.verticalCenter
                         height: 26
 
+                        visible: engraveModel.isNoteSpacing
+                        text: qsTrc("appshell", "Even stems")
+                        checked: engraveModel.isEvenStems
+
+                        toolTipTitle: qsTrc("EditStyleBase", "Space the stems of cross-staff beams evenly")
+
+                        navigation.panel: root.navigationPanel
+                        navigation.name: "EvenStems"
+                        navigation.order: 14
+
+                        onClicked: {
+                            engraveModel.toggleEvenStems()
+                        }
+                    }
+
+                    AtChip {
+                        anchors.verticalCenter: parent.verticalCenter
+                        height: 26
+
+                        visible: !engraveModel.isNoteSpacing
                         text: qsTrc("inspector", "Auto-place")
                         checked: engraveModel.isAutoplaceOn
                         enabled: engraveModel.hasSelection
@@ -480,6 +614,7 @@ Item {
                         anchors.verticalCenter: parent.verticalCenter
                         height: 26
 
+                        visible: !engraveModel.isNoteSpacing
                         text: qsTrc("inspector", "Snap to grid")
                         checked: engraveModel.isSnappedToGrid
 

@@ -1108,6 +1108,11 @@ void NotationActionController::nudgeLeadingSpace(MoveDirection direction, bool q
         return;
     }
 
+    if (interaction->noteSpacing()->isActive()) {
+        interaction->noteSpacing()->selectNextColumn(direction);
+        return;
+    }
+
     interaction->nudgeLeadingSpace(direction, quickly ? ENGRAVE_QUICK_NUDGE_STEP : configuration()->engraveNudgeStep());
 }
 
@@ -1129,6 +1134,12 @@ void NotationActionController::move(MoveDirection direction, bool quickly)
     TRACEFUNC;
     auto interaction = currentNotationInteraction();
     if (!interaction) {
+        return;
+    }
+
+    if (isEngraveNudgeAvailable() && interaction->noteSpacing()->isActive() && hasLeadingSpaceSelection()) {
+        interaction->noteSpacing()->nudge(direction, quickly ? ENGRAVE_QUICK_NUDGE_STEP : configuration()->engraveNudgeStep(),
+                                          configuration()->isNoteSpacingOfOneColumn());
         return;
     }
 
@@ -2456,7 +2467,8 @@ bool NotationActionController::isEngraveNudgeAvailable() const
     }
 
     auto interaction = currentNotationInteraction();
-    return interaction && !interaction->isTextEditingStarted() && !interaction->isDragStarted();
+    return interaction && !interaction->isTextEditingStarted() && !interaction->isDragStarted()
+           && !interaction->noteSpacing()->isDragStarted();
 }
 
 bool NotationActionController::hasLeadingSpaceSelection() const

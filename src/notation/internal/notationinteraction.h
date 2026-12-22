@@ -73,6 +73,9 @@ public:
     // Put notes
     INotationNoteInputPtr noteInput() const override;
 
+    // Space between notes
+    INotationNoteSpacingPtr noteSpacing() const override;
+
     // Shadow note
     mu::engraving::ShadowNote* shadowNote() const override;
     bool showShadowNote(const muse::PointF& pos) override;
@@ -347,6 +350,8 @@ public:
     void checkAndShowError() override;
 
 private:
+    friend class NotationNoteSpacing; // edits like the interaction does: startEdit(), apply()
+
     mu::engraving::Score* score() const;
     void onScoreInited();
     void onViewModeChanged();
@@ -531,6 +536,8 @@ private:
     INotationUndoStackPtr m_undoStack;
 
     INotationNoteInputPtr m_noteInput = nullptr;
+    INotationNoteSpacingPtr m_noteSpacing;
+    std::function<muse::RectF()> m_getViewRectFunc;
 
     muse::async::Notification m_shadowNoteChanged;
 

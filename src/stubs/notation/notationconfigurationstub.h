@@ -211,6 +211,12 @@ public:
     void setEngraveNudgeStep(double stepSp) override;
     muse::async::Notification engraveNudgeStepChanged() const override;
 
+    bool isNoteSpacingToolSelected() const override;
+    void setIsNoteSpacingToolSelected(bool selected) override;
+    bool isNoteSpacingOfOneColumn() const override;
+    void setIsNoteSpacingOfOneColumn(bool oneColumn) override;
+    muse::async::Notification noteSpacingToolChanged() const override;
+
     bool isLedgerGuidesVisible() const override;
     void setIsLedgerGuidesVisible(bool visible) override;
     muse::async::Notification isLedgerGuidesVisibleChanged() const override;

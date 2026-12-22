@@ -1171,20 +1171,25 @@ void Segment::undoResetSpacing()
     }
 }
 
-const Segment* Segment::neighbourColumn(bool next) const
+bool Segment::isColumn() const
 {
-    for (const Segment* s = next ? this->next() : prev(); s; s = next ? s->next() : s->prev()) {
-        if (!s->isChordRestType() || !s->isActive() || !s->enabled()) {
-            continue;
-        }
-        for (const EngravingItem* item : s->elist()) {
-            if (item && item->visible() && item->staff()->show() && !(item->isRest() && toRest(item)->isGap())) {
-                return s;
-            }
-        }
+    if (!isChordRestType() || !isActive()) {
+        return false;
     }
 
-    return nullptr;
+    return std::any_of(m_elist.begin(), m_elist.end(), [](const EngravingItem* item) {
+        return item && item->visible() && item->staff()->show() && !(item->isRest() && toRest(item)->isGap());
+    });
+}
+
+const Segment* Segment::neighbourColumn(bool next) const
+{
+    const Segment* s = this;
+    do {
+        s = next ? s->next() : s->prev();
+    } while (s && !s->isColumn());
+
+    return s;
 }
 
 double Segment::minColumnX() const

@@ -221,6 +221,12 @@ public:
     MOCK_METHOD(void, setEngraveNudgeStep, (double), (override));
     MOCK_METHOD(muse::async::Notification, engraveNudgeStepChanged, (), (const, override));
 
+    MOCK_METHOD(bool, isNoteSpacingToolSelected, (), (const, override));
+    MOCK_METHOD(void, setIsNoteSpacingToolSelected, (bool), (override));
+    MOCK_METHOD(bool, isNoteSpacingOfOneColumn, (), (const, override));
+    MOCK_METHOD(void, setIsNoteSpacingOfOneColumn, (bool), (override));
+    MOCK_METHOD(muse::async::Notification, noteSpacingToolChanged, (), (const, override));
+
     MOCK_METHOD(bool, isLedgerGuidesVisible, (), (const, override));
     MOCK_METHOD(void, setIsLedgerGuidesVisible, (bool), (override));
     MOCK_METHOD(muse::async::Notification, isLedgerGuidesVisibleChanged, (), (const, override));
