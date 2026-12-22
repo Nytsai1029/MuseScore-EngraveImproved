@@ -1,6 +1,7 @@
 module MuseScore.Atelier
 singleton AtStyle 1.0 AtStyle.qml
 AtSpring 1.0 AtSpring.qml
+AtCapsuleRim 1.0 AtCapsuleRim.qml
 AtGlassBackdrop 1.0 AtGlassBackdrop.qml
 AtGlassSurface 1.0 AtGlassSurface.qml
 AtGlassGroup 1.0 AtGlassGroup.qml

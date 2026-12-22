@@ -20,7 +20,6 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 import QtQuick
-import QtQuick.Shapes
 import QtQuick.Window
 
 import Muse.Ui 1.0
@@ -82,49 +81,6 @@ Item {
         readonly property bool isGpuBackend: ui.isEffectsAllowed && root.GraphicsInfo.api !== GraphicsInfo.Software
         readonly property bool useSculptedGlass: !AtStyle.highContrastEffective && !AtStyle.reduceTransparency
 
-        function roundedRectSubpath(x, y, rw, rh, rr) {
-            if (rw <= 0.1 || rh <= 0.1) {
-                return ""
-            }
-            var cr = Math.max(0, Math.min(rr, rw * 0.5, rh * 0.5))
-            var x1 = x + rw
-            var y1 = y + rh
-            if (cr <= 0.05) {
-                return "M " + x + " " + y
-                       + " H " + x1 + " V " + y1 + " H " + x + " Z"
-            }
-            var hasH = (rw - 2 * cr) > 0.05
-            var hasV = (rh - 2 * cr) > 0.05
-            var d = "M " + (x + cr) + " " + y
-            if (hasH) {
-                d += " H " + (x1 - cr)
-            }
-            d += " A " + cr + " " + cr + " 0 0 1 " + x1 + " " + (y + cr)
-            if (hasV) {
-                d += " V " + (y1 - cr)
-            }
-            d += " A " + cr + " " + cr + " 0 0 1 " + (x1 - cr) + " " + y1
-            if (hasH) {
-                d += " H " + (x + cr)
-            }
-            d += " A " + cr + " " + cr + " 0 0 1 " + x + " " + (y1 - cr)
-            if (hasV) {
-                d += " V " + (y + cr)
-            }
-            d += " A " + cr + " " + cr + " 0 0 1 " + (x + cr) + " " + y + " Z"
-            return d
-        }
-
-        function capsuleRingPath(w, h, r, thickness) {
-            if (w <= thickness * 2 + 0.5 || h <= thickness * 2 + 0.5) {
-                return ""
-            }
-            var outer = roundedRectSubpath(0, 0, w, h, r)
-            var inner = roundedRectSubpath(thickness, thickness,
-                                           w - 2 * thickness, h - 2 * thickness,
-                                           Math.max(0, r - thickness))
-            return outer + " " + inner
-        }
     }
 
     AtGlassSurface {
@@ -341,18 +297,32 @@ Item {
                         }
 
                         // Crisp opposing dual-angle specular rim when active or pressed
-                        Shape {
-                            id: pillSpecularRim
-
+                        AtCapsuleRim {
                             anchors.fill: parent
                             anchors.margins: 0.75
 
                             visible: prv.useSculptedGlass && width > 4 && height > 4 && opacity > 0.005
-                            smooth: true
-                            antialiasing: true
-                            preferredRendererType: prv.isGpuBackend ? Shape.CurveRenderer : Shape.GeometryRenderer
 
-                            readonly property real diagSpan: (width + height) * 0.5
+                            isGpuBackend: prv.isGpuBackend
+                            radius: Math.max(0, pill.radius - 0.75)
+                            thickness: 1.15
+                            stops: Qt.vector3d(0.22, 0.50, 0.78)
+                            colors: {
+                                var dark = AtStyle.dark
+                                if (pill.isOn) {
+                                    return [ Qt.rgba(1, 1, 1, dark ? 0.58 : 0.68),
+                                             Qt.rgba(1, 1, 1, dark ? 0.24 : 0.30),
+                                             Qt.rgba(1, 1, 1, 0.06),
+                                             Qt.rgba(220 / 255, 236 / 255, 1, 0.18),
+                                             Qt.rgba(220 / 255, 236 / 255, 1, dark ? 0.38 : 0.46) ]
+                                }
+                                return dark
+                                       ? [ Qt.rgba(1, 1, 1, 0.42), Qt.rgba(1, 1, 1, 0.16), Qt.rgba(1, 1, 1, 0.04),
+                                           Qt.rgba(1, 1, 1, 0.12), Qt.rgba(220 / 255, 234 / 255, 1, 0.28) ]
+                                       : [ Qt.rgba(1, 1, 1, 0.92), Qt.rgba(1, 1, 1, 0.48),
+                                           Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.04),
+                                           Qt.rgba(1, 1, 1, 0.38), Qt.rgba(1, 1, 1, 0.80) ]
+                            }
 
                             opacity: pill.isOn
                                      ? (pillMouseArea.pressed ? 1.0 : (pillMouseArea.containsMouse ? 0.85 : 0.62))
@@ -361,61 +331,6 @@ Item {
                             Behavior on opacity {
                                 enabled: !AtStyle.reduceMotion
                                 NumberAnimation { duration: AtStyle.motionFast }
-                            }
-
-                            ShapePath {
-                                fillRule: ShapePath.OddEvenFill
-                                strokeColor: "transparent"
-                                strokeWidth: -1
-
-                                fillGradient: LinearGradient {
-                                    x1: pillSpecularRim.width * 0.5 - pillSpecularRim.diagSpan * 0.5
-                                    y1: pillSpecularRim.height * 0.5 - pillSpecularRim.diagSpan * 0.5
-                                    x2: pillSpecularRim.width * 0.5 + pillSpecularRim.diagSpan * 0.5
-                                    y2: pillSpecularRim.height * 0.5 + pillSpecularRim.diagSpan * 0.5
-
-                                    GradientStop {
-                                        position: 0.0
-                                        color: pill.isOn
-                                               ? Qt.rgba(1, 1, 1, AtStyle.dark ? 0.58 : 0.68)
-                                               : (AtStyle.dark ? Qt.rgba(1, 1, 1, 0.42) : Qt.rgba(1, 1, 1, 0.92))
-                                    }
-                                    GradientStop {
-                                        position: 0.22
-                                        color: pill.isOn
-                                               ? Qt.rgba(1, 1, 1, AtStyle.dark ? 0.24 : 0.30)
-                                               : (AtStyle.dark ? Qt.rgba(1, 1, 1, 0.16) : Qt.rgba(1, 1, 1, 0.48))
-                                    }
-                                    GradientStop {
-                                        position: 0.50
-                                        color: pill.isOn
-                                               ? Qt.rgba(1, 1, 1, 0.06)
-                                               : (AtStyle.dark ? Qt.rgba(1, 1, 1, 0.04)
-                                                               : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.04))
-                                    }
-                                    GradientStop {
-                                        position: 0.78
-                                        color: pill.isOn
-                                               ? Qt.rgba(220 / 255, 236 / 255, 1, 0.18)
-                                               : (AtStyle.dark ? Qt.rgba(1, 1, 1, 0.12) : Qt.rgba(1, 1, 1, 0.38))
-                                    }
-                                    GradientStop {
-                                        position: 1.0
-                                        color: pill.isOn
-                                               ? Qt.rgba(220 / 255, 236 / 255, 1, AtStyle.dark ? 0.38 : 0.46)
-                                               : (AtStyle.dark ? Qt.rgba(220 / 255, 234 / 255, 1, 0.28)
-                                                               : Qt.rgba(1, 1, 1, 0.80))
-                                    }
-                                }
-
-                                PathSvg {
-                                    path: pillSpecularRim.visible
-                                          ? prv.capsuleRingPath(pillSpecularRim.width,
-                                                                pillSpecularRim.height,
-                                                                Math.max(0, pill.radius - 0.75),
-                                                                1.15)
-                                          : ""
-                                }
                             }
                         }
 

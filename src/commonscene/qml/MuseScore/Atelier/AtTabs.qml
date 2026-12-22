@@ -62,6 +62,7 @@ Item {
         id: tabXSpring
         target: prv.thumbX
         preset: AtStyle.springSnappy
+        epsilon: AtStyle.springPixelEpsilon
         enabled: prv.animateThumb && !AtStyle.reduceMotion
     }
 
@@ -69,6 +70,7 @@ Item {
         id: tabWidthSpring
         target: prv.thumbWidth
         preset: AtStyle.springSnappy
+        epsilon: AtStyle.springPixelEpsilon
         enabled: prv.animateThumb && !AtStyle.reduceMotion
     }
 

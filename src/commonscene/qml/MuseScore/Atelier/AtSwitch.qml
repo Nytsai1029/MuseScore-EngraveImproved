@@ -98,6 +98,7 @@ FocusScope {
             id: knobXSpring
             target: root.checked ? (track.width - knob.targetWidth - 2) : 2
             preset: AtStyle.springSnappy
+            epsilon: AtStyle.springPixelEpsilon
         }
 
         Loader {

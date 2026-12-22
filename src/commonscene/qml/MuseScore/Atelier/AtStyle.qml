@@ -344,6 +344,9 @@ QtObject {
     readonly property int motionPopover: reduceMotion ? 0 : 180
 
     // iOS 26 physics spring presets (SwiftUI-equivalent response in seconds & dampingFraction)
+    //! NOTE: for the epsilon of a spring whose value is a number of pixels: less can not be seen
+    readonly property real springPixelEpsilon: 0.1
+
     readonly property var springSnappy:  ({ response: 0.30, damping: 0.74 })
     readonly property var springPress:   ({ response: 0.20, damping: 0.70 })
     readonly property var springBouncy:  ({ response: 0.36, damping: 0.62 })

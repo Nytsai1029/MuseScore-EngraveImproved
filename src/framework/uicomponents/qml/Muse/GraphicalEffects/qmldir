@@ -4,6 +4,7 @@ EffectRectangularGlow 1.0 EffectRectangularGlow.qml
 EffectFastBlur 1.0 EffectFastBlur.qml
 EffectColorOverlay 1.0 EffectColorOverlay.qml
 RoundedCornersEffect 1.0 RoundedCornersEffect.qml
+CapsuleRimEffect 1.0 CapsuleRimEffect.qml
 LiquidGlassEffect 1.0 LiquidGlassEffect.qml
 LiquidGlassGroupEffect 1.0 LiquidGlassGroupEffect.qml
 SeparableBlurEffect 1.0 SeparableBlurEffect.qml

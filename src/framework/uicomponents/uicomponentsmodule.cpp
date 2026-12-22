@@ -26,6 +26,7 @@
 #include "view/validators/doubleinputvalidator.h"
 #include "view/validators/intinputvalidator.h"
 #include "view/iconview.h"
+#include "view/springvalue.h"
 #include "view/sortfilterproxymodel.h"
 #include "view/popupview.h"
 #include "view/dialogview.h"
@@ -93,6 +94,7 @@ void UiComponentsModule::registerUiTypes()
     qmlRegisterType<IntInputValidator>("Muse.UiComponents", 1, 0, "IntInputValidator");
 
     qmlRegisterType<IconView>("Muse.UiComponents", 1, 0, "IconView");
+    qmlRegisterType<SpringValue>("Muse.UiComponents", 1, 0, "SpringValue");
 
     qmlRegisterType<SortFilterProxyModel>("Muse.UiComponents", 1, 0, "SortFilterProxyModel");
     qmlRegisterType<FilterValue>("Muse.UiComponents", 1, 0, "FilterValue");

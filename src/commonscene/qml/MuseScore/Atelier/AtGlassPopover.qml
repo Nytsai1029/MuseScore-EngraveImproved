@@ -533,6 +533,7 @@ Item {
         interactive: true
         pressScaleTarget: 1.0
         clipContent: true
+        clipCorners: false
         focus: prv.openTarget
 
         x: prv.startX + (prv.targetX - prv.startX) * p
@@ -828,6 +829,7 @@ Item {
         interactive: true
         pressScaleTarget: 1.0
         clipContent: true
+        clipCorners: false
 
         x: prv.subStartX + (prv.subTargetX - prv.subStartX) * p
         y: prv.subStartY + (prv.subTargetY - prv.subStartY) * p
