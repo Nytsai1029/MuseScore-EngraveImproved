@@ -4491,67 +4491,30 @@ void NotationInteraction::nudgeLeadingSpace(MoveDirection d, double stepSp)
 
     const Spatium delta(d == MoveDirection::Left ? -stepSp : stepSp);
 
-    struct Target
-    {
-        Note* note = nullptr;
-        Rest* rest = nullptr;
-    };
-
-    std::vector<Target> targets;
     std::unordered_set<const EngravingItem*> seenLeadingItems;
-
-    for (EngravingItem* element : score()->selection().elements()) {
-        if (!element) {
-            continue;
-        }
-
-        if (element->isNote() || element->isChord()) {
-            Note* note = element->isNote() ? toNote(element) : toChord(element)->upNote();
-            if (!note) {
-                continue;
-            }
-            const EngravingItem* leadingItem = note->prevNoteDistanceLeadingItem();
-            if (!leadingItem || !seenLeadingItems.insert(leadingItem).second) {
-                continue;
-            }
-            const Spatium current = leadingItem->isChord()
-                                    ? toChord(leadingItem)->extraLeadingSpace()
-                                    : (leadingItem->isSegment() ? toSegment(leadingItem)->extraLeadingSpace()
-                                       : Spatium(0.0));
-            const Spatium clamped = note->clampedLeadingSpace(current + delta);
-            if ((delta.val() < 0.0 && clamped.val() >= current.val())
-                || muse::RealIsEqual(clamped.val(), current.val())) {
-                continue;
-            }
-            targets.push_back({ note, nullptr });
-        } else if (element->isRest()) {
-            Rest* rest = toRest(element);
-            const Segment* seg = rest->segment();
-            if (!seg || !seenLeadingItems.insert(seg).second) {
-                continue;
-            }
-            const Spatium current = seg->extraLeadingSpace();
-            const Spatium clamped = rest->clampedLeadingSpace(current + delta);
-            if ((delta.val() < 0.0 && clamped.val() >= current.val())
-                || muse::RealIsEqual(clamped.val(), current.val())) {
-                continue;
-            }
-            targets.push_back({ nullptr, rest });
-        }
-    }
-
-    if (targets.empty()) {
-        return;
-    }
+    bool changed = false;
 
     startEdit(TranslatableString("undoableAction", "Change space before note"));
 
-    for (const Target& target : targets) {
-        if (target.note) {
-            target.note->nudgeLeadingSpace(delta);
-        } else if (target.rest) {
-            target.rest->nudgeLeadingSpace(delta);
+    const std::vector<EngravingItem*> elements = score()->selection().elements();
+    for (EngravingItem* element : elements) {
+        if (element && (element->isNote() || element->isChord())) {
+            Note* note = element->isNote() ? toNote(element) : toChord(element)->upNote();
+            const EngravingItem* leadingItem = note ? note->prevNoteDistanceLeadingItem() : nullptr;
+            if (leadingItem && seenLeadingItems.insert(leadingItem).second) {
+                changed |= note->nudgeLeadingSpace(delta);
+            }
+        } else if (element && element->isRest()) {
+            Rest* rest = toRest(element);
+            if (rest->segment() && seenLeadingItems.insert(rest->segment()).second) {
+                changed |= rest->nudgeLeadingSpace(delta);
+            }
         }
+    }
+
+    if (!changed) {
+        rollback();
+        return;
     }
 
     apply();

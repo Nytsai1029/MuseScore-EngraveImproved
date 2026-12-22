@@ -28,6 +28,7 @@
 #include "note.h"
 
 #include <cassert>
+#include <optional>
 
 #include "translation.h"
 #include "types/typesconv.h"
@@ -43,6 +44,7 @@
 #include "beam.h"
 #include "chord.h"
 #include "chordline.h"
+#include "columndrag.h"
 #include "drumset.h"
 #include "factory.h"
 #include "fingering.h"
@@ -1603,6 +1605,7 @@ public:
     int string = 0;
     EditMode mode = EditMode_Undefined;
     PointF delta;
+    std::optional<ColumnDrag> columnDrag;
 
     virtual EditDataType type() override { return EditDataType::NoteEditData; }
 
@@ -2363,6 +2366,20 @@ void Note::setTrack(track_idx_t val)
     }
 }
 
+void Note::resetHorizontalSpacing()
+{
+    EngravingItem* leadingItem = prevNoteDistanceLeadingItem();
+    if (!leadingItem) {
+        return;
+    }
+
+    if (leadingItem->isSegment()) {
+        toSegment(leadingItem)->undoResetSpacing();
+    } else if (!toChord(leadingItem)->extraLeadingSpace().isZero()) {
+        leadingItem->undoResetProperty(Pid::LEADING_SPACE);
+    }
+}
+
 //---------------------------------------------------------
 //    reset
 //---------------------------------------------------------
@@ -2370,9 +2387,7 @@ void Note::setTrack(track_idx_t val)
 void Note::reset()
 {
     undoChangeProperty(Pid::OFFSET, PointF());
-    if (EngravingItem* leadingItem = prevNoteDistanceLeadingItem()) {
-        leadingItem->undoResetProperty(Pid::LEADING_SPACE);
-    }
+    resetHorizontalSpacing();
     chord()->undoChangeProperty(Pid::OFFSET, PropertyValue::fromValue(PointF()));
     chord()->undoChangeProperty(Pid::STEM_DIRECTION, PropertyValue::fromValue<DirectionV>(DirectionV::AUTO));
 }
@@ -2961,9 +2976,8 @@ Spatium Note::prevNoteDistance() const
 
 //---------------------------------------------------------
 //   minPrevNoteDistance
-//    Smallest distance to the previous note that the segment can reach:
-//    the note stops at the collision minimum from the previous segment,
-//    so it cannot be pulled any closer than this.
+//    Smallest distance to the previous note that the note can be moved to.
+//    A note stops where the notes before it stand, a grace note where it would collide
 //---------------------------------------------------------
 
 Spatium Note::minPrevNoteDistance() const
@@ -2984,50 +2998,11 @@ Spatium Note::minPrevNoteDistance() const
     }
 
     const Segment* seg = ch->segment();
-    const Segment* prevSeg = seg ? seg->prev() : nullptr;
-    if (!seg || !prevSeg) {
+    if (!seg) {
         return Spatium(0.0);
     }
-    // The note can be pulled left only as far as the spacing engine allows (its collision
-    // minimum, which already ignores ledger lines). For a note that has following notes this
-    // is also the practical limit — the engine won't let it overlap the previous note. This
-    // distance the segment can still travel left before hitting that minimum:
-    const double minDist = HorizontalSpacing::minHorizontalDistance(prevSeg, seg, 1.0);
-    const double availableLeft = seg->pageX() - (prevSeg->pageX() + minDist);
+    const double availableLeft = seg->x() - seg->minColumnX();
     return Spatium(prevNoteDistance().val() - availableLeft / spatium());
-}
-
-//---------------------------------------------------------
-//   normalizeLeftDragDelta
-//---------------------------------------------------------
-
-void Note::normalizeLeftDragDelta(Segment* seg, EditData& ed, NoteEditData* ned)
-{
-    Segment* previous = seg->prev();
-
-    if (previous) {
-        double minDist = HorizontalSpacing::minHorizontalDistance(previous, seg, 1.0);
-
-        double diff = (ed.pos.x()) - (previous->pageX() + minDist);
-
-        double distanceBetweenSegments = (previous->pageX() + minDist) - seg->pageX();
-
-        if (diff < 0) {
-            ned->delta.setX(distanceBetweenSegments);
-        }
-    } else {
-        Measure* measure = seg->measure();
-
-        double minDist = style().styleMM(Sid::barNoteDistance);
-
-        double diff = (ed.pos.x()) - (measure->pageX() + minDist);
-
-        double distanceBetweenSegments = (measure->pageX() + minDist) - seg->pageX();
-
-        if (diff < 0) {
-            ned->delta.setX(distanceBetweenSegments);
-        }
-    }
 }
 
 //---------------------------------------------------------
@@ -3056,26 +3031,30 @@ Spatium Note::clampedLeadingSpace(Spatium wanted) const
 
 //---------------------------------------------------------
 //   nudgeLeadingSpace
+//    Returns whether something moved
 //---------------------------------------------------------
 
-void Note::nudgeLeadingSpace(Spatium delta)
+bool Note::nudgeLeadingSpace(Spatium delta)
 {
     EngravingItem* leadingItem = prevNoteDistanceLeadingItem();
-    if (!leadingItem || muse::RealIsNull(delta.val())) {
-        return;
+    if (!leadingItem) {
+        return false;
+    }
+
+    if (leadingItem->isSegment()) {
+        return toSegment(leadingItem)->nudge(delta, autoplace() ? ColumnMove::ThisAndFollowing : ColumnMove::ThisColumn);
     }
 
     const Spatium currentExtra = extraLeadingOf(leadingItem);
     const Spatium newLeadingSpace = clampedLeadingSpace(currentExtra + delta);
-    if (delta.val() < 0.0 && newLeadingSpace.val() >= currentExtra.val()) {
-        return;
-    }
-    if (muse::RealIsEqual(newLeadingSpace.val(), currentExtra.val())) {
-        return;
+    if ((delta.val() < 0.0 && newLeadingSpace.val() >= currentExtra.val())
+        || muse::RealIsEqual(newLeadingSpace.val(), currentExtra.val())) {
+        return false;
     }
 
     leadingItem->undoChangeProperty(Pid::LEADING_SPACE, newLeadingSpace);
     triggerLayout();
+    return true;
 }
 
 //---------------------------------------------------------
@@ -3091,16 +3070,20 @@ void Note::horizontalDrag(EditData& ed)
     }
 
     NoteEditData* ned = static_cast<NoteEditData*>(ed.getData(this).get());
-    const bool autoPlacementEnabled = autoplace();
-    const Spatium currentExtra = extraLeadingOf(leadingItem);
 
-    if (ed.moveDelta.x() < 0 && autoPlacementEnabled && leadingItem->isSegment()) {
-        normalizeLeftDragDelta(toSegment(leadingItem), ed, ned);
+    if (leadingItem->isSegment()) {
+        if (!ned->columnDrag) {
+            ned->columnDrag = ColumnDrag(toSegment(leadingItem));
+        }
+        // With auto-place off, the note moves freely between its neighbours, and nothing moves with it
+        ned->columnDrag->moveTo(ed.moveDelta.x(), autoplace() ? ColumnMove::ThisAndFollowing : ColumnMove::ThisColumn,
+                                Spatium(0.0));
+        triggerLayout();
+        return;
     }
 
-    const Spatium deltaSp = Spatium(ned->delta.x() / spatium());
-    const Spatium wanted = currentExtra + deltaSp;
-    const Spatium newLeadingSpace = clampedLeadingSpace(wanted);
+    const Spatium currentExtra = extraLeadingOf(leadingItem);
+    const Spatium newLeadingSpace = clampedLeadingSpace(currentExtra + Spatium(ned->delta.x() / spatium()));
 
     // Dragging left but the floor absorbed the whole move: leave the value untouched.
     if (ned->delta.x() < 0 && newLeadingSpace.val() >= currentExtra.val()) {
@@ -3488,12 +3471,9 @@ PropertyValue Note::propertyDefault(Pid propertyId) const
 void Note::undoChangeProperty(Pid id, const PropertyValue& val, PropertyFlags ps)
 {
     if (id == Pid::AUTOPLACE && val.toBool() == true && !autoplace()) {
-        // Re-enabling auto-place: discard the manual leading-space adjustment made while it
-        // was off, so the note returns to its automatic horizontal position (leading space only).
-        EngravingItem* leadingItem = prevNoteDistanceLeadingItem();
-        if (leadingItem && extraLeadingOf(leadingItem).val() != 0.0) {
-            leadingItem->undoResetProperty(Pid::LEADING_SPACE);
-        }
+        // Re-enabling auto-place: discard the manual horizontal adjustment, so the note returns to
+        // its automatic horizontal position.
+        resetHorizontalSpacing();
     }
     EngravingItem::undoChangeProperty(id, val, ps);
 }

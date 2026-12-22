@@ -387,6 +387,7 @@ void ScoreHorizontalViewLayout::collectLinearSystem(LayoutContext& ctx)
     }
 
     for (Measure* m : measuresToLayout) {
+        HorizontalSpacing::keepMovedColumnsInOrder(m);
         MeasureLayout::layoutMeasureElements(m, ctx);
     }
 

@@ -129,8 +129,7 @@ public:
     String screenReaderInfo() const override;
     void editDrag(EditData& editData) override;
 
-    Spatium clampedLeadingSpace(Spatium wanted) const;
-    void nudgeLeadingSpace(Spatium delta);
+    bool nudgeLeadingSpace(Spatium delta);
 
     bool shouldNotBeDrawn() const;
 

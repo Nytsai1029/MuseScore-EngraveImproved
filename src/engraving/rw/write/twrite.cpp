@@ -2684,11 +2684,17 @@ void TWrite::write(const Segment* item, XmlWriter& xml, WriteContext&)
         return;
     }
     item->setWritten(true);
-    if (item->extraLeadingSpace().isZero()) {
+    const bool writeColumnOffset = !item->columnOffset().isZero() && !item->score()->officialCompat();
+    if (item->extraLeadingSpace().isZero() && !writeColumnOffset) {
         return;
     }
     xml.startElement(item);
-    xml.tag("leadingSpace", item->extraLeadingSpace().val());
+    if (!item->extraLeadingSpace().isZero()) {
+        xml.tag("leadingSpace", item->extraLeadingSpace().val());
+    }
+    if (writeColumnOffset) {
+        xml.tag("columnOffset", item->columnOffset().val());
+    }
     xml.endElement();
 }
 

@@ -56,6 +56,7 @@ public:
     static void squeezeSystemToFit(System* system, double& curSysWidth, double targetSysWidth);
     static void justifySystem(System* system, double curSysWidth, double targetSystemWidth);
     static double computeAdaptiveSpacingRatio(System* system, double targetSystemWidth);
+    static void keepMovedColumnsInOrder(Measure* measure);
 
     //! Where the middle of the stem stands in its segment. An offset the user gave to the chord does not count
     static double stemCenterX(const Chord* chord);
@@ -164,6 +165,8 @@ private:
     static void checkLyricsAgainstRightMargin(std::vector<SegmentPosition>& segPositions, const HorizontalSpacingContext& ctx);
     static double spaceLyricsAgainstBarlines(Segment* firstSeg, Segment* secondSeg, const HorizontalSpacingContext& ctx);
     static void checkLargeTimeSigAgainstRightMargin(std::vector<SegmentPosition>& segPositions);
+    static void applyColumnOffsets(std::vector<SegmentPosition>& placedSegments, size_t startIndex,
+                                   const HorizontalSpacingContext& ctx);
     static void moveRightAlignedSegments(std::vector<SegmentPosition>& placedSegments, const HorizontalSpacingContext& ctx);
     static void checkCollisionsWithCrossStaffStems(const Segment* thisSeg, const Segment* nextSeg, staff_idx_t staffIdx,
                                                    double& curMinDist);

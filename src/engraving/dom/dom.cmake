@@ -64,6 +64,8 @@ set(DOM_SRC
     ${CMAKE_CURRENT_LIST_DIR}/chordlist.h
     ${CMAKE_CURRENT_LIST_DIR}/chordrest.cpp
     ${CMAKE_CURRENT_LIST_DIR}/chordrest.h
+    ${CMAKE_CURRENT_LIST_DIR}/columndrag.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/columndrag.h
     ${CMAKE_CURRENT_LIST_DIR}/chordtextlinebase.cpp
     ${CMAKE_CURRENT_LIST_DIR}/chordtextlinebase.h
     ${CMAKE_CURRENT_LIST_DIR}/clef.cpp
