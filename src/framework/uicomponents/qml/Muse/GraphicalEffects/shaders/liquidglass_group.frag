@@ -18,7 +18,7 @@ layout(std140, binding = 0) uniform buf {
     vec4 contactColor;
     vec4 lensParams;      // x: bevelHeightRatio, y: baseThicknessPx, z: ior, w: dispersion
     vec4 clarityParams;   // x: interiorBlurMix, y: edgeClarity, z: vibrancySat, w: darkFloorLift
-    vec4 toneRange;       // x: darkest, y: brightest backdrop of the bold glass; z, w: reserved
+    vec4 toneRange;       // x: darkest, y: brightest backdrop of the bold glass; z, w: not used here (the rim of a group is always clear)
     vec4 adaptParams;     // x: adaptiveAlphaMax, y: paperTintStrength, z: boldness, w: darkMode
     vec4 shape0;          // (cx, cy, halfW, halfH) in group local logical px; halfW <= 0 => inactive
     vec4 shape1;
