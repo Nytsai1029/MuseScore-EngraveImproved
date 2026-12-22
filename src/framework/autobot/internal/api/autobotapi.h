@@ -82,13 +82,21 @@ public:
     //! so this also works when the app runs without a screen (QT_QPA_PLATFORM=offscreen)
     Q_INVOKABLE QStringList saveScreenshots(const QString& dirPath) const;
 
+    //! NOTE The mouse over the main window, in the logical pixels of the window (the left button)
+    Q_INVOKABLE void mousePress(double x, double y);
+    Q_INVOKABLE void mouseMove(double x, double y);
+    Q_INVOKABLE void mouseRelease(double x, double y);
+
     //! NOTE How smoothly the main window is drawn between the two calls (see FrameTimingRecorder).
     //! Only means something with UITEST_GPU=1, while the window can be seen on the screen
     Q_INVOKABLE void startFrameTiming();
     Q_INVOKABLE bool stopFrameTiming(const QString& name, const QString& csvPath);
 
 private:
+    void sendMouseEvent(int type, double x, double y);
+
     FrameTimingRecorder m_frameTiming;
+    bool m_isMousePressed = false;
 };
 }
 
