@@ -39,7 +39,9 @@
 #include "ui/imainwindow.h"
 #include "ui/iuiactionsregister.h"
 #include "uicomponents/view/abstractmenumodel.h"
+#include "uicomponents/view/frameticker.h"
 #include "uicomponents/view/quickpaintedview.h"
+#include "uicomponents/view/springmotion.h"
 
 #include "notationviewinputcontroller.h"
 #include "noteinputcursor.h"
@@ -74,6 +76,7 @@ class AbstractNotationPaintView : public muse::uicomponents::QuickPaintedView, p
     Q_PROPERTY(qreal topViewportInset READ topViewportInset WRITE setTopViewportInset NOTIFY viewportInsetsChanged)
     Q_PROPERTY(qreal bottomViewportInset READ bottomViewportInset WRITE setBottomViewportInset NOTIFY viewportInsetsChanged)
     Q_PROPERTY(bool deferInsetZoomUpdate READ deferInsetZoomUpdate WRITE setDeferInsetZoomUpdate NOTIFY deferInsetZoomUpdateChanged)
+    Q_PROPERTY(bool glideZoomSteps READ glideZoomSteps WRITE setGlideZoomSteps NOTIFY glideZoomStepsChanged)
     Q_PROPERTY(int contentRevision READ contentRevision NOTIFY contentRevisionChanged)
 
     muse::Inject<INotationConfiguration> configuration = { this };
@@ -125,6 +128,8 @@ public:
 
     qreal currentScaling() const override;
     void setScaling(qreal scaling, const muse::PointF& pos, bool overrideZoomType = true) override;
+    void glideToScaling(qreal scaling, const muse::PointF& pos, bool overrideZoomType = true) override;
+    qreal targetScaling() const override;
     void scale(qreal factor, const muse::PointF& pos, bool overrideZoomType = true);
     bool isMatrixInited() const override;
     void setMatrixInited(bool inited) override;
@@ -188,6 +193,9 @@ public:
     bool deferInsetZoomUpdate() const;
     void setDeferInsetZoomUpdate(bool defer);
 
+    bool glideZoomSteps() const;
+    void setGlideZoomSteps(bool glide);
+
     int contentRevision() const;
 
 signals:
@@ -213,6 +221,7 @@ signals:
     void isMainViewChanged(bool isMainView);
     void viewportInsetsChanged();
     void deferInsetZoomUpdateChanged();
+    void glideZoomStepsChanged();
     void contentRevisionChanged();
 
 protected:
@@ -256,6 +265,12 @@ protected:
 
     virtual void onMatrixChanged(const muse::draw::Transform& oldMatrix, const muse::draw::Transform& newMatrix, bool overrideZoomType);
     virtual bool shouldUpdateZoomAfterSizeChange() const;
+
+    virtual bool canGlideZoom() const;
+    bool isZoomGliding() const { return m_zoomGlide.isActive; }
+    const muse::draw::Transform& currentMatrix() const { return m_matrix; }
+    void advanceZoomGlide(double sec);
+    void stopZoomGlide();
 
 protected slots:
     virtual void onViewSizeChanged();
@@ -383,6 +398,22 @@ private:
     bool m_prevSelectionWasFull = false;
     bool m_isInteractiveZoom = false;
     QTimer m_zoomSettleTimer;
+
+    //! NOTE Each frame of the motion is made from the place where it has started, and not from the previous frame,
+    //! so it ends exactly where the same step without a motion does
+    struct ZoomGlide {
+        bool isActive = false;
+        muse::uicomponents::SpringMotion motion; // of the logarithm of the scaling
+        qreal targetScaling = 1.0;
+        muse::PointF pos;
+        bool overrideZoomType = true;
+        muse::draw::Transform startMatrix;
+        muse::draw::Transform shownMatrix;
+    };
+
+    bool m_glideZoomSteps = false;
+    ZoomGlide m_zoomGlide;
+    muse::uicomponents::FrameTicker m_zoomGlideTicker;
     bool m_hasScoreVisualRevision = false;
     uint64_t m_lastScoreVisualRevision = 0;
     mutable bool m_cachedContentRectValid = false;

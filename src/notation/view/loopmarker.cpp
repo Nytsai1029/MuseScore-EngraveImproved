@@ -139,6 +139,16 @@ RectF LoopMarker::resolveMarkerRectByTick(muse::midi::tick_t _tick) const
     return RectF(x, y, width, height);
 }
 
+RectF LoopMarker::paintedRect() const
+{
+    if (!m_visible || !m_notation) {
+        return RectF();
+    }
+
+    const qreal arrow = m_notation->style()->styleValue(StyleId::spatium).toDouble() * 2 + 4.0;
+    return RectF(m_rect.left() - arrow, m_rect.top() - 4.0, 2 * arrow, m_rect.height() + arrow + 8.0);
+}
+
 void LoopMarker::paint(muse::draw::Painter* painter)
 {
     using namespace muse::draw;

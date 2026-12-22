@@ -47,6 +47,10 @@ using namespace muse::actions;
 static constexpr qreal SCROLL_LIMIT_OFF_OVERSCROLL_FACTOR = 0.75;
 static constexpr qreal MAX_CONTEXT_MENU_PRESS_DRIFT_PX = 12.0;
 
+static constexpr double ZOOM_GLIDE_RESPONSE = 0.28;
+//! NOTE Of the logarithm of the scaling: less than a pixel over the width of a screen
+static constexpr double ZOOM_GLIDE_EPSILON = 0.0003;
+
 static bool isContextMenuTriggerPress(const QMouseEvent* event)
 {
     if (!event) {
@@ -76,7 +80,8 @@ static void compensateFloatPart(RectF& rect)
 }
 
 AbstractNotationPaintView::AbstractNotationPaintView(QQuickItem* parent)
-    : muse::uicomponents::QuickPaintedView(parent), muse::Injectable(muse::iocCtxForQmlObject(this))
+    : muse::uicomponents::QuickPaintedView(parent), muse::Injectable(muse::iocCtxForQmlObject(this)),
+    m_zoomGlideTicker([this](double sec) { advanceZoomGlide(sec); })
 {
     setFlag(ItemHasContents, true);
     setFlag(ItemAcceptsDrops, true);
@@ -1143,12 +1148,43 @@ QSGNode* AbstractNotationPaintView::updatePaintNode(QSGNode* oldNode, UpdatePain
         const INotationInteractionPtr interaction = notationInteraction();
         const bool hasInteractionOverlay = !isPrinting && interaction && interaction->hasActiveVisualOverlay();
 
+        const bool usesRuler = hasNoteInputOverlay && noteInput->usingNoteInputMethod(NoteInputMethod::BY_DURATION)
+                               && !configuration()->useNoteInputCursorInInputByDuration();
+
         params.hasActiveOverlay = hasInteractionOverlay || hasOverScore || hasNoteInputOverlay || hasLoopOverlay;
         params.isTextEditing = !isPrinting && interaction && interaction->isTextEditingStarted();
 
         if (params.hasActiveOverlay) {
-            if (hasInteractionOverlay && !hasOverScore && !hasNoteInputOverlay && !hasLoopOverlay) {
-                params.overlayLogicalRect = interaction->activeOverlayLogicalRect();
+            // Only the part of the view where something is drawn; an empty rect stands for the whole view
+            RectF overlayRect;
+            bool isRectKnown = !hasOverScore && !usesRuler;
+            auto unitePart = [&overlayRect, &isRectKnown](const RectF& part) {
+                if (!part.isValid() || part.isEmpty()) {
+                    isRectKnown = false;
+                    return;
+                }
+                overlayRect = overlayRect.isValid() ? overlayRect.united(part) : part;
+            };
+
+            if (hasInteractionOverlay) {
+                unitePart(interaction->activeOverlayLogicalRect());
+            }
+
+            if (hasNoteInputOverlay) {
+                // The marks of the strings of a tablature go beyond the cursor
+                const RectF cursor = noteInput->cursorRect();
+                const double pad = std::max(cursor.width(), cursor.height());
+                unitePart(cursor.isValid() ? cursor.adjusted(-pad, -pad, pad, pad) : RectF());
+            }
+
+            for (const LoopMarker* marker : { m_loopInMarker.get(), m_loopOutMarker.get() }) {
+                if (marker && marker->visible()) {
+                    unitePart(marker->paintedRect());
+                }
+            }
+
+            if (isRectKnown) {
+                params.overlayLogicalRect = overlayRect;
             }
 
             params.paintOverlay = [this, isPrinting, isOnNotationPage](muse::draw::Painter* painter, const RectF&) {
@@ -1770,6 +1806,117 @@ void AbstractNotationPaintView::setScaling(qreal scaling, const PointF& pos, boo
     scale(deltaScaling, pos, overrideZoomType);
 }
 
+bool AbstractNotationPaintView::glideZoomSteps() const
+{
+    return m_glideZoomSteps;
+}
+
+void AbstractNotationPaintView::setGlideZoomSteps(bool glide)
+{
+    if (m_glideZoomSteps == glide) {
+        return;
+    }
+
+    m_glideZoomSteps = glide;
+    emit glideZoomStepsChanged();
+}
+
+bool AbstractNotationPaintView::canGlideZoom() const
+{
+    return m_glideZoomSteps && m_tileCacheEnabled && isVisible() && window() && window()->isExposed();
+}
+
+qreal AbstractNotationPaintView::targetScaling() const
+{
+    return m_zoomGlide.isActive ? m_zoomGlide.targetScaling : currentScaling();
+}
+
+void AbstractNotationPaintView::glideToScaling(qreal scaling, const PointF& pos, bool overrideZoomType)
+{
+    if (!m_notation || !canGlideZoom() || currentScaling() <= 0.0 || scaling <= 0.0) {
+        stopZoomGlide();
+        setScaling(scaling, pos, overrideZoomType);
+        return;
+    }
+
+    if (qFuzzyCompare(targetScaling(), scaling)) {
+        return;
+    }
+
+    hideElementPopup();
+
+    const double velocity = m_zoomGlide.isActive ? m_zoomGlide.motion.velocity : 0.0;
+
+    m_zoomGlide.isActive = true;
+    m_zoomGlide.targetScaling = scaling;
+    m_zoomGlide.pos = pos;
+    m_zoomGlide.overrideZoomType = overrideZoomType;
+    m_zoomGlide.startMatrix = m_matrix;
+    m_zoomGlide.shownMatrix = m_matrix;
+
+    m_zoomGlide.motion.response = ZOOM_GLIDE_RESPONSE;
+    m_zoomGlide.motion.damping = 1.0;
+    m_zoomGlide.motion.value = std::log(currentScaling());
+    m_zoomGlide.motion.velocity = velocity;
+    m_zoomGlide.motion.target = std::log(scaling);
+
+    m_zoomGlideTicker.run();
+}
+
+void AbstractNotationPaintView::advanceZoomGlide(double sec)
+{
+    if (!m_zoomGlide.isActive) {
+        return;
+    }
+
+    //! NOTE Something else has set the zoom (a pinch, a page which fits the view): it has the last word
+    if (!m_notation || !muse::RealIsEqual(m_matrix.m11(), m_zoomGlide.shownMatrix.m11())) {
+        stopZoomGlide();
+        return;
+    }
+
+    //! NOTE The canvas has been scrolled on the way
+    if (!(m_matrix == m_zoomGlide.shownMatrix)) {
+        m_zoomGlide.startMatrix = m_matrix;
+    }
+
+    m_zoomGlide.motion.advance(std::min(sec, muse::uicomponents::SpringMotion::MAX_FRAME_SEC));
+
+    const bool isLast = m_zoomGlide.motion.isSettled(ZOOM_GLIDE_EPSILON);
+    const qreal scaling = isLast ? m_zoomGlide.targetScaling : std::exp(m_zoomGlide.motion.value);
+
+    const Transform oldMatrix = m_matrix;
+    m_matrix = m_zoomGlide.startMatrix;
+
+    const PointF pointBeforeScaling = toLogical(m_zoomGlide.pos);
+    const qreal factor = scaling / m_matrix.m11();
+    m_matrix.scale(factor, factor);
+    const PointF pointAfterScaling = toLogical(m_zoomGlide.pos);
+
+    doMoveCanvas(pointAfterScaling.x() - pointBeforeScaling.x(), pointAfterScaling.y() - pointBeforeScaling.y());
+
+    const bool overrideZoomType = m_zoomGlide.overrideZoomType;
+    if (isLast) {
+        stopZoomGlide();
+    }
+
+    onMatrixChanged(oldMatrix, m_matrix, overrideZoomType);
+    m_zoomGlide.shownMatrix = m_matrix;
+
+    if (isLast) {
+        // Nothing more will come, so the sharp tiles do not have to wait
+        m_zoomSettleTimer.stop();
+        m_isInteractiveZoom = false;
+        scheduleRedraw();
+    }
+}
+
+void AbstractNotationPaintView::stopZoomGlide()
+{
+    m_zoomGlide.isActive = false;
+    m_zoomGlideTicker.stop();
+}
+
 void AbstractNotationPaintView::scale(qreal factor, const PointF& pos, bool overrideZoomType)
 {
     TRACEFUNC;
@@ -2053,6 +2200,7 @@ void AbstractNotationPaintView::clear()
     m_lastContextMenuPressPos = QPointF();
     m_pendingInsetZoomUpdate = false;
     m_deferredSafeRect = RectF();
+    stopZoomGlide();
     m_isInteractiveZoom = false;
     m_zoomSettleTimer.stop();
     onMatrixChanged(oldMatrix, m_matrix, false);

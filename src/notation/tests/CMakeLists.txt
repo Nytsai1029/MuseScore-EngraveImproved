@@ -52,6 +52,7 @@ set(MODULE_TEST_SRC
     ${CMAKE_CURRENT_LIST_DIR}/pagesettingsmodel_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/previewmusic_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/previewoverlay_tests.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/scoretilecache_tests.cpp
 )
 
 set(MODULE_TEST_LINK

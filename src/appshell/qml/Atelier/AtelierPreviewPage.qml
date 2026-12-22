@@ -207,6 +207,7 @@ Item {
                 bottomViewportInset: (drawer.visible ? drawer.height + AtStyle.chromeGap : 0)
                                      + (statusBar.visible ? AtStyle.statusBarHeight + AtStyle.windowMargin + AtStyle.chromeGap : 0)
                 deferInsetZoomUpdate: root.isResizingPane
+                glideZoomSteps: !AtStyle.reduceMotion
 
                 Component.onCompleted: {
                     root.previewPaintView = previewView.paintView

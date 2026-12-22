@@ -66,6 +66,16 @@ public:
     virtual muse::RectF notationContentRect() const = 0;
     virtual qreal currentScaling() const = 0;
     virtual void setScaling(qreal scaling, const muse::PointF& pos, bool overrideZoomType = true) = 0;
+
+    //! NOTE For a step of the zoom (a button, a menu item, a shortcut): the view may show it as a motion.
+    //! Until it is over, the target is where the next step starts from
+    virtual void glideToScaling(qreal scaling, const muse::PointF& pos, bool overrideZoomType = true)
+    {
+        setScaling(scaling, pos, overrideZoomType);
+    }
+
+    virtual qreal targetScaling() const { return currentScaling(); }
+
     virtual bool isMatrixInited() const = 0;
     virtual void setMatrixInited(bool inited) = 0;
     virtual ZoomType zoomType() const = 0;
@@ -166,16 +176,17 @@ private:
     INotationInteractionPtr viewInteraction() const;
     const INotationInteraction::HitElementContext& hitElementContext() const;
 
-    void doZoomToPageWidth();
-    void doZoomToWholePage();
-    void doZoomToTwoPages();
+    void doZoomToPageWidth(bool glide = false);
+    void doZoomToWholePage(bool glide = false);
+    void doZoomToTwoPages(bool glide = false);
     void moveScreen(int direction);
     void movePage(int direction);
 
     int currentZoomIndex() const;
     muse::PointF findZoomFocusPoint() const;
-    void setScaling(qreal scaling, const muse::PointF& pos = muse::PointF(), bool overrideZoomType = true);
-    void setZoom(int zoomPercentage, const muse::PointF& pos = muse::PointF());
+    void setScaling(qreal scaling, const muse::PointF& pos = muse::PointF(), bool overrideZoomType = true,
+                    bool glide = false);
+    void setZoom(int zoomPercentage, const muse::PointF& pos = muse::PointF(), bool glide = false);
 
     qreal scalingFromZoomPercentage(int zoomPercentage) const;
     int zoomPercentageFromScaling(qreal scaling) const;

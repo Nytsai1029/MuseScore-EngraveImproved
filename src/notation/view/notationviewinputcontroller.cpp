@@ -88,8 +88,8 @@ void NotationViewInputController::init()
         dispatcher()->reg(this, "zoom-page-width", this, &NotationViewInputController::zoomToPageWidth);
         dispatcher()->reg(this, "zoom-whole-page", this, &NotationViewInputController::zoomToWholePage);
         dispatcher()->reg(this, "zoom-two-pages", this, &NotationViewInputController::zoomToTwoPages);
-        dispatcher()->reg(this, "zoom100", [this]() { setZoom(100, findZoomFocusPoint()); });
-        dispatcher()->reg(this, "zoom-x-percent", [this](const ActionData& args) { setZoom(args.arg<int>(0), findZoomFocusPoint()); });
+        dispatcher()->reg(this, "zoom100", [this]() { setZoom(100, findZoomFocusPoint(), true); });
+        dispatcher()->reg(this, "zoom-x-percent", [this](const ActionData& args) { setZoom(args.arg<int>(0), findZoomFocusPoint(), true); });
 
         dispatcher()->reg(this, "view-mode-page", [this]() {
             setViewMode(ViewMode::PAGE);
@@ -355,7 +355,7 @@ void NotationViewInputController::zoomIn()
 
     int zoom = m_possibleZoomPercentages[currentIndex];
 
-    setZoom(zoom, findZoomFocusPoint());
+    setZoom(zoom, findZoomFocusPoint(), true);
 }
 
 void NotationViewInputController::zoomOut()
@@ -364,7 +364,7 @@ void NotationViewInputController::zoomOut()
 
     int zoom = m_possibleZoomPercentages[currentIndex];
 
-    setZoom(zoom, findZoomFocusPoint());
+    setZoom(zoom, findZoomFocusPoint(), true);
 }
 
 PointF NotationViewInputController::findZoomFocusPoint() const
@@ -397,10 +397,10 @@ void NotationViewInputController::zoomToPageWidth()
     }
 
     m_view->setZoomType(ZoomType::PageWidth);
-    doZoomToPageWidth();
+    doZoomToPageWidth(true);
 }
 
-void NotationViewInputController::doZoomToPageWidth()
+void NotationViewInputController::doZoomToPageWidth(bool glide)
 {
     if (!notationStyle()) {
         return;
@@ -412,7 +412,7 @@ void NotationViewInputController::doZoomToPageWidth()
     double viewWidth = safe.width();
 
     qreal scale = viewWidth / pageWidth;
-    setScaling(scale, fitZoomFocusPoint(m_view, safe), false);
+    setScaling(scale, fitZoomFocusPoint(m_view, safe), false, glide);
 }
 
 void NotationViewInputController::zoomToWholePage()
@@ -422,10 +422,10 @@ void NotationViewInputController::zoomToWholePage()
     }
 
     m_view->setZoomType(ZoomType::WholePage);
-    doZoomToWholePage();
+    doZoomToWholePage(true);
 }
 
-void NotationViewInputController::doZoomToWholePage()
+void NotationViewInputController::doZoomToWholePage(bool glide)
 {
     if (!notationStyle()) {
         return;
@@ -444,7 +444,7 @@ void NotationViewInputController::doZoomToWholePage()
     qreal pageHeightScale = viewHeight / pageHeight;
 
     qreal scale = std::min(pageWidthScale, pageHeightScale);
-    setScaling(scale, fitZoomFocusPoint(m_view, safe), false);
+    setScaling(scale, fitZoomFocusPoint(m_view, safe), false, glide);
 }
 
 void NotationViewInputController::zoomToTwoPages()
@@ -454,10 +454,10 @@ void NotationViewInputController::zoomToTwoPages()
     }
 
     m_view->setZoomType(ZoomType::TwoPages);
-    doZoomToTwoPages();
+    doZoomToTwoPages(true);
 }
 
-void NotationViewInputController::doZoomToTwoPages()
+void NotationViewInputController::doZoomToTwoPages(bool glide)
 {
     if (!notationStyle()) {
         return;
@@ -485,13 +485,15 @@ void NotationViewInputController::doZoomToTwoPages()
     }
 
     qreal scale = std::min(pageHeightScale, pageWidthScale);
-    setScaling(scale, fitZoomFocusPoint(m_view, safe), false);
+    setScaling(scale, fitZoomFocusPoint(m_view, safe), false, glide);
 }
 
 int NotationViewInputController::currentZoomIndex() const
 {
+    const int zoomPercentage = zoomPercentageFromScaling(m_view->targetScaling());
+
     for (int index = 0; index < m_possibleZoomPercentages.size(); ++index) {
-        if (m_possibleZoomPercentages[index] >= currentZoomPercentage()) {
+        if (m_possibleZoomPercentages[index] >= zoomPercentage) {
             return index;
         }
     }
@@ -504,22 +506,33 @@ int NotationViewInputController::currentZoomPercentage() const
     return zoomPercentageFromScaling(m_view->currentScaling());
 }
 
-void NotationViewInputController::setScaling(qreal scaling, const PointF& pos, bool overrideZoomType)
+void NotationViewInputController::setScaling(qreal scaling, const PointF& pos, bool overrideZoomType, bool glide)
 {
     qreal minScaling = scalingFromZoomPercentage(m_possibleZoomPercentages.first());
     qreal maxScaling = scalingFromZoomPercentage(m_possibleZoomPercentages.last());
     qreal correctedScaling = std::clamp(scaling, minScaling, maxScaling);
 
+    if (glide) {
+        m_view->glideToScaling(correctedScaling, pos, overrideZoomType);
+        return;
+    }
+
     m_view->setScaling(correctedScaling, pos, overrideZoomType);
 }
 
-void NotationViewInputController::setZoom(int zoomPercentage, const PointF& pos)
+void NotationViewInputController::setZoom(int zoomPercentage, const PointF& pos, bool glide)
 {
     int minZoom = m_possibleZoomPercentages.first();
     int maxZoom = m_possibleZoomPercentages.last();
     int correctedZoom = std::clamp(zoomPercentage, minZoom, maxZoom);
 
     qreal scaling = scalingFromZoomPercentage(correctedZoom);
+
+    if (glide) {
+        m_view->glideToScaling(scaling, pos);
+        return;
+    }
+
     m_view->setScaling(scaling, pos);
 }
 
