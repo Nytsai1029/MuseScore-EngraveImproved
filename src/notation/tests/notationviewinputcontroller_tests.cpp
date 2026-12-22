@@ -37,6 +37,7 @@
 #include <QMouseEvent>
 #include <QPainter>
 #include <QPixmap>
+#include <QQuickItem>
 
 #include "actions/iactionsdispatcher.h"
 #include "ui/iuicontextresolver.h"
@@ -61,6 +62,7 @@
 #include "engraving/dom/mscore.h"
 #include "engraving/dom/segment.h"
 #include "engraving/dom/slur.h"
+#include "engraving/dom/stafftext.h"
 #include "engraving/tests/utils/scorerw.h"
 #include "notation/view/engravingoptions/engravingpreviewrenderer.h"
 
@@ -452,6 +454,74 @@ TEST_F(NotationViewInputControllerTests, Mouse_Press_On_Selected_Text_Element)
 
     //! [WHEN] User pressed left mouse button
     m_controller->mousePressEvent(make_mousePressEvent(Qt::LeftButton, Qt::NoModifier, QPointF(100, 100)));
+}
+
+/**
+ * @brief Element_Popup_Waits_For_The_Mouse_Release
+ * @details The popup is right at the element. While the button is down, it would cover the element that is dragged,
+ *          so a click opens it on the release, and a drag does not open it at all
+ */
+TEST_F(NotationViewInputControllerTests, Element_Popup_Waits_For_The_Mouse_Release)
+{
+    engraving::MasterScore* score = engraving::ScoreRW::readScore(TEST_SCORE_PATH);
+    Segment* segment = score->firstMeasure()->segments().firstCRSegment();
+    engraving::StaffText* text = engraving::Factory::createStaffText(segment);
+    text->setTrack(0);
+    text->setXmlText(u"text");
+    text->setSelected(true);
+
+    INotationInteraction::HitElementContext context;
+    context.element = text;
+    context.staff = score->staff(0);
+    std::vector<EngravingItem*> selectedElements { text };
+    QQuickItem viewItem;
+
+    ON_CALL(*m_interaction, hitElement(_, _)).WillByDefault(Return(text));
+    ON_CALL(*m_interaction, hitStaff(_)).WillByDefault(Return(context.staff));
+    ON_CALL(*m_interaction, hitElementContext()).WillByDefault(ReturnRef(context));
+    ON_CALL(*m_interaction, editedText()).WillByDefault(Return(text));
+    ON_CALL(*m_interaction, isTextSelected()).WillByDefault(Return(true));
+    ON_CALL(*m_selection, elements()).WillByDefault(ReturnRef(selectedElements));
+    ON_CALL(m_view, asItem()).WillByDefault(Return(&viewItem));
+
+    auto makeEvent = [this](QEvent::Type type, const QPointF& pos) {
+        QMouseEvent* event = new QMouseEvent(type, pos, pos, type == QEvent::MouseMove ? Qt::NoButton : Qt::LeftButton,
+                                             Qt::LeftButton, Qt::NoModifier);
+        m_events << event;
+        return event;
+    };
+
+    //! [GIVEN] The text is being edited, so the click opens the popup of the text style
+    ON_CALL(*m_interaction, isTextEditingStarted()).WillByDefault(Return(true));
+
+    //! [WHEN] The button is down
+    //! [THEN] There is no popup yet
+    EXPECT_CALL(m_view, showElementPopup(_)).Times(0);
+    m_controller->mousePressEvent(makeEvent(QEvent::MouseButtonPress, QPointF(100, 100)));
+    ::testing::Mock::VerifyAndClearExpectations(&m_view);
+
+    //! [WHEN] It is released at the same place
+    //! [THEN] The popup opens
+    ON_CALL(m_view, asItem()).WillByDefault(Return(&viewItem));
+    ON_CALL(m_view, notationInteraction()).WillByDefault(Return(m_interaction));
+    ON_CALL(m_view, currentScaling()).WillByDefault(Return(1));
+    EXPECT_CALL(m_view, showElementPopup(ElementType::STAFF_TEXT)).Times(1);
+    m_controller->mouseReleaseEvent(makeEvent(QEvent::MouseButtonRelease, QPointF(100, 100)));
+    ::testing::Mock::VerifyAndClearExpectations(&m_view);
+
+    //! [WHEN] The text is dragged as a whole
+    //! [THEN] No popup opens, neither on the way nor at the end
+    ON_CALL(m_view, asItem()).WillByDefault(Return(&viewItem));
+    ON_CALL(m_view, notationInteraction()).WillByDefault(Return(m_interaction));
+    ON_CALL(m_view, currentScaling()).WillByDefault(Return(1));
+    EXPECT_CALL(m_view, showElementPopup(_)).Times(0);
+    m_controller->mousePressEvent(makeEvent(QEvent::MouseButtonPress, QPointF(100, 100)));
+    ON_CALL(*m_interaction, isTextEditingStarted()).WillByDefault(Return(false));
+    m_controller->mouseMoveEvent(makeEvent(QEvent::MouseMove, QPointF(140, 120)));
+    m_controller->mouseReleaseEvent(makeEvent(QEvent::MouseButtonRelease, QPointF(140, 120)));
+
+    delete text;
+    delete score;
 }
 
 /**

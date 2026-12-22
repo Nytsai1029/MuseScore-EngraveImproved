@@ -160,7 +160,9 @@ void NotationViewInputController::onNotationChanged()
         m_view->hideElementPopup();
 
         if (AbstractElementPopupModel::hasElementEditPopup(selectedItem)) {
-            m_view->showElementPopup(type);
+            showElementPopupWhenReleased(type);
+        } else {
+            m_elementPopupOnRelease.reset();
         }
     });
 
@@ -183,13 +185,13 @@ void NotationViewInputController::onNotationChanged()
             };
             const bool needToSeeStaffWhileEnteringText = muse::contains(TYPES_NEEDING_STAFF, item->type());
             if (!needToSeeStaffWhileEnteringText || !item->empty()) {
-                m_view->showElementPopup(item->type());
+                showElementPopupWhenReleased(item->type());
                 return;
             }
         }
 
         if (item->isDynamic()) {
-            m_view->showElementPopup(item->type());
+            showElementPopupWhenReleased(item->type());
             return;
         }
 
@@ -208,7 +210,7 @@ void NotationViewInputController::onNotationChanged()
 
         const TextBase* item = notation->interaction()->editedText();
         if (AbstractElementPopupModel::hasTextStylePopup(item) && item->cursor()->hasSelection()) {
-            m_view->showElementPopup(item->type());
+            showElementPopupWhenReleased(item->type());
         }
     });
 
@@ -721,6 +723,8 @@ void NotationViewInputController::mousePressEvent(QMouseEvent* event)
 
     m_shouldStartEditOnLeftClickRelease = false;
     m_ignoreNextMouseContextMenuEvent = false;
+    m_isLeftButtonPressed = button == Qt::LeftButton;
+    m_elementPopupOnRelease.reset();
 
     // When using MiddleButton, just start moving the canvas
     if (button == Qt::MiddleButton) {
@@ -1043,7 +1047,7 @@ void NotationViewInputController::updateTextCursorPosition()
         const TextBase* item = viewInteraction()->editedText();
         if (AbstractElementPopupModel::hasTextStylePopup(item)
             && (!item->isLyrics() || !item->empty())) {
-            m_view->showElementPopup(item->type());
+            showElementPopupWhenReleased(item->type());
         }
     }
 }
@@ -1104,6 +1108,9 @@ void NotationViewInputController::mouseMoveEvent(QMouseEvent* event)
 
     switch (m_mouseDownInfo.dragAction) {
     case MouseDownInfo::DragOutgoingElement: {
+        // A system drag and drop takes the mouse over: its release does not come here
+        m_isLeftButtonPressed = false;
+        m_elementPopupOnRelease.reset();
         if (!isDragStarted) {
             const EngravingItem* element = viewInteraction()->hitElementContext().element;
             viewInteraction()->startOutgoingDragElement(element, m_view->asItem());
@@ -1111,6 +1118,8 @@ void NotationViewInputController::mouseMoveEvent(QMouseEvent* event)
         return;
     }
     case MouseDownInfo::DragOutgoingRange: {
+        m_isLeftButtonPressed = false;
+        m_elementPopupOnRelease.reset();
         if (!isDragStarted) {
             viewInteraction()->startOutgoingDragRange(m_view->asItem());
         }
@@ -1139,6 +1148,7 @@ void NotationViewInputController::mouseMoveEvent(QMouseEvent* event)
     m_view->hideContextMenu();
     if (!viewInteraction()->isTextEditingStarted()) {
         m_view->hideElementPopup();
+        m_elementPopupOnRelease.reset();
     }
 
     const PointF logicPos = m_view->toLogical(event->pos());
@@ -1233,8 +1243,30 @@ void NotationViewInputController::startDragElements(ElementType elementsType, co
     }
 }
 
+void NotationViewInputController::showElementPopupWhenReleased(ElementType type)
+{
+    // The popup is right at the element: while the button is down, it would cover what is being dragged
+    // and take the mouse away from the view
+    if (m_isLeftButtonPressed) {
+        m_elementPopupOnRelease = type;
+        return;
+    }
+
+    m_view->showElementPopup(type);
+}
+
 void NotationViewInputController::mouseReleaseEvent(QMouseEvent* event)
 {
+    DEFER {
+        if (event->button() == Qt::LeftButton) {
+            m_isLeftButtonPressed = false;
+            if (m_elementPopupOnRelease.has_value()) {
+                m_view->showElementPopup(m_elementPopupOnRelease.value());
+                m_elementPopupOnRelease.reset();
+            }
+        }
+    };
+
     if (m_mouseDownInfo.dragAction == MouseDownInfo::Nothing) {
         return;
     }
