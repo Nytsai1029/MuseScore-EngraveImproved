@@ -160,6 +160,7 @@ FlatButton {
 
             text: root.text
             font: root.textFont
+            opacity: 1.0 // the button is dimmed as a whole when it is disabled
             color: root.checked ? AtStyle.ink : AtStyle.text
 
             Behavior on color {

@@ -4,6 +4,11 @@
         <file>qml/MuseScore/InstrumentsScene/qmldir</file>
         <file>qml/MuseScore/InstrumentsScene/LayoutPanel.qml</file>
         <file>qml/MuseScore/InstrumentsScene/InstrumentsDialog.qml</file>
+        <file>qml/MuseScore/InstrumentsScene/AtelierInstrumentFamilies.qml</file>
+        <file>qml/MuseScore/InstrumentsScene/AtelierInstrumentPicker.qml</file>
+        <file>qml/MuseScore/InstrumentsScene/AtelierInstrumentsDialog.qml</file>
+        <file>qml/MuseScore/InstrumentsScene/AtelierInstrumentsOnScore.qml</file>
+        <file>qml/MuseScore/InstrumentsScene/AtelierInstrumentsPage.qml</file>
         <file>qml/MuseScore/InstrumentsScene/internal/LayoutControlPanel.qml</file>
         <file>qml/MuseScore/InstrumentsScene/internal/LayoutPanelAddButton.qml</file>
         <file>qml/MuseScore/InstrumentsScene/internal/LayoutPanelItemDelegate.qml</file>

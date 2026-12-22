@@ -20,3 +20,6 @@ AtChip 1.0 AtChip.qml
 AtListRow 1.0 AtListRow.qml
 AtSectionTitle 1.0 AtSectionTitle.qml
 AtOutlineButton 1.0 AtOutlineButton.qml
+AtDialogFrame 1.0 AtDialogFrame.qml
+AtDialogTitle 1.0 AtDialogTitle.qml
+AtDialogButtons 1.0 AtDialogButtons.qml

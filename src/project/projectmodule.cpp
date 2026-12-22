@@ -48,6 +48,7 @@
 #include "view/templatesmodel.h"
 #include "view/templatepaintview.h"
 #include "view/newscoremodel.h"
+#include "view/newscorepaintview.h"
 #include "view/additionalinfomodel.h"
 #include "view/projectpropertiesmodel.h"
 
@@ -120,6 +121,7 @@ void ProjectModule::resolveImports()
     auto ir = ioc()->resolve<muse::ui::IInteractiveUriRegister>(moduleName());
     if (ir) {
         ir->registerQmlUri(Uri("musescore://project/newscore"), "MuseScore/Project/NewScoreDialog.qml");
+        ir->registerQmlUri(Uri("musescore://project/ateliernewscore"), "MuseScore/Project/AtelierNewScoreDialog.qml");
         ir->registerQmlUri(Uri("musescore://project/export"), "MuseScore/Project/ExportDialog.qml");
         ir->registerQmlUri(Uri("musescore://project/migration"), "MuseScore/Project/MigrationDialog.qml");
         ir->registerQmlUri(Uri("musescore://project/properties"), "MuseScore/Project/ProjectPropertiesDialog.qml");
@@ -152,6 +154,7 @@ void ProjectModule::registerUiTypes()
                                                     "Not creatable as it is an abstract type");
     qmlRegisterType<RecentScoresModel>("MuseScore.Project", 1, 0, "RecentScoresModel");
     qmlRegisterType<NewScoreModel>("MuseScore.Project", 1, 0, "NewScoreModel");
+    qmlRegisterType<NewScorePaintView>("MuseScore.Project", 1, 0, "NewScorePaintView");
     qmlRegisterType<AdditionalInfoModel>("MuseScore.Project", 1, 0, "AdditionalInfoModel");
     qmlRegisterType<ProjectPropertiesModel>("MuseScore.Project", 1, 0, "ProjectPropertiesModel");
 

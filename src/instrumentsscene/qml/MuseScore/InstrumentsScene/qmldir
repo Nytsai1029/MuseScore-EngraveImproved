@@ -2,3 +2,8 @@ module MuseScore.InstrumentsScene
 ChooseInstrumentsPage 1.0 ChooseInstrumentsPage.qml
 LayoutPanel 1.0 LayoutPanel.qml
 InstrumentsDialog 1.0 InstrumentsDialog.qml
+AtelierInstrumentFamilies 1.0 AtelierInstrumentFamilies.qml
+AtelierInstrumentPicker 1.0 AtelierInstrumentPicker.qml
+AtelierInstrumentsOnScore 1.0 AtelierInstrumentsOnScore.qml
+AtelierInstrumentsPage 1.0 AtelierInstrumentsPage.qml
+AtelierInstrumentsDialog 1.0 AtelierInstrumentsDialog.qml

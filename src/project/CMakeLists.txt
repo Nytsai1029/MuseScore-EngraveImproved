@@ -127,6 +127,8 @@ set(MODULE_SRC
     ${CMAKE_CURRENT_LIST_DIR}/view/pixmapscorethumbnailview.h
     ${CMAKE_CURRENT_LIST_DIR}/view/newscoremodel.cpp
     ${CMAKE_CURRENT_LIST_DIR}/view/newscoremodel.h
+    ${CMAKE_CURRENT_LIST_DIR}/view/newscorepaintview.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/view/newscorepaintview.h
     ${CMAKE_CURRENT_LIST_DIR}/view/additionalinfomodel.cpp
     ${CMAKE_CURRENT_LIST_DIR}/view/additionalinfomodel.h
     ${CMAKE_CURRENT_LIST_DIR}/view/templatesmodel.cpp
