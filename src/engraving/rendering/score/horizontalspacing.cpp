@@ -47,6 +47,26 @@
 using namespace mu::engraving;
 using namespace mu::engraving::rendering::score;
 
+//! Segments of older scores whose notes without auto-place are not spaced: see Segment::ignoresCollisions
+static bool isSpacedAsBefore(const Segment* segment)
+{
+    if (!segment->ignoresCollisions()) {
+        return false;
+    }
+
+    const std::vector<EngravingItem*>& items = segment->elist();
+    return std::any_of(items.begin(), items.end(), [](const EngravingItem* item) {
+        if (!item || !item->isChordRest()) {
+            return false;
+        }
+        if (!item->autoplace() || !item->isChord()) {
+            return !item->autoplace();
+        }
+        const std::vector<Note*>& notes = toChord(item)->notes();
+        return std::any_of(notes.begin(), notes.end(), [](const Note* note) { return !note->autoplace(); });
+    });
+}
+
 static bool shouldIgnoreCollisionBoxes(const Segment* first, const Segment* second)
 {
     if (!first || !second) {
@@ -64,7 +84,7 @@ static bool shouldIgnoreCollisionBoxes(const Segment* first, const Segment* seco
 
     // A note without auto-place still counts: it leaves its place through Pid::COLUMN_OFFSET, and must not change
     // the spacing of the notes around it
-    return !first->style().styleB(Sid::autoplaceEnabled);
+    return !first->style().styleB(Sid::autoplaceEnabled) || isSpacedAsBefore(first) || isSpacedAsBefore(second);
 }
 
 static bool shouldIgnoreHorizontalSpacingItem(const EngravingItem* item)
@@ -678,7 +698,8 @@ std::vector<HorizontalSpacing::SegmentPosition> HorizontalSpacing::spaceSegments
                         nextNoteSeg = nextNoteSeg->nextActive();
                     }
                 }
-                if (nextNoteSeg && nextNoteSeg->isChordRestType() && !shouldIgnoreCollisionBoxes(curSeg, nextNoteSeg)) {
+                if (nextNoteSeg && nextNoteSeg->isChordRestType()
+                    && (evenStemCorrection(curSeg, ctx) || !shouldIgnoreCollisionBoxes(curSeg, nextNoteSeg))) {
                     applyCrossBeamSpacingCorrection(curSeg, nextNoteSeg, ctx, chordRestSegWidth);
                 }
             }

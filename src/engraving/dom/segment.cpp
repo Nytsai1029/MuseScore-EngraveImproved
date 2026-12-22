@@ -177,6 +177,7 @@ Segment::Segment(const Segment& s)
     m_tick               = s.m_tick;
     m_extraLeadingSpace  = s.m_extraLeadingSpace;
     m_columnOffset       = s.m_columnOffset;
+    m_ignoresCollisions  = s.m_ignoresCollisions;
 
     for (EngravingItem* e : s.m_annotations) {
         add(e->clone());
@@ -1164,7 +1165,7 @@ bool Segment::nudge(Spatium delta, ColumnMove move, bool keepAutomaticSpace)
 
 void Segment::undoResetSpacing()
 {
-    for (Pid pid : { Pid::LEADING_SPACE, Pid::COLUMN_OFFSET }) {
+    for (Pid pid : { Pid::LEADING_SPACE, Pid::COLUMN_OFFSET, Pid::IGNORE_COLLISIONS }) {
         if (getProperty(pid) != propertyDefault(pid)) {
             undoResetProperty(pid);
         }
@@ -1231,6 +1232,8 @@ PropertyValue Segment::getProperty(Pid propertyId) const
         return extraLeadingSpace();
     case Pid::COLUMN_OFFSET:
         return columnOffset();
+    case Pid::IGNORE_COLLISIONS:
+        return ignoresCollisions();
     default:
         return EngravingItem::getProperty(propertyId);
     }
@@ -1246,6 +1249,8 @@ PropertyValue Segment::propertyDefault(Pid propertyId) const
     case Pid::LEADING_SPACE:
     case Pid::COLUMN_OFFSET:
         return Spatium(0.0);
+    case Pid::IGNORE_COLLISIONS:
+        return false;
     default:
         return EngravingItem::propertyDefault(propertyId);
     }
@@ -1260,6 +1265,9 @@ bool Segment::setProperty(Pid propertyId, const PropertyValue& v)
     switch (propertyId) {
     case Pid::TICK:
         setRtick(v.value<Fraction>());
+        break;
+    case Pid::IGNORE_COLLISIONS:
+        setIgnoresCollisions(v.toBool());
         break;
     case Pid::LEADING_SPACE:
     case Pid::COLUMN_OFFSET:

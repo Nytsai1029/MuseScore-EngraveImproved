@@ -67,6 +67,7 @@ private:
     static NoteLine* createNoteLineFromTextLine(TextLine* textLine);
     static void convertTextLineToNoteAnchoredLine(MasterScore* masterScore);
     static void convertLaissezVibArticToTie(MasterScore* masterScore);
+    static void keepSpacingOfNotesWithoutAutoplace(MasterScore* masterScore);
 };
 }
 #endif // MU_ENGRAVING_COMPATUTILS_H

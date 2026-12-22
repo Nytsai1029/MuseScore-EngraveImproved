@@ -90,6 +90,7 @@ static constexpr PropertyMetaData propertyList[] = {
     { Pid::SLUR_DIRECTION,          false, "up",                    P_TYPE::DIRECTION_V,        PropertyGroup::POSITION,        QT_TRANSLATE_NOOP("engraving/propertyName", "up") },
     { Pid::LEADING_SPACE,           false, "leadingSpace",          P_TYPE::SPATIUM,            PropertyGroup::POSITION,        QT_TRANSLATE_NOOP("engraving/propertyName", "leading space") },
     { Pid::COLUMN_OFFSET,           false, "columnOffset",          P_TYPE::SPATIUM,            PropertyGroup::POSITION,        QT_TRANSLATE_NOOP("engraving/propertyName", "column offset") },
+    { Pid::IGNORE_COLLISIONS,       false, "ignoreCollisions",      P_TYPE::BOOL,               PropertyGroup::POSITION,        QT_TRANSLATE_NOOP("engraving/propertyName", "ignore collisions") },
     { Pid::MIRROR_HEAD,             false, "mirror",                P_TYPE::DIRECTION_H,        PropertyGroup::POSITION,        QT_TRANSLATE_NOOP("engraving/propertyName", "mirror") },
     { Pid::HAS_PARENTHESES,         true , "parentheses",           P_TYPE::PARENTHESES_MODE,   PropertyGroup::APPEARANCE,      QT_TRANSLATE_NOOP("engraving/propertyName", "parentheses") },
     { Pid::DOT_POSITION,            false, "dotPosition",           P_TYPE::DIRECTION_V,        PropertyGroup::POSITION,        QT_TRANSLATE_NOOP("engraving/propertyName", "dot position") },
