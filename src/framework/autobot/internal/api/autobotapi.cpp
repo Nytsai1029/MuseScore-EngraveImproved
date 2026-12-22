@@ -262,3 +262,13 @@ QStringList AutobotApi::saveScreenshots(const QString& dirPath) const
 
     return paths;
 }
+
+void AutobotApi::startFrameTiming()
+{
+    m_frameTiming.start(qobject_cast<QQuickWindow*>(mainWindow()->qWindow()));
+}
+
+bool AutobotApi::stopFrameTiming(const QString& name, const QString& csvPath)
+{
+    return m_frameTiming.stop(name, csvPath);
+}

@@ -59,6 +59,8 @@ set(MODULE_SRC
     ${CMAKE_CURRENT_LIST_DIR}/internal/jsmoduleloader.h
     ${CMAKE_CURRENT_LIST_DIR}/internal/autobotinteractive.cpp
     ${CMAKE_CURRENT_LIST_DIR}/internal/autobotinteractive.h
+    ${CMAKE_CURRENT_LIST_DIR}/internal/frametimingrecorder.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/internal/frametimingrecorder.h
 
     ${CMAKE_CURRENT_LIST_DIR}/internal/api/scriptapi.cpp
     ${CMAKE_CURRENT_LIST_DIR}/internal/api/scriptapi.h

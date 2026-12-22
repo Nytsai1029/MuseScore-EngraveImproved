@@ -35,6 +35,8 @@
 #include "io/ifilesystem.h"
 #include "ui/imainwindow.h"
 
+#include "../frametimingrecorder.h"
+
 namespace muse::autobot::api {
 class AutobotApi : public muse::api::ApiObject, public async::Asyncable
 {
@@ -79,6 +81,14 @@ public:
     //! to the folder and returns the paths of the pictures. The windows draw the pictures themselves,
     //! so this also works when the app runs without a screen (QT_QPA_PLATFORM=offscreen)
     Q_INVOKABLE QStringList saveScreenshots(const QString& dirPath) const;
+
+    //! NOTE How smoothly the main window is drawn between the two calls (see FrameTimingRecorder).
+    //! Only means something with UITEST_GPU=1, while the window can be seen on the screen
+    Q_INVOKABLE void startFrameTiming();
+    Q_INVOKABLE bool stopFrameTiming(const QString& name, const QString& csvPath);
+
+private:
+    FrameTimingRecorder m_frameTiming;
 };
 }
 
