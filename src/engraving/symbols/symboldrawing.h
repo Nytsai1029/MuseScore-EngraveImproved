@@ -63,7 +63,6 @@ struct SymbolShapeGeometry {
     std::vector<PointF> points; // the ones it is made by, all of them
     std::vector<std::vector<PointF> > strokes;
     std::vector<PointF> fill;
-    double quarterWidth = 0.0; // how wide a quarter note is here, on average
 };
 
 //! Draws the layers of a symbol, and tells what space they take. For the score as well as for
@@ -85,6 +84,9 @@ public:
     static void draw(const SymbolLayers& layers, const Params& params, muse::draw::Painter* painter, const Color& color);
     static Shape shapeShape(const SymbolDefinition& definition, const SymbolShapeGeometry& geometry, const SymbolDefinition& continuation,
                             const Params& params, const EngravingItem* item = nullptr);
+    //! What is filled of it, in narrow columns
+    static Shape filledArea(const SymbolDefinition& definition, const SymbolShapeGeometry& geometry, double columnWidth,
+                            const EngravingItem* item = nullptr);
     static void drawShape(const SymbolDefinition& definition, const SymbolShapeGeometry& geometry, const SymbolDefinition& continuation,
                           const Params& params, muse::draw::Painter* painter, const Color& color);
     //! What follows a box if it has no line of its own for that: an arrow

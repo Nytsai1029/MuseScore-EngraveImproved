@@ -1304,6 +1304,7 @@ void SystemLayout::layoutSystemElements(System* system, LayoutContext& ctx)
     });
     for (Spanner* shape : elementsToLayout.musicShapes) {
         TLayout::layoutSystem(shape, system, ctx);
+        ctx.mutState().processedSpanners().insert(shape); // it can have been in other systems before
     }
 
     processLines(system, ctx, elementsToLayout.allOtherSpanners);

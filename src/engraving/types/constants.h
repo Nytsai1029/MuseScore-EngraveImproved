@@ -107,7 +107,7 @@ struct Constants
     //! MuseScore Studio and builds of the fork older than the marker ignore the attribute.
     //! In a file that was read, 0 stands for no marker: an official file, or one of the fork older than it.
     //! Raise it whenever an earlier build of the fork would no longer read correctly what this one writes.
-    static constexpr int FORK_FORMAT_VERSION = 3;
+    static constexpr int FORK_FORMAT_VERSION = 4;
     static constexpr const char* FORK_FORMAT_VERSION_ATTRIBUTE = "engraveImprovedVersion";
 
 // History of the fork's format:
@@ -124,6 +124,9 @@ struct Constants
 //       - <headDefinition> of a <Drum>: the same for its notes
 //       - <MusicShape>: a box or a contour
 //       - <lineProfile> of a <TextLine> or <NoteLine>: its thickness from one end to the other
+
+//    4  - <shapeLeft>, <shapeRight>, <shapeEnd> and <shapeLineY> of a <MusicShape>: how far the edges of a box and the line
+//         behind it are moved from where they would be
 
     constexpr static int DIVISION = 480;
     constexpr static BeatsPerSecond DEFAULT_TEMPO = 2.0; //default tempo is equal 120 bpm

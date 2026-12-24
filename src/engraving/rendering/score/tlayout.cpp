@@ -7737,5 +7737,8 @@ void TLayout::layoutSystemsDone(Spanner* item)
             item->pushUnusedSegment(seg);
         }
     }
+    std::stable_sort(validSegments.begin(), validSegments.end(), [](const SpannerSegment* a, const SpannerSegment* b) {
+        return a->system()->measures().front()->tick() < b->system()->measures().front()->tick();
+    });
     item->setSpannerSegments(validSegments);
 }

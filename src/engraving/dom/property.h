@@ -536,6 +536,10 @@ enum class Pid {
     SHAPE_POINTS, // the points of a contour: quarter notes from its start, and spatium from the top line of the staff
     SHAPE_TOP, // how far the edges of a box are moved from where they would be (sp)
     SHAPE_BOTTOM,
+    SHAPE_LEFT,
+    SHAPE_RIGHT,
+    SHAPE_END, // the same for the end of the line behind it, and for its height
+    SHAPE_LINE_Y,
     SHAPE_AUTO_HEIGHT, // a box is as high as what it encloses. Off: SHAPE_TOP and SHAPE_BOTTOM are from the top line
     BOX_TICKS, // how long the frame of a box is, if a continuation line follows. Zero: as long as the whole
 

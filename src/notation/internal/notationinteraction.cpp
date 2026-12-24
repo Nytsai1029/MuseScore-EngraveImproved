@@ -4487,6 +4487,16 @@ void NotationInteraction::nudgeSelection(MoveDirection d, double stepSp)
             break;
         }
 
+        if (element->isMusicShapeSegment()) {
+            //! NOTE It belongs to the notes where it is, so it does not only get an offset
+            EditData editData(&m_scoreCallbacks);
+            element->startEditDrag(editData);
+            editData.evtDelta = delta;
+            element->editDrag(editData);
+            element->endEditDrag(editData);
+            continue;
+        }
+
         element->undoChangeProperty(mu::engraving::Pid::OFFSET, element->offset() + delta, mu::engraving::PropertyFlags::UNSTYLED);
     }
 
