@@ -23,6 +23,7 @@
 #include "factory.h"
 #include "chordrest.h"
 #include "measure.h"
+#include "musicshape.h"
 #include "range.h"
 #include "score.h"
 #include "segment.h"
@@ -75,6 +76,7 @@ void MasterScore::splitMeasure(const Fraction& tick)
 
     Fraction stick = measure->tick();
     Fraction etick = measure->endTick();
+    MusicShape::undoRemoveFrom(this, stick, etick);
 
     std::list<std::tuple<Spanner*, Fraction, Fraction> > sl;
     for (auto i : spanner()) {
@@ -95,6 +97,8 @@ void MasterScore::splitMeasure(const Fraction& tick)
             sl.push_back(std::make_tuple(s, s->tick(), s->ticks()));
         }
     }
+
+    const std::vector<MusicShape::Beats> beatsOfShapes = MusicShape::beatsOver(this, stick);
 
     MeasureBase* nm = measure->next();
 
@@ -178,6 +182,7 @@ void MasterScore::splitMeasure(const Fraction& tick)
             s->undoChangeProperty(Pid::SPANNER_TICKS, ticks);
         }
     }
+    MusicShape::undoRestoreBeats(beatsOfShapes);
 
     for (size_t staffIdx = 0; staffIdx < nstaves(); ++staffIdx) {
         Staff* staff = staves().at(staffIdx);

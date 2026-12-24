@@ -41,6 +41,7 @@ static constexpr const char* FILE_TAG = "SymbolLibrary";
 static constexpr int FILE_VERSION = 1;
 
 static constexpr size_t MAX_LAYERS = 500;
+static constexpr double MAX_POSITION = 100.0; // spatium
 static constexpr size_t MAX_POINTS = 256;
 
 //---------------------------------------------------------
@@ -262,7 +263,7 @@ static bool readLayer(XmlReader& xml, SymbolLayers& layers)
         return false;
     }
 
-    layer.pos = PointF(readNumber(xml, "x", 0.0, -100.0, 100.0), readNumber(xml, "y", 0.0, -100.0, 100.0));
+    layer.pos = PointF(readNumber(xml, "x", 0.0, -MAX_POSITION, MAX_POSITION), readNumber(xml, "y", 0.0, -MAX_POSITION, MAX_POSITION));
     layer.scale = readNumber(xml, "scale", layer.scale, 0.01, 100.0);
     layer.angle = readNumber(xml, "angle", layer.angle, -360.0, 360.0);
     layer.font = xml.attribute("font");
@@ -613,6 +614,34 @@ std::optional<std::vector<SymbolDefinitionPtr> > SymbolDefinitionRW::fromData(co
         return std::nullopt;
     }
     return definitions;
+}
+
+bool SymbolDefinitionRW::isOfLaterVersion(const ByteArray& data)
+{
+    XmlReader xml(data);
+    return xml.readNextStartElement() && xml.name() == FILE_TAG && xml.intAttribute("version", 0) > FILE_VERSION;
+}
+
+bool SymbolDefinitionRW::isWithinLimits(const SymbolDefinition& definition)
+{
+    auto isWithin = [](const PointF& point, double max) {
+        return std::abs(point.x()) <= max && std::abs(point.y()) <= max;
+    };
+    auto isUsable = [&](const SymbolLayer& layer) {
+        bool isPathUsable = layer.path.elementCount() <= SymbolPath::MAX_ELEMENTS;
+        for (size_t i = 0; isPathUsable && i < layer.path.elementCount(); ++i) {
+            const PainterPath::Element element = layer.path.elementAt(i);
+            isPathUsable = isWithin(PointF(element.x, element.y), SymbolPath::MAX_COORDINATE);
+        }
+        return isPathUsable && isWithin(layer.pos, MAX_POSITION);
+    };
+    auto areUsable = [&](const SymbolLayers& layers) {
+        return layers.size() <= MAX_LAYERS && std::all_of(layers.cbegin(), layers.cend(), isUsable);
+    };
+    return areUsable(definition.layers) && areUsable(definition.startCap.layers) && areUsable(definition.endCap.layers)
+           && std::all_of(definition.heads.cbegin(), definition.heads.cend(), [&](const auto& head) {
+        return areUsable(head.layers);
+    });
 }
 
 bool SymbolDefinitionRW::isSame(const SymbolDefinition& a, const SymbolDefinition& b)

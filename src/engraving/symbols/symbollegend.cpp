@@ -102,8 +102,10 @@ void SymbolLegend::add(Score* score, const String& title, const std::vector<Entr
         TBox* frame = toTBox(score->insertBox(ElementType::TBOX, next, options));
         frame->text()->setXmlText(text);
         frame->text()->checkCustomFormatting(text); // keeps it when the style of the score changes
-        frame->setProperty(Pid::TOP_GAP, Spatium()); // the margins are the space between them
-        frame->setProperty(Pid::BOTTOM_GAP, Spatium());
+        for (const Pid pid : { Pid::TOP_GAP, Pid::BOTTOM_GAP }) {
+            frame->setProperty(pid, Spatium()); // the margins are the space between them
+            frame->setPropertyFlags(pid, PropertyFlags::UNSTYLED);
+        }
         return frame;
     };
     auto addToParts = [](TBox* frame) {
@@ -111,6 +113,7 @@ void SymbolLegend::add(Score* score, const String& title, const std::vector<Entr
         for (EngravingObject* linked : frame->linkList()) {
             for (const Pid pid : { Pid::LEFT_MARGIN, Pid::TOP_MARGIN, Pid::BOTTOM_MARGIN, Pid::TOP_GAP, Pid::BOTTOM_GAP }) {
                 linked->setProperty(pid, frame->getProperty(pid));
+                linked->setPropertyFlags(pid, frame->propertyFlags(pid));
             }
         }
     };

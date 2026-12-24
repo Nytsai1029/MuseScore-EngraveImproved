@@ -35,6 +35,7 @@
 #include "dom/part.h"
 #include "dom/rest.h"
 #include "dom/segment.h"
+#include "dom/slur.h"
 #include "dom/staff.h"
 #include "dom/stem.h"
 #include "dom/symbol.h"
@@ -337,6 +338,18 @@ TEST_F(Engraving_SymbolInsertionTests, lineOverOneNoteStaysAtItsBeats)
         EXPECT_FALSE(SymbolInsertion::attachLine(line, SymbolDefinition::Anchor::Note));
     });
     EXPECT_EQ(spanners(), Strings({ u"1-2 line" }));
+}
+
+TEST_F(Engraving_SymbolInsertionTests, selectedSlurReachesItsLastNote)
+{
+    Slur* slur = nullptr;
+    change([&]() { slur = m_score->addSlur(chordRestAt(1), chordRestAt(2), nullptr); });
+    ASSERT_TRUE(slur);
+    m_score->select(slur->frontSegment());
+    const auto place = SymbolInsertion::placeOfSelection(m_score.get());
+    ASSERT_TRUE(place);
+    change([&]() { SymbolInsertion::addShape(m_score.get(), *place, define(u"box", SymbolKind::Shape)); });
+    EXPECT_EQ(spanners(), Strings({ u"1-2 ", u"1-3 box" })); // the slur ends at the chord, the box after it
 }
 
 //---------------------------------------------------------

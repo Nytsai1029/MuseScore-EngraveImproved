@@ -242,6 +242,10 @@ TEST_F(Engraving_SymbolLegendTests, legendSurvivesSaving)
     const SymbolDefinitionPtr box = define(u"box", SymbolKind::Shape);
     change([&]() { SymbolInsertion::addShape(m_score.get(), m_place, box); });
     update();
+    auto heightOf = [](const Score* score) {
+        return boundsOf(score->firstMeasure()->prev()).bottom() - boundsOf(score->first()).top();
+    };
+    const double height = heightOf(m_score.get());
 
     MscWriter::Params params;
     params.filePath = u"legend.mscz";
@@ -253,6 +257,7 @@ TEST_F(Engraving_SymbolLegendTests, legendSurvivesSaving)
     const std::unique_ptr<MasterScore> reopened(ScoreRW::readScore(u"legend.mscz", true));
     ASSERT_TRUE(reopened);
     EXPECT_EQ(legendOf(reopened.get()), Strings({ u"box" }));
+    EXPECT_NEAR(heightOf(reopened.get()), height, 0.1);
     EXPECT_TRUE(SymbolLegend::missing(reopened.get()).empty());
     const TBox* frame = toTBox(reopened->firstMeasure()->prev());
     EXPECT_TRUE(frame->text()->plainText().contains(u"How to play box"));
@@ -265,8 +270,16 @@ TEST_F(Engraving_SymbolLegendTests, officialGetsPicturesInTheFrames)
     const SymbolDefinitionPtr box = define(u"box", SymbolKind::Shape);
     change([&]() { SymbolInsertion::addShape(m_score.get(), m_place, box); });
     update();
+    const TBox* row = toTBox(m_score->firstMeasure()->prev());
+    const double text = boundsOf(row->text()).center().y() - boundsOf(row).top();
+    const double height = boundsOf(row).height();
     OfficialLayoutBaker::bake(m_score.get());
     const MeasureBase* frame = m_score->firstMeasure()->prev();
+    // Official gives the frame the height of its text and the margins
+    const Text* officialText = toTBox(frame)->text();
+    const double textHeight = officialText->ldata()->bbox().height();
+    EXPECT_NEAR(toTBox(frame)->topMargin() * DPMM + textHeight * 0.5, text, 0.5);
+    EXPECT_NEAR((toTBox(frame)->topMargin() + toTBox(frame)->bottomMargin()) * DPMM + textHeight, height, 0.5);
     int images = 0;
     for (const EngravingItem* item : frame->el()) {
         EXPECT_FALSE(item->isSymbol());

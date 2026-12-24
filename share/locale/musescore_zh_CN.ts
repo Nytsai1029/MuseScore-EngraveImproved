@@ -16820,12 +16820,12 @@ Fret %1 on strings %2</source>
         <translation>谱表文本</translation>
     </message>
     <message>
-        <location filename="../../src/engraving/dom/musicshape.cpp" line="512"/>
+        <location filename="../../src/engraving/dom/musicshape.cpp" line="555"/>
         <source>Box</source>
         <translation>方框</translation>
     </message>
     <message>
-        <location filename="../../src/engraving/dom/musicshape.cpp" line="512"/>
+        <location filename="../../src/engraving/dom/musicshape.cpp" line="555"/>
         <source>Contour</source>
         <translation>轮廓</translation>
     </message>

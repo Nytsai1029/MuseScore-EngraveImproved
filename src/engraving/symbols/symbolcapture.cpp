@@ -22,6 +22,7 @@
 #include "symbolcapture.h"
 
 #include <algorithm>
+#include <cmath>
 
 #include "draw/types/transform.h"
 #include "draw/utils/pathrecorder.h"
@@ -34,6 +35,7 @@
 #include "../types/symnames.h"
 
 #include "symboldrawing.h"
+#include "symbolpath.h"
 
 using namespace mu::engraving;
 using namespace muse::draw;
@@ -44,7 +46,7 @@ static void addMoved(SymbolLayers& layers, const SymbolLayer& layer, const Point
     SymbolLayer moved = layer;
     moved.pos = pos + Transform().rotate(angle).map(layer.pos * scale);
     moved.scale *= scale;
-    moved.angle += angle;
+    moved.angle = std::remainder(layer.angle + angle, 360.0);
     layers.push_back(moved);
 }
 
@@ -58,6 +60,9 @@ SymbolLayers SymbolCapture::layersOf(const std::vector<EngravingItem*>& items)
 
     std::vector<EngravingItem*> others;
     for (EngravingItem* item : items) {
+        if (!item->visible()) {
+            continue;
+        }
         const PointF pos = item->pagePos() / spatium;
         const Symbol* symbol = item->isSymbol() ? toSymbol(item) : nullptr;
         const SymbolDefinitionPtr definition = symbol ? symbol->definition() : nullptr;
@@ -95,9 +100,13 @@ SymbolLayers SymbolCapture::layersOf(const std::vector<EngravingItem*>& items)
     // What is drawn alike is one layer
     const size_t firstOutline = layers.size();
     for (const PathRecorder::Item& item : drawing) {
+        if (item.path.isEmpty()) {
+            continue;
+        }
         const double strokeWidth = item.strokeWidth / spatium;
         auto same = std::find_if(layers.begin() + firstOutline, layers.end(), [&](const SymbolLayer& layer) {
-            return layer.filled == item.filled && std::abs(layer.strokeWidth - strokeWidth) < 0.005;
+            return layer.filled == item.filled && std::abs(layer.strokeWidth - strokeWidth) < 0.005
+                   && layer.path.elementCount() + item.path.elementCount() <= SymbolPath::MAX_ELEMENTS;
         });
         if (same == layers.end()) {
             SymbolLayer layer;
@@ -129,8 +138,12 @@ SymbolLayers SymbolCapture::layersOf(const std::vector<EngravingItem*>& items)
         box.unite(SymbolDrawing::layerBBox(layer, params));
     }
     const PointF origin = PointF(box.center().x(), box.bottom()) / spatium;
-    for (SymbolLayer& layer : layers) {
-        layer.pos -= origin;
+    for (size_t i = 0; i < layers.size(); ++i) {
+        if (i < firstOutline) {
+            layers[i].pos -= origin;
+        } else {
+            layers[i].path.translate(-origin.x(), -origin.y()); // these are where they were on the page
+        }
     }
     return layers;
 }

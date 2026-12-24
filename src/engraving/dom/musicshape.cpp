@@ -351,20 +351,23 @@ int MusicShape::continuationMeasures() const
 bool MusicShape::undoFollowInsertedTime(const Fraction& at, const Fraction& len)
 {
     const bool isInserted = len > Fraction(0, 1);
+    if ((isInserted ? at : at - len) <= tick() || at >= tick2()) {
+        return true; // it moves as a whole, or not at all. A point can be before the start or after the end
+    }
+
     auto moved = [&](double quarter) {
         const double from = at.toDouble() * QUARTERS_PER_WHOLE;
         const double length = len.toDouble() * QUARTERS_PER_WHOLE;
         return isInserted ? (quarter > from ? quarter + length : quarter)
                : quarter <= from ? quarter : std::max(quarter + length, from);
     };
-    const bool isStartMoved = isInserted ? at <= tick() : at < tick();
     const double start = tick().toDouble() * QUARTERS_PER_WHOLE;
-    const double newStart = isStartMoved && isInserted ? start + len.toDouble() * QUARTERS_PER_WHOLE : moved(start);
+    const double newStart = moved(start);
 
     if (hasContinuation()) {
         const Fraction end = boxEnd();
         const Fraction newEnd = isInserted ? (end > at ? end + len : end) : end <= at ? end : std::max(end + len, at);
-        const Fraction newTick = isInserted ? (isStartMoved ? tick() + len : tick()) : tick() <= at ? tick() : std::max(tick() + len, at);
+        const Fraction newTick = isInserted || tick() <= at ? tick() : at;
         if (newEnd <= newTick) {
             return false;
         }
@@ -378,6 +381,46 @@ bool MusicShape::undoFollowInsertedTime(const Fraction& at, const Fraction& len)
         undoChangeProperty(Pid::SHAPE_POINTS, SymbolPath::pointsToString(points));
     }
     return true;
+}
+
+std::vector<MusicShape::Beats> MusicShape::beatsOver(const Score* score, const Fraction& tick)
+{
+    std::vector<Beats> beats;
+    for (const auto& pair : score->spanner()) {
+        if (pair.second->isMusicShape() && pair.second->tick() < tick && pair.second->tick2() > tick) {
+            MusicShape* shape = toMusicShape(pair.second);
+            beats.push_back({ shape, shape->ticks(), shape->m_boxTicks, shape->m_points });
+        }
+    }
+    return beats;
+}
+
+void MusicShape::undoRestoreBeats(const std::vector<Beats>& beats)
+{
+    for (const Beats& before : beats) {
+        if (before.shape->ticks() != before.ticks) {
+            before.shape->undoChangeProperty(Pid::SPANNER_TICKS, before.ticks);
+        }
+        if (before.shape->m_boxTicks != before.boxTicks) {
+            before.shape->undoChangeProperty(Pid::BOX_TICKS, before.boxTicks);
+        }
+        if (before.shape->m_points != before.points) {
+            before.shape->undoChangeProperty(Pid::SHAPE_POINTS, SymbolPath::pointsToString(before.points));
+        }
+    }
+}
+
+void MusicShape::undoRemoveFrom(Score* score, const Fraction& start, const Fraction& end)
+{
+    std::vector<Spanner*> shapes;
+    for (const auto& pair : score->spanner()) {
+        if (pair.second->isMusicShape() && pair.second->tick() >= start && pair.second->tick() < end) {
+            shapes.push_back(pair.second);
+        }
+    }
+    for (Spanner* shape : shapes) {
+        score->undoRemoveElement(shape);
+    }
 }
 
 void MusicShape::undoSetContinuationMeasures(int measures)

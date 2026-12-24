@@ -111,6 +111,14 @@ muse::TranslatableString SymbolDefinition::displayName() const
     if (id.startsWith(BUILT_IN_PREFIX)) {
         return muse::TranslatableString("symbols/names", name);
     }
+    if (copyOf.startsWith(BUILT_IN_PREFIX)) {
+        // "Down bow 2": see SymbolLibrary::merge
+        const size_t space = name.lastIndexOf(u' ');
+        if (space != muse::nidx) {
+            return muse::TranslatableString::untranslatable("%1 %2")
+                   .arg(muse::TranslatableString("symbols/names", name.left(space))).arg(name.mid(space + 1));
+        }
+    }
     if (kind == SymbolKind::Symbol && layers.size() == 1 && layers.front().type == SymbolLayer::Type::Glyph) {
         const muse::TranslatableString& glyphName = SymNames::userNameForSymId(SymNames::symIdByName(layers.front().glyph));
         if (glyphName.str == name) {
