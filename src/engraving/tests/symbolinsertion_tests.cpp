@@ -247,6 +247,19 @@ TEST_F(Engraving_SymbolInsertionTests, chainAtTheEndOfTheScore)
     EXPECT_EQ(spanners(), Strings({ u"31-32 plain.duration" }));
 }
 
+TEST_F(Engraving_SymbolInsertionTests, plainLinesHaveTranslatedNames)
+{
+    const SymbolDefinitionPtr technique = define(u"a", SymbolKind::Symbol);
+    const SymbolInsertion::Place place = select(0, 3);
+    change([&]() { SymbolInsertion::addSymbols(m_score.get(), place, { technique, technique }, true); });
+    for (const char16_t* id : { u"plain.transition", u"plain.duration" }) {
+        const SymbolDefinitionPtr line = m_score->symbolLibrary()->definition(id);
+        ASSERT_TRUE(line);
+        EXPECT_TRUE(SymbolInsertion::isPlainLine(id));
+        EXPECT_TRUE(line->displayName().isTranslatable());
+    }
+}
+
 TEST_F(Engraving_SymbolInsertionTests, linesOfTheTechniqueAreUsed)
 {
     define(u"wavy", SymbolKind::Line);

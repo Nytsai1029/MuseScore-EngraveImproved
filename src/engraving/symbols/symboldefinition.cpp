@@ -108,7 +108,7 @@ double SymbolLineBody::thicknessAt(const std::vector<PointF>& profile, double x)
 
 muse::TranslatableString SymbolDefinition::displayName() const
 {
-    if (id.startsWith(BUILT_IN_PREFIX)) {
+    if (id.startsWith(BUILT_IN_PREFIX) || id.startsWith(PLAIN_PREFIX)) {
         return muse::TranslatableString("symbols/names", name);
     }
     if (copyOf.startsWith(BUILT_IN_PREFIX)) {
