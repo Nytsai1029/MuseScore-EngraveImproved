@@ -228,6 +228,10 @@
 #include "stubs/project/projectstubmodule.h"
 #endif
 
+#ifdef MUE_BUILD_SYMBOLS_MODULE
+#include "symbols/symbolsmodule.h"
+#endif
+
 #ifdef MUE_CONFIGURATION_IS_APPWEB
 #include "webbridge/webbridgemodule.h"
 #endif
@@ -374,6 +378,9 @@ std::shared_ptr<muse::IApplication> AppFactory::newGuiApp(const CmdOptions& opti
     app->addModule(new mu::print::PrintModule());
 #endif
     app->addModule(new mu::project::ProjectModule());
+#ifdef MUE_BUILD_SYMBOLS_MODULE
+    app->addModule(new mu::symbols::SymbolsModule());
+#endif
     app->addModule(new muse::update::UpdateModule());
     app->addModule(new muse::workspace::WorkspaceModule());
 

@@ -1,0 +1,1678 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SymbolLibrary version="1">
+  <SymbolDefinitions>
+    <Definition id="builtin.ordinario" kind="symbol">
+      <name>Ordinario</name>
+      <category>General</category>
+      <word>ord</word>
+      <word>ordinario</word>
+      <word>normale</word>
+      <word>norm</word>
+      <word>常规</word>
+      <word>正常</word>
+      <word>常规奏法</word>
+      <Behaviour align="left"/>
+      <Text>ord.</Text>
+    </Definition>
+    <Definition id="builtin.senzaVibrato" kind="symbol">
+      <name>Senza vibrato</name>
+      <category>General</category>
+      <word>sv</word>
+      <word>senza vib</word>
+      <word>senza vibrato</word>
+      <word>non vib</word>
+      <word>non vibrato</word>
+      <word>no vibrato</word>
+      <word>nv</word>
+      <word>不揉弦</word>
+      <word>无颤音</word>
+      <Behaviour align="left"/>
+      <Text>s.v.</Text>
+    </Definition>
+    <Definition id="builtin.moltoVibrato" kind="symbol">
+      <name>Molto vibrato</name>
+      <category>General</category>
+      <word>mv</word>
+      <word>molto vib</word>
+      <word>molto vibrato</word>
+      <word>wide vibrato</word>
+      <word>大幅揉弦</word>
+      <word>大颤音</word>
+      <Behaviour align="left" durationLine="builtin.line.wideVibrato"/>
+      <Text>m.v.</Text>
+    </Definition>
+    <Definition id="builtin.simile" kind="symbol">
+      <name>Simile</name>
+      <category>General</category>
+      <word>sim</word>
+      <word>simile</word>
+      <word>同前</word>
+      <Behaviour align="left"/>
+      <Text>sim.</Text>
+    </Definition>
+    <Definition id="builtin.adLibitum" kind="symbol">
+      <name>Ad libitum</name>
+      <category>General</category>
+      <word>ad lib</word>
+      <word>ad libitum</word>
+      <word>free</word>
+      <word>自由地</word>
+      <word>自由</word>
+      <Behaviour align="left"/>
+      <Text>ad lib.</Text>
+    </Definition>
+    <Definition id="builtin.asFastAsPossible" kind="symbol">
+      <name>As fast as possible</name>
+      <category>General</category>
+      <word>asap</word>
+      <word>fast</word>
+      <word>as fast as possible</word>
+      <word>尽可能快</word>
+      <word>尽快</word>
+      <Behaviour align="left"/>
+      <Text>as fast as possible</Text>
+    </Definition>
+    <Definition id="builtin.niente" kind="symbol">
+      <name>Niente</name>
+      <category>General</category>
+      <word>niente</word>
+      <word>al niente</word>
+      <word>dal niente</word>
+      <word>无声</word>
+      <word>渐弱至无声</word>
+      <Behaviour placement="below"/>
+      <Glyph name="dynamicNiente"/>
+    </Definition>
+    <Definition id="builtin.sulPonticello" kind="symbol">
+      <name>Sul ponticello</name>
+      <category>Strings</category>
+      <word>pont</word>
+      <word>sul pont</word>
+      <word>sul ponticello</word>
+      <word>sp</word>
+      <word>近码</word>
+      <word>靠近琴码</word>
+      <word>琴码</word>
+      <Behaviour align="left"/>
+      <Text>sul pont.</Text>
+    </Definition>
+    <Definition id="builtin.moltoSulPonticello" kind="symbol">
+      <name>Molto sul ponticello</name>
+      <category>Strings</category>
+      <word>msp</word>
+      <word>molto pont</word>
+      <word>molto sul pont</word>
+      <word>molto sul ponticello</word>
+      <word>极近码</word>
+      <word>极靠近琴码</word>
+      <Behaviour align="left"/>
+      <Text>molto sul pont.</Text>
+    </Definition>
+    <Definition id="builtin.sulTasto" kind="symbol">
+      <name>Sul tasto</name>
+      <category>Strings</category>
+      <word>tasto</word>
+      <word>sul tasto</word>
+      <word>st</word>
+      <word>近指板</word>
+      <word>靠近指板</word>
+      <word>指板</word>
+      <Behaviour align="left"/>
+      <Text>sul tasto</Text>
+    </Definition>
+    <Definition id="builtin.moltoSulTasto" kind="symbol">
+      <name>Molto sul tasto</name>
+      <category>Strings</category>
+      <word>mst</word>
+      <word>molto tasto</word>
+      <word>molto sul tasto</word>
+      <word>极近指板</word>
+      <word>极靠近指板</word>
+      <Behaviour align="left"/>
+      <Text>molto sul tasto</Text>
+    </Definition>
+    <Definition id="builtin.colLegnoBattuto" kind="symbol">
+      <name>Col legno battuto</name>
+      <category>Strings</category>
+      <word>clb</word>
+      <word>col legno</word>
+      <word>col legno batt</word>
+      <word>col legno battuto</word>
+      <word>battuto</word>
+      <word>弓杆击奏</word>
+      <word>弓杆敲击</word>
+      <Behaviour align="left"/>
+      <Text>col legno batt.</Text>
+    </Definition>
+    <Definition id="builtin.colLegnoTratto" kind="symbol">
+      <name>Col legno tratto</name>
+      <category>Strings</category>
+      <word>clt</word>
+      <word>col legno tratto</word>
+      <word>tratto</word>
+      <word>弓杆拉奏</word>
+      <Behaviour align="left"/>
+      <Text>col legno tratto</Text>
+    </Definition>
+    <Definition id="builtin.flautando" kind="symbol">
+      <name>Flautando</name>
+      <category>Strings</category>
+      <word>flaut</word>
+      <word>flautando</word>
+      <word>笛音奏法</word>
+      <word>笛音</word>
+      <Behaviour align="left"/>
+      <Text>flaut.</Text>
+    </Definition>
+    <Definition id="builtin.pizzicato" kind="symbol">
+      <name>Pizzicato</name>
+      <category>Strings</category>
+      <word>pizz</word>
+      <word>pizzicato</word>
+      <word>拨弦</word>
+      <word>拨奏</word>
+      <Behaviour align="left"/>
+      <Text>pizz.</Text>
+    </Definition>
+    <Definition id="builtin.arco" kind="symbol">
+      <name>Arco</name>
+      <category>Strings</category>
+      <word>arco</word>
+      <word>弓奏</word>
+      <word>用弓</word>
+      <Behaviour align="left"/>
+      <Text>arco</Text>
+    </Definition>
+    <Definition id="builtin.snapPizzicato" kind="symbol">
+      <name>Bartók pizzicato</name>
+      <category>Strings</category>
+      <word>snap</word>
+      <word>snap pizz</word>
+      <word>bartok</word>
+      <word>bartok pizz</word>
+      <word>bartok pizzicato</word>
+      <word>巴托克拨弦</word>
+      <word>巴托克</word>
+      <Glyph name="pluckedSnapPizzicatoAbove"/>
+    </Definition>
+    <Definition id="builtin.leftHandPizzicato" kind="symbol">
+      <name>Left-hand pizzicato</name>
+      <category>Strings</category>
+      <word>lh pizz</word>
+      <word>left hand pizz</word>
+      <word>left hand pizzicato</word>
+      <word>左手拨弦</word>
+      <Glyph name="pluckedLeftHandPizzicato"/>
+    </Definition>
+    <Definition id="builtin.buzzPizzicato" kind="symbol">
+      <name>Buzz pizzicato</name>
+      <category>Strings</category>
+      <word>buzz</word>
+      <word>buzz pizz</word>
+      <word>buzz pizzicato</word>
+      <word>蜂鸣拨弦</word>
+      <Glyph name="pluckedBuzzPizzicato"/>
+    </Definition>
+    <Definition id="builtin.fingernailPizzicato" kind="symbol">
+      <name>Fingernail pizzicato</name>
+      <category>Strings</category>
+      <word>nail pizz</word>
+      <word>fingernail pizz</word>
+      <word>fingernail pizzicato</word>
+      <word>指甲拨弦</word>
+      <Glyph name="pluckedWithFingernails"/>
+    </Definition>
+    <Definition id="builtin.downBow" kind="symbol">
+      <name>Down bow</name>
+      <category>Strings</category>
+      <word>down bow</word>
+      <word>downbow</word>
+      <word>下弓</word>
+      <Glyph name="stringsDownBow"/>
+    </Definition>
+    <Definition id="builtin.upBow" kind="symbol">
+      <name>Up bow</name>
+      <category>Strings</category>
+      <word>up bow</word>
+      <word>upbow</word>
+      <word>上弓</word>
+      <Glyph name="stringsUpBow"/>
+    </Definition>
+    <Definition id="builtin.overpressureDownBow" kind="symbol">
+      <name>Overpressure, down bow</name>
+      <category>Strings</category>
+      <word>overpressure</word>
+      <word>op</word>
+      <word>overpressure down bow</word>
+      <word>scratch</word>
+      <word>过压</word>
+      <word>重压</word>
+      <word>过压下弓</word>
+      <Glyph name="stringsOverpressureDownBow"/>
+    </Definition>
+    <Definition id="builtin.overpressureUpBow" kind="symbol">
+      <name>Overpressure, up bow</name>
+      <category>Strings</category>
+      <word>overpressure up bow</word>
+      <word>过压上弓</word>
+      <Glyph name="stringsOverpressureUpBow"/>
+    </Definition>
+    <Definition id="builtin.onBridge" kind="symbol">
+      <name>Bow on the bridge</name>
+      <category>Strings</category>
+      <word>on bridge</word>
+      <word>on the bridge</word>
+      <word>bow on the bridge</word>
+      <word>码上</word>
+      <word>在琴码上拉奏</word>
+      <Glyph name="stringsBowOnBridge"/>
+    </Definition>
+    <Definition id="builtin.behindBridge" kind="symbol">
+      <name>Bow behind the bridge</name>
+      <category>Strings</category>
+      <word>behind bridge</word>
+      <word>behind the bridge</word>
+      <word>bow behind the bridge</word>
+      <word>码后</word>
+      <word>琴码后拉奏</word>
+      <Glyph name="stringsBowBehindBridge"/>
+    </Definition>
+    <Definition id="builtin.onTailpiece" kind="symbol">
+      <name>Bow on the tailpiece</name>
+      <category>Strings</category>
+      <word>tailpiece</word>
+      <word>on tailpiece</word>
+      <word>bow on the tailpiece</word>
+      <word>系弦板</word>
+      <word>在系弦板上拉奏</word>
+      <Glyph name="stringsBowOnTailpiece"/>
+    </Definition>
+    <Definition id="builtin.circularBowing" kind="symbol">
+      <name>Circular bowing</name>
+      <category>Strings</category>
+      <word>circular bow</word>
+      <word>circular bowing</word>
+      <word>画圈运弓</word>
+      <Glyph name="stringsScrapeCircularClockwise"/>
+    </Definition>
+    <Definition id="builtin.jete" kind="symbol">
+      <name>Jeté</name>
+      <category>Strings</category>
+      <word>jete</word>
+      <word>ricochet</word>
+      <word>gettato</word>
+      <word>抛弓</word>
+      <Glyph name="stringsJeteAbove"/>
+    </Definition>
+    <Definition id="builtin.harmonic" kind="symbol">
+      <name>Harmonic</name>
+      <category>Strings</category>
+      <word>harm</word>
+      <word>harmonic</word>
+      <word>flageolet</word>
+      <word>泛音</word>
+      <Glyph name="stringsHarmonic"/>
+    </Definition>
+    <Definition id="builtin.halfHarmonic" kind="symbol">
+      <name>Half harmonic</name>
+      <category>Strings</category>
+      <word>half harm</word>
+      <word>half harmonic</word>
+      <word>半泛音</word>
+      <Glyph name="stringsHalfHarmonic"/>
+    </Definition>
+    <Definition id="builtin.muteOn" kind="symbol">
+      <name>Mute on</name>
+      <category>Strings</category>
+      <word>con sord</word>
+      <word>con sordino</word>
+      <word>mute on</word>
+      <word>加弱音器</word>
+      <Glyph name="stringsMuteOn"/>
+    </Definition>
+    <Definition id="builtin.muteOff" kind="symbol">
+      <name>Mute off</name>
+      <category>Strings</category>
+      <word>senza sord</word>
+      <word>senza sordino</word>
+      <word>mute off</word>
+      <word>取下弱音器</word>
+      <word>去弱音器</word>
+      <Glyph name="stringsMuteOff"/>
+    </Definition>
+    <Definition id="builtin.flutterTongue" kind="symbol">
+      <name>Flutter-tongue</name>
+      <category>Woodwinds</category>
+      <word>flz</word>
+      <word>flutter</word>
+      <word>flutter tongue</word>
+      <word>frull</word>
+      <word>frullato</word>
+      <word>flatterzunge</word>
+      <word>花舌</word>
+      <Behaviour align="left"/>
+      <Text>flz.</Text>
+    </Definition>
+    <Definition id="builtin.airSound" kind="symbol">
+      <name>Air sound</name>
+      <category>Woodwinds</category>
+      <word>air</word>
+      <word>air sound</word>
+      <word>breath sound</word>
+      <word>aeolian</word>
+      <word>气声</word>
+      <word>气息声</word>
+      <Behaviour align="left"/>
+      <Text>air</Text>
+    </Definition>
+    <Definition id="builtin.halfAir" kind="symbol">
+      <name>Half air, half tone</name>
+      <category>Woodwinds</category>
+      <word>half air</word>
+      <word>half air half tone</word>
+      <word>半气声</word>
+      <Behaviour align="left"/>
+      <Text>½ air</Text>
+    </Definition>
+    <Definition id="builtin.keyClick" kind="symbol">
+      <name>Key click</name>
+      <category>Woodwinds</category>
+      <word>kc</word>
+      <word>key</word>
+      <word>key click</word>
+      <word>key clicks</word>
+      <word>键击声</word>
+      <word>按键声</word>
+      <Behaviour align="left"/>
+      <Text>key click</Text>
+    </Definition>
+    <Definition id="builtin.slapTongue" kind="symbol">
+      <name>Slap tongue</name>
+      <category>Woodwinds</category>
+      <word>slap</word>
+      <word>slap tongue</word>
+      <word>击舌</word>
+      <Behaviour align="left"/>
+      <Text>slap</Text>
+    </Definition>
+    <Definition id="builtin.tongueRam" kind="symbol">
+      <name>Tongue ram</name>
+      <category>Woodwinds</category>
+      <word>tongue ram</word>
+      <word>ram</word>
+      <word>舌冲音</word>
+      <Behaviour align="left"/>
+      <Text>T.R.</Text>
+    </Definition>
+    <Definition id="builtin.jetWhistle" kind="symbol">
+      <name>Jet whistle</name>
+      <category>Woodwinds</category>
+      <word>jet</word>
+      <word>jet whistle</word>
+      <word>喷射哨音</word>
+      <Behaviour align="left"/>
+      <Text>jet wh.</Text>
+    </Definition>
+    <Definition id="builtin.whistleTones" kind="symbol">
+      <name>Whistle tones</name>
+      <category>Woodwinds</category>
+      <word>wt</word>
+      <word>whistle tone</word>
+      <word>whistle tones</word>
+      <word>whisper tones</word>
+      <word>哨音</word>
+      <Behaviour align="left"/>
+      <Text>w.t.</Text>
+    </Definition>
+    <Definition id="builtin.bisbigliando" kind="symbol">
+      <name>Bisbigliando</name>
+      <category>Woodwinds</category>
+      <word>bisb</word>
+      <word>bisbigliando</word>
+      <word>timbral trill</word>
+      <word>colour trill</word>
+      <word>color trill</word>
+      <word>音色颤音</word>
+      <Behaviour align="left"/>
+      <Text>bisb.</Text>
+    </Definition>
+    <Definition id="builtin.multiphonic" kind="symbol">
+      <name>Multiphonic</name>
+      <category>Woodwinds</category>
+      <word>multiphonic</word>
+      <word>multiphonics</word>
+      <word>mph</word>
+      <word>复合音</word>
+      <word>多声音</word>
+      <Behaviour align="left"/>
+      <Text>multiph.</Text>
+    </Definition>
+    <Definition id="builtin.teethOnReed" kind="symbol">
+      <name>Teeth on reed</name>
+      <category>Woodwinds</category>
+      <word>teeth</word>
+      <word>teeth on reed</word>
+      <word>牙咬哨片</word>
+      <word>咬哨片</word>
+      <Behaviour align="left"/>
+      <Text>teeth</Text>
+    </Definition>
+    <Definition id="builtin.circularBreathing" kind="symbol">
+      <name>Circular breathing</name>
+      <category>Woodwinds</category>
+      <word>circular breathing</word>
+      <word>circ breath</word>
+      <word>循环换气</word>
+      <word>循环呼吸</word>
+      <Behaviour align="left"/>
+      <Text>circ. breath.</Text>
+    </Definition>
+    <Definition id="builtin.openHole" kind="symbol">
+      <name>Open hole</name>
+      <category>Woodwinds</category>
+      <word>open hole</word>
+      <word>开孔</word>
+      <Glyph name="windOpenHole"/>
+    </Definition>
+    <Definition id="builtin.halfClosedHole" kind="symbol">
+      <name>Half-closed hole</name>
+      <category>Woodwinds</category>
+      <word>half hole</word>
+      <word>half closed hole</word>
+      <word>半孔</word>
+      <Glyph name="windHalfClosedHole2"/>
+    </Definition>
+    <Definition id="builtin.closedHole" kind="symbol">
+      <name>Closed hole</name>
+      <category>Woodwinds</category>
+      <word>closed hole</word>
+      <word>闭孔</word>
+      <Glyph name="windClosedHole"/>
+    </Definition>
+    <Definition id="builtin.tightEmbouchure" kind="symbol">
+      <name>Tight embouchure</name>
+      <category>Woodwinds</category>
+      <word>tight</word>
+      <word>tight embouchure</word>
+      <word>收紧口型</word>
+      <Glyph name="windTightEmbouchure"/>
+    </Definition>
+    <Definition id="builtin.relaxedEmbouchure" kind="symbol">
+      <name>Relaxed embouchure</name>
+      <category>Woodwinds</category>
+      <word>relaxed</word>
+      <word>relaxed embouchure</word>
+      <word>放松口型</word>
+      <Glyph name="windRelaxedEmbouchure"/>
+    </Definition>
+    <Definition id="builtin.stopped" kind="symbol">
+      <name>Stopped</name>
+      <category>Brass</category>
+      <word>stopped</word>
+      <word>closed</word>
+      <word>gestopft</word>
+      <word>阻塞音</word>
+      <word>闭音</word>
+      <Glyph name="brassMuteClosed"/>
+    </Definition>
+    <Definition id="builtin.halfStopped" kind="symbol">
+      <name>Half-stopped</name>
+      <category>Brass</category>
+      <word>half stopped</word>
+      <word>half closed</word>
+      <word>半阻塞音</word>
+      <Glyph name="brassMuteHalfClosed"/>
+    </Definition>
+    <Definition id="builtin.openMute" kind="symbol">
+      <name>Open</name>
+      <category>Brass</category>
+      <word>open</word>
+      <word>gewohnlich</word>
+      <word>开放音</word>
+      <word>开放</word>
+      <Glyph name="brassMuteOpen"/>
+    </Definition>
+    <Definition id="builtin.harmonMute" kind="symbol">
+      <name>Harmon mute</name>
+      <category>Brass</category>
+      <word>harmon</word>
+      <word>harmon mute</word>
+      <word>wah wah</word>
+      <word>哈蒙弱音器</word>
+      <Glyph name="brassHarmonMuteClosed"/>
+    </Definition>
+    <Definition id="builtin.halfValve" kind="symbol">
+      <name>Half-valve</name>
+      <category>Brass</category>
+      <word>half valve</word>
+      <word>hv</word>
+      <word>半按活塞</word>
+      <Behaviour align="left"/>
+      <Text>½ v.</Text>
+    </Definition>
+    <Definition id="builtin.singAndPlay" kind="symbol">
+      <name>Sing and play</name>
+      <category>Brass</category>
+      <word>sing</word>
+      <word>sing and play</word>
+      <word>边唱边奏</word>
+      <Behaviour align="left"/>
+      <Text>sing</Text>
+    </Definition>
+    <Definition id="builtin.growl" kind="symbol">
+      <name>Growl</name>
+      <category>Brass</category>
+      <word>growl</word>
+      <word>咆哮音</word>
+      <word>怒音</word>
+      <Behaviour align="left"/>
+      <Text>growl</Text>
+    </Definition>
+    <Definition id="builtin.mouthpiecePop" kind="symbol">
+      <name>Mouthpiece pop</name>
+      <category>Brass</category>
+      <word>pop</word>
+      <word>mouthpiece pop</word>
+      <word>hand pop</word>
+      <word>拍击号嘴</word>
+      <Glyph name="windMouthpiecePop"/>
+    </Definition>
+    <Definition id="builtin.fall" kind="symbol">
+      <name>Fall</name>
+      <category>Brass</category>
+      <word>fall</word>
+      <word>fall off</word>
+      <word>下滑音</word>
+      <Behaviour anchor="note" avoidsCollisions="0"/>
+      <Glyph x="0.85" name="brassFallLipMedium"/>
+    </Definition>
+    <Definition id="builtin.doit" kind="symbol">
+      <name>Doit</name>
+      <category>Brass</category>
+      <word>doit</word>
+      <word>上甩音</word>
+      <Behaviour anchor="note" avoidsCollisions="0"/>
+      <Glyph x="0.85" name="brassDoitMedium"/>
+    </Definition>
+    <Definition id="builtin.scoop" kind="symbol">
+      <name>Scoop</name>
+      <category>Brass</category>
+      <word>scoop</word>
+      <word>上滑入音</word>
+      <Behaviour anchor="note" avoidsCollisions="0"/>
+      <Glyph x="-2.13" name="brassScoop"/>
+    </Definition>
+    <Definition id="builtin.spoken" kind="symbol">
+      <name>Spoken</name>
+      <category>Voice</category>
+      <word>spoken</word>
+      <word>speak</word>
+      <word>parlato</word>
+      <word>念白</word>
+      <word>说白</word>
+      <Behaviour align="left"/>
+      <Text>spoken</Text>
+    </Definition>
+    <Definition id="builtin.whispered" kind="symbol">
+      <name>Whispered</name>
+      <category>Voice</category>
+      <word>whisper</word>
+      <word>whispered</word>
+      <word>耳语</word>
+      <word>低语</word>
+      <Behaviour align="left"/>
+      <Text>whisp.</Text>
+    </Definition>
+    <Definition id="builtin.shouted" kind="symbol">
+      <name>Shouted</name>
+      <category>Voice</category>
+      <word>shout</word>
+      <word>shouted</word>
+      <word>喊叫</word>
+      <Behaviour align="left"/>
+      <Text>shout</Text>
+    </Definition>
+    <Definition id="builtin.boccaChiusa" kind="symbol">
+      <name>Bocca chiusa</name>
+      <category>Voice</category>
+      <word>bc</word>
+      <word>bocca chiusa</word>
+      <word>hum</word>
+      <word>humming</word>
+      <word>哼鸣</word>
+      <word>闭口哼鸣</word>
+      <Behaviour align="left"/>
+      <Text>b.c.</Text>
+    </Definition>
+    <Definition id="builtin.inhale" kind="symbol">
+      <name>Inhale</name>
+      <category>Voice</category>
+      <word>inhale</word>
+      <word>ingressive</word>
+      <word>吸气</word>
+      <Behaviour align="left"/>
+      <Text>inhale</Text>
+    </Definition>
+    <Definition id="builtin.exhale" kind="symbol">
+      <name>Exhale</name>
+      <category>Voice</category>
+      <word>exhale</word>
+      <word>呼气</word>
+      <Behaviour align="left"/>
+      <Text>exhale</Text>
+    </Definition>
+    <Definition id="builtin.falsetto" kind="symbol">
+      <name>Falsetto</name>
+      <category>Voice</category>
+      <word>falsetto</word>
+      <word>fals</word>
+      <word>假声</word>
+      <Behaviour align="left"/>
+      <Text>fals.</Text>
+    </Definition>
+    <Definition id="builtin.vocalFry" kind="symbol">
+      <name>Vocal fry</name>
+      <category>Voice</category>
+      <word>fry</word>
+      <word>vocal fry</word>
+      <word>气泡音</word>
+      <Behaviour align="left"/>
+      <Text>fry</Text>
+    </Definition>
+    <Definition id="builtin.whistling" kind="symbol">
+      <name>Whistling</name>
+      <category>Voice</category>
+      <word>whistle</word>
+      <word>whistling</word>
+      <word>口哨</word>
+      <word>吹口哨</word>
+      <Behaviour align="left"/>
+      <Text>whistle</Text>
+    </Definition>
+    <Definition id="builtin.sprechgesang" kind="symbol">
+      <name>Sprechgesang</name>
+      <category>Voice</category>
+      <word>sprechgesang</word>
+      <word>sprechstimme</word>
+      <word>说唱</word>
+      <word>念唱</word>
+      <Glyph name="vocalSprechgesang"/>
+    </Definition>
+    <Definition id="builtin.halfSung" kind="symbol">
+      <name>Half sung</name>
+      <category>Voice</category>
+      <word>half sung</word>
+      <word>halb gesungen</word>
+      <word>半唱</word>
+      <Glyph name="vocalHalbGesungen"/>
+    </Definition>
+    <Definition id="builtin.tongueClick" kind="symbol">
+      <name>Tongue click</name>
+      <category>Voice</category>
+      <word>click</word>
+      <word>tongue click</word>
+      <word>弹舌</word>
+      <Glyph name="vocalTongueClickStockhausen"/>
+    </Definition>
+    <Definition id="builtin.fingerClick" kind="symbol">
+      <name>Finger click</name>
+      <category>Voice</category>
+      <word>finger click</word>
+      <word>finger snap</word>
+      <word>打响指</word>
+      <word>响指</word>
+      <Glyph name="vocalFingerClickStockhausen"/>
+    </Definition>
+    <Definition id="builtin.nasalVoice" kind="symbol">
+      <name>Nasal voice</name>
+      <category>Voice</category>
+      <word>nasal</word>
+      <word>nasal voice</word>
+      <word>鼻音</word>
+      <Glyph name="vocalNasalVoice"/>
+    </Definition>
+    <Definition id="builtin.mouthClosed" kind="symbol">
+      <name>Mouth closed</name>
+      <category>Voice</category>
+      <word>mouth closed</word>
+      <word>闭口</word>
+      <Glyph name="vocalMouthClosed"/>
+    </Definition>
+    <Definition id="builtin.mouthSlightlyOpen" kind="symbol">
+      <name>Mouth slightly open</name>
+      <category>Voice</category>
+      <word>mouth slightly open</word>
+      <word>微张口</word>
+      <Glyph name="vocalMouthSlightlyOpen"/>
+    </Definition>
+    <Definition id="builtin.mouthOpen" kind="symbol">
+      <name>Mouth open</name>
+      <category>Voice</category>
+      <word>mouth open</word>
+      <word>张口</word>
+      <Glyph name="vocalMouthOpen"/>
+    </Definition>
+    <Definition id="builtin.mouthWideOpen" kind="symbol">
+      <name>Mouth wide open</name>
+      <category>Voice</category>
+      <word>mouth wide open</word>
+      <word>大张口</word>
+      <Glyph name="vocalMouthWideOpen"/>
+    </Definition>
+    <Definition id="builtin.insidePiano" kind="symbol">
+      <name>Inside the piano</name>
+      <category>Keyboard and harp</category>
+      <word>inside</word>
+      <word>inside the piano</word>
+      <word>琴内</word>
+      <word>琴内演奏</word>
+      <Behaviour align="left"/>
+      <Text>inside</Text>
+    </Definition>
+    <Definition id="builtin.pluckInside" kind="symbol">
+      <name>Pluck inside the piano</name>
+      <category>Keyboard and harp</category>
+      <word>pluck inside</word>
+      <word>pluck inside the piano</word>
+      <word>琴内拨弦</word>
+      <Glyph name="keyboardPluckInside"/>
+    </Definition>
+    <Definition id="builtin.presDeLaTable" kind="symbol">
+      <name>Près de la table</name>
+      <category>Keyboard and harp</category>
+      <word>pdlt</word>
+      <word>table</word>
+      <word>pres de la table</word>
+      <word>近板</word>
+      <word>靠近共鸣板</word>
+      <Behaviour align="left"/>
+      <Text>p.d.l.t.</Text>
+    </Definition>
+    <Definition id="builtin.thunderEffect" kind="symbol">
+      <name>Thunder effect</name>
+      <category>Keyboard and harp</category>
+      <word>thunder</word>
+      <word>thunder effect</word>
+      <word>雷鸣效果</word>
+      <word>雷鸣</word>
+      <Glyph name="harpSalzedoThunderEffect"/>
+    </Definition>
+    <Definition id="builtin.dampAll" kind="symbol">
+      <name>Damp all</name>
+      <category>Keyboard and harp</category>
+      <word>damp all</word>
+      <word>全部止音</word>
+      <Glyph name="pluckedDampAll"/>
+    </Definition>
+    <Definition id="builtin.damp" kind="symbol">
+      <name>Damp</name>
+      <category>Percussion techniques</category>
+      <word>damp</word>
+      <word>muffle</word>
+      <word>止音</word>
+      <word>闷音</word>
+      <Glyph name="pluckedDamp"/>
+    </Definition>
+    <Definition id="builtin.letRing" kind="symbol">
+      <name>Let ring</name>
+      <category>Percussion techniques</category>
+      <word>lv</word>
+      <word>let ring</word>
+      <word>laissez vibrer</word>
+      <word>任其振动</word>
+      <word>延音</word>
+      <Behaviour align="left"/>
+      <Text>l.v.</Text>
+    </Definition>
+    <Definition id="builtin.deadStroke" kind="symbol">
+      <name>Dead stroke</name>
+      <category>Percussion techniques</category>
+      <word>dead stroke</word>
+      <word>dead</word>
+      <word>闷击</word>
+      <Behaviour align="left"/>
+      <Text>dead stroke</Text>
+    </Definition>
+    <Definition id="builtin.rimShot" kind="symbol">
+      <name>Rim shot</name>
+      <category>Percussion techniques</category>
+      <word>rimshot</word>
+      <word>rim shot</word>
+      <word>鼓边连击</word>
+      <Glyph name="pictOpenRimShot"/>
+    </Definition>
+    <Definition id="builtin.stickShot" kind="symbol">
+      <name>Stick shot</name>
+      <category>Percussion techniques</category>
+      <word>stick shot</word>
+      <word>鼓槌互击</word>
+      <Glyph name="pictStickShot"/>
+    </Definition>
+    <Definition id="builtin.onRim" kind="symbol">
+      <name>On the rim</name>
+      <category>Percussion techniques</category>
+      <word>rim</word>
+      <word>on rim</word>
+      <word>on the rim</word>
+      <word>鼓边</word>
+      <word>击鼓边</word>
+      <Glyph name="pictOnRim"/>
+    </Definition>
+    <Definition id="builtin.center" kind="symbol">
+      <name>Center</name>
+      <category>Percussion techniques</category>
+      <word>center</word>
+      <word>centre</word>
+      <word>鼓心</word>
+      <Glyph name="pictCenter1"/>
+    </Definition>
+    <Definition id="builtin.nearEdge" kind="symbol">
+      <name>Near the edge</name>
+      <category>Percussion techniques</category>
+      <word>edge</word>
+      <word>near the edge</word>
+      <word>近边缘</word>
+      <word>边缘</word>
+      <Glyph name="pictRim1"/>
+    </Definition>
+    <Definition id="builtin.bellOfCymbal" kind="symbol">
+      <name>Bell of the cymbal</name>
+      <category>Percussion techniques</category>
+      <word>cymbal bell</word>
+      <word>bell of the cymbal</word>
+      <word>dome</word>
+      <word>镲帽</word>
+      <Glyph name="pictBellOfCymbal"/>
+    </Definition>
+    <Definition id="builtin.choke" kind="symbol">
+      <name>Choke the cymbal</name>
+      <category>Percussion techniques</category>
+      <word>choke</word>
+      <word>choke the cymbal</word>
+      <word>捂镲</word>
+      <word>止镲</word>
+      <Glyph name="pictChokeCymbal"/>
+    </Definition>
+    <Definition id="builtin.halfOpen" kind="symbol">
+      <name>Half-open</name>
+      <category>Percussion techniques</category>
+      <word>half open</word>
+      <word>half open hihat</word>
+      <word>半开镲</word>
+      <word>半开</word>
+      <Glyph name="pictHalfOpen1"/>
+    </Definition>
+    <Definition id="builtin.scrapeOutwards" kind="symbol">
+      <name>Scrape from center to edge</name>
+      <category>Percussion techniques</category>
+      <word>scrape</word>
+      <word>scrape out</word>
+      <word>scrape from center to edge</word>
+      <word>刮奏</word>
+      <word>由中心向边缘刮奏</word>
+      <Glyph name="pictScrapeCenterToEdge"/>
+    </Definition>
+    <Definition id="builtin.scrapeAroundRim" kind="symbol">
+      <name>Scrape around the rim</name>
+      <category>Percussion techniques</category>
+      <word>scrape around</word>
+      <word>scrape around the rim</word>
+      <word>沿边缘刮奏</word>
+      <Glyph name="pictScrapeAroundRim"/>
+    </Definition>
+    <Definition id="builtin.motorOff" kind="symbol">
+      <name>Vibraphone, motor off</name>
+      <category>Percussion techniques</category>
+      <word>motor off</word>
+      <word>vibraphone motor off</word>
+      <word>关马达</word>
+      <word>颤音琴关马达</word>
+      <Glyph name="pictVibMotorOff"/>
+    </Definition>
+    <Definition id="builtin.beater.softYarnMallet" kind="symbol">
+      <name>Soft yarn mallet</name>
+      <category>Beaters</category>
+      <word>soft yarn</word>
+      <word>soft mallet</word>
+      <word>soft yarn mallet</word>
+      <word>软线槌</word>
+      <word>软槌</word>
+      <Glyph name="pictBeaterSoftYarnUp"/>
+    </Definition>
+    <Definition id="builtin.beater.mediumYarnMallet" kind="symbol">
+      <name>Medium yarn mallet</name>
+      <category>Beaters</category>
+      <word>medium yarn</word>
+      <word>medium mallet</word>
+      <word>medium yarn mallet</word>
+      <word>中硬线槌</word>
+      <word>中槌</word>
+      <Glyph name="pictBeaterMediumYarnUp"/>
+    </Definition>
+    <Definition id="builtin.beater.hardYarnMallet" kind="symbol">
+      <name>Hard yarn mallet</name>
+      <category>Beaters</category>
+      <word>hard yarn</word>
+      <word>hard mallet</word>
+      <word>hard yarn mallet</word>
+      <word>硬线槌</word>
+      <word>硬槌</word>
+      <Glyph name="pictBeaterHardYarnUp"/>
+    </Definition>
+    <Definition id="builtin.beater.rubberMallet" kind="symbol">
+      <name>Soft xylophone mallet</name>
+      <category>Beaters</category>
+      <word>rubber</word>
+      <word>rubber mallet</word>
+      <word>soft xylophone mallet</word>
+      <word>橡胶槌</word>
+      <word>软木琴槌</word>
+      <Glyph name="pictBeaterSoftXylophoneUp"/>
+    </Definition>
+    <Definition id="builtin.beater.xylophoneMallet" kind="symbol">
+      <name>Hard xylophone mallet</name>
+      <category>Beaters</category>
+      <word>xylophone mallet</word>
+      <word>hard xylophone mallet</word>
+      <word>硬木琴槌</word>
+      <Glyph name="pictBeaterHardXylophoneUp"/>
+    </Definition>
+    <Definition id="builtin.beater.glockenspielMallet" kind="symbol">
+      <name>Glockenspiel mallet</name>
+      <category>Beaters</category>
+      <word>glockenspiel mallet</word>
+      <word>glock mallet</word>
+      <word>钢片琴槌</word>
+      <Glyph name="pictBeaterHardGlockenspielUp"/>
+    </Definition>
+    <Definition id="builtin.beater.softTimpaniMallet" kind="symbol">
+      <name>Soft timpani mallet</name>
+      <category>Beaters</category>
+      <word>soft timpani</word>
+      <word>soft timpani mallet</word>
+      <word>软定音鼓槌</word>
+      <Glyph name="pictBeaterSoftTimpaniUp"/>
+    </Definition>
+    <Definition id="builtin.beater.hardTimpaniMallet" kind="symbol">
+      <name>Hard timpani mallet</name>
+      <category>Beaters</category>
+      <word>hard timpani</word>
+      <word>hard timpani mallet</word>
+      <word>硬定音鼓槌</word>
+      <Glyph name="pictBeaterHardTimpaniUp"/>
+    </Definition>
+    <Definition id="builtin.beater.bassDrumMallet" kind="symbol">
+      <name>Bass drum mallet</name>
+      <category>Beaters</category>
+      <word>bass drum mallet</word>
+      <word>大鼓槌</word>
+      <Glyph name="pictBeaterSoftBassDrumUp"/>
+    </Definition>
+    <Definition id="builtin.beater.snareSticks" kind="symbol">
+      <name>Drumsticks</name>
+      <category>Beaters</category>
+      <word>sticks</word>
+      <word>drumsticks</word>
+      <word>snare sticks</word>
+      <word>鼓棒</word>
+      <word>鼓槌</word>
+      <Glyph name="pictBeaterSnareSticksUp"/>
+    </Definition>
+    <Definition id="builtin.beater.wireBrushes" kind="symbol">
+      <name>Wire brushes</name>
+      <category>Beaters</category>
+      <word>brush</word>
+      <word>brushes</word>
+      <word>wire brushes</word>
+      <word>钢丝刷</word>
+      <word>鼓刷</word>
+      <Glyph name="pictBeaterWireBrushesUp"/>
+    </Definition>
+    <Definition id="builtin.beater.triangleBeater" kind="symbol">
+      <name>Triangle beater</name>
+      <category>Beaters</category>
+      <word>triangle beater</word>
+      <word>三角铁棒</word>
+      <Glyph name="pictBeaterTriangleUp"/>
+    </Definition>
+    <Definition id="builtin.beater.hammer" kind="symbol">
+      <name>Hammer</name>
+      <category>Beaters</category>
+      <word>hammer</word>
+      <word>锤子</word>
+      <Glyph name="pictBeaterHammer"/>
+    </Definition>
+    <Definition id="builtin.beater.superball" kind="symbol">
+      <name>Superball mallet</name>
+      <category>Beaters</category>
+      <word>superball</word>
+      <word>superball mallet</word>
+      <word>弹力球槌</word>
+      <word>弹力球</word>
+      <Glyph name="pictBeaterSuperballUp"/>
+    </Definition>
+    <Definition id="builtin.beater.knittingNeedle" kind="symbol">
+      <name>Knitting needle</name>
+      <category>Beaters</category>
+      <word>needle</word>
+      <word>knitting needle</word>
+      <word>织针</word>
+      <Glyph name="pictBeaterKnittingNeedle"/>
+    </Definition>
+    <Definition id="builtin.beater.coin" kind="symbol">
+      <name>Coin</name>
+      <category>Beaters</category>
+      <word>coin</word>
+      <word>coins</word>
+      <word>硬币</word>
+      <Glyph name="pictCoins"/>
+    </Definition>
+    <Definition id="builtin.beater.bow" kind="symbol">
+      <name>Bow</name>
+      <category>Beaters</category>
+      <word>bow</word>
+      <word>bowed</word>
+      <word>琴弓</word>
+      <word>弓子</word>
+      <Glyph name="pictBeaterBow"/>
+    </Definition>
+    <Definition id="builtin.beater.hand" kind="symbol">
+      <name>With the hand</name>
+      <category>Beaters</category>
+      <word>hand</word>
+      <word>palm</word>
+      <word>with the hand</word>
+      <word>手掌</word>
+      <word>用手掌</word>
+      <Glyph name="pictBeaterHand"/>
+    </Definition>
+    <Definition id="builtin.beater.finger" kind="symbol">
+      <name>With the finger</name>
+      <category>Beaters</category>
+      <word>finger</word>
+      <word>with the finger</word>
+      <word>手指</word>
+      <word>用手指</word>
+      <Glyph name="pictBeaterFinger"/>
+    </Definition>
+    <Definition id="builtin.beater.fingernails" kind="symbol">
+      <name>With the fingernails</name>
+      <category>Beaters</category>
+      <word>fingernails</word>
+      <word>nails</word>
+      <word>with the fingernails</word>
+      <word>指甲</word>
+      <word>用指甲</word>
+      <Glyph name="pictBeaterFingernails"/>
+    </Definition>
+    <Definition id="builtin.beater.fist" kind="symbol">
+      <name>With the fist</name>
+      <category>Beaters</category>
+      <word>fist</word>
+      <word>with the fist</word>
+      <word>拳头</word>
+      <word>用拳头</word>
+      <Glyph name="pictBeaterFist"/>
+    </Definition>
+    <Definition id="builtin.instrument.snareDrum" kind="symbol">
+      <name>Snare drum</name>
+      <category>Percussion instruments</category>
+      <word>sd</word>
+      <word>snare</word>
+      <word>snare drum</word>
+      <word>小军鼓</word>
+      <word>小鼓</word>
+      <Glyph name="pictSnareDrum"/>
+    </Definition>
+    <Definition id="builtin.instrument.bassDrum" kind="symbol">
+      <name>Bass drum</name>
+      <category>Percussion instruments</category>
+      <word>bd</word>
+      <word>bass drum</word>
+      <word>gran cassa</word>
+      <word>大鼓</word>
+      <word>大军鼓</word>
+      <Glyph name="pictBassDrum"/>
+    </Definition>
+    <Definition id="builtin.instrument.timpani" kind="symbol">
+      <name>Timpani</name>
+      <category>Percussion instruments</category>
+      <word>timp</word>
+      <word>timpani</word>
+      <word>定音鼓</word>
+      <Glyph name="pictTimpani"/>
+    </Definition>
+    <Definition id="builtin.instrument.tomTom" kind="symbol">
+      <name>Tom-tom</name>
+      <category>Percussion instruments</category>
+      <word>tom</word>
+      <word>tom tom</word>
+      <word>嗵嗵鼓</word>
+      <word>通通鼓</word>
+      <Glyph name="pictTomTom"/>
+    </Definition>
+    <Definition id="builtin.instrument.bongos" kind="symbol">
+      <name>Bongos</name>
+      <category>Percussion instruments</category>
+      <word>bongos</word>
+      <word>bongo</word>
+      <word>邦戈鼓</word>
+      <Glyph name="pictBongos"/>
+    </Definition>
+    <Definition id="builtin.instrument.triangle" kind="symbol">
+      <name>Triangle</name>
+      <category>Percussion instruments</category>
+      <word>triangle</word>
+      <word>tri</word>
+      <word>三角铁</word>
+      <Glyph name="pictTriangle"/>
+    </Definition>
+    <Definition id="builtin.instrument.suspendedCymbal" kind="symbol">
+      <name>Suspended cymbal</name>
+      <category>Percussion instruments</category>
+      <word>sus cym</word>
+      <word>suspended cymbal</word>
+      <word>吊镲</word>
+      <word>吊钹</word>
+      <Glyph name="pictSuspendedCymbal"/>
+    </Definition>
+    <Definition id="builtin.instrument.hiHat" kind="symbol">
+      <name>Hi-hat</name>
+      <category>Percussion instruments</category>
+      <word>hh</word>
+      <word>hi hat</word>
+      <word>hihat</word>
+      <word>踩镲</word>
+      <Glyph name="pictHiHat"/>
+    </Definition>
+    <Definition id="builtin.instrument.tamTam" kind="symbol">
+      <name>Tam-tam</name>
+      <category>Percussion instruments</category>
+      <word>tt</word>
+      <word>tam tam</word>
+      <word>tamtam</word>
+      <word>大锣</word>
+      <Glyph name="pictTamTam"/>
+    </Definition>
+    <Definition id="builtin.instrument.woodBlock" kind="symbol">
+      <name>Wood block</name>
+      <category>Percussion instruments</category>
+      <word>wb</word>
+      <word>woodblock</word>
+      <word>wood block</word>
+      <word>木盒</word>
+      <word>木块</word>
+      <Glyph name="pictWoodBlock"/>
+    </Definition>
+    <Definition id="builtin.instrument.templeBlocks" kind="symbol">
+      <name>Temple blocks</name>
+      <category>Percussion instruments</category>
+      <word>temple blocks</word>
+      <word>木鱼</word>
+      <Glyph name="pictTempleBlocks"/>
+    </Definition>
+    <Definition id="builtin.instrument.vibraphone" kind="symbol">
+      <name>Vibraphone</name>
+      <category>Percussion instruments</category>
+      <word>vib</word>
+      <word>vibraphone</word>
+      <word>颤音琴</word>
+      <Glyph name="pictVib"/>
+    </Definition>
+    <Definition id="builtin.instrument.marimba" kind="symbol">
+      <name>Marimba</name>
+      <category>Percussion instruments</category>
+      <word>mar</word>
+      <word>marimba</word>
+      <word>马林巴</word>
+      <Glyph name="pictMar"/>
+    </Definition>
+    <Definition id="builtin.instrument.crotales" kind="symbol">
+      <name>Crotales</name>
+      <category>Percussion instruments</category>
+      <word>crotales</word>
+      <word>古钹</word>
+      <Glyph name="pictCrotales"/>
+    </Definition>
+    <Definition id="builtin.instrument.windChimes" kind="symbol">
+      <name>Glass wind chimes</name>
+      <category>Percussion instruments</category>
+      <word>wind chimes</word>
+      <word>glass wind chimes</word>
+      <word>风铃</word>
+      <word>玻璃风铃</word>
+      <Glyph name="pictWindChimesGlass"/>
+    </Definition>
+    <Definition id="builtin.electronics.microphone" kind="symbol">
+      <name>Microphone</name>
+      <category>Electronics</category>
+      <word>mic</word>
+      <word>microphone</word>
+      <word>话筒</word>
+      <word>麦克风</word>
+      <Glyph name="elecMicrophone"/>
+    </Definition>
+    <Definition id="builtin.electronics.loudspeaker" kind="symbol">
+      <name>Loudspeaker</name>
+      <category>Electronics</category>
+      <word>speaker</word>
+      <word>loudspeaker</word>
+      <word>扬声器</word>
+      <word>音箱</word>
+      <Glyph name="elecLoudspeaker"/>
+    </Definition>
+    <Definition id="builtin.electronics.play" kind="symbol">
+      <name>Play</name>
+      <category>Electronics</category>
+      <word>play</word>
+      <word>播放</word>
+      <Glyph name="elecPlay"/>
+    </Definition>
+    <Definition id="builtin.electronics.stop" kind="symbol">
+      <name>Stop</name>
+      <category>Electronics</category>
+      <word>stop</word>
+      <word>停止</word>
+      <Glyph name="elecStop"/>
+    </Definition>
+    <Definition id="builtin.electronics.pause" kind="symbol">
+      <name>Pause</name>
+      <category>Electronics</category>
+      <word>pause</word>
+      <word>暂停</word>
+      <Glyph name="elecPause"/>
+    </Definition>
+    <Definition id="builtin.electronics.loop" kind="symbol">
+      <name>Loop</name>
+      <category>Electronics</category>
+      <word>loop</word>
+      <word>循环播放</word>
+      <word>循环</word>
+      <Glyph name="elecLoop"/>
+    </Definition>
+    <Definition id="builtin.electronics.tape" kind="symbol">
+      <name>Tape</name>
+      <category>Electronics</category>
+      <word>tape</word>
+      <word>fixed media</word>
+      <word>磁带</word>
+      <Glyph name="elecTape"/>
+    </Definition>
+    <Definition id="builtin.head.x" kind="notehead">
+      <name>Cross notehead</name>
+      <category>Noteheads</category>
+      <word>x</word>
+      <word>cross</word>
+      <word>cross notehead</word>
+      <word>叉形</word>
+      <word>叉形符头</word>
+      <Behaviour anchor="note"/>
+      <Head type="whole" stemUp="1.508 0" stemDown="0 0">
+        <Glyph name="noteheadXWhole"/>
+      </Head>
+      <Head type="half" stemUp="1.336 -0.412" stemDown="0 0.412">
+        <Glyph name="noteheadXHalf"/>
+      </Head>
+      <Head type="quarter" stemUp="1.16 -0.444" stemDown="0 0.44">
+        <Glyph name="noteheadXBlack"/>
+      </Head>
+      <Head type="breve" stemUp="1.836 0" stemDown="-0.348 0">
+        <Glyph x="-0.348" name="noteheadXDoubleWhole"/>
+      </Head>
+    </Definition>
+    <Definition id="builtin.head.diamond" kind="notehead">
+      <name>Diamond notehead</name>
+      <category>Noteheads</category>
+      <word>diamond</word>
+      <word>diamond notehead</word>
+      <word>菱形</word>
+      <word>菱形符头</word>
+      <Behaviour anchor="note"/>
+      <Head type="whole" stemUp="1.08 0" stemDown="0 0">
+        <Glyph name="noteheadDiamondWhole"/>
+      </Head>
+      <Head type="half" stemUp="1.004 0" stemDown="0 0">
+        <Glyph name="noteheadDiamondHalf"/>
+      </Head>
+      <Head type="quarter" stemUp="1 0" stemDown="0 0">
+        <Glyph name="noteheadDiamondBlack"/>
+      </Head>
+      <Head type="breve" stemUp="1.404 0" stemDown="-0.324 0">
+        <Glyph x="-0.324" name="noteheadDiamondDoubleWhole"/>
+      </Head>
+    </Definition>
+    <Definition id="builtin.head.triangleUp" kind="notehead">
+      <name>Triangle notehead, up</name>
+      <category>Noteheads</category>
+      <word>triangle up</word>
+      <word>triangle notehead up</word>
+      <word>highest note</word>
+      <word>上三角</word>
+      <word>上三角符头</word>
+      <word>最高音</word>
+      <Behaviour anchor="note"/>
+      <Head type="whole" stemUp="1.276 0" stemDown="0 0">
+        <Glyph name="noteheadTriangleUpWhole"/>
+      </Head>
+      <Head type="half" stemUp="1.14 0.46" stemDown="0 0.46">
+        <Glyph name="noteheadTriangleUpHalf"/>
+      </Head>
+      <Head type="quarter" stemUp="1.172 0.5" stemDown="0 0.5">
+        <Glyph name="noteheadTriangleUpBlack"/>
+      </Head>
+      <Head type="breve" stemUp="1.592 0" stemDown="-0.34 0">
+        <Glyph x="-0.34" name="noteheadTriangleUpDoubleWhole"/>
+      </Head>
+    </Definition>
+    <Definition id="builtin.head.triangleDown" kind="notehead">
+      <name>Triangle notehead, down</name>
+      <category>Noteheads</category>
+      <word>triangle down</word>
+      <word>triangle notehead down</word>
+      <word>lowest note</word>
+      <word>下三角</word>
+      <word>下三角符头</word>
+      <word>最低音</word>
+      <Behaviour anchor="note"/>
+      <Head type="whole" stemUp="1.276 0" stemDown="0 0">
+        <Glyph name="noteheadTriangleDownWhole"/>
+      </Head>
+      <Head type="half" stemUp="1.14 -0.464" stemDown="0 -0.464">
+        <Glyph name="noteheadTriangleDownHalf"/>
+      </Head>
+      <Head type="quarter" stemUp="1.168 -0.5" stemDown="0 -0.5">
+        <Glyph name="noteheadTriangleDownBlack"/>
+      </Head>
+      <Head type="breve" stemUp="1.548 0" stemDown="-0.384 0">
+        <Glyph x="-0.384" name="noteheadTriangleDownDoubleWhole"/>
+      </Head>
+    </Definition>
+    <Definition id="builtin.head.circledX" kind="notehead">
+      <name>Circled cross notehead</name>
+      <category>Noteheads</category>
+      <word>circle x</word>
+      <word>circled x</word>
+      <word>circled cross notehead</word>
+      <word>圈叉</word>
+      <word>圆圈叉形符头</word>
+      <Behaviour anchor="note"/>
+      <Head type="whole" stemUp="0.996 0" stemDown="0 0">
+        <Glyph name="noteheadCircleXWhole"/>
+      </Head>
+      <Head type="half" stemUp="1 0" stemDown="0 0">
+        <Glyph name="noteheadCircleXHalf"/>
+      </Head>
+      <Head type="quarter" stemUp="0.996 0" stemDown="0 0">
+        <Glyph name="noteheadCircleX"/>
+      </Head>
+      <Head type="breve" stemUp="1.336 0" stemDown="-0.352 0">
+        <Glyph x="-0.352" name="noteheadCircleXDoubleWhole"/>
+      </Head>
+    </Definition>
+    <Definition id="builtin.head.plus" kind="notehead">
+      <name>Plus notehead</name>
+      <category>Noteheads</category>
+      <word>plus</word>
+      <word>plus notehead</word>
+      <word>十字</word>
+      <word>十字符头</word>
+      <Behaviour anchor="note"/>
+      <Head type="whole" stemUp="1.14 0" stemDown="0 0">
+        <Glyph name="noteheadPlusWhole"/>
+      </Head>
+      <Head type="half" stemUp="1.044 -0.088" stemDown="0 0.112">
+        <Glyph name="noteheadPlusHalf"/>
+      </Head>
+      <Head type="quarter" stemUp="0.996 0" stemDown="-0.004 0">
+        <Glyph name="noteheadPlusBlack"/>
+      </Head>
+      <Head type="breve" stemUp="1.52 0" stemDown="-0.372 0">
+        <Glyph x="-0.372" name="noteheadPlusDoubleWhole"/>
+      </Head>
+    </Definition>
+    <Definition id="builtin.head.square" kind="notehead">
+      <name>Square notehead</name>
+      <category>Noteheads</category>
+      <word>square</word>
+      <word>square notehead</word>
+      <word>方形</word>
+      <word>方形符头</word>
+      <Behaviour anchor="note"/>
+      <Head type="whole" stemUp="1.252 -0.5" stemDown="0 0.5">
+        <Glyph name="noteheadSquareWhite"/>
+      </Head>
+      <Head type="half" stemUp="1.252 -0.5" stemDown="0 0.5">
+        <Glyph name="noteheadSquareWhite"/>
+      </Head>
+      <Head type="quarter" stemUp="1.252 -0.5" stemDown="0 0.5">
+        <Glyph name="noteheadSquareBlack"/>
+      </Head>
+      <Head type="breve" stemUp="1.252 -0.5" stemDown="0 0.5">
+        <Glyph name="noteheadSquareWhite"/>
+      </Head>
+    </Definition>
+    <Definition id="builtin.head.slash" kind="notehead">
+      <name>Slash notehead</name>
+      <category>Noteheads</category>
+      <word>slash</word>
+      <word>slash notehead</word>
+      <word>斜线</word>
+      <word>斜线符头</word>
+      <Behaviour anchor="note"/>
+      <Head type="whole" stemUp="3.92 0" stemDown="0 0">
+        <Glyph name="noteheadSlashWhiteWhole"/>
+      </Head>
+      <Head type="half" stemUp="3.12 -1" stemDown="0 1">
+        <Glyph name="noteheadSlashWhiteHalf"/>
+      </Head>
+      <Head type="quarter" stemUp="1.46 -0.656" stemDown="0 0.664">
+        <Glyph name="noteheadSlashVerticalEnds"/>
+      </Head>
+      <Head type="breve" stemUp="4.644 0" stemDown="0 0">
+        <Glyph name="noteheadSlashWhiteDoubleWhole"/>
+      </Head>
+    </Definition>
+    <Definition id="builtin.head.cluster" kind="notehead">
+      <name>Cluster</name>
+      <category>Noteheads</category>
+      <word>cluster</word>
+      <word>tone cluster</word>
+      <word>音簇</word>
+      <Behaviour anchor="note"/>
+      <cluster>1</cluster>
+      <Head type="whole" stemUp="1.18 0" stemDown="0 0">
+        <Path width="0.14" filled="0">M0.07 -0.43L1.11 -0.43L1.11 0.43L0.07 0.43Z</Path>
+      </Head>
+      <Head type="half" stemUp="1.18 0" stemDown="0 0">
+        <Path width="0.14" filled="0">M0.07 -0.43L1.11 -0.43L1.11 0.43L0.07 0.43Z</Path>
+      </Head>
+      <Head type="quarter" stemUp="1.18 0" stemDown="0 0">
+        <Path width="0" filled="1">M0 -0.5L1.18 -0.5L1.18 0.5L0 0.5Z</Path>
+      </Head>
+      <Head type="breve" stemUp="1.18 0" stemDown="0 0">
+        <Path width="0.14" filled="0">M0.07 -0.43L1.11 -0.43L1.11 0.43L0.07 0.43Z</Path>
+      </Head>
+    </Definition>
+    <Definition id="builtin.line.duration" kind="line">
+      <name>Duration line</name>
+      <category>Lines</category>
+      <word>line</word>
+      <word>duration line</word>
+      <word>直线</word>
+      <word>持续线</word>
+      <Body type="single"/>
+      <EndCap type="hook"/>
+    </Definition>
+    <Definition id="builtin.line.arrow" kind="line">
+      <name>Arrow line</name>
+      <category>Lines</category>
+      <word>arrow</word>
+      <word>arrow line</word>
+      <word>transition arrow</word>
+      <word>箭头</word>
+      <word>箭头线</word>
+      <word>过渡箭头</word>
+      <Body type="single"/>
+      <EndCap type="arrow"/>
+    </Definition>
+    <Definition id="builtin.line.dashed" kind="line">
+      <name>Dashed line</name>
+      <category>Lines</category>
+      <word>dashed</word>
+      <word>dashed line</word>
+      <word>虚线</word>
+      <Body type="single" dash="dashed"/>
+      <EndCap type="hook"/>
+    </Definition>
+    <Definition id="builtin.line.dashedArrow" kind="line">
+      <name>Dashed arrow line</name>
+      <category>Lines</category>
+      <word>dashed arrow</word>
+      <word>dashed arrow line</word>
+      <word>虚线箭头</word>
+      <Body type="single" dash="dashed"/>
+      <EndCap type="arrow"/>
+    </Definition>
+    <Definition id="builtin.line.dotted" kind="line">
+      <name>Dotted line</name>
+      <category>Lines</category>
+      <word>dotted</word>
+      <word>dotted line</word>
+      <word>点线</word>
+      <Body type="single" dash="dotted"/>
+    </Definition>
+    <Definition id="builtin.line.double" kind="line">
+      <name>Double line</name>
+      <category>Lines</category>
+      <word>double line</word>
+      <word>双线</word>
+      <Body type="double"/>
+    </Definition>
+    <Definition id="builtin.line.thick" kind="line">
+      <name>Thick line</name>
+      <category>Lines</category>
+      <word>thick</word>
+      <word>thick line</word>
+      <word>sustain bar</word>
+      <word>粗线</word>
+      <word>延留线</word>
+      <Body type="single" width="0.5"/>
+    </Definition>
+    <Definition id="builtin.line.wavy" kind="line">
+      <name>Wavy line</name>
+      <category>Lines</category>
+      <word>wavy</word>
+      <word>wavy line</word>
+      <word>波浪线</word>
+      <Body type="glyphs" glyph="wiggleTrill"/>
+    </Definition>
+    <Definition id="builtin.line.zigzag" kind="line">
+      <name>Zigzag line</name>
+      <category>Lines</category>
+      <word>zigzag</word>
+      <word>zigzag line</word>
+      <word>sawtooth</word>
+      <word>锯齿线</word>
+      <Body type="glyphs" glyph="wiggleSawtooth"/>
+    </Definition>
+    <Definition id="builtin.line.wideVibrato" kind="line">
+      <name>Wide vibrato line</name>
+      <category>Lines</category>
+      <word>vibrato line</word>
+      <word>wide vibrato line</word>
+      <word>宽颤音线</word>
+      <Body type="glyphs" glyph="wiggleVibratoWide"/>
+    </Definition>
+    <Definition id="builtin.line.pressureIncrease" kind="line">
+      <name>Bow pressure, increasing</name>
+      <category>Lines</category>
+      <word>wedge</word>
+      <word>bow pressure</word>
+      <word>more pressure</word>
+      <word>bow pressure increasing</word>
+      <word>弓压</word>
+      <word>弓压渐增</word>
+      <Body type="profile" profile="0 0 1 1"/>
+    </Definition>
+    <Definition id="builtin.line.pressureDecrease" kind="line">
+      <name>Bow pressure, decreasing</name>
+      <category>Lines</category>
+      <word>less pressure</word>
+      <word>bow pressure decreasing</word>
+      <word>弓压渐减</word>
+      <Body type="profile" profile="0 1 1 0"/>
+    </Definition>
+    <Definition id="builtin.line.pressureSwell" kind="line">
+      <name>Bow pressure, increasing and decreasing</name>
+      <category>Lines</category>
+      <word>pressure swell</word>
+      <word>bow pressure swell</word>
+      <word>bow pressure increasing and decreasing</word>
+      <word>弓压先增后减</word>
+      <Body type="profile" profile="0 0 0.5 1 1 0"/>
+    </Definition>
+    <Definition id="builtin.shape.box" kind="shape">
+      <name>Box</name>
+      <category>Boxes and shapes</category>
+      <word>box</word>
+      <word>frame</word>
+      <word>方框</word>
+      <word>框</word>
+      <Shape type="box" continuation="builtin.line.arrow"/>
+    </Definition>
+    <Definition id="builtin.shape.roundedBox" kind="shape">
+      <name>Rounded box</name>
+      <category>Boxes and shapes</category>
+      <word>round box</word>
+      <word>rounded box</word>
+      <word>圆角框</word>
+      <Shape type="box" radius="0.8" continuation="builtin.line.arrow"/>
+    </Definition>
+    <Definition id="builtin.shape.dashedBox" kind="shape">
+      <name>Dashed box</name>
+      <category>Boxes and shapes</category>
+      <word>dashed box</word>
+      <word>虚线框</word>
+      <Shape type="box" dash="dashed" continuation="builtin.line.dashedArrow"/>
+    </Definition>
+    <Definition id="builtin.shape.shadedBox" kind="shape">
+      <name>Shaded box</name>
+      <category>Boxes and shapes</category>
+      <word>shaded</word>
+      <word>shaded box</word>
+      <word>highlight</word>
+      <word>底色框</word>
+      <word>底色</word>
+      <Shape type="box" width="0" fill="0.12"/>
+    </Definition>
+    <Definition id="builtin.shape.contour" kind="shape">
+      <name>Contour</name>
+      <category>Boxes and shapes</category>
+      <word>contour</word>
+      <word>shape</word>
+      <word>curve</word>
+      <word>轮廓</word>
+      <word>轮廓线</word>
+      <Shape type="contour" points="0 3 0.25 0.5 0.5 2.5 0.75 0 1 1.5"/>
+    </Definition>
+    <Definition id="builtin.shape.angularContour" kind="shape">
+      <name>Angular contour</name>
+      <category>Boxes and shapes</category>
+      <word>angular</word>
+      <word>angular contour</word>
+      <word>zigzag contour</word>
+      <word>折线</word>
+      <word>折线轮廓</word>
+      <Shape type="contour" points="0 4 0.25 1 0.45 3 0.75 0 1 2" curved="0"/>
+    </Definition>
+    <Definition id="builtin.shape.cloud" kind="shape">
+      <name>Cloud</name>
+      <category>Boxes and shapes</category>
+      <word>cloud</word>
+      <word>blob</word>
+      <word>云状图形</word>
+      <word>云</word>
+      <Shape type="contour" width="0" fill="0.35" closed="1" points="0 2 0.2 0.3 0.45 0.8 0.7 -0.2 1 1.8 0.8 3.6 0.5 3 0.22 4"/>
+    </Definition>
+  </SymbolDefinitions>
+</SymbolLibrary>

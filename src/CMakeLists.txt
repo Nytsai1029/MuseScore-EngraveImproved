@@ -86,6 +86,10 @@ if (MUE_BUILD_PROJECT_MODULE)
     add_subdirectory(project)
 endif()
 
+if (MUE_BUILD_SYMBOLS_MODULE)
+    add_subdirectory(symbols)
+endif()
+
 if (MUE_CONFIGURATION_IS_APPWEB)
     add_subdirectory(webbridge)
 endif()
