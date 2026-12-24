@@ -353,7 +353,10 @@ void EditTimeTickAnchors::cleanupUnusedAnchors(Score* score)
     std::vector<Segment*> unused;
     unused.reserve(candidates.size());
     for (Segment* segment : candidates) {
-        if (neededTicks.count(segment->tick())) {
+        if (neededTicks.count(segment->tick()) || segment->isKept()) {
+            continue;
+        }
+        if (segment == score->selection().startSegment() || segment == score->selection().endSegment()) {
             continue;
         }
         if (timeTickSegmentIsReferenced(segment, referenced)) {

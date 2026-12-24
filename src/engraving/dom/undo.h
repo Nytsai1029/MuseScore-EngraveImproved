@@ -1399,8 +1399,7 @@ protected:
     void flip(EditData*) override;
 
 public:
-    ChangeProperty(EngravingObject* e, Pid i, const PropertyValue& v, PropertyFlags ps = PropertyFlags::NOSTYLE)
-        : element(e), id(i), property(v), flags(ps) {}
+    ChangeProperty(EngravingObject* e, Pid i, const PropertyValue& v, PropertyFlags ps = PropertyFlags::NOSTYLE);
 
     Pid getId() const { return id; }
     EngravingObject* getElement() const { return element; }
@@ -1517,8 +1516,7 @@ class ChangeSpannerElements : public UndoCommand
     void flip(EditData*) override;
 
 public:
-    ChangeSpannerElements(Spanner* s, EngravingItem* se, EngravingItem* ee)
-        : spanner(s), startElement(se), endElement(ee) {}
+    ChangeSpannerElements(Spanner* s, EngravingItem* se, EngravingItem* ee);
 
     UNDO_TYPE(CommandType::ChangeSpannerElements)
     UNDO_NAME("ChangeSpannerElements")
@@ -1536,8 +1534,7 @@ class ChangeParent : public UndoCommand
     void flip(EditData*) override;
 
 public:
-    ChangeParent(EngravingItem* e, EngravingItem* p, staff_idx_t si)
-        : element(e), parent(p), staffIdx(si) {}
+    ChangeParent(EngravingItem* e, EngravingItem* p, staff_idx_t si);
 
     UNDO_TYPE(CommandType::ChangeParent)
     UNDO_NAME("ChangeParent")
@@ -1694,8 +1691,7 @@ class ChangeStartEndSpanner : public UndoCommand
     void flip(EditData*) override;
 
 public:
-    ChangeStartEndSpanner(Spanner* sp, EngravingItem* s, EngravingItem* e)
-        : spanner(sp), start(s), end(e) {}
+    ChangeStartEndSpanner(Spanner* sp, EngravingItem* s, EngravingItem* e);
 
     UNDO_TYPE(CommandType::ChangeStartEndSpanner)
     UNDO_NAME("ChangeStartEndSpanner")
