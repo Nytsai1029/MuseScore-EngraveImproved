@@ -26,6 +26,7 @@
 
 #include "dom/measure.h"
 #include "dom/musicshape.h"
+#include "dom/rest.h"
 #include "dom/score.h"
 #include "dom/segment.h"
 #include "dom/staff.h"
@@ -66,6 +67,25 @@ static void forEachChordRestSegment(const System* system, Func func)
             }
         }
     }
+}
+
+//! From the left to the right of what a box is around on a beat of a staff, which begins at x. Nothing: there is nothing
+//! to see. A measure rest stands for its whole measure: the box ends as far from the next barline as it begins from the last one
+static std::optional<std::pair<double, double> > contentOf(const Segment& chordRests, staff_idx_t staff, double x, double padding)
+{
+    const Measure* measure = chordRests.measure();
+    const EngravingItem* first = chordRests.element(staff2track(staff));
+    if (first && first->isRest() && toRest(first)->isFullMeasureRest() && !measure->hasVoices(staff)) {
+        const Segment* barLine = measure->findSegmentR(SegmentType::EndBarLine, measure->ticks());
+        const double end = measure->x() + (barLine ? barLine->x() : measure->width());
+        return std::make_pair(x, std::max(x, end - measure->style().styleMM(Sid::barNoteDistance).val() - padding));
+    }
+    const Shape& notes = chordRests.staffShape(staff);
+    if (notes.empty()) {
+        return std::nullopt;
+    }
+    const RectF box = notes.bbox();
+    return std::make_pair(x + box.left(), x + box.right());
 }
 
 std::pair<staff_idx_t, staff_idx_t> MusicShapeLayout::visibleStaves(const MusicShape* shape, const System* system)
@@ -151,26 +171,30 @@ void MusicShapeLayout::layoutBox(MusicShapeSegment* segment)
     double left = openStart;
     double right = openEnd;
     if (geometry.hasBox) {
-        std::optional<double> contentLeft;
-        std::optional<double> contentRight;
+        std::optional<std::pair<double, double> > content;
+        std::optional<std::pair<double, double> > beats; // if there is nothing to see
+        auto add = [](std::optional<std::pair<double, double> >& range, const std::pair<double, double>& added) {
+            range = range ? std::make_pair(std::min(range->first, added.first), std::max(range->second, added.second)) : added;
+        };
         forEachChordRestSegment(system, [&](const Segment& chordRests, double x) {
             if (chordRests.tick() < shape->tick() || chordRests.tick() >= boxEnd) {
                 return;
             }
+            add(beats, { x, x + shape->score()->noteHeadWidth() });
             for (staff_idx_t staff = firstStaff; staff <= lastStaff; ++staff) {
-                const Shape& notes = chordRests.staffShape(staff);
-                if (notes.empty()) {
-                    continue;
+                if (const auto here = contentOf(chordRests, staff, x, padding)) {
+                    add(content, *here);
                 }
-                contentLeft = std::min(contentLeft.value_or(x + notes.left()), x + notes.left());
-                contentRight = std::max(contentRight.value_or(x + notes.right()), x + notes.right());
             }
         });
-        if (geometry.hasLeft && contentLeft) {
-            left = *contentLeft - padding;
+        if (!content) {
+            content = beats;
         }
-        if (geometry.hasRight && contentRight) {
-            right = *contentRight + padding;
+        if (geometry.hasLeft && content) {
+            left = content->first - padding;
+        }
+        if (geometry.hasRight && content) {
+            right = content->second + padding;
         }
 
         const double staffHeight = system->staff(lastStaff)->bbox().height();
