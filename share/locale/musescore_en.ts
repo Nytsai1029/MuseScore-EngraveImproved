@@ -17524,12 +17524,12 @@ Fret %1 on strings %2</translation>
         <translation type="unfinished">Staff text</translation>
     </message>
     <message>
-        <location filename="../../src/engraving/dom/musicshape.cpp" line="512"/>
+        <location filename="../../src/engraving/dom/musicshape.cpp" line="555"/>
         <source>Box</source>
         <translation type="unfinished">Box</translation>
     </message>
     <message>
-        <location filename="../../src/engraving/dom/musicshape.cpp" line="512"/>
+        <location filename="../../src/engraving/dom/musicshape.cpp" line="555"/>
         <source>Contour</source>
         <translation type="unfinished">Contour</translation>
     </message>

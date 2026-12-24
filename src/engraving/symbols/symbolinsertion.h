@@ -32,6 +32,7 @@ class EngravingItem;
 class MusicShape;
 class Note;
 class Score;
+class Spanner;
 class TextLineBase;
 
 //! Puts the user's symbols into a score, where the selection is. Each of these is a part of an edit that the
@@ -53,6 +54,8 @@ public:
 
     //! The note or rest that an item belongs to, or that is at its beat. Nothing if there is none
     static ChordRest* chordRestOf(EngravingItem* item);
+    //! The notes and rests that a line or a box goes over
+    static std::vector<ChordRest*> chordRestsOf(const Spanner* spanner);
 
     //! Nothing if there is no note and no rest in the selection
     static std::optional<Place> placeOfSelection(const Score* score);

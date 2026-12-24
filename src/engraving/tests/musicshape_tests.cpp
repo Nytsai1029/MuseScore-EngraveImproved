@@ -707,13 +707,88 @@ TEST_F(Engraving_MusicShapeTests, contourPointsStayWithTheirMusic)
     change([&]() { static_cast<Score*>(m_score.get())->insertMeasure(ElementType::MEASURE, m_score->tick2measure(Fraction(2, 1))); });
     EXPECT_EQ(quarters(), std::vector<double>({ 4.0, 5.0, 14.0, 16.0 }));
     m_score->undoRedo(true, nullptr);
-    change([&]() { static_cast<Score*>(m_score.get())->insertMeasure(ElementType::MEASURE, m_score->firstMeasure()); });
-    EXPECT_EQ(quarters(), std::vector<double>({ 8.0, 9.0, 14.0, 16.0 }));
-    m_score->undoRedo(true, nullptr);
+    for (const int measure : { 0, 1 }) { // before it, right before it
+        change([&]() { static_cast<Score*>(m_score.get())->insertMeasure(ElementType::MEASURE, m_score->tick2measure(Fraction(measure, 1))); });
+        EXPECT_EQ(quarters(), std::vector<double>({ 8.0, 9.0, 14.0, 16.0 }));
+        m_score->undoRedo(true, nullptr);
+    }
     change([&]() { m_score->deleteMeasures(m_score->tick2measure(Fraction(1, 1)), m_score->tick2measure(Fraction(1, 1))); });
     EXPECT_EQ(quarters(), std::vector<double>({ 4.0, 4.0, 6.0, 8.0 }));
     m_score->undoRedo(true, nullptr);
     EXPECT_EQ(quarters(), std::vector<double>({ 4.0, 5.0, 10.0, 12.0 }));
+
+    // The first and the last can be dragged beyond the ends. Nothing around the contour pulls at them
+    const String beyond(u"-0.5 0 1 2 6 4 8.5 0");
+    change([&]() { shape->undoChangeProperty(Pid::SHAPE_POINTS, beyond); });
+    auto points = [&]() { return shape->getProperty(Pid::SHAPE_POINTS).value<String>(); };
+    auto measureAt = [&](int number) { return m_score->tick2measure(Fraction(number, 1)); };
+    const std::vector<std::function<void()> > edits {
+        [&]() { static_cast<Score*>(m_score.get())->insertMeasure(ElementType::MEASURE, measureAt(0)); },
+        [&]() { static_cast<Score*>(m_score.get())->insertMeasure(ElementType::MEASURE, measureAt(1)); },
+        [&]() { static_cast<Score*>(m_score.get())->insertMeasure(ElementType::MEASURE, measureAt(3)); },
+        [&]() { m_score->deleteMeasures(measureAt(0), measureAt(0)); },
+        [&]() { m_score->deleteMeasures(measureAt(3), measureAt(3)); },
+        [&]() { m_score->cmdSplitMeasure(toChordRest(segmentAt(2)->element(0))); },
+        [&]() { m_score->cmdSplitMeasure(toChordRest(segmentAt(14)->element(0))); },
+        [&]() { m_score->cmdSplitMeasure(toChordRest(segmentAt(10)->element(0))); },
+        [&]() { m_score->cmdJoinMeasure(measureAt(3), measureAt(4)); },
+    };
+    for (size_t i = 0; i < edits.size(); ++i) {
+        change(edits[i]);
+        EXPECT_EQ(points().toStdString(), beyond.toStdString()) << i;
+        m_score->undoRedo(true, nullptr);
+        EXPECT_EQ(points().toStdString(), beyond.toStdString()) << i;
+    }
+}
+
+TEST_F(Engraving_MusicShapeTests, splitAndJoinedMeasuresKeepTheBeats)
+{
+    // In the part as well as in the score
+    const Score* part = TestUtils::createPart(m_score.get());
+    ASSERT_TRUE(part);
+
+    const String points(u"0 0 2 2 6 4 7 0");
+    struct Beats {
+        int start;
+        int boxTicks;
+        int end;
+    };
+    // From before the measures at beat 4 and 8, from their start, from within; to the end of them, and further
+    for (const Beats beats : { Beats { 0, 6, 16 }, Beats { 0, 8, 16 }, Beats { 0, 12, 16 }, Beats { 0, 6, 12 }, Beats { 0, 6, 8 },
+                               Beats { 4, 2, 16 }, Beats { 4, 8, 16 }, Beats { 5, 4, 16 }, Beats { 7, 2, 11 }, Beats { 9, 2, 14 } }) {
+        const String box = addShape(SymbolShapeStyle(), beats.start, beats.end, beats.boxTicks)->definitionId();
+        MusicShape* contour = addShape(contourStyle({ PointF(0.0, 0.0), PointF(1.0, 0.0) }), beats.start, beats.end);
+        change([&]() { contour->undoChangeProperty(Pid::SHAPE_POINTS, points); });
+        auto expectBeats = [&]() {
+            for (const Score* score : { static_cast<const Score*>(m_score.get()), static_cast<const Score*>(part) }) {
+                const std::vector<MusicShape*> shapes = shapesOf(score);
+                ASSERT_EQ(shapes.size(), 2u);
+                for (const MusicShape* shape : shapes) {
+                    EXPECT_EQ(shape->tick(), Fraction(beats.start, 4));
+                    EXPECT_EQ(shape->tick2(), Fraction(beats.end, 4));
+                    if (shape->definitionId() == box) {
+                        EXPECT_EQ(shape->boxTicks(), Fraction(beats.boxTicks, 4));
+                    } else {
+                        EXPECT_EQ(shape->getProperty(Pid::SHAPE_POINTS).value<String>(), points);
+                    }
+                }
+            }
+        };
+        expectBeats();
+        change([&]() { m_score->cmdSplitMeasure(toChordRest(segmentAt(6)->element(0))); });
+        expectBeats();
+        m_score->undoRedo(true, nullptr);
+        expectBeats();
+        change([&]() { m_score->cmdJoinMeasure(m_score->tick2measure(Fraction(1, 1)), m_score->tick2measure(Fraction(2, 1))); });
+        expectBeats();
+        m_score->undoRedo(true, nullptr);
+        expectBeats();
+        change([&]() {
+            for (MusicShape* shape : shapesOf(m_score.get())) {
+                m_score->undoRemoveElement(shape);
+            }
+        });
+    }
 }
 
 TEST_F(Engraving_MusicShapeTests, deletedNotesLeaveTheBox)
@@ -811,6 +886,16 @@ TEST_F(Engraving_MusicShapeTests, continuousView)
     const RectF boxTwo = boxOf(two);
     const RectF boxOne = boxOf(one);
     ASSERT_LT(boxOne.top(), boundsOf(chordAt(5)).top());
+    auto lowestOfLowerStaff = [&]() {
+        double lowest = 0.0;
+        for (const ShapeElement& element : m_score->systems().front()->staff(1)->skyline().south().elements()) {
+            if (element.left() < boxTwo.right()) {
+                lowest = std::max(lowest, element.bottom());
+            }
+        }
+        return lowest;
+    };
+    const double lowest = lowestOfLowerStaff();
     Note* far = toChord(segmentAt(28)->element(0))->upNote();
     change([&]() { far->undoChangeProperty(Pid::PITCH, far->pitch() + 1); });
     for (const auto& [shape, before] : { std::pair { two, boxTwo }, std::pair { one, boxOne } }) {
@@ -818,6 +903,9 @@ TEST_F(Engraving_MusicShapeTests, continuousView)
         EXPECT_NEAR(boxOf(shape).bottom(), before.bottom(), 0.01 * m_spatium);
         EXPECT_NEAR(boxOf(shape).left(), before.left(), 0.01 * m_spatium);
     }
+
+    // What is below the lower staff keeps its distance too
+    EXPECT_NEAR(lowestOfLowerStaff(), lowest, 0.01 * m_spatium);
 
     // And one at its end: all of the box is laid out again
     Note* near = toChord(segmentAt(9)->element(0))->upNote();

@@ -886,3 +886,21 @@ TEST_F(Engraving_SymbolDefinitionTests, draggedSymbolBringsItsDefinition)
     EXPECT_EQ(toSymbol(item.get())->definitionId(), String(u"box"));
     EXPECT_TRUE(toSymbol(item.get())->definition());
 }
+
+TEST_F(Engraving_SymbolDefinitionTests, copiesOfBuiltInOnesKeepTheirName)
+{
+    SymbolDefinition definition;
+    definition.id = u"builtin.downBow";
+    definition.name = u"Down bow";
+    EXPECT_EQ(definition.displayName().str, String(u"Down bow"));
+    EXPECT_TRUE(definition.displayName().isTranslatable());
+
+    // As it was changed in another score
+    SymbolLibrary library;
+    library.setDefinition(std::make_shared<const SymbolDefinition>(definition));
+    SymbolDefinition changed = definition;
+    changed.distance += 1.0;
+    const String id = library.merge({ std::make_shared<const SymbolDefinition>(changed) }).at(definition.id);
+    ASSERT_NE(id, definition.id);
+    EXPECT_EQ(library.definition(id)->displayName().translated(), String(u"Down bow 2"));
+}

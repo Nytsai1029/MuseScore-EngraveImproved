@@ -30,14 +30,14 @@ using namespace muse::draw;
 using namespace mu::engraving;
 
 //! Not by the functions of the C library: they follow the locale, and would write a decimal comma in some
-String SymbolPath::numberToString(double value)
+static std::string numberText(double value)
 {
     // Five digits of a spatium are far below what any output shows, and stay the same when saved again
     static constexpr int DIGITS = 5;
     static constexpr int64_t UNIT = 100000;
 
     if (!std::isfinite(value) || std::abs(value) > 1e12) {
-        return u"0";
+        return "0";
     }
 
     const int64_t rounded = std::llround(std::abs(value) * UNIT);
@@ -51,7 +51,12 @@ String SymbolPath::numberToString(double value)
     if (value < 0.0 && rounded != 0) {
         text.insert(0, 1, '-');
     }
-    return String::fromStdString(text);
+    return text;
+}
+
+String SymbolPath::numberToString(double value)
+{
+    return String::fromStdString(numberText(value));
 }
 
 static std::optional<double> readNumber(const char*& pos)
@@ -110,11 +115,11 @@ std::optional<std::vector<double> > SymbolPath::numbersFromString(const String& 
 
 String SymbolPath::pointsToString(const std::vector<PointF>& points)
 {
-    String text;
+    std::string text;
     for (const PointF& point : points) {
-        text += (text.empty() ? u"" : u" ") + numberToString(point.x()) + u" " + numberToString(point.y());
+        text += (text.empty() ? "" : " ") + numberText(point.x()) + " " + numberText(point.y());
     }
-    return text;
+    return String::fromStdString(text);
 }
 
 std::optional<std::vector<PointF> > SymbolPath::pointsFromString(const String& text)
@@ -133,30 +138,30 @@ std::optional<std::vector<PointF> > SymbolPath::pointsFromString(const String& t
 
 String SymbolPath::toString(const PainterPath& path)
 {
-    String result;
+    std::string result; // not a String: with a long path, that takes a long time in debug builds
     auto addPoint = [&result](const PainterPath::Element& element) {
-        result += numberToString(element.x) + u' ' + numberToString(element.y);
+        result += numberText(element.x) + ' ' + numberText(element.y);
     };
 
     for (size_t i = 0; i < path.elementCount(); ++i) {
         const PainterPath::Element element = path.elementAt(i);
         switch (element.type) {
         case PainterPath::ElementType::MoveToElement:
-            result += u'M';
+            result += 'M';
             break;
         case PainterPath::ElementType::LineToElement:
-            result += u'L';
+            result += 'L';
             break;
         case PainterPath::ElementType::CurveToElement:
-            result += u'C';
+            result += 'C';
             break;
         case PainterPath::ElementType::CurveToDataElement:
-            result += u' ';
+            result += ' ';
             break;
         }
         addPoint(element);
     }
-    return result;
+    return String::fromStdString(result);
 }
 
 std::optional<PainterPath> SymbolPath::fromString(const String& text)

@@ -84,8 +84,34 @@ bool SymbolInsertion::isPlainLine(const String& id)
     return id == plainTransition()->id || id == plainDuration()->id;
 }
 
+std::vector<ChordRest*> SymbolInsertion::chordRestsOf(const Spanner* spanner)
+{
+    std::vector<ChordRest*> chordRests;
+    if (spanner->staffIdx() == muse::nidx) {
+        return chordRests;
+    }
+    const staff_idx_t lastStaff = spanner->isMusicShape() ? toMusicShape(spanner)->staffIdx2() : spanner->staffIdx();
+    // A line between notes or chords ends at the last of them
+    const bool isToLast = spanner->anchor() == Spanner::Anchor::NOTE || spanner->anchor() == Spanner::Anchor::CHORD;
+    const Fraction end = isToLast ? spanner->tick2() + Fraction::eps() : spanner->tick2();
+    for (Segment* segment = spanner->score()->tick2segment(spanner->tick(), true, SegmentType::ChordRest);
+         segment && segment->tick() < end; segment = segment->next1(SegmentType::ChordRest)) {
+        for (track_idx_t track = staff2track(spanner->staffIdx()); track < staff2track(lastStaff + 1); ++track) {
+            EngravingItem* element = segment->element(track);
+            if (element && element->isChordRest()) {
+                chordRests.push_back(toChordRest(element));
+            }
+        }
+    }
+    return chordRests;
+}
+
 ChordRest* SymbolInsertion::chordRestOf(EngravingItem* item)
 {
+    if (item->isSpannerSegment()) {
+        const std::vector<ChordRest*> chordRests = chordRestsOf(toSpannerSegment(item)->spanner());
+        return chordRests.empty() ? nullptr : chordRests.front();
+    }
     for (EngravingItem* parent = item; parent && !parent->isMeasure(); parent = parent->parentItem()) {
         if (parent->isChordRest()) {
             return toChordRest(parent);
@@ -104,6 +130,11 @@ std::optional<SymbolInsertion::Place> SymbolInsertion::placeOfSelection(const Sc
     std::set<ChordRest*> chordRests;
     std::set<Note*> notes;
     for (EngravingItem* item : selection.elements()) {
+        if (item->isSpannerSegment() && !selection.isRange()) {
+            const std::vector<ChordRest*> covered = chordRestsOf(toSpannerSegment(item)->spanner());
+            chordRests.insert(covered.begin(), covered.end());
+            continue;
+        }
         ChordRest* chordRest = chordRestOf(item);
         if (!chordRest) {
             continue;

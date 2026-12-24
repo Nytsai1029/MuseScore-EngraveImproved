@@ -35,6 +35,7 @@
 #include "dom/accidental.h"
 #include "dom/barline.h"
 #include "dom/beam.h"
+#include "dom/box.h"
 #include "dom/chord.h"
 #include "dom/drumset.h"
 #include "dom/factory.h"
@@ -198,6 +199,24 @@ void ForkFeatureConverter::convertSymbols()
         symbol->unlink();
         delete symbol;
     };
+
+    // A frame that holds them beside its text is as high as they are: official only knows the text and the margins
+    for (MeasureBase* measure = m_score->first(); measure; measure = measure->next()) {
+        if (!measure->isTBox()) {
+            continue;
+        }
+        TBox* frame = toTBox(measure);
+        const double textHeight = frame->text()->ldata()->bbox().height();
+        const double margins = (frame->topMargin() + frame->bottomMargin()) * DPMM;
+        const double rest = (frame->ldata()->bbox().height() - margins - textHeight) * 0.5 / DPMM;
+        const bool hasSymbol = std::any_of(symbols.cbegin(), symbols.cend(), [frame](const Symbol* symbol) {
+            return symbol->parentItem() == frame;
+        });
+        if (hasSymbol && rest > 0.0) {
+            frame->setTopMargin(frame->topMargin() + rest);
+            frame->setBottomMargin(frame->bottomMargin() + rest);
+        }
+    }
 
     // The attached ones first, as they come after what they are attached to
     std::reverse(symbols.begin(), symbols.end());

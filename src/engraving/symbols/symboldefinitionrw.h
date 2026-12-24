@@ -47,6 +47,11 @@ public:
     static muse::ByteArray toData(const std::vector<SymbolDefinitionPtr>& definitions);
     //! Nothing if the data is not a list of definitions at all, or of a later format
     static std::optional<std::vector<SymbolDefinitionPtr> > fromData(const muse::ByteArray& data);
+    //! A later version of the app has written it
+    static bool isOfLaterVersion(const muse::ByteArray& data);
+
+    //! Whether what is drawn is read again as it is: neither too large nor too much
+    static bool isWithinLimits(const SymbolDefinition& definition);
 
     static bool isSame(const SymbolDefinition& a, const SymbolDefinition& b);
     //! Whether items look the same with either of them: whatever their ids, names and words are

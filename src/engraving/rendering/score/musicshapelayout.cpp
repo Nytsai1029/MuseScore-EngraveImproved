@@ -298,7 +298,8 @@ void MusicShapeLayout::addToSkyline(const MusicShapeSegment* segment)
         const RectF box = geometry.box.adjusted(-half, -half, half, half);
         const auto [firstStaff, lastStaff] = visibleStaves(shape, system);
         system->staff(firstStaff)->skyline().north().add(ShapeElement(box, segment));
-        system->staff(lastStaff)->skyline().south().add(ShapeElement(box, segment));
+        // If it was not laid out again, its bottom is where updateHeights has put it
+        system->staff(lastStaff)->skyline().south().add(ShapeElement(box.adjusted(0.0, 0.0, 0.0, -geometry.heightToLastStaff), segment));
     } else if (!shape->isBox()) {
         system->staff(segment->staffIdx())->skyline().add(segment->shape());
     }

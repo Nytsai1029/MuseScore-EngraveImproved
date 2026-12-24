@@ -23,6 +23,7 @@
 #include "factory.h"
 #include "masterscore.h"
 #include "measure.h"
+#include "musicshape.h"
 #include "range.h"
 #include "score.h"
 #include "spanner.h"
@@ -87,6 +88,7 @@ void MasterScore::joinMeasure(const Fraction& tick1, const Fraction& tick2)
 
     Fraction startTick = m1->tick();
     Fraction endTick = m2->endTick();
+    MusicShape::undoRemoveFrom(this, startTick, endTick);
 
     auto spanners = spannerMap().findContained(startTick.ticks(), endTick.ticks());
     for (auto i : spanners) {
@@ -104,7 +106,7 @@ void MasterScore::joinMeasure(const Fraction& tick1, const Fraction& tick2)
             s->setEndElement(0);
         }
         // Maintain length of spanners starting outside and ending within join range
-        if (s->tick() < startTick && s->tick2() < endTick) {
+        if (s->tick() < startTick && s->tick2() < endTick && !s->isMusicShape()) {
             spannersEndingInRange.emplace(s, s->tick2());
         }
         // Remove spanners starting within join range and ending outside
@@ -113,6 +115,8 @@ void MasterScore::joinMeasure(const Fraction& tick1, const Fraction& tick2)
             doUndoRemoveElement(s);
         }
     }
+
+    const std::vector<MusicShape::Beats> beatsOfShapes = MusicShape::beatsOver(this, startTick);
 
     MeasureBase* next = m2->next();
     Measure* deleteStart = tick2measure(startTick);
@@ -167,6 +171,7 @@ void MasterScore::joinMeasure(const Fraction& tick1, const Fraction& tick2)
     }
     Measure* inserted = (next ? next->prevMeasure() : lastMeasure());
     inserted->adjustToLen(newLen, /* appendRests... */ false);
+    MusicShape::undoRestoreBeats(beatsOfShapes);
 
     range.write(this, m1->tick());
 
