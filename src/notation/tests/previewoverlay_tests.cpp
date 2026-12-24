@@ -361,3 +361,38 @@ TEST(Notation_PreviewOverlayTests, removedGhostMarksDisappearingInkOnly)
     EXPECT_GT(removed.alpha(), 90);
     EXPECT_GT(removed.red(), removed.blue());
 }
+
+/**
+ * @TEST_CASE dimensionIsDrawnWhereThePictureIsEmpty
+ * @details The measuring line and its text keep clear of the ink and inside of the item, near the measured items
+ */
+TEST(Notation_PreviewOverlayTests, dimensionIsDrawnWhereThePictureIsEmpty)
+{
+    //! NOTE Two items beside each other, and a block of ink below them
+    QImage picture(200, 120, QImage::Format_ARGB32_Premultiplied);
+    picture.fill(Qt::transparent);
+    {
+        QPainter painter(&picture);
+        painter.fillRect(60, 50, 20, 20, Qt::black);
+        painter.fillRect(110, 50, 20, 20, Qt::black);
+        painter.fillRect(0, 75, 200, 45, Qt::black);
+    }
+
+    PreviewOverlay::Dimension dimension;
+    dimension.isHorizontal = true;
+    dimension.from = 80.0;
+    dimension.to = 110.0;
+    dimension.fromBox = QRectF(60, 50, 20, 20);
+    dimension.toBox = QRectF(110, 50, 20, 20);
+
+    const QSizeF textSize(40.0, 14.0);
+    const QRectF bounds(0, 0, 200, 120);
+    PreviewOverlay::placeDimension(dimension, picture, QPointF(), textSize, bounds);
+
+    EXPECT_LT(dimension.across, 75.0);
+    const QRectF text(dimension.textCentre - QPointF(20.0, 7.0), textSize);
+    EXPECT_TRUE(bounds.contains(text));
+    EXPECT_FALSE(text.intersects(QRectF(60, 50, 20, 20)));
+    EXPECT_FALSE(text.intersects(QRectF(110, 50, 20, 20)));
+    EXPECT_FALSE(text.intersects(QRectF(0, 75, 200, 45)));
+}

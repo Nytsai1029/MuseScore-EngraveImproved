@@ -40,16 +40,13 @@ EoPage {
         EoToggle {
             sid: "ottavaNumbersOnly"
             title: qsTrc("EditStyleBase", "Numbers only")
-            hint: qsTrc("notation/engravingoptions",
-                        "The label is the number alone (8, 15, 22) instead of 8va, 15ma, 22ma and their bassa forms.")
+            hint: qsTrc("notation/engravingoptions", "8, 15, 22 instead of 8va, 15ma, 22ma.")
         }
 
         EoGrid {
             hint: qsTrc("notation/engravingoptions",
-                        "Offset: X moves the line to the right, Y moves it down from the top staff line (above the " +
-                        "staff) or from the bottom staff line (below the staff), so a Y of −2 above means 2 sp over " +
-                        "the staff. Hook height: the hook at the end of the line points towards the staff; a " +
-                        "negative value turns it away.")
+                        "Offset: sideways, and up or down from the nearest staff line; negative is up. A positive " +
+                        "hook points to the staff.")
             rowTitles: [
                 qsTrc("notation/engravingoptions", "Offset"),
                 qsTrc("notation/engravingoptions", "Hook height")
@@ -115,8 +112,7 @@ EoPage {
             sid: "ottavaDashLineLen"
             musicStyle: ({ ottavaLineStyle: 1 })
             title: qsTrc("notation/engravingoptions", "Dash length")
-            hint: qsTrc("notation/engravingoptions",
-                        "Length of each dash as a multiple of the line thickness. Only with the line style ‘Dashed’.")
+            hint: qsTrc("notation/engravingoptions", "In line thicknesses.")
             min: 0.1
             max: 100
             step: 0.1
@@ -128,8 +124,7 @@ EoPage {
             musicStyle: ({ ottavaLineStyle: 1 })
             title: qsTrc("notation/engravingoptions", "Gap length")
             hint: qsTrc("notation/engravingoptions",
-                        "Gap between two dashes as a multiple of the line thickness; it is evened out slightly so " +
-                        "that the line ends with a full dash. Only with the line style ‘Dashed’.")
+                        "In line thicknesses; adjusted a little so that the line ends with a full dash.")
             min: 0.1
             max: 100
             step: 0.1
@@ -138,19 +133,15 @@ EoPage {
 
         EoToggle {
             sid: "ottavaExtendToEndOfDuration"
-            title: qsTrc("notation/engravingoptions", "Extend line to end of last note’s duration")
-            hint: qsTrc("notation/engravingoptions",
-                        "Off: the line ends just past the last note it covers. On: it runs on to just before the " +
-                        "next note or barline.")
+            title: qsTrc("notation/engravingoptions", "Line covers the whole last note")
+            hint: qsTrc("notation/engravingoptions", "Off: it ends a little after the last notehead.")
         }
 
         EoNumber {
             sid: "ottavaEndOvershoot"
             musicStyle: ({ ottavaExtendToEndOfDuration: false })
-            title: qsTrc("notation/engravingoptions", "Line extension past last note")
-            hint: qsTrc("notation/engravingoptions",
-                        "How far the line continues past the right edge of the last note it covers, never beyond the " +
-                        "next note. Only with ‘Extend line to end of last note’s duration’ off.")
+            title: qsTrc("notation/engravingoptions", "Beyond the last notehead by")
+            hint: qsTrc("notation/engravingoptions", "Only while ‘Line covers the whole last note’ is off.")
             max: 5
             enabled: !Boolean(page.value("ottavaExtendToEndOfDuration"))
         }
@@ -160,9 +151,7 @@ EoPage {
             music: "c''4 \\startOttava 8vb a'4 g'4 a'4 | c''2 \\stopOttava e''2"
             title: qsTrc("notation/engravingoptions", "Text alignment below the staff")
             hint: qsTrc("notation/engravingoptions",
-                        "Which part of the label of an ottava below the staff lies on the line: with ‘Baseline’ the " +
-                        "label stands on the line and the hook rises beside it. For ottavas above the staff this is " +
-                        "the alignment of the text style ‘Ottava’ (‘Top’: the label hangs from the line).")
+                        "Which part of the number meets the line when the ottava is below the staff.")
             choices: [
                 { value: "left,top", title: qsTrc("notation/engravingoptions", "Top") },
                 { value: "left,center", title: qsTrc("notation/engravingoptions", "Middle", "vertical alignment") },
@@ -174,10 +163,8 @@ EoPage {
         EoNumber {
             sid: "ottavaMinDistance"
             music: "a''4 \\startOttava 8va e'''4 c'''4 e'''4 \\stopOttava | c''1"
-            title: qsTrc("notation/engravingoptions", "Minimum distance from notes and signs")
-            hint: qsTrc("notation/engravingoptions",
-                        "Least vertical gap between an ottava line and the notes or other signs which lie between it " +
-                        "and the staff.")
+            title: qsTrc("notation/engravingoptions", "Least gap to notes and signs")
+            hint: qsTrc("notation/engravingoptions", "Vertical.")
         }
 
         EoLink {
@@ -214,8 +201,8 @@ EoPage {
                 sid: "ottava8VAPlacement"
                 music: "d''4 \\startOttava 8va f''4 a''4 f''4 | d''2 \\stopOttava b'2"
                 hint: qsTrc("notation/engravingoptions",
-                            "Side of the staff on which 8va lines are placed, unless one is flipped by hand. " +
-                            "Rasgueado, whammy bar and harmonic mark lines follow this value too.")
+                            "Ottavas which were flipped by hand stay. Rasgueado, tremolo bar and harmonic lines " +
+                            "follow this too.")
                 choices: [
                     { value: 0, title: qsTrc("notation/engravingoptions", "Above") },
                     { value: 1, title: qsTrc("notation/engravingoptions", "Below") }

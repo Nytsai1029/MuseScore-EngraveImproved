@@ -40,38 +40,34 @@ EoPage {
             sid: "genClef"
             music: "c''1 \\break c''1"
             systemWidth: 16
-            title: qsTrc("notation/editstyle/timesignatures", "Show all clefs on every system")
+            title: qsTrc("notation/engravingoptions", "Clef at the start of every system")
             hint: qsTrc("notation/engravingoptions",
-                        "Off, a clef is shown only on the first system after it is set or changed, as in many jazz " +
-                        "and studio parts.")
+                        "Off: only where it first appears or changes, as in jazz and studio parts.")
         }
 
         EoToggle {
             sid: "hideTabClefAfterFirst"
             music: "\\tab c'1 \\break c'1"
             systemWidth: 16
-            title: qsTrc("notation/editstyle/timesignatures", "Hide tab clefs after the first system where they appear")
-            hint: qsTrc("notation/engravingoptions",
-                        "Tablature staves follow only this switch, whatever ‘Show all clefs on every system’ says.")
+            title: qsTrc("notation/engravingoptions", "Tablature clef only on the first system")
+            hint: qsTrc("notation/engravingoptions", "Tablature follows this switch alone.")
         }
 
         EoToggle {
             sid: "genCourtesyClef"
             music: "c''1 \\break \\clef bass c1"
             systemWidth: 16
-            title: qsTrc("notation/editstyle/timesignatures", "Show courtesy clefs")
+            title: qsTrc("notation/engravingoptions", "Announce a clef change at the end of the system")
             hint: qsTrc("notation/engravingoptions",
-                        "A change of clef at the start of a system is announced by a small clef at the end of the " +
-                        "system before. Off also removes the courtesy clefs at repeats and jumps.")
+                        "A small clef after which the next system begins with the new one. Off: also none at " +
+                        "repeats and jumps.")
         }
 
         EoChoice {
             sid: "placeClefsBeforeRepeats"
             music: "c''1 \\bar \":|.\" \\clef bass c1"
             title: qsTrc("notation/engravingoptions", "Clef change at an end repeat")
-            hint: qsTrc("notation/engravingoptions",
-                        "Where a change of clef falls on an end repeat barline: whether the new clef stands before " +
-                        "that barline or after it.")
+            hint: qsTrc("notation/engravingoptions", "Where the clef changes exactly at an end-repeat barline.")
             choices: [
                 { value: true, title: qsTrc("notation/engravingoptions", "Before the repeat barline") },
                 { value: false, title: qsTrc("notation/engravingoptions", "After the repeat barline") }
@@ -82,7 +78,7 @@ EoPage {
             sid: "tabClef"
             music: "\\tab c'1"
             title: qsTrc("notation/editstyle/timesignatures", "Default TAB clef")
-            hint: qsTrc("notation/engravingoptions", "The clef which tablature staves get by default.")
+            hint: qsTrc("notation/engravingoptions", "For new tablature staves.")
             presentation: "tiles"
             choices: [
                 { value: 31, title: qsTrc("notation/engravingoptions", "Standard TAB clef") },
@@ -98,19 +94,16 @@ EoPage {
             sid: "genKeysig"
             music: "\\key 3 a'1 \\break a'1"
             systemWidth: 18
-            title: qsTrc("notation/editstyle/timesignatures", "Show on every system")
-            hint: qsTrc("notation/engravingoptions",
-                        "Off, the key signature is shown only on the first system after it is set or changed.")
+            title: qsTrc("notation/engravingoptions", "Key signature at the start of every system")
+            hint: qsTrc("notation/engravingoptions", "Off: only where it first appears or changes.")
         }
 
         EoToggle {
             sid: "genCourtesyKeysig"
             music: "c''1 \\break \\key 3 a'1"
             systemWidth: 18
-            title: qsTrc("notation/editstyle/timesignatures", "Show courtesy key signatures")
-            hint: qsTrc("notation/engravingoptions",
-                        "A change of key at the start of a system is announced by a key signature at the end of the " +
-                        "system before. Off also removes the courtesy key signatures at repeats and jumps.")
+            title: qsTrc("notation/engravingoptions", "Announce a key change at the end of the system")
+            hint: qsTrc("notation/engravingoptions", "Off: also none at repeats and jumps.")
         }
 
         EoChoice {
@@ -119,8 +112,7 @@ EoPage {
             systemWidth: 24
             musicStyle: ({ genCourtesyKeysig: true })
             title: qsTrc("EditStyleBase", "Use double barlines before key signatures")
-            hint: qsTrc("notation/engravingoptions",
-                        "Whether the barline in front of a change of key becomes a double barline.")
+            hint: qsTrc("notation/engravingoptions", "Which barlines before a change of key become double.")
             presentation: "dropdown"
             choices: [
                 { value: 0, title: qsTrc("notation/engravingoptions", "Never") },
@@ -134,8 +126,7 @@ EoPage {
             music: "\\key 3 a'1 | \\key 1 b'1"
             title: qsTrc("notation/engravingoptions", "Naturals at a change of key")
             hint: qsTrc("notation/engravingoptions",
-                        "The naturals which cancel sharps or flats of the old key: whether they are shown, and on " +
-                        "which side of the new key signature.")
+                        "Naturals which cancel the old key: none, before or after the new one.")
             presentation: "list"
             choices: [
                 { value: 0, title: qsTrc("notation/engravingoptions", "Only for a change to C major / A minor") },
@@ -162,9 +153,7 @@ EoPage {
                 sid: "keysigSharpAccidentalDistance"
                 music: "\\key 4 b'1"
                 title: qsTrc("notation/editstyle/accidentals", "Distance between sharps:")
-                hint: qsTrc("notation/engravingoptions",
-                            "Gap between two neighbouring sharps of a key signature; a negative value pushes them " +
-                            "together.")
+                hint: qsTrc("notation/engravingoptions", "Gap from one to the next; negative is tighter.")
                 min: -10
                 max: 10
                 step: 0.1
@@ -175,9 +164,7 @@ EoPage {
                 sid: "keysigFlatAccidentalDistance"
                 music: "\\key -4 c''1"
                 title: qsTrc("notation/editstyle/accidentals", "Distance between flats:")
-                hint: qsTrc("notation/engravingoptions",
-                            "Gap between two neighbouring flats of a key signature; a negative value pushes them " +
-                            "together.")
+                hint: qsTrc("notation/engravingoptions", "Gap from one to the next; negative is tighter.")
                 min: -10
                 max: 10
                 step: 0.1
@@ -188,8 +175,7 @@ EoPage {
                 sid: "keysigNaturalDistance"
                 music: "\\key 4 b'1 | \\key 0 b'1"
                 title: qsTrc("notation/editstyle/accidentals", "Distance between naturals:")
-                hint: qsTrc("notation/engravingoptions",
-                            "Gap between two neighbouring naturals where a key signature is cancelled.")
+                hint: qsTrc("notation/engravingoptions", "Gap from one to the next.")
                 min: -10
                 max: 10
                 step: 0.1
@@ -201,10 +187,8 @@ EoPage {
             sid: "keysigMixedAccidentalDistanceScale"
             music: "\\key 4 b'1 | \\key 1 b'1"
             musicStyle: ({ keySigNaturals: 1 })
-            title: qsTrc("notation/engravingoptions", "Distance where different accidentals meet")
-            hint: qsTrc("notation/engravingoptions",
-                        "Where the cancelling naturals meet the new sharps or flats, the distance is multiplied by " +
-                        "this; 1 keeps the same distance as between like accidentals.")
+            title: qsTrc("notation/engravingoptions", "Wider where naturals meet the new key")
+            hint: qsTrc("notation/engravingoptions", "Multiplies the gap there; 1 leaves it as it is.")
             max: 5
             step: 0.1
         }
@@ -212,21 +196,19 @@ EoPage {
         EoToggle {
             sid: "keysigAccidentalsUseCutouts"
             music: "\\key 4 b'1"
-            title: qsTrc("notation/engravingoptions", "Interlock the accidentals")
+            title: qsTrc("notation/engravingoptions", "Let the accidentals interlock")
             hint: qsTrc("notation/engravingoptions",
-                        "Sharps and naturals tuck into the notch of their neighbour where the music font provides " +
-                        "one; off sets all accidentals side by side at their full width.")
+                        "Sharps and naturals fit into each other’s outline. Off: they stand side by side at full " +
+                        "width.")
         }
 
         EoNumber {
             sid: "keysigAccidentalDistance"
             music: "\\key 4 b'1 | \\key 1 b'1"
             musicStyle: ({ keySigNaturals: 2 })
-            title: qsTrc("notation/engravingoptions", "Distance before a natural which follows sharps or flats")
+            title: qsTrc("notation/engravingoptions", "Natural after sharps or flats")
             hint: qsTrc("notation/engravingoptions",
-                        "Also the distance before an accidental of a custom key signature which is neither a sharp, " +
-                        "a flat nor a natural. Where the two accidentals differ it is multiplied by ‘Distance where " +
-                        "different accidentals meet’.")
+                        "The gap before it. Also used for other signs in custom key signatures.")
             min: -10
             max: 10
             step: 0.1
@@ -242,10 +224,8 @@ EoPage {
             sid: "genCourtesyTimesig"
             music: "\\time 4/4 c''1 \\break \\time 3/4 c''2."
             systemWidth: 16
-            title: qsTrc("notation/editstyle/timesignatures", "Show courtesy time signatures")
-            hint: qsTrc("notation/engravingoptions",
-                        "A change of time signature at the start of a system is announced at the end of the system " +
-                        "before. Off also removes the courtesy time signatures at repeats and jumps.")
+            title: qsTrc("notation/engravingoptions", "Announce a time change at the end of the system")
+            hint: qsTrc("notation/engravingoptions", "Off: also none at repeats and jumps.")
         }
 
         EoChoice {
@@ -254,8 +234,7 @@ EoPage {
             systemWidth: 32
             musicStyle: ({ genCourtesyTimesig: true })
             title: qsTrc("EditStyleBase", "Use double barlines before time signatures")
-            hint: qsTrc("notation/engravingoptions",
-                        "Whether the barline in front of a change of time signature becomes a double barline.")
+            hint: qsTrc("notation/engravingoptions", "Which barlines before a change of time become double.")
             presentation: "dropdown"
             choices: [
                 { value: 0, title: qsTrc("notation/engravingoptions", "Never") },
@@ -269,8 +248,8 @@ EoPage {
             music: "\\instruments 2 \\time 3/4 c''2. | c''2."
             title: qsTrc("notation/editstyle/timesignatures", "Position:")
             hint: qsTrc("notation/engravingoptions",
-                        "Above or across the staves, one large time signature serves a whole group of staves; the " +
-                        "staves at which it appears are chosen in the Layout panel.")
+                        "Above or across: one large time signature for a group of staves. Choose the staves in the " +
+                        "Layout panel.")
             presentation: "tiles"
             tileWidth: 180
             tileHeight: 124
@@ -332,18 +311,14 @@ EoPage {
             EoScale {
                 sid: "timeSigNormalScale"
                 lockSid: "timeSigNormalScaleLock"
-                hint: qsTrc("notation/engravingoptions",
-                            "Width and height of the numerals as multiples of their normal size; the lock between " +
-                            "them keeps the two the same.")
+                hint: qsTrc("notation/engravingoptions", "Width and height, 1 is normal. The lock keeps them equal.")
             }
 
             EoScale {
                 sid: "timeSigAboveScale"
                 musicStyle: ({ timeSigPlacement: 1 })
                 lockSid: "timeSigAboveScaleLock"
-                hint: qsTrc("notation/engravingoptions",
-                            "Width and height of the numerals as multiples of their normal size; the lock between " +
-                            "them keeps the two the same.")
+                hint: qsTrc("notation/engravingoptions", "Width and height, 1 is normal. The lock keeps them equal.")
             }
 
             EoScale {
@@ -351,15 +326,12 @@ EoPage {
                 music: "\\instruments 2 \\time 3/4 c''2."
                 musicStyle: ({ timeSigPlacement: 2 })
                 lockSid: "timeSigAcrossScaleLock"
-                hint: qsTrc("notation/engravingoptions",
-                            "Width and height of the numerals as multiples of their normal size; the lock between " +
-                            "them keeps the two the same.")
+                hint: qsTrc("notation/engravingoptions", "Width and height, 1 is normal. The lock keeps them equal.")
             }
 
             EoNumber {
                 sid: "timeSigNormalNumDist"
-                hint: qsTrc("notation/engravingoptions",
-                            "Extra space between the upper and the lower number; it grows with the vertical scale.")
+                hint: qsTrc("notation/engravingoptions", "Extra gap between the two numbers.")
                 min: -10
                 max: 10
                 step: 0.1
@@ -368,8 +340,7 @@ EoPage {
             EoNumber {
                 sid: "timeSigAboveNumDist"
                 musicStyle: ({ timeSigPlacement: 1 })
-                hint: qsTrc("notation/engravingoptions",
-                            "Extra space between the upper and the lower number; it grows with the vertical scale.")
+                hint: qsTrc("notation/engravingoptions", "Extra gap between the two numbers.")
                 min: -10
                 max: 10
                 step: 0.1
@@ -379,8 +350,7 @@ EoPage {
                 sid: "timeSigAcrossNumDist"
                 music: "\\instruments 2 \\time 3/4 c''2."
                 musicStyle: ({ timeSigPlacement: 2 })
-                hint: qsTrc("notation/engravingoptions",
-                            "Extra space between the upper and the lower number; it grows with the vertical scale.")
+                hint: qsTrc("notation/engravingoptions", "Extra gap between the two numbers.")
                 min: -10
                 max: 10
                 step: 0.1
@@ -388,9 +358,7 @@ EoPage {
 
             EoNumber {
                 sid: "timeSigNormalY"
-                hint: qsTrc("notation/engravingoptions",
-                            "Positive values move the time signature down from the middle of the staff, negative " +
-                            "values up.")
+                hint: qsTrc("notation/engravingoptions", "Positive moves it down from the middle of the staff.")
                 min: -20
                 max: 20
                 step: 0.25
@@ -399,9 +367,7 @@ EoPage {
             EoNumber {
                 sid: "timeSigAboveY"
                 musicStyle: ({ timeSigPlacement: 1 })
-                hint: qsTrc("notation/engravingoptions",
-                            "Negative values lift the time signature further away from the staff it stands over; 0 " +
-                            "lets it sit on the staff line.")
+                hint: qsTrc("notation/engravingoptions", "Negative moves it away from the staff; 0 touches it.")
                 min: -20
                 max: 20
                 step: 0.25
@@ -412,8 +378,7 @@ EoPage {
                 music: "\\instruments 2 \\time 3/4 c''2."
                 musicStyle: ({ timeSigPlacement: 2 })
                 hint: qsTrc("notation/engravingoptions",
-                            "Positive values move the time signature down from the top line of the uppermost staff " +
-                            "of its group; not used while the time signature is centred on the group.")
+                            "Positive moves it down from the top line of the group. No effect when it is centered.")
                 min: -20
                 max: 20
                 step: 0.25
@@ -427,8 +392,8 @@ EoPage {
             musicStyle: ({ timeSigPlacement: 1 })
             title: qsTrc("notation/engravingoptions", "Above the staves: alignment at barlines")
             hint: qsTrc("notation/engravingoptions",
-                        "Where a time signature above the staves stands at a barline: centred on the barline, or " +
-                        "starting just after it.")
+                        "For time signatures above the staves: centered over the barline, or starting right after " +
+                        "it.")
             choices: [
                 { value: false, title: qsTrc("notation/engravingoptions", "Starts after the barline") },
                 { value: true, title: qsTrc("notation/engravingoptions", "Centred on the barline") }
@@ -442,8 +407,7 @@ EoPage {
             musicStyle: ({ timeSigPlacement: 2 })
             title: qsTrc("notation/engravingoptions", "Across the staves: vertical alignment")
             hint: qsTrc("notation/engravingoptions",
-                        "A time signature across the staves either hangs down from the top line of the uppermost " +
-                        "staff of its group, or is centred on the whole group.")
+                        "For time signatures across the staves: from the top of the group, or in its middle.")
             choices: [
                 { value: false, title: qsTrc("notation/engravingoptions", "From the top staff down") },
                 { value: true, title: qsTrc("notation/engravingoptions", "Centred on the group") }
@@ -458,9 +422,8 @@ EoPage {
             musicStyle: ({ timeSigPlacement: 1 })
             title: qsTrc("notation/engravingoptions", "Above the staves: courtesy at the end of the system, centred")
             hint: qsTrc("notation/engravingoptions",
-                        "For a time signature above the staves which is centred on the barline: the courtesy time " +
-                        "signature may hang into the margin, end at the margin beside the last barline, or stay " +
-                        "centred on a last barline which is moved in.")
+                        "A courtesy time signature centered over the last barline: let it reach into the margin, " +
+                        "align it with the margin, or move the barline in.")
             presentation: "dropdown"
             choices: [
                 { value: 0, title: qsTrc("notation/engravingoptions", "Hang into the page margin") },
@@ -479,9 +442,8 @@ EoPage {
             title: qsTrc("notation/engravingoptions",
                          "Above the staves: courtesy at the end of the system, not centred")
             hint: qsTrc("notation/engravingoptions",
-                        "For a time signature above the staves which starts after the barline: the courtesy time " +
-                        "signature either ends at the margin beside the last barline, or the last barline is moved " +
-                        "in to leave room for it.")
+                        "A courtesy time signature after the last barline: align it with the margin, or move the " +
+                        "barline in.")
             presentation: "dropdown"
             choices: [
                 { value: 1, title: qsTrc("notation/engravingoptions", "Inset the time signature") },
@@ -497,9 +459,8 @@ EoPage {
         music: "\\key 2 a'2 | \\key 0 c''2 \\bar \":|.\" c''2"
         musicStyle: ({ genCourtesyKeysig: true })
         hint: qsTrc("notation/engravingoptions",
-                    "What is shown where the music goes back or jumps to a passage whose clef, key or time signature " +
-                    "is different. A clef, key or time signature gets these courtesies only while its own ‘Show " +
-                    "courtesy …’ switch above is on.")
+                    "When the music goes back to a place with another clef, key or time. Each needs its ‘Announce…’ " +
+                    "switch above.")
 
         EoGrid {
             rowTitles: [
@@ -517,31 +478,27 @@ EoPage {
             EoToggle {
                 sid: "showCourtesiesRepeats"
                 hint: qsTrc("notation/engravingoptions",
-                            "At an end repeat: when the passage the music goes back to has another clef, key or time " +
-                            "signature than the one in force, a courtesy before the repeat barline announces it.")
+                            "Before the repeat barline, show what applies where the music goes back to.")
             }
 
             EoToggle {
                 sid: "showCourtesiesAfterCancellingRepeats"
                 musicStyle: ({ showCourtesiesRepeats: true })
-                hint: qsTrc("notation/engravingoptions",
-                            "After such a courtesy, the clef, key or time signature which holds for the music going " +
-                            "on is restated after the barline. Only with ‘Show’ on.")
+                hint: qsTrc("notation/engravingoptions", "After the barline, show again what applies from here on.")
                 enabled: Boolean(page.value("showCourtesiesRepeats"))
             }
 
             EoToggle {
                 sid: "useParensRepeatCourtesies"
                 musicStyle: ({ showCourtesiesRepeats: true })
-                hint: qsTrc("notation/engravingoptions", "The courtesy before the barline is enclosed in parentheses.")
+                hint: qsTrc("notation/engravingoptions", "Parentheses around those before the barline.")
                 enabled: Boolean(page.value("showCourtesiesRepeats"))
             }
 
             EoToggle {
                 sid: "useParensRepeatCourtesiesAfterCancelling"
                 musicStyle: ({ showCourtesiesRepeats: true, showCourtesiesAfterCancellingRepeats: true })
-                hint: qsTrc("notation/engravingoptions",
-                            "The signature restated after the barline is enclosed in parentheses.")
+                hint: qsTrc("notation/engravingoptions", "Parentheses around those after the barline.")
                 enabled: Boolean(page.value("showCourtesiesRepeats"))
                          && Boolean(page.value("showCourtesiesAfterCancellingRepeats"))
             }
@@ -550,26 +507,21 @@ EoPage {
                 sid: "changesBeforeBarlineRepeats"
                 music: "\\key 2 a'2 | \\key 0 c''2 \\bar \":|.\" \\key 2 a'2"
                 hint: qsTrc("notation/engravingoptions",
-                            "A change which holds both for the passage the music goes back to and for the measure " +
-                            "after the repeat barline is written once, before the barline, instead of after it.")
+                            "If the same change applies to both, show it only before the barline.")
             }
 
             EoToggle {
                 sid: "showCourtesiesOtherJumps"
                 music: "\\key 2 a'2 | \\key 0 c''2 \\jump \"D.C.\" | c''2"
                 hint: qsTrc("notation/engravingoptions",
-                            "At a D.C., D.S. or other jump: when the passage the music jumps to has another clef, " +
-                            "key or time signature than the one in force, a courtesy before the barline announces " +
-                            "it.")
+                            "At D.C., D.S. and similar, show what applies where the music jumps to.")
             }
 
             EoToggle {
                 sid: "showCourtesiesAfterCancellingOtherJumps"
                 music: "\\key 2 a'2 | \\key 0 c''2 \\jump \"D.C.\" | c''2"
                 musicStyle: ({ showCourtesiesOtherJumps: true })
-                hint: qsTrc("notation/engravingoptions",
-                            "After such a courtesy, the clef, key or time signature which holds for the music going " +
-                            "on is restated after the barline. Only with ‘Show’ on.")
+                hint: qsTrc("notation/engravingoptions", "After the barline, show again what applies from here on.")
                 enabled: Boolean(page.value("showCourtesiesOtherJumps"))
             }
 
@@ -577,7 +529,7 @@ EoPage {
                 sid: "useParensOtherJumpCourtesies"
                 music: "\\key 2 a'2 | \\key 0 c''2 \\jump \"D.C.\" | c''2"
                 musicStyle: ({ showCourtesiesOtherJumps: true })
-                hint: qsTrc("notation/engravingoptions", "The courtesy before the barline is enclosed in parentheses.")
+                hint: qsTrc("notation/engravingoptions", "Parentheses around those before the barline.")
                 enabled: Boolean(page.value("showCourtesiesOtherJumps"))
             }
 
@@ -585,8 +537,7 @@ EoPage {
                 sid: "useParensOtherJumpCourtesiesAfterCancelling"
                 music: "\\key 2 a'2 | \\key 0 c''2 \\jump \"D.C.\" | c''2"
                 musicStyle: ({ showCourtesiesOtherJumps: true, showCourtesiesAfterCancellingOtherJumps: true })
-                hint: qsTrc("notation/engravingoptions",
-                            "The signature restated after the barline is enclosed in parentheses.")
+                hint: qsTrc("notation/engravingoptions", "Parentheses around those after the barline.")
                 enabled: Boolean(page.value("showCourtesiesOtherJumps"))
                          && Boolean(page.value("showCourtesiesAfterCancellingOtherJumps"))
             }
@@ -595,26 +546,22 @@ EoPage {
                 sid: "changesBeforeBarlineOtherJumps"
                 music: "\\key 2 a'2 | \\key 0 c''2 \\jump \"D.C.\" | \\key 2 a'2"
                 hint: qsTrc("notation/engravingoptions",
-                            "A change which holds both for the passage the music jumps to and for the measure after " +
-                            "the barline is written once, before the barline, instead of after it.")
+                            "If the same change applies to both, show it only before the barline.")
             }
         }
 
         EoToggle {
             sid: "changesBetweenEndStartRepeat"
             music: "c''2 \\bar \":|.|:\" \\key 2 a'2 \\bar \":|.\""
-            title: qsTrc("notation/engravingoptions", "Place changes between an end repeat and a start repeat")
+            title: qsTrc("notation/engravingoptions", "Between end-repeat and start-repeat barlines")
             hint: qsTrc("notation/engravingoptions",
-                        "Where an end repeat is followed at once by a start repeat, a change of clef, key or time " +
-                        "signature stands between the two barlines; off puts it after the start repeat.")
+                        "Clef, key and time changes. Off: after the start-repeat barline.")
         }
 
         EoToggle {
             sid: "smallParens"
             title: qsTrc("notation/engravingoptions", "Small parentheses")
-            hint: qsTrc("notation/engravingoptions",
-                        "The parentheses are only as tall as the signatures they enclose; off makes them as tall as " +
-                        "the staff.")
+            hint: qsTrc("notation/engravingoptions", "Only as high as the sign. Off: as high as the staff.")
         }
     }
 }

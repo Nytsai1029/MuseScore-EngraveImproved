@@ -39,10 +39,9 @@ EoPage {
         EoNumber {
             sid: "smallStaffMag"
             music: "\\smallStaff c''4 d''4"
-            title: qsTrc("EditStyleBase", "Small staff size:")
+            title: qsTrc("notation/engravingoptions", "Small staff")
             hint: qsTrc("notation/engravingoptions",
-                        "The size of a staff marked as small, such as an ossia or the solo line above a piano part, " +
-                        "as a percentage of a normal staff.")
+                        "Staves marked as small, such as an ossia. 100 % is a normal staff.")
             min: 10
             max: 200
             step: 1
@@ -53,10 +52,9 @@ EoPage {
         EoNumber {
             sid: "smallClefMag"
             music: "c''4 \\clef bass d4"
-            title: qsTrc("EditStyleBase", "Small clef size:")
+            title: qsTrc("notation/engravingoptions", "Clef changes")
             hint: qsTrc("notation/engravingoptions",
-                        "The size of a clef change in the course of the music, and of a courtesy clef, as a " +
-                        "percentage of the clef at the start of a system.")
+                        "Clefs inside a system and courtesy clefs. 100 % is the clef at the start of a system.")
             min: 10
             max: 200
             step: 1
@@ -67,10 +65,8 @@ EoPage {
         EoNumber {
             sid: "smallNoteMag"
             music: "\\small c''4 \\small d''4 e''2"
-            title: qsTrc("EditStyleBase", "Small note size:")
-            hint: qsTrc("notation/engravingoptions",
-                        "The size of notes and rests marked as small, such as cue notes, as a percentage of normal " +
-                        "notes.")
+            title: qsTrc("notation/engravingoptions", "Small notes")
+            hint: qsTrc("notation/engravingoptions", "Notes and rests marked as small, such as cue notes.")
             min: 10
             max: 200
             step: 1
@@ -81,10 +77,8 @@ EoPage {
         EoNumber {
             sid: "graceNoteMag"
             music: "\\acciaccatura e''8 d''4"
-            title: qsTrc("EditStyleBase", "Grace note size:")
-            hint: qsTrc("notation/engravingoptions",
-                        "The size of grace notes as a percentage of normal notes; a grace note which is also marked " +
-                        "as small is reduced by both.")
+            title: qsTrc("notation/engravingoptions", "Grace notes")
+            hint: qsTrc("notation/engravingoptions", "A grace note which is also marked as small is reduced twice.")
             min: 10
             max: 200
             step: 1
@@ -95,10 +89,10 @@ EoPage {
         EoToggle {
             sid: "scaleRythmicSpacingForSmallNotes"
             music: "\\small c''8 \\small d''8 \\small e''8 \\small f''8 g''2"
-            title: qsTrc("EditStyleBase", "Reduce rhythmic spacing for small notes")
+            title: qsTrc("notation/engravingoptions", "Set small notes closer together")
             hint: qsTrc("notation/engravingoptions",
-                        "Where only small notes move, as in a cue passage, the horizontal space they get is reduced " +
-                        "in the same proportion as their size.")
+                        "Where only small notes play, as in a cue passage, the spacing shrinks as much as the " +
+                        "notes.")
         }
     }
 }

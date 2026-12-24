@@ -45,8 +45,7 @@ EoPage {
         EoNumber {
             sid: "slurMidWidth"
             title: qsTrc("notation/editstyle/slursandties", "Line thickness middle:")
-            hint: qsTrc("notation/engravingoptions",
-                        "Short slurs are thinner than this: see ‘Slurs and ties shorter than this are thinner’.")
+            hint: qsTrc("notation/engravingoptions", "Short slurs are thinner; see below.")
             step: 0.01
         }
 
@@ -62,9 +61,7 @@ EoPage {
             music: "c''4( d''4)"
             musicStyle: ({ slurEndWidth: 0.35, slurMidWidth: 0.35 })
             title: qsTrc("notation/engravingoptions", "End style")
-            hint: qsTrc("notation/engravingoptions",
-                        "‘Flat-cut’: solid slur ends are cut square to the curve. ‘Rounded’: each end is closed with " +
-                        "a half-circle cap.")
+            hint: qsTrc("notation/engravingoptions", "Flat: cut off straight. Rounded: half-round. For solid slurs.")
             presentation: "segmented"
             choices: [
                 { value: 0, title: qsTrc("notation/engravingoptions", "Flat-cut") },
@@ -77,9 +74,7 @@ EoPage {
             music: "c''4~ c''4"
             musicStyle: ({ slurTieShortMidWidth: 0.05, tieMidWidth: 0.4 })
             title: qsTrc("notation/engravingoptions", "Slurs and ties shorter than this are thinner")
-            hint: qsTrc("notation/engravingoptions",
-                        "Below this length the middle of a slur or tie becomes gradually thinner, down to the " +
-                        "‘Middle thickness of the shortest slurs and ties’ at the minimum tie length.")
+            hint: qsTrc("notation/engravingoptions", "For slurs and ties; the shorter, the thinner.")
             min: 1
             max: 20
             step: 0.5
@@ -88,10 +83,8 @@ EoPage {
         EoNumber {
             sid: "slurTieShortMidWidth"
             music: "c''16~ c''16"
-            title: qsTrc("notation/engravingoptions", "Middle thickness of the shortest slurs and ties")
-            hint: qsTrc("notation/engravingoptions",
-                        "The thickness in the middle of a slur or tie which is only as long as the ‘Minimum tie " +
-                        "length’ of the Ties page.")
+            title: qsTrc("notation/engravingoptions", "Thickness of the shortest ones")
+            hint: qsTrc("notation/engravingoptions", "Reached at ‘Shortest tie’ of the Ties page.")
             min: 0.05
             max: 0.5
             step: 0.01
@@ -101,17 +94,14 @@ EoPage {
     EoSection {
         title: qsTrc("notation/engravingoptions", "Dashed and dotted slurs and ties")
         hint: qsTrc("notation/engravingoptions",
-                    "All lengths are multiples of the thickness of dotted and dashed slurs or ties, so the pattern " +
-                    "keeps its look when the line is made thicker.")
+                    "All lengths are in line thicknesses, so the pattern grows with the line.")
         music: "\\slurDashed c''4( d'' e'' f'')"
 
         EoNumber {
             sid: "slurTieDottedGap"
             music: "\\slurDotted c''4( d'' e'' f'')"
-            title: qsTrc("notation/engravingoptions", "Dotted: distance from dot to dot")
-            hint: qsTrc("notation/engravingoptions",
-                        "From the middle of one dot to the middle of the next, as a multiple of the line thickness: " +
-                        "at 2 the white space between two dots is as wide as a dot.")
+            title: qsTrc("notation/engravingoptions", "Dot to dot")
+            hint: qsTrc("notation/engravingoptions", "From middle to middle: with 2, gap and dot are equal.")
             min: 0.5
             max: 10
             step: 0.1
@@ -172,88 +162,73 @@ EoPage {
         EoNumber {
             sid: "slurEndpointNoteDistance"
             music: "c''4( d'' e'' f'')"
-            title: qsTrc("notation/engravingoptions", "Distance from notehead centre")
+            title: qsTrc("notation/engravingoptions", "End to notehead")
             hint: qsTrc("notation/engravingoptions",
-                        "Vertical distance between the middle of the notehead and a slur end on the notehead side; " +
-                        "the end is centred over the notehead.")
+                        "Vertical, from the middle of the notehead, on the notehead side.")
             max: 3
         }
 
         EoNumber {
             sid: "slurEndpointNoteDistanceTab"
             music: "\\tab c'4( d'4)"
-            title: qsTrc("notation/engravingoptions", "Distance from fret mark centre (tablature)")
-            hint: qsTrc("notation/engravingoptions",
-                        "The same distance on tablature staves, measured from the middle of the fret mark.")
+            title: qsTrc("notation/engravingoptions", "End to fret number")
+            hint: qsTrc("notation/engravingoptions", "On tablature, from the middle of the number.")
             max: 3
         }
 
         EoNumber {
             sid: "slurStemSideInset"
             music: "\\slurUp \\stemUp c'4( d'4)"
-            title: qsTrc("notation/engravingoptions", "Inset from stem tip")
-            hint: qsTrc("notation/engravingoptions",
-                        "A slur end on the stem side sits beside the stem, this far back from the stem tip towards " +
-                        "the notehead; 0 puts it level with the tip.")
+            title: qsTrc("notation/engravingoptions", "End below the stem tip")
+            hint: qsTrc("notation/engravingoptions", "On the stem side, beside the stem. 0 is level with the tip.")
             max: 2
         }
 
         EoNumber {
             sid: "slurStemOffsetX"
             music: "\\slurUp \\stemUp c'4( d'4)"
-            title: qsTrc("notation/engravingoptions", "Horizontal gap to stem")
-            hint: qsTrc("notation/engravingoptions",
-                        "Horizontal distance between a stem and a slur end which starts or stops beside it.")
+            title: qsTrc("notation/engravingoptions", "End to stem")
+            hint: qsTrc("notation/engravingoptions", "Sideways gap.")
             max: 2
         }
 
         EoNumber {
             sid: "slurBeamClearance"
             music: "\\slurUp \\stemUp c'8[( e'8 g'8 c''8])"
-            title: qsTrc("notation/engravingoptions", "Gap to beam")
-            hint: qsTrc("notation/engravingoptions",
-                        "Vertical distance between the outer edge of a beam and a slur end placed over it.")
+            title: qsTrc("notation/engravingoptions", "End to beam")
+            hint: qsTrc("notation/engravingoptions", "Vertical gap on the outer side of the beam.")
             max: 2
         }
 
         EoNumber {
             sid: "slurBeamAnchorInset"
             music: "\\slurUp \\stemUp c'8[( e'8 g'8 c''8])"
-            title: qsTrc("notation/engravingoptions", "Over a beam: shift inwards from the stem")
-            hint: qsTrc("notation/engravingoptions",
-                        "A slur end placed over a beam is moved this far from the stem towards the middle of the " +
-                        "slur.")
+            title: qsTrc("notation/engravingoptions", "Over a beam: end moves in by")
+            hint: qsTrc("notation/engravingoptions", "From the stem towards the middle of the slur.")
             max: 1
         }
 
         EoNumber {
             sid: "slurMinStemBeamOffset"
             music: "\\slurUp \\stemUp \\small c'8[( \\small e'8 \\small g'8 \\small c''8])"
-            title: qsTrc("notation/engravingoptions", "Minimum gap to stems and beams (small notes)")
-            hint: qsTrc("notation/engravingoptions",
-                        "On grace notes and small notes ‘Horizontal gap to stem’ and ‘Gap to beam’ shrink with the " +
-                        "size of the note, but not below this.")
+            title: qsTrc("notation/engravingoptions", "Small notes: least gap to stem and beam")
+            hint: qsTrc("notation/engravingoptions", "Both gaps shrink with the note size, but not below this.")
             max: 1
         }
 
         EoNumber {
             sid: "slurStemFloatRatio"
             music: "\\stemUp e'4( \\stemDown b''4)"
-            title: qsTrc("notation/engravingoptions", "Stems in opposite directions: slide along the stem")
+            title: qsTrc("notation/engravingoptions", "Opposite stems: end slides along the stem")
             hint: qsTrc("notation/engravingoptions",
-                        "When the first and last notes have stems in opposite directions, the slur end on a stem " +
-                        "side slides along that stem towards the other note, by this share of the height difference " +
-                        "between the two notes (0 = it stays by the notehead).")
+                        "As a part of the height between the two notes. 0 keeps it at the notehead.")
             max: 1
         }
 
         EoNumber {
             sid: "slurStemFloatMaxOvershoot"
             music: "\\stemUp c'4( \\stemDown c''''4)"
-            title: qsTrc("notation/engravingoptions",
-                         "Stems in opposite directions: furthest point beyond the stem tip")
-            hint: qsTrc("notation/engravingoptions",
-                        "The sliding slur end stops at the latest this far beyond the tip of the stem.")
+            title: qsTrc("notation/engravingoptions", "Opposite stems: beyond the stem tip at most")
             max: 4
             step: 0.05
         }
@@ -261,30 +236,25 @@ EoPage {
         EoNumber {
             sid: "slurArticulationDistance"
             music: "\\stemUp c'4-.( d'4-.)"
-            title: qsTrc("notation/engravingoptions", "Distance beyond articulation")
+            title: qsTrc("notation/engravingoptions", "End to an articulation")
             hint: qsTrc("notation/engravingoptions",
-                        "When a staccato dot, tenuto line or similar mark sits next to the notehead on the slur’s " +
-                        "side, the slur end is placed outside it at this vertical distance.")
+                        "Vertical gap when a dot or dash is on the slur’s side of the note.")
             max: 2
         }
 
         EoNumber {
             sid: "slurArticulationInset"
             music: "\\stemUp c''4-.( d''4)"
-            title: qsTrc("notation/engravingoptions", "Inward shift at articulation")
-            hint: qsTrc("notation/engravingoptions",
-                        "Such a slur end is centred on the articulation and then moved this far towards the middle " +
-                        "of the slur.")
+            title: qsTrc("notation/engravingoptions", "At an articulation: end moves in by")
+            hint: qsTrc("notation/engravingoptions", "From the middle of the sign towards the middle of the slur.")
             max: 1
         }
 
         EoNumber {
             sid: "slurEndpointStaffLineMargin"
             music: "c''4( d'' e'' f'')"
-            title: qsTrc("notation/engravingoptions", "End point distance from staff lines")
-            hint: qsTrc("notation/engravingoptions",
-                        "A slur end inside the staff which would be closer than this to a staff line is moved " +
-                        "outwards, in the direction the slur curves, until it is this far from the line.")
+            title: qsTrc("notation/engravingoptions", "End to staff line")
+            hint: qsTrc("notation/engravingoptions", "A closer end moves outwards.")
             max: 0.45
             step: 0.025
             decimals: 3
@@ -293,41 +263,32 @@ EoPage {
         EoNumber {
             sid: "slurEndpointTieClearance"
             music: "c'4~( c'4 d'4 e'4)"
-            title: qsTrc("notation/engravingoptions", "Vertical gap to tie on same note")
-            hint: qsTrc("notation/engravingoptions",
-                        "When the note at a slur end also has a tie on the same side, the slur end is placed at " +
-                        "least this far outside the end of the tie.")
+            title: qsTrc("notation/engravingoptions", "End to a tie on the same note")
+            hint: qsTrc("notation/engravingoptions", "Vertical gap.")
             max: 2
         }
 
         EoNumber {
             sid: "slurEndpointTieShiftX"
             music: "c''4~ c''4( d''4)"
-            title: qsTrc("notation/engravingoptions", "Horizontal shift next to tie end")
-            hint: qsTrc("notation/engravingoptions",
-                        "When a tie arrives at the note where a slur begins, or leaves the note where it ends, and " +
-                        "its tip is at about the same height, the slur end is moved this far along, away from the " +
-                        "tie.")
+            title: qsTrc("notation/engravingoptions", "Next to a tie which ends there: move away by")
+            hint: qsTrc("notation/engravingoptions", "Sideways, when both ends are at a similar height.")
             max: 2
         }
 
         EoNumber {
             sid: "slurOverlapOffsetY"
             music: "c''4(( d''4) e''4 f''4)"
-            title: qsTrc("notation/engravingoptions", "Slurs sharing an end point: lift of the outer slur")
-            hint: qsTrc("notation/engravingoptions",
-                        "When two slurs on the same side begin or end at the same place, the end of the longer, " +
-                        "outer slur is moved this far out so that the two do not touch.")
+            title: qsTrc("notation/engravingoptions", "Two slurs with a common end: lift the outer one")
+            hint: qsTrc("notation/engravingoptions", "The longer slur moves outwards.")
             max: 2
         }
 
         EoNumber {
             sid: "slurOverlapOffsetX"
             music: "c''4( d''4)( e''4)"
-            title: qsTrc("notation/engravingoptions", "Slurs meeting on a note: pull-back of each end")
-            hint: qsTrc("notation/engravingoptions",
-                        "When one slur ends on the note where the next begins, each of the two ends is drawn back by " +
-                        "this amount, leaving a gap between them.")
+            title: qsTrc("notation/engravingoptions", "Two slurs meeting on a note: pull back each end")
+            hint: qsTrc("notation/engravingoptions", "So that a gap stays between them.")
             max: 1
         }
     }
@@ -339,10 +300,8 @@ EoPage {
 
         EoGrid {
             hint: qsTrc("notation/engravingoptions",
-                        "The shoulder width says how square a slur is: with a larger value its ends rise more " +
-                        "steeply and its middle is flatter, with a smaller value it is more pointed (it is the " +
-                        "distance between the two control points of the curve, as a fraction of the slur’s length). " +
-                        "It is set separately for four classes of length.")
+                        "Larger shoulder width: steep ends and a flat middle. Smaller: pointed. Set for four " +
+                        "lengths.")
             rowTitles: [
                 qsTrc("notation/engravingoptions", "Short slurs"),
                 qsTrc("notation/engravingoptions", "Medium slurs"),
@@ -384,8 +343,12 @@ EoPage {
 
             EoNumber {
                 sid: "slurShoulderLengthLong"
-                music: "c''4( d'' e'' f'' | g''4 a'' b'' c''')"
-                musicStyle: ({ spacingQuarterNoteSpace: 1.8 })
+                music: "c''4( d'' e'' f'' g'' a'')"
+                musicStyle: ({
+                    spacingQuarterNoteSpace: 3.2,
+                    slurShoulderWidthLong: 0.5,
+                    slurShoulderWidthVeryLong: 0.9
+                })
                 max: 200
                 step: 0.5
             }
@@ -409,11 +372,9 @@ EoPage {
         EoNumber {
             sid: "slurShoulderHeightFactor"
             music: "c''4( d'' e'' f'')"
-            title: qsTrc("notation/engravingoptions", "Height in relation to length")
+            title: qsTrc("notation/engravingoptions", "Height")
             hint: qsTrc("notation/engravingoptions",
-                        "A slur is as high as this value times the square root of its length, both in sp: at 0.5 a " +
-                        "slur 16 sp long is 2 sp high. The height is that of the control points of the curve; the " +
-                        "arc itself rises three quarters as high.")
+                        "Times the square root of the length: with 0.5, a slur 16 sp long is 2 sp high.")
             min: 0.05
             max: 2
         }
@@ -421,10 +382,9 @@ EoPage {
         EoNumber {
             sid: "slurOverBeamsHeightFactor"
             music: "\\slurUp \\stemUp c'8[( e'8 g'8 c''8])"
-            title: qsTrc("notation/engravingoptions", "Height of slurs along a beam")
+            title: qsTrc("notation/engravingoptions", "Flatter along a beam")
             hint: qsTrc("notation/engravingoptions",
-                        "A slur whose notes are all beamed, with the beams on the slur’s side, has its height " +
-                        "multiplied by this; under 1 it is flatter than other slurs.")
+                        "Multiplies the height when all notes are beamed on the slur’s side.")
             min: 0.1
             max: 1.5
         }
@@ -432,11 +392,8 @@ EoPage {
         EoNumber {
             sid: "slurFlatCurveHandleRatio"
             music: "\\slurFlat c''8( c'' c'' c'' c'' c'' c'' c'')"
-            title: qsTrc("notation/engravingoptions", "Flat-middle slurs: roundness of the corners")
-            hint: qsTrc("notation/engravingoptions",
-                        "For slurs of the ‘Flat middle’ type: with a larger value the two corners between the rising " +
-                        "ends and the flat middle are rounder and more gradual, with a smaller value they are " +
-                        "tighter.")
+            title: qsTrc("notation/engravingoptions", "Flat slurs: roundness of the corners")
+            hint: qsTrc("notation/engravingoptions", "For the flat type of slur. Larger is rounder.")
             min: 0.05
             max: 1
         }
@@ -450,10 +407,8 @@ EoPage {
                 slurCollisionStep: 1.0,
                 measureSpacing: 1.2
             })
-            title: qsTrc("notation/engravingoptions", "Greatest height in relation to length")
-            hint: qsTrc("notation/engravingoptions",
-                        "However much a slur is raised to clear the notes under it, its height stays under this " +
-                        "multiple of its length: at 1 a slur is never higher than it is long.")
+            title: qsTrc("notation/engravingoptions", "Never higher than")
+            hint: qsTrc("notation/engravingoptions", "In slur lengths: with 1, never higher than long.")
             min: 0.1
             max: 3
             step: 0.05
@@ -461,35 +416,30 @@ EoPage {
     }
 
     EoSection {
-        title: qsTrc("notation/engravingoptions", "Collision avoidance")
+        title: qsTrc("notation/engravingoptions", "Keeping clear of the music")
 
         EoNumber {
             sid: "slurNoteClearance"
             music: "c''4( e''4 g''4 c''4)"
-            title: qsTrc("notation/engravingoptions", "Clearance from noteheads")
+            title: qsTrc("notation/engravingoptions", "Slur to notehead")
             hint: qsTrc("notation/engravingoptions",
-                        "The least vertical distance between a slur and the noteheads it passes over, other than " +
-                        "those of its first and last chord.")
+                        "Vertical gap to the notes under the slur, not to its first and last note.")
             max: 2
         }
 
         EoNumber {
             sid: "slurArticulationClearance"
             music: "\\stemUp c''4( d''4-. e''4)"
-            title: qsTrc("notation/engravingoptions", "Clearance from articulations")
-            hint: qsTrc("notation/engravingoptions",
-                        "The least vertical distance between a slur and the articulations, ornaments and tapping " +
-                        "marks it passes over.")
+            title: qsTrc("notation/engravingoptions", "Slur to articulation")
+            hint: qsTrc("notation/engravingoptions", "Also to ornaments and tapping signs under the slur.")
             max: 2
         }
 
         EoNumber {
             sid: "slurItemClearance"
             music: "\\stemDown c''4( \\stemUp d''4 \\stemDown c''4)"
-            title: qsTrc("notation/engravingoptions", "Clearance from other items")
-            hint: qsTrc("notation/engravingoptions",
-                        "The least vertical distance between a slur and anything else it passes over: stems, beams, " +
-                        "flags, accidentals, rests.")
+            title: qsTrc("notation/engravingoptions", "Slur to anything else")
+            hint: qsTrc("notation/engravingoptions", "Stems, beams, flags, accidentals, rests…")
             max: 2
         }
 
@@ -497,11 +447,9 @@ EoPage {
             sid: "slurArcClearanceLengthRatio"
             music: "c''4( d'' a'' d'' c'')"
             musicStyle: ({ slurArcClearanceMax: 2.0 })
-            title: qsTrc("notation/engravingoptions", "Extra clearance in the middle: growth with length")
+            title: qsTrc("notation/engravingoptions", "Extra gap in the middle: grows with length")
             hint: qsTrc("notation/engravingoptions",
-                        "On top of the clearances above, the middle of a slur keeps an extra distance from the music " +
-                        "under it which grows with its length: this many sp for every sp of length, less for slanted " +
-                        "slurs. Nothing is added at the ends.")
+                        "By this much for every staff space of length; less for slanted slurs.")
             max: 0.2
             step: 0.005
             decimals: 3
@@ -511,17 +459,14 @@ EoPage {
             sid: "slurArcClearanceMin"
             music: "c''8( e''8 c''8)"
             musicStyle: ({ slurArcClearanceLengthRatio: 0.0 })
-            title: qsTrc("notation/engravingoptions", "Extra clearance in the middle: at least")
-            hint: qsTrc("notation/engravingoptions", "Short slurs get this much extra room under their middle.")
+            title: qsTrc("notation/engravingoptions", "Extra gap in the middle: at least")
             max: 2
         }
 
         EoNumber {
             sid: "slurArcClearanceMax"
             music: "c''1( | d''1 | g'''1 | d''1)"
-            title: qsTrc("notation/engravingoptions", "Extra clearance in the middle: at most")
-            hint: qsTrc("notation/engravingoptions",
-                        "However long the slur, the extra room under its middle is not more than this.")
+            title: qsTrc("notation/engravingoptions", "Extra gap in the middle: at most")
             max: 3
         }
 
@@ -566,11 +511,10 @@ EoPage {
         EoNumber {
             sid: "slurCollisionStep"
             music: "c''8( c'' c'' g'''8 c''8 c''8 c''8 c''8)"
-            title: qsTrc("notation/engravingoptions", "Size of one avoidance step")
+            title: qsTrc("notation/engravingoptions", "Size of an avoiding step")
             hint: qsTrc("notation/engravingoptions",
-                        "A slur is moved off the music in steps of this size, a limited number of times: small steps " +
-                        "fit it closely over the notes but may not get it clear of a tall obstacle, large steps " +
-                        "clear more but may leave it further away than needed.")
+                        "Small: stays close to the notes but may not clear very high ones. Large: clears more, may " +
+                        "stand further off.")
             min: 0.05
             max: 1
         }
@@ -578,10 +522,8 @@ EoPage {
         EoNumber {
             sid: "slurCollisionLongSlurLength"
             music: "c''1( | c''1 | g'''1 | c''1)"
-            title: qsTrc("notation/engravingoptions", "Slurs longer than this take larger steps")
-            hint: qsTrc("notation/engravingoptions",
-                        "Beyond this length the step grows in proportion to the length of the slur, up to the " +
-                        "‘Largest avoidance step’.")
+            title: qsTrc("notation/engravingoptions", "Larger steps for slurs longer than")
+            hint: qsTrc("notation/engravingoptions", "The steps grow with the length.")
             min: 4
             max: 100
             step: 1
@@ -591,8 +533,7 @@ EoPage {
             sid: "slurCollisionMaxStep"
             music: "c''1( | g'''1 | c''1)"
             musicStyle: ({ slurCollisionLongSlurLength: 2, slurCollisionStep: 0.4 })
-            title: qsTrc("notation/engravingoptions", "Largest avoidance step")
-            hint: qsTrc("notation/engravingoptions", "The upper limit of the enlarged step of long slurs.")
+            title: qsTrc("notation/engravingoptions", "Largest step")
             min: 0.1
             max: 5
             step: 0.1
@@ -602,11 +543,8 @@ EoPage {
             sid: "slurSteepAngleLimit"
             music: "\\stemDown c'16[( d' e' b'' c''')] r16 r4"
             musicStyle: ({ measureSpacing: 1.45 })
-            title: qsTrc("notation/engravingoptions", "Steep slurs: angle above which the far end is moved too")
-            hint: qsTrc("notation/engravingoptions",
-                        "While a slur is being moved off the notes under it, a slur steeper than this also has its " +
-                        "left end (rising slur) or right end (falling slur) moved outwards, even if nothing touches " +
-                        "it there; for a slur above the notes this makes it less steep.")
+            title: qsTrc("notation/engravingoptions", "Steep slurs: move the far end too")
+            hint: qsTrc("notation/engravingoptions", "From this angle on, so that the slur gets less steep.")
             max: 90
             step: 1
             decimals: 0
@@ -616,11 +554,9 @@ EoPage {
         EoNumber {
             sid: "slurSlantReductionAngle"
             music: "\\stemDown c''4( d'' e''' e'' f'' g'')"
-            title: qsTrc("notation/engravingoptions", "Collision in the middle: slant above which the slur is levelled")
+            title: qsTrc("notation/engravingoptions", "Level a slur which meets a note in its middle")
             hint: qsTrc("notation/engravingoptions",
-                        "When a slur touches the music in its middle part only and slants by more than this, its " +
-                        "lower end (the higher end of a slur below the notes) is moved out more than the other end, " +
-                        "so that the slur also becomes less steep. Only for slurs longer than the next value.")
+                        "When it slants by more than this. Its lower end moves out further than the other.")
             max: 45
             step: 0.5
             decimals: 1
@@ -629,30 +565,20 @@ EoPage {
 
         EoNumber {
             sid: "slurSlantReductionMinLength"
-            music: "\\stemDown c''4( d'' a''' e'' f'')"
-            title: qsTrc("notation/engravingoptions", "Collision in the middle: levelling only for slurs longer than")
-            hint: qsTrc("notation/engravingoptions",
-                        "Shorter slurs keep their slant and move both ends by their normal shares.")
+            music: "c''4( e''4 f'''4 g''4 b''4)"
+            musicStyle: ({ spacingQuarterNoteSpace: 2.0, slurSlantReductionAngle: 5 })
+            title: qsTrc("notation/engravingoptions", "Only for slurs longer than")
+            hint: qsTrc("notation/engravingoptions", "For the value above. Shorter slurs keep their slant.")
             max: 40
             step: 0.5
             decimals: 1
-        }
-
-        EoNumber {
-            sid: "slurMinDistance"
-            music: "c''4( d'' e'' f'')"
-            title: qsTrc("notation/editstyle/slursandties", "Autoplace min. distance:")
-            hint: qsTrc("notation/engravingoptions",
-                        "Minimum automatic placement clearance around slurs.")
-            step: 0.05
         }
     }
 
     EoSection {
         title: qsTrc("notation/engravingoptions", "Across systems")
         hint: qsTrc("notation/engravingoptions",
-                    "The open end is the end of a slur which is cut off at a system break; the slur goes on in the " +
-                    "next system.")
+                    "The open end is where a slur breaks off at the end of a system or goes on in the next.")
         music: "c'4( d'4 \\break e'4) f'4"
         systemWidth: 26
 
@@ -660,11 +586,8 @@ EoPage {
             sid: "slurContinuedEndOffset"
             music: "c'4( d'4 \\break e'4) f'4"
             systemWidth: 26
-            title: qsTrc("notation/engravingoptions", "Open end: distance from the chord next to it")
-            hint: qsTrc("notation/engravingoptions",
-                        "The open end is level with the top (slur above) or bottom of the last chord before the " +
-                        "break, or the first chord after it; this distance is added when the slur is on the notehead " +
-                        "side of that chord.")
+            title: qsTrc("notation/engravingoptions", "Open end to the chord beside it")
+            hint: qsTrc("notation/engravingoptions", "Vertical gap on the notehead side.")
             max: 2
         }
 
@@ -672,11 +595,9 @@ EoPage {
             sid: "slurContinuedMaxHeightDiff"
             music: "c'''4( d'4 \\break e'4) f'4"
             systemWidth: 26
-            title: qsTrc("notation/engravingoptions",
-                         "Open end at the end of a system: greatest drop towards the staff")
+            title: qsTrc("notation/engravingoptions", "Open end at the end of a system: drop at most")
             hint: qsTrc("notation/engravingoptions",
-                        "At the end of a system the open end follows the last chord, but it ends at most this much " +
-                        "nearer the staff than the slur began.")
+                        "It follows the last chord towards the staff, up to this much below the start of the slur.")
             max: 10
             step: 0.25
         }
@@ -685,10 +606,9 @@ EoPage {
             sid: "slurContinuedSingleChordRise"
             music: "c'4( \\break e'4) f'4 r4"
             systemWidth: 26
-            title: qsTrc("notation/engravingoptions", "Open end: rise when only one chord is under the slur")
+            title: qsTrc("notation/engravingoptions", "Open end with a single chord: rise")
             hint: qsTrc("notation/engravingoptions",
-                        "When a slur begins on the last chord of a system, or ends on the first chord of the next, " +
-                        "its open end lies this much further from the staff than its end on the note.")
+                        "When the slur begins on the last chord of a system or ends on the first of the next.")
             max: 2
         }
 
@@ -696,20 +616,15 @@ EoPage {
             sid: "angleHangingSlursAwayFromStaff"
             music: "c'4( d'4 \\break e'4) f'4"
             systemWidth: 26
-            title: qsTrc("notation/engravingoptions", "Slurs cut off at a break angle away from the staff")
-            hint: qsTrc("notation/engravingoptions",
-                        "A slur which goes on in the next system, or into or out of a repeat or volta, has its open " +
-                        "end drawn further from the staff than its end on the note, so that the half slur visibly " +
-                        "points outwards.")
+            title: qsTrc("notation/engravingoptions", "Open ends point away from the staff")
+            hint: qsTrc("notation/engravingoptions", "At system breaks, repeats and voltas.")
         }
 
         EoNumber {
             sid: "slurHangingEndHeight"
             musicStyle: ({ angleHangingSlursAwayFromStaff: true })
-            title: qsTrc("notation/engravingoptions", "Open end: rise when angled away from the staff")
-            hint: qsTrc("notation/engravingoptions",
-                        "With ‘Slurs cut off at a break angle away from the staff’ on, the open end lies at least " +
-                        "this much further from the staff than the end on the note.")
+            title: qsTrc("notation/engravingoptions", "By at least")
+            hint: qsTrc("notation/engravingoptions", "Only with ‘Open ends point away from the staff’.")
             max: 4
             step: 0.1
             enabled: Boolean(page.value("angleHangingSlursAwayFromStaff"))
@@ -719,10 +634,8 @@ EoPage {
             sid: "slurTieExtendToSystemEndBarline"
             music: "c'4( d'4 \\break e'4 f'4)"
             systemWidth: 26
-            title: qsTrc("notation/engravingoptions", "Extend to the last barline before a system break")
-            hint: qsTrc("notation/engravingoptions",
-                        "Slurs and ties which go on in the next system run right up to the last barline of the " +
-                        "system instead of stopping a little before it.")
+            title: qsTrc("notation/engravingoptions", "Draw slurs and ties up to the last barline")
+            hint: qsTrc("notation/engravingoptions", "Off: they stop a little before it.")
         }
     }
 
@@ -734,8 +647,7 @@ EoPage {
             sid: "tappingHalfSlurLength"
             music: "c'4 \\tapping left"
             title: qsTrc("notation/engravingoptions", "Length")
-            hint: qsTrc("notation/engravingoptions",
-                        "Horizontal length of the half slur drawn before a note tapped with the left hand.")
+            hint: qsTrc("notation/engravingoptions", "Of the half slur before a left-hand tapped note.")
             min: 0.5
             max: 10
             step: 0.1
@@ -745,8 +657,7 @@ EoPage {
             sid: "tappingHalfSlurHeight"
             music: "c'4 \\tapping left"
             title: qsTrc("notation/engravingoptions", "Height", "slur height")
-            hint: qsTrc("notation/engravingoptions",
-                        "Height of the half slur on standard staves, measured at the control points of the curve.")
+            hint: qsTrc("notation/engravingoptions", "On the standard staff.")
             min: 0.1
             max: 3
         }
@@ -755,7 +666,7 @@ EoPage {
             sid: "tappingHalfSlurHeightTab"
             music: "\\tab c'4 \\tapping left"
             title: qsTrc("notation/engravingoptions", "Height (tablature)")
-            hint: qsTrc("notation/engravingoptions", "The same height on tablature staves.")
+            hint: qsTrc("notation/engravingoptions", "On tablature.")
             min: 0.1
             max: 3
         }

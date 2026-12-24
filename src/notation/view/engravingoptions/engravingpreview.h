@@ -21,11 +21,13 @@
  */
 #pragma once
 
+#include <map>
 #include <memory>
 #include <optional>
 #include <vector>
 
 #include <QColor>
+#include <QFont>
 #include <QImage>
 #include <QMarginsF>
 #include <QQuickPaintedItem>
@@ -104,8 +106,22 @@ class EngravingPreview : public QQuickPaintedItem, public muse::Injectable, publ
     Q_PROPERTY(bool showsHandles READ showsHandles WRITE setShowsHandles NOTIFY showsHandlesChanged)
     Q_PROPERTY(bool showsControlPoints READ showsControlPoints WRITE setShowsControlPoints
                NOTIFY showsControlPointsChanged)
-    //! NOTE While true, shows the probed ("after") picture aligned to the same staff position for comparison
-    Q_PROPERTY(bool showingProbed READ showingProbed WRITE setShowingProbed NOTIFY showingProbedChanged)
+
+    //! NOTE How far the picture is on the way from the value the option has (0) to the one it is shown with (1). A
+    //! number passes through the values in between, and the music is laid out with each of them; any other value
+    //! changes at once, and its picture is faded in. Moving this shows what the option does
+    Q_PROPERTY(double demo READ demo WRITE setDemo NOTIFY demoChanged)
+
+    //! NOTE What a distance measures, drawn as in a technical drawing (see EngravingPreviewRenderer::Dimension). The
+    //! text is the value as the pane writes it: of `shownValue`, the one the picture shows at this moment
+    Q_PROPERTY(bool showsDimension READ showsDimension WRITE setShowsDimension NOTIFY showsDimensionChanged)
+    Q_PROPERTY(QString dimensionText READ dimensionText WRITE setDimensionText NOTIFY dimensionTextChanged)
+    Q_PROPERTY(QFont dimensionFont READ dimensionFont WRITE setDimensionFont NOTIFY dimensionFontChanged)
+    Q_PROPERTY(bool isDimensionHorizontal READ isDimensionHorizontal NOTIFY effectChanged)
+    Q_PROPERTY(bool hasDimension READ hasDimension NOTIFY effectChanged)
+    //! NOTE Not valid if the picture shows the value the option has
+    Q_PROPERTY(QVariant shownValue READ shownValue NOTIFY shownValueChanged)
+
     //! NOTE While true, shows the picture rendered with the active option reset to its default value
     Q_PROPERTY(bool showingDefault READ showingDefault WRITE setShowingDefault NOTIFY showingDefaultChanged)
     Q_PROPERTY(QColor accentColor READ accentColor WRITE setAccentColor NOTIFY accentColorChanged)
@@ -118,7 +134,10 @@ class EngravingPreview : public QQuickPaintedItem, public muse::Injectable, publ
 
     //! NOTE Where the change is, in the item's pixels: the pane scrolls its picture there when it is wider
     //! than what is shown
-    Q_PROPERTY(QRectF changeBox READ changeBox NOTIFY effectChanged)
+    Q_PROPERTY(QRectF changeBox READ changeBox NOTIFY changeBoxChanged)
+    //! NOTE The size of what has to be seen to understand the change, in staff spaces: how far something moves, or how
+    //! small the part is which is painted in another way. A pane shows a small one larger
+    Q_PROPERTY(double changeDetail READ changeDetail NOTIFY effectChanged)
 
     //! NOTE While the handle is dragged: the value under the pointer, as the interface has it. The picture is
     //! laid out with it at once, but the style is not written: that is for the one who takes `valueDropped`
@@ -176,8 +195,18 @@ public:
     bool showsControlPoints() const;
     void setShowsControlPoints(bool shows);
 
-    bool showingProbed() const;
-    void setShowingProbed(bool showing);
+    double demo() const;
+    void setDemo(double position);
+
+    bool showsDimension() const;
+    void setShowsDimension(bool shows);
+    QString dimensionText() const;
+    void setDimensionText(const QString& text);
+    QFont dimensionFont() const;
+    void setDimensionFont(const QFont& font);
+    bool isDimensionHorizontal() const;
+    bool hasDimension() const;
+    QVariant shownValue() const;
 
     bool showingDefault() const;
     void setShowingDefault(bool showing);
@@ -189,6 +218,7 @@ public:
     bool hasHandle() const;
     QVariant activeProbeValue() const;
     QRectF changeBox() const;
+    double changeDetail() const;
 
     bool isDragging() const;
     QVariant dragValue() const;
@@ -223,10 +253,17 @@ signals:
     void isDraggableChanged();
     void showsHandlesChanged();
     void showsControlPointsChanged();
-    void showingProbedChanged();
+    void demoChanged();
+    //! NOTE Something else changed the picture while `demo` was not 0
+    void demoInterrupted();
+    void showsDimensionChanged();
+    void dimensionTextChanged();
+    void dimensionFontChanged();
+    void shownValueChanged();
     void showingDefaultChanged();
     void accentColorChanged();
     void effectChanged();
+    void changeBoxChanged();
     void isDraggingChanged();
     void dragValueChanged();
     void dragRangeChanged();
@@ -237,6 +274,7 @@ signals:
 protected:
     void componentComplete() override;
     void itemChange(ItemChange change, const ItemChangeData& value) override;
+    void geometryChange(const QRectF& newGeometry, const QRectF& oldGeometry) override;
 
     void hoverMoveEvent(QHoverEvent* event) override;
     void hoverLeaveEvent(QHoverEvent* event) override;
@@ -268,6 +306,23 @@ private:
     void updateEffect(const engraving::MStyle& style);
     void paintPicture();
 
+    //! NOTE A picture on the way to the value the option is shown with
+    struct DemoFrame {
+        QImage image;
+        muse::PointF shift;     // of its top left corner from the one of the picture, in staff spaces
+    };
+
+    const engraving::MStyle* currentStyle() const;
+    bool demoPassesThroughValues() const;
+    std::optional<PropertyValue> demoValueAt(double position) const;
+    const DemoFrame* demoFrameAt(double position);
+    void endDemo();
+    //! NOTE How much the value which is shown differs from the one the option has, in its units
+    double shownDifference() const;
+    double numberOfCurrentDimension() const;
+    std::optional<PreviewOverlay::Dimension> placedDimension();
+    void replaceDimension();
+
     double pixelsPerStaffSpace() const;
     QRectF pictureRect() const;
     QPointF toItem(const muse::PointF& inStaffSpaces) const;
@@ -298,7 +353,16 @@ private:
     bool m_isDraggable = true;
     bool m_showsHandles = true;
     bool m_showsControlPoints = false;
-    bool m_showingProbed = false;
+    double m_demo = 0.0;
+    std::map<int, DemoFrame> m_demoFrames;
+    muse::PointF m_demoOriginShift;     // of the frame which is laid out
+    bool m_isLaidOutForDemo = false;    // the renderer has the layout of a frame, not the one of the picture
+    bool m_showsDimension = true;
+    QString m_dimensionText;
+    QFont m_dimensionFont;
+    //! NOTE Where the dimension is drawn, relative to the picture; found once for a picture, so that it stays while the
+    //! value moves
+    std::optional<PreviewOverlay::Dimension> m_placedDimension;
     bool m_showingDefault = false;
     QColor m_accentColor = QColor(0x4A, 0x7D, 0xD9);
 
@@ -331,11 +395,13 @@ private:
     StyleId m_dragStyleId = StyleId::NOSTYLE;
 
     QImage m_image;
-    QImage m_probedImage;
     QImage m_defaultImage;
     muse::PointF m_defaultFrameShift;
     PreviewOverlay::Ghost m_probedGhost;
     PreviewOverlay::Ghost m_removedGhost;
+    //! NOTE What the item has room for, in staff spaces from the top left corner of the picture: the picture, the one
+    //! with the value the option is shown with, and the dimension
+    muse::RectF m_frame;
     //! NOTE Room outside `m_image` needed so a flipped or extended probed ghost/preview is not clipped
     QMarginsF m_extraBounds;
     QSizeF m_naturalSize;

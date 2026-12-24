@@ -47,29 +47,26 @@ EoPage {
         EoNumber {
             sid: "ledgerLineLength"
             music: "c'''4"
-            title: qsTrc("notation/engravingoptions", "Extension past the notehead")
-            hint: qsTrc("notation/engravingoptions", "How far a ledger line sticks out on each side of the notehead.")
+            title: qsTrc("notation/engravingoptions", "Length beyond the notehead")
+            hint: qsTrc("notation/engravingoptions", "On each side.")
             step: 0.1
         }
 
         EoToggle {
             sid: "ledgerLineAutoCut"
-            music: "a''16 b'' c''' d''' e''' f''' g''' a'''"
-            title: qsTrc("EditStyleBase", "Shorten ledger lines that would touch their neighbours")
+            music: "c'''16[ d''' e''' f''']"
+            title: qsTrc("notation/engravingoptions", "Shorten ledger lines which would touch")
             hint: qsTrc("notation/engravingoptions",
-                        "In tightly spaced music ledger lines are shortened on the sides that would touch " +
-                        "neighbouring ledger lines, noteheads or stems, according to the options below; only the " +
-                        "part that sticks out past the notehead is taken away.")
+                        "In fast passages only the part beyond the notehead is cut. Choose below what they keep " +
+                        "clear of.")
         }
 
         EoToggle {
             sid: "ledgerLineAutoCutAvoidLedgerLines"
-            music: "a''16 b'' c''' d''' e''' f''' g''' a'''"
+            music: "c'''16[ d''' e''' f''']"
             musicStyle: ({ ledgerLineAutoCut: true })
-            title: qsTrc("notation/engravingoptions", "Avoid neighbouring ledger lines")
-            hint: qsTrc("notation/engravingoptions",
-                        "Shorten ledger lines on the sides that face neighbouring ledger lines at the same height. " +
-                        "Only with ‘Shorten ledger lines that would touch their neighbours’ on.")
+            title: qsTrc("notation/engravingoptions", "Keep clear of other ledger lines")
+            hint: qsTrc("notation/engravingoptions", "Those at the same height.")
             enabled: Boolean(page.value("ledgerLineAutoCut"))
         }
 
@@ -77,32 +74,27 @@ EoPage {
             sid: "ledgerLineAutoCutAvoidNoteheads"
             music: "<< { a''4 } \\\\ { g''4 } >>"
             musicStyle: ({ ledgerLineAutoCut: true })
-            title: qsTrc("notation/engravingoptions", "Avoid neighbouring noteheads")
-            hint: qsTrc("notation/engravingoptions",
-                        "Shorten ledger lines that would touch the notehead of another chord or voice at that " +
-                        "height; noteheads of the same chord are left alone.")
+            title: qsTrc("notation/engravingoptions", "Keep clear of noteheads")
+            hint: qsTrc("notation/engravingoptions", "Those of other chords or voices, not of the same chord.")
             enabled: Boolean(page.value("ledgerLineAutoCut"))
         }
 
         EoToggle {
             sid: "ledgerLineAutoCutAvoidStems"
-            music: "\\stemUp f''32 c''' f'' c''' f'' c''' f'' c'''"
+            music: "\\stemUp f'''32[ c'''' f''' c'''']"
             musicStyle: ({ ledgerLineAutoCut: true })
-            title: qsTrc("notation/engravingoptions", "Avoid neighbouring stems")
-            hint: qsTrc("notation/engravingoptions",
-                        "Shorten ledger lines that would touch the stem of another chord or voice passing through " +
-                        "that height; the chord’s own stem is left alone.")
+            title: qsTrc("notation/engravingoptions", "Keep clear of stems")
+            hint: qsTrc("notation/engravingoptions", "Those of other chords or voices, not of the same chord.")
             enabled: Boolean(page.value("ledgerLineAutoCut"))
         }
 
         EoNumber {
             sid: "ledgerLineLedgerLineDistance"
-            music: "a''16 b'' c''' d''' e''' f''' g''' a'''"
+            music: "c'''16[ d''' e''' f''']"
             musicStyle: ({ ledgerLineAutoCut: true })
-            title: qsTrc("notation/engravingoptions", "Standard gap between neighbouring ledger lines")
+            title: qsTrc("notation/engravingoptions", "Normal gap between ledger lines")
             hint: qsTrc("notation/engravingoptions",
-                        "The gap which ‘Gap between shortened ledger lines’ is a fraction of. Notes are spaced " +
-                        "without regard to their ledger lines, so this value alone does not move them apart.")
+                        "The gap of shortened lines below is a part of it. Notes are not moved apart by it.")
             max: 2
             enabled: Boolean(page.value("ledgerLineAutoCut"))
                      && (Boolean(page.value("ledgerLineAutoCutAvoidLedgerLines"))
@@ -112,13 +104,10 @@ EoPage {
 
         EoNumber {
             sid: "ledgerLineAutoCutGapRatio"
-            music: "a''16 b'' c''' d''' e''' f''' g''' a'''"
+            music: "c'''16[ d''' e''' f''']"
             musicStyle: ({ ledgerLineAutoCut: true })
-            title: qsTrc("notation/engravingoptions", "Gap between shortened ledger lines")
-            hint: qsTrc("notation/engravingoptions",
-                        "As a fraction of ‘Standard gap between neighbouring ledger lines’: 0.5 leaves half of that " +
-                        "gap between two shortened lines. Only with ‘Shorten ledger lines that would touch their " +
-                        "neighbours’ on.")
+            title: qsTrc("notation/engravingoptions", "Gap after shortening")
+            hint: qsTrc("notation/engravingoptions", "As a part of the normal gap: 0.5 leaves half of it.")
             max: 2
             enabled: Boolean(page.value("ledgerLineAutoCut"))
                      && (Boolean(page.value("ledgerLineAutoCutAvoidLedgerLines"))
@@ -128,12 +117,10 @@ EoPage {
 
         EoNumber {
             sid: "ledgerLineAutoCutMinGap"
-            music: "a''16 b'' c''' d''' e''' f''' g''' a'''"
+            music: "c'''16[ d''' e''' f''']"
             musicStyle: ({ ledgerLineAutoCut: true })
-            title: qsTrc("notation/engravingoptions", "Smallest gap between shortened ledger lines")
-            hint: qsTrc("notation/engravingoptions",
-                        "The gap between shortened ledger lines is never smaller than this, whatever the fraction " +
-                        "above gives; 0 leaves it to the fraction alone.")
+            title: qsTrc("notation/engravingoptions", "Gap after shortening, at least")
+            hint: qsTrc("notation/engravingoptions", "0: only the ratio above counts.")
             max: 2
             step: 0.05
             enabled: Boolean(page.value("ledgerLineAutoCut"))
@@ -144,13 +131,11 @@ EoPage {
 
         EoNumber {
             sid: "ledgerLineAutoCutMinExtension"
-            music: "a''16 b'' c''' d''' e''' f''' g''' a'''"
+            music: "c'''16[ d''' e''' f''']"
             musicStyle: ({ ledgerLineAutoCut: true, ledgerLineAutoCutMinGap: 1.5 })
-            title: qsTrc("notation/engravingoptions", "Smallest extension left on a shortened ledger line")
+            title: qsTrc("notation/engravingoptions", "Length kept beyond the notehead")
             hint: qsTrc("notation/engravingoptions",
-                        "A shortened ledger line still sticks out past the notehead by at least this much, even if " +
-                        "the lines then come closer than the gap; 0 lets a line be cut back to the width of the " +
-                        "notehead.")
+                        "Counts more than the gap. 0: a line may be cut down to the notehead.")
             max: 1
             step: 0.01
             enabled: Boolean(page.value("ledgerLineAutoCut"))
@@ -168,7 +153,7 @@ EoPage {
             sid: "dotMag"
             music: "c'4."
             title: qsTrc("EditStyleBase", "Dot size:")
-            hint: qsTrc("notation/engravingoptions", "Relative to the size of the note the dot belongs to.")
+            hint: qsTrc("notation/engravingoptions", "Relative to the note it belongs to.")
             min: 50
             max: 200
             step: 1
@@ -179,38 +164,33 @@ EoPage {
         EoNumber {
             sid: "dotNoteDistance"
             music: "c'4."
-            title: qsTrc("EditStyleBase", "Note to dot distance:")
-            hint: qsTrc("notation/engravingoptions", "Gap between the notehead, or a rest, and its first dot.")
+            title: qsTrc("notation/engravingoptions", "Note to dot")
+            hint: qsTrc("notation/engravingoptions", "Also from a rest to its dot.")
             step: 0.1
         }
 
         EoNumber {
             sid: "dotDotDistance"
             music: "c'4.."
-            title: qsTrc("EditStyleBase", "Dot to dot distance:")
-            hint: qsTrc("notation/engravingoptions",
-                        "Measured from the left edge of one dot to the left edge of the next, so it includes the " +
-                        "width of a dot.")
+            title: qsTrc("notation/engravingoptions", "Dot to dot")
+            hint: qsTrc("notation/engravingoptions", "From left edge to left edge.")
             step: 0.1
         }
 
         EoToggle {
             sid: "dotBelowLineForLowerVoices"
             music: "<< { b'4. r8 r2 } \\\\ { g'4. r8 r2 } >>"
-            title: qsTrc("notation/engravingoptions", "Dots of voices 2 and 4 below the line")
-            hint: qsTrc("notation/engravingoptions",
-                        "For a note on a staff line, the dots of voices 2 and 4 go into the space below the line; " +
-                        "when off, the dots of all voices go into the space above.")
+            title: qsTrc("notation/engravingoptions", "Dots of voices 2 and 4 go below the line")
+            hint: qsTrc("notation/engravingoptions", "For notes on a staff line. Off: all dots go above it.")
         }
 
         EoNumber {
             sid: "dotFlagVerticalClearance"
             music: "\\stemUp f'8."
             musicStyle: ({ stemLength: 3.75 })
-            title: qsTrc("notation/engravingoptions", "Clearance between a flag and the dot below it")
+            title: qsTrc("notation/engravingoptions", "Room under a flag for a dot")
             hint: qsTrc("notation/engravingoptions",
-                        "On a stem-up note with a flag, the dots stay beside the notehead only if the flag ends at " +
-                        "least this far above the top dot; otherwise they move to the right of the flag.")
+                        "With less room than this, the dot moves to the right of the flag.")
             min: -1
             max: 2
         }
@@ -222,29 +202,24 @@ EoPage {
         EoToggle {
             sid: "combineVoice"
             music: "<< { \\stemUp c''4 d''4 } \\\\ { \\stemUp b'4 c''4 } >>"
-            title: qsTrc("EditStyleBase", "Combine voices that share the same stem direction")
+            title: qsTrc("notation/engravingoptions", "Set voices with the same stem direction as one chord")
             hint: qsTrc("notation/engravingoptions",
-                        "Voices which sound together with their stems in the same direction are set like one chord: " +
-                        "a second between them is written on both sides of the stem and their dots line up in one " +
-                        "column. When off, each voice is placed on its own.")
+                        "Seconds go to both sides of the stem and the dots stand in one column.")
         }
 
         EoToggle {
             sid: "voiceUnisonShareHeadsDifferentDots"
             music: "<< { g'4. g'8 } \\\\ { g'8 g'4. } >>"
-            title: qsTrc("notation/engravingoptions", "Dotted and undotted unisons share one notehead")
-            hint: qsTrc("notation/engravingoptions",
-                        "Two voices on the same pitch with the same kind of notehead share it even when they have a " +
-                        "different number of dots; when off, they are set side by side.")
+            title: qsTrc("notation/engravingoptions", "Unisons share a notehead even if only one is dotted")
+            hint: qsTrc("notation/engravingoptions", "Off: they stand side by side.")
         }
 
         EoNumber {
             sid: "voiceOffsetNoteheadGap"
             music: "<< { c''2 } \\\\ { c''4 r4 } >>"
-            title: qsTrc("notation/engravingoptions", "Gap between voices set side by side")
+            title: qsTrc("notation/engravingoptions", "Noteheads side by side")
             hint: qsTrc("notation/engravingoptions",
-                        "Space between the two columns of noteheads when the voices cannot overlap: a unison which " +
-                        "cannot share a notehead, or interlocking voices with a second between them.")
+                        "When two voices cannot overlap, as a unison which cannot share its head.")
             min: -0.5
             max: 1
             step: 0.01
@@ -253,11 +228,9 @@ EoPage {
         EoNumber {
             sid: "voiceOffsetReducedNoteheadGap"
             music: "<< { d''4. r8 } \\\\ { c''4 r4 } >>"
-            title: qsTrc("notation/engravingoptions", "Gap when the up-stem voice is set to the right")
+            title: qsTrc("notation/engravingoptions", "Stem-up voice on the right")
             hint: qsTrc("notation/engravingoptions",
-                        "Used when only the up-stem voice is dotted in a unison or second, or when its noteheads " +
-                        "must stay clear of a flag of the down-stem voice: the up-stem voice then stands to the " +
-                        "right, this far from the other noteheads.")
+                        "When it goes there because of its dot or the other voice’s flag.")
             min: -0.5
             max: 1
             step: 0.01
@@ -266,10 +239,9 @@ EoPage {
         EoNumber {
             sid: "voiceOffsetCrossedSecondOverlap"
             music: "<< { c''4 } \\\\ { d''4 } >>"
-            title: qsTrc("notation/engravingoptions", "Overlap of the noteheads in a crossed second")
+            title: qsTrc("notation/engravingoptions", "Crossed second: how far the heads overlap")
             hint: qsTrc("notation/engravingoptions",
-                        "When the down-stem voice lies a second above the up-stem voice, the up-stem notehead stands " +
-                        "to the right and is pushed into the other notehead by this much; 0 sets them edge to edge.")
+                        "When the stem-down voice is the higher one. 0: the heads touch.")
             min: -1
             max: 1
             step: 0.01
@@ -278,10 +250,9 @@ EoPage {
         EoNumber {
             sid: "voiceOffsetCrossedSecondDottedGap"
             music: "<< { c''4 r4 } \\\\ { d''4. r8 } >>"
-            title: qsTrc("notation/engravingoptions", "Gap in a crossed second with dots")
+            title: qsTrc("notation/engravingoptions", "Crossed second with a dot")
             hint: qsTrc("notation/engravingoptions",
-                        "When the down-stem voice lies a second above the up-stem voice and only it is dotted, it is " +
-                        "set to the right, this far from the other notehead.")
+                        "When only the higher, stem-down voice is dotted, it goes to the right.")
             min: -0.5
             max: 1
             step: 0.01
@@ -290,11 +261,8 @@ EoPage {
         EoNumber {
             sid: "voiceOffsetFlagClearance"
             music: "<< { c''4 } \\\\ { e''8 r8 } >>"
-            title: qsTrc("notation/engravingoptions", "Gap beside a flagged down-stem voice")
-            hint: qsTrc("notation/engravingoptions",
-                        "When the voices overlap and only the down-stem voice has a flag, that voice is set to the " +
-                        "right, with its stem this far from the noteheads of the up-stem voice, so that the flag " +
-                        "does not run into them.")
+            title: qsTrc("notation/engravingoptions", "Stem-down voice with a flag")
+            hint: qsTrc("notation/engravingoptions", "It goes to the right, this far from the other notehead.")
             max: 2
             step: 0.01
         }
@@ -302,10 +270,8 @@ EoPage {
         EoNumber {
             sid: "voiceOffsetStemNoteheadPadding"
             music: "<< { c''4 } \\\\ { e''4 } >>"
-            title: qsTrc("notation/engravingoptions", "Stem to noteheads of the other voice")
-            hint: qsTrc("notation/engravingoptions",
-                        "When the voices interlock without a unison or a second, the up-stem voice is moved right " +
-                        "until every stem is this far from the noteheads of the other voice.")
+            title: qsTrc("notation/engravingoptions", "Stem to the other voice’s notehead")
+            hint: qsTrc("notation/engravingoptions", "For voices which cross without a unison or a second.")
             max: 2
             step: 0.01
         }
@@ -313,11 +279,8 @@ EoPage {
         EoNumber {
             sid: "voiceOffsetLedgerLineGap"
             music: "<< { a4 } \\\\ { c'4 } >>"
-            title: qsTrc("notation/engravingoptions", "Stem or flag to ledger lines of the other voice")
-            hint: qsTrc("notation/engravingoptions",
-                        "Outside the staff, where the stem of one voice passes the ledger lines of the other, the " +
-                        "voices are moved apart until the stem or flag is this far from the end of those ledger " +
-                        "lines.")
+            title: qsTrc("notation/engravingoptions", "Stem to the other voice’s ledger lines")
+            hint: qsTrc("notation/engravingoptions", "Outside the staff. Counts for flags too.")
             max: 1
             step: 0.01
         }
@@ -331,44 +294,38 @@ EoPage {
             sid: "graceNoteStemAlwaysUp"
             music: "\\acciaccatura e''8 d''4"
             title: qsTrc("notation/engravingoptions", "Grace note stems always up")
-            hint: qsTrc("notation/engravingoptions",
-                        "In a single voice, grace notes have their stems up whatever their pitch; when off, their " +
-                        "stems follow the staff position like those of normal notes. With several voices the stem " +
-                        "direction follows the voice in both cases.")
+            hint: qsTrc("notation/engravingoptions", "With several voices, the stems follow the voice.")
         }
 
         EoNumber {
             sid: "graceToMainNoteDist"
             music: "\\appoggiatura a'4 a'4"
-            title: qsTrc("EditStyleBase", "Grace note to main note:")
-            hint: qsTrc("notation/engravingoptions",
-                        "Smallest gap between a grace note and the normal note or rest next to it.")
+            title: qsTrc("notation/engravingoptions", "Grace note to normal note")
+            hint: qsTrc("notation/engravingoptions", "The least gap; also to a rest.")
             step: 0.1
         }
 
         EoNumber {
             sid: "graceToGraceNoteDist"
             music: "\\acciaccatura { c''16 c'' c'' } c''4"
-            title: qsTrc("EditStyleBase", "Grace note to grace note:")
-            hint: qsTrc("notation/engravingoptions", "Smallest gap between two successive grace notes.")
+            title: qsTrc("notation/engravingoptions", "Grace note to grace note")
+            hint: qsTrc("notation/engravingoptions", "The least gap.")
             step: 0.1
         }
 
         EoNumber {
             sid: "stemSlashPosition"
             music: "\\acciaccatura c''8 e''4"
-            title: qsTrc("EditStyleBase", "Grace note slash distance from stem tip:")
-            hint: qsTrc("notation/engravingoptions",
-                        "How far from the end of the stem the slash starts, on a grace note with a curved flag.")
+            title: qsTrc("notation/engravingoptions", "Slash: distance from the stem tip")
+            hint: qsTrc("notation/engravingoptions", "For grace notes with a curved flag.")
             step: 0.1
         }
 
         EoNumber {
             sid: "stemSlashAngle"
             music: "\\acciaccatura c''8 e''4"
-            title: qsTrc("EditStyleBase", "Grace note slash angle:")
-            hint: qsTrc("notation/engravingoptions",
-                        "Measured from the horizontal: a larger angle makes the slash steeper.")
+            title: qsTrc("notation/engravingoptions", "Slash: angle")
+            hint: qsTrc("notation/engravingoptions", "Larger is steeper.")
             max: 90
             step: 1
             decimals: 1
@@ -378,18 +335,18 @@ EoPage {
         EoNumber {
             sid: "stemSlashThickness"
             music: "\\acciaccatura c''8 e''4"
-            title: qsTrc("EditStyleBase", "Grace note slash thickness:")
+            title: qsTrc("notation/engravingoptions", "Slash: thickness")
             step: 0.01
             decimals: 3
+            showsDimension: false
         }
 
         EoNumber {
             sid: "stemSlashPositionReduction"
             music: "\\acciaccatura { c''8 d''8 } e''4"
-            title: qsTrc("notation/engravingoptions", "Slash distance from stem tip without a curved flag")
+            title: qsTrc("notation/engravingoptions", "Slash without a curved flag: how close to the tip")
             hint: qsTrc("notation/engravingoptions",
-                        "As a multiple of ‘Grace note slash distance from stem tip’: on beamed grace notes, on stems " +
-                        "without a flag and with straight flags the slash sits nearer the end of the stem.")
+                        "As a part of the distance above. For beamed grace notes and straight flags.")
             max: 2
             step: 0.01
         }
@@ -398,10 +355,10 @@ EoPage {
             sid: "stemSlashMultiFlagAngleFactor"
             music: "\\acciaccatura c''16 e''4"
             musicStyle: ({ musicalSymbolFont: "Bravura" })
-            title: qsTrc("notation/engravingoptions", "Slash angle with two or more curved flags")
+            title: qsTrc("notation/engravingoptions", "Slash with two or more flags: angle")
             hint: qsTrc("notation/engravingoptions",
-                        "As a multiple of ‘Grace note slash angle’, so that the slash crosses the taller double " +
-                        "flags of Bravura, Finale Maestro and Gonville; other music fonts are not affected.")
+                        "As a multiple of the angle above. Only for Bravura, Finale Maestro and Gonville, whose " +
+                        "double flags are tall.")
             min: 0.5
             max: 2
             step: 0.01
@@ -410,10 +367,8 @@ EoPage {
         EoNumber {
             sid: "stemSlashBeamedLength"
             music: "\\acciaccatura { c''8 d''8 } e''4"
-            title: qsTrc("notation/engravingoptions", "Slash length on beamed grace notes")
-            hint: qsTrc("notation/engravingoptions",
-                        "Length of the slash drawn through the first stem and the beam of a group of beamed grace " +
-                        "notes.")
+            title: qsTrc("notation/engravingoptions", "Slash on a beamed group: length")
+            hint: qsTrc("notation/engravingoptions", "It crosses the first stem and the beam.")
             min: 0.5
             max: 5
         }
@@ -421,11 +376,8 @@ EoPage {
         EoNumber {
             sid: "stemSlashBeamedObtuseLengthFactor"
             music: "\\stemUp \\acciaccatura { c''8 g''8 } e''4"
-            title: qsTrc("notation/engravingoptions", "Slash lengthening when the beam slants away")
-            hint: qsTrc("notation/engravingoptions",
-                        "On beamed grace notes the slash is made this many times longer when the beam slants away " +
-                        "from it (a rising beam with stems up, a falling beam with stems down), so that it still " +
-                        "crosses the beam.")
+            title: qsTrc("notation/engravingoptions", "Slash on a beam which slants away: longer by")
+            hint: qsTrc("notation/engravingoptions", "So that it still crosses the beam.")
             min: 0.5
             max: 2
             step: 0.01
@@ -434,10 +386,8 @@ EoPage {
         EoNumber {
             sid: "stemSlashOverhangRatio"
             music: "\\acciaccatura c''8 e''4"
-            title: qsTrc("notation/engravingoptions", "Slash start to the left of the stem")
-            hint: qsTrc("notation/engravingoptions",
-                        "As a fraction of the notehead width: how far to the left of the stem the slash begins. On a " +
-                        "grace note with neither flag nor beam it ends equally far to the right.")
+            title: qsTrc("notation/engravingoptions", "Slash: how far it starts left of the stem")
+            hint: qsTrc("notation/engravingoptions", "In notehead widths.")
             max: 1.5
             step: 0.05
         }
@@ -449,30 +399,26 @@ EoPage {
         EoNumber {
             sid: "ambitusMargin"
             music: "\\ambitus c''4 e''4 g'4"
-            title: qsTrc("EditStyleBase", "Ambitus padding:")
-            hint: qsTrc("notation/engravingoptions",
-                        "Smallest gap between an ambitus and whatever stands on either side of it: clef, key " +
-                        "signature, time signature or the first note.")
+            title: qsTrc("notation/engravingoptions", "Room beside the range sign")
+            hint: qsTrc("notation/engravingoptions", "To the clef, key or time signature and to the first note.")
             step: 0.1
         }
 
         EoNumber {
             sid: "ambitusLineOffset"
             music: "\\ambitus c'4 c''4"
-            title: qsTrc("notation/engravingoptions", "Line to notehead distance")
-            hint: qsTrc("notation/engravingoptions",
-                        "The line which joins the two noteheads stops this far from the centre of each of them.")
+            title: qsTrc("notation/engravingoptions", "Line to notehead")
+            hint: qsTrc("notation/engravingoptions", "Measured from the middle of each notehead.")
             max: 3
         }
 
         EoNumber {
             sid: "ambitusAccidentalUndercutRatio"
             music: "\\ambitus bes'2 des''2"
-            title: qsTrc("notation/engravingoptions", "Lower accidental tucked under the upper one")
+            title: qsTrc("notation/engravingoptions", "How far the lower accidental moves out")
             hint: qsTrc("notation/engravingoptions",
-                        "When the two accidentals of an ambitus would collide, a lower flat or natural moves left by " +
-                        "this fraction of its own width only and tucks under the upper accidental; 1 sets it fully " +
-                        "to the left.")
+                        "When the two accidentals touch: 1 moves it fully to the left, less tucks it under the " +
+                        "upper one.")
             max: 1
         }
     }

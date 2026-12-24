@@ -40,9 +40,8 @@ EoPage {
         EoNumber {
             sid: "arpeggioNoteDistance"
             music: "c''4 <f' a' c''>4 \\arpeggio"
-            title: qsTrc("EditStyleBase", "Distance to note:")
-            hint: qsTrc("notation/engravingoptions",
-                        "Gap between the arpeggio and the noteheads to its right, for a chord without accidentals.")
+            title: qsTrc("notation/engravingoptions", "Arpeggio to notehead")
+            hint: qsTrc("notation/engravingoptions", "For chords without accidentals.")
             max: 10
             step: 0.2
         }
@@ -50,31 +49,24 @@ EoPage {
         EoNumber {
             sid: "arpeggioAccidentalDistance"
             music: "<c' e' gis'>4 \\arpeggio r2."
-            title: qsTrc("notation/engravingoptions", "Distance to accidental")
-            hint: qsTrc("notation/engravingoptions",
-                        "Gap between the arpeggio and the accidentals of its chord. Under an arrowhead or inside a " +
-                        "bracket the accidentals may slip in beside the line, so the gap is measured from the line " +
-                        "itself.")
+            title: qsTrc("notation/engravingoptions", "Arpeggio to accidental")
+            hint: qsTrc("notation/engravingoptions", "Measured from the line itself.")
             step: 0.1
         }
 
         EoNumber {
             sid: "arpeggioAccidentalDistanceMin"
             music: "<c' e' g' cis''>2 \\arpeggioUp"
-            title: qsTrc("notation/engravingoptions", "Distance from arrowhead or hook to accidental")
+            title: qsTrc("notation/engravingoptions", "Arrowhead or hook to accidental")
             hint: qsTrc("notation/engravingoptions",
-                        "Used instead of ‘Distance to accidental’ when the outermost accidental is level with the " +
-                        "arrowhead of an arpeggio, or with a hook of a bracket arpeggio, so that it cannot slip in " +
-                        "beside the line.")
+                        "Where the accidental is at their height and cannot stand closer.")
             step: 0.1
         }
 
         EoNumber {
             sid: "arpeggioLedgerLineDistance"
             music: "<a c' e' g'>4 \\arpeggio"
-            title: qsTrc("notation/engravingoptions", "Distance to ledger line")
-            hint: qsTrc("notation/engravingoptions",
-                        "Gap between the arpeggio and the left ends of the ledger lines of its chord.")
+            title: qsTrc("notation/engravingoptions", "Arpeggio to ledger line")
             max: 2
         }
 
@@ -83,8 +75,7 @@ EoPage {
             music: "c''4 <f' a' c''>4 \\arpeggioBracket"
             title: qsTrc("EditStyleBase", "Line thickness:")
             hint: qsTrc("notation/engravingoptions",
-                        "For bracket arpeggios and straight arpeggios with an arrow; the wavy line is a shape of the " +
-                        "music font.")
+                        "For straight arpeggios and brackets. The wavy line comes from the music font.")
             max: 2
             step: 0.01
         }
@@ -92,9 +83,7 @@ EoPage {
         EoNumber {
             sid: "arpeggioHookLen"
             music: "c''4 <f' a' c''>4 \\arpeggioBracket"
-            title: qsTrc("EditStyleBase", "Hook length:")
-            hint: qsTrc("notation/engravingoptions",
-                        "Length of the two short horizontal strokes at the ends of a bracket arpeggio.")
+            title: qsTrc("notation/engravingoptions", "Length of the bracket’s hooks")
             max: 5
             step: 0.1
         }
@@ -103,10 +92,8 @@ EoPage {
             sid: "arpeggioHiddenInStdIfTab"
             music: "\\linkedTab <c' e' g'>4 \\arpeggio r2."
             musicStyle: ({ enableVerticalSpread: false, akkoladeDistance: 5.0 })
-            title: qsTrc("EditStyleBase", "Do not show arpeggios in standard notation when displayed in tablature")
-            hint: qsTrc("notation/engravingoptions",
-                        "On a staff which is linked to a visible tablature staff the arpeggio is printed in the " +
-                        "tablature only.")
+            title: qsTrc("notation/engravingoptions", "Only in the tablature if there is one")
+            hint: qsTrc("notation/engravingoptions", "For a staff linked to a visible tablature staff.")
         }
     }
 
@@ -117,30 +104,25 @@ EoPage {
         EoNumber {
             sid: "arpeggioTopExtensionInSpace"
             music: "<b' e''>2 \\arpeggioUp"
-            title: qsTrc("notation/engravingoptions", "Wavy arpeggio: rise above a top note in a space")
+            title: qsTrc("notation/engravingoptions", "Wavy line above a top note in a space")
             hint: qsTrc("notation/engravingoptions",
-                        "How far the wavy line rises above the top notehead when that note is in a space inside the " +
-                        "staff. Over a top note on a line or outside the staff it ends level with the notehead.")
+                        "Inside the staff. Over a note on a line it ends level with the notehead.")
             max: 1
         }
 
         EoNumber {
             sid: "arpeggioTopExtensionBothInSpaces"
             music: "<f' a' c''>2 \\arpeggio"
-            title: qsTrc("notation/engravingoptions", "Wavy arpeggio: rise when both outer notes are in spaces")
-            hint: qsTrc("notation/engravingoptions",
-                        "Used instead of the value above when the bottom note of the chord is in a space inside the " +
-                        "staff as well.")
+            title: qsTrc("notation/engravingoptions", "The same when the lowest note is in a space too")
+            hint: qsTrc("notation/engravingoptions", "Used instead of the value above.")
             max: 1
         }
 
         EoNumber {
             sid: "arpeggioStraightExtension"
             music: "<f' a' c''>2 \\arpeggioUpStraight"
-            title: qsTrc("notation/engravingoptions", "Straight arpeggio: reach beyond the outer notes")
-            hint: qsTrc("notation/engravingoptions",
-                        "How far a straight arpeggio with an arrow reaches above the top notehead and below the " +
-                        "bottom notehead.")
+            title: qsTrc("notation/engravingoptions", "Straight line beyond the outer notes")
+            hint: qsTrc("notation/engravingoptions", "At the top and at the bottom.")
             max: 2
         }
     }

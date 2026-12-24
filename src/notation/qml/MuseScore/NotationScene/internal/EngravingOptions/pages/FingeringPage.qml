@@ -38,31 +38,26 @@ EoPage {
         EoToggle {
             sid: "fingeringBelowOnBottomStaff"
             music: "\\staves 2 \\staff 2 c4-5 e4-3 g4-2 c'4-1"
-            title: qsTrc("notation/engravingoptions", "Below the notes on the bottom staff of an instrument")
+            title: qsTrc("notation/engravingoptions", "Below the notes on the bottom staff")
             hint: qsTrc("notation/engravingoptions",
-                        "On an instrument written on several staves, such as the piano, fingering of the bottom " +
-                        "staff goes below the notes and that of the other staves above; off puts all fingering " +
-                        "above. Where a staff has several voices, the stem direction decides instead.")
+                        "For a piano and other instruments with several staves. With several voices the stems " +
+                        "decide.")
         }
 
         EoToggle {
             sid: "fingeringVoicesTightPlacement"
             music: "<< { e''4-4 d''4-3 c''4-2 b'4-1 } \\\\ { g'4-1 f'4-2 e'4-3 d'4-4 } >>"
-            title: qsTrc("notation/engravingoptions", "In voices: fingering next to the note")
+            title: qsTrc("notation/engravingoptions", "Several voices: next to the notehead")
             hint: qsTrc("notation/engravingoptions",
-                        "Where a staff has several voices, the fingering of a single note without a beam stands " +
-                        "right by its notehead, at the two distances below; off places it beyond the stem and " +
-                        "outside the staff like other fingering.")
+                        "For single notes without a beam. Off: beyond the stem and outside the staff.")
         }
 
         EoNumber {
             sid: "fingeringVoicesXOffset"
             music: "<< { e''4-4 d''4-3 c''4-2 b'4-1 } \\\\ { g'4-1 f'4-2 e'4-3 d'4-4 } >>"
             musicStyle: ({ fingeringVoicesTightPlacement: true })
-            title: qsTrc("notation/engravingoptions", "In voices: sideways shift away from the stem")
-            hint: qsTrc("notation/engravingoptions",
-                        "How far such a fingering is moved sideways from the middle of the notehead so that it " +
-                        "clears the stem. Only with ‘In voices: fingering next to the note’ on.")
+            title: qsTrc("notation/engravingoptions", "Several voices: sideways from the notehead")
+            hint: qsTrc("notation/engravingoptions", "To clear the stem. Only with the option above.")
             max: 3
             enabled: Boolean(page.value("fingeringVoicesTightPlacement"))
         }
@@ -71,10 +66,8 @@ EoPage {
             sid: "fingeringVoicesYOffset"
             music: "<< { e''4-4 d''4-3 c''4-2 b'4-1 } \\\\ { g'4-1 f'4-2 e'4-3 d'4-4 } >>"
             musicStyle: ({ fingeringVoicesTightPlacement: true })
-            title: qsTrc("notation/engravingoptions", "In voices: distance above or below the note")
-            hint: qsTrc("notation/engravingoptions",
-                        "How far such a fingering stands above or below the middle of the notehead. Only with ‘In " +
-                        "voices: fingering next to the note’ on.")
+            title: qsTrc("notation/engravingoptions", "Several voices: above or below the notehead")
+            hint: qsTrc("notation/engravingoptions", "From the middle of the notehead.")
             max: 5
             step: 0.1
             enabled: Boolean(page.value("fingeringVoicesTightPlacement"))
@@ -84,19 +77,16 @@ EoPage {
             sid: "fingeringSkylineExtraHeightRatio"
             music: "c''4-.-3( d''4-4 e''2-5)"
             title: qsTrc("notation/engravingoptions", "Extra gap when moved out of the way")
-            hint: qsTrc("notation/engravingoptions",
-                        "A fingering which has to move away from a slur, articulation or other sign moves a little " +
-                        "further, by this fraction of its own height; 0.25 is a quarter of the height of the digit.")
+            hint: qsTrc("notation/engravingoptions", "In heights of the number: 0.25 is a quarter.")
             max: 2
         }
 
         EoNumber {
             sid: "fingeringMinDistance"
             music: "c''4-1 e''4-2 g''4-3 b''4-5"
-            title: qsTrc("notation/engravingoptions", "Minimum distance from the staff and the notes")
+            title: qsTrc("notation/engravingoptions", "Least gap to the staff and the notes")
             hint: qsTrc("notation/engravingoptions",
-                        "Fingering placed above or below a chord stays at least this far outside the staff, and this " +
-                        "far beyond the outermost notehead or the end of a beamed stem.")
+                        "From the staff, the outer notehead or the end of a beamed stem.")
         }
 
         EoLink {
@@ -108,14 +98,12 @@ EoPage {
     EoSection {
         title: qsTrc("notation/engravingoptions", "Sticking")
         music: "c''4 \\sticking \"R\" c''4 \\sticking \"L\" c''4 \\sticking \"R\" c''4 \\sticking \"R\""
-        hint: qsTrc("notation/engravingoptions",
-                    "The letters under or over percussion notes which name the hand (L, R).")
+        hint: qsTrc("notation/engravingoptions", "L and R above or below percussion notes.")
 
         EoChoice {
             sid: "stickingPlacement"
             title: qsTrc("EditStyleBase", "Position:")
-            hint: qsTrc("notation/engravingoptions",
-                        "Side of the staff on which sticking letters are placed, unless one is flipped by hand.")
+            hint: qsTrc("notation/engravingoptions", "Letters which were flipped by hand stay.")
             choices: [
                 { value: 0, title: qsTrc("notation/engravingoptions", "Above") },
                 { value: 1, title: qsTrc("notation/engravingoptions", "Below") }
@@ -127,8 +115,7 @@ EoPage {
             musicStyle: ({ stickingPlacement: 0 })
             title: qsTrc("notation/engravingoptions", "Offset above the staff")
             hint: qsTrc("notation/engravingoptions",
-                        "Horizontal shift and height of sticking placed above, measured from the top staff line " +
-                        "(negative is up); notes and signs in the way still push it further out.")
+                        "Sideways, and from the top staff line; negative is up. Notes and signs push it further.")
         }
 
         EoOffset {
@@ -137,18 +124,16 @@ EoPage {
             musicStyle: ({ stickingPlacement: 1 })
             title: qsTrc("notation/engravingoptions", "Offset below the staff")
             hint: qsTrc("notation/engravingoptions",
-                        "Horizontal shift and depth of sticking placed below, measured from the bottom staff line " +
-                        "(positive is down); notes and signs in the way still push it further out.")
+                        "Sideways, and from the bottom staff line; positive is down. Notes and signs push it " +
+                        "further.")
         }
 
         EoNumber {
             sid: "stickingMinDistance"
             music: "c'4 \\sticking \"R\" a4 \\sticking \"L\" c'4 \\sticking \"R\" a4 \\sticking \"R\""
             musicStyle: ({ stickingPlacement: 1 })
-            title: qsTrc("notation/engravingoptions", "Minimum distance from notes and signs")
-            hint: qsTrc("notation/engravingoptions",
-                        "Least vertical gap between a sticking letter and the notes or other signs which lie between " +
-                        "it and the staff.")
+            title: qsTrc("notation/engravingoptions", "Least gap to notes and signs")
+            hint: qsTrc("notation/engravingoptions", "Vertical.")
         }
 
         EoLink {

@@ -38,29 +38,26 @@ EoPage {
 
         EoNumber {
             sid: "lineEndInset"
-            title: qsTrc("notation/engravingoptions", "Gap between a line’s end and the next note")
+            title: qsTrc("notation/engravingoptions", "End of a line to the next note")
             hint: qsTrc("notation/engravingoptions",
-                        "How far text lines, let-ring, palm-mute, tempo-change and similar lines stop before the " +
-                        "note, rest or barline at which they end. Ottavas, pedal lines, trills, hairpins and voltas " +
-                        "have their own values.")
+                        "For text lines, let ring, palm mute and tempo changes. Other lines have a value of their " +
+                        "own.")
             max: 5
         }
 
         EoNumber {
             sid: "lineAngledHookWidthRatio"
             music: "e'4 \\startTextLine \"sul pont.\" \\hooks none 45 f'4 g'4 a'4 | g'4 f'4 \\stopTextLine e'2"
-            title: qsTrc("notation/engravingoptions", "Width of an angled hook")
-            hint: qsTrc("notation/engravingoptions",
-                        "As a multiple of the hook’s height: 1 gives a true 45° hook, smaller values a steeper one.")
+            title: qsTrc("notation/engravingoptions", "Slant of an angled hook")
+            hint: qsTrc("notation/engravingoptions", "1 is 45°; smaller is steeper.")
             max: 2
         }
 
         EoNumber {
             sid: "lineDottedGapLen"
-            title: qsTrc("notation/engravingoptions", "Spacing of the dots of a dotted line")
+            title: qsTrc("notation/engravingoptions", "Dot to dot in dotted lines")
             hint: qsTrc("notation/engravingoptions",
-                        "Distance from dot to dot as a multiple of the line thickness; 2 leaves one dot’s width of " +
-                        "white between neighbouring dots.")
+                        "In line thicknesses, from middle to middle: with 2, gap and dot are equal.")
             min: 0.5
             max: 10
             step: 0.01

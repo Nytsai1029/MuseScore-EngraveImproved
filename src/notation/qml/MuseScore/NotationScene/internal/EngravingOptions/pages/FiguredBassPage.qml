@@ -39,20 +39,9 @@ EoPage {
                "\\figuredBass \"b7\""
 
         EoChoice {
-            sid: "figuredBassFontFamily"
-            title: qsTrc("EditStyleBase", "Font:")
-            hint: qsTrc("notation/engravingoptions",
-                        "Font family used for figured bass digits and accidentals.")
-            presentation: "dropdown"
-            choices: page.model.choices("figuredBassFonts")
-        }
-
-        EoChoice {
             sid: "figuredBassStyle"
             title: qsTrc("EditStyleBase", "Style")
-            hint: qsTrc("notation/engravingoptions",
-                        "The form of the digits drawn with a stroke or a cross through them, for a raised interval; " +
-                        "plain digits look the same in both styles.")
+            hint: qsTrc("notation/engravingoptions", "How raised figures are written, with a stroke or a cross.")
             choices: [
                 { value: 0, title: qsTrc("notation/engravingoptions", "Modern") },
                 { value: 1, title: qsTrc("notation/engravingoptions", "Historic") }
@@ -63,8 +52,7 @@ EoPage {
             sid: "figuredBassAlignment"
             title: qsTrc("EditStyleBase", "Alignment")
             hint: qsTrc("notation/engravingoptions",
-                        "Top: the first figure of a stack stands at the vertical position below and the others hang " +
-                        "under it. Bottom: the last figure stands there and the others pile up above it.")
+                        "Top: the first figure stands at the vertical position below. Bottom: the last one does.")
             choices: [
                 { value: 0, title: qsTrc("notation/engravingoptions", "Top") },
                 { value: 1, title: qsTrc("notation/engravingoptions", "Bottom") }
@@ -75,7 +63,7 @@ EoPage {
             sid: "figuredBassFontSize"
             title: qsTrc("notation/engravingoptions", "Font size")
             hint: qsTrc("notation/engravingoptions",
-                        "For a staff of the default size; the figures scale with the staff.")
+                        "On a staff of the default size; the figures grow with the staff.")
             min: 5
             step: 1.0
             decimals: 1
@@ -97,9 +85,7 @@ EoPage {
         EoNumber {
             sid: "figuredBassLineHeight"
             title: qsTrc("EditStyleBase", "Line height:")
-            hint: qsTrc("notation/engravingoptions",
-                        "Distance from one figure of a stack to the next, as a percentage of the line height of the " +
-                        "font.")
+            hint: qsTrc("notation/engravingoptions", "From one figure to the next, in % of the font’s line height.")
             min: 1
             max: 500
             step: 5
@@ -110,10 +96,8 @@ EoPage {
         EoNumber {
             sid: "figuredBassMinDistance"
             music: "\\clef bass f,,4 \\figuredBass \"6\" g,,4 \\figuredBass \"5\" a,,4 \\figuredBass \"6\" g,,4"
-            title: qsTrc("notation/engravingoptions", "Minimum distance from notes and signs")
-            hint: qsTrc("notation/engravingoptions",
-                        "Least vertical gap between figured bass and the notes or other signs which lie between it " +
-                        "and the staff.")
+            title: qsTrc("notation/engravingoptions", "Least gap to notes and signs")
+            hint: qsTrc("notation/engravingoptions", "Vertical.")
             min: -100
             step: 0.5
             decimals: 1
@@ -135,7 +119,7 @@ EoPage {
 
         EoNumber {
             sid: "figuredBassContLineLeftPadding"
-            title: qsTrc("notation/engravingoptions", "Gap between a figure and its line")
+            title: qsTrc("notation/engravingoptions", "Figure to its line")
             max: 2
             step: 0.0125
             decimals: 4
@@ -144,10 +128,8 @@ EoPage {
         EoNumber {
             sid: "figuredBassContLineOverlap"
             music: "\\clef bass c4 \\figuredBass \"6__\" d4 \\figuredBass \"_\" e4 f4 \\figuredBass \"5\""
-            title: qsTrc("notation/engravingoptions", "Overlap with the next line")
-            hint: qsTrc("notation/engravingoptions",
-                        "Where a continuation line carries on into the line of the next figure, it runs this far " +
-                        "into it, so that the two join without a gap.")
+            title: qsTrc("notation/engravingoptions", "Overlap of two lines")
+            hint: qsTrc("notation/engravingoptions", "Where one line goes on into the next, so that no gap shows.")
             max: 1
             step: 0.025
             decimals: 3
@@ -155,10 +137,8 @@ EoPage {
 
         EoNumber {
             sid: "figuredBassContLineHeight"
-            title: qsTrc("notation/engravingoptions", "Height within the row of figures")
-            hint: qsTrc("notation/engravingoptions",
-                        "Vertical position of the line in its row, as a fraction of the row height measured from the " +
-                        "top: 0.5 is the middle of the row, 1 its bottom.")
+            title: qsTrc("notation/engravingoptions", "Height beside the figure")
+            hint: qsTrc("notation/engravingoptions", "0 is the top of the row, 0.5 its middle, 1 its bottom.")
             max: 1.5
             step: 0.025
             decimals: 3
@@ -166,9 +146,8 @@ EoPage {
 
         EoNumber {
             sid: "figuredBassContLineExtension"
-            title: qsTrc("notation/engravingoptions", "Length past the start of the last note")
-            hint: qsTrc("notation/engravingoptions",
-                        "How far a continuation line runs on past the left edge of the last note it covers.")
+            title: qsTrc("notation/engravingoptions", "Beyond the start of the last note")
+            hint: qsTrc("notation/engravingoptions", "From its left edge.")
             max: 5
             step: 0.1
         }

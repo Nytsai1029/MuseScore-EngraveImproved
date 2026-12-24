@@ -37,22 +37,9 @@ EoPage {
     EoSection {
         title: qsTrc("notation/engravingoptions", "Trill lines")
 
-        EoChoice {
-            sid: "trillPlacement"
-            title: qsTrc("EditStyleBase", "Position:")
-            hint: qsTrc("notation/engravingoptions",
-                        "Side of the staff on which trill lines are placed, unless one is flipped by hand.")
-            choices: [
-                { value: 0, title: qsTrc("notation/engravingoptions", "Above") },
-                { value: 1, title: qsTrc("notation/engravingoptions", "Below") }
-            ]
-        }
-
         EoGrid {
             hint: qsTrc("notation/engravingoptions",
-                        "Offset: X moves the line to the right, Y moves it down from the top staff line (above the " +
-                        "staff) or from the bottom staff line (below the staff), so a Y of −2 above means 2 sp over " +
-                        "the staff.")
+                        "Offset: sideways, and up or down from the nearest staff line; negative is up.")
             rowTitles: [
                 qsTrc("notation/engravingoptions", "Offset")
             ]
@@ -82,7 +69,7 @@ EoPage {
             music: "e''2 \\startTrill \\stopTrill g''2"
             title: qsTrc("EditStyleBase", "Trill cue note")
             hint: qsTrc("notation/engravingoptions",
-                        "The small note in parentheses after the main note which shows the upper note of the trill.")
+                        "The small note in parentheses which shows the upper note of the trill.")
             presentation: "list"
             choices: [
                 { value: false, title: qsTrc("notation/engravingoptions",
@@ -93,30 +80,24 @@ EoPage {
 
         EoNumber {
             sid: "trillLineEndInset"
-            title: qsTrc("notation/engravingoptions", "Gap between the line’s end and the next note")
-            hint: qsTrc("notation/engravingoptions",
-                        "How far the wavy line stops before the next note, grace notes, clef or barline. Also used " +
-                        "for vibrato lines.")
+            title: qsTrc("notation/engravingoptions", "End of the wavy line to the next note")
+            hint: qsTrc("notation/engravingoptions", "Also to a clef or barline. Also for vibrato lines.")
             max: 5
         }
 
         EoNumber {
             sid: "trillAccidentalMargin"
             music: "e''1 \\startTrill! \\stopTrill | c''1"
-            title: qsTrc("notation/engravingoptions", "Gap between the trill sign and its accidental")
-            hint: qsTrc("notation/engravingoptions",
-                        "Vertical gap between the sign at the start of a trill line and the accidental above or " +
-                        "below it.")
+            title: qsTrc("notation/engravingoptions", "Trill sign to its accidental")
+            hint: qsTrc("notation/engravingoptions", "Vertical gap.")
             max: 2
         }
 
         EoNumber {
             sid: "trillMinDistance"
             music: "e''4 \\startTrill a''4 c'''4 a''4 \\stopTrill | e''1"
-            title: qsTrc("notation/engravingoptions", "Minimum distance from notes and signs")
-            hint: qsTrc("notation/engravingoptions",
-                        "Least vertical gap between a trill line and the notes or other signs which lie between it " +
-                        "and the staff.")
+            title: qsTrc("notation/engravingoptions", "Least gap to notes and signs")
+            hint: qsTrc("notation/engravingoptions", "Vertical.")
         }
     }
 
@@ -127,8 +108,7 @@ EoPage {
         EoChoice {
             sid: "vibratoPlacement"
             title: qsTrc("EditStyleBase", "Position:")
-            hint: qsTrc("notation/engravingoptions",
-                        "Side of the staff on which vibrato lines are placed, unless one is flipped by hand.")
+            hint: qsTrc("notation/engravingoptions", "Lines which were flipped by hand stay.")
             choices: [
                 { value: 0, title: qsTrc("notation/engravingoptions", "Above") },
                 { value: 1, title: qsTrc("notation/engravingoptions", "Below") }
@@ -137,9 +117,7 @@ EoPage {
 
         EoGrid {
             hint: qsTrc("notation/engravingoptions",
-                        "Offset: X moves the line to the right, Y moves it down from the top staff line (above the " +
-                        "staff) or from the bottom staff line (below the staff), so a Y of −2 above means 2 sp over " +
-                        "the staff.")
+                        "Offset: sideways, and up or down from the nearest staff line; negative is up.")
             rowTitles: [
                 qsTrc("notation/engravingoptions", "Offset")
             ]
@@ -168,10 +146,8 @@ EoPage {
         EoNumber {
             sid: "vibratoMinDistance"
             music: "e''4 \\startVibrato a''4 c'''4 a''4 \\stopVibrato | e''1"
-            title: qsTrc("notation/engravingoptions", "Minimum distance from notes and signs")
-            hint: qsTrc("notation/engravingoptions",
-                        "Least vertical gap between a vibrato line and the notes or other signs which lie between it " +
-                        "and the staff.")
+            title: qsTrc("notation/engravingoptions", "Least gap to notes and signs")
+            hint: qsTrc("notation/engravingoptions", "Vertical.")
         }
     }
 }

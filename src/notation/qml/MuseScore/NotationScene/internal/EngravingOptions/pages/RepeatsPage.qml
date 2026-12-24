@@ -52,38 +52,32 @@ EoPage {
             sid: "oneMeasureRepeatShow1"
             music: "c''4 c''4 c''4 c''4 | \\measureRepeat 1"
             musicStyle: ({ mrNumberSeries: false })
-            title: qsTrc("notation/engravingoptions", "Show ‘1’ on 1-measure repeats")
-            hint: qsTrc("notation/engravingoptions",
-                        "Not used while ‘Number consecutive measure repeats’ is on, which prints its own numbers.")
+            title: qsTrc("notation/engravingoptions", "‘1’ above 1-measure repeats")
+            hint: qsTrc("notation/engravingoptions", "Not while consecutive repeats are numbered.")
             enabled: !Boolean(page.value("mrNumberSeries"))
         }
 
         EoToggle {
             sid: "fourMeasureRepeatShowExtenders"
             music: "c''4 | c''4 | c''4 | c''4 | \\measureRepeat 4"
-            title: qsTrc("notation", "Show extenders on 4-measure repeats")
-            hint: qsTrc("notation/engravingoptions",
-                        "A line runs from each side of the sign across the four measures it stands for, when they " +
-                        "are all on one system.")
+            title: qsTrc("notation/engravingoptions", "Lines beside a 4-measure repeat")
+            hint: qsTrc("notation/engravingoptions", "They cover all four measures, which must be on one system.")
         }
 
         EoToggle {
             sid: "mrNumberSeries"
             music: "c''4 | \\measureRepeat 1 \\measureRepeat 1 \\measureRepeat 1 \\measureRepeat 1 \\measureRepeat 1"
-            title: qsTrc("notation", "Number consecutive measure repeats")
+            title: qsTrc("notation/engravingoptions", "Number consecutive repeats")
             hint: qsTrc("notation/engravingoptions",
-                        "In a row of one-measure repeats a running count is printed over the signs, so that players " +
-                        "can keep their place.")
+                        "For runs of 1-measure repeats, so that players can count along.")
         }
 
         EoNumber {
             sid: "mrNumberEveryXMeasures"
             music: "c''4 | \\measureRepeat 1 \\measureRepeat 1 \\measureRepeat 1 \\measureRepeat 1 \\measureRepeat 1"
             musicStyle: ({ mrNumberSeries: true })
-            title: qsTrc("notation/engravingoptions", "Count shown every … measures")
-            hint: qsTrc("notation/engravingoptions",
-                        "With 4, the count appears on the 4th, 8th, 12th measure of the row; with 1, on every repeat " +
-                        "sign. Only with ‘Number consecutive measure repeats’ on.")
+            title: qsTrc("notation/engravingoptions", "Show the count every … measures")
+            hint: qsTrc("notation/engravingoptions", "4 marks the 4th, 8th, 12th…")
             min: 1
             max: 99
             step: 1
@@ -96,8 +90,7 @@ EoPage {
             music: "c''4 | \\measureRepeat 1 \\measureRepeat 1 \\measureRepeat 1 \\measureRepeat 1 \\measureRepeat 1"
             musicStyle: ({ mrNumberSeries: true })
             title: qsTrc("notation/engravingoptions", "Count in parentheses")
-            hint: qsTrc("notation/engravingoptions",
-                        "Prints the count as (4), (8), (12). Only with ‘Number consecutive measure repeats’ on.")
+            hint: qsTrc("notation/engravingoptions", "As (4), (8), (12).")
             enabled: Boolean(page.value("mrNumberSeries"))
         }
 
@@ -107,9 +100,7 @@ EoPage {
             musicStyle: ({ mrNumberSeries: true })
             title: qsTrc("notation/engravingoptions", "Count starts with")
             hint: qsTrc("notation/engravingoptions",
-                        "Whether the measure which is written out counts as number 1, so that the first repeat sign " +
-                        "is number 2, or only the repeat signs are counted. Only with ‘Number consecutive measure " +
-                        "repeats’ on.")
+                        "Whether the written-out measure is number 1, or the first repeat sign.")
             choices: [
                 { value: 1, title: "1" },
                 { value: 2, title: "2" }
@@ -119,23 +110,20 @@ EoPage {
 
         EoToggle {
             sid: "twoMeasureRepeatShowNumber"
-            title: qsTrc("notation/engravingoptions", "Show ‘2’ on 2-measure repeats")
+            title: qsTrc("notation/engravingoptions", "‘2’ above 2-measure repeats")
         }
 
         EoToggle {
             sid: "fourMeasureRepeatShowNumber"
             music: "c''4 | c''4 | c''4 | c''4 | \\measureRepeat 4"
-            title: qsTrc("notation/engravingoptions", "Show ‘4’ on 4-measure repeats")
+            title: qsTrc("notation/engravingoptions", "‘4’ above 4-measure repeats")
         }
 
         EoNumber {
             sid: "measureRepeatExtenderGap"
             music: "c''4 | c''4 | c''4 | c''4 | \\measureRepeat 4"
             musicStyle: ({ fourMeasureRepeatShowExtenders: true })
-            title: qsTrc("notation/engravingoptions", "Gap between a 4-measure repeat sign and its extenders")
-            hint: qsTrc("notation/engravingoptions",
-                        "White space on each side of the sign before the extender line begins. Only with ‘Show " +
-                        "extenders on 4-measure repeats’ on.")
+            title: qsTrc("notation/engravingoptions", "Sign to the lines beside it")
             max: 4
             step: 0.05
             enabled: Boolean(page.value("fourMeasureRepeatShowExtenders"))
@@ -144,10 +132,8 @@ EoPage {
         EoNumber {
             sid: "measureRepeatNumberOneLineStaffOffset"
             music: "\\lines 1 f''2 | f''2 | \\measureRepeat 2"
-            title: qsTrc("notation/engravingoptions", "Extra height of the number on one-line staves")
-            hint: qsTrc("notation/engravingoptions",
-                        "On a one-line staff the number is raised by this much more, to clear the barlines which " +
-                        "reach above the line.")
+            title: qsTrc("notation/engravingoptions", "Number higher on a one-line staff")
+            hint: qsTrc("notation/engravingoptions", "Clears the barlines, which reach beyond the line.")
             max: 6
             step: 0.1
             decimals: 1
@@ -160,20 +146,17 @@ EoPage {
 
         EoToggle {
             sid: "repeatPlayCountShow"
-            title: qsTrc("notation/editstyle/repeatplaycount", "Automatically show text at repeat barlines")
+            title: qsTrc("notation/engravingoptions", "Write the number of times at repeats")
             hint: qsTrc("notation/engravingoptions",
-                        "An end repeat barline which is played three times or more gets a text such as ‘3x’ above " +
-                        "it.")
+                        "As ‘3×’, above end-repeat barlines played three times or more.")
         }
 
         EoToggle {
             sid: "repeatPlayCountShowSingleRepeats"
             music: "\\bar \".|:\" c''2 c''2 \\bar \":|.\" c''2 c''2"
             musicStyle: ({ repeatPlayCountShow: true })
-            title: qsTrc("notation/editstyle/repeatplaycount", "Show for single repeats (e.g. “x2”)")
-            hint: qsTrc("notation/engravingoptions",
-                        "Also marks an ordinary repeat, which is played twice. Only with ‘Automatically show text at " +
-                        "repeat barlines’ on.")
+            title: qsTrc("notation/engravingoptions", "Also at simple repeats")
+            hint: qsTrc("notation/engravingoptions", "As ‘2×’.")
             enabled: Boolean(page.value("repeatPlayCountShow"))
         }
 
@@ -181,8 +164,7 @@ EoPage {
             sid: "repeatPlayCountPreset"
             musicStyle: ({ repeatPlayCountShow: true })
             title: qsTrc("notation", "Preset")
-            hint: qsTrc("notation/engravingoptions",
-                        "The wording of the automatic text, shown here for a passage played three times.")
+            hint: qsTrc("notation/engravingoptions", "Shown here for three times.")
             choices: [
                 { value: 0, title: qsTrc("notation/editstyle/repeatplaycount", "x3") },
                 { value: 1, title: qsTrc("notation/editstyle/repeatplaycount", "3x") },
@@ -196,9 +178,7 @@ EoPage {
             sid: "repeatPlayCountPlacement"
             musicStyle: ({ repeatPlayCountShow: true })
             title: qsTrc("EditStyleBase", "Position:")
-            hint: qsTrc("notation/engravingoptions",
-                        "Side of the staff on which the play count texts of repeat barlines (‘3x’) are placed, " +
-                        "unless one is flipped by hand.")
+            hint: qsTrc("notation/engravingoptions", "Text which was flipped by hand stays.")
             choices: [
                 { value: 0, title: qsTrc("notation/engravingoptions", "Above") },
                 { value: 1, title: qsTrc("notation/engravingoptions", "Below") }
@@ -210,10 +190,8 @@ EoPage {
             sid: "repeatPlayCountMinDistance"
             music: "\\bar \".|:\" c''2 a'''2 \\bar \":|.\" \\playCount 3 c''2 c''2"
             musicStyle: ({ repeatPlayCountShow: true, repeatPlayCountPreset: 2 })
-            title: qsTrc("notation/engravingoptions", "Minimum distance from notes and signs")
-            hint: qsTrc("notation/engravingoptions",
-                        "Least vertical gap between a play count text and the notes or other signs which lie between " +
-                        "it and the staff.")
+            title: qsTrc("notation/engravingoptions", "Least gap to notes and signs")
+            hint: qsTrc("notation/engravingoptions", "Vertical.")
             step: 0.1
             enabled: Boolean(page.value("repeatPlayCountShow"))
         }
@@ -232,20 +210,16 @@ EoPage {
             sid: "repeatTextBarlinePadding"
             music: "\\instruments 2 \\spanBarlines \\systemObjects 2 c''4 | c''4 \\jump \"D.C.\""
             musicStyle: ({ enableVerticalSpread: false, staffDistance: 3.5, minVerticalDistance: 0.5 })
-            title: qsTrc("notation/engravingoptions", "Distance from the barline on lower staves")
+            title: qsTrc("notation/engravingoptions", "To the barline, on lower staves")
             hint: qsTrc("notation/engravingoptions",
-                        "A jump or marker which is shown on a staff below the top one keeps this distance from the " +
-                        "barline coming down from the staff above; given for 10 pt text and growing with the text " +
-                        "size.")
+                        "Where the barline comes down from the staff above. At 10 pt; grows with the font.")
             max: 3
         }
 
         EoChoice {
             sid: "repeatLeftPlacement"
             title: qsTrc("notation/engravingoptions", "Markers: position")
-            hint: qsTrc("notation/engravingoptions",
-                        "Side of the staff on which markers (Segno, Coda, Fine, To Coda…) are placed, unless one is " +
-                        "flipped by hand.")
+            hint: qsTrc("notation/engravingoptions", "Segno, Coda, Fine, To Coda. Those flipped by hand stay.")
             choices: [
                 { value: 0, title: qsTrc("notation/engravingoptions", "Above") },
                 { value: 1, title: qsTrc("notation/engravingoptions", "Below") }
@@ -255,9 +229,7 @@ EoPage {
         EoChoice {
             sid: "repeatRightPlacement"
             title: qsTrc("notation/engravingoptions", "Jumps: position")
-            hint: qsTrc("notation/engravingoptions",
-                        "Side of the staff on which jumps (D.C., D.S. al Coda…) are placed, unless one is flipped by " +
-                        "hand.")
+            hint: qsTrc("notation/engravingoptions", "D.C., D.S. al Coda and so on. Those flipped by hand stay.")
             choices: [
                 { value: 0, title: qsTrc("notation/engravingoptions", "Above") },
                 { value: 1, title: qsTrc("notation/engravingoptions", "Below") }
@@ -267,10 +239,8 @@ EoPage {
         EoNumber {
             sid: "repeatMinDistance"
             music: "\\segno a'''2 a'''2 | a'''2 \\jump \"D.S.\""
-            title: qsTrc("notation/engravingoptions", "Minimum distance from notes and signs")
-            hint: qsTrc("notation/engravingoptions",
-                        "Least vertical gap between a jump or marker and the notes or other signs which lie between " +
-                        "it and the staff.")
+            title: qsTrc("notation/engravingoptions", "Least gap to notes and signs")
+            hint: qsTrc("notation/engravingoptions", "Vertical.")
             step: 0.1
         }
     }

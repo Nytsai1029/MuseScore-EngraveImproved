@@ -39,8 +39,8 @@ EoPage {
 
         EoGrid {
             hint: qsTrc("notation/engravingoptions",
-                        "Aligned letters stand in a row at one height, together with a tapping ‘T’ on the first note " +
-                        "of the slur.")
+                        "Aligned letters of one slur stand at the same height, with a tapping ‘T’ on its first " +
+                        "note.")
             rowTitles: [
                 qsTrc("notation/engravingoptions", "Show ‘H’ and ‘P’"),
                 qsTrc("notation/engravingoptions", "Align the letters of one slur")
@@ -88,7 +88,7 @@ EoPage {
             sid: "hopoUpperCase"
             musicStyle: ({ hopoShowOnStandardStaves: true })
             title: qsTrc("notation/editstyle/hammeronpulloff", "Case")
-            hint: qsTrc("notation/engravingoptions", "‘H’ and ‘P’, or ‘h’ and ‘p’.")
+            hint: qsTrc("notation/engravingoptions", "H and P, or h and p.")
             choices: [
                 { value: true, title: qsTrc("notation/engravingoptions", "Upper case") },
                 { value: false, title: qsTrc("notation/engravingoptions", "Lower case") }
@@ -100,8 +100,7 @@ EoPage {
             sid: "hopoShowAll"
             musicStyle: ({ hopoShowOnStandardStaves: true })
             title: qsTrc("notation/editstyle/hammeronpulloff", "Consecutive hammer-ons/pull-offs")
-            hint: qsTrc("notation/engravingoptions",
-                        "What is written when one slur covers several hammer-ons or pull-offs in a row.")
+            hint: qsTrc("notation/engravingoptions", "For several hammer-ons or pull-offs in a row under one slur.")
             presentation: "list"
             choices: [
                 { value: true, title: qsTrc("notation/engravingoptions",
@@ -116,10 +115,8 @@ EoPage {
             sid: "hopoTextVerticalPadding"
             music: "\\hopoOn e'4( g'4) \\hopoOff r2"
             musicStyle: ({ hopoShowOnStandardStaves: true })
-            title: qsTrc("notation/engravingoptions", "Gap between the letters and the slur")
-            hint: qsTrc("notation/engravingoptions",
-                        "Vertical gap between an ‘H’ or ‘P’ and the slur, or whatever else lies next to it; the " +
-                        "letters also stay at least this far outside the staff.")
+            title: qsTrc("notation/engravingoptions", "Letters to the slur")
+            hint: qsTrc("notation/engravingoptions", "Vertical gap; also to the staff.")
             max: 3
             step: 0.05
             enabled: Boolean(page.value("hopoShowOnStandardStaves")) || Boolean(page.value("hopoShowOnTabStaves"))
@@ -129,10 +126,8 @@ EoPage {
             sid: "hopoTextNoteDistanceRatio"
             music: "\\hopoOn \\stemUp g''4( a''4) \\hopoOff r2"
             musicStyle: ({ hopoShowOnStandardStaves: true })
-            title: qsTrc("notation/engravingoptions", "Least distance of the letters from the notes")
-            hint: qsTrc("notation/engravingoptions",
-                        "The letter keeps at least this distance from the nearer of its two notes, given as a " +
-                        "multiple of ‘Gap between the letters and the slur’.")
+            title: qsTrc("notation/engravingoptions", "Letters to the notes")
+            hint: qsTrc("notation/engravingoptions", "Least gap, as a multiple of the value above.")
             max: 6
             step: 0.1
             decimals: 1
@@ -239,10 +234,8 @@ EoPage {
             sid: "lhTappingSlurTopAndBottomNoteOnTab"
             music: "\\tab e'4 <g' c''>4 \\tapping left r2"
             musicStyle: ({ lhTappingShowItemsTab: 0 })
-            title: qsTrc("notation/engravingoptions", "On tablature, slur both the top and the bottom note of a chord")
-            hint: qsTrc("notation/engravingoptions",
-                        "Off: a chord tapped with the left hand gets a single half slur, on its top note. Only where " +
-                        "left-hand taps are shown with a half slur on tablature staves.")
+            title: qsTrc("notation/engravingoptions", "Tablature chords: half slur on top and bottom note")
+            hint: qsTrc("notation/engravingoptions", "Off: only on the top note.")
             enabled: page.value("lhTappingShowItemsTab") !== 1
         }
 
@@ -250,9 +243,8 @@ EoPage {
             sid: "lhTappingDotMag"
             music: "e'4 g'4 \\tapping left a'4 \\tapping left r4"
             musicStyle: ({ lhTappingShowItemsNormalStave: 2, lhTappingSymbolNormalStave: 0 })
-            title: qsTrc("notation/engravingoptions", "Size of the left-hand tapping dot")
-            hint: qsTrc("notation/engravingoptions",
-                        "As a fraction of the dot’s normal size in the music font; 0.5 is half size.")
+            title: qsTrc("notation/engravingoptions", "Left-hand tapping dot: size")
+            hint: qsTrc("notation/engravingoptions", "0.5 is half the size of the font’s dot.")
             min: 0.2
             max: 2
             enabled: (page.value("lhTappingShowItemsNormalStave") !== 0 && page.value("lhTappingSymbolNormalStave") === 0)

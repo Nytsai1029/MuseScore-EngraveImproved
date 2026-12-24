@@ -93,10 +93,18 @@ Item {
         if (musicInfo.showsPage) {
             return innerWidth / naturalWidth
         }
-        return Math.max(0.8, Math.min(2.6, innerWidth / naturalWidth))
+
+        //! NOTE: a small detail is shown larger, so that it can be seen: then the picture is scrolled to it
+        const detailZoom = card.hasEffect && card.changeDetail > 0
+                           ? Math.min(largestDetailZoom, seenDetail / card.changeDetail) : 0
+        return Math.max(0.8, Math.min(2.6, innerWidth / naturalWidth), detailZoom)
     }
     readonly property real fit: isFitFrozen ? frozenFit : liveFit
     readonly property real zoom: userScale * fit
+
+    //! NOTE: the zoom at which a detail of one staff space is seen well, and the most a picture is enlarged for one
+    readonly property real seenDetail: 1.1
+    readonly property real largestDetailZoom: 4.4
 
     readonly property int sideMargin: 18
 
@@ -193,18 +201,63 @@ Item {
                                                    || (Boolean(root.section) && Boolean(root.section.showsControlPoints))
     readonly property bool canShowGuides: (Boolean(card.activeSid) && card.hasEffect) || showsControlPointsFlag
 
+    //! NOTE: what a distance measures on the picture, with the value which the picture shows at the moment
+    readonly property string dimensionText: {
+        root.optionsModel.revision
+        if (!card.hasDimension || !Boolean(root.styleItem)) {
+            return ""
+        }
+
+        const value = card.shownValue !== undefined ? card.shownValue : root.styleItem.value
+        if (value !== undefined && value !== null && value.x !== undefined && value.y !== undefined) {
+            const decimals = root.option.decimals !== undefined ? root.option.decimals : 2
+            const coordinate = Number(card.isDimensionHorizontal ? value.x : value.y)
+            return coordinate.toFixed(decimals) + " " + qsTrc("global", "sp")
+        }
+        return formatOptionValue(value)
+    }
+
+    //! NOTE: an option which was just chosen shows what it does, once
+    property bool isDemonstrationDue: false
+
+    function announceOption() {
+        card.clearCompareToggles()
+        demonstrationTimer.stop()
+        isDemonstrationDue = Boolean(effectiveSid)
+        demonstrateWhenReady()
+    }
+
+    function demonstrateWhenReady() {
+        if (isDemonstrationDue && card.hasEffect) {
+            isDemonstrationDue = false
+            demonstrationTimer.restart()
+        }
+    }
+
+    Timer {
+        id: demonstrationTimer
+        interval: 300
+        onTriggered: card.demonstrate()
+    }
+
+    Connections {
+        target: root.optionsModel
+
+        //! NOTE: whoever changes a value looks at the result, not at a demonstration
+        function onRevisionChanged() {
+            root.isDemonstrationDue = false
+            demonstrationTimer.stop()
+        }
+    }
+
     onPageChanged: {
         userScale = 1.0
-        card.clearCompareToggles()
+        announceOption()
     }
 
-    onOptionChanged: {
-        card.clearCompareToggles()
-    }
+    onOptionChanged: announceOption()
 
-    onEffectiveSidChanged: {
-        card.clearCompareToggles()
-    }
+    onEffectiveSidChanged: announceOption()
 
     StyledFlickable {
         id: previewFlickable
@@ -252,8 +305,11 @@ Item {
                              || root.isCurveField
                 showsHandles: Boolean(root.dialogState) && root.dialogState.showsHandles
                 showsControlPoints: Boolean(root.dialogState) && root.dialogState.showsHandles && root.showsControlPointsFlag
-                showingProbed: card.compareHeld
                 showingDefault: card.defaultHeld
+                showsDimension: Boolean(root.option) && root.option.showsDimension !== false
+                dimensionText: root.dimensionText
+
+                onHasEffectChanged: root.demonstrateWhenReady()
 
                 userScale: root.userScale
                 canShowGuides: root.canShowGuides
@@ -292,10 +348,8 @@ Item {
                                ? qsTrc("notation/engravingoptions", "Default: %1").arg(root.defaultValueLabel)
                                : qsTrc("notation/engravingoptions", "Default")
                     }
-                    if (card.compareHeld) {
-                        return Boolean(root.probeValueLabel)
-                               ? qsTrc("notation/engravingoptions", "Preview: %1").arg(root.probeValueLabel)
-                               : qsTrc("notation/engravingoptions", "Preview")
+                    if (card.isShowingChange && !card.hasDimension && Boolean(root.probeValueLabel)) {
+                        return root.currentValueLabel + " → " + root.probeValueLabel
                     }
                     return ""
                 }
@@ -491,7 +545,8 @@ Item {
                         horizontalAlignment: Text.AlignLeft
                         wrapMode: Text.WordWrap
 
-                        visible: Boolean(root.option) && Boolean(root.option.hint)
+                        //! NOTE: the row of an option has its hint already; a cell of a grid shows it only here
+                        visible: Boolean(root.option) && Boolean(root.option.hint) && Boolean(root.option.grid)
                         text: Boolean(root.option) ? root.option.hint : ""
                         font: AtStyle.font(12)
                         color: AtStyle.text2

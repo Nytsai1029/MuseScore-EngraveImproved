@@ -72,11 +72,11 @@ StyledDialogView {
     //! NOTE: the widths of the side columns while the dialog is open: from the state at first,
     //! moved live by the handles and written back to the state when a drag ends;
     //! a stored width which does not fit the window is clamped where it is used
-    readonly property int defaultSidebarWidth: Math.max(280, dialogState.defaultSidebarWidth)
-    property int sidebarWidth: dialogState.sidebarWidth === dialogState.defaultSidebarWidth
+    readonly property int defaultSidebarWidth: Math.max(280, eoDialogState.defaultSidebarWidth)
+    property int sidebarWidth: eoDialogState.sidebarWidth === eoDialogState.defaultSidebarWidth
                                ? defaultSidebarWidth
-                               : dialogState.sidebarWidth
-    property int previewWidth: dialogState.previewWidth
+                               : eoDialogState.sidebarWidth
+    property int previewWidth: eoDialogState.previewWidth
     readonly property bool hasPreviewPane: eoModel.isLoaded && (root.isFiltered || root.currentPage.hasPreview)
     readonly property real sidebarWidthShown: {
         const maxSidebar = Math.min(360, root.width - (hasPreviewPane ? 300 : 0) - 440)
@@ -314,7 +314,7 @@ StyledDialogView {
 
         root.currentPageIndex = pageIndex
         root.currentSubPageCode = ""
-        dialogState.lastPageCode = pages[pageIndex].code
+        eoDialogState.lastPageCode = pages[pageIndex].code
     }
 
     //! NOTE: a page which a link of another page asks for, with what it is to show
@@ -332,7 +332,7 @@ StyledDialogView {
             }
             root.currentPageIndex = idx
             root.currentSubPageCode = subPageCode
-            dialogState.lastPageCode = pages[idx].code
+            eoDialogState.lastPageCode = pages[idx].code
         }
     }
 
@@ -352,11 +352,11 @@ StyledDialogView {
 
         var pageIndex = pagesList.indexOfCode(root.currentPageCode)
         if (pageIndex < 0) {
-            pageIndex = pagesList.indexOfCode(dialogState.lastPageCode)
+            pageIndex = pagesList.indexOfCode(eoDialogState.lastPageCode)
         }
 
         root.currentPageIndex = Math.max(0, pageIndex)
-        dialogState.lastPageCode = pages[root.currentPageIndex].code
+        eoDialogState.lastPageCode = pages[root.currentPageIndex].code
         Qt.callLater(markBackdropDirty)
     }
 
@@ -406,7 +406,7 @@ StyledDialogView {
 
     //! NOTE: how the dialog was left — its page, its handle switch and the widths of its side columns
     EngravingOptionsDialogState {
-        id: dialogState
+        id: eoDialogState
     }
 
     EngravingOptionsNavigation {
@@ -541,7 +541,7 @@ StyledDialogView {
 
                     session: eoSession
                     optionsModel: eoModel
-                    dialogState: dialogState
+                    dialogState: eoDialogState
 
                     navigationPanel: pageNavPanel
                 }
@@ -622,7 +622,7 @@ StyledDialogView {
                 value: root.previewWidthShown
                 minimum: 300
                 maximum: Math.max(300, Math.min(760, root.width - root.contentLeft - 420))
-                defaultValue: dialogState.defaultPreviewWidth
+                defaultValue: eoDialogState.defaultPreviewWidth
 
                 visible: previewPaneLoader.visible
 
@@ -630,7 +630,7 @@ StyledDialogView {
                     root.previewWidth = Math.round(width)
                 }
                 onDropped: {
-                    dialogState.previewWidth = root.previewWidth
+                    eoDialogState.previewWidth = root.previewWidth
                 }
             }
 
@@ -793,7 +793,7 @@ StyledDialogView {
                 root.sidebarWidth = Math.round(width)
             }
             onDropped: {
-                dialogState.sidebarWidth = root.sidebarWidth
+                eoDialogState.sidebarWidth = root.sidebarWidth
             }
         }
 

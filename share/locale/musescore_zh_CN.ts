@@ -54541,12 +54541,12 @@ The score will be saved as:
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="192"/>
         <source>Maximum slant (sp)</source>
-        <translation>最大斜率（谱间）</translation>
+        <translation>最大斜度（谱间）</translation>
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="420"/>
         <source>Slant by interval (sp)</source>
-        <translation>按音程设定斜率（谱间）</translation>
+        <translation>按音程设定斜度（谱间）</translation>
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="251"/>
@@ -55101,6 +55101,6180 @@ The score will be saved as:
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="217"/>
         <source>The stems under a beam which crosses between staves stand at equal distances, whatever the other voices do. Where an accidental or a clef needs more room, only that distance gets wider.</source>
         <translation>跨谱表符杠下的符干保持等距，不受其他声部影响。变音记号或谱号需要更多空间时，只加宽该处的间距。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="42"/>
+        <source>Accidental to its note</source>
+        <translation>变音记号到音符</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="43"/>
+        <source>Gap to the notehead on its right.</source>
+        <translation>与右侧符头之间的间隙。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="52"/>
+        <source>Accidental to accidental</source>
+        <translation>变音记号到变音记号</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="53"/>
+        <source>Sideways gap between two columns in a chord.</source>
+        <translation>和弦中相邻两列之间的横向间隙。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="62"/>
+        <source>Vertical gap needed to share a column</source>
+        <translation>排在同一列所需的上下间隙</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="63"/>
+        <source>With less room, one of the two moves to the next column.</source>
+        <translation>上下间隙不足时，其中一个移到下一列。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="72"/>
+        <source>The same for two sharps</source>
+        <translation>升号之间：同列所需的上下间隙</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="73"/>
+        <source>Sharps may stand closer than other accidentals.</source>
+        <translation>升号之间可以比其他变音记号靠得更近。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="81"/>
+        <source>Vertical gap needed to pass a notehead or stem</source>
+        <translation>越过符头或符干所需的上下间隙</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="82"/>
+        <source>With this much room the accidental may stand above or below it instead of to its left.</source>
+        <translation>间隙足够时，变音记号可以排在其上方或下方，不必停在左侧。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="91"/>
+        <source>Extra gap beside a natural</source>
+        <translation>还原号旁额外加宽</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="92"/>
+        <source>Keeps its strokes from merging with a stem or a neighbouring natural or flat.</source>
+        <translation>避免它的竖线与符干、相邻的还原号或降号连成一片。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="101"/>
+        <source>Flat to a lower notehead</source>
+        <translation>降号到较低的符头</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="102"/>
+        <source>A flat may come this close to a notehead below its own note.</source>
+        <translation>降号可以这么近地靠向低于自身音符的符头。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="114"/>
+        <source>Accidental touches the ledger line</source>
+        <translation>变音记号贴住加线</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="115"/>
+        <source>Off: the gaps below are kept.</source>
+        <translation>关闭：按下面的间隙排布。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="122"/>
+        <source>How far it reaches into the ledger line</source>
+        <translation>伸入加线的长度</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="123"/>
+        <source>Closes the hairline between them.</source>
+        <translation>避免两者之间露出细缝。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="134"/>
+        <source>Sharp or natural to any ledger line, at least</source>
+        <translation>升号、还原号到加线的最小间隙</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="135"/>
+        <source>Also where the outline of the sign would leave room. Flats may pass ledger lines.</source>
+        <translation>即使记号轮廓留有空位也保持此间隙；降号可以越过加线。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="146"/>
+        <source>Accidental to the ledger line beside it</source>
+        <translation>变音记号到旁边的加线</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="147"/>
+        <source>A flat keeps no gap to the lines below its note.</source>
+        <translation>降号与低于自身音符的加线之间不留间隙。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="159"/>
+        <source>Keep the accidentals of a second side by side</source>
+        <translation>二度的两个变音记号相邻排列</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="160"/>
+        <source>They stand in neighbouring columns whatever the usual order.</source>
+        <translation>固定排在相邻两列，不受通常次序影响。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="166"/>
+        <source>Align octaves in wide chords</source>
+        <translation>大跨度和弦中对齐八度</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="167"/>
+        <source>Equal accidentals an octave apart share a column even when the chord is split into several stacks.</source>
+        <translation>和弦被拆成几个堆叠时，相隔八度的相同变音记号仍排在同一列。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="175"/>
+        <source>Align octaves when a notehead is displaced</source>
+        <translation>符头错位时仍对齐八度</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="176"/>
+        <source>Although one of the two notes stands on the other side of the stem.</source>
+        <translation>即使其中一个音因二度而排在符干另一侧。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="183"/>
+        <source>Keep each accidental near its own notehead</source>
+        <translation>每个变音记号靠近自己的符头</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="184"/>
+        <source>With noteheads on both sides of the stem, those on the right are placed first.</source>
+        <translation>符头分列符干两侧时，先排右侧符头的变音记号。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="191"/>
+        <source>Interval which starts a new stack</source>
+        <translation>从多大音程起另起一叠</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="192"/>
+        <source>In scale steps: 6 is a seventh. Accidentals further apart begin close to the notes again.</source>
+        <translation>以音级计：6 即七度。相隔更远时，下方的变音记号重新从靠近音符处排起。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="203"/>
+        <source>Zigzag order up to this many accidentals</source>
+        <translation>不超过几个时用交错次序</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="204"/>
+        <source>Top, bottom, second from the top, and so on.</source>
+        <translation>即最上、最下、次上……依次排列。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="213"/>
+        <source>Compact order from more than this many</source>
+        <translation>超过几个时用紧凑次序</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="214"/>
+        <source>Every column is filled as far as possible. In between, the order with fewer columns is taken.</source>
+        <translation>每列尽量排满；介于两者之间时取列数较少的次序。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="226"/>
+        <source>Difference in reach which splits a stack</source>
+        <translation>靠近程度差多少时拆成两叠</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="227"/>
+        <source>If some accidentals can stand closer to the notes than the rest by more than this, they are placed first.</source>
+        <translation>部分变音记号能比其余的更靠近音符且相差超过此值时，先单独排它们。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="241"/>
+        <source>Align accidentals which are nearly in line</source>
+        <translation>接近对齐时拉齐</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="242"/>
+        <source>Equal accidentals of a column line up when they differ sideways by less than this.</source>
+        <translation>同列相同的变音记号，横向相差小于此值时对齐。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="251"/>
+        <source>Align displaced octaves up to this difference</source>
+        <translation>错位八度：相差多少以内才对齐</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="252"/>
+        <source>Only with ‘Align octaves when a notehead is displaced’.</source>
+        <translation>仅在开启“符头错位时仍对齐八度”时有效。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="261"/>
+        <source>Tucking accidentals into each other saves a column.</source>
+        <translation>让变音记号互相嵌入，节省一列的宽度。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="267"/>
+        <source>Tuck a flat under the accidental a fourth above</source>
+        <translation>降号嵌入上方四度的变音记号之下</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="268"/>
+        <source>Under a flat or a natural. Off: it stands fully to the left.</source>
+        <translation>上方为降号或还原号时；关闭则完全排在左侧。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="275"/>
+        <source>Flat under a flat</source>
+        <translation>降号在降号之下</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="276"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="288"/>
+        <source>Sideways gap; negative overlaps.</source>
+        <translation>横向间隙；负值表示重叠。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="287"/>
+        <source>Flat under a natural</source>
+        <translation>降号在还原号之下</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="300"/>
+        <source>They interlock although their outlines are closer than usual.</source>
+        <translation>两者相互嵌入，尽管轮廓比通常更近。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="310"/>
+        <source>Remind of accidentals in the next measure</source>
+        <translation>下一小节显示提示性变音记号</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="311"/>
+        <source>The first time an altered note comes back in the next measure. Not after a change of key.</source>
+        <translation>上一小节变化过的音在下一小节首次出现时提示；转调之后不加。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="319"/>
+        <source>Put these reminders in parentheses</source>
+        <translation>提示性变音记号加圆括号</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="327"/>
+        <source>Use the font’s own signs with parentheses</source>
+        <translation>使用字体自带的带括号记号</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="328"/>
+        <source>Tighter. Off: parentheses are added at the distance below.</source>
+        <translation>括号更紧凑；关闭则按下面的间距另加括号。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="335"/>
+        <source>Gap inside the brackets</source>
+        <translation>括号内的间隙</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/AccidentalsPage.qml" line="336"/>
+        <source>Between the accidental and its parentheses or brackets. Not for the font’s own signs.</source>
+        <translation>变音记号与圆括号、方括号之间；不影响字体自带的记号。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SystemPage.qml" line="52"/>
+        <source>Thickness of the heavy vertical line.</source>
+        <translation>粗竖线的粗细。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SystemPage.qml" line="60"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SystemPage.qml" line="82"/>
+        <source>Gap to the line which joins the staves at the start of a system.</source>
+        <translation>到行首连接各谱表的竖线的间隙。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SystemPage.qml" line="71"/>
+        <source>Only with the music fonts Emmentaler and Gonville. Other fonts bring their own brace; use ‘Brace width’ below.</source>
+        <translation>仅用于 Emmentaler 与 Gonville 字体；其他字体自带花连谱号，请用下面的“花连谱号宽度”。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SystemPage.qml" line="107"/>
+        <source>Put brackets into the left margin</source>
+        <translation>连谱号伸入左页边距</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SystemPage.qml" line="108"/>
+        <source>On: the staves begin at the margin and the brackets stand outside. Off: the staves move in to make room. Only without instrument names.</source>
+        <translation>开启：谱表从页边距开始，连谱号伸到外面；关闭：谱表右移让出位置。仅在没有乐器名称时有效。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SystemPage.qml" line="116"/>
+        <source>How far a bracket goes beyond the staves</source>
+        <translation>直连谱号超出谱表的长度</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SystemPage.qml" line="117"/>
+        <source>Up to where its curved tips begin. For all music fonts except Leland.</source>
+        <translation>量到卷钩开始处；用于 Leland 以外的音乐字体。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SystemPage.qml" line="125"/>
+        <source>How far a bracket goes beyond the staves (Leland)</source>
+        <translation>直连谱号超出谱表的长度（Leland）</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SystemPage.qml" line="126"/>
+        <source>Up to where its curved tips begin. For the music font Leland.</source>
+        <translation>量到卷钩开始处；用于音乐字体 Leland。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SystemPage.qml" line="134"/>
+        <source>Square bracket: length of the hooks</source>
+        <translation>辅助连谱号：折钩长度</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SystemPage.qml" line="135"/>
+        <source>Also how far it stands from the staves.</source>
+        <translation>也是它与谱表的距离。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SystemPage.qml" line="142"/>
+        <source>Line bracket: thickness</source>
+        <translation>线条连谱号：粗细</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SystemPage.qml" line="143"/>
+        <source>Relative to the straight bracket: 0.67 is two thirds of it.</source>
+        <translation>相对直连谱号的粗细：0.67 即三分之二。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SystemPage.qml" line="153"/>
+        <source>Smaller is slimmer. The more staves a brace joins, the wider it gets. Not for Emmentaler and Gonville.</source>
+        <translation>数值越小越瘦；所连的谱表越多，花连谱号越宽。不用于 Emmentaler 与 Gonville。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SystemPage.qml" line="166"/>
+        <source>Square bracket: thickness</source>
+        <translation>辅助连谱号：粗细</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SystemPage.qml" line="167"/>
+        <source>In multiples of the staff line thickness.</source>
+        <translation>谱线粗细的多少倍。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SystemPage.qml" line="176"/>
+        <source>The pair of slanted strokes which separates two systems of a large score.</source>
+        <translation>大型总谱中分隔两个谱行组的一对斜线。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SystemPage.qml" line="197"/>
+        <source>At the left margin, between two systems on the same page.</source>
+        <translation>画在左页边距处、同一页的两个谱行组之间。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SystemPage.qml" line="232"/>
+        <source>At the right margin, between two systems on the same page.</source>
+        <translation>画在右页边距处、同一页的两个谱行组之间。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/MeasureNumberPage.qml" line="51"/>
+        <source>Number the first measure too</source>
+        <translation>第一小节也标小节号</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/MeasureNumberPage.qml" line="52"/>
+        <source>Also the first measure of every section. With a regular interval, the numbers become 1, 6, 11… instead of 5, 10, 15…</source>
+        <translation>每个分节的第一小节同样适用。按固定间隔标注时，会变成第 1、6、11……小节，而不是第 5、10、15……小节。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/MeasureNumberPage.qml" line="64"/>
+        <source>Once at the start of every system, or every few measures wherever they fall.</source>
+        <translation>每个谱行组开头标一次，或每隔几小节标一次。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/MeasureNumberPage.qml" line="78"/>
+        <source>5 numbers the measures 5, 10, 15… Only with ‘At a regular interval’.</source>
+        <translation>5 即标在第 5、10、15……小节；仅用于“按固定间隔”。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/MeasureNumberPage.qml" line="93"/>
+        <source>Above the top staff, below the bottom staff, at the staves which also show tempo and rehearsal marks, or at every staff.</source>
+        <translation>最上方谱表之上、最下方谱表之下、标有速度与排练号的谱表，或每一个谱表。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/MeasureNumberPage.qml" line="111"/>
+        <source>Sets font, size and frame. ‘Measure number (alternate)’ is a second, bold and framed one.</source>
+        <translation>决定字体、字号与边框；“小节号（间隔）”是另一种加粗带框的样式。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/MeasureNumberPage.qml" line="144"/>
+        <source>Only with ‘On all staves’.</source>
+        <translation>仅用于“在所有谱表上”。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/MeasureNumberPage.qml" line="157"/>
+        <source>Which side of the number stands at the barline or measure.</source>
+        <translation>数字的哪一侧对准小节线或小节。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/MeasureNumberPage.qml" line="176"/>
+        <source>To the barline, or into the measure after its clef and signatures.</source>
+        <translation>对准小节线，或对准小节内谱号、调号之后的位置。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/MeasureNumberPage.qml" line="199"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/MeasureNumberPage.qml" line="375"/>
+        <source>Sideways and up or down; negative goes up.</source>
+        <translation>横向与纵向的偏移；纵向负值向上。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/MeasureNumberPage.qml" line="212"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/MeasureNumberPage.qml" line="388"/>
+        <source>Sideways and up or down; positive goes down.</source>
+        <translation>横向与纵向的偏移；纵向正值向下。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/MeasureNumberPage.qml" line="226"/>
+        <source>Used with ‘Measure number (alternate)’; negative goes up.</source>
+        <translation>用于“小节号（间隔）”样式；纵向负值向上。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/MeasureNumberPage.qml" line="241"/>
+        <source>Used with ‘Measure number (alternate)’; positive goes down.</source>
+        <translation>用于“小节号（间隔）”样式；纵向正值向下。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/MeasureNumberPage.qml" line="251"/>
+        <source>Extra distance on a one-line staff</source>
+        <translation>单线谱表上的额外距离</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/MeasureNumberPage.qml" line="252"/>
+        <source>There the barlines reach beyond the line, so the numbers start further out.</source>
+        <translation>单线谱表的小节线伸出谱线之外，因此小节号从更远处算起。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/MeasureNumberPage.qml" line="270"/>
+        <source>Least gap to a barline between staves</source>
+        <translation>与贯通小节线的最小间隙</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/MeasureNumberPage.qml" line="271"/>
+        <source>A number which would touch the barline moves sideways. Centred numbers stay.</source>
+        <translation>会碰到贯通小节线的小节号横向移开；居中的不移动。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/MeasureNumberPage.qml" line="288"/>
+        <source>Between the number and what stands between it and the staff.</source>
+        <translation>小节号与谱表之间如有其他内容，至少留出这么多。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/MeasureNumberPage.qml" line="302"/>
+        <source>Show the measures a multimeasure rest covers</source>
+        <translation>标出多小节休止符包含的小节</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/MeasureNumberPage.qml" line="303"/>
+        <source>As 12–19.</source>
+        <translation>例如 12–19。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/MeasureNumberPage.qml" line="311"/>
+        <source>[12–19], (12–19) or 12–19.</source>
+        <translation>[12–19]、(12–19) 或 12–19。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/MeasureNumberPage.qml" line="325"/>
+        <source>Sets font and size.</source>
+        <translation>决定字体与字号。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/MeasureNumberPage.qml" line="348"/>
+        <source>At the left end, in the middle or at the right end of the measure.</source>
+        <translation>位于小节的左端、中间或右端。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/MeasureNumberPage.qml" line="399"/>
+        <source>Between the first and the last number, as the dash in 12–19.</source>
+        <translation>首末两个数字之间的字符，例如 12–19 中的短横。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/MeasureNumberPage.qml" line="413"/>
+        <source>Between the range and what stands between it and the staff.</source>
+        <translation>小节号范围与谱表之间如有其他内容，至少留出这么多。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ClefsKeyAndTimeSignaturesPage.qml" line="43"/>
+        <source>Clef at the start of every system</source>
+        <translation>每个谱行组开头都显示谱号</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ClefsKeyAndTimeSignaturesPage.qml" line="44"/>
+        <source>Off: only where it first appears or changes, as in jazz and studio parts.</source>
+        <translation>关闭：只在首次出现或更换处显示，常见于爵士乐和录音室分谱。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ClefsKeyAndTimeSignaturesPage.qml" line="52"/>
+        <source>Tablature clef only on the first system</source>
+        <translation>指法谱谱号只在首行显示</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ClefsKeyAndTimeSignaturesPage.qml" line="53"/>
+        <source>Tablature follows this switch alone.</source>
+        <translation>指法谱只受此开关控制。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ClefsKeyAndTimeSignaturesPage.qml" line="60"/>
+        <source>Announce a clef change at the end of the system</source>
+        <translation>行末提示下一行的换谱号</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ClefsKeyAndTimeSignaturesPage.qml" line="61"/>
+        <source>A small clef after which the next system begins with the new one. Off: also none at repeats and jumps.</source>
+        <translation>在上一行末尾用小谱号预告；关闭后，反复与跳转处也不提示。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ClefsKeyAndTimeSignaturesPage.qml" line="70"/>
+        <source>Where the clef changes exactly at an end-repeat barline.</source>
+        <translation>谱号恰在反复结束小节线处更换时，放在线前还是线后。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ClefsKeyAndTimeSignaturesPage.qml" line="81"/>
+        <source>For new tablature staves.</source>
+        <translation>指法谱谱表默认使用的谱号。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ClefsKeyAndTimeSignaturesPage.qml" line="97"/>
+        <source>Key signature at the start of every system</source>
+        <translation>每个谱行组开头都显示调号</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ClefsKeyAndTimeSignaturesPage.qml" line="98"/>
+        <source>Off: only where it first appears or changes.</source>
+        <translation>关闭：只在首次出现或更换处显示。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ClefsKeyAndTimeSignaturesPage.qml" line="105"/>
+        <source>Announce a key change at the end of the system</source>
+        <translation>行末提示下一行的新调号</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ClefsKeyAndTimeSignaturesPage.qml" line="106"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ClefsKeyAndTimeSignaturesPage.qml" line="228"/>
+        <source>Off: also none at repeats and jumps.</source>
+        <translation>关闭后，反复与跳转处也不提示。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ClefsKeyAndTimeSignaturesPage.qml" line="115"/>
+        <source>Which barlines before a change of key become double.</source>
+        <translation>转调之前的哪些小节线改为双小节线。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ClefsKeyAndTimeSignaturesPage.qml" line="128"/>
+        <source>Naturals which cancel the old key: none, before or after the new one.</source>
+        <translation>取消旧调号的还原号：不显示，或放在新调号之前、之后。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ClefsKeyAndTimeSignaturesPage.qml" line="156"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ClefsKeyAndTimeSignaturesPage.qml" line="167"/>
+        <source>Gap from one to the next; negative is tighter.</source>
+        <translation>相邻两个之间的间隙；负值更紧。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ClefsKeyAndTimeSignaturesPage.qml" line="178"/>
+        <source>Gap from one to the next.</source>
+        <translation>相邻两个之间的间隙。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ClefsKeyAndTimeSignaturesPage.qml" line="190"/>
+        <source>Wider where naturals meet the new key</source>
+        <translation>还原号与新调号相接处加宽</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ClefsKeyAndTimeSignaturesPage.qml" line="191"/>
+        <source>Multiplies the gap there; 1 leaves it as it is.</source>
+        <translation>该处间隙乘以此倍数；1 即不变。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ClefsKeyAndTimeSignaturesPage.qml" line="199"/>
+        <source>Let the accidentals interlock</source>
+        <translation>升降号互相嵌合</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ClefsKeyAndTimeSignaturesPage.qml" line="200"/>
+        <source>Sharps and naturals fit into each other’s outline. Off: they stand side by side at full width.</source>
+        <translation>升号、还原号嵌入彼此的轮廓；关闭则按完整宽度并排。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ClefsKeyAndTimeSignaturesPage.qml" line="209"/>
+        <source>Natural after sharps or flats</source>
+        <translation>升降号之后的还原号</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ClefsKeyAndTimeSignaturesPage.qml" line="210"/>
+        <source>The gap before it. Also used for other signs in custom key signatures.</source>
+        <translation>它前面的间隙；也用于自定义调号中的其他记号。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ClefsKeyAndTimeSignaturesPage.qml" line="227"/>
+        <source>Announce a time change at the end of the system</source>
+        <translation>行末提示下一行的新拍号</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ClefsKeyAndTimeSignaturesPage.qml" line="237"/>
+        <source>Which barlines before a change of time become double.</source>
+        <translation>换拍号之前的哪些小节线改为双小节线。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ClefsKeyAndTimeSignaturesPage.qml" line="250"/>
+        <source>Above or across: one large time signature for a group of staves. Choose the staves in the Layout panel.</source>
+        <translation>“上方”“横跨”：一组谱表共用一个大拍号；在“版面”面板中选择谱表。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ClefsKeyAndTimeSignaturesPage.qml" line="314"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ClefsKeyAndTimeSignaturesPage.qml" line="321"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ClefsKeyAndTimeSignaturesPage.qml" line="329"/>
+        <source>Width and height, 1 is normal. The lock keeps them equal.</source>
+        <translation>宽与高，1 为正常大小；锁定后两者保持相同。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ClefsKeyAndTimeSignaturesPage.qml" line="334"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ClefsKeyAndTimeSignaturesPage.qml" line="343"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ClefsKeyAndTimeSignaturesPage.qml" line="353"/>
+        <source>Extra gap between the two numbers.</source>
+        <translation>上下两个数字之间另加的间隙。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ClefsKeyAndTimeSignaturesPage.qml" line="361"/>
+        <source>Positive moves it down from the middle of the staff.</source>
+        <translation>从谱表中央起；正值向下。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ClefsKeyAndTimeSignaturesPage.qml" line="370"/>
+        <source>Negative moves it away from the staff; 0 touches it.</source>
+        <translation>负值远离谱表；0 为紧贴谱线。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ClefsKeyAndTimeSignaturesPage.qml" line="380"/>
+        <source>Positive moves it down from the top line of the group. No effect when it is centered.</source>
+        <translation>从该组顶线起，正值向下；居中时无效。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ClefsKeyAndTimeSignaturesPage.qml" line="394"/>
+        <source>For time signatures above the staves: centered over the barline, or starting right after it.</source>
+        <translation>用于谱表上方的拍号：以小节线为中心，或从小节线之后开始。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ClefsKeyAndTimeSignaturesPage.qml" line="409"/>
+        <source>For time signatures across the staves: from the top of the group, or in its middle.</source>
+        <translation>用于横跨谱表的拍号：从该组顶端排下，或位于正中。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ClefsKeyAndTimeSignaturesPage.qml" line="424"/>
+        <source>A courtesy time signature centered over the last barline: let it reach into the margin, align it with the margin, or move the barline in.</source>
+        <translation>以行末小节线为中心的提示拍号：伸入页边距、右端对齐页边距，或让小节线内缩。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ClefsKeyAndTimeSignaturesPage.qml" line="444"/>
+        <source>A courtesy time signature after the last barline: align it with the margin, or move the barline in.</source>
+        <translation>从行末小节线之后开始的提示拍号：右端对齐页边距，或让小节线内缩。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ClefsKeyAndTimeSignaturesPage.qml" line="461"/>
+        <source>When the music goes back to a place with another clef, key or time. Each needs its ‘Announce…’ switch above.</source>
+        <translation>乐曲跳回谱号、调号或拍号不同的地方时如何提示；须先开启上面对应的“行末提示”。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ClefsKeyAndTimeSignaturesPage.qml" line="480"/>
+        <source>Before the repeat barline, show what applies where the music goes back to.</source>
+        <translation>在反复小节线之前，标出返回处的谱号、调号或拍号。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ClefsKeyAndTimeSignaturesPage.qml" line="487"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ClefsKeyAndTimeSignaturesPage.qml" line="524"/>
+        <source>After the barline, show again what applies from here on.</source>
+        <translation>在小节线之后，重新标出此后生效的记号。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ClefsKeyAndTimeSignaturesPage.qml" line="494"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ClefsKeyAndTimeSignaturesPage.qml" line="532"/>
+        <source>Parentheses around those before the barline.</source>
+        <translation>小节线之前的加圆括号。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ClefsKeyAndTimeSignaturesPage.qml" line="501"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ClefsKeyAndTimeSignaturesPage.qml" line="540"/>
+        <source>Parentheses around those after the barline.</source>
+        <translation>小节线之后的加圆括号。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ClefsKeyAndTimeSignaturesPage.qml" line="509"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ClefsKeyAndTimeSignaturesPage.qml" line="548"/>
+        <source>If the same change applies to both, show it only before the barline.</source>
+        <translation>跳转处与后续都适用同一更改时，只在小节线之前标一次。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ClefsKeyAndTimeSignaturesPage.qml" line="516"/>
+        <source>At D.C., D.S. and similar, show what applies where the music jumps to.</source>
+        <translation>在 D.C.、D.S. 等处，标出跳转目标处的谱号、调号或拍号。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ClefsKeyAndTimeSignaturesPage.qml" line="556"/>
+        <source>Between end-repeat and start-repeat barlines</source>
+        <translation>放在反复结束与反复开始小节线之间</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ClefsKeyAndTimeSignaturesPage.qml" line="557"/>
+        <source>Clef, key and time changes. Off: after the start-repeat barline.</source>
+        <translation>指谱号、调号、拍号的更改；关闭则放在反复开始小节线之后。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ClefsKeyAndTimeSignaturesPage.qml" line="564"/>
+        <source>Only as high as the sign. Off: as high as the staff.</source>
+        <translation>只与记号等高；关闭则与谱表等高。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ChordSymbolsPage.qml" line="45"/>
+        <source>Standard: in the text font. Jazz: handwritten, with raised modifiers. Legacy: as before MuseScore 4.6. Custom file: your own style file.</source>
+        <translation>标准：使用文字字体；爵士：手写风格，修饰符上提；旧版：沿用 4.6 之前的画法；自定义文件：使用您自己的样式文件。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ChordSymbolsPage.qml" line="89"/>
+        <source>Standard: B♭, B. German: B♭, H. Full German: B, H, Fis, Es. Solfeggio: Do Re Mi. French: Do Ré Mi.</source>
+        <translation>标准：B♭、B；德式：B♭、H；完整德式：B、H、Fis、Es；唱名：Do Re Mi；法式：Do Ré Mi。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ChordSymbolsPage.qml" line="106"/>
+        <source>Off: as typed.</source>
+        <translation>关闭：保持键入时的大小写。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ChordSymbolsPage.qml" line="112"/>
+        <source>Lowercase roots of minor chords</source>
+        <translation>小调和弦根音小写</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ChordSymbolsPage.qml" line="113"/>
+        <source>As c for C minor; also diminished chords. Only with automatic capitalization.</source>
+        <translation>例如以 c 表示 C 小三和弦，减和弦同样；仅在自动大写时有效。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ChordSymbolsPage.qml" line="122"/>
+        <source>As C/e. Only with automatic capitalization.</source>
+        <translation>例如 C/e；仅在自动大写时有效。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ChordSymbolsPage.qml" line="130"/>
+        <source>As DO and FIS instead of Do and Fis. Only with automatic capitalization.</source>
+        <translation>例如 DO、FIS，而非 Do、Fis；仅在自动大写时有效。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ChordSymbolsPage.qml" line="146"/>
+        <source>Scale: relative to the root letter. Vertical offset: in % of the height of a capital letter; negative is up.</source>
+        <translation>缩放比：相对根音字母。垂直偏移：以大写字母高度的百分比计，负值向上。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ChordSymbolsPage.qml" line="208"/>
+        <source>Stack modifiers</source>
+        <translation>修饰符上下叠排</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ChordSymbolsPage.qml" line="209"/>
+        <source>Two or more stand above each other instead of in a row.</source>
+        <translation>两个以上时上下叠放，而不排成一行。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ChordSymbolsPage.qml" line="216"/>
+        <source>Stacked modifiers: scale</source>
+        <translation>叠排的修饰符：缩放</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ChordSymbolsPage.qml" line="217"/>
+        <source>Relative to the modifier scale above.</source>
+        <translation>相对上面的修饰符大小。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ChordSymbolsPage.qml" line="235"/>
+        <source>As A7/G on one line, or with the bass note lower.</source>
+        <translation>与和弦排在同一行（A7/G），或低音斜向下移。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ChordSymbolsPage.qml" line="246"/>
+        <source>Relative to the root letter.</source>
+        <translation>相对根音字母的大小。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ChordSymbolsPage.qml" line="258"/>
+        <source>Bass note further right after stacked modifiers</source>
+        <translation>叠排修饰符之后低音右移</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ChordSymbolsPage.qml" line="259"/>
+        <source>In heights of a capital letter. Also for 6/9 chords.</source>
+        <translation>以大写字母高度为单位；也用于 6/9 和弦。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ChordSymbolsPage.qml" line="267"/>
+        <source>Polychord line: thickness</source>
+        <translation>复和弦横线：粗细</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ChordSymbolsPage.qml" line="268"/>
+        <source>Of the line between the two chords.</source>
+        <translation>上下两个和弦之间的横线。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ChordSymbolsPage.qml" line="277"/>
+        <source>Polychord line: gap</source>
+        <translation>复和弦横线：间隙</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ChordSymbolsPage.qml" line="278"/>
+        <source>Above and below the line.</source>
+        <translation>横线上下各留的空白。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ChordSymbolsPage.qml" line="294"/>
+        <source>Which part of the symbol stands at the note.</source>
+        <translation>和弦符号的哪一部分对准音符。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ChordSymbolsPage.qml" line="305"/>
+        <source>All chord symbols of a system at one height</source>
+        <translation>同一行的和弦符号排在同一高度</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ChordSymbolsPage.qml" line="306"/>
+        <source>As high as the highest one. Also for fretboard diagrams. Off: each as close to the staff as it can.</source>
+        <translation>以最高的一个为准，品格图同样；关闭则各自尽量贴近谱表。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ChordSymbolsPage.qml" line="315"/>
+        <source>For chord symbols above a fretboard diagram.</source>
+        <translation>用于品格图上方的和弦符号。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ChordSymbolsPage.qml" line="327"/>
+        <source>Align without the modifiers</source>
+        <translation>对齐时不计修饰符</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ChordSymbolsPage.qml" line="328"/>
+        <source>Only what comes before them is centered or right-aligned.</source>
+        <translation>只按修饰符之前的部分居中或右对齐。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ChordSymbolsPage.qml" line="336"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/DynamicsHairpinsPage.qml" line="143"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/DynamicsHairpinsPage.qml" line="326"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FermatasPage.qml" line="58"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FiguredBassPage.qml" line="99"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FingeringPage.qml" line="135"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FretboardDiagramsPage.qml" line="87"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/MeasureNumberPage.qml" line="287"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/MeasureNumberPage.qml" line="412"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/OttavaPage.qml" line="166"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/PedalPage.qml" line="155"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RehearsalMarksPage.qml" line="82"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RepeatsPage.qml" line="193"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RepeatsPage.qml" line="242"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StaffTextPage.qml" line="82"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StaffTextPage.qml" line="129"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StaffTextPage.qml" line="167"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StaffTextPage.qml" line="197"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TempoTextPage.qml" line="83"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TempoTextPage.qml" line="160"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TextLinePage.qml" line="128"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TextLinePage.qml" line="231"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TrillPage.qml" line="99"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TrillPage.qml" line="149"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="101"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/VoltasPage.qml" line="106"/>
+        <source>Least gap to notes and signs</source>
+        <translation>与音符和记号的最小间隙</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ChordSymbolsPage.qml" line="337"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/DynamicsHairpinsPage.qml" line="144"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FermatasPage.qml" line="59"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FiguredBassPage.qml" line="100"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FingeringPage.qml" line="136"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FretboardDiagramsPage.qml" line="88"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/OttavaPage.qml" line="167"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/PedalPage.qml" line="156"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RehearsalMarksPage.qml" line="83"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RepeatsPage.qml" line="194"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RepeatsPage.qml" line="243"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StaffTextPage.qml" line="83"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StaffTextPage.qml" line="130"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StaffTextPage.qml" line="168"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StaffTextPage.qml" line="198"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StaffTextPage.qml" line="229"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StaffTextPage.qml" line="248"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TempoTextPage.qml" line="84"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TempoTextPage.qml" line="161"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TextLinePage.qml" line="129"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TextLinePage.qml" line="232"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TrillPage.qml" line="100"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TrillPage.qml" line="150"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/VoltasPage.qml" line="107"/>
+        <source>Vertical.</source>
+        <translation>垂直方向。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ChordSymbolsPage.qml" line="347"/>
+        <source>Chord symbol to chord symbol</source>
+        <translation>和弦符号之间</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ChordSymbolsPage.qml" line="348"/>
+        <source>Least gap; the notes move apart for it. Half of it to a barline.</source>
+        <translation>最小间隙，必要时拉开音符；到小节线为其一半。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ChordSymbolsPage.qml" line="360"/>
+        <source>Above a fretboard diagram</source>
+        <translation>在品格图上方</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ChordSymbolsPage.qml" line="361"/>
+        <source>From the nut. At small values, the least gap to the ○ and × marks counts instead.</source>
+        <translation>从弦枕量起；数值较小时，由到 ○、× 标记的最小间隙决定。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ChordSymbolsPage.qml" line="372"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ChordSymbolsPage.qml" line="473"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ChordSymbolsPage.qml" line="493"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FretboardDiagramsPage.qml" line="43"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/LetRingAndPalmMutePage.qml" line="63"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RehearsalMarksPage.qml" line="43"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StaffTextPage.qml" line="43"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StaffTextPage.qml" line="147"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StaffTextPage.qml" line="186"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StaffTextPage.qml" line="217"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StaffTextPage.qml" line="236"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TempoTextPage.qml" line="43"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TempoTextPage.qml" line="140"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TextLinePage.qml" line="43"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TextLinePage.qml" line="146"/>
+        <source>Those which were flipped by hand stay.</source>
+        <translation>手动翻转过的不受影响。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ChordSymbolsPage.qml" line="383"/>
+        <source>Sideways, and from the bottom staff line. Above the staff, the text style ‘Chord symbol’ sets it.</source>
+        <translation>横向，以及离底线的距离；谱表上方的位置由文本样式“和弦符号”决定。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ChordSymbolsPage.qml" line="393"/>
+        <source>For the text style ‘Chord symbol (alternate)’.</source>
+        <translation>用于文本样式“和弦符号（可选）”。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ChordSymbolsPage.qml" line="410"/>
+        <source>Literal: only the notes of the symbol. Jazz: as a jazz player would, with a few notes added or left out.</source>
+        <translation>原样：只演奏符号中的音；爵士：按爵士乐手的习惯增减个别音。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ChordSymbolsPage.qml" line="424"/>
+        <source>How the notes of the chord are spread.</source>
+        <translation>和弦各音如何分布。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ChordSymbolsPage.qml" line="441"/>
+        <source>How long the chord sounds.</source>
+        <translation>和弦响多久。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ChordSymbolsPage.qml" line="457"/>
+        <source>Writes the chord to finger in parentheses after each symbol, as E♭ (D) at fret 1. 0: none.</source>
+        <translation>在每个和弦后用圆括号注出实际按法，例如一品时 E♭ (D)；0 为不注。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ChordSymbolsPage.qml" line="484"/>
+        <source>Sideways, and from the bottom staff line. Above the staff, the text style ‘Roman numeral analysis’ sets it.</source>
+        <translation>横向，以及离底线的距离；谱表上方的位置由文本样式“罗马数字分析”决定。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ChordSymbolsPage.qml" line="505"/>
+        <source>Sideways, and from the bottom staff line. Above the staff, the text style ‘Nashville number’ sets it.</source>
+        <translation>横向，以及离底线的距离；谱表上方的位置由文本样式“纳什维尔数字”决定。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ArticulationsAndOrnamentsPage.qml" line="43"/>
+        <source>Also ornaments and fermatas. 100 % is normal.</source>
+        <translation>也包括装饰音记号与延长记号；100% 为正常大小。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ArticulationsAndOrnamentsPage.qml" line="53"/>
+        <source>Articulation to articulation</source>
+        <translation>运音法记号之间</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ArticulationsAndOrnamentsPage.qml" line="54"/>
+        <source>Vertical gap on the same note; also to slurs.</source>
+        <translation>同一音符上的垂直间隙；也用于与圆滑线之间。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ArticulationsAndOrnamentsPage.qml" line="62"/>
+        <source>To the notehead</source>
+        <translation>到符头</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ArticulationsAndOrnamentsPage.qml" line="63"/>
+        <source>Outside the staff. Inside it, dots and dashes sit in the middle of the next space.</source>
+        <translation>用于谱表之外；在谱表内，断奏点与保持音位于相邻谱间正中。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ArticulationsAndOrnamentsPage.qml" line="71"/>
+        <source>To the stem end</source>
+        <translation>到符干末端</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ArticulationsAndOrnamentsPage.qml" line="72"/>
+        <source>On the stem side; from the flag if there is one.</source>
+        <translation>用于符干一侧；有符尾时从符尾量起。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ArticulationsAndOrnamentsPage.qml" line="79"/>
+        <source>To the staff</source>
+        <translation>到谱表</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ArticulationsAndOrnamentsPage.qml" line="80"/>
+        <source>For signs which stand outside the staff, such as accents.</source>
+        <translation>用于须放在谱表外的记号，如重音。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ArticulationsAndOrnamentsPage.qml" line="88"/>
+        <source>At the stem end, a dot or dash stands over the stem, over the notehead, or in between.</source>
+        <translation>位于符干末端的断奏点、保持音：对准符干、对准符头，或在两者正中。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ArticulationsAndOrnamentsPage.qml" line="103"/>
+        <source>A dot or dash with an accent on the same note: next to the accent, or next to the notehead.</source>
+        <translation>同一音符既有断奏点（或保持音）又有重音时：与重音相聚，或紧贴符头。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ArticulationsAndOrnamentsPage.qml" line="118"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ArticulationsAndOrnamentsPage.qml" line="321"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ArticulationsAndOrnamentsPage.qml" line="364"/>
+        <source>Sideways gap to neighbours</source>
+        <translation>到左右相邻内容</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ArticulationsAndOrnamentsPage.qml" line="119"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ArticulationsAndOrnamentsPage.qml" line="322"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ArticulationsAndOrnamentsPage.qml" line="365"/>
+        <source>Kept when the notes are spaced.</source>
+        <translation>排列音符时保留。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ArticulationsAndOrnamentsPage.qml" line="127"/>
+        <source>Also avoid signs this far to the side</source>
+        <translation>左右多近的记号也要避开</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ArticulationsAndOrnamentsPage.qml" line="128"/>
+        <source>0: only what is right above or below.</source>
+        <translation>0 即只避开正上方、正下方的内容。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ArticulationsAndOrnamentsPage.qml" line="136"/>
+        <source>Automatic: on the notehead side, with several voices on the stem side; ornaments above, for voices 2 and 4 below.</source>
+        <translation>自动：在符头一侧，多声部时在符干一侧；装饰音在上方，第 2、4 声部在下方。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ArticulationsAndOrnamentsPage.qml" line="151"/>
+        <source>Dots and strokes for the right hand in lute music.</source>
+        <translation>鲁特琴谱中表示右手手指的圆点与竖线。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ArticulationsAndOrnamentsPage.qml" line="163"/>
+        <source>Up and down bow, harmonics, open and stopped, snap pizzicato…</source>
+        <translation>上弓、下弓、泛音、开音与闭音、巴托克拨弦等。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ArticulationsAndOrnamentsPage.qml" line="180"/>
+        <source>Off: on the notehead side like the others.</source>
+        <translation>关闭：与其他记号一样在符头一侧。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ArticulationsAndOrnamentsPage.qml" line="188"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ArticulationsAndOrnamentsPage.qml" line="196"/>
+        <source>Inside the staff and inside slurs. Off: outside, like accents.</source>
+        <translation>可位于谱表内、圆滑线内；关闭则像重音一样放在外面。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ArticulationsAndOrnamentsPage.qml" line="203"/>
+        <source>Accent closer to a staccato dot</source>
+        <translation>重音向断奏点靠拢</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ArticulationsAndOrnamentsPage.qml" line="204"/>
+        <source>So that both read as one sign. Outside the staff.</source>
+        <translation>使两者读作一个记号；用于谱表之外。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ArticulationsAndOrnamentsPage.qml" line="212"/>
+        <source>Tenuto beside a tie: further from the notehead</source>
+        <translation>保持音遇延音线：再远离符头</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ArticulationsAndOrnamentsPage.qml" line="213"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ArticulationsAndOrnamentsPage.qml" line="223"/>
+        <source>The tie passes between them.</source>
+        <translation>让延音线从两者之间穿过。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ArticulationsAndOrnamentsPage.qml" line="222"/>
+        <source>Staccato beside a tie: further from the notehead</source>
+        <translation>断奏点遇延音线：再远离符头</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ArticulationsAndOrnamentsPage.qml" line="235"/>
+        <source>Accidental to the ornament</source>
+        <translation>变音记号到装饰音记号</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ArticulationsAndOrnamentsPage.qml" line="236"/>
+        <source>Vertical gap to a trill or turn.</source>
+        <translation>与颤音、回音等的垂直间隙。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ArticulationsAndOrnamentsPage.qml" line="243"/>
+        <source>0.6 is 60 % of a normal accidental.</source>
+        <translation>0.6 即普通变音记号的 60%。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ArticulationsAndOrnamentsPage.qml" line="256"/>
+        <source>Not for wavy ones, which come from the music font.</source>
+        <translation>不影响波浪形，它们取自音乐字体。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ArticulationsAndOrnamentsPage.qml" line="262"/>
+        <source>Rise or fall</source>
+        <translation>升降幅度</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ArticulationsAndOrnamentsPage.qml" line="263"/>
+        <source>For straight and curved ones.</source>
+        <translation>用于直线与曲线形式。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ArticulationsAndOrnamentsPage.qml" line="272"/>
+        <source>In heights: 1.2 is a little wider than high.</source>
+        <translation>以高度为单位：1.2 即略宽于高。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ArticulationsAndOrnamentsPage.qml" line="280"/>
+        <source>To the note</source>
+        <translation>到音符</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ArticulationsAndOrnamentsPage.qml" line="281"/>
+        <source>Sideways, from the notehead, dot or accidental.</source>
+        <translation>从符头、附点或变音记号量起的横向间隙。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ArticulationsAndOrnamentsPage.qml" line="288"/>
+        <source>Height at the note</source>
+        <translation>在音符处的高度</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ArticulationsAndOrnamentsPage.qml" line="289"/>
+        <source>Falls and scoops meet the note this much below its middle, doits and plops this much above.</source>
+        <translation>坠音、舀音在符头中心下方这么多处相接，上滑音、轻落音在上方。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ArticulationsAndOrnamentsPage.qml" line="299"/>
+        <source>Wavy doits and plops: lower by</source>
+        <translation>波浪形上滑音与轻落音：下移</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ArticulationsAndOrnamentsPage.qml" line="300"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ArticulationsAndOrnamentsPage.qml" line="311"/>
+        <source>To fit the chosen music font.</source>
+        <translation>用于配合所选的音乐字体。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ArticulationsAndOrnamentsPage.qml" line="310"/>
+        <source>Wavy falls and scoops: raise by</source>
+        <translation>波浪形坠音与舀音：上移</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ArticulationsAndOrnamentsPage.qml" line="330"/>
+        <source>To a barline</source>
+        <translation>到小节线</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ArticulationsAndOrnamentsPage.qml" line="331"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/LyricsPage.qml" line="204"/>
+        <source>Least gap.</source>
+        <translation>最小间隙。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ArticulationsAndOrnamentsPage.qml" line="344"/>
+        <source>From the nearest staff line; negative is above it.</source>
+        <translation>从最近的谱线量起；负值在线上方。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ArticulationsAndOrnamentsPage.qml" line="354"/>
+        <source>From the nearest staff line to its lower end; positive is below the line.</source>
+        <translation>从最近的谱线量到记号下端；正值在线下方。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ArticulationsAndOrnamentsPage.qml" line="374"/>
+        <source>The angled brackets which show the left or right hand.</source>
+        <translation>标示左手或右手的直角括号。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/HammerOnsPullOffsAndTappingPage.qml" line="41"/>
+        <source>Aligned letters of one slur stand at the same height, with a tapping ‘T’ on its first note.</source>
+        <translation>对齐后，同一圆滑线内的字母高度一致，包括首音上的点弦“T”。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/HammerOnsPullOffsAndTappingPage.qml" line="91"/>
+        <source>H and P, or h and p.</source>
+        <translation>“H”“P”，或“h”“p”。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/HammerOnsPullOffsAndTappingPage.qml" line="103"/>
+        <source>For several hammer-ons or pull-offs in a row under one slur.</source>
+        <translation>指一条圆滑线下连续多次击弦或勾弦。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/HammerOnsPullOffsAndTappingPage.qml" line="118"/>
+        <source>Letters to the slur</source>
+        <translation>字母到圆滑线</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/HammerOnsPullOffsAndTappingPage.qml" line="119"/>
+        <source>Vertical gap; also to the staff.</source>
+        <translation>垂直间隙；也用于到谱表。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/HammerOnsPullOffsAndTappingPage.qml" line="129"/>
+        <source>Letters to the notes</source>
+        <translation>字母到音符</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/HammerOnsPullOffsAndTappingPage.qml" line="130"/>
+        <source>Least gap, as a multiple of the value above.</source>
+        <translation>最小间隙，按上一项的倍数。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/HammerOnsPullOffsAndTappingPage.qml" line="237"/>
+        <source>Tablature chords: half slur on top and bottom note</source>
+        <translation>指法谱和弦：最高音与最低音都加半圆滑线</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/HammerOnsPullOffsAndTappingPage.qml" line="238"/>
+        <source>Off: only on the top note.</source>
+        <translation>关闭：只加在最高音上。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/HammerOnsPullOffsAndTappingPage.qml" line="246"/>
+        <source>Left-hand tapping dot: size</source>
+        <translation>左手点弦圆点：大小</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/HammerOnsPullOffsAndTappingPage.qml" line="247"/>
+        <source>0.5 is half the size of the font’s dot.</source>
+        <translation>0.5 即字体中圆点的一半大小。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="44"/>
+        <source>From one beam to the next: ¾ sp (regular) or 1 sp (wide).</source>
+        <translation>相邻两条符杠之间：¾ 谱间（常规）或 1 谱间（宽）。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="63"/>
+        <source>The short stub on a single note, as on the sixteenth after a dotted eighth.</source>
+        <translation>单个音符上的小段符杠，例如附点八分音符后的十六分音符。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="71"/>
+        <source>From its free end to the next note. Also kept after tremolo strokes.</source>
+        <translation>从自由端到下一个音符；震音线之后也保持此间隙。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="92"/>
+        <source>Snap beams moved by hand to quarter spaces</source>
+        <translation>手动移动的符杠吸附到四分之一谱间</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="102"/>
+        <source>Make all beams horizontal</source>
+        <translation>所有符杠一律水平</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="103"/>
+        <source>A single beam can still be slanted in its own properties.</source>
+        <translation>单条符杠仍可在属性中另行倾斜。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="109"/>
+        <source>Use the built-in slant rules</source>
+        <translation>使用内置的倾斜规则</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="110"/>
+        <source>On: ‘Slant: default rules’ below, which also keep beams off the staff lines. Off: the tables of ‘Slant: custom rules’.</source>
+        <translation>开启：用下面的“斜度：默认规则”，并让符杠避开谱线；关闭：用“斜度：自定义规则”中的表格。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="120"/>
+        <source>Horizontal when a middle note is nearest</source>
+        <translation>中间音符最靠近符杠时保持水平</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="121"/>
+        <source>Off: the beam follows its first and last note.</source>
+        <translation>关闭：按首尾音符倾斜。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="129"/>
+        <source>Own rule for groups on two pitches</source>
+        <translation>只有两个音高时用专门规则</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="130"/>
+        <source>If one end note differs from all others, the beam slants only when that note is the one near the beam.</source>
+        <translation>若只有一端的音与其余不同，仅当该音靠近符杠时才倾斜。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="140"/>
+        <source>Cross-staff beam over level notes</source>
+        <translation>跨谱表符杠下的音符等高时</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="141"/>
+        <source>Slant towards the other staff, for a beam above or below both staves.</source>
+        <translation>向另一谱表倾斜的量；指位于两个谱表之上或之下的符杠。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="154"/>
+        <source>Used while ‘Use the built-in slant rules’ is on. The slant is the height difference between both ends.</source>
+        <translation>开启“使用内置的倾斜规则”时有效。斜度指符杠两端的高度差。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="162"/>
+        <source>The interval between the first and last note sets the most a beam may slant; a short beam is limited further by the first row whose length it stays under.</source>
+        <translation>首尾音符的音程决定最大斜度；较短的符杠还受限于第一个长度大于它的那一行。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="177"/>
+        <source>Also for beams shorter than (sp)</source>
+        <translation>也用于短于此长度的符杠（谱间）</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="324"/>
+        <source>When the end note is repeated</source>
+        <translation>端点音符重复时</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="325"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="662"/>
+        <source>The beam gets this small slant instead of lying level.</source>
+        <translation>符杠不再水平，而是略微倾斜这么多。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="337"/>
+        <source>Beams of notes far outside the staff</source>
+        <translation>远离谱表的音符</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="338"/>
+        <source>Their stems reach the middle of the staff; the beam slants by this instead of lying level on a line.</source>
+        <translation>它们的符干伸到谱表中部，符杠倾斜这么多，而不是平躺在谱线上。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="352"/>
+        <source>The same for a second or two beams</source>
+        <translation>同上：二度或两条符杠时</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="353"/>
+        <source>A smaller slant.</source>
+        <translation>较小的斜度。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="366"/>
+        <source>Level groups with three beams</source>
+        <translation>三条符杠且近乎水平时</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="367"/>
+        <source>One end moves by this much, too little to leave wedges at the staff lines. 0 keeps it level. Not with wide beams.</source>
+        <translation>一端移动这么多，不会与谱线形成楔形空隙；0 为保持水平。不用于宽符杠距离。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="382"/>
+        <source>Extra distance between those three beams</source>
+        <translation>这三条符杠之间加宽</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="383"/>
+        <source>So that they still meet the staff lines cleanly.</source>
+        <translation>使它们仍与谱线整齐相接。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="394"/>
+        <source>Used while ‘Use the built-in slant rules’ is off. The slant is the height difference between both ends.</source>
+        <translation>关闭“使用内置的倾斜规则”时有效。斜度指符杠两端的高度差。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="402"/>
+        <source>Move beams to a good place on the staff</source>
+        <translation>把符杠移到合适的位置</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="403"/>
+        <source>On: no beam end hangs between two lines, groups on ledger lines have their own slant and no stem gets too short. Off: the slant of the table is kept as it is.</source>
+        <translation>开启：符杠两端不悬在谱间正中，加线上的符杠组有专门斜度，符干不会过短；关闭：完全按表格的斜度。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="661"/>
+        <source>When the end note is repeated (custom rules)</source>
+        <translation>端点音符重复时（自定义）</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="680"/>
+        <source>End stems may be shorter by</source>
+        <translation>两端符干最多缩短</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="681"/>
+        <source>Past this, the beam slants less or moves away from the notes. Only with ‘Move beams to a good place on the staff’.</source>
+        <translation>超出时减小斜度或移离音符；仅在开启“把符杠移到合适的位置”时有效。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="695"/>
+        <source>Groups on ledger lines: stems may be shorter by</source>
+        <translation>加线上的符杠组：符干最多缩短</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="696"/>
+        <source>Past this, the whole beam moves towards the staff by a space. Only with ‘Move beams to a good place on the staff’.</source>
+        <translation>超出时整条符杠向谱表移动一个谱间；仅在开启“把符杠移到合适的位置”时有效。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="710"/>
+        <source>Groups on ledger lines: slant</source>
+        <translation>加线上的符杠组：斜度</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="728"/>
+        <source>Groups on ledger lines: shorter to sit on a line</source>
+        <translation>加线上的符杠组：为贴线而缩短</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="936"/>
+        <source>Rest to beam</source>
+        <translation>休止符到符杠</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="937"/>
+        <source>Least vertical gap; a rest inside the group moves away by whole spaces.</source>
+        <translation>最小垂直间隙；符杠组内的休止符按整个谱间移开。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="945"/>
+        <source>Rest to beam: 32nd rests and shorter</source>
+        <translation>休止符到符杠：三十二分及更短</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BeamsPage.qml" line="946"/>
+        <source>These tall rests may stand closer.</source>
+        <translation>这类休止符较高，可以靠得更近。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BendPage.qml" line="43"/>
+        <source>What a whole-tone bend shows on tablature.</source>
+        <translation>指法谱上全音推弦的标注。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BendPage.qml" line="53"/>
+        <source>Small fret numbers for grace note bends</source>
+        <translation>装饰音推弦用小号数字</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BendPage.qml" line="54"/>
+        <source>Off: a grace note which begins a bend keeps the normal size on tablature.</source>
+        <translation>关闭：指法谱上推弦起点的装饰音保持正常大小。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BendPage.qml" line="61"/>
+        <source>Shortest bend</source>
+        <translation>最短长度</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BendPage.qml" line="62"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/GlissandoNoteLinePage.qml" line="150"/>
+        <source>The notes move apart for it.</source>
+        <translation>必要时拉开音符。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BendPage.qml" line="86"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="165"/>
+        <source>End to notehead</source>
+        <translation>端点到符头</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BendPage.qml" line="87"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="267"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TrillPage.qml" line="92"/>
+        <source>Vertical gap.</source>
+        <translation>垂直间隙。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BendPage.qml" line="93"/>
+        <source>Ends move in by</source>
+        <translation>两端内收</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BendPage.qml" line="94"/>
+        <source>From the middle of the notehead; inside a chord, from its edge.</source>
+        <translation>从符头中心量起；在和弦内则从符头边缘量起。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BendPage.qml" line="101"/>
+        <source>Height of the shortest bends</source>
+        <translation>最短推弦的高度</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BendPage.qml" line="102"/>
+        <source>Of the peak above the line between both ends.</source>
+        <translation>顶点高出两端连线的距离。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BendPage.qml" line="110"/>
+        <source>Height, at most</source>
+        <translation>高度上限</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BendPage.qml" line="111"/>
+        <source>For long bends.</source>
+        <translation>用于较长的推弦。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BendPage.qml" line="117"/>
+        <source>Longer bends rise by</source>
+        <translation>越长越高的程度</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BendPage.qml" line="118"/>
+        <source>For each staff space of length beyond the first.</source>
+        <translation>长度超过 1 谱间后，每长 1 谱间升高这么多。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BendPage.qml" line="125"/>
+        <source>To a staff line</source>
+        <translation>到谱线</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BendPage.qml" line="126"/>
+        <source>Ends and peak move until they are this far away.</source>
+        <translation>端点与顶点会移开至少这么远。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BendPage.qml" line="134"/>
+        <source>To a stem or another note of the chord</source>
+        <translation>到符干或和弦内其他音符</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BendPage.qml" line="135"/>
+        <source>Sideways gap; also to dots.</source>
+        <translation>横向间隙；也用于附点。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BendPage.qml" line="142"/>
+        <source>Slight bend: from the notehead</source>
+        <translation>轻微推弦：离符头</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BendPage.qml" line="143"/>
+        <source>Sideways gap to the small quarter-tone curve.</source>
+        <translation>四分之一音小弧线与符头的横向间隙。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BendPage.qml" line="150"/>
+        <source>Slight bend: start above the note</source>
+        <translation>轻微推弦：起点高出音符</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BendPage.qml" line="151"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FingeringPage.qml" line="70"/>
+        <source>From the middle of the notehead.</source>
+        <translation>从符头中心量起。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BendPage.qml" line="160"/>
+        <source>Also on tablature.</source>
+        <translation>指法谱上同样适用。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BendPage.qml" line="169"/>
+        <source>From its start to its top.</source>
+        <translation>从起点到顶端。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BendPage.qml" line="182"/>
+        <source>Also of the dashed hold line.</source>
+        <translation>也是虚线保持线的粗细。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BendPage.qml" line="204"/>
+        <source>In string distances, without the arrow.</source>
+        <translation>以弦线间距为单位，不含箭头。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BendPage.qml" line="211"/>
+        <source>Height of a further bend</source>
+        <translation>接续推弦的高度</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BendPage.qml" line="212"/>
+        <source>How far a bend rises after another one, or a partial release falls.</source>
+        <translation>接在前一个推弦之后再升高多少，或未完全放弦时下降多少。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BendPage.qml" line="220"/>
+        <source>To the fret number, vertically</source>
+        <translation>到品格号（纵向）</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BendPage.qml" line="221"/>
+        <source>For pre-bends and full releases.</source>
+        <translation>用于预推弦与完全放弦。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BendPage.qml" line="227"/>
+        <source>To the fret number, sideways</source>
+        <translation>到品格号（横向）</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BendPage.qml" line="233"/>
+        <source>Arrow to its text</source>
+        <translation>箭头到标注</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BendPage.qml" line="234"/>
+        <source>As ‘full’ or ‘½’.</source>
+        <translation>例如“full”“½”。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BendPage.qml" line="241"/>
+        <source>Narrowest bend</source>
+        <translation>最小宽度</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BendPage.qml" line="242"/>
+        <source>However close the notes are.</source>
+        <translation>无论两音多近。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BendPage.qml" line="249"/>
+        <source>Hold line to the next note</source>
+        <translation>保持线到下一个音符</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BendPage.qml" line="250"/>
+        <source>Also to a barline.</source>
+        <translation>也用于小节线。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BendPage.qml" line="258"/>
+        <source>From older scores and some imported Guitar Pro files.</source>
+        <translation>见于旧乐谱与部分导入的 Guitar Pro 文件。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BendPage.qml" line="262"/>
+        <source>Size of the arrow</source>
+        <translation>箭头大小</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BendPage.qml" line="263"/>
+        <source>It is as high as it is wide.</source>
+        <translation>高度与宽度相等。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BendPage.qml" line="281"/>
+        <source>Where the curve begins, from the top line.</source>
+        <translation>曲线起点到顶线的距离。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BendPage.qml" line="289"/>
+        <source>Depth of the curve</source>
+        <translation>曲线的深度</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BendPage.qml" line="290"/>
+        <source>Per hundredth of a semitone: 0.02 draws a dip of one semitone 2 sp deep.</source>
+        <translation>每百分之一个半音：0.02 时下沉一个半音画 2 谱间深。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FingeringPage.qml" line="41"/>
+        <source>Below the notes on the bottom staff</source>
+        <translation>最下方谱表的指法放在音符下方</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FingeringPage.qml" line="42"/>
+        <source>For a piano and other instruments with several staves. With several voices the stems decide.</source>
+        <translation>用于钢琴等多谱表乐器；有多个声部时由符干方向决定。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FingeringPage.qml" line="50"/>
+        <source>Several voices: next to the notehead</source>
+        <translation>多声部：紧贴符头</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FingeringPage.qml" line="51"/>
+        <source>For single notes without a beam. Off: beyond the stem and outside the staff.</source>
+        <translation>用于不带符杠的单音；关闭则放在符干末端之外、谱表之外。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FingeringPage.qml" line="59"/>
+        <source>Several voices: sideways from the notehead</source>
+        <translation>多声部：横向离开符头</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FingeringPage.qml" line="60"/>
+        <source>To clear the stem. Only with the option above.</source>
+        <translation>以避开符干；仅在开启上一项时有效。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FingeringPage.qml" line="69"/>
+        <source>Several voices: above or below the notehead</source>
+        <translation>多声部：上下离开符头</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FingeringPage.qml" line="80"/>
+        <source>In heights of the number: 0.25 is a quarter.</source>
+        <translation>以数字高度为单位：0.25 即四分之一。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FingeringPage.qml" line="87"/>
+        <source>Least gap to the staff and the notes</source>
+        <translation>与谱表和音符的最小间隙</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FingeringPage.qml" line="88"/>
+        <source>From the staff, the outer notehead or the end of a beamed stem.</source>
+        <translation>从谱表、最外侧符头或带符杠的符干末端量起。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FingeringPage.qml" line="101"/>
+        <source>L and R above or below percussion notes.</source>
+        <translation>打击乐音符上方或下方表示左右手的 L、R。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FingeringPage.qml" line="106"/>
+        <source>Letters which were flipped by hand stay.</source>
+        <translation>手动翻转过的不受影响。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/GlissandoNoteLinePage.qml" line="53"/>
+        <source>For straight glissandos.</source>
+        <translation>用于直线滑音。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/GlissandoNoteLinePage.qml" line="66"/>
+        <source>For straight glissandos; the wavy line comes from the music font.</source>
+        <translation>用于直线滑音；波浪线取自音乐字体。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/GlissandoNoteLinePage.qml" line="103"/>
+        <source>Write text along the line</source>
+        <translation>沿线条书写文字</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/GlissandoNoteLinePage.qml" line="104"/>
+        <source>Left out where the line is shorter than the text.</source>
+        <translation>线条短于文字时不写。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/GlissandoNoteLinePage.qml" line="120"/>
+        <source>Text above a straight line</source>
+        <translation>文字到直线</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/GlissandoNoteLinePage.qml" line="129"/>
+        <source>Text above a wavy line</source>
+        <translation>文字到波浪线</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/GlissandoNoteLinePage.qml" line="130"/>
+        <source>From the middle of the wave.</source>
+        <translation>从波浪线中线量起。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/GlissandoNoteLinePage.qml" line="139"/>
+        <source>Shortest straight line</source>
+        <translation>直线的最短长度</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/GlissandoNoteLinePage.qml" line="140"/>
+        <source>The notes move apart for it. Also for note-anchored lines.</source>
+        <translation>必要时拉开音符；也用于音符锚索。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/GlissandoNoteLinePage.qml" line="149"/>
+        <source>Shortest wavy line</source>
+        <translation>波浪线的最短长度</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/GlissandoNoteLinePage.qml" line="170"/>
+        <source>The notes which are heard between both ends.</source>
+        <translation>两端之间奏出哪些音。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/GlissandoNoteLinePage.qml" line="184"/>
+        <source>Diatonic: the strings as the harp pedals are set. Chromatic: every semitone.</source>
+        <translation>自然音阶：按竖琴踏板所设的各弦；半音阶：每个半音。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/GlissandoNoteLinePage.qml" line="238"/>
+        <source>Line to its notes</source>
+        <translation>线条到两端音符</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/GlissandoNoteLinePage.qml" line="239"/>
+        <source>Also to an accidental or dot. Also for glissandos.</source>
+        <translation>也用于到变音记号、附点，以及滑音。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/GlissandoNoteLinePage.qml" line="246"/>
+        <source>Slant between notes on the same line</source>
+        <translation>两音在同一线或间上时的倾斜</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/GlissandoNoteLinePage.qml" line="247"/>
+        <source>One end goes down and the other up by this much. Also for glissandos.</source>
+        <translation>一端下移、另一端上移这么多；也用于滑音。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/GlissandoNoteLinePage.qml" line="255"/>
+        <source>Slant on tablature</source>
+        <translation>指法谱上的倾斜</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/GlissandoNoteLinePage.qml" line="256"/>
+        <source>As a part of the distance between two strings. Also for glissandos.</source>
+        <translation>占两弦间距的比例；也用于滑音。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/HeaderAndFooterPage.qml" line="75"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/HeaderAndFooterPage.qml" line="168"/>
+        <source>Off: all pages use the text of the odd pages.</source>
+        <translation>关闭：所有页面都用奇数页的文字。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/LinesPage.qml" line="41"/>
+        <source>End of a line to the next note</source>
+        <translation>线条末端到下一个音符</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/LinesPage.qml" line="42"/>
+        <source>For text lines, let ring, palm mute and tempo changes. Other lines have a value of their own.</source>
+        <translation>用于文本线、持续延音、手掌闷音与速度渐变线；其他线条另有设置。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/LinesPage.qml" line="51"/>
+        <source>Slant of an angled hook</source>
+        <translation>斜折钩的倾斜</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/LinesPage.qml" line="52"/>
+        <source>1 is 45°; smaller is steeper.</source>
+        <translation>1 即 45°，数值越小越陡。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/LinesPage.qml" line="58"/>
+        <source>Dot to dot in dotted lines</source>
+        <translation>点线中点到点</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/LinesPage.qml" line="59"/>
+        <source>In line thicknesses, from middle to middle: with 2, gap and dot are equal.</source>
+        <translation>以线条粗细为单位，从中心量到中心：2 即间隙与点同宽。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/LyricsPage.qml" line="43"/>
+        <source>Syllables which were set by hand stay.</source>
+        <translation>单独设置过的音节不受影响。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/LyricsPage.qml" line="53"/>
+        <source>Distance between verses</source>
+        <translation>各段之间的行距</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/LyricsPage.qml" line="54"/>
+        <source>100 % is the line height of the font.</source>
+        <translation>100% 为字体自身的行距。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/LyricsPage.qml" line="65"/>
+        <source>Syllable to syllable</source>
+        <translation>音节到音节</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/LyricsPage.qml" line="66"/>
+        <source>Least gap; the notes move apart to keep it.</source>
+        <translation>最小间隙；必要时拉开音符。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/LyricsPage.qml" line="73"/>
+        <source>Verse numbers stand to the left</source>
+        <translation>段号悬在左侧</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/LyricsPage.qml" line="74"/>
+        <source>The word itself lines up with the note. Off: number and word are centered together.</source>
+        <translation>词本身与音符对齐；关闭则段号与词一起居中。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/LyricsPage.qml" line="81"/>
+        <source>Keep syllables off barlines</source>
+        <translation>音节不压小节线</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/LyricsPage.qml" line="82"/>
+        <source>Where a barline joins the staves, the notes move apart instead.</source>
+        <translation>小节线贯通谱表时，改为拉开音符。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/LyricsPage.qml" line="91"/>
+        <source>In heights of a small x of the lyrics.</source>
+        <translation>以唱词小写字母 x 的高度为单位。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/LyricsPage.qml" line="136"/>
+        <source>To the notes of their own staff</source>
+        <translation>到本谱表的音符</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/LyricsPage.qml" line="137"/>
+        <source>Least vertical gap, above and below the staff.</source>
+        <translation>最小垂直间隙，位于上方、下方时都适用。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/LyricsPage.qml" line="147"/>
+        <source>To the next staff</source>
+        <translation>到相邻谱表</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/LyricsPage.qml" line="148"/>
+        <source>Least vertical gap, on the side away from their own staff.</source>
+        <translation>最小垂直间隙，指远离本谱表的一侧。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/LyricsPage.qml" line="168"/>
+        <source>Shortest dash</source>
+        <translation>连字符最短</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/LyricsPage.qml" line="169"/>
+        <source>With less room it is left out, or the notes move apart; see ‘Leave out a dash which does not fit’.</source>
+        <translation>空间更小时省略，或拉开音符；见“放不下时省略连字符”。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/LyricsPage.qml" line="177"/>
+        <source>Longest dash</source>
+        <translation>连字符最长</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/LyricsPage.qml" line="178"/>
+        <source>Used where there is enough room.</source>
+        <translation>空间充足时使用。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/LyricsPage.qml" line="192"/>
+        <source>Height of the dash</source>
+        <translation>连字符的高度</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/LyricsPage.qml" line="193"/>
+        <source>50 % is half the height of a small x.</source>
+        <translation>50% 即小写字母 x 高度的一半。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/LyricsPage.qml" line="203"/>
+        <source>Dash to syllable</source>
+        <translation>连字符到音节</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/LyricsPage.qml" line="213"/>
+        <source>Dash to dash, at most</source>
+        <translation>连字符之间，最大</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/LyricsPage.qml" line="214"/>
+        <source>Over a long distance the dash is repeated this often.</source>
+        <translation>距离较长时，按此间隔重复连字符。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/LyricsPage.qml" line="224"/>
+        <source>Off: as many as the distance above asks for.</source>
+        <translation>关闭：按上一项间隔需要多少画多少。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/LyricsPage.qml" line="230"/>
+        <source>At most</source>
+        <translation>最多</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/LyricsPage.qml" line="231"/>
+        <source>Between two syllables. Only with the option above.</source>
+        <translation>指两个音节之间；仅在开启上一项时有效。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/LyricsPage.qml" line="242"/>
+        <source>Leave out a dash which does not fit</source>
+        <translation>放不下时省略连字符</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/LyricsPage.qml" line="243"/>
+        <source>Off: the notes move apart so that every divided word has its dash.</source>
+        <translation>关闭：拉开音符，保证每个分开的词都有连字符。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/LyricsPage.qml" line="251"/>
+        <source>Center syllables with dashes under their note</source>
+        <translation>带连字符的音节居中于音符</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/LyricsPage.qml" line="252"/>
+        <source>When sung over several notes. Off: aligned like syllables with an extension line.</source>
+        <translation>指一字多音时；关闭则与带延长线的音节一样对齐。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/LyricsPage.qml" line="260"/>
+        <source>Repeat the dash at the start of a system</source>
+        <translation>行首重复连字符</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/LyricsPage.qml" line="261"/>
+        <source>When a word goes on with the first note of the new system.</source>
+        <translation>指一个词在新一行的第一个音符处继续时。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/LyricsPage.qml" line="269"/>
+        <source>Where that dash stands.</source>
+        <translation>行首连字符的位置。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/LyricsPage.qml" line="281"/>
+        <source>Half gaps next to the syllables</source>
+        <translation>音节旁的间隙减半</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/LyricsPage.qml" line="282"/>
+        <source>Off: all gaps are equal.</source>
+        <translation>关闭：所有间隙相等。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/LyricsPage.qml" line="294"/>
+        <source>How a syllable with an extension line stands at its first note.</source>
+        <translation>带延长线的音节与第一个音符如何对齐。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/LyricsPage.qml" line="307"/>
+        <source>Shortest line</source>
+        <translation>延长线最短</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/LyricsPage.qml" line="308"/>
+        <source>Shorter lines are left out; see ‘Leave out a line which does not fit’.</source>
+        <translation>更短时省略；见“放不下时省略延长线”。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/LyricsPage.qml" line="322"/>
+        <source>Syllable to line</source>
+        <translation>音节到延长线</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/LyricsPage.qml" line="330"/>
+        <source>Leave out a line which does not fit</source>
+        <translation>放不下时省略延长线</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/LyricsPage.qml" line="331"/>
+        <source>Off: the notes move apart to make room for it.</source>
+        <translation>关闭：拉开音符，为延长线留出位置。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/LyricsPage.qml" line="337"/>
+        <source>Where the line ends on the last note</source>
+        <translation>延长线在末音上的终点</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/LyricsPage.qml" line="338"/>
+        <source>1: right edge of the notehead. 0.5: its middle.</source>
+        <translation>1 为符头右缘，0.5 为符头正中。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/LyricsPage.qml" line="345"/>
+        <source>Raise or lower the line</source>
+        <translation>延长线上移或下移</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/LyricsPage.qml" line="346"/>
+        <source>From the bottom of the letters; negative is up.</source>
+        <translation>以文字底部为准；负值向上。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="50"/>
+        <source>Length beyond the notehead</source>
+        <translation>伸出符头的长度</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="51"/>
+        <source>On each side.</source>
+        <translation>左右两侧各伸出这么多。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="58"/>
+        <source>Shorten ledger lines which would touch</source>
+        <translation>自动缩短会相碰的加线</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="59"/>
+        <source>In fast passages only the part beyond the notehead is cut. Choose below what they keep clear of.</source>
+        <translation>音符密集时，只裁掉伸出符头的部分；避让哪些内容在下面选择。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="68"/>
+        <source>Keep clear of other ledger lines</source>
+        <translation>避开相邻的加线</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="69"/>
+        <source>Those at the same height.</source>
+        <translation>指同一高度的加线。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="77"/>
+        <source>Keep clear of noteheads</source>
+        <translation>避开相邻的符头</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="78"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="87"/>
+        <source>Those of other chords or voices, not of the same chord.</source>
+        <translation>指其他和弦或声部的符干，不含同一和弦的。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="86"/>
+        <source>Keep clear of stems</source>
+        <translation>避开相邻的符干</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="95"/>
+        <source>Normal gap between ledger lines</source>
+        <translation>加线之间的正常间隙</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="96"/>
+        <source>The gap of shortened lines below is a part of it. Notes are not moved apart by it.</source>
+        <translation>下面“缩短后的间隙”按它的比例计算；它本身不会拉开音符。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="109"/>
+        <source>Gap after shortening</source>
+        <translation>缩短后的间隙</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="110"/>
+        <source>As a part of the normal gap: 0.5 leaves half of it.</source>
+        <translation>占正常间隙的比例：0.5 即留一半。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="122"/>
+        <source>Gap after shortening, at least</source>
+        <translation>缩短后的间隙，最小</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="123"/>
+        <source>0: only the ratio above counts.</source>
+        <translation>0 表示只按上面的比例计算。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="136"/>
+        <source>Length kept beyond the notehead</source>
+        <translation>缩短后至少保留的伸出长度</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="137"/>
+        <source>Counts more than the gap. 0: a line may be cut down to the notehead.</source>
+        <translation>优先于间隙；0 表示可以裁到与符头等宽。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="156"/>
+        <source>Relative to the note it belongs to.</source>
+        <translation>相对所属音符的大小。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="167"/>
+        <source>Note to dot</source>
+        <translation>音符到附点</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="168"/>
+        <source>Also from a rest to its dot.</source>
+        <translation>也用于休止符到附点。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="175"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="103"/>
+        <source>Dot to dot</source>
+        <translation>点到点</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="176"/>
+        <source>From left edge to left edge.</source>
+        <translation>从左缘量到左缘。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="183"/>
+        <source>Dots of voices 2 and 4 go below the line</source>
+        <translation>第 2、4 声部的附点放在线的下方</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="184"/>
+        <source>For notes on a staff line. Off: all dots go above it.</source>
+        <translation>指位于谱线上的音符；关闭后都放在线的上方。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="191"/>
+        <source>Room under a flag for a dot</source>
+        <translation>符尾下方容纳附点所需的高度</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="192"/>
+        <source>With less room than this, the dot moves to the right of the flag.</source>
+        <translation>高度不足时，附点移到符尾右侧。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="205"/>
+        <source>Set voices with the same stem direction as one chord</source>
+        <translation>符干同向的声部按一个和弦排版</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="206"/>
+        <source>Seconds go to both sides of the stem and the dots stand in one column.</source>
+        <translation>二度分列符干两侧，附点排成一列。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="213"/>
+        <source>Unisons share a notehead even if only one is dotted</source>
+        <translation>同度音只有一个带附点时也共用符头</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="214"/>
+        <source>Off: they stand side by side.</source>
+        <translation>关闭：两个符头并排。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="220"/>
+        <source>Noteheads side by side</source>
+        <translation>两个符头并排时</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="221"/>
+        <source>When two voices cannot overlap, as a unison which cannot share its head.</source>
+        <translation>两个声部无法重叠时使用，例如不能共用符头的同度音。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="231"/>
+        <source>Stem-up voice on the right</source>
+        <translation>符干朝上的声部在右侧时</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="232"/>
+        <source>When it goes there because of its dot or the other voice’s flag.</source>
+        <translation>因带附点或避让另一声部的符尾而移到右侧时使用。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="242"/>
+        <source>Crossed second: how far the heads overlap</source>
+        <translation>交叉二度：符头重叠多少</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="243"/>
+        <source>When the stem-down voice is the higher one. 0: the heads touch.</source>
+        <translation>符干朝下的声部反而较高时使用；0 表示边缘相接。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="253"/>
+        <source>Crossed second with a dot</source>
+        <translation>交叉二度：带附点时</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="254"/>
+        <source>When only the higher, stem-down voice is dotted, it goes to the right.</source>
+        <translation>只有较高的、符干朝下的声部带附点时，它移到右侧。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="264"/>
+        <source>Stem-down voice with a flag</source>
+        <translation>符干朝下的声部带符尾时</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="265"/>
+        <source>It goes to the right, this far from the other notehead.</source>
+        <translation>它移到右侧，与另一符头隔开这么远。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="273"/>
+        <source>Stem to the other voice’s notehead</source>
+        <translation>符干到另一声部的符头</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="274"/>
+        <source>For voices which cross without a unison or a second.</source>
+        <translation>用于交错但没有同度、二度的声部。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="282"/>
+        <source>Stem to the other voice’s ledger lines</source>
+        <translation>符干到另一声部的加线</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="283"/>
+        <source>Outside the staff. Counts for flags too.</source>
+        <translation>用于谱表之外；符尾也按此值避让。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="297"/>
+        <source>With several voices, the stems follow the voice.</source>
+        <translation>有多个声部时，方向仍由声部决定。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="303"/>
+        <source>Grace note to normal note</source>
+        <translation>装饰音到普通音符</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="304"/>
+        <source>The least gap; also to a rest.</source>
+        <translation>最小间隙；也用于到休止符。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="311"/>
+        <source>Grace note to grace note</source>
+        <translation>装饰音到装饰音</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="312"/>
+        <source>The least gap.</source>
+        <translation>最小间隙。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="319"/>
+        <source>Slash: distance from the stem tip</source>
+        <translation>斜线：到符干末端的距离</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="320"/>
+        <source>For grace notes with a curved flag.</source>
+        <translation>用于带弯曲符尾的装饰音。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="327"/>
+        <source>Slash: angle</source>
+        <translation>斜线：角度</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="328"/>
+        <source>Larger is steeper.</source>
+        <translation>数值越大越陡。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="338"/>
+        <source>Slash: thickness</source>
+        <translation>斜线：粗细</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="347"/>
+        <source>Slash without a curved flag: how close to the tip</source>
+        <translation>斜线：没有弯曲符尾时离末端多近</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="348"/>
+        <source>As a part of the distance above. For beamed grace notes and straight flags.</source>
+        <translation>按上面距离的倍数；用于有符杠或直线符尾的装饰音。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="358"/>
+        <source>Slash with two or more flags: angle</source>
+        <translation>斜线：两条以上符尾时的角度</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="359"/>
+        <source>As a multiple of the angle above. Only for Bravura, Finale Maestro and Gonville, whose double flags are tall.</source>
+        <translation>按上面角度的倍数；仅用于双符尾较高的 Bravura、Finale Maestro 与 Gonville。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="370"/>
+        <source>Slash on a beamed group: length</source>
+        <translation>斜线：有符杠时的长度</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="371"/>
+        <source>It crosses the first stem and the beam.</source>
+        <translation>斜线穿过第一个符干和符杠。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="379"/>
+        <source>Slash on a beam which slants away: longer by</source>
+        <translation>斜线：符杠背向倾斜时加长的倍数</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="380"/>
+        <source>So that it still crosses the beam.</source>
+        <translation>使它仍能穿过符杠。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="389"/>
+        <source>Slash: how far it starts left of the stem</source>
+        <translation>斜线：在符干左侧伸出多少</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="390"/>
+        <source>In notehead widths.</source>
+        <translation>以符头宽度为单位。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="402"/>
+        <source>Room beside the range sign</source>
+        <translation>音域记号两侧的间隙</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="403"/>
+        <source>To the clef, key or time signature and to the first note.</source>
+        <translation>到谱号、调号、拍号以及第一个音符。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="410"/>
+        <source>Line to notehead</source>
+        <translation>连线到符头</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="411"/>
+        <source>Measured from the middle of each notehead.</source>
+        <translation>从符头中心量起。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="418"/>
+        <source>How far the lower accidental moves out</source>
+        <translation>下方变音记号让出多少</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/NotesPage.qml" line="419"/>
+        <source>When the two accidentals touch: 1 moves it fully to the left, less tucks it under the upper one.</source>
+        <translation>两个变音记号相碰时：1 为完全移到左侧，越小则越收进上方变音记号之下。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/LetRingAndPalmMutePage.qml" line="40"/>
+        <source>The let ring values also apply to rasgueado, tremolo bar and harmonic lines, the palm mute values to pick scrapes.</source>
+        <translation>持续延音的设置也用于轮指线、摇把线与泛音线，手掌闷音的设置也用于拨片刮弦线。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/LetRingAndPalmMutePage.qml" line="72"/>
+        <source>Those which were flipped by hand stay. Pick scrapes follow this too.</source>
+        <translation>手动翻转过的不受影响；拨片刮弦线也随此项而定。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/LetRingAndPalmMutePage.qml" line="183"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/LetRingAndPalmMutePage.qml" line="194"/>
+        <source>How the line ends.</source>
+        <translation>线条如何收尾。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/LetRingAndPalmMutePage.qml" line="207"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/LetRingAndPalmMutePage.qml" line="217"/>
+        <source>A T hook reaches this far to both sides, other hooks towards the staff.</source>
+        <translation>T 形折钩向两侧各伸出这么多，其他折钩朝谱表伸出。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/LetRingAndPalmMutePage.qml" line="250"/>
+        <source>Let ring: text</source>
+        <translation>持续延音：文字</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/LetRingAndPalmMutePage.qml" line="251"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/LetRingAndPalmMutePage.qml" line="259"/>
+        <source>Also at the start of the next systems. Lines with a text of their own keep it.</source>
+        <translation>后续各行开头也会重复；单独改过文字的线条不受影响。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/LetRingAndPalmMutePage.qml" line="258"/>
+        <source>Palm mute: text</source>
+        <translation>手掌闷音：文字</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/OttavaPage.qml" line="43"/>
+        <source>8, 15, 22 instead of 8va, 15ma, 22ma.</source>
+        <translation>写作 8、15、22，而非 8va、15ma、22ma。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/OttavaPage.qml" line="47"/>
+        <source>Offset: sideways, and up or down from the nearest staff line; negative is up. A positive hook points to the staff.</source>
+        <translation>偏移：横向，以及从最近的谱线起上下移动，负值向上。折钩为正值时指向谱表。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/OttavaPage.qml" line="136"/>
+        <source>Line covers the whole last note</source>
+        <translation>线条盖住最后一个音的全部时值</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/OttavaPage.qml" line="137"/>
+        <source>Off: it ends a little after the last notehead.</source>
+        <translation>关闭：在最后一个符头稍后处结束。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/OttavaPage.qml" line="143"/>
+        <source>Beyond the last notehead by</source>
+        <translation>超出最后一个符头</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/OttavaPage.qml" line="144"/>
+        <source>Only while ‘Line covers the whole last note’ is off.</source>
+        <translation>仅在关闭“线条盖住最后一个音的全部时值”时有效。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/OttavaPage.qml" line="153"/>
+        <source>Which part of the number meets the line when the ottava is below the staff.</source>
+        <translation>八度号在谱表下方时，数字的哪个部位对准线条。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/OttavaPage.qml" line="203"/>
+        <source>Ottavas which were flipped by hand stay. Rasgueado, tremolo bar and harmonic lines follow this too.</source>
+        <translation>手动翻转过的不受影响；轮指线、摇把线与泛音线也随此项而定。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/PedalPage.qml" line="43"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TrillPage.qml" line="111"/>
+        <source>Lines which were flipped by hand stay.</source>
+        <translation>手动翻转过的不受影响。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/PedalPage.qml" line="51"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RehearsalMarksPage.qml" line="51"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StaffTextPage.qml" line="51"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TextLinePage.qml" line="51"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TextLinePage.qml" line="154"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TrillPage.qml" line="41"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TrillPage.qml" line="119"/>
+        <source>Offset: sideways, and up or down from the nearest staff line; negative is up.</source>
+        <translation>偏移：横向，以及从最近的谱线起上下移动，负值向上。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/PedalPage.qml" line="119"/>
+        <source>Ped. sign: left of its note by</source>
+        <translation>Ped. 记号：比音符靠左</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/PedalPage.qml" line="129"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="700"/>
+        <source>End to the next note</source>
+        <translation>末端到下一个音符</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/PedalPage.qml" line="130"/>
+        <source>Also for the release sign, and to a barline.</source>
+        <translation>也用于松开记号，以及到小节线。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/PedalPage.qml" line="138"/>
+        <source>End to a pedal line which follows at once</source>
+        <translation>末端到紧接的踏板线</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/PedalPage.qml" line="139"/>
+        <source>Makes room for its Ped. sign.</source>
+        <translation>为后一条的 Ped. 记号留出位置。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/PedalPage.qml" line="147"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TextLinePage.qml" line="120"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TextLinePage.qml" line="223"/>
+        <source>Positive points to the staff, negative away from it.</source>
+        <translation>正值指向谱表，负值背向谱表。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/PedalPage.qml" line="167"/>
+        <source>For signs of the music font write &lt;sym&gt;name&lt;/sym&gt;: &lt;sym&gt;keyboardPedalPed&lt;/sym&gt; is Ped., &lt;sym&gt;keyboardPedalUp&lt;/sym&gt; the release sign.</source>
+        <translation>音乐字体中的记号写作 &lt;sym&gt;名称&lt;/sym&gt;：&lt;sym&gt;keyboardPedalPed&lt;/sym&gt; 为 Ped.，&lt;sym&gt;keyboardPedalUp&lt;/sym&gt; 为松开记号。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/PedalPage.qml" line="173"/>
+        <source>Start</source>
+        <translation>开头</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/PedalPage.qml" line="174"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/PedalPage.qml" line="189"/>
+        <source>For lines which begin without a hook.</source>
+        <translation>用于开头没有折钩的踏板线。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/PedalPage.qml" line="180"/>
+        <source>Start, with a hook</source>
+        <translation>开头，带折钩</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/PedalPage.qml" line="181"/>
+        <source>Usually empty: only the hook is drawn.</source>
+        <translation>通常留空，只画折钩。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/PedalPage.qml" line="188"/>
+        <source>Start of the next systems</source>
+        <translation>后续行的开头</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/PedalPage.qml" line="196"/>
+        <source>Start of the next systems, with a hook</source>
+        <translation>后续行的开头，带折钩</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/PedalPage.qml" line="197"/>
+        <source>Usually empty: only the line goes on.</source>
+        <translation>通常留空，只延续线条。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/PedalPage.qml" line="202"/>
+        <source>End, line shown</source>
+        <translation>末尾，画出线条时</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/PedalPage.qml" line="203"/>
+        <source>Usually empty: the line ends with a hook.</source>
+        <translation>通常留空，线条以折钩收尾。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/PedalPage.qml" line="209"/>
+        <source>End, line hidden</source>
+        <translation>末尾，隐藏线条时</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/PedalPage.qml" line="210"/>
+        <source>The release sign in Ped. … ✱.</source>
+        <translation>即 Ped. … ✱ 中的松开记号。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="44"/>
+        <source>How far a rest moves up (voices 1 and 3) or down (voices 2 and 4) when several voices share the staff.</source>
+        <translation>多声部时，休止符上移（第 1、3 声部）或下移（第 2、4 声部）多少。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="57"/>
+        <source>One rest when all voices rest</source>
+        <translation>各声部同时休止时只印一个</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="58"/>
+        <source>For rests of equal length at the same moment.</source>
+        <translation>指同一时刻、时值相同的休止符。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="64"/>
+        <source>Rest to a note of another voice</source>
+        <translation>休止符到其他声部的音符</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="65"/>
+        <source>Vertical gap; with less, the rest moves further away. For all rests except whole and half.</source>
+        <translation>垂直间隙；不足时休止符移得更远。不用于全休止符与二分休止符。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="74"/>
+        <source>Whole or half rest to a note of another voice</source>
+        <translation>全休止符、二分休止符到其他声部的音符</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="75"/>
+        <source>Vertical gap. They hang on a staff line, so they move by whole spaces.</source>
+        <translation>垂直间隙；它们依附于谱线，因此按整个谱间移动。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="83"/>
+        <source>Rest to a rest of another voice</source>
+        <translation>休止符到其他声部的休止符</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="84"/>
+        <source>Vertical gap; with less, both move apart.</source>
+        <translation>垂直间隙；不足时两者各自移开。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="92"/>
+        <source>Full-measure rest: notes this near count</source>
+        <translation>全小节休止符：多近的音符要避让</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="93"/>
+        <source>Notes of other voices further away sideways do not push the rest up or down.</source>
+        <translation>横向距离更远的其他声部音符，不会使它上下移动。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="102"/>
+        <source>Full-measure rest to those notes</source>
+        <translation>全小节休止符到这些音符</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="103"/>
+        <source>Vertical gap; the rest moves by whole spaces to keep it.</source>
+        <translation>垂直间隙；休止符按整个谱间移动来保证。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="114"/>
+        <source>Join empty measures into one rest</source>
+        <translation>连续空小节合为一个休止符</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="115"/>
+        <source>With the number of measures above it.</source>
+        <translation>上方标出小节数。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="122"/>
+        <source>From this many empty measures</source>
+        <translation>至少连续几个空小节</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="123"/>
+        <source>Fewer stay single measures.</source>
+        <translation>更少时仍逐小节显示。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="136"/>
+        <source>How a multimeasure rest of one measure looks. Only when the number above is 1.</source>
+        <translation>只有一小节时的样子；仅在上面的数目为 1 时有用。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="151"/>
+        <source>Print ‘1’ above it</source>
+        <translation>上方标出“1”</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="152"/>
+        <source>An H-bar always has its number.</source>
+        <translation>H 型休止符总是带数字。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="168"/>
+        <source>As wide as one measure of the current time signature, or equally wide everywhere.</source>
+        <translation>随当前拍号的一个小节，或在任何拍号下都一样宽。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="181"/>
+        <source>Fixed width, in quarter notes</source>
+        <translation>固定宽度，以四分音符计</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="182"/>
+        <source>2 is as wide as a half note. Only with ‘The same in every time signature’.</source>
+        <translation>2 即一个二分音符的宽度；仅用于“各拍号下相同”。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="196"/>
+        <source>Never narrower than</source>
+        <translation>最小宽度</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="197"/>
+        <source>However tight the system is.</source>
+        <translation>无论谱行组排得多紧。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="207"/>
+        <source>Basic width up to this many measures</source>
+        <translation>不超过几小节时用基本宽度</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="208"/>
+        <source>Longer rests get wider.</source>
+        <translation>更长的休止符会加宽。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="220"/>
+        <source>Stop widening after this many more</source>
+        <translation>再多几小节后不再加宽</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="221"/>
+        <source>Each further measure adds one beat of width until then.</source>
+        <translation>在此之前，每多一小节加宽一拍。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="239"/>
+        <source>From the top staff line to the bottom of the number; negative is above.</source>
+        <translation>从顶线量到数字下缘；负值在谱线上方。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="250"/>
+        <source>Lowest position on a one-line staff</source>
+        <translation>单线谱表上的最低位置</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="251"/>
+        <source>Negative is above the line.</source>
+        <translation>负值在谱线上方。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="263"/>
+        <source>Break the bar where the number stands on it</source>
+        <translation>数字压在横条上时断开横条</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="271"/>
+        <source>Free space around the number</source>
+        <translation>数字两侧的留空</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="272"/>
+        <source>Both sides together. Only where the bar is broken.</source>
+        <translation>两侧合计；仅在横条断开时有效。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="283"/>
+        <source>One number between the staves of a piano</source>
+        <translation>钢琴等只在两谱表之间印一次数字</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="284"/>
+        <source>Off: a number above every staff.</source>
+        <translation>关闭：每个谱表上方各印一个。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="299"/>
+        <source>Thickness of the bar</source>
+        <translation>横条粗细</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="309"/>
+        <source>Thickness of the end strokes</source>
+        <translation>两端竖线粗细</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="318"/>
+        <source>Height of the end strokes</source>
+        <translation>两端竖线高度</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="319"/>
+        <source>2 reaches from the second to the fourth line.</source>
+        <translation>2 即从第二线到第四线。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="329"/>
+        <source>Bar to barline</source>
+        <translation>横条到小节线</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="330"/>
+        <source>On both sides; larger makes the bar shorter.</source>
+        <translation>两侧各留这么多；数值越大横条越短。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="344"/>
+        <source>Old-style signs instead of the bar</source>
+        <translation>用旧式符号代替横条</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="345"/>
+        <source>Short rests are made of whole, double-whole and longer rests.</source>
+        <translation>较短的休止用全休止符、二全休止符等组合表示。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="353"/>
+        <source>Up to this many measures</source>
+        <translation>不超过几小节</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="354"/>
+        <source>Longer rests use the bar.</source>
+        <translation>更长的改用横条。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RestsPage.qml" line="365"/>
+        <source>Gap between the signs</source>
+        <translation>符号之间的间隙</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ScorePage.qml" line="43"/>
+        <source>Music font</source>
+        <translation>音乐字体</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ScorePage.qml" line="44"/>
+        <source>Draws the notes, rests, clefs and all other signs. With ‘Automatically load style settings based on font’ on, it also brings the line thicknesses and distances the font recommends.</source>
+        <translation>音符、休止符、谱号等所有记号的字体。开启下面的开关后，还会载入该字体建议的线条粗细与距离。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ScorePage.qml" line="78"/>
+        <source>Font of music signs in text</source>
+        <translation>文字中的音乐记号字体</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ScorePage.qml" line="79"/>
+        <source>Draws the note in a metronome mark and the accidentals of chord symbols.</source>
+        <translation>用于节拍器标记里的音符、和弦符号里的升降号等。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ScorePage.qml" line="100"/>
+        <source>On: transposing instruments are shown at the pitch they sound. Off: at the pitch the player reads.</source>
+        <translation>开启：移调乐器显示实际音高；关闭：显示演奏者所读的音高。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ScorePage.qml" line="108"/>
+        <source>Write notes tied over a barline as one longer note</source>
+        <translation>跨小节线的延音写成一个长音符</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ScorePage.qml" line="109"/>
+        <source>As in early music: two tied notes which add up to one note value become a single note before the barline. Experimental.</source>
+        <translation>早期音乐的写法：延音线相连的两个音合为小节线前的一个长音符。实验性功能。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ScorePage.qml" line="122"/>
+        <source>Tempo, rehearsal marks and voltas below the bottom staff</source>
+        <translation>速度、排练号、跳跃号放在最下方谱表之下</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ScorePage.qml" line="123"/>
+        <source>Applies when the bottom staff also shows these signs. Moving the system markings below the last instrument in the Layout panel turns this on.</source>
+        <translation>仅在最下方谱表也显示这些记号时有效。在“版面”面板中把谱行组记号移到最后一件乐器下方时，会自动开启。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ScorePage.qml" line="136"/>
+        <source>Relative to the text around it: 0.6 is 60 % of its size.</source>
+        <translation>相对周围文字的大小：0.6 即 60%。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ScorePage.qml" line="146"/>
+        <source>How high the raised letters stand, in heights of a small x. Negative is up.</source>
+        <translation>上标抬高多少，以小写字母 x 的高度为单位；负值向上。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ScorePage.qml" line="157"/>
+        <source>How low the lowered letters stand, in heights of a small x. Positive is down.</source>
+        <translation>下标降低多少，以小写字母 x 的高度为单位；正值向下。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ScorePage.qml" line="172"/>
+        <source>Indent the first system</source>
+        <translation>首个谱行组缩进</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ScorePage.qml" line="173"/>
+        <source>Also the first system after every section break.</source>
+        <translation>每个分节符之后的首个谱行组也会缩进。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ScorePage.qml" line="181"/>
+        <source>Indentation</source>
+        <translation>缩进量</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ScorePage.qml" line="182"/>
+        <source>Long instrument names can push the staves in further.</source>
+        <translation>乐器名称较长时，谱表会缩进得更多。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ScorePage.qml" line="196"/>
+        <source>Hide empty staves</source>
+        <translation>隐藏空谱表</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ScorePage.qml" line="197"/>
+        <source>A staff without notes is left out of that system. The staves of one instrument, such as a piano, are only left out together, unless the instrument’s own settings say otherwise.</source>
+        <translation>某个谱行组里没有音符的谱表不显示。钢琴等多谱表乐器要全部为空才隐藏，除非在乐器设置中另行指定。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ScorePage.qml" line="223"/>
+        <source>Show all staves in the first system</source>
+        <translation>首个谱行组显示全部谱表</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ScorePage.qml" line="224"/>
+        <source>So that every instrument is seen once, also after each section break.</source>
+        <translation>让每件乐器至少出现一次；每个分节符之后同样如此。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ScorePage.qml" line="233"/>
+        <source>Keep brackets and braces on a single staff</source>
+        <translation>只剩一个谱表时仍画直连谱号与花连谱号</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ScorePage.qml" line="234"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ScorePage.qml" line="243"/>
+        <source>For groups of which all other staves are hidden.</source>
+        <translation>指同组其他谱表都被隐藏的情况。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ScorePage.qml" line="242"/>
+        <source>Keep square brackets on a single staff</source>
+        <translation>只剩一个谱表时仍画辅助连谱号</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ScorePage.qml" line="259"/>
+        <source>Hide the name of a solo instrument</source>
+        <translation>只有一件乐器时不显示名称</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ScorePage.qml" line="269"/>
+        <source>Names at the first system</source>
+        <translation>首个谱行组的乐器名称</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ScorePage.qml" line="270"/>
+        <source>Also at the first system after every section break.</source>
+        <translation>每个分节符之后的首个谱行组同样适用。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ScorePage.qml" line="286"/>
+        <source>Names at all other systems</source>
+        <translation>其余谱行组的乐器名称</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ScorePage.qml" line="302"/>
+        <source>Distance between name and staff</source>
+        <translation>名称与谱表的距离</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ScorePage.qml" line="303"/>
+        <source>Measured from the outermost bracket or brace if there is one.</source>
+        <translation>有连谱号时，从最外侧的连谱号量起。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ScorePage.qml" line="316"/>
+        <source>Widen this distance with larger names</source>
+        <translation>名称字号越大，距离越宽</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ScorePage.qml" line="317"/>
+        <source>Off: the distance above is kept exactly, whatever the font size.</source>
+        <translation>关闭：无论字号多大，都严格按上面的距离。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ScorePage.qml" line="330"/>
+        <source>Pairs of these notes are played long–short. A swing text in the score takes over from where it stands.</source>
+        <translation>这种时值的音符成对地按“前长后短”播放。乐谱中的摇摆文字从其所在处起优先。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ScorePage.qml" line="344"/>
+        <source>Share of the pair which the first note gets: 50 % is even, 67 % a triplet swing.</source>
+        <translation>一对音符中前一个占的比例：50% 为平均，67% 为三连音式摇摆。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ScorePage.qml" line="361"/>
+        <source>Least gap between two staves’ contents</source>
+        <translation>上下谱表内容之间的最小间隙</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ScorePage.qml" line="362"/>
+        <source>Between the lowest note or sign of a staff and the highest one of the staff below. Staves and systems move apart to keep it.</source>
+        <translation>上方谱表最低的音符或记号，与下方谱表最高的音符或记号之间的空白；不足时谱表会自动拉开。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ScorePage.qml" line="372"/>
+        <source>Sideways gap which counts as clear</source>
+        <translation>左右错开多少才不算相撞</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ScorePage.qml" line="373"/>
+        <source>Two signs one above the other are moved apart vertically when they pass each other sideways by less than this.</source>
+        <translation>一上一下的两个记号，左右错开的距离小于此值时，会上下拉开。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ScorePage.qml" line="381"/>
+        <source>Move signs out of each other’s way</source>
+        <translation>自动避让</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ScorePage.qml" line="382"/>
+        <source>Off: every sign stays at its default place or where you dragged it, even if it collides; accidentals, dots and lyrics get no extra room between the notes. Same as ‘Toggle automatic placement for entire score’.</source>
+        <translation>关闭：记号停在默认位置或手动拖放的位置，相撞也不处理；变音记号、附点、唱词也不再额外占用音符间距。与命令“为全谱切换自动排布”是同一个开关。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BarlinesPage.qml" line="43"/>
+        <source>Also the thin lines of final and repeat barlines.</source>
+        <translation>也包括终止、反复小节线中的细线。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BarlinesPage.qml" line="60"/>
+        <source>Each of the two lines.</source>
+        <translation>两条线各自的粗细。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BarlinesPage.qml" line="67"/>
+        <source>Free space between the two lines.</source>
+        <translation>两条线之间的空白。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BarlinesPage.qml" line="74"/>
+        <source>The thick line of final, repeat and heavy barlines.</source>
+        <translation>终止、反复与粗小节线中的粗线。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BarlinesPage.qml" line="81"/>
+        <source>Free space between the thick and the thin line.</source>
+        <translation>粗线与细线之间的空白。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BarlinesPage.qml" line="88"/>
+        <source>Dots to the thin line of a repeat</source>
+        <translation>反复圆点到细线</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BarlinesPage.qml" line="94"/>
+        <source>Winged repeat barlines</source>
+        <translation>反复小节线带翼</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BarlinesPage.qml" line="100"/>
+        <source>Thinner barlines on small staves</source>
+        <translation>小谱表上小节线按比例变细</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BarlinesPage.qml" line="101"/>
+        <source>Off: the same thickness on all staves.</source>
+        <translation>关闭：所有谱表粗细相同。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BarlinesPage.qml" line="112"/>
+        <source>Single staff: line at the start</source>
+        <translation>单行谱表：开头加线</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BarlinesPage.qml" line="113"/>
+        <source>Systems with a bracket have it anyway.</source>
+        <translation>带连谱号的谱行组总是有。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BarlinesPage.qml" line="118"/>
+        <source>Several staves: line at the start</source>
+        <translation>多行谱表：开头加线</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BarlinesPage.qml" line="119"/>
+        <source>It joins all staves at the left.</source>
+        <translation>在左端贯穿所有谱表。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BarlinesPage.qml" line="125"/>
+        <source>Only at start-repeat barlines. For other changes, see ‘Clefs, key &amp; time signatures’.</source>
+        <translation>仅用于反复开始小节线处；其他更换处见“谱号、调号、拍号”页。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BarlinesPage.qml" line="131"/>
+        <source>Close the measure with a barline first</source>
+        <translation>先用小节线结束上一小节</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BarlinesPage.qml" line="132"/>
+        <source>Off: the new key or time follows the last note directly.</source>
+        <translation>关闭：新调号或拍号直接跟在最后一个音符之后。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BarlinesPage.qml" line="139"/>
+        <source>Double before a key signature</source>
+        <translation>调号之前用双小节线</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BarlinesPage.qml" line="140"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/GlissandoNoteLinePage.qml" line="112"/>
+        <source>Only with the option above.</source>
+        <translation>仅在开启上一项时有效。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BarlinesPage.qml" line="148"/>
+        <source>Double before a time signature</source>
+        <translation>拍号之前用双小节线</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BarlinesPage.qml" line="149"/>
+        <source>Only with ‘Close the measure with a barline first’.</source>
+        <translation>仅在开启“先用小节线结束上一小节”时有效。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BarlinesPage.qml" line="191"/>
+        <source>Break barlines at text</source>
+        <translation>小节线在文字处断开</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BarlinesPage.qml" line="192"/>
+        <source>Where a barline between two staves would run through a dynamic, lyrics or other text. Off: only for text which asks for it itself.</source>
+        <translation>指贯穿两谱表的小节线穿过力度、唱词等文字时；关闭则只对自行设置了的文字有效。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BarlinesPage.qml" line="201"/>
+        <source>Break when text is closer than</source>
+        <translation>文字离得多近时断开</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BarlinesPage.qml" line="202"/>
+        <source>At a font size of 10 pt; grows with the font.</source>
+        <translation>以 10 pt 字号计，随字号增大。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BarlinesPage.qml" line="209"/>
+        <source>Gap above and below the text</source>
+        <translation>断口到文字</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BarlinesPage.qml" line="210"/>
+        <source>At a font size of 10 pt; grows with the font. None around framed text.</source>
+        <translation>以 10 pt 字号计，随字号增大；带边框的文字不留。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BarlinesPage.qml" line="218"/>
+        <source>Gap, at least</source>
+        <translation>断口到文字，最小</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BarlinesPage.qml" line="219"/>
+        <source>However small the font.</source>
+        <translation>无论字号多小。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BarlinesPage.qml" line="226"/>
+        <source>Gap, at most</source>
+        <translation>断口到文字，最大</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BarlinesPage.qml" line="227"/>
+        <source>However large the font.</source>
+        <translation>无论字号多大。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BarlinesPage.qml" line="234"/>
+        <source>Drop pieces shorter than</source>
+        <translation>剩余线段短于多少时去掉</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/BarlinesPage.qml" line="235"/>
+        <source>Pieces of barline left between two texts or at the end.</source>
+        <translation>指文字之间或末端剩下的小段小节线。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="48"/>
+        <source>Short slurs are thinner; see below.</source>
+        <translation>较短的圆滑线会更细，见下文。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="64"/>
+        <source>Flat: cut off straight. Rounded: half-round. For solid slurs.</source>
+        <translation>平切端：两端平直切断；圆滑端：半圆收尾。仅用于实线。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="77"/>
+        <source>For slurs and ties; the shorter, the thinner.</source>
+        <translation>圆滑线与延音线都适用；越短越细。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="86"/>
+        <source>Thickness of the shortest ones</source>
+        <translation>最短时的中部粗细</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="87"/>
+        <source>Reached at ‘Shortest tie’ of the Ties page.</source>
+        <translation>长度等于“延音线”页的“最短长度”时。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="96"/>
+        <source>All lengths are in line thicknesses, so the pattern grows with the line.</source>
+        <translation>长度以线条粗细为单位，线条加粗时图案同比放大。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="104"/>
+        <source>From middle to middle: with 2, gap and dot are equal.</source>
+        <translation>从中心量到中心：2 即间隙与点同宽。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="166"/>
+        <source>Vertical, from the middle of the notehead, on the notehead side.</source>
+        <translation>从符头中心起的垂直距离；用于符头一侧。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="174"/>
+        <source>End to fret number</source>
+        <translation>端点到品格号</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="175"/>
+        <source>On tablature, from the middle of the number.</source>
+        <translation>用于指法谱，从数字中心量起。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="182"/>
+        <source>End below the stem tip</source>
+        <translation>端点低于符干末端多少</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="183"/>
+        <source>On the stem side, beside the stem. 0 is level with the tip.</source>
+        <translation>用于符干一侧；0 即与末端齐平。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="190"/>
+        <source>End to stem</source>
+        <translation>端点到符干</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="191"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="233"/>
+        <source>Sideways gap.</source>
+        <translation>横向间隙。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="198"/>
+        <source>End to beam</source>
+        <translation>端点到符杠</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="199"/>
+        <source>Vertical gap on the outer side of the beam.</source>
+        <translation>符杠外侧的垂直间隙。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="206"/>
+        <source>Over a beam: end moves in by</source>
+        <translation>在符杠外侧时向内收</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="207"/>
+        <source>From the stem towards the middle of the slur.</source>
+        <translation>从符干向圆滑线中间移动。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="214"/>
+        <source>Small notes: least gap to stem and beam</source>
+        <translation>小音符：到符干与符杠的最小间隙</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="215"/>
+        <source>Both gaps shrink with the note size, but not below this.</source>
+        <translation>上述两项随音符缩小，但不小于此值。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="222"/>
+        <source>Opposite stems: end slides along the stem</source>
+        <translation>首尾符干相反：端点沿符干滑动</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="223"/>
+        <source>As a part of the height between the two notes. 0 keeps it at the notehead.</source>
+        <translation>占两音高度差的比例；0 即留在符头旁。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="231"/>
+        <source>Opposite stems: beyond the stem tip at most</source>
+        <translation>首尾符干相反：最多超出符干末端</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="239"/>
+        <source>End to an articulation</source>
+        <translation>端点到运音法记号</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="240"/>
+        <source>Vertical gap when a dot or dash is on the slur’s side of the note.</source>
+        <translation>断奏点等位于圆滑线一侧时的垂直间隙。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="248"/>
+        <source>At an articulation: end moves in by</source>
+        <translation>在运音法记号处向内收</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="249"/>
+        <source>From the middle of the sign towards the middle of the slur.</source>
+        <translation>从记号中心向圆滑线中间移动。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="256"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="394"/>
+        <source>End to staff line</source>
+        <translation>端点到谱线</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="257"/>
+        <source>A closer end moves outwards.</source>
+        <translation>更近时端点外移。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="266"/>
+        <source>End to a tie on the same note</source>
+        <translation>端点到同一音符的延音线</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="274"/>
+        <source>Next to a tie which ends there: move away by</source>
+        <translation>旁边有延音线端点时横向让开</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="275"/>
+        <source>Sideways, when both ends are at a similar height.</source>
+        <translation>两个端点高度相近时，横向移开。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="282"/>
+        <source>Two slurs with a common end: lift the outer one</source>
+        <translation>两条圆滑线端点重合：外层抬高</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="283"/>
+        <source>The longer slur moves outwards.</source>
+        <translation>较长的一条向外移动。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="290"/>
+        <source>Two slurs meeting on a note: pull back each end</source>
+        <translation>两条圆滑线在同一音符相接：各自退开</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="291"/>
+        <source>So that a gap stays between them.</source>
+        <translation>使两者之间留出空隙。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="302"/>
+        <source>Larger shoulder width: steep ends and a flat middle. Smaller: pointed. Set for four lengths.</source>
+        <translation>肩宽越大，两端越陡、中间越平；越小则越尖。按四档长度分别设置。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="376"/>
+        <source>Times the square root of the length: with 0.5, a slur 16 sp long is 2 sp high.</source>
+        <translation>乘以长度的平方根：0.5 时，长 16 谱间的圆滑线高 2 谱间。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="385"/>
+        <source>Flatter along a beam</source>
+        <translation>沿符杠时更平</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="386"/>
+        <source>Multiplies the height when all notes are beamed on the slur’s side.</source>
+        <translation>音符全部带符杠且在圆滑线一侧时，弧高乘以此值。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="395"/>
+        <source>Flat slurs: roundness of the corners</source>
+        <translation>平连线：转角圆度</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="396"/>
+        <source>For the flat type of slur. Larger is rounder.</source>
+        <translation>用于“平连线”类型；数值越大越圆。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="410"/>
+        <source>Never higher than</source>
+        <translation>弧高上限</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="411"/>
+        <source>In slur lengths: with 1, never higher than long.</source>
+        <translation>以圆滑线长度为单位：1 即高度不超过长度。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="419"/>
+        <source>Keeping clear of the music</source>
+        <translation>避让</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="424"/>
+        <source>Slur to notehead</source>
+        <translation>圆滑线到符头</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="425"/>
+        <source>Vertical gap to the notes under the slur, not to its first and last note.</source>
+        <translation>到所跨音符的垂直间隙，不含首尾两个。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="433"/>
+        <source>Slur to articulation</source>
+        <translation>圆滑线到运音法记号</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="434"/>
+        <source>Also to ornaments and tapping signs under the slur.</source>
+        <translation>也包括所跨的装饰音记号与点弦记号。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="441"/>
+        <source>Slur to anything else</source>
+        <translation>圆滑线到其他内容</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="442"/>
+        <source>Stems, beams, flags, accidentals, rests…</source>
+        <translation>符干、符杠、符尾、变音记号、休止符等。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="450"/>
+        <source>Extra gap in the middle: grows with length</source>
+        <translation>中部另加间隙：随长度增加</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="451"/>
+        <source>By this much for every staff space of length; less for slanted slurs.</source>
+        <translation>每长 1 谱间增加这么多；倾斜的圆滑线较少。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="462"/>
+        <source>Extra gap in the middle: at least</source>
+        <translation>中部另加间隙：最小</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="469"/>
+        <source>Extra gap in the middle: at most</source>
+        <translation>中部另加间隙：最大</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="514"/>
+        <source>Size of an avoiding step</source>
+        <translation>每步避让多少</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="515"/>
+        <source>Small: stays close to the notes but may not clear very high ones. Large: clears more, may stand further off.</source>
+        <translation>小：贴近音符，但可能避不开很高的音；大：避得更远，但可能离得过远。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="525"/>
+        <source>Larger steps for slurs longer than</source>
+        <translation>长于多少时加大步长</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="526"/>
+        <source>The steps grow with the length.</source>
+        <translation>步长随长度增加。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="536"/>
+        <source>Largest step</source>
+        <translation>最大步长</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="546"/>
+        <source>Steep slurs: move the far end too</source>
+        <translation>陡峭的圆滑线：另一端也移动</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="547"/>
+        <source>From this angle on, so that the slur gets less steep.</source>
+        <translation>超过此角度时，使圆滑线变缓。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="557"/>
+        <source>Level a slur which meets a note in its middle</source>
+        <translation>中部碰到音符时放平</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="558"/>
+        <source>When it slants by more than this. Its lower end moves out further than the other.</source>
+        <translation>倾斜超过此角度时，较低的一端移动更多。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="570"/>
+        <source>Only for slurs longer than</source>
+        <translation>仅用于长于此值的圆滑线</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="571"/>
+        <source>For the value above. Shorter slurs keep their slant.</source>
+        <translation>用于上一项；更短的保持原有倾斜。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="580"/>
+        <source>The open end is where a slur breaks off at the end of a system or goes on in the next.</source>
+        <translation>悬浮端：圆滑线在行末中断、在下一行继续的那一端。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="589"/>
+        <source>Open end to the chord beside it</source>
+        <translation>悬浮端到旁边的和弦</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="590"/>
+        <source>Vertical gap on the notehead side.</source>
+        <translation>符头一侧的垂直间隙。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="598"/>
+        <source>Open end at the end of a system: drop at most</source>
+        <translation>行末悬浮端：最多回落</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="599"/>
+        <source>It follows the last chord towards the staff, up to this much below the start of the slur.</source>
+        <translation>它跟随最后一个和弦靠近谱表，但不超过起点这么多。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="609"/>
+        <source>Open end with a single chord: rise</source>
+        <translation>圆滑线下只有一个和弦时抬高</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="610"/>
+        <source>When the slur begins on the last chord of a system or ends on the first of the next.</source>
+        <translation>从行末最后一个和弦开始，或在下一行第一个和弦结束时。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="619"/>
+        <source>Open ends point away from the staff</source>
+        <translation>悬浮端向外翘起</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="620"/>
+        <source>At system breaks, repeats and voltas.</source>
+        <translation>用于换行、反复与跳跃号处。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="626"/>
+        <source>By at least</source>
+        <translation>至少翘起</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="627"/>
+        <source>Only with ‘Open ends point away from the staff’.</source>
+        <translation>仅在开启“悬浮端向外翘起”时有效。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="637"/>
+        <source>Draw slurs and ties up to the last barline</source>
+        <translation>圆滑线与延音线画到行末小节线</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="638"/>
+        <source>Off: they stop a little before it.</source>
+        <translation>关闭：在小节线前稍稍停住。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="650"/>
+        <source>Of the half slur before a left-hand tapped note.</source>
+        <translation>左手点弦音符之前的半圆滑线。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="660"/>
+        <source>On the standard staff.</source>
+        <translation>用于五线谱。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="669"/>
+        <source>On tablature.</source>
+        <translation>用于指法谱。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="42"/>
+        <source>Tightness of the music</source>
+        <translation>音符排列的松紧</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="43"/>
+        <source>Higher: notes stand closer and more measures fit on a system. Lower: fewer measures, more room.</source>
+        <translation>数值越大，音符排得越紧，每行放下的小节越多；数值越小，越宽松。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="56"/>
+        <source>Width when the note value doubles</source>
+        <translation>时值翻倍时的宽度倍数</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="57"/>
+        <source>1.5: a half note gets 1.5 times the width of a quarter note. 2: twice the width.</source>
+        <translation>1.5 表示二分音符的宽度是四分音符的 1.5 倍；2 表示 2 倍。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="69"/>
+        <source>Width of a quarter note</source>
+        <translation>四分音符的宽度</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="70"/>
+        <source>Before the system is stretched or squeezed to the margins. All other note values follow from it.</source>
+        <translation>指谱行组按行宽伸缩之前的宽度；其他时值由它推算。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="81"/>
+        <source>Least gap between notes</source>
+        <translation>音符之间的最小间隙</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="82"/>
+        <source>Keeps very short notes apart in a crowded system.</source>
+        <translation>拥挤的谱行组里，短时值音符靠它保持分开。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="89"/>
+        <source>Narrowest measure</source>
+        <translation>小节的最小宽度</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="90"/>
+        <source>However few notes it has. A pickup measure gets a share of it.</source>
+        <translation>音符再少，小节也不会比它更窄；弱起小节按比例折算。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="100"/>
+        <source>Stretch the last system when it is this full</source>
+        <translation>末行内容达到多满才拉到右边</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="101"/>
+        <source>The last system goes to the right margin only if its music fills at least this much of the width. Otherwise it ends where the music ends.</source>
+        <translation>最后一个谱行组的内容占满行宽的这个比例以上，才会拉到右边距；否则在音乐结束处收尾。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="117"/>
+        <source>Adjust spacing to how crowded each system is</source>
+        <translation>按每行的疏密自动调整间距比</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="118"/>
+        <source>Crowded systems use the dense ratio below, which gives short notes more room; open systems use the sparse ratio.</source>
+        <translation>音符密的谱行组用下面的“密集”间距比，短音符会宽一些；音符疏的用“稀疏”间距比。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="128"/>
+        <source>Dense systems: width when the value doubles</source>
+        <translation>密集行：时值翻倍时的宽度倍数</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="129"/>
+        <source>Smaller: short notes get more of the line.</source>
+        <translation>数值越小，短音符分到的宽度越多。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="142"/>
+        <source>Dense from this many notes per staff space</source>
+        <translation>每谱间多少个音符算“密集”</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="143"/>
+        <source>0.4 is one note every 2.5 staff spaces. Notes played together count once.</source>
+        <translation>0.4 即每 2.5 谱间一个音符；同时发声的音符只算一个。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="155"/>
+        <source>Sparse systems: width when the value doubles</source>
+        <translation>稀疏行：时值翻倍时的宽度倍数</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="156"/>
+        <source>Larger: long notes get more of the line.</source>
+        <translation>数值越大，长音符分到的宽度越多。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="169"/>
+        <source>Sparse up to this many notes per staff space</source>
+        <translation>每谱间多少个音符算“稀疏”</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="170"/>
+        <source>0.1 is one note every ten staff spaces. In between, the ratio changes gradually.</source>
+        <translation>0.1 即每 10 谱间一个音符；介于两者之间时逐渐过渡。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="181"/>
+        <source>Same note value, same width</source>
+        <translation>相同时值保持等宽</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="182"/>
+        <source>Everywhere in a system, also when another voice moves in a different rhythm.</source>
+        <translation>在整个谱行组内有效，即使其他声部节奏不同。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="189"/>
+        <source>Shift notes under a cross-staff beam by a notehead</source>
+        <translation>跨谱表符杠下按符头宽度错开音符</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="190"/>
+        <source>Widens the step from stem-up to stem-down and narrows the way back, so that the stems look even.</source>
+        <translation>符干由上转下时加宽一个符头，由下转上时收窄一个符头，使符干看起来均匀。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="200"/>
+        <source>Equal distances between the stems of a cross-staff beam</source>
+        <translation>跨谱表符杠的符干等距</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="201"/>
+        <source>Whatever the other voices do. Only an accidental or a clef in between widens its own gap.</source>
+        <translation>不受其他声部影响；只有中间有变音记号或谱号时，那一处才加宽。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="212"/>
+        <source>Clef or key signature to first note</source>
+        <translation>谱号或调号到第一个音符</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="213"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="222"/>
+        <source>An accidental before the note takes its room from this distance.</source>
+        <translation>该音符前的变音记号占用这段距离。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="221"/>
+        <source>Time signature to first note</source>
+        <translation>拍号到第一个音符</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="232"/>
+        <source>Start of the staff to first note</source>
+        <translation>谱表左端到第一个音符</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="233"/>
+        <source>For systems which begin without clef and key signature.</source>
+        <translation>用于开头没有谱号和调号的谱行组。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="240"/>
+        <source>Least gap after the clef, key or time signature</source>
+        <translation>谱号、调号、拍号之后的最小空白</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="241"/>
+        <source>Kept free before the first accidental or a start-repeat barline.</source>
+        <translation>其后第一个变音记号或起始反复小节线之前至少留这么多。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="250"/>
+        <source>Clef or signatures to a continued tie or line</source>
+        <translation>谱号或调号拍号到延续的线</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="251"/>
+        <source>Where a tie, slur or line begins which comes from the system before.</source>
+        <translation>从上一行延续过来的延音线、圆滑线等从这里开始。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="259"/>
+        <source>Barline to a tie or line which begins there</source>
+        <translation>小节线到从它开始的线</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="260"/>
+        <source>As the tie into a second ending or after a repeat barline.</source>
+        <translation>例如第二跳跃号开头、反复小节线之后的延音线。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="267"/>
+        <source>Start of the staff to clef</source>
+        <translation>谱表左端到谱号</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="268"/>
+        <source>Also the gap before a clef which follows a barline.</source>
+        <translation>也用于小节线与其后的谱号之间。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="275"/>
+        <source>Barline to key signature</source>
+        <translation>小节线到调号</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="276"/>
+        <source>At a change of key and at a courtesy key signature.</source>
+        <translation>用于转调处和提示调号处。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="283"/>
+        <source>Barline to time signature</source>
+        <translation>小节线到拍号</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="284"/>
+        <source>At a change of time and at a courtesy time signature.</source>
+        <translation>用于变换拍号处和提示拍号处。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="291"/>
+        <source>Clef change to note</source>
+        <translation>换谱号到音符</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="292"/>
+        <source>At the start of a system the larger ‘Clef or key signature to first note’ counts instead.</source>
+        <translation>谱行组开头改用更大的“谱号或调号到第一个音符”。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="304"/>
+        <source>Line which goes on in the next system to barline</source>
+        <translation>延续到下一行的线到小节线</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="305"/>
+        <source>A tie, slur or other line stops this far before the last barline.</source>
+        <translation>延音线、圆滑线等在行末小节线前这么远处停住。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="314"/>
+        <source>Courtesy signature to end of the staff</source>
+        <translation>提示谱号、调号、拍号到谱表右端</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="315"/>
+        <source>At the end of a system.</source>
+        <translation>位于谱行组末尾。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="321"/>
+        <source>Least gap between two neighbours</source>
+        <translation>相邻两项之间的最小间隙</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="322"/>
+        <source>Rows: what stands on the left. Columns: what follows on the right. In staff spaces; between small notes and in a squeezed system it shrinks in proportion.</source>
+        <translation>行是左边的一项，列是右边紧跟的一项，单位为谱间。小音符之间、被压缩的谱行组里会按比例缩小。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="362"/>
+        <source>If the distance of an accidental to its own note is set larger, that one counts.</source>
+        <translation>若变音记号到自身符头的距离更大，则以那个为准。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="372"/>
+        <source>Also from rest to note and from rest to rest.</source>
+        <translation>也用于休止符到音符、休止符到休止符。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="393"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="403"/>
+        <source>Where no barline stands between them, as before a repeat barline.</source>
+        <translation>用于两者之间没有小节线的地方，例如反复小节线之前。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="413"/>
+        <source>Room after the last note of a measure.</source>
+        <translation>小节最后一个音符之后的空间。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="611"/>
+        <source>Mostly seen under cross-staff beams.</source>
+        <translation>主要见于跨谱表的符杠之下。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="686"/>
+        <source>At a clef change at the end of a measure.</source>
+        <translation>用于小节末尾的换谱号之后。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="703"/>
+        <source>Room before the first note of a measure. Also before a rest.</source>
+        <translation>小节第一个音符之前的空间；也用于休止符之前。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="713"/>
+        <source>Before the accidental of the first note of a measure.</source>
+        <translation>小节第一个音符的变音记号之前。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="742"/>
+        <source>The inside of an empty measure.</source>
+        <translation>空小节两条小节线之间的空间。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="759"/>
+        <source>Also before a rest. At the start of a system the larger ‘Clef or key signature to first note’ counts.</source>
+        <translation>也用于休止符之前。谱行组开头以更大的“谱号或调号到第一个音符”为准。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="770"/>
+        <source>Before the accidental of the first note after a key signature.</source>
+        <translation>调号后第一个音符的变音记号之前。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="816"/>
+        <source>At a start-repeat barline after a change of key, or an end-repeat barline after a courtesy key signature.</source>
+        <translation>用于转调后的起始反复小节线，或提示调号后的反复小节线。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="835"/>
+        <source>Also before a rest. At the start of a system the larger ‘Time signature to first note’ counts.</source>
+        <translation>也用于休止符之前。谱行组开头以更大的“拍号到第一个音符”为准。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="884"/>
+        <source>At a start-repeat barline after a change of time, or an end-repeat barline after a courtesy time signature.</source>
+        <translation>用于换拍号后的起始反复小节线，或提示拍号后的反复小节线。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="901"/>
+        <source>When neighbours may come closer</source>
+        <translation>相邻两项何时可以更近</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="907"/>
+        <source>Gap where the table has no value</source>
+        <translation>上表没有列出的间隙</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="908"/>
+        <source>Also between notes of different voices.</source>
+        <translation>也用于不同声部的音符之间。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="916"/>
+        <source>Never closer than this</source>
+        <translation>绝对不小于</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="917"/>
+        <source>Whatever the other values say.</source>
+        <translation>无论其他数值如何设置。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="925"/>
+        <source>Vertical gap at which neighbours may overlap sideways</source>
+        <translation>上下错开多少时可以左右交叠</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="926"/>
+        <source>A low note may slide under the flag of a high one if this much stays free between them.</source>
+        <translation>高低相差够大时，低音符可以滑到前一个高音符的符尾下方。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="934"/>
+        <source>The same for an accidental</source>
+        <translation>变音记号：上下错开多少时可以交叠</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="935"/>
+        <source>It may slide above or below the note before it if this much stays free.</source>
+        <translation>与前一个音符上下留出这么多空隙时，可以滑到它的上方或下方。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="944"/>
+        <source>The same for a parenthesis</source>
+        <translation>圆括号：上下错开多少时可以交叠</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SpacingPage.qml" line="945"/>
+        <source>It may slide above or below its neighbour if this much stays free.</source>
+        <translation>与相邻的内容上下留出这么多空隙时，可以滑到它的上方或下方。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ParenthesesPage.qml" line="43"/>
+        <source>Thickest in the middle</source>
+        <translation>中部最粗</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ParenthesesPage.qml" line="44"/>
+        <source>However tall.</source>
+        <translation>无论圆括号多高。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ParenthesesPage.qml" line="53"/>
+        <source>Where the curve bends</source>
+        <translation>弯曲的位置</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ParenthesesPage.qml" line="54"/>
+        <source>Smaller: round ends and a flat middle. Larger: pointed.</source>
+        <translation>数值小：两端圆、中间平；数值大：较尖。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ParenthesesPage.qml" line="61"/>
+        <source>How far it bulges</source>
+        <translation>向外鼓出多少</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ParenthesesPage.qml" line="62"/>
+        <source>As a part of its height. Chord symbols have their own value.</source>
+        <translation>占其高度的比例；和弦符号另有单独数值。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ParenthesesPage.qml" line="70"/>
+        <source>Bulge, at least</source>
+        <translation>向外鼓出，最小</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ParenthesesPage.qml" line="71"/>
+        <source>Keeps short parentheses curved.</source>
+        <translation>使较短的圆括号仍有弧度。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ParenthesesPage.qml" line="79"/>
+        <source>Room between left and right</source>
+        <translation>左右圆括号之间</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ParenthesesPage.qml" line="80"/>
+        <source>At least this much; a narrower sign is centered in it.</source>
+        <translation>至少这么宽；较窄的记号居中。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ParenthesesPage.qml" line="136"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ParenthesesPage.qml" line="147"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ParenthesesPage.qml" line="157"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ParenthesesPage.qml" line="276"/>
+        <source>Larger is thinner: the thickness is the height divided by this.</source>
+        <translation>数值越大越细：粗细 = 高度 ÷ 此数。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ParenthesesPage.qml" line="189"/>
+        <source>Chord: to its notes and accidentals</source>
+        <translation>和弦：到符头与变音记号</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ParenthesesPage.qml" line="190"/>
+        <source>Sideways gap from the outermost one.</source>
+        <translation>与最外侧一个的横向间隙。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ParenthesesPage.qml" line="196"/>
+        <source>Chord symbol: how far it bulges</source>
+        <translation>和弦符号：向外鼓出多少</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ParenthesesPage.qml" line="197"/>
+        <source>As a part of its height.</source>
+        <translation>占其高度的比例。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ParenthesesPage.qml" line="206"/>
+        <source>Chord symbol: to the text inside</source>
+        <translation>和弦符号：到括号内文字</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ParenthesesPage.qml" line="207"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ParenthesesPage.qml" line="216"/>
+        <source>As a part of the mean height of both.</source>
+        <translation>占两者平均高度的比例。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ParenthesesPage.qml" line="215"/>
+        <source>Chord symbol: to the text outside</source>
+        <translation>和弦符号：到括号外文字</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ParenthesesPage.qml" line="225"/>
+        <source>Chord symbol: tuck text into a tall parenthesis</source>
+        <translation>和弦符号：文字嵌入较高的左括号</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ParenthesesPage.qml" line="226"/>
+        <source>For stacked alterations. Smaller moves the text further into the curve.</source>
+        <translation>用于上下堆叠的变化音；数值越小嵌入越深。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ParenthesesPage.qml" line="235"/>
+        <source>Turned on under ‘Clefs, key &amp; time signatures’; ‘Small parentheses’ there chooses between small and tall.</source>
+        <translation>在“谱号、调号、拍号”页启用；该页的“小圆括号”决定大小。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ParenthesesPage.qml" line="244"/>
+        <source>Small: shorter than the sign by</source>
+        <translation>小圆括号：比记号短</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ParenthesesPage.qml" line="245"/>
+        <source>At the top and at the bottom. Negative makes them taller.</source>
+        <translation>上下两端各短这么多；负值则更高。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ParenthesesPage.qml" line="255"/>
+        <source>Tall: beyond the staff by</source>
+        <translation>大圆括号：超出谱表</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ParenthesesPage.qml" line="265"/>
+        <source>Tall, around large time signatures: beyond the numbers by</source>
+        <translation>大圆括号括住大拍号：超出数字</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ParenthesesPage.qml" line="266"/>
+        <source>For time signatures above or across the staves.</source>
+        <translation>用于位于谱表上方或横跨谱表的拍号。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ParenthesesPage.qml" line="293"/>
+        <source>Gap between a parenthesis and …</source>
+        <translation>圆括号到……的间隙</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ParenthesesPage.qml" line="306"/>
+        <source>Anything not listed here</source>
+        <translation>未单独列出的内容</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ParenthesesPage.qml" line="313"/>
+        <source>Notehead</source>
+        <translation>符头</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ParenthesesPage.qml" line="314"/>
+        <source>Tablature has its own value.</source>
+        <translation>指法谱另有单独数值。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ParenthesesPage.qml" line="335"/>
+        <source>Ledger line</source>
+        <translation>加线</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ParenthesesPage.qml" line="342"/>
+        <source>Chord symbol</source>
+        <translation>和弦符号</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ParenthesesPage.qml" line="343"/>
+        <source>For parentheses around the whole symbol.</source>
+        <translation>指括住整个和弦符号的圆括号。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="408"/>
+        <source>Longer by, with four beams inside the staff</source>
+        <translation>谱表内四条及以上符杠时加长</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="61"/>
+        <source>Stem up on the middle line</source>
+        <translation>中线上的音符符干朝上</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="62"/>
+        <source>Also for chords and beamed groups balanced around it. Off: stem down.</source>
+        <translation>围绕中线对称的和弦与符杠组同样适用；关闭则朝下。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="75"/>
+        <source>Shorten stems by rule</source>
+        <translation>按规则缩短符干</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="76"/>
+        <source>On: the four settings below. Off: the table of stem lengths further down.</source>
+        <translation>开启：用下面四项；关闭：用再下方的符干长度表格。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="84"/>
+        <source>Shorten stems which leave the staff</source>
+        <translation>缩短伸出谱表的符干</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="85"/>
+        <source>The further out, the shorter.</source>
+        <translation>伸出越多，缩短越多。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="106"/>
+        <source>Start shortening this far outside (half spaces)</source>
+        <translation>伸出多远后开始缩短（半谱间）</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="107"/>
+        <source>2: once the stem reaches one staff space beyond the outer line.</source>
+        <translation>2 即超出最外侧谱线一个谱间之后。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="120"/>
+        <source>Used when ‘Beam distance’ on the Beams page is ‘Wide’.</source>
+        <translation>符杠页的“符杠距离”为“宽”时使用。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="264"/>
+        <source>All values here are rounded to quarter staff spaces.</source>
+        <translation>本节的数值都取整到 0.25 谱间。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="269"/>
+        <source>Longer by, with three beams</source>
+        <translation>三条符杠时加长</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="270"/>
+        <source>From the fourth beam on, a stem grows by one beam distance per beam.</source>
+        <translation>从第四条起，每多一条加长一个符杠距离。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="280"/>
+        <source>Shorter by, when a beam would end between two lines</source>
+        <translation>符杠落在谱间正中时缩短</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="281"/>
+        <source>With 0.25 the beam sits on a staff line. For one or two beams; 0 turns it off.</source>
+        <translation>设为 0.25 时符杠正好骑在谱线上；用于一或两条符杠，0 为不调整。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="438"/>
+        <source>Curl of the flag, stem up</source>
+        <translation>符尾卷离的部分，符干朝上</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="439"/>
+        <source>This much of the flag needs no stem, so larger values allow shorter stems. Mostly seen with tremolo strokes.</source>
+        <translation>符尾末梢这一段不需要符干，数值越大符干可以越短；主要见于带震音线的音符。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="452"/>
+        <source>Curl of the flag, stem down</source>
+        <translation>符尾卷离的部分，符干朝下</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="453"/>
+        <source>The same for stems down, whose flags have another shape.</source>
+        <translation>同上，用于形状不同的朝下符尾。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="464"/>
+        <source>Tallest flag a stem makes room for</source>
+        <translation>符干最多为多高的符尾加长</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StemsPage.qml" line="465"/>
+        <source>Keeps the stems of fonts with very long flags from growing too long.</source>
+        <translation>避免符尾很长的字体使符干过长。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="49"/>
+        <source>Short ties are thinner; see ‘Slurs and ties shorter than this are thinner’ on the Slurs page.</source>
+        <translation>较短的延音线会更细，见“圆滑线”页的“短于此长度时变细”。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="67"/>
+        <source>Flat: cut off straight. Rounded: half-round. For solid ties.</source>
+        <translation>平切端：两端平直切断；圆滑端：半圆收尾。仅用于实线。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="84"/>
+        <source>Outside: above or below the noteheads. Inside: between them.</source>
+        <translation>外侧：在符头的上方或下方；内侧：在两个符头之间。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="98"/>
+        <source>The same for chords. Outside: only the top and bottom ties leave the chord; inner ones may still start beside their notehead.</source>
+        <translation>用于和弦。外侧：最上、最下的延音线在和弦之外；内部的被挡住时仍从符头旁开始。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="114"/>
+        <source>For ties which start beside a dotted note. Automatic: after the dot only if it is in the way.</source>
+        <translation>指从带附点的符头旁开始的延音线。自动：仅当附点挡路时才从附点之后开始。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="205"/>
+        <source>End to notehead, vertically</source>
+        <translation>端点到符头（纵向）</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="206"/>
+        <source>Outside ties: from the top or bottom of the notehead. Inside ties: from its middle.</source>
+        <translation>外侧：从符头上缘或下缘量起；内侧：从符头中线量起。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="213"/>
+        <source>Outside tie: ends move in by</source>
+        <translation>外侧延音线：两端内收</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="214"/>
+        <source>From the middle of the notehead towards the other note.</source>
+        <translation>从符头中央向另一个音符方向移动。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="222"/>
+        <source>Outside tie: ends move in past another note</source>
+        <translation>外侧延音线：避开相邻符头时内收</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="223"/>
+        <source>Used in a chord when another notehead is right above or below.</source>
+        <translation>和弦中正上方或正下方另有符头时使用。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="232"/>
+        <source>Inside tie to notehead</source>
+        <translation>内侧延音线到符头</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="239"/>
+        <source>Moves both ends towards the middle of the tie; negative moves them out. Not on tablature.</source>
+        <translation>使两端向中间靠拢；负值向外。不用于指法谱。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="296"/>
+        <source>Moves both ends away from the notehead; negative moves them closer. Added to ‘End to notehead’. Not on tablature.</source>
+        <translation>使两端远离符头；负值则靠近。与“端点到符头”相加；不用于指法谱。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="355"/>
+        <source>Slash noteheads: end to the tip of the slash</source>
+        <translation>斜线符头：端点到斜线尖端</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="356"/>
+        <source>Measured inwards from the tip.</source>
+        <translation>从尖端向内量。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="364"/>
+        <source>What the ends keep clear of</source>
+        <translation>端点避让</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="369"/>
+        <source>End to a dot, accidental or stem</source>
+        <translation>端点到附点、变音记号、符干</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="370"/>
+        <source>Sideways gap when one of them is in the way.</source>
+        <translation>它们挡路时的横向间隙。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="377"/>
+        <source>Two ties meeting on a note</source>
+        <translation>两条延音线在同一音符相接</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="378"/>
+        <source>Each end moves this much further from the middle of the notehead. For outside ties.</source>
+        <translation>两个端点各自再离开符头中央这么远；用于外侧延音线。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="386"/>
+        <source>End to ledger line</source>
+        <translation>端点到加线</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="387"/>
+        <source>A closer end moves back.</source>
+        <translation>更近时端点退开。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="395"/>
+        <source>A closer end moves to the other side of the line.</source>
+        <translation>更近时端点移到谱线的另一侧。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="405"/>
+        <source>Avoid signs this far on the curved side</source>
+        <translation>避让范围：弯曲的一侧</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="406"/>
+        <source>Signs within this height of the end make it stop earlier.</source>
+        <translation>端点在这一高度范围内遇到的记号，会使它提前停住。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="415"/>
+        <source>Avoid signs this far on the other side</source>
+        <translation>避让范围：另一侧</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="416"/>
+        <source>The same on the side the tie curves away from.</source>
+        <translation>指延音线背向的一侧。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="444"/>
+        <source>Set the curve by three examples</source>
+        <translation>用三条示例曲线确定形状</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="445"/>
+        <source>On: draw a short, a medium and a long tie below; all others are in between. Off: the values further down.</source>
+        <translation>开启：在下面设定短、中、长三条延音线，其余长度取中间值；关闭：用再下方的数值。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="452"/>
+        <source>Length, height and distance of the two control points.</source>
+        <translation>每条曲线的长度、高度，以及两个控制点的间距。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="480"/>
+        <source>Longer ties rise by</source>
+        <translation>越长越高的程度</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="481"/>
+        <source>0 keeps all ties equally high.</source>
+        <translation>0 表示所有延音线一样高。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="489"/>
+        <source>Start to rise from this length</source>
+        <translation>从多长开始升高</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="490"/>
+        <source>Shorter ties have the smallest height.</source>
+        <translation>更短的取最小高度。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="499"/>
+        <source>Fullness</source>
+        <translation>饱满程度</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="500"/>
+        <source>Larger: steep ends and a flat middle. Smaller: pointed.</source>
+        <translation>数值大：两端陡、中间平；数值小：较尖。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="512"/>
+        <source>Break the tie at a key signature</source>
+        <translation>在调号处断开</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="513"/>
+        <source>So that the tie does not cross its accidentals.</source>
+        <translation>不压住调号中的变音记号。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="521"/>
+        <source>Free space around the key signature</source>
+        <translation>调号四周的留空</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="531"/>
+        <source>Break the tie at a time signature</source>
+        <translation>在拍号处断开</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="532"/>
+        <source>So that the tie does not cross its numbers.</source>
+        <translation>不压住拍号数字。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="540"/>
+        <source>Free space around the time signature</source>
+        <translation>拍号四周的留空</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="555"/>
+        <source>Shortest tie</source>
+        <translation>最短长度</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="556"/>
+        <source>Tied notes move apart until the tie is this long.</source>
+        <translation>相连的音符会拉开，直到延音线达到此长度。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="564"/>
+        <source>Shortest half tie</source>
+        <translation>半条延音线的最短长度</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="565"/>
+        <source>At a system break, and into or out of a repeat or volta.</source>
+        <translation>指换行处，以及进入或离开反复、跳跃号的延音线。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="571"/>
+        <source>Smallest height</source>
+        <translation>最小高度</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="572"/>
+        <source>Measured at the control points; the arc itself rises three quarters of it.</source>
+        <translation>按控制点计；弧线实际高度为其四分之三。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="580"/>
+        <source>Greatest height</source>
+        <translation>最大高度</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="581"/>
+        <source>However long the tie is.</source>
+        <translation>无论延音线多长。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="587"/>
+        <source>Gap between ties of a chord</source>
+        <translation>和弦内延音线之间的间隙</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="588"/>
+        <source>Neighbouring arcs which curve the same way are pushed apart.</source>
+        <translation>弯向相同的相邻弧线会被推开。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="597"/>
+        <source>Arc to staff line</source>
+        <translation>弧线到谱线</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="598"/>
+        <source>The tie gets a little higher or flatter to keep it.</source>
+        <translation>延音线会略微升高或压平来保持。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="608"/>
+        <source>Arc to staff line, short ties</source>
+        <translation>弧线到谱线（短延音线）</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="622"/>
+        <source>Short means shorter than</source>
+        <translation>多短算短延音线</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="623"/>
+        <source>For the value above.</source>
+        <translation>用于上一项。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="633"/>
+        <source>A small tie moves into the staff space instead of changing its shape.</source>
+        <translation>小延音线会整体移入谱间，而不改变形状。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="649"/>
+        <source>Small tie: and lower than</source>
+        <translation>小延音线：且高度小于</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="650"/>
+        <source>Both limits must be met. Height includes the thickness.</source>
+        <translation>两个条件须同时满足；高度包含线条粗细。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="659"/>
+        <source>Most change of height near a staff line</source>
+        <translation>为避开谱线最多改变多少高度</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="660"/>
+        <source>As a part of the tie’s height. What is missing is made up by moving the whole tie.</source>
+        <translation>占延音线高度的比例；仍不够时整条移动。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="674"/>
+        <source>Use the font’s sign</source>
+        <translation>使用字体中的记号</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="675"/>
+        <source>Fixed length and shape instead of a drawn curve.</source>
+        <translation>长度和形状固定，不再绘制曲线。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="683"/>
+        <source>In a chord all signs end at the same place, so some are longer.</source>
+        <translation>和弦中各条在同一处结束，因此有的更长。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="692"/>
+        <source>Start to a parenthesis</source>
+        <translation>起点到圆括号</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="693"/>
+        <source>Vertical gap for notes in parentheses.</source>
+        <translation>带括号音符上的垂直间隙。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="701"/>
+        <source>Also to a rest. The music gets wider if needed.</source>
+        <translation>也用于休止符；必要时乐谱会排宽。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="708"/>
+        <source>End to the next accidental</source>
+        <translation>末端到下一个变音记号</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="715"/>
+        <source>End to the next stem</source>
+        <translation>末端到下一个符干</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="722"/>
+        <source>End to the barline</source>
+        <translation>末端到小节线</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="37"/>
+        <source>For tremolos on a single note. Those between two notes are drawn like beams.</source>
+        <translation>用于单音震音；双音震音按符杠的粗细与距离绘制。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="43"/>
+        <source>Length of a stroke</source>
+        <translation>震音线长度</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="48"/>
+        <source>Thickness of a stroke</source>
+        <translation>震音线粗细</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="53"/>
+        <source>Stroke to stroke</source>
+        <translation>震音线到震音线</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="54"/>
+        <source>From top edge to top edge.</source>
+        <translation>从上缘量到上缘。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="60"/>
+        <source>Notehead to the nearest stroke</source>
+        <translation>符头到最近的震音线</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="61"/>
+        <source>The stem grows if there is not enough room.</source>
+        <translation>位置不够时符干会加长。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="66"/>
+        <source>Stem end to the nearest stroke</source>
+        <translation>符干末端到最近的震音线</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="67"/>
+        <source>Flags and beams take their room in addition.</source>
+        <translation>有符尾或符杠时，另外再留出它们的位置。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="79"/>
+        <source>Further from the stem end: straight flag</source>
+        <translation>离末端再远些：直线符尾</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="80"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="90"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="100"/>
+        <source>Makes room for the flag.</source>
+        <translation>为符尾让出位置。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="89"/>
+        <source>Further from the stem end: curved flag, stem up</source>
+        <translation>离末端再远些：弯曲符尾，符干朝上</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="99"/>
+        <source>Further from the stem end: curved flag, stem down</source>
+        <translation>离末端再远些：弯曲符尾，符干朝下</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="109"/>
+        <source>Further still: two or more straight flags</source>
+        <translation>再加：两条以上直线符尾</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="110"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="120"/>
+        <source>For sixteenth notes and shorter.</source>
+        <translation>用于十六分音符及更短的音符。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="119"/>
+        <source>Further still: two or more curved flags</source>
+        <translation>再加：两条以上弯曲符尾</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="128"/>
+        <source>Buzz roll: further from the stem end</source>
+        <translation>压奏：离末端再远些</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="129"/>
+        <source>For the Z on stems which point up.</source>
+        <translation>用于朝上符干上的 Z 形记号。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="136"/>
+        <source>Slant of a stroke</source>
+        <translation>震音线的倾斜</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="137"/>
+        <source>In stroke thicknesses: 1 raises the right end by one, 0 is level.</source>
+        <translation>以粗细为单位：1 即右端升高一个粗细，0 为水平。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="151"/>
+        <source>Default: no stroke touches the stems. Traditional: all do, like beams. Traditional alternative: only the outer one does.</source>
+        <translation>默认：都不接触符干。传统：像符杠一样全部相连。传统变体：只有最外侧一条相连。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="168"/>
+        <source>Stroke to stem</source>
+        <translation>震音线到符干</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="169"/>
+        <source>Where the strokes do not touch the stems.</source>
+        <translation>用于震音线不与符干相连时。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="178"/>
+        <source>Shortest stroke</source>
+        <translation>震音线的最短长度</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="179"/>
+        <source>When the notes stand close, the gap to the stems shrinks before a stroke gets shorter than this.</source>
+        <translation>音符很近时，先缩小与符干的间隙，保证震音线不短于此值。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="190"/>
+        <source>Stroke to stem, at least</source>
+        <translation>震音线到符干，最小</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="191"/>
+        <source>Counts more than the shortest stroke.</source>
+        <translation>优先于上面的最短长度。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TrillPage.qml" line="71"/>
+        <source>The small note in parentheses which shows the upper note of the trill.</source>
+        <translation>带圆括号的小音符，标明颤音的上方音。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TrillPage.qml" line="83"/>
+        <source>End of the wavy line to the next note</source>
+        <translation>波浪线末端到下一个音符</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TrillPage.qml" line="84"/>
+        <source>Also to a clef or barline. Also for vibrato lines.</source>
+        <translation>也用于到谱号、小节线，以及揉颤音线。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TrillPage.qml" line="91"/>
+        <source>Trill sign to its accidental</source>
+        <translation>颤音记号到变音记号</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="43"/>
+        <source>Which side of the notes the number and bracket are on. Automatic: the stem side.</source>
+        <translation>数字和括号在音符的哪一侧；自动时在符干一侧。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="55"/>
+        <source>3, 3:2, or nothing.</source>
+        <translation>3、3:2，或不显示。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="66"/>
+        <source>Numbers from the music font</source>
+        <translation>数字使用音乐字体</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="67"/>
+        <source>Off: the font of the tuplet text style.</source>
+        <translation>关闭：使用连音文本样式的字体。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="76"/>
+        <source>In the middle of the bracket, or at the middle beat of the tuplet. They differ when the notes have different lengths.</source>
+        <translation>放在括号正中，或放在连音的中间一拍；音符时值不等时两者不同。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="91"/>
+        <source>At a note: shift towards the stem</source>
+        <translation>正对音符时向符干偏移</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="92"/>
+        <source>In notehead widths: 0.5 stands right over the stem. Only at the rhythmic center.</source>
+        <translation>以符头宽度计：0.5 即正对符干；仅用于“节奏中心”。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="102"/>
+        <source>Vertical; to stems, beams, articulations and slurs too. Counts more than the vertical distances below.</source>
+        <translation>垂直方向，也包括符干、符杠、运音法记号与圆滑线；优先于下面的垂直距离。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="121"/>
+        <source>Automatic: no bracket where a beam already shows the tuplet.</source>
+        <translation>自动：符杠已能标明连音时不加括号。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="141"/>
+        <source>Height of the end hooks</source>
+        <translation>两端折钩的高度</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="142"/>
+        <source>Also moves a number without bracket away by as much.</source>
+        <translation>没有括号的数字也会随之远离同样的距离。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="151"/>
+        <source>Gap beside the number</source>
+        <translation>数字两侧的间隙</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="152"/>
+        <source>Where the bracket is broken for it.</source>
+        <translation>括号在数字处断开的留空。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="161"/>
+        <source>Shortest line beside the number</source>
+        <translation>数字旁横线的最短长度</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="162"/>
+        <source>In hook heights. The bracket gets wider if the notes are too close.</source>
+        <translation>以折钩高度为单位；音符太密时括号会加宽。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="173"/>
+        <source>For beamed tuplets with bracket type Automatic.</source>
+        <translation>指带符杠的连音，且括号类型为“自动”。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="181"/>
+        <source>No bracket if the beams mark the tuplet</source>
+        <translation>次级符杠已标明范围时不加括号</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="182"/>
+        <source>For a tuplet inside a longer beam, with bracket type Automatic.</source>
+        <translation>指位于更长符杠组内的连音，且括号类型为“自动”。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="191"/>
+        <source>Bracket covers the whole last note</source>
+        <translation>括号盖住最后一个音的全部时值</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="192"/>
+        <source>Off: it ends at the last note.</source>
+        <translation>关闭：止于最后一个音符处。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="200"/>
+        <source>Its gap before the next note or bracket</source>
+        <translation>与其后音符或括号的间隙</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="201"/>
+        <source>Only while the bracket covers the whole last note.</source>
+        <translation>仅在开启上一项时有效。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="210"/>
+        <source>Bracket follows the beam or stems</source>
+        <translation>括号跟随符杠或符干倾斜</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="211"/>
+        <source>However steep; the maximum slope does not count.</source>
+        <translation>不论多陡，不受最大斜度限制。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="223"/>
+        <source>Steepest bracket</source>
+        <translation>括号的最大斜度</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="224"/>
+        <source>0.5 rises one staff space in two.</source>
+        <translation>0.5 即每两个谱间升高一个谱间。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="232"/>
+        <source>Bracket to stem</source>
+        <translation>括号到符干</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="233"/>
+        <source>From the end of the hook to the tip of the stem.</source>
+        <translation>从折钩末端量到符干末端。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="242"/>
+        <source>Bracket to notehead</source>
+        <translation>括号到符头</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="243"/>
+        <source>From the end of the hook to the notehead.</source>
+        <translation>从折钩末端量到符头。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TupletsPage.qml" line="251"/>
+        <source>Keep the bracket out of the staff</source>
+        <translation>括号不进入谱表</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/VerticalSpacingPage.qml" line="54"/>
+        <source>Top margin to first staff</source>
+        <translation>上页边距到第一个谱表</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/VerticalSpacingPage.qml" line="55"/>
+        <source>High notes and signs above that staff can push it further down.</source>
+        <translation>该谱表上方的高音符或记号可能使它更靠下。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/VerticalSpacingPage.qml" line="66"/>
+        <source>Last staff to bottom margin</source>
+        <translation>最后一个谱表到下页边距</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/VerticalSpacingPage.qml" line="67"/>
+        <source>At least this much is kept free.</source>
+        <translation>至少留出这么多。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/VerticalSpacingPage.qml" line="93"/>
+        <source>Music to header and footer</source>
+        <translation>乐谱到页眉、页脚</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/VerticalSpacingPage.qml" line="94"/>
+        <source>The least gap between the notes and signs of the music and the text of the header or footer.</source>
+        <translation>音符与记号到页眉、页脚文字之间的最小间隙。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/VerticalSpacingPage.qml" line="108"/>
+        <source>Fill the page from top to bottom</source>
+        <translation>纵向撑满页面</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/VerticalSpacingPage.qml" line="109"/>
+        <source>On: the gaps between staves and between systems grow until the music reaches the bottom margin. Off: staves keep their distance and only the gaps between systems grow.</source>
+        <translation>开启：谱表之间、谱行组之间一起拉开，直到撑满页面。关闭：谱表距离固定，只拉开谱行组之间。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/VerticalSpacingPage.qml" line="135"/>
+        <source>From the bottom line of one system to the top line of the next. Notes and signs in between can make it larger.</source>
+        <translation>从上一谱行组的底线量到下一谱行组的顶线；中间有音符或记号时可能更大。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/VerticalSpacingPage.qml" line="147"/>
+        <source>The gap between systems never grows beyond this.</source>
+        <translation>谱行组之间最多拉开到此值。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/VerticalSpacingPage.qml" line="158"/>
+        <source>Between all staves of a system, those of a piano too.</source>
+        <translation>谱行组内所有谱表之间，包括钢琴的两行。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/VerticalSpacingPage.qml" line="168"/>
+        <source>The gap between staves never grows beyond this. Staves joined by a brace have a maximum of their own below.</source>
+        <translation>谱表之间最多拉开到此值；花连谱号连接的谱表用下面单独的上限。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/VerticalSpacingPage.qml" line="181"/>
+        <source>Extra space between systems</source>
+        <translation>谱行组之间加宽的倍数</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/VerticalSpacingPage.qml" line="182"/>
+        <source>2.5: the gap between two systems is 2.5 times the gap between two staves.</source>
+        <translation>2.5 表示谱行组之间的间隙是谱表之间的 2.5 倍。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/VerticalSpacingPage.qml" line="195"/>
+        <source>Extra space around a bracketed group</source>
+        <translation>直连谱号组上下加宽的倍数</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/VerticalSpacingPage.qml" line="196"/>
+        <source>1.2: the gap above and below the group is 1.2 times the gap inside it.</source>
+        <translation>1.2 表示该组上方、下方的间隙是组内间隙的 1.2 倍。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/VerticalSpacingPage.qml" line="209"/>
+        <source>Extra space around a braced instrument</source>
+        <translation>花连谱号乐器上下加宽的倍数</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/VerticalSpacingPage.qml" line="210"/>
+        <source>1.1: the gap above and below a piano is 1.1 times the usual gap between staves.</source>
+        <translation>1.1 表示钢琴上方、下方的间隙是普通谱表间隙的 1.1 倍。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/VerticalSpacingPage.qml" line="223"/>
+        <source>Largest gap between braced staves</source>
+        <translation>花连谱号内谱表的最大间隙</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/VerticalSpacingPage.qml" line="224"/>
+        <source>The two staves of a piano never move further apart than this.</source>
+        <translation>钢琴的两行谱表最多拉开到此值。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/VerticalSpacingPage.qml" line="235"/>
+        <source>Last stretch to reach the bottom</source>
+        <translation>为撑到页底再拉开的上限</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/VerticalSpacingPage.qml" line="236"/>
+        <source>When all maximums are reached, every gap may still grow by this much. If that is not enough, the page stays open at the bottom.</source>
+        <translation>各间隙到达上限后，每处最多还能再拉开这么多；仍然不够时，页底留空。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/VerticalSpacingPage.qml" line="253"/>
+        <source>Between instruments</source>
+        <translation>不同乐器的谱表之间</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/VerticalSpacingPage.qml" line="254"/>
+        <source>From the bottom line of one staff to the top line of the next. Notes and signs in between can make it larger.</source>
+        <translation>从上方谱表的底线量到下方谱表的顶线；中间有音符或记号时可能更大。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/VerticalSpacingPage.qml" line="267"/>
+        <source>Between the staves of one instrument</source>
+        <translation>同一乐器的谱表之间</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/VerticalSpacingPage.qml" line="268"/>
+        <source>Such as the two staves of a piano.</source>
+        <translation>例如钢琴的两行谱表。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/VerticalSpacingPage.qml" line="284"/>
+        <source>Between systems, at least</source>
+        <translation>谱行组之间，最小</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/VerticalSpacingPage.qml" line="285"/>
+        <source>From the bottom line of one system to the top line of the next.</source>
+        <translation>从上一谱行组的底线量到下一谱行组的顶线。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/VerticalSpacingPage.qml" line="298"/>
+        <source>Between systems, at most</source>
+        <translation>谱行组之间，最大</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/VerticalSpacingPage.qml" line="299"/>
+        <source>To fill the page, the gaps between systems grow evenly up to this.</source>
+        <translation>为撑满页面，谱行组之间会均匀拉开，但不超过此值。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/VerticalSpacingPage.qml" line="316"/>
+        <source>System to the frame below it</source>
+        <translation>谱行组到下方的垂直框</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/VerticalSpacingPage.qml" line="317"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/VerticalSpacingPage.qml" line="326"/>
+        <source>For frames which have no distance of their own.</source>
+        <translation>用于没有单独设置过此距离的框。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/VerticalSpacingPage.qml" line="325"/>
+        <source>Frame to the system below it</source>
+        <translation>垂直框到下方的谱行组</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/VerticalSpacingPage.qml" line="334"/>
+        <source>Smallest height of an auto-sized frame</source>
+        <translation>自动高度垂直框的最小高度</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/VerticalSpacingPage.qml" line="335"/>
+        <source>A frame which fits its height to its text is never lower than this.</source>
+        <translation>高度随内容变化的垂直框，不会比此值更矮。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/VerticalSpacingPage.qml" line="346"/>
+        <source>Lowest note above to the frame</source>
+        <translation>上方最低的音符到垂直框</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/VerticalSpacingPage.qml" line="347"/>
+        <source>If less is left, the frame moves down. For frames without a value of their own.</source>
+        <translation>不足时框会下移；用于没有单独设置过的框。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/VerticalSpacingPage.qml" line="356"/>
+        <source>Frame to the highest note below</source>
+        <translation>垂直框到下方最高的音符</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/VerticalSpacingPage.qml" line="357"/>
+        <source>If less is left, the system moves down. For frames without a value of their own.</source>
+        <translation>不足时谱行组会下移；用于没有单独设置过的框。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ArpeggiosPage.qml" line="43"/>
+        <source>Arpeggio to notehead</source>
+        <translation>琶音记号到符头</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ArpeggiosPage.qml" line="44"/>
+        <source>For chords without accidentals.</source>
+        <translation>用于没有变音记号的和弦。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ArpeggiosPage.qml" line="52"/>
+        <source>Arpeggio to accidental</source>
+        <translation>琶音记号到变音记号</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ArpeggiosPage.qml" line="53"/>
+        <source>Measured from the line itself.</source>
+        <translation>从线条本身量起。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ArpeggiosPage.qml" line="60"/>
+        <source>Arrowhead or hook to accidental</source>
+        <translation>箭头或折钩到变音记号</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ArpeggiosPage.qml" line="61"/>
+        <source>Where the accidental is at their height and cannot stand closer.</source>
+        <translation>变音记号与箭头或折钩同高、无法再靠近时使用。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ArpeggiosPage.qml" line="77"/>
+        <source>For straight arpeggios and brackets. The wavy line comes from the music font.</source>
+        <translation>用于直线琶音与括号；波浪线取自音乐字体。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ArpeggiosPage.qml" line="86"/>
+        <source>Length of the bracket’s hooks</source>
+        <translation>括号折钩的长度</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ArpeggiosPage.qml" line="95"/>
+        <source>Only in the tablature if there is one</source>
+        <translation>有指法谱时只印在指法谱上</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ArpeggiosPage.qml" line="96"/>
+        <source>For a staff linked to a visible tablature staff.</source>
+        <translation>指与可见指法谱相链接的谱表。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ArpeggiosPage.qml" line="107"/>
+        <source>Wavy line above a top note in a space</source>
+        <translation>顶音在间内时波浪线上伸多少</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ArpeggiosPage.qml" line="108"/>
+        <source>Inside the staff. Over a note on a line it ends level with the notehead.</source>
+        <translation>指谱表之内；顶音在线上时与符头齐平。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ArpeggiosPage.qml" line="116"/>
+        <source>The same when the lowest note is in a space too</source>
+        <translation>底音也在间内时</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ArpeggiosPage.qml" line="117"/>
+        <source>Used instead of the value above.</source>
+        <translation>用此值代替上一项。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ArpeggiosPage.qml" line="124"/>
+        <source>Straight line beyond the outer notes</source>
+        <translation>直线琶音超出两端音多少</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ArpeggiosPage.qml" line="125"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/ParenthesesPage.qml" line="256"/>
+        <source>At the top and at the bottom.</source>
+        <translation>上下两端各超出这么多。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SizesPage.qml" line="42"/>
+        <source>Small staff</source>
+        <translation>小谱表</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SizesPage.qml" line="43"/>
+        <source>Staves marked as small, such as an ossia. 100 % is a normal staff.</source>
+        <translation>标为“小谱表”的谱表，例如 ossia；100% 为普通谱表。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SizesPage.qml" line="55"/>
+        <source>Clef changes</source>
+        <translation>换谱号</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SizesPage.qml" line="56"/>
+        <source>Clefs inside a system and courtesy clefs. 100 % is the clef at the start of a system.</source>
+        <translation>行中的谱号和提示谱号；100% 为行首谱号的大小。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SizesPage.qml" line="68"/>
+        <source>Small notes</source>
+        <translation>小音符</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SizesPage.qml" line="69"/>
+        <source>Notes and rests marked as small, such as cue notes.</source>
+        <translation>标为“小音符”的音符与休止符，例如提示音符。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SizesPage.qml" line="81"/>
+        <source>A grace note which is also marked as small is reduced twice.</source>
+        <translation>同时标为“小音符”的倚音会缩小两次。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SizesPage.qml" line="92"/>
+        <source>Set small notes closer together</source>
+        <translation>小音符排得更紧</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SizesPage.qml" line="93"/>
+        <source>Where only small notes play, as in a cue passage, the spacing shrinks as much as the notes.</source>
+        <translation>只有小音符的地方（如提示乐句），间距随音符一起缩小。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/DynamicsHairpinsPage.qml" line="44"/>
+        <source>By voice: below the staff; with several voices, 1 and 3 above, 2 and 4 below.</source>
+        <translation>基于声部：放在谱表下方；有多个声部时，第 1、3 声部在上，第 2、4 声部在下。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/DynamicsHairpinsPage.qml" line="57"/>
+        <source>Above the staff for singers</source>
+        <translation>声乐谱表放在上方</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/DynamicsHairpinsPage.qml" line="58"/>
+        <source>Leaves room for the lyrics. Only with placement by voice.</source>
+        <translation>为歌词让出位置；仅在“基于声部”时有效。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/DynamicsHairpinsPage.qml" line="66"/>
+        <source>Centered between the staves of a piano</source>
+        <translation>钢琴等居中于两谱表之间</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/DynamicsHairpinsPage.qml" line="67"/>
+        <source>Those which apply to the whole instrument.</source>
+        <translation>指作用于整件乐器的记号。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/DynamicsHairpinsPage.qml" line="79"/>
+        <source>Own font for dynamics</source>
+        <translation>力度记号使用单独的字体</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/DynamicsHairpinsPage.qml" line="80"/>
+        <source>Off: the music font of the score.</source>
+        <translation>关闭：使用乐谱的音乐字体。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/DynamicsHairpinsPage.qml" line="88"/>
+        <source>Only with ‘Own font for dynamics’.</source>
+        <translation>仅在开启“力度记号使用单独的字体”时有效。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/DynamicsHairpinsPage.qml" line="98"/>
+        <source>100 % is normal.</source>
+        <translation>100% 为正常大小。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/DynamicsHairpinsPage.qml" line="108"/>
+        <source>Keep dynamics off barlines</source>
+        <translation>不压在小节线上</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/DynamicsHairpinsPage.qml" line="109"/>
+        <source>Between staves joined by a barline, a dynamic moves aside.</source>
+        <translation>在小节线贯通的两谱表之间，力度记号向旁边移开。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/DynamicsHairpinsPage.qml" line="125"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/DynamicsHairpinsPage.qml" line="425"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FermatasPage.qml" line="43"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FingeringPage.qml" line="117"/>
+        <source>Sideways, and from the top staff line; negative is up. Notes and signs push it further.</source>
+        <translation>横向偏移，以及离顶线的高度；负值向上。遇到音符或记号时会再推远。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/DynamicsHairpinsPage.qml" line="134"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/DynamicsHairpinsPage.qml" line="434"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FermatasPage.qml" line="50"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FingeringPage.qml" line="126"/>
+        <source>Sideways, and from the bottom staff line; positive is down. Notes and signs push it further.</source>
+        <translation>横向偏移，以及离底线的距离；正值向下。遇到音符或记号时会再推远。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/DynamicsHairpinsPage.qml" line="153"/>
+        <source>Dynamic placed before its beat: gap after it</source>
+        <translation>置于拍点之前：其后的间隙</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/DynamicsHairpinsPage.qml" line="154"/>
+        <source>To the barline, clef or note where the beat begins.</source>
+        <translation>到该拍起始处的小节线、谱号或音符。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/DynamicsHairpinsPage.qml" line="162"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/LyricsPage.qml" line="90"/>
+        <source>To the barline</source>
+        <translation>到小节线</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/DynamicsHairpinsPage.qml" line="163"/>
+        <source>When a dynamic has moved aside for one.</source>
+        <translation>指力度记号为避开小节线而移开时。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/DynamicsHairpinsPage.qml" line="171"/>
+        <source>Dynamic to expression text</source>
+        <translation>力度到表情文本</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/DynamicsHairpinsPage.qml" line="172"/>
+        <source>As in p dolce. Grows with their size.</source>
+        <translation>例如 p dolce；随大小增减。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/DynamicsHairpinsPage.qml" line="179"/>
+        <source>The same after an f</source>
+        <translation>以 f 结尾时</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/DynamicsHairpinsPage.qml" line="180"/>
+        <source>The top of an f leans over, so less room is needed.</source>
+        <translation>f 的上部向右伸出，所需空隙较小。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/DynamicsHairpinsPage.qml" line="187"/>
+        <source>Center on the notehead</source>
+        <translation>对准符头中心</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/DynamicsHairpinsPage.qml" line="188"/>
+        <source>Off: start at its left edge.</source>
+        <translation>关闭：对齐符头左缘。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/DynamicsHairpinsPage.qml" line="195"/>
+        <source>Center by eye</source>
+        <translation>按视觉中心对齐</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/DynamicsHairpinsPage.qml" line="196"/>
+        <source>Uses the center the font gives, so that a slanted f looks centered. Only with the option above.</source>
+        <translation>采用字体给出的视觉中心，使倾斜的 f 看起来居中；仅在开启上一项时有效。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/DynamicsHairpinsPage.qml" line="225"/>
+        <source>Sideways, and from the top staff line to the middle of the hairpin; negative is up.</source>
+        <translation>横向偏移，以及从顶线到中轴的高度；负值向上。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/DynamicsHairpinsPage.qml" line="233"/>
+        <source>Sideways, and from the bottom staff line to the middle of the hairpin; positive is down.</source>
+        <translation>横向偏移，以及从底线到中轴的距离；正值向下。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/DynamicsHairpinsPage.qml" line="242"/>
+        <source>Opening at the wide end</source>
+        <translation>开口高度</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/DynamicsHairpinsPage.qml" line="251"/>
+        <source>The narrow end where a hairpin is cut in two.</source>
+        <translation>指被换行分成两段时较窄的一端。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/DynamicsHairpinsPage.qml" line="265"/>
+        <source>Upright ends when slanted</source>
+        <translation>倾斜时开口端保持竖直</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/DynamicsHairpinsPage.qml" line="266"/>
+        <source>Off: the ends are square to the hairpin.</source>
+        <translation>关闭：开口端与其走向垂直。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/DynamicsHairpinsPage.qml" line="272"/>
+        <source>Niente circle: diameter</source>
+        <translation>无声圆圈：直径</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/DynamicsHairpinsPage.qml" line="273"/>
+        <source>The circle where the sound begins from or fades to nothing.</source>
+        <translation>表示从无到有或渐弱至无声的小圆圈。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/DynamicsHairpinsPage.qml" line="281"/>
+        <source>Shortest hairpin</source>
+        <translation>最短长度</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/DynamicsHairpinsPage.qml" line="282"/>
+        <source>Also of a part on one system.</source>
+        <translation>也包括一行内的一段。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/DynamicsHairpinsPage.qml" line="292"/>
+        <source>To its own text</source>
+        <translation>到自身的文字</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/DynamicsHairpinsPage.qml" line="293"/>
+        <source>Text at its start or end.</source>
+        <translation>指起点或终点处附带的文字。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/DynamicsHairpinsPage.qml" line="300"/>
+        <source>To a dynamic</source>
+        <translation>到力度记号</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/DynamicsHairpinsPage.qml" line="301"/>
+        <source>Sideways gap at both ends; also to expression text.</source>
+        <translation>两端的横向间隙；也用于表情文本。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/DynamicsHairpinsPage.qml" line="309"/>
+        <source>Extend to the next dynamic if the gap is over</source>
+        <translation>空隙超过多少时延伸到下一个力度记号</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/DynamicsHairpinsPage.qml" line="310"/>
+        <source>Smaller gaps stay.</source>
+        <translation>较小的空隙保持不变。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/DynamicsHairpinsPage.qml" line="318"/>
+        <source>End before the next note or barline</source>
+        <translation>末端到下一个音符或小节线</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/DynamicsHairpinsPage.qml" line="319"/>
+        <source>If a dynamic stands there, that decides.</source>
+        <translation>该处有力度记号时以它为准。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/DynamicsHairpinsPage.qml" line="327"/>
+        <source>Vertical. Also for cresc. and dim. lines.</source>
+        <translation>垂直方向；也用于 cresc. 与 dim. 线。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/DynamicsHairpinsPage.qml" line="333"/>
+        <source>Text on every hairpin</source>
+        <translation>每条楔形记号开头的文字</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/DynamicsHairpinsPage.qml" line="334"/>
+        <source>Usually empty. Repeated on each system. Not the cresc. and dim. lines below.</source>
+        <translation>通常留空；每行开头都会重复。与下面的 cresc.、dim. 无关。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/DynamicsHairpinsPage.qml" line="355"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/DynamicsHairpinsPage.qml" line="456"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/GlissandoNoteLinePage.qml" line="77"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/GlissandoNoteLinePage.qml" line="217"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/LetRingAndPalmMutePage.qml" line="140"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/LetRingAndPalmMutePage.qml" line="150"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/OttavaPage.qml" line="115"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/PedalPage.qml" line="98"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TempoTextPage.qml" line="184"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TextLinePage.qml" line="98"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TextLinePage.qml" line="201"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/VoltasPage.qml" line="84"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/VoltasPage.qml" line="96"/>
+        <source>In line thicknesses.</source>
+        <translation>以线条粗细为单位。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/DynamicsHairpinsPage.qml" line="367"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/DynamicsHairpinsPage.qml" line="468"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/GlissandoNoteLinePage.qml" line="90"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/GlissandoNoteLinePage.qml" line="228"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/LetRingAndPalmMutePage.qml" line="161"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/LetRingAndPalmMutePage.qml" line="172"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/OttavaPage.qml" line="126"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/PedalPage.qml" line="109"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TempoTextPage.qml" line="195"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TextLinePage.qml" line="109"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TextLinePage.qml" line="212"/>
+        <source>In line thicknesses; adjusted a little so that the line ends with a full dash.</source>
+        <translation>以线条粗细为单位；会略作调整，使末尾是完整的一段。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/DynamicsHairpinsPage.qml" line="382"/>
+        <source>Cresc. and dim. lines</source>
+        <translation>cresc. 与 dim. 文字线</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/DynamicsHairpinsPage.qml" line="383"/>
+        <source>Text followed by a line, instead of a hairpin.</source>
+        <translation>用文字加线条代替楔形记号。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/DynamicsHairpinsPage.qml" line="389"/>
+        <source>Cresc.: text</source>
+        <translation>渐强：文字</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/DynamicsHairpinsPage.qml" line="396"/>
+        <source>Cresc.: text on the next systems</source>
+        <translation>渐强：后续行的文字</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/DynamicsHairpinsPage.qml" line="402"/>
+        <source>Dim.: text</source>
+        <translation>渐弱：文字</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/DynamicsHairpinsPage.qml" line="409"/>
+        <source>Dim.: text on the next systems</source>
+        <translation>渐弱：后续行的文字</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/VoltasPage.qml" line="58"/>
+        <source>Of the short lines at both ends.</source>
+        <translation>两端短竖线的高度。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/VoltasPage.qml" line="124"/>
+        <source>At the start of a system: above the key signature, or after it.</source>
+        <translation>位于行首时：从调号上方开始，或在调号之后开始。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/VoltasPage.qml" line="136"/>
+        <source>Which side of the thick line of a repeat barline the hook meets.</source>
+        <translation>折钩对齐反复小节线粗线的左侧还是右侧。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RepeatsPage.qml" line="55"/>
+        <source>‘1’ above 1-measure repeats</source>
+        <translation>单小节反复号上标“1”</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RepeatsPage.qml" line="56"/>
+        <source>Not while consecutive repeats are numbered.</source>
+        <translation>开启连续计数时无效。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RepeatsPage.qml" line="63"/>
+        <source>Lines beside a 4-measure repeat</source>
+        <translation>四小节反复号两侧加横线</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RepeatsPage.qml" line="64"/>
+        <source>They cover all four measures, which must be on one system.</source>
+        <translation>横线贯穿四个小节；四个小节须在同一行。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RepeatsPage.qml" line="70"/>
+        <source>Number consecutive repeats</source>
+        <translation>给连续反复标上计数</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RepeatsPage.qml" line="71"/>
+        <source>For runs of 1-measure repeats, so that players can count along.</source>
+        <translation>用于一连串单小节反复，便于数小节。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RepeatsPage.qml" line="79"/>
+        <source>Show the count every … measures</source>
+        <translation>每几个小节标一次</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RepeatsPage.qml" line="80"/>
+        <source>4 marks the 4th, 8th, 12th…</source>
+        <translation>4 即标在第 4、8、12 小节。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RepeatsPage.qml" line="93"/>
+        <source>As (4), (8), (12).</source>
+        <translation>写作（4）、（8）、（12）。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RepeatsPage.qml" line="102"/>
+        <source>Whether the written-out measure is number 1, or the first repeat sign.</source>
+        <translation>写出音符的那一小节算第 1，还是第一个反复号算第 1。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RepeatsPage.qml" line="113"/>
+        <source>‘2’ above 2-measure repeats</source>
+        <translation>两小节反复号上标“2”</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RepeatsPage.qml" line="119"/>
+        <source>‘4’ above 4-measure repeats</source>
+        <translation>四小节反复号上标“4”</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RepeatsPage.qml" line="126"/>
+        <source>Sign to the lines beside it</source>
+        <translation>反复号到两侧横线</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RepeatsPage.qml" line="135"/>
+        <source>Number higher on a one-line staff</source>
+        <translation>单线谱表上数字抬高</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RepeatsPage.qml" line="136"/>
+        <source>Clears the barlines, which reach beyond the line.</source>
+        <translation>避开伸出谱线的小节线。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RepeatsPage.qml" line="149"/>
+        <source>Write the number of times at repeats</source>
+        <translation>在反复处写出演奏次数</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RepeatsPage.qml" line="150"/>
+        <source>As ‘3×’, above end-repeat barlines played three times or more.</source>
+        <translation>演奏三遍以上的反复小节线上方写出“3×”等。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RepeatsPage.qml" line="158"/>
+        <source>Also at simple repeats</source>
+        <translation>普通反复也写</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RepeatsPage.qml" line="159"/>
+        <source>As ‘2×’.</source>
+        <translation>例如“2×”。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RepeatsPage.qml" line="167"/>
+        <source>Shown here for three times.</source>
+        <translation>这里以演奏三遍为例。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RepeatsPage.qml" line="181"/>
+        <source>Text which was flipped by hand stays.</source>
+        <translation>手动翻转过的不受影响。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RepeatsPage.qml" line="213"/>
+        <source>To the barline, on lower staves</source>
+        <translation>下方谱表上与小节线的距离</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RepeatsPage.qml" line="214"/>
+        <source>Where the barline comes down from the staff above. At 10 pt; grows with the font.</source>
+        <translation>小节线从上方谱表延伸下来时；以 10 pt 字号计，随字号增大。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RepeatsPage.qml" line="222"/>
+        <source>Segno, Coda, Fine, To Coda. Those flipped by hand stay.</source>
+        <translation>Segno、Coda、Fine、To Coda；手动翻转过的不受影响。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RepeatsPage.qml" line="232"/>
+        <source>D.C., D.S. al Coda and so on. Those flipped by hand stay.</source>
+        <translation>D.C.、D.S. al Coda 等；手动翻转过的不受影响。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TextLinePage.qml" line="141"/>
+        <source>They belong to the whole system, so every part shows them.</source>
+        <translation>属于整个谱行组，因此每份分谱都会显示。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StaffTextPage.qml" line="102"/>
+        <source>Expression text at the height of a dynamic</source>
+        <translation>表情文本与力度记号同高</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StaffTextPage.qml" line="103"/>
+        <source>Both move together.</source>
+        <translation>两者一起上下移动。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StaffTextPage.qml" line="108"/>
+        <source>Expression text before the dynamic</source>
+        <translation>表情文本放在力度记号之前</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StaffTextPage.qml" line="109"/>
+        <source>On: dolce p. Off: p dolce.</source>
+        <translation>开启：dolce p；关闭：p dolce。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StaffTextPage.qml" line="116"/>
+        <source>Sideways, and from the top staff line; negative is up.</source>
+        <translation>横向，以及离顶线的高度；负值向上。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StaffTextPage.qml" line="123"/>
+        <source>Sideways, and from the bottom staff line; positive is down.</source>
+        <translation>横向，以及离底线的距离；正值向下。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StaffTextPage.qml" line="141"/>
+        <source>It belongs to the whole system, so every part shows it.</source>
+        <translation>属于整个谱行组，因此每份分谱都会显示。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StaffTextPage.qml" line="158"/>
+        <source>Sideways, and from the bottom staff line. Above the staff, the text style ‘System’ sets it.</source>
+        <translation>横向，以及离底线的距离；谱表上方的位置由文本样式“谱行组”决定。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StaffTextPage.qml" line="180"/>
+        <source>As ‘To Piccolo’.</source>
+        <translation>例如“To Piccolo”。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StaffTextPage.qml" line="210"/>
+        <source>As a drawing or as the names of the strings; each has its own settings.</source>
+        <translation>可用图示或文字（弦的音名）表示，各有一组设置。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StaffTextPage.qml" line="228"/>
+        <source>Diagram: least gap to notes and signs</source>
+        <translation>图示：与音符和记号的最小间隙</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/StaffTextPage.qml" line="247"/>
+        <source>Text: least gap to notes and signs</source>
+        <translation>文字：与音符和记号的最小间隙</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RehearsalMarksPage.qml" line="93"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TempoTextPage.qml" line="110"/>
+        <source>To a time signature above the staves</source>
+        <translation>到谱表上方的拍号</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RehearsalMarksPage.qml" line="94"/>
+        <source>The mark moves to its right. In heights of a small x of its font.</source>
+        <translation>排练号移到它右侧；以排练号字体小写字母 x 的高度为单位。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RehearsalMarksPage.qml" line="103"/>
+        <source>At the start of a system, after clef and key</source>
+        <translation>行首的排练号放在谱号、调号之后</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/RehearsalMarksPage.qml" line="104"/>
+        <source>Off: at the left end of the staff.</source>
+        <translation>关闭：从谱表左端开始。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TempoTextPage.qml" line="51"/>
+        <source>Offset: sideways, and up or down from the nearest staff line; negative is up. Also for rit. and accel.</source>
+        <translation>偏移：横向，以及从最近的谱线起上下移动，负值向上。也用于 rit.、accel.。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TempoTextPage.qml" line="93"/>
+        <source>To a rehearsal mark</source>
+        <translation>到排练号</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TempoTextPage.qml" line="94"/>
+        <source>A tempo text at the same place moves to its right. Grows with the font.</source>
+        <translation>同一位置的速度文本移到它右侧；随字号增大。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TempoTextPage.qml" line="102"/>
+        <source>Line up with the time signature</source>
+        <translation>与拍号对齐</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TempoTextPage.qml" line="103"/>
+        <source>Off: with the first note.</source>
+        <translation>关闭：与第一个音符对齐。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TempoTextPage.qml" line="111"/>
+        <source>Only with ‘Line up with the time signature’.</source>
+        <translation>仅在开启“与拍号对齐”时有效。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TempoTextPage.qml" line="130"/>
+        <source>Line to the next tempo marking</source>
+        <translation>线条到下一个速度标记</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TempoTextPage.qml" line="131"/>
+        <source>Grows with the font of that marking.</source>
+        <translation>随该标记的字号增大。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TempoTextPage.qml" line="151"/>
+        <source>Sideways, and from the bottom staff line. Above the staff, the text style ‘Gradual tempo change’ sets it.</source>
+        <translation>横向，以及离底线的距离；谱表上方的位置由文本样式“速度渐变记号”决定。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FretboardDiagramsPage.qml" line="54"/>
+        <source>From the top line to the bottom of the diagram; notes and signs push it higher.</source>
+        <translation>从顶线到品格图底端；遇到音符或记号时会更高。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FretboardDiagramsPage.qml" line="65"/>
+        <source>Of the whole diagram, with its dots and lines.</source>
+        <translation>整个品格图的大小，包括圆点与线条。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FretboardDiagramsPage.qml" line="76"/>
+        <source>Vertical: nut at the top. Horizontal: nut on the left.</source>
+        <translation>垂直：弦枕在上；水平：弦枕在左。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FretboardDiagramsPage.qml" line="98"/>
+        <source>Diagram to diagram</source>
+        <translation>品格图之间</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FretboardDiagramsPage.qml" line="99"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FretboardDiagramsPage.qml" line="108"/>
+        <source>Least gap; the notes move apart for it.</source>
+        <translation>最小间隙；必要时拉开音符。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FretboardDiagramsPage.qml" line="107"/>
+        <source>Diagram to a chord symbol beside it</source>
+        <translation>品格图到旁边的和弦符号</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FretboardDiagramsPage.qml" line="138"/>
+        <source>Drawn thick only when the diagram begins at the first fret.</source>
+        <translation>仅当品格图从第一品开始时才画成粗线。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FretboardDiagramsPage.qml" line="155"/>
+        <source>Diameter of the finger dots.</source>
+        <translation>指位圆点的直径。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FretboardDiagramsPage.qml" line="163"/>
+        <source>○ and ×: size</source>
+        <translation>○ 与 ×：大小</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FretboardDiagramsPage.qml" line="164"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FretboardDiagramsPage.qml" line="218"/>
+        <source>In string distances.</source>
+        <translation>以弦距为单位。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FretboardDiagramsPage.qml" line="171"/>
+        <source>○ and ×: gap to the nut</source>
+        <translation>○ 与 ×：到弦枕</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FretboardDiagramsPage.qml" line="177"/>
+        <source>○ and ×: line thickness</source>
+        <translation>○ 与 ×：线条粗细</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FretboardDiagramsPage.qml" line="178"/>
+        <source>In string line thicknesses. Also for crosses, squares and triangles.</source>
+        <translation>以弦线粗细为单位；也用于叉形、方形、三角形符号。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FretboardDiagramsPage.qml" line="189"/>
+        <source>Trimmed: the strings end at the last fret. Extended: they go on for half a fret.</source>
+        <translation>截短：弦线止于最后一条品线；延伸：再向下延伸半品。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FretboardDiagramsPage.qml" line="201"/>
+        <source>Beside diagrams which do not begin at the first fret.</source>
+        <translation>用于不从第一品开始的品格图。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FretboardDiagramsPage.qml" line="206"/>
+        <source>For horizontal diagrams: below or above.</source>
+        <translation>水平放置时则在下方或上方。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FretboardDiagramsPage.qml" line="217"/>
+        <source>Number to the diagram</source>
+        <translation>数字到品格图</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FretboardDiagramsPage.qml" line="235"/>
+        <source>‘fr’ makes ‘3fr’.</source>
+        <translation>填“fr”即得到“3fr”。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FretboardDiagramsPage.qml" line="252"/>
+        <source>Below the strings.</source>
+        <translation>排在各弦下方。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FretboardDiagramsPage.qml" line="258"/>
+        <source>Diagram to its fingerings</source>
+        <translation>品格图到指法数字</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FretboardDiagramsPage.qml" line="266"/>
+        <source>Line: a thick bar. Slur: dots with an arc above.</source>
+        <translation>线条：一条粗线；圆滑线：圆点加上方弧线。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FretboardDiagramsPage.qml" line="277"/>
+        <source>In % of the dot size. For ‘Line’.</source>
+        <translation>以圆点大小的百分比计；用于“线条”。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FretboardDiagramsPage.qml" line="288"/>
+        <source>For ‘Slur’. Height in fret distances.</source>
+        <translation>用于“圆滑线”。弧高以品距为单位。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FretboardDiagramsPage.qml" line="366"/>
+        <source>Shape of the arc</source>
+        <translation>弧线形状</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FretboardDiagramsPage.qml" line="367"/>
+        <source>Smaller: flat top and steep ends. 0.5: pointed. For ‘Slur’.</source>
+        <translation>数值小：顶部平、两端陡；0.5：尖顶。用于“圆滑线”。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FretboardDiagramsPage.qml" line="380"/>
+        <source>New diagrams</source>
+        <translation>新品格图的默认值</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FretboardDiagramsPage.qml" line="382"/>
+        <source>Used until a diagram is changed in the Properties panel. Those from the palette or a chord symbol bring their own strings and frets.</source>
+        <translation>在“属性”面板中单独设置之前使用；来自符号面板或和弦符号的品格图自带弦数与品数。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FretboardDiagramsPage.qml" line="407"/>
+        <source>For diagrams which begin at the first fret.</source>
+        <translation>用于从第一品开始的品格图。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FiguredBassPage.qml" line="44"/>
+        <source>How raised figures are written, with a stroke or a cross.</source>
+        <translation>升高的数字如何书写：斜划或十字划。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FiguredBassPage.qml" line="54"/>
+        <source>Top: the first figure stands at the vertical position below. Bottom: the last one does.</source>
+        <translation>顶部：第一个数字位于下面的垂直位置；底部：最后一个位于该处。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FiguredBassPage.qml" line="65"/>
+        <source>On a staff of the default size; the figures grow with the staff.</source>
+        <translation>以默认大小的谱表为准，随谱表缩放。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FiguredBassPage.qml" line="88"/>
+        <source>From one figure to the next, in % of the font’s line height.</source>
+        <translation>相邻两个数字的行距，以字体行高的百分比计。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FiguredBassPage.qml" line="122"/>
+        <source>Figure to its line</source>
+        <translation>数字到延长线</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FiguredBassPage.qml" line="131"/>
+        <source>Overlap of two lines</source>
+        <translation>两条延长线的重叠</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FiguredBassPage.qml" line="132"/>
+        <source>Where one line goes on into the next, so that no gap shows.</source>
+        <translation>一条接续到下一条时重叠，避免露出缝隙。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FiguredBassPage.qml" line="140"/>
+        <source>Height beside the figure</source>
+        <translation>在数字旁的高度</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FiguredBassPage.qml" line="141"/>
+        <source>0 is the top of the row, 0.5 its middle, 1 its bottom.</source>
+        <translation>0 为行顶，0.5 为正中，1 为行底。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FiguredBassPage.qml" line="149"/>
+        <source>Beyond the start of the last note</source>
+        <translation>越过最后一个音符</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/FiguredBassPage.qml" line="150"/>
+        <source>From its left edge.</source>
+        <translation>从该音符左缘量起。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TablaturePage.qml" line="42"/>
+        <source>Gap in the string beside a number</source>
+        <translation>数字两侧断开的弦线</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TablaturePage.qml" line="43"/>
+        <source>Also between a number and its parentheses.</source>
+        <translation>也用于数字与其圆括号之间。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TablaturePage.qml" line="51"/>
+        <source>Number to number</source>
+        <translation>数字到数字</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TablaturePage.qml" line="52"/>
+        <source>Relative to ‘Least gap between notes’: 1.5 keeps half as much again.</source>
+        <translation>相对“音符之间的最小间隙”：1.5 即多留一半。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TablaturePage.qml" line="62"/>
+        <source>Works while transposing, so there is nothing to see here.</source>
+        <translation>移调时才起作用，因此没有预览。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TablaturePage.qml" line="64"/>
+        <source>Keep notes on their string when transposing</source>
+        <translation>移调时保持原来的弦</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TablaturePage.qml" line="65"/>
+        <source>As long as the new fret can be played.</source>
+        <translation>只要新的品位可以演奏。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TablaturePage.qml" line="82"/>
+        <source>What stands at a note which is tied to the one before.</source>
+        <translation>被延音线连到前一个音符的音如何显示。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TablaturePage.qml" line="95"/>
+        <source>A reminder in parentheses after a system break or barline, where the tied number is left out.</source>
+        <translation>省略延音线后的数字时，在换行或小节线之后用圆括号提示。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TablaturePage.qml" line="110"/>
+        <source>Always, if the note has an articulation</source>
+        <translation>带有运音法记号时一律显示</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TablaturePage.qml" line="111"/>
+        <source>Also with a fall, vibrato, tremolo bar or a slide which begins there.</source>
+        <translation>也包括坠音、揉颤音、摇把颤音，以及从该音开始的滑音。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TablaturePage.qml" line="119"/>
+        <source>Marks which are off stay in the score and on the linked standard staff.</source>
+        <translation>关闭的记号仍保留在乐谱中，并照常显示在联动的五线谱上。</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TablaturePage.qml" line="326"/>
+        <source>From the start of the measure</source>
+        <translation>离小节起点</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TablaturePage.qml" line="327"/>
+        <source>Where the tuning mark begins.</source>
+        <translation>定弦标记的起点位置。</translation>
     </message>
 </context>
 <context>

@@ -41,9 +41,7 @@ EoPage {
             sid: "useWideBeams"
             music: "c'64[ e'64 g'64 e'64]"
             title: qsTrc("notation", "Beam distance")
-            hint: qsTrc("notation/engravingoptions",
-                        "Distance from one beam to the next in a group with several beams, measured between the same " +
-                        "edges: ¾ sp (regular) or 1 sp (wide).")
+            hint: qsTrc("notation/engravingoptions", "From one beam to the next: ¾ sp (regular) or 1 sp (wide).")
             presentation: "tiles"
             choices: [
                 { value: false, title: qsTrc("notation/engravingoptions", "Regular") },
@@ -63,8 +61,7 @@ EoPage {
             music: "c'8.[ c'16 c'8. c'16]"
             title: qsTrc("notation/engravingoptions", "Length of beamlets")
             hint: qsTrc("notation/engravingoptions",
-                        "Length of the short stub of beam on a single note, as on the sixteenth after a dotted " +
-                        "eighth.")
+                        "The short stub on a single note, as on the sixteenth after a dotted eighth.")
         }
 
         EoNumber {
@@ -72,14 +69,13 @@ EoPage {
             music: "c'16[ e'8.]"
             title: qsTrc("notation/engravingoptions", "Gap after a beamlet")
             hint: qsTrc("notation/engravingoptions",
-                        "Smallest horizontal gap between the free end of a beamlet which points to the right and the " +
-                        "note or sign that follows. The same gap is kept after the strokes of a single-note tremolo.")
+                        "From its free end to the next note. Also kept after tremolo strokes.")
         }
 
         EoChoice {
             sid: "frenchStyleBeams"
             music: "c'64[ e'64 g'64 e'64]"
-            title: qsTrc("notation", "Beam style")
+            title: qsTrc("notation/engravingoptions", "Inner stems")
             presentation: "tiles"
             choices: [
                 { value: false, title: qsTrc("notation/engravingoptions", "Draw inner stems through beams") },
@@ -93,10 +89,7 @@ EoPage {
         EoToggle {
             sid: "snapCustomBeamsToGrid"
             music: "\\beamAt 4.4 4.4 c'8[ d'8 e'8 c''8]"
-            title: qsTrc("notation", "Snap manually adjusted beams to quarter spaces")
-            hint: qsTrc("notation/engravingoptions",
-                        "A beam which was moved by hand has each of its ends rounded to the nearest quarter of a " +
-                        "staff space.")
+            title: qsTrc("notation/engravingoptions", "Snap beams moved by hand to quarter spaces")
         }
     }
 
@@ -106,20 +99,17 @@ EoPage {
 
         EoToggle {
             sid: "beamNoSlope"
-            title: qsTrc("notation", "Flatten all beams")
-            hint: qsTrc("notation/engravingoptions",
-                        "Every beam is drawn horizontal, whatever its notes. A single beam can still be changed in " +
-                        "its own properties.")
+            title: qsTrc("notation/engravingoptions", "Make all beams horizontal")
+            hint: qsTrc("notation/engravingoptions", "A single beam can still be slanted in its own properties.")
         }
 
         EoToggle {
             sid: "useDefaultBeamSlantRules"
             musicStyle: ({ beamNoSlope: false })
-            title: qsTrc("notation", "Apply default beam slant rules")
+            title: qsTrc("notation/engravingoptions", "Use the built-in slant rules")
             hint: qsTrc("notation/engravingoptions",
-                        "On: the slant follows the built-in rules of ‘Slant: default rules’, which also keep the " +
-                        "beam clear of the staff lines. Off: the slant is taken from the tables of ‘Slant: custom " +
-                        "rules’.")
+                        "On: ‘Slant: default rules’ below, which also keep beams off the staff lines. Off: the " +
+                        "tables of ‘Slant: custom rules’.")
             enabled: !Boolean(page.value("beamNoSlope"))
         }
 
@@ -127,10 +117,8 @@ EoPage {
             sid: "beamFlattenConcave"
             music: "\\stemUp d'8[ a'8 f'8]"
             musicStyle: ({ beamNoSlope: false })
-            title: qsTrc("notation/engravingoptions", "Flatten concave beam groups")
-            hint: qsTrc("notation/engravingoptions",
-                        "A group in which a note between the ends lies nearer the beam than both end notes gets a " +
-                        "horizontal beam; when off, such a beam slants by its end notes.")
+            title: qsTrc("notation/engravingoptions", "Horizontal when a middle note is nearest")
+            hint: qsTrc("notation/engravingoptions", "Off: the beam follows its first and last note.")
             enabled: !Boolean(page.value("beamNoSlope"))
         }
 
@@ -138,12 +126,10 @@ EoPage {
             sid: "beamTwoPitchSlantRule"
             music: "\\stemUp g'8[ e'8 e'8 e'8] e'8[ g'8 g'8 g'8] e'8[ g'8 e'8 g'8]"
             musicStyle: ({ beamNoSlope: false })
-            title: qsTrc("notation/engravingoptions", "Groups on two pitches follow their own slant rule")
+            title: qsTrc("notation/engravingoptions", "Own rule for groups on two pitches")
             hint: qsTrc("notation/engravingoptions",
-                        "Groups of three or more notes which use only two pitches: if a single note at one end " +
-                        "differs from all the others, the beam slants when that note is the one nearer the beam and " +
-                        "stays horizontal when it is the farther one; two pitches in equal numbers slant the beam. " +
-                        "When off, such groups follow the general rules.")
+                        "If one end note differs from all others, the beam slants only when that note is the one " +
+                        "near the beam.")
             enabled: !Boolean(page.value("beamNoSlope"))
         }
 
@@ -151,11 +137,9 @@ EoPage {
             sid: "beamCrossStaffLevelNotesSlant"
             music: "\\staves 2 \\beamMove -1 c''8[ \\crossStaff down e'8 f'8 a''8]"
             musicStyle: ({ beamNoSlope: false })
-            title: qsTrc("notation/engravingoptions", "Slant of a cross-staff beam over level notes")
+            title: qsTrc("notation/engravingoptions", "Cross-staff beam over level notes")
             hint: qsTrc("notation/engravingoptions",
-                        "For a cross-staff beam which lies above or below both staves: when the notes on the staff " +
-                        "next to the beam are level but the group begins and ends on different staves, the beam gets " +
-                        "this slant towards the other staff.")
+                        "Slant towards the other staff, for a beam above or below both staves.")
             max: 2
             step: 0.25
             decimals: 2
@@ -168,18 +152,16 @@ EoPage {
     EoSection {
         title: qsTrc("notation/engravingoptions", "Slant: default rules")
         hint: qsTrc("notation/engravingoptions",
-                    "Used while ‘Apply default beam slant rules’ is on. A slant is the difference in height between " +
-                    "the two ends of the beam.")
+                    "Used while ‘Use the built-in slant rules’ is on. The slant is the height difference between " +
+                    "both ends.")
         music: "\\stemDown c'''32[ a''']"
         musicStyle: ({ beamNoSlope: false, useDefaultBeamSlantRules: true })
 
         EoGrid {
-            title: qsTrc("notation/engravingoptions", "Maximum slant by interval and by beam length")
+            title: qsTrc("notation/engravingoptions", "Maximum slant")
             hint: qsTrc("notation/engravingoptions",
-                        "A beam slants by the smaller of two limits: the maximum slant for the interval between its " +
-                        "first and last notes, and the maximum slant of the first row whose length it stays under; " +
-                        "so a short beam cannot slant much, whatever its interval. Lengths are measured from the " +
-                        "first to the last stem.")
+                        "The interval between the first and last note sets the most a beam may slant; a short beam " +
+                        "is limited further by the first row whose length it stays under.")
             cornerTitle: qsTrc("notation/engravingoptions", "Interval between first and last note")
             rowTitles: [
                 qsTrc("notation/engravingoptions", "2nd"),
@@ -192,7 +174,7 @@ EoPage {
             ]
             columnTitles: [
                 qsTrc("notation/engravingoptions", "Maximum slant (sp)"),
-                qsTrc("notation/engravingoptions", "Also the most for beams shorter than")
+                qsTrc("notation/engravingoptions", "Also for beams shorter than (sp)")
             ]
 
             EoNumber {
@@ -212,6 +194,7 @@ EoPage {
                 max: 40
                 step: 0.5
                 enabled: !Boolean(page.value("beamNoSlope")) && Boolean(page.value("useDefaultBeamSlantRules"))
+                showsDimension: false
             }
 
             EoNumber {
@@ -232,6 +215,7 @@ EoPage {
                 max: 40
                 step: 0.5
                 enabled: !Boolean(page.value("beamNoSlope")) && Boolean(page.value("useDefaultBeamSlantRules"))
+                showsDimension: false
             }
 
             EoNumber {
@@ -252,6 +236,7 @@ EoPage {
                 max: 40
                 step: 0.5
                 enabled: !Boolean(page.value("beamNoSlope")) && Boolean(page.value("useDefaultBeamSlantRules"))
+                showsDimension: false
             }
 
             EoNumber {
@@ -272,6 +257,7 @@ EoPage {
                 max: 40
                 step: 0.5
                 enabled: !Boolean(page.value("beamNoSlope")) && Boolean(page.value("useDefaultBeamSlantRules"))
+                showsDimension: false
             }
 
             EoNumber {
@@ -292,6 +278,7 @@ EoPage {
                 max: 40
                 step: 0.5
                 enabled: !Boolean(page.value("beamNoSlope")) && Boolean(page.value("useDefaultBeamSlantRules"))
+                showsDimension: false
             }
 
             EoNumber {
@@ -312,6 +299,7 @@ EoPage {
                 max: 40
                 step: 0.5
                 enabled: !Boolean(page.value("beamNoSlope")) && Boolean(page.value("useDefaultBeamSlantRules"))
+                showsDimension: false
             }
 
             EoNumber {
@@ -333,10 +321,8 @@ EoPage {
         EoNumber {
             sid: "beamDefaultRepeatedEndNoteSlant"
             music: "\\stemUp a'8[ a'8 f'8 d'8]"
-            title: qsTrc("notation/engravingoptions", "Slant when the end note is repeated")
-            hint: qsTrc("notation/engravingoptions",
-                        "When the end note nearest the beam is repeated by the note next to it, the beam would be " +
-                        "horizontal; it gets this small slant instead.")
+            title: qsTrc("notation/engravingoptions", "When the end note is repeated")
+            hint: qsTrc("notation/engravingoptions", "The beam gets this small slant instead of lying level.")
             max: 3
             step: 0.25
             decimals: 2
@@ -348,11 +334,10 @@ EoPage {
         EoNumber {
             sid: "beamMiddleLineSlant"
             music: "\\stemDown e'''8[ a'''8]"
-            title: qsTrc("notation/engravingoptions", "Slant of beams extended to the middle of the staff")
+            title: qsTrc("notation/engravingoptions", "Beams of notes far outside the staff")
             hint: qsTrc("notation/engravingoptions",
-                        "Notes far outside the staff have their stems lengthened to the middle of the staff, which " +
-                        "would leave the beam lying level on one line; when the end notes differ it gets this slant " +
-                        "instead.")
+                        "Their stems reach the middle of the staff; the beam slants by this instead of lying level " +
+                        "on a line.")
             max: 2
             step: 0.25
             decimals: 2
@@ -364,10 +349,8 @@ EoPage {
         EoNumber {
             sid: "beamMiddleLineSlantSmall"
             music: "\\stemDown c'''8[ d''']"
-            title: qsTrc("notation/engravingoptions", "Smaller slant of beams extended to the middle of the staff")
-            hint: qsTrc("notation/engravingoptions",
-                        "Used instead of the value above when the end notes are a second apart, when the rules allow " +
-                        "only a quarter-space slant, or when the group has two beams.")
+            title: qsTrc("notation/engravingoptions", "The same for a second or two beams")
+            hint: qsTrc("notation/engravingoptions", "A smaller slant.")
             max: 2
             step: 0.25
             decimals: 2
@@ -380,26 +363,24 @@ EoPage {
             sid: "beamEighthSpaceSlant"
             music: "\\stemDown c'''32[ a''']"
             musicStyle: ({ useWideBeams: false })
-            title: qsTrc("notation/engravingoptions", "Slight slant of level three-beam groups")
+            title: qsTrc("notation/engravingoptions", "Level groups with three beams")
             hint: qsTrc("notation/engravingoptions",
-                        "A group with three beams which the staff lines force to lie level although its end notes " +
-                        "differ has one end moved by this much, too little to cut wedges against the staff lines; 0 " +
-                        "keeps it level. Not with the wide beam distance.")
+                        "One end moves by this much, too little to leave wedges at the staff lines. 0 keeps it " +
+                        "level. Not with wide beams.")
             max: 0.5
             step: 0.0125
             decimals: 4
             enabled: !Boolean(page.value("beamNoSlope")) && Boolean(page.value("useDefaultBeamSlantRules"))
                      && !Boolean(page.value("useWideBeams"))
+            showsDimension: false
         }
 
         EoNumber {
             sid: "beamEighthSpaceSlantExtraDistance"
             music: "\\stemDown c'''32[ a''']"
             musicStyle: ({ useWideBeams: false })
-            title: qsTrc("notation/engravingoptions", "Extra beam distance in such a group")
-            hint: qsTrc("notation/engravingoptions",
-                        "Added to the distance between the three beams of a group which gets the slight slant above, " +
-                        "so that the slanted beams still meet the staff lines cleanly.")
+            title: qsTrc("notation/engravingoptions", "Extra distance between those three beams")
+            hint: qsTrc("notation/engravingoptions", "So that they still meet the staff lines cleanly.")
             max: 0.25
             step: 0.0125
             decimals: 4
@@ -411,20 +392,17 @@ EoPage {
     EoSection {
         title: qsTrc("notation/engravingoptions", "Slant: custom rules")
         hint: qsTrc("notation/engravingoptions",
-                    "Used while ‘Apply default beam slant rules’ is off. A slant is the difference in height between " +
-                    "the two ends of the beam.")
+                    "Used while ‘Use the built-in slant rules’ is off. The slant is the height difference between " +
+                    "both ends.")
         musicStyle: ({ beamNoSlope: false, useDefaultBeamSlantRules: false })
 
         EoToggle {
             sid: "beamCustomPositioningRules"
             music: "\\stemUp d'8[ f'8 a'8]"
-            title: qsTrc("notation", "Apply positioning rules for staff lines, ledger lines and stem length")
+            title: qsTrc("notation/engravingoptions", "Move beams to a good place on the staff")
             hint: qsTrc("notation/engravingoptions",
-                        "On: a beam inside the staff is moved so that neither end floats in the middle of a space, a " +
-                        "group entirely on ledger lines gets a slant of its own, and no stem is left shorter than " +
-                        "normal (see the last four values of this section). Off: the beam keeps the slant of the " +
-                        "table and is only moved away from the notes until its ends touch a staff line and its stems " +
-                        "are long enough.")
+                        "On: no beam end hangs between two lines, groups on ledger lines have their own slant and " +
+                        "no stem gets too short. Off: the slant of the table is kept as it is.")
             enabled: !Boolean(page.value("beamNoSlope")) && !Boolean(page.value("useDefaultBeamSlantRules"))
         }
 
@@ -677,28 +655,11 @@ EoPage {
         }
 
         EoNumber {
-            sid: "beamCustomMaxSlantForTwoNotes"
-            music: "\\stemUp c'8[ c''8]"
-            musicStyle: ({ beamNoSlope: false, useDefaultBeamSlantRules: false })
-            title: qsTrc("notation/engravingoptions", "Maximum slant for two-note beams (custom rules)")
-            hint: qsTrc("notation/engravingoptions",
-                        "Overall upper limit on the slant of a two-note beam when custom slant rules are active.")
-            max: 4
-            step: 0.25
-            decimals: 2
-            unitScale: 0.25
-            unit: qsTrc("global", "sp")
-            enabled: !Boolean(page.value("beamNoSlope")) && !Boolean(page.value("useDefaultBeamSlantRules"))
-        }
-
-        EoNumber {
             sid: "beamCustomRepeatedEndNoteSlant"
             music: "\\stemUp a'8[ a'8 f'8 d'8]"
             musicStyle: ({ useDefaultBeamSlantRules: false, beamCustomPositioningRules: false })
-            title: qsTrc("notation/engravingoptions", "Slant when the end note is repeated (custom rules)")
-            hint: qsTrc("notation/engravingoptions",
-                        "When the end note nearest the beam is repeated by the note next to it, the beam takes this " +
-                        "slant instead of the slant of the table.")
+            title: qsTrc("notation/engravingoptions", "When the end note is repeated (custom rules)")
+            hint: qsTrc("notation/engravingoptions", "The beam gets this small slant instead of lying level.")
             max: 3
             step: 0.25
             decimals: 2
@@ -709,19 +670,17 @@ EoPage {
 
         EoNumber {
             sid: "beamCustomEndStemMaxShortening"
-            music: "\\stemUp f'8[ e'32]"
+            music: "\\stemUp c'8[ f'8]"
             musicStyle: ({
                 beamNoSlope: false,
                 useDefaultBeamSlantRules: false,
                 beamCustomPositioningRules: true,
-                beamCustomTwoNoteMaxSlantSecondInterval: 2
+                beamCustomTwoNoteMaxSlantFourthInterval: 2
             })
-            title: qsTrc("notation/engravingoptions", "Largest stem shortening at beam ends")
+            title: qsTrc("notation/engravingoptions", "End stems may be shorter by")
             hint: qsTrc("notation/engravingoptions",
-                        "The stems at the two ends of a beam may be this much shorter than their normal length, " +
-                        "while the stems between them keep their full length; if the slant asks for more, it is " +
-                        "reduced or the beam is moved away from the notes. Only with ‘Apply positioning rules for " +
-                        "staff lines, ledger lines and stem length’ on.")
+                        "Past this, the beam slants less or moves away from the notes. Only with ‘Move beams to a " +
+                        "good place on the staff’.")
             max: 2
             step: 0.125
             decimals: 3
@@ -731,30 +690,24 @@ EoPage {
 
         EoNumber {
             sid: "beamCustomLedgerGroupMaxShortening"
-            music: "\\stemDown a'''64[ c'''8]"
-            musicStyle: ({
-                beamNoSlope: false,
-                useDefaultBeamSlantRules: false,
-                beamCustomPositioningRules: true,
-                beamCustomLedgerGroupSlant: 0,
-                stemMinStaffOverlapFourBeams: 3.5
-            })
-            title: qsTrc("notation/engravingoptions", "Largest stem shortening in ledger-line groups")
+            music: "c'''8[ a''8 b''8]"
+            musicStyle: ({ beamNoSlope: false, useDefaultBeamSlantRules: false, beamCustomPositioningRules: true })
+            title: qsTrc("notation/engravingoptions", "Groups on ledger lines: stems may be shorter by")
             hint: qsTrc("notation/engravingoptions",
-                        "In a group whose notes all lie on ledger lines, a stem may be this much shorter than its " +
-                        "normal length; beyond that the whole beam is moved towards the staff by whole staff spaces. " +
-                        "Only with ‘Apply positioning rules for staff lines, ledger lines and stem length’ on.")
+                        "Past this, the whole beam moves towards the staff by a space. Only with ‘Move beams to a " +
+                        "good place on the staff’.")
             max: 3
             step: 0.25
             enabled: !Boolean(page.value("beamNoSlope")) && !Boolean(page.value("useDefaultBeamSlantRules"))
                      && Boolean(page.value("beamCustomPositioningRules"))
+            showsDimension: false
         }
 
         EoNumber {
             sid: "beamCustomLedgerGroupSlant"
             music: "\\stemDown a'''8[ c''''8]"
             musicStyle: ({ beamNoSlope: false, useDefaultBeamSlantRules: false, beamCustomPositioningRules: true })
-            title: qsTrc("notation/engravingoptions", "Slant of ledger-line groups")
+            title: qsTrc("notation/engravingoptions", "Groups on ledger lines: slant")
             hint: qsTrc("notation/engravingoptions",
                         "Slant of every beam whose notes all lie on ledger lines and are not level, whatever their " +
                         "interval; 0 keeps such beams horizontal. Only with ‘Apply positioning rules for staff " +
@@ -772,7 +725,7 @@ EoPage {
             sid: "beamCustomLedgerGroupSnapShortening"
             music: "\\stemUp c'8[ c'8]"
             musicStyle: ({ beamNoSlope: false, useDefaultBeamSlantRules: false, beamCustomPositioningRules: true })
-            title: qsTrc("notation/engravingoptions", "Stem shortening allowed to seat a ledger-line group")
+            title: qsTrc("notation/engravingoptions", "Groups on ledger lines: shorter to sit on a line")
             hint: qsTrc("notation/engravingoptions",
                         "In a ledger-line group the edge of the beam which faces the staff is set on a line; to get " +
                         "there the stem at the end nearer the notes may be shortened by at most this much, otherwise " +
@@ -922,12 +875,23 @@ EoPage {
 
             EoNumber {
                 sid: "beamInnerStemShorteningMediumSlant"
-                music: "\\stemUp c'8[ a'8 b'8 b'8]"
+                music: "\\stemUp c'8[ d'8 f'8]"
                 musicStyle: ({
                     beamNoSlope: false,
                     useDefaultBeamSlantRules: true,
+                    beamDefaultMaxSlantSecondInterval: 6,
+                    beamDefaultMaxSlantThirdInterval: 6,
+                    beamDefaultMaxSlantFourthInterval: 6,
+                    beamDefaultMaxSlantFifthInterval: 6,
+                    beamDefaultMaxSlantSixthInterval: 6,
                     beamDefaultMaxSlantSeventhInterval: 6,
-                    measureSpacing: 1.5
+                    beamDefaultMaxSlantOctave: 6,
+                    beamDefaultSlantSecondMaxWidth: 0,
+                    beamDefaultSlantThirdMaxWidth: 0,
+                    beamDefaultSlantFourthMaxWidth: 0,
+                    beamDefaultSlantFifthMaxWidth: 0,
+                    beamDefaultSlantSixthMaxWidth: 0,
+                    beamDefaultSlantSeventhMaxWidth: 0
                 })
                 max: 2
                 enabled: !Boolean(page.value("beamNoSlope"))
@@ -937,12 +901,23 @@ EoPage {
 
             EoNumber {
                 sid: "beamInnerStemShorteningLargeSlant"
-                music: "\\stemUp c'8[ b'8 c''8 c''8]"
+                music: "\\stemUp e'8[ f'8 g'8 b'8]"
                 musicStyle: ({
                     beamNoSlope: false,
                     useDefaultBeamSlantRules: true,
+                    beamDefaultMaxSlantSecondInterval: 8,
+                    beamDefaultMaxSlantThirdInterval: 8,
+                    beamDefaultMaxSlantFourthInterval: 8,
+                    beamDefaultMaxSlantFifthInterval: 8,
+                    beamDefaultMaxSlantSixthInterval: 8,
+                    beamDefaultMaxSlantSeventhInterval: 8,
                     beamDefaultMaxSlantOctave: 8,
-                    measureSpacing: 1.8
+                    beamDefaultSlantSecondMaxWidth: 0,
+                    beamDefaultSlantThirdMaxWidth: 0,
+                    beamDefaultSlantFourthMaxWidth: 0,
+                    beamDefaultSlantFifthMaxWidth: 0,
+                    beamDefaultSlantSixthMaxWidth: 0,
+                    beamDefaultSlantSeventhMaxWidth: 0
                 })
                 max: 2
                 enabled: !Boolean(page.value("beamNoSlope"))
@@ -958,19 +933,17 @@ EoPage {
         EoNumber {
             sid: "beamRestPadding"
             music: "\\beamAt 1.6 1.6 \\stemUp e'8[ r8 e'8]"
-            title: qsTrc("notation/engravingoptions", "Rest to beam clearance")
+            title: qsTrc("notation/engravingoptions", "Rest to beam")
             hint: qsTrc("notation/engravingoptions",
-                        "Smallest vertical gap between a beam and a rest inside its group; a rest which would come " +
-                        "closer is moved away from the beam by whole staff spaces.")
+                        "Least vertical gap; a rest inside the group moves away by whole spaces.")
             max: 2
         }
 
         EoNumber {
             sid: "beamRestPaddingShortRests"
             music: "\\beamAt 1.8 1.8 \\stemUp e'16[ r32 e'16]"
-            title: qsTrc("notation/engravingoptions", "Rest to beam clearance, 32nd rests and shorter")
-            hint: qsTrc("notation/engravingoptions",
-                        "The same for 32nd rests and shorter, which are taller and may come closer to the beam.")
+            title: qsTrc("notation/engravingoptions", "Rest to beam: 32nd rests and shorter")
+            hint: qsTrc("notation/engravingoptions", "These tall rests may stand closer.")
             max: 2
         }
     }
