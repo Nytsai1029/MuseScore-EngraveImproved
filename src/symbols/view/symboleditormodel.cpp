@@ -114,6 +114,8 @@ void SymbolEditorModel::load(const QString& id, bool isFromScore, int kind)
             definition.anchor = SymbolDefinition::Anchor::Note;
         }
     }
+    m_openedName = definition.name;
+    m_shownName = SymbolNames::displayName(definition);
     m_document.open(definition);
     emit linesChanged();
 }
@@ -201,7 +203,11 @@ QString SymbolEditorModel::error() const
 
 QVariantMap SymbolEditorModel::values() const
 {
-    return SymbolProperties::read(m_document);
+    QVariantMap values = SymbolProperties::read(m_document);
+    if (m_document.definition().name == m_openedName) {
+        values["name"] = m_shownName;
+    }
+    return values;
 }
 
 void SymbolEditorModel::setValue(const QString& name, const QVariant& value)
