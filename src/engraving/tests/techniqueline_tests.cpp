@@ -27,6 +27,7 @@
 #include "draw/utils/pathrecorder.h"
 #include "global/io/buffer.h"
 
+#include "dom/anchors.h"
 #include "dom/chord.h"
 #include "dom/factory.h"
 #include "dom/image.h"
@@ -36,6 +37,7 @@
 #include "dom/note.h"
 #include "dom/noteline.h"
 #include "dom/segment.h"
+#include "dom/stafftext.h"
 #include "dom/symbol.h"
 #include "dom/system.h"
 #include "dom/textline.h"
@@ -394,6 +396,113 @@ TEST_F(Engraving_TechniqueLineTests, keysMoveTheEndWithItsSymbol)
     m_score->undoRedo(true, nullptr);
     EXPECT_EQ(line->tick2(), Fraction(5, 4));
     EXPECT_EQ(tasto->tick(), Fraction(5, 4));
+}
+
+TEST_F(Engraving_TechniqueLineTests, symbolMovesToOtherBeatsWithItsLines)
+{
+    addSymbol(textSymbol(u"pont."), 0);
+    Symbol* tasto = addSymbol(textSymbol(u"tasto"), 5);
+    addSymbol(textSymbol(u"ord."), 12);
+    SymbolDefinition second = lineDefinition();
+    second.id = u"second";
+    TextLine* before = addLine(lineDefinition(), 0, 5);
+    TextLine* after = addLine(second, 5, 12);
+    ASSERT_TRUE(tasto->allowTimeAnchor());
+    auto expectBeat = [&](const Fraction& tick) {
+        EXPECT_EQ(tasto->tick(), tick);
+        EXPECT_EQ(before->tick2(), tick);
+        EXPECT_EQ(after->tick(), tick);
+        EXPECT_EQ(after->tick2(), Fraction(12, 4));
+        EXPECT_GT(boxOf(tasto).left(), boxOf(segmentOf(before)).right());
+        EXPECT_LT(boxOf(tasto).right(), boxOf(segmentOf(after)).left());
+    };
+    expectBeat(Fraction(5, 4));
+
+    // With the keys: to the next beat, and then to places without a note
+    change([&]() { MoveElementAnchors::moveElementAnchors(tasto, Key_Right, ShiftModifier); });
+    expectBeat(Fraction(6, 4));
+    change([&]() { MoveElementAnchors::moveElementAnchors(tasto, Key_Right, ShiftModifier); });
+    expectBeat(Fraction(13, 8));
+
+    const std::unique_ptr<MasterScore> reopened = saveAndReopen(m_score.get(), u"technique-lines-moved.mscz");
+    EXPECT_EQ(xmlOf(reopened.get()), xmlOf(saveAndReopen(reopened.get(), u"technique-lines-moved-again.mscz").get()));
+    EXPECT_EQ(firstLine(reopened.get())->tick2(), Fraction(13, 8));
+
+    m_score->undoRedo(true, nullptr);
+    m_score->undoRedo(true, nullptr);
+    expectBeat(Fraction(5, 4));
+
+    // With the mouse
+    const double distance = m_score->tick2segment(Fraction(6, 4), false, SegmentType::ChordRest)->pagePos().x()
+                            - tasto->segment()->pagePos().x();
+    const double x = boxOf(tasto).left();
+    m_score->startCmd(TranslatableString::untranslatable("Technique line tests"));
+    EditData ed;
+    static_cast<EngravingItem*>(tasto)->startDrag(ed);
+    for (int i = 0; i < 4; ++i) {
+        ed.evtDelta = PointF(distance * 0.25, 0.0);
+        ed.delta += ed.evtDelta;
+        ed.moveDelta = ed.delta;
+        static_cast<EngravingItem*>(tasto)->drag(ed);
+        m_score->update();
+    }
+    static_cast<EngravingItem*>(tasto)->endDrag(ed);
+    m_score->endCmd();
+    EXPECT_EQ(tasto->tick(), Fraction(6, 4));
+    EXPECT_NEAR(boxOf(tasto).left(), x + distance, 0.5 * m_spatium); // where the mouse has left it
+}
+
+TEST_F(Engraving_TechniqueLineTests, placesBetweenBeatsComeBackOnUndo)
+{
+    // A place without a note is there for a while only, unless something was at it
+    Symbol* symbol = addSymbol(textSymbol(u"x"), 5);
+    Segment* beat = symbol->segment();
+    StaffText* text = Factory::createStaffText(beat);
+    text->setParent(beat);
+    text->setTrack(0);
+    text->setXmlText(u"text");
+    change([&]() { m_score->undoAddElement(text); });
+
+    for (EngravingItem* item : { static_cast<EngravingItem*>(symbol), static_cast<EngravingItem*>(text) }) {
+        change([&]() { EditTimeTickAnchors::updateAnchors(item); });
+        for (int i = 0; i < 2; ++i) {
+            change([&]() { MoveElementAnchors::moveElementAnchors(item, Key_Right, ShiftModifier); });
+        }
+        ASSERT_EQ(item->tick(), Fraction(6, 4)); // over the place between
+        m_score->hideAnchors(); // as when something else is selected
+        ASSERT_FALSE(m_score->tick2segment(Fraction(13, 8), false, SegmentType::TimeTick));
+
+        m_score->undoRedo(true, nullptr);
+        EXPECT_EQ(item->tick(), Fraction(11, 8));
+        m_score->hideAnchors();
+        m_score->undoRedo(true, nullptr);
+        EXPECT_EQ(item->tick(), Fraction(5, 4));
+        m_score->hideAnchors();
+        m_score->undoRedo(false, nullptr);
+        EXPECT_EQ(item->tick(), Fraction(11, 8));
+        m_score->undoRedo(true, nullptr);
+    }
+
+    // Something else that was done with such a place can be undone after it is gone
+    change([&]() { EditTimeTickAnchors::updateAnchors(symbol); });
+    Segment* between = m_score->tick2segment(Fraction(11, 8), false, SegmentType::TimeTick);
+    ASSERT_TRUE(between);
+    const Fraction tick = between->rtick();
+    change([&]() { between->undoChangeProperty(Pid::TICK, PropertyValue::fromValue(tick + Fraction(1, 64))); });
+    m_score->hideAnchors();
+    m_score->undoRedo(true, nullptr);
+    EXPECT_EQ(between->rtick(), tick);
+}
+
+TEST_F(Engraving_TechniqueLineTests, symbolsOnNotesStayThere)
+{
+    SymbolDefinition definition = textSymbol(u"x");
+    definition.anchor = SymbolDefinition::Anchor::Note;
+    m_score->symbolLibrary()->merge({ std::make_shared<const SymbolDefinition>(definition) });
+    Symbol* symbol = Factory::createSymbol(const_cast<Note*>(noteAt(0)));
+    symbol->setDefinitionId(definition.id);
+    EXPECT_FALSE(symbol->allowTimeAnchor());
+    delete symbol;
 }
 
 TEST_F(Engraving_TechniqueLineTests, continuousViewKeepsThemTogether)

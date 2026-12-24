@@ -102,6 +102,9 @@ public:
 
     String accessibleInfo() const override;
 
+    //! One of the user, at a beat, can be moved to another beat, as a text can
+    bool allowTimeAnchor() const override;
+
     int subtype() const override { return int(m_sym); }
     muse::TranslatableString subtypeUserName() const override;
 

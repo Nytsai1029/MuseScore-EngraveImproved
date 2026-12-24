@@ -26,6 +26,7 @@
 
 #include "containers.h"
 
+#include "anchors.h"
 #include "measure.h"
 #include "page.h"
 #include "score.h"
@@ -157,6 +158,9 @@ RectF BSymbol::drag(EditData& ed)
 
     if (isDefined(this)) {
         r.unite(EngravingItem::drag(ed)); // it is placed automatically, which has to know that it was moved
+        if (allowTimeAnchor()) {
+            MoveElementAnchors::moveElementAnchorsOnDrag(this, ed);
+        }
         for (const EngravingItem* e : m_leafs) {
             r.unite(e->canvasBoundingRect());
         }

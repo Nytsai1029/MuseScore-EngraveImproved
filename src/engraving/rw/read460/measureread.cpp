@@ -459,13 +459,17 @@ void MeasureRead::readVoice(Measure* measure, XmlReader& e, ReadContext& ctx, in
             }
             segment->add(el);
         } else if (tag == "Symbol") {
-            segment = measure->getSegment(SegmentType::ChordRest, ctx.tick());
-            Symbol* el = Factory::createSymbol(segment);
+            segment = measure->findSegment(SegmentType::ChordRest, ctx.tick());
+            Symbol* el = Factory::createSymbol(segment ? segment : ctx.dummy()->segment());
 
             el->setTrack(ctx.track());
             TRead::read(el, e, ctx);
             if (el->systemFlag() && el->isTopSystemObject()) {
                 el->setTrack(0); // original system object always goes on top
+            }
+            if (!segment) {
+                segment = el->definitionId().empty() ? measure->getSegment(SegmentType::ChordRest, ctx.tick())
+                          : measure->getChordRestOrTimeTickSegment(ctx.tick());
             }
             segment->add(el);
         } else if (tag == "Tempo") {

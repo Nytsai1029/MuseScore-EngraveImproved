@@ -411,6 +411,7 @@ bool MoveElementAnchors::canAnchorToEndOfPrevious(const EngravingItem* element)
     case ElementType::HARMONY:
     case ElementType::FRET_DIAGRAM:
     case ElementType::REHEARSAL_MARK:
+    case ElementType::SYMBOL:
         return false;
     default:
         return true;
@@ -480,8 +481,14 @@ Segment* MoveElementAnchors::findNewAnchorableSegmentFromDrag(EngravingItem* ele
         return nullptr;
     }
 
+    PointF refPos = element->canvasPos();
+    if (element->isSymbol()) {
+        // Where a symbol begins depends on how it is drawn and aligned: what counts is how far it was moved
+        refPos.setX(curSeg->canvasPos().x() + element->offset().x());
+    }
+
     const Measure* newMeasure = nullptr;
-    double xRef = element->canvasX() - system->canvasX();
+    double xRef = refPos.x() - system->canvasX();
     for (MeasureBase* mb : system->measures()) {
         if (!mb->isMeasure()) {
             continue;
@@ -496,7 +503,7 @@ Segment* MoveElementAnchors::findNewAnchorableSegmentFromDrag(EngravingItem* ele
     }
 
     Segment* newSeg = nullptr;
-    dragPositionToSegment(element->canvasPos(), newMeasure, element->staffIdx(), &newSeg, 0.5, true);
+    dragPositionToSegment(refPos, newMeasure, element->staffIdx(), &newSeg, 0.5, true);
 
     return newSeg;
 }
@@ -722,7 +729,7 @@ void MoveElementAnchors::doMoveHarmonyOrFretDiagramSegment(EngravingItem* elemen
 void MoveElementAnchors::moveSnappedItems(EngravingItem* element, Segment* newSeg, Fraction tickDiff)
 {
     if (EngravingItem* itemAfter = element->mutldata()->itemSnappedAfter()) {
-        if (itemAfter->isTextBase() && itemAfter->parent() != newSeg) {
+        if ((itemAfter->isTextBase() || itemAfter->isSymbol()) && itemAfter->parent() != newSeg) {
             element->score()->undoChangeParent(itemAfter, newSeg, itemAfter->staffIdx());
             moveSnappedItems(itemAfter, newSeg, tickDiff);
         } else if (itemAfter->isTextLineBaseSegment()) {
@@ -734,7 +741,7 @@ void MoveElementAnchors::moveSnappedItems(EngravingItem* element, Segment* newSe
     }
 
     if (EngravingItem* itemBefore = element->mutldata()->itemSnappedBefore()) {
-        if (itemBefore->isTextBase() && itemBefore->parent() != newSeg) {
+        if ((itemBefore->isTextBase() || itemBefore->isSymbol()) && itemBefore->parent() != newSeg) {
             element->score()->undoChangeParent(itemBefore, newSeg, itemBefore->staffIdx());
             moveSnappedItems(itemBefore, newSeg, tickDiff);
         } else if (itemBefore->isTextLineBaseSegment()) {
