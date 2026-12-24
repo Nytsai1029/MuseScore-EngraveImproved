@@ -31,6 +31,7 @@
 
 #include "../style/style.h"
 #include "../compat/midi/midipatch.h"
+#include "../symbols/symboldefinition.h"
 
 #include "bend.h"
 #include "box.h"
@@ -186,6 +187,9 @@ enum class CommandType : signed char {
     // Style
     ChangeStyle,
     ChangeStyleValues,
+
+    // Symbols
+    ChangeSymbolDefinition,
 
     // Property
     ChangeProperty,
@@ -1714,6 +1718,27 @@ public:
     UNDO_TYPE(CommandType::ChangeMetaInfo)
     UNDO_NAME("ChangeMetaTags")
     UNDO_CHANGED_OBJECTS({ score })
+};
+
+//! Adds, changes or removes a definition of the library of the score. The items that refer to it follow
+class ChangeSymbolDefinition : public UndoCommand
+{
+    OBJECT_ALLOCATOR(engraving, ChangeSymbolDefinition)
+
+    MasterScore* m_score = nullptr;
+    String m_id;
+    SymbolDefinitionPtr m_definition;
+
+    void flip(EditData*) override;
+
+public:
+    //! No definition: the one with this id is removed
+    ChangeSymbolDefinition(MasterScore* score, const String& id, const SymbolDefinitionPtr& definition)
+        : m_score(score), m_id(id), m_definition(definition) {}
+
+    UNDO_TYPE(CommandType::ChangeSymbolDefinition)
+    UNDO_NAME("ChangeSymbolDefinition")
+    UNDO_CHANGED_OBJECTS({ m_score })
 };
 
 class ChangeDrumset : public UndoCommand

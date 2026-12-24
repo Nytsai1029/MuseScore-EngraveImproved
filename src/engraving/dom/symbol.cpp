@@ -33,7 +33,10 @@
 #include "mscore.h"
 #include "types/symnames.h"
 
+#include "symbols/symbollibrary.h"
+
 #include "image.h"
+#include "masterscore.h"
 #include "page.h"
 #include "staff.h"
 
@@ -108,6 +111,7 @@ Symbol::Symbol(const Symbol& s)
     : BSymbol(s)
 {
     m_sym         = s.m_sym;
+    m_definitionId = s.m_definitionId;
     m_scoreFont   = s.m_scoreFont;
     m_symbolsSize = s.m_symbolsSize;
     m_symAngle    = s.m_symAngle;
@@ -129,6 +133,54 @@ void Symbol::setSym(SymId s, const std::shared_ptr<IEngravingFont>& sf)
     m_sym = s;
     m_scoreFont = sf;
     updateElementStyle();
+}
+
+//---------------------------------------------------------
+//   definition
+//---------------------------------------------------------
+
+SymbolDefinitionPtr Symbol::definition() const
+{
+    return m_definitionId.empty() ? nullptr : score()->masterScore()->symbolLibrary()->definition(m_definitionId);
+}
+
+void Symbol::setDefinitionId(const String& id)
+{
+    if (m_definitionId == id) {
+        return;
+    }
+    const SymbolDefinitionPtr before = definition();
+    m_definitionId = id;
+    definitionChanged(before, definition());
+}
+
+PlacementV Symbol::defaultPlacement(const SymbolDefinitionPtr& definition)
+{
+    return definition ? definition->placement : PlacementV::BELOW;
+}
+
+Spatium Symbol::defaultMinDistance(const SymbolDefinitionPtr& definition)
+{
+    return Spatium(definition ? definition->distance : 0.0);
+}
+
+void Symbol::definitionChanged(const SymbolDefinitionPtr& before, const SymbolDefinitionPtr& after)
+{
+    if (placement() == defaultPlacement(before)) {
+        setPlacement(defaultPlacement(after));
+    }
+    if (minDistance() == defaultMinDistance(before)) {
+        setMinDistance(defaultMinDistance(after));
+    }
+    if (after && after->kind == SymbolKind::Symbol) {
+        // For applications that know nothing of definitions, as near as a single glyph gets
+        const auto glyph = std::find_if(after->layers.cbegin(), after->layers.cend(), [](const SymbolLayer& layer) {
+            return layer.type == SymbolLayer::Type::Glyph;
+        });
+        m_sym = glyph != after->layers.cend() ? SymNames::symIdByName(glyph->glyph) : SymId::noSym;
+        updateElementStyle();
+    }
+    mutldata()->reset();
 }
 
 //---------------------------------------------------------
@@ -490,7 +542,7 @@ void Symbol::editDrag(EditData& ed)
 
 String Symbol::accessibleInfo() const
 {
-    return String(u"%1: %2").arg(EngravingItem::accessibleInfo(), SymNames::userNameForSymId(m_sym).translated());
+    return String(u"%1: %2").arg(EngravingItem::accessibleInfo(), subtypeUserName().translated());
 }
 
 //---------------------------------------------------------
@@ -499,6 +551,9 @@ String Symbol::accessibleInfo() const
 
 muse::TranslatableString Symbol::subtypeUserName() const
 {
+    if (const SymbolDefinitionPtr shown = definition()) {
+        return muse::TranslatableString::untranslatable(shown->name);
+    }
     return SymNames::userNameForSymId(m_sym);
 }
 
@@ -510,6 +565,8 @@ PropertyValue Symbol::getProperty(Pid propertyId) const
     switch (propertyId) {
     case Pid::SYMBOL:
         return PropertyValue::fromValue(m_sym);
+    case Pid::SYMBOL_DEFINITION:
+        return m_definitionId;
     case Pid::SCORE_FONT:
         if (m_scoreFont) {
             return PropertyValue::fromValue(String::fromStdString(m_scoreFont->name()));
@@ -566,6 +623,10 @@ bool Symbol::setProperty(Pid propertyId, const PropertyValue& v)
         m_sym = v.value<SymId>();
         updateElementStyle();
         break;
+    case Pid::SYMBOL_DEFINITION:
+        setDefinitionId(v.value<String>());
+        triggerLayout();
+        return true;
     case Pid::SCORE_FONT:
         m_scoreFont = score()->engravingFonts()->fontByName(v.value<String>().toStdString());
         break;
@@ -614,6 +675,18 @@ PropertyValue Symbol::propertyDefault(Pid propertyId) const
     switch (propertyId) {
     case Pid::SYMBOL:
         return SymId::accidentalSharp;
+    case Pid::SYMBOL_DEFINITION:
+        return String();
+    case Pid::PLACEMENT:
+        if (!m_definitionId.empty()) {
+            return defaultPlacement(definition());
+        }
+        break;
+    case Pid::MIN_DISTANCE:
+        if (!m_definitionId.empty()) {
+            return defaultMinDistance(definition());
+        }
+        break;
     case Pid::SYMBOL_ANGLE:
         return 0.0;
     case Pid::SYMBOLS_SIZE:

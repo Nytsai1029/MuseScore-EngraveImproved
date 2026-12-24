@@ -46,6 +46,8 @@ enum class DroppedFeature {
     GraceNotesBeforeSystemBreak,
     SlurPiecesNotSplit,
     TieSignatureGaps,
+    SymbolsAsImages,
+    MissingSymbols,
 };
 
 struct OfficialExportReport

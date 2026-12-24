@@ -1324,6 +1324,13 @@ void SystemLayout::layoutSystemElements(System* system, LayoutContext& ctx)
         layoutHarmonies(elementsToLayout.harmonies, system, ctx);
     }
 
+    for (Symbol* symbol : elementsToLayout.definedSymbols) {
+        TLayout::layoutItem(symbol, ctx);
+        if (symbol->definition() && symbol->definition()->avoidsCollisions) {
+            Autoplace::autoplaceSegmentElement(symbol, symbol->mutldata());
+        }
+    }
+
     for (StaffText* st : elementsToLayout.staffText) {
         TLayout::layoutItem(st, ctx);
     }
@@ -1493,6 +1500,11 @@ void SystemLayout::collectElementsToLayout(Measure* measure, ElementsToLayout& e
                 break;
             case ElementType::STAFF_TEXT:
                 elements.staffText.push_back(toStaffText(item));
+                break;
+            case ElementType::SYMBOL:
+                if (!toSymbol(item)->definitionId().empty()) {
+                    elements.definedSymbols.push_back(toSymbol(item));
+                }
                 break;
             case ElementType::INSTRUMENT_CHANGE:
                 elements.instrChanges.push_back(toInstrumentChange(item));

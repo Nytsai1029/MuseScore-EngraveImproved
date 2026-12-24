@@ -342,6 +342,7 @@ public:
     static bool readStyledProperty(EngravingItem* item, const AsciiStringView& tag, XmlReader& xml, ReadContext& ctx);
 
     static bool readItemProperties(EngravingItem* item, XmlReader& xml, ReadContext& ctx);
+    static bool readSymbolDefinition(EngravingItem* item, XmlReader& xml);
     static bool readBoxProperties(Box* b, XmlReader& xml, ReadContext& ctx);
     static bool readTextProperties(TextBase* t, XmlReader& xml, ReadContext& ctx);
 

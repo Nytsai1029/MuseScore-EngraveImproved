@@ -111,6 +111,17 @@ set(MODULE_SRC
     ${CMAKE_CURRENT_LIST_DIR}/rw/mscsaver.cpp
     ${CMAKE_CURRENT_LIST_DIR}/rw/mscsaver.h
 
+    ${CMAKE_CURRENT_LIST_DIR}/symbols/symboldefinition.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/symbols/symboldefinition.h
+    ${CMAKE_CURRENT_LIST_DIR}/symbols/symboldefinitionrw.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/symbols/symboldefinitionrw.h
+    ${CMAKE_CURRENT_LIST_DIR}/symbols/symboldrawing.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/symbols/symboldrawing.h
+    ${CMAKE_CURRENT_LIST_DIR}/symbols/symbollibrary.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/symbols/symbollibrary.h
+    ${CMAKE_CURRENT_LIST_DIR}/symbols/symbolpath.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/symbols/symbolpath.h
+
     ${CMAKE_CURRENT_LIST_DIR}/officialexport/officialexportreport.h
     ${CMAKE_CURRENT_LIST_DIR}/officialexport/upstreamformat.cpp
     ${CMAKE_CURRENT_LIST_DIR}/officialexport/upstreamformat.h

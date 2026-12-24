@@ -334,6 +334,7 @@ public:
     static void layoutSoundFlag(const SoundFlag* item, SoundFlag::LayoutData* ldata);
 
     static void layoutSymbol(const Symbol* item, Symbol::LayoutData* ldata, const LayoutContext& ctx);
+    static void layoutDefinedSymbol(const Symbol* item, Symbol::LayoutData* ldata);
     static void layoutFSymbol(const FSymbol* item, FSymbol::LayoutData* ldata);
 
     static void layoutSystemDivider(const SystemDivider* item, SystemDivider::LayoutData* ldata, const LayoutContext& ctx);

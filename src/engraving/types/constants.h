@@ -107,7 +107,7 @@ struct Constants
     //! MuseScore Studio and builds of the fork older than the marker ignore the attribute.
     //! In a file that was read, 0 stands for no marker: an official file, or one of the fork older than it.
     //! Raise it whenever an earlier build of the fork would no longer read correctly what this one writes.
-    static constexpr int FORK_FORMAT_VERSION = 2;
+    static constexpr int FORK_FORMAT_VERSION = 3;
     static constexpr const char* FORK_FORMAT_VERSION_ATTRIBUTE = "engraveImprovedVersion";
 
 // History of the fork's format:
@@ -118,6 +118,9 @@ struct Constants
 //    2  - <columnOffset> of a <Segment>: moves the notes of a segment without the ones after it
 //       - <rigidLeadingSpace> of a <Segment>: the part of its <leadingSpace> that leaves all other distances alone
 //       - <ignoreCollisions> of a <Segment>: what auto-place off did to its spacing before, see CompatUtils
+
+//    3  - <SymbolDefinitions> of a <Score>: the user's symbols that are used in it, see SymbolDefinitionRW
+//       - <definition> of a <Symbol>: the id of the one that is drawn in its place
 
     constexpr static int DIVISION = 480;
     constexpr static BeatsPerSecond DEFAULT_TEMPO = 2.0; //default tempo is equal 120 bpm

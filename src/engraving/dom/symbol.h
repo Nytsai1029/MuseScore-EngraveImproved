@@ -34,6 +34,8 @@
 #include "../iengravingfontsprovider.h"
 #include "../types/dimension.h"
 
+#include "../symbols/symboldefinition.h"
+
 #include "bsymbol.h"
 
 namespace mu::engraving {
@@ -45,6 +47,7 @@ class IEngravingFont;
 ///    Symbol constructed from builtin symbol.
 //
 //   @P symbol       string       the SMuFL name of the symbol
+//   @P definition   string       the id of a symbol of the user, which is then drawn instead
 //---------------------------------------------------------
 
 class Symbol : public BSymbol
@@ -67,10 +70,18 @@ public:
     double symbolsSize() const { return m_symbolsSize; }
     double symAngle() const { return m_symAngle; }
     AsciiStringView symName() const;
+
+    //! The symbol of the user it stands for: its id in the library of the score, or empty
+    const String& definitionId() const { return m_definitionId; }
+    void setDefinitionId(const String& id);
+    //! Nothing for an ordinary symbol, and if the library does not have the definition
+    SymbolDefinitionPtr definition() const;
+    void definitionChanged(const SymbolDefinitionPtr& before, const SymbolDefinitionPtr& after);
+
     static bool isKeyboardHandBracketSymbol(SymId sym);
-    bool isKeyboardHandBracketSymbol() const { return isKeyboardHandBracketSymbol(m_sym); }
+    bool isKeyboardHandBracketSymbol() const { return m_definitionId.empty() && isKeyboardHandBracketSymbol(m_sym); }
     static bool isTimeSigBracketSymbol(SymId sym);
-    bool isTimeSigBracketSymbol() const { return isTimeSigBracketSymbol(m_sym); }
+    bool isTimeSigBracketSymbol() const { return m_definitionId.empty() && isTimeSigBracketSymbol(m_sym); }
     bool isEditableBracketSymbol() const { return isKeyboardHandBracketSymbol() || isTimeSigBracketSymbol(); }
     Spatium keyboardHandBracketShortSide() const { return m_keyboardHandBracketShortSide; }
     Spatium keyboardHandBracketLongSide() const { return m_keyboardHandBracketLongSide; }
@@ -110,6 +121,7 @@ public:
 
 protected:
     SymId m_sym = SymId::noSym;
+    String m_definitionId;
     std::shared_ptr<IEngravingFont> m_scoreFont = nullptr;
     double m_symbolsSize =  1.0;
     double m_symAngle = 0.0;
@@ -122,6 +134,9 @@ protected:
     Spatium m_timeSigBracketLineWidth;
 
 private:
+    static PlacementV defaultPlacement(const SymbolDefinitionPtr& definition);
+    static Spatium defaultMinDistance(const SymbolDefinitionPtr& definition);
+
     void updateElementStyle();
 };
 

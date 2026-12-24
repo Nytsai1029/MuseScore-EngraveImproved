@@ -28,12 +28,16 @@
 #include <string_view>
 #include <unordered_set>
 
+#include "draw/painter.h"
+#include "draw/utils/pathrecorder.h"
+
 #include "dom/accidental.h"
 #include "dom/barline.h"
 #include "dom/beam.h"
 #include "dom/chord.h"
 #include "dom/factory.h"
 #include "dom/hairpin.h"
+#include "dom/image.h"
 #include "dom/keysig.h"
 #include "dom/layoutbreak.h"
 #include "dom/measure.h"
@@ -51,8 +55,12 @@
 #include "dom/tie.h"
 #include "dom/tremolotwochord.h"
 #include "dom/tuplet.h"
+#include "rendering/score/tdraw.h"
 #include "style/defaultstyle.h"
+#include "symbols/symboldrawing.h"
 #include "types/symnames.h"
+#include "iengravingfont.h"
+#include "iengravingfontsprovider.h"
 
 #include "layoutsnapshot.h"
 #include "upstreamformat.h"
@@ -73,6 +81,7 @@ void ForkFeatureConverter::convert()
     pinBeams();
     splitSlurs();
     pinDirections();
+    convertSymbols();
     stripStyle();
     stripItems();
 }
@@ -151,6 +160,82 @@ void ForkFeatureConverter::splitSlurs()
             }
         }
     }
+}
+
+//! A symbol of the user that is a single glyph becomes an ordinary symbol, any other one an image
+void ForkFeatureConverter::convertSymbols()
+{
+    std::vector<Symbol*> symbols;
+    forEachItem(m_score, [&symbols](EngravingItem* item) {
+        if (item->isSymbol() && !toSymbol(item)->definitionId().empty()) {
+            symbols.push_back(toSymbol(item));
+        }
+    });
+
+    for (Symbol* symbol : symbols) {
+        const SymbolDefinitionPtr definition = symbol->definition();
+        if (!definition || definition->layers.empty()) {
+            m_report.addDropped(DroppedFeature::MissingSymbols);
+            symbol->parentItem()->remove(symbol);
+            symbol->unlink();
+            delete symbol;
+            continue;
+        }
+
+        const SymbolLayer& layer = definition->layers.front();
+        const bool isGlyph = definition->layers.size() == 1 && layer.type == SymbolLayer::Type::Glyph && muse::RealIsNull(layer.angle);
+        if (!isGlyph) {
+            m_report.addDropped(DroppedFeature::SymbolsAsImages);
+            replaceByImage(symbol);
+            continue;
+        }
+
+        ItemGeometry geometry = LayoutSnapshot::geometryOf(symbol);
+        geometry.pagePos += layer.pos * SymbolDrawing::params(symbol).spatium;
+        const double size = layer.scale * symbol->symbolsSize();
+        // Official saves a size only for a symbol with a font of its own
+        const std::string font = layer.font.empty() ? m_score->engravingFont()->name() : layer.font.toStdString();
+        const bool needsFont = !layer.font.empty() || !muse::RealIsEqual(size, 1.0);
+
+        symbol->setDefinitionId(String());
+        symbol->setSym(SymNames::symIdByName(layer.glyph), needsFont ? m_score->engravingFonts()->fontByName(font) : nullptr);
+        symbol->setProperty(Pid::SYMBOLS_SIZE, size);
+        symbol->resetProperty(Pid::MIN_DISTANCE);
+        m_target.set(symbol, geometry);
+    }
+}
+
+//! Puts a picture of the item in its place, for what official has no form for at all
+void ForkFeatureConverter::replaceByImage(EngravingItem* item)
+{
+    const double pixelRatio = MScore::pixelRatio;
+    MScore::pixelRatio = 1.0;
+    const muse::draw::PathRecorder::Items drawing = muse::draw::PathRecorder::record([item](muse::draw::Painter* painter) {
+        rendering::score::TDraw::drawItem(item, painter);
+    }, DPI);
+    MScore::pixelRatio = pixelRatio;
+
+    EngravingItem* parent = item->parentItem();
+    const RectF box = muse::draw::PathRecorder::boundingRect(drawing);
+    if (!box.isEmpty()) {
+        const muse::ByteArray svg = muse::draw::PathRecorder::toSvg(drawing, box);
+        Image* image = Factory::createImage(parent);
+        image->setTrack(item->track());
+        image->loadFromData("symbol.svg", svg);
+        image->setSizeIsSpatium(true);
+        image->setSize(box.size() / image->spatium());
+        image->setVisible(item->visible());
+        image->setZ(item->z());
+        parent->add(image);
+
+        ItemGeometry geometry = LayoutSnapshot::geometryOf(image);
+        geometry.pagePos = item->pagePos() + box.topLeft();
+        m_target.set(image, geometry);
+    }
+
+    parent->remove(item);
+    item->unlink();
+    delete item;
 }
 
 void ForkFeatureConverter::forEachItem(Score* score, const std::function<void(EngravingItem*)>& func)

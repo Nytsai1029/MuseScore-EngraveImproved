@@ -94,6 +94,10 @@ muse::TranslatableString mu::engraving::droppedFeatureTitle(DroppedFeature featu
     case DroppedFeature::TieSignatureGaps:
         return muse::TranslatableString("engraving/officialexport",
                                         "Gaps in ties across key or time signatures");
+    case DroppedFeature::SymbolsAsImages:
+        return muse::TranslatableString("engraving/officialexport", "Custom symbols, which are saved as images");
+    case DroppedFeature::MissingSymbols:
+        return muse::TranslatableString("engraving/officialexport", "Custom symbols whose definition is missing");
     }
     return muse::TranslatableString();
 }

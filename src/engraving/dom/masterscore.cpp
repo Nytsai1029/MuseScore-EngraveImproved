@@ -33,6 +33,8 @@
 
 #include "style/defaultstyle.h"
 
+#include "symbols/symbollibrary.h"
+
 #include "engravingproject.h"
 
 #include "barline.h"
@@ -67,6 +69,7 @@ MasterScore::MasterScore(const muse::modularity::ContextPtr& iocCtx, std::weak_p
     m_expandedRepeatList  = new RepeatList(this);
     m_nonExpandedRepeatList = new RepeatList(this);
     m_layoutFingerprintCheck = std::make_unique<LayoutFingerprintCheck>(iocCtx);
+    m_symbolLibrary = std::make_unique<SymbolLibrary>();
     setMasterScore(this);
 
 #if defined(Q_OS_WIN)

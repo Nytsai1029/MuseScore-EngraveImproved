@@ -25,6 +25,8 @@
 
 #include "../../types/typesconv.h"
 #include "../../types/symnames.h"
+#include "../../symbols/symboldefinitionrw.h"
+#include "../../symbols/symbollibrary.h"
 #include "../../infrastructure/rtti.h"
 #include "../../infrastructure/htmlparser.h"
 
@@ -591,6 +593,27 @@ bool TRead::readItemProperties(EngravingItem* item, XmlReader& e, ReadContext& c
         return false;
     }
     return true;
+}
+
+//! See TWrite::writeSymbolDefinition
+bool TRead::readSymbolDefinition(EngravingItem* item, XmlReader& xml)
+{
+    const AsciiStringView tag(xml.name());
+    if (tag == "definition") {
+        item->setProperty(Pid::SYMBOL_DEFINITION, xml.readText());
+        return true;
+    }
+    if (tag == SymbolDefinitionRW::LIST_TAG) {
+        const std::map<String, String> ids = item->score()->masterScore()->symbolLibrary()->merge(SymbolDefinitionRW::read(xml));
+        const auto it = ids.find(symbolDefinitionIdOf(item));
+        if (it != ids.cend()) {
+            // Set anew: the definition was not known when the id was read
+            item->setProperty(Pid::SYMBOL_DEFINITION, String());
+            item->setProperty(Pid::SYMBOL_DEFINITION, it->second);
+        }
+        return true;
+    }
+    return false;
 }
 
 void TRead::readItemEID(EngravingObject* item, XmlReader& xml)
@@ -2500,6 +2523,7 @@ void TRead::read(Symbol* sym, XmlReader& e, ReadContext& ctx)
             sym->setSym(symId);
         } else if (tag == "font") {
             fontName = e.readText();
+        } else if (readSymbolDefinition(sym, e)) {
         } else if (readProperty(sym, tag, e, ctx, Pid::SYMBOLS_SIZE)) {
         } else if (readProperty(sym, tag, e, ctx, Pid::SYMBOL_ANGLE)) {
         } else if (sym->isKeyboardHandBracketSymbol() && readProperty(sym, tag, e, ctx, Pid::SYMBOL_SHORT_SIDE_LENGTH)) {
@@ -2530,7 +2554,9 @@ void TRead::read(Symbol* sym, XmlReader& e, ReadContext& ctx)
     }
 
     sym->setPos(PointF());
-    sym->setSym(symId, scoreFont);
+    if (sym->definitionId().empty()) {
+        sym->setSym(symId, scoreFont);
+    }
 }
 
 void TRead::read(SoundFlag* item, XmlReader& xml, ReadContext&)

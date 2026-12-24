@@ -25,6 +25,7 @@
 #include "draw/svgrenderer.h"
 
 #include "types/typesconv.h"
+#include "symbols/symboldrawing.h"
 #include "style/style.h"
 #include "style/defaultstyle.h"
 
@@ -2221,6 +2222,10 @@ void SingleDraw::draw(const StaffTypeChange* item, Painter* painter)
 void SingleDraw::draw(const Symbol* item, Painter* painter)
 {
     TRACE_DRAW_ITEM;
+    if (const SymbolDefinitionPtr definition = item->definition()) {
+        SymbolDrawing::draw(definition->layers, SymbolDrawing::params(item), painter, item->curColor());
+        return;
+    }
     if (!item->isNoteDot() || !item->staff()->isTabStaff(item->tick())) {
         if (item->isKeyboardHandBracketSymbol()) {
             painter->save();

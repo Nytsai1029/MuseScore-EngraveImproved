@@ -519,6 +519,8 @@ static constexpr PropertyMetaData propertyList[] = {
 
     { Pid::TEXT_SLANT_ANGLE,        false, "textSlantAngle",        P_TYPE::REAL,               PropertyGroup::APPEARANCE,      QT_TRANSLATE_NOOP("engraving/propertyName", "slant angle") },
 
+    { Pid::SYMBOL_DEFINITION,       true,  "definition",            P_TYPE::STRING,             PropertyGroup::APPEARANCE,      QT_TRANSLATE_NOOP("engraving/propertyName", "symbol definition") },
+
     { Pid::END,                     false, "++end++",               P_TYPE::INT,                PropertyGroup::NONE,            "" }
 };
 /* *INDENT-ON* */

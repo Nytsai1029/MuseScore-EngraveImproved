@@ -77,6 +77,8 @@ else()
         ${CMAKE_CURRENT_LIST_DIR}/internal/qimageprovider.cpp
         ${CMAKE_CURRENT_LIST_DIR}/internal/qimagepainterprovider.cpp
         ${CMAKE_CURRENT_LIST_DIR}/internal/qimagepainterprovider.h
+        ${CMAKE_CURRENT_LIST_DIR}/utils/pathrecorder.cpp
+        ${CMAKE_CURRENT_LIST_DIR}/utils/pathrecorder.h
         )
 
     # fonts

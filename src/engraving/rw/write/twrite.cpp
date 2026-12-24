@@ -29,6 +29,8 @@
 #include "../../types/typesconv.h"
 #include "../../types/symnames.h"
 #include "../../style/textstyle.h"
+#include "../../symbols/symboldefinitionrw.h"
+#include "../../symbols/symbollibrary.h"
 #include "../../infrastructure/rtti.h"
 
 #include "dom/score.h"
@@ -545,6 +547,20 @@ void TWrite::writeItemProperties(const EngravingItem* item, XmlWriter& xml, Writ
     }
     if (item->rightParen() && !item->rightParen()->generated()) {
         writeItem(item->rightParen(), xml, ctx);
+    }
+}
+
+//! The definition of the user's symbol that the item stands for. In the clipboard, in a palette and while it is
+//! dragged an item takes it along, as the score it gets into may not have it
+void TWrite::writeSymbolDefinition(const EngravingItem* item, XmlWriter& xml, WriteContext& ctx)
+{
+    const String id = symbolDefinitionIdOf(item);
+    if (id.empty() || item->score()->officialCompat()) {
+        return;
+    }
+    xml.tag("definition", id);
+    if (ctx.clipboardmode()) {
+        SymbolDefinitionRW::write(xml, item->score()->masterScore()->symbolLibrary()->withReferences({ id }));
     }
 }
 
@@ -3087,12 +3103,17 @@ void TWrite::write(const Symbol* item, XmlWriter& xml, WriteContext& ctx)
 {
     xml.startElement(item);
     xml.tag("name", SymNames::nameForSymId(item->sym()));
+    writeSymbolDefinition(item, xml, ctx);
     if (item->scoreFont()) {
         xml.tag("font", item->scoreFont()->name());
     }
     // Official MuseScore Studio has neither the editable brackets nor a size for symbols of the score's own font
     const bool editableBrackets = !item->score()->officialCompat();
-    if (item->scoreFont() || (editableBrackets && item->isEditableBracketSymbol())) {
+    const bool hasDefinition = editableBrackets && !item->definitionId().empty();
+    if (hasDefinition) {
+        writeProperty(item, xml, Pid::MIN_DISTANCE);
+    }
+    if (item->scoreFont() || hasDefinition || (editableBrackets && item->isEditableBracketSymbol())) {
         writeProperty(item, xml, Pid::SYMBOLS_SIZE);
         writeProperty(item, xml, Pid::SYMBOL_ANGLE);
     }

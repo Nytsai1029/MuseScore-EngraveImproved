@@ -22,6 +22,7 @@
 
 #include <gtest/gtest.h>
 
+#include <algorithm>
 #include <cmath>
 #include <memory>
 #include <vector>
@@ -29,16 +30,21 @@
 #include "global/io/buffer.h"
 
 #include "dom/chord.h"
+#include "dom/factory.h"
 #include "dom/masterscore.h"
 #include "dom/note.h"
 #include "dom/segment.h"
 #include "dom/slur.h"
 #include "dom/stem.h"
+#include "dom/symbol.h"
 #include "infrastructure/mscreader.h"
 #include "infrastructure/mscwriter.h"
+#include "officialexport/layoutsnapshot.h"
 #include "officialexport/officiallayoutbaker.h"
 #include "rw/mscsaver.h"
 #include "style/style.h"
+#include "symbols/symbollibrary.h"
+#include "symbols/symbolpath.h"
 
 #include "utils/scorerw.h"
 
@@ -319,4 +325,114 @@ TEST_F(Engraving_OfficialExportTests, multiCurveSlurBecomesPlainSlurs)
     EXPECT_NEAR(first.y(), start.y(), tolerance);
     EXPECT_NEAR(last.x(), end.x(), tolerance);
     EXPECT_NEAR(last.y(), end.y(), tolerance);
+}
+
+//---------------------------------------------------------
+//   The user's symbols: official MuseScore Studio has no definitions
+//---------------------------------------------------------
+
+static SymbolLayer glyphLayer(const String& glyph, const PointF& pos, double scale = 1.0)
+{
+    SymbolLayer layer;
+    layer.glyph = glyph;
+    layer.pos = pos;
+    layer.scale = scale;
+    return layer;
+}
+
+static void addSymbol(MasterScore* score, const SymbolDefinition& definition, int beat)
+{
+    score->symbolLibrary()->merge({ std::make_shared<const SymbolDefinition>(definition) });
+    Segment* segment = score->tick2segment(Fraction(beat, 4), false, SegmentType::ChordRest);
+    ASSERT_TRUE(segment);
+    EngravingItem* parent = segment;
+    if (definition.anchor == SymbolDefinition::Anchor::Note) {
+        parent = toChord(segment->element(0))->upNote();
+    }
+    Symbol* symbol = Factory::createSymbol(parent);
+    symbol->setDefinitionId(definition.id);
+    symbol->setTrack(0);
+    parent->add(symbol);
+}
+
+//! What the items of a type take up on their page, from left to right
+static std::vector<RectF> boxesOf(Score* score, ElementType type)
+{
+    std::vector<RectF> boxes;
+    for (const EngravingItem* item : LayoutSnapshot::laidOutItems(score)) {
+        if (item->type() == type) {
+            boxes.push_back(item->ldata()->bbox().translated(item->pagePos()));
+        }
+    }
+    std::sort(boxes.begin(), boxes.end(), [](const RectF& a, const RectF& b) { return a.x() < b.x(); });
+    return boxes;
+}
+
+TEST_F(Engraving_OfficialExportTests, symbolsOfTheUserBecomeSymbolsAndImages)
+{
+    struct Read302Off {
+        const bool was = MScore::useRead302InTestMode;
+        Read302Off() { MScore::useRead302InTestMode = false; }
+        ~Read302Off() { MScore::useRead302InTestMode = was; }
+    } read302Off;
+
+    std::unique_ptr<MasterScore> score(ScoreRW::readScore(u"symbols_data/twoParts.mscx"));
+    ASSERT_TRUE(score);
+
+    SymbolDefinition glyph;
+    glyph.id = u"glyph";
+    glyph.layers = { glyphLayer(u"stringsDownBow", PointF(0.25, 0.5), 1.5) };
+    addSymbol(score.get(), glyph, 1);
+
+    SymbolDefinition drawing;
+    drawing.id = u"drawing";
+    drawing.layers = { glyphLayer(u"stringsUpBow", PointF()), glyphLayer(u"pluckedSnapPizzicatoAbove", PointF(2.0, 0.0)) };
+    SymbolLayer path;
+    path.type = SymbolLayer::Type::Path;
+    path.path = SymbolPath::fromString(u"M0 1L4 1").value();
+    drawing.layers.push_back(path);
+    addSymbol(score.get(), drawing, 5);
+    drawing.id = u"onNote";
+    drawing.anchor = SymbolDefinition::Anchor::Note;
+    addSymbol(score.get(), drawing, 14);
+
+    Symbol* missing = Factory::createSymbol(score->firstSegment(SegmentType::ChordRest));
+    missing->setDefinitionId(u"missing");
+    missing->setTrack(0);
+    score->firstSegment(SegmentType::ChordRest)->add(missing);
+
+    score->setLayoutAll();
+    score->doLayout();
+    const double spatium = score->style().spatium();
+    std::vector<RectF> wanted = boxesOf(score.get(), ElementType::SYMBOL);
+    ASSERT_EQ(wanted.size(), size_t(4));
+
+    const OfficialExportReport report = OfficialLayoutBaker::bake(score.get());
+    EXPECT_EQ(report.dropped.at(DroppedFeature::SymbolsAsImages), 2);
+    EXPECT_EQ(report.dropped.at(DroppedFeature::MissingSymbols), 1);
+    EXPECT_EQ(report.unpinnedItems, 0);
+
+    muse::ByteArray xml;
+    std::unique_ptr<MasterScore> reopened(saveAndReopen(score.get(), u"officialExport-symbols.mscz", &xml));
+    ASSERT_TRUE(reopened);
+    const std::string text(xml.constChar(), xml.size());
+    EXPECT_EQ(text.find("SymbolDefinitions"), std::string::npos);
+    EXPECT_EQ(text.find("<definition>"), std::string::npos);
+
+    std::vector<RectF> found = boxesOf(reopened.get(), ElementType::SYMBOL);
+    ASSERT_EQ(found.size(), size_t(1));
+    const std::vector<RectF> images = boxesOf(reopened.get(), ElementType::IMAGE);
+    ASSERT_EQ(images.size(), size_t(2));
+    found.insert(found.end(), images.begin(), images.end());
+
+    for (const RectF& box : found) {
+        // Where the fork had one of them
+        const bool isThere = std::any_of(wanted.cbegin(), wanted.cend(), [&](const RectF& other) {
+            return std::abs(box.x() - other.x()) < 0.05 * spatium && std::abs(box.y() - other.y()) < 0.05 * spatium
+                   && std::abs(box.right() - other.right()) < 0.05 * spatium
+                   && std::abs(box.bottom() - other.bottom()) < 0.05 * spatium;
+        });
+        EXPECT_TRUE(isThere) << box.x() / spatium << " " << box.y() / spatium << " " << box.width() / spatium
+                             << " " << box.height() / spatium;
+    }
 }
