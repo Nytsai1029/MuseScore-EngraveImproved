@@ -190,6 +190,7 @@ struct SymbolDefinition {
 
     //! Those that come with the app have English names in the file, and are shown in the language of the interface
     static constexpr char16_t BUILT_IN_PREFIX[] = u"builtin.";
+    static constexpr char16_t PLAIN_PREFIX[] = u"plain."; // the lines that are used when a technique has none of its own
     muse::TranslatableString displayName() const;
 
     static String newId();

@@ -61102,6 +61102,12 @@ The score will be saved as:
         <translation type="unfinished">Cluster</translation>
     </message>
     <message>
+        <location filename="../../src/engraving/symbols/symbolinsertion.cpp" line="57"/>
+        <source>Transition line</source>
+        <translation type="unfinished">Transition line</translation>
+    </message>
+    <message>
+        <location filename="../../src/engraving/symbols/symbolinsertion.cpp" line="73"/>
         <location filename="../../src/symbols/internal/symbolnames.cpp" line="184"/>
         <source>Duration line</source>
         <translation type="unfinished">Duration line</translation>

@@ -24,6 +24,8 @@
 #include <algorithm>
 #include <set>
 
+#include "global/types/translatablestring.h"
+
 #include "../dom/chord.h"
 #include "../dom/chordrest.h"
 #include "../dom/drumset.h"
@@ -53,7 +55,7 @@ static SymbolDefinitionPtr plainTransition()
     static const SymbolDefinitionPtr line = []() {
         auto definition = std::make_shared<SymbolDefinition>();
         definition->id = u"plain.transition";
-        definition->name = u"Transition";
+        definition->name = muse::TranslatableString("symbols/names", "Transition line").str;
         definition->kind = SymbolKind::Line;
         definition->body.width = 0.13;
         definition->endCap.type = SymbolLineCap::Type::Arrow;
@@ -69,7 +71,7 @@ static SymbolDefinitionPtr plainDuration()
     static const SymbolDefinitionPtr line = []() {
         auto definition = std::make_shared<SymbolDefinition>();
         definition->id = u"plain.duration";
-        definition->name = u"Duration";
+        definition->name = muse::TranslatableString("symbols/names", "Duration line").str;
         definition->kind = SymbolKind::Line;
         definition->body.width = 0.13;
         definition->body.dash = LineType::DASHED;

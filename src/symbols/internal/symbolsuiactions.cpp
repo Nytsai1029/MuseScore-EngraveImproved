@@ -33,7 +33,7 @@ using namespace muse::ui;
 static const UiActionList ACTIONS {
     UiAction("symbol-entry",
              mu::context::UiCtxProjectOpened,
-             mu::context::CTX_NOTATION_FOCUSED,
+             mu::context::CTX_NOTATION_OPENED,
              TranslatableString("action", "Enter symbol…"),
              TranslatableString("action", "Enter a symbol by its name")
              ),

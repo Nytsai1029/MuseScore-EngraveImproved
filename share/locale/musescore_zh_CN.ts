@@ -63467,6 +63467,11 @@ The score will be saved as:
         <translation>音簇</translation>
     </message>
     <message>
+        <location filename="../../src/engraving/symbols/symbolinsertion.cpp" line="57"/>
+        <source>Transition line</source>
+        <translation>过渡线</translation>
+    </message>
+    <message>
         <location filename="../../src/symbols/internal/symbolnames.cpp" line="184"/>
         <source>Duration line</source>
         <translation>持续线</translation>
