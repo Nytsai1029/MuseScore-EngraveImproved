@@ -24,6 +24,7 @@
 
 #include "modularity/ioc.h"
 #include "context/iglobalcontext.h"
+#include "ui/iuiconfiguration.h"
 
 #include "uicomponents/view/abstractmenumodel.h"
 #include "notation/notationtypes.h"
@@ -34,6 +35,7 @@ class NotationContextMenuModel : public muse::uicomponents::AbstractMenuModel
     Q_OBJECT
 
     INJECT(context::IGlobalContext, globalContext)
+    INJECT(muse::ui::IUiConfiguration, uiConfiguration)
 
 public:
     Q_INVOKABLE void loadItems(int elementType);

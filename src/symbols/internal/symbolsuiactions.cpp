@@ -37,6 +37,22 @@ static const UiActionList ACTIONS {
              TranslatableString("action", "Enter symbol…"),
              TranslatableString("action", "Enter a symbol by its name")
              ),
+    UiAction("symbol-edit",
+             mu::context::UiCtxProjectOpened,
+             mu::context::CTX_NOTATION_OPENED,
+             TranslatableString("action", "Edit symbol…")
+             ),
+    UiAction("symbol-save-selection",
+             mu::context::UiCtxProjectOpened,
+             mu::context::CTX_NOTATION_OPENED,
+             TranslatableString("action", "Save selection as symbol…")
+             ),
+    UiAction("symbol-performance-notes",
+             mu::context::UiCtxProjectOpened,
+             mu::context::CTX_NOTATION_OPENED,
+             TranslatableString("action", "Add performance notes"),
+             TranslatableString("action", "Add the symbols of the score to a page before the music")
+             ),
 };
 
 SymbolsUiActions::SymbolsUiActions(const modularity::ContextPtr& iocCtx)
@@ -46,7 +62,13 @@ SymbolsUiActions::SymbolsUiActions(const modularity::ContextPtr& iocCtx)
 
 void SymbolsUiActions::init()
 {
-    globalContext()->currentNotationChanged().onNotify(this, [this]() { m_enabledChanged.send({ "symbol-entry" }); });
+    globalContext()->currentNotationChanged().onNotify(this, [this]() {
+        ActionCodeList codes;
+        for (const UiAction& action : ACTIONS) {
+            codes.push_back(action.code);
+        }
+        m_enabledChanged.send(codes);
+    });
 }
 
 const UiActionList& SymbolsUiActions::actionsList() const

@@ -299,18 +299,27 @@ RetVal<SymbolDefinitions> SymbolLibraryService::importFile(const io::path_t& pat
     return ret ? RetVal<SymbolDefinitions>::make_ok(result) : RetVal<SymbolDefinitions>(ret);
 }
 
+SymbolDefinitions SymbolLibraryService::linesOf(const SymbolDefinitions& definitions) const
+{
+    SymbolDefinitions lines;
+    for (const SymbolDefinitionPtr& definition : definitions) {
+        for (const String& id : { definition->durationLine, definition->transitionLine, definition->shape.continuationLine }) {
+            const SymbolDefinitionPtr line = id.empty() || find(lines, id) ? nullptr : this->definition(id);
+            if (line) {
+                lines.push_back(line);
+            }
+        }
+    }
+    return lines;
+}
+
 Ret SymbolLibraryService::exportFile(const io::path_t& path, const SymbolDefinitions& definitions) const
 {
     SymbolDefinitions all = definitions;
-    for (const SymbolDefinitionPtr& definition : definitions) {
-        for (const String& id : { definition->durationLine, definition->transitionLine, definition->shape.continuationLine }) {
-            // Those that come with the app are there everywhere
-            if (id.empty() || SymbolNames::isBuiltIn(id) || find(all, id)) {
-                continue;
-            }
-            if (const SymbolDefinitionPtr line = this->definition(id)) {
-                all.push_back(line);
-            }
+    for (const SymbolDefinitionPtr& line : linesOf(definitions)) {
+        // Those that come with the app are there everywhere
+        if (!SymbolNames::isBuiltIn(line->id) && !find(all, line->id)) {
+            all.push_back(line);
         }
     }
     return writeSafely(path, SymbolDefinitionRW::toData(all));

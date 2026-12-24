@@ -48,7 +48,7 @@ void SymbolPreview::setDefinition(const QVariant& definition)
         if (!m_score) {
             m_score = std::make_unique<SymbolPreviewScore>(iocContext());
         }
-        m_score->setDefinition(*m_definition, currentScoreStyle(globalContext().get()));
+        m_score->setDefinition(*m_definition, currentScoreStyle(globalContext().get()), library()->linesOf({ m_definition }));
     }
     emit definitionChanged();
     update();

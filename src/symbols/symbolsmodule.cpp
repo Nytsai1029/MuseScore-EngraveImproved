@@ -30,6 +30,7 @@
 
 #include "internal/symbolinserter.h"
 #include "internal/symbollibraryservice.h"
+#include "internal/symbolsactioncontroller.h"
 #include "internal/symbolsuiactions.h"
 #include "view/glyphpickermodel.h"
 #include "view/symbolcanvas.h"
@@ -57,6 +58,7 @@ void SymbolsModule::registerExports()
     m_library = std::make_shared<SymbolLibraryService>(iocContext());
     m_inserter = std::make_shared<SymbolInserter>(iocContext());
     m_uiActions = std::make_shared<SymbolsUiActions>(iocContext());
+    m_actionController = std::make_shared<SymbolsActionController>(iocContext());
 
     ioc()->registerExport<ISymbolLibraryService>(moduleName(), m_library);
     ioc()->registerExport<ISymbolInserter>(moduleName(), m_inserter);
@@ -97,6 +99,7 @@ void SymbolsModule::onInit(const IApplication::RunMode& mode)
     }
     m_library->init();
     m_uiActions->init();
+    m_actionController->init();
 }
 
 void SymbolsModule::onDeinit()
@@ -106,4 +109,5 @@ void SymbolsModule::onDeinit()
     m_library.reset();
     m_inserter.reset();
     m_uiActions.reset();
+    m_actionController.reset();
 }

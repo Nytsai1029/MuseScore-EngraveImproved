@@ -111,6 +111,8 @@ set(MODULE_SRC
     ${CMAKE_CURRENT_LIST_DIR}/rw/mscsaver.cpp
     ${CMAKE_CURRENT_LIST_DIR}/rw/mscsaver.h
 
+    ${CMAKE_CURRENT_LIST_DIR}/symbols/symbolcapture.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/symbols/symbolcapture.h
     ${CMAKE_CURRENT_LIST_DIR}/symbols/symboldefinition.cpp
     ${CMAKE_CURRENT_LIST_DIR}/symbols/symboldefinition.h
     ${CMAKE_CURRENT_LIST_DIR}/symbols/symboldefinitionrw.cpp

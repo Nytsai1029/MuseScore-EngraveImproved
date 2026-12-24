@@ -225,10 +225,7 @@ QString SymbolNames::displayName(const SymbolDefinition& definition)
     if (glyph != SymId::noSym) {
         return SymNames::translatedUserNameForSymId(glyph).toQString();
     }
-    if (isBuiltIn(definition.id)) {
-        return muse::qtrc("symbols/names", definition.name.toQString().toUtf8().constData());
-    }
-    return definition.name.toQString();
+    return definition.displayName().qTranslated();
 }
 
 QString SymbolNames::displayCategory(const String& category)
@@ -238,7 +235,7 @@ QString SymbolNames::displayCategory(const String& category)
 
 bool SymbolNames::isBuiltIn(const String& id)
 {
-    return id.startsWith(BUILT_IN_PREFIX);
+    return id.startsWith(SymbolDefinition::BUILT_IN_PREFIX);
 }
 
 QStringList SymbolNames::translatableNames()

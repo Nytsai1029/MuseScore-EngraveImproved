@@ -10605,6 +10605,26 @@ followed by dashes</source>
         <translation>按名称输入符号</translation>
     </message>
     <message>
+        <location filename="../../src/symbols/internal/symbolsuiactions.cpp" line="43"/>
+        <source>Edit symbol…</source>
+        <translation>编辑符号…</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolsuiactions.cpp" line="48"/>
+        <source>Save selection as symbol…</source>
+        <translation>将所选内容存为符号…</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolsuiactions.cpp" line="53"/>
+        <source>Add performance notes</source>
+        <translation>添加演奏说明</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolsuiactions.cpp" line="54"/>
+        <source>Add the symbols of the score to a page before the music</source>
+        <translation>在乐谱正文前的单独一页列出所用符号</translation>
+    </message>
+    <message>
         <location filename="../../src/notation/internal/notationuiactions.cpp" line="408"/>
         <source>Classic style dialog…</source>
         <translation>经典样式对话框…</translation>
@@ -16800,12 +16820,12 @@ Fret %1 on strings %2</source>
         <translation>谱表文本</translation>
     </message>
     <message>
-        <location filename="../../src/engraving/dom/musicshape.cpp" line="519"/>
+        <location filename="../../src/engraving/dom/musicshape.cpp" line="512"/>
         <source>Box</source>
         <translation>方框</translation>
     </message>
     <message>
-        <location filename="../../src/engraving/dom/musicshape.cpp" line="519"/>
+        <location filename="../../src/engraving/dom/musicshape.cpp" line="512"/>
         <source>Contour</source>
         <translation>轮廓</translation>
     </message>
@@ -40775,30 +40795,41 @@ The score will be saved as:
         <translation>重置音符间距</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/models/notation/symbols/usersymbolsettingsmodel.cpp" line="159"/>
+        <location filename="../../src/inspector/models/notation/symbols/usersymbolsettingsmodel.cpp" line="165"/>
         <source>Attach line</source>
         <translation>更改线条附着方式</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/models/notation/symbols/usersymbolsettingsmodel.cpp" line="184"/>
+        <location filename="../../src/inspector/models/notation/symbols/usersymbolsettingsmodel.cpp" line="190"/>
         <source>Change how long a box goes on</source>
         <translation>更改方框延续长度</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/models/notation/symbols/usersymbolsettingsmodel.cpp" line="213"/>
+        <location filename="../../src/inspector/models/notation/symbols/usersymbolsettingsmodel.cpp" line="219"/>
         <source>Reset shape</source>
         <translation>重置形状</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="103"/>
+        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="123"/>
+        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="148"/>
         <source>Add symbol</source>
         <translation>添加符号</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="254"/>
-        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="279"/>
+        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="346"/>
+        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="367"/>
         <source>Change symbol</source>
         <translation>更改符号</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="400"/>
+        <source>Change notehead</source>
+        <translation>更改符头</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="430"/>
+        <source>Add performance notes</source>
+        <translation>添加演奏说明</translation>
     </message>
 </context>
 <context>
@@ -61849,7 +61880,7 @@ The score will be saved as:
         <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="403"/>
         <location filename="../../src/symbols/qml/MuseScore/Symbols/SymbolLibrary.qml" line="66"/>
         <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="127"/>
-        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="368"/>
+        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="378"/>
         <source>Symbols</source>
         <translation>符号</translation>
     </message>
@@ -61883,8 +61914,8 @@ The score will be saved as:
     </message>
     <message>
         <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolLayersList.qml" line="83"/>
-        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="312"/>
-        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="345"/>
+        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="315"/>
+        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="350"/>
         <source>Delete</source>
         <translation>删除</translation>
     </message>
@@ -62343,6 +62374,7 @@ The score will be saved as:
     </message>
     <message>
         <location filename="../../src/symbols/qml/MuseScore/Symbols/SymbolLibrary.qml" line="109"/>
+        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="455"/>
         <location filename="../../src/symbols/view/symboleditormodel.cpp" line="74"/>
         <source>New symbol</source>
         <translation>新符号</translation>
@@ -62369,23 +62401,54 @@ The score will be saved as:
     </message>
     <message>
         <location filename="../../src/symbols/qml/MuseScore/Symbols/SymbolLibrary.qml" line="122"/>
+        <source>Add performance notes</source>
+        <translation>添加演奏说明</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/SymbolLibrary.qml" line="124"/>
         <source>Import symbols…</source>
         <translation>导入符号…</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/SymbolLibrary.qml" line="123"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/SymbolLibrary.qml" line="125"/>
         <source>Export My symbols…</source>
         <translation>导出“我的符号”…</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="47"/>
+        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="53"/>
         <source>Select a note or a rest first.</source>
         <translation>请先选中音符或休止符。</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="92"/>
-        <source>Lines, noteheads and boxes can not be put into the score yet.</source>
-        <translation>线条、符头与方框暂时还不能放入乐谱。</translation>
+        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="137"/>
+        <source>Only symbols can turn into one another.</source>
+        <translation>只有符号之间可以过渡。</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="145"/>
+        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="398"/>
+        <source>Select a note first.</source>
+        <translation>请先选择一个音符。</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="419"/>
+        <source>There are no symbols in the score yet.</source>
+        <translation>乐谱中还没有符号。</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="427"/>
+        <source>The performance notes have all symbols already.</source>
+        <translation>演奏说明已包含所有符号。</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="431"/>
+        <source>Performance notes</source>
+        <translation>演奏说明</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="458"/>
+        <source>Nothing is drawn there.</source>
+        <translation>所选内容没有可绘制的图形。</translation>
     </message>
     <message>
         <location filename="../../src/symbols/internal/symbollibraryservice.cpp" line="193"/>
@@ -62473,7 +62536,7 @@ The score will be saved as:
     <message>
         <location filename="../../src/symbols/view/symbolentrymodel.cpp" line="233"/>
         <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="134"/>
-        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="386"/>
+        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="396"/>
         <source>My symbols</source>
         <translation>我的符号</translation>
     </message>
@@ -62514,22 +62577,27 @@ The score will be saved as:
         <translation>导出…</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="341"/>
+        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="312"/>
+        <source>Use for all notes of this drum</source>
+        <translation>用于该打击乐器的所有音符</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="346"/>
         <source>Delete “%1” from My symbols?</source>
         <translation>要从“我的符号”中删除“%1”吗？</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="343"/>
+        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="348"/>
         <source>Scores that use it keep it.</source>
         <translation>已使用该符号的乐谱不受影响。</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="373"/>
+        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="383"/>
         <source>Import symbols</source>
         <translation>导入符号</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="393"/>
+        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="403"/>
         <source>Export symbols</source>
         <translation>导出符号</translation>
     </message>

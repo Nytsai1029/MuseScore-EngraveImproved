@@ -21,6 +21,8 @@
  */
 #include "symboldefinition.h"
 
+#include "../types/symnames.h"
+
 #include <algorithm>
 #include <cmath>
 
@@ -102,6 +104,20 @@ double SymbolLineBody::thicknessAt(const std::vector<PointF>& profile, double x)
     const double t3 = t2 * t;
     return std::max(0.0, (2.0 * t3 - 3.0 * t2 + 1.0) * a.y() + (t3 - 2.0 * t2 + t) * tangentA
                     + (-2.0 * t3 + 3.0 * t2) * b.y() + (t3 - t2) * tangentB);
+}
+
+muse::TranslatableString SymbolDefinition::displayName() const
+{
+    if (id.startsWith(BUILT_IN_PREFIX)) {
+        return muse::TranslatableString("symbols/names", name);
+    }
+    if (kind == SymbolKind::Symbol && layers.size() == 1 && layers.front().type == SymbolLayer::Type::Glyph) {
+        const muse::TranslatableString& glyphName = SymNames::userNameForSymId(SymNames::symIdByName(layers.front().glyph));
+        if (glyphName.str == name) {
+            return glyphName; // a glyph as it is in the font
+        }
+    }
+    return muse::TranslatableString::untranslatable(name);
 }
 
 String SymbolDefinition::newId()

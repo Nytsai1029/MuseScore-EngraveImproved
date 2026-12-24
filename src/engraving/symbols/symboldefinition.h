@@ -29,6 +29,7 @@
 
 #include "draw/types/geometry.h"
 #include "draw/types/painterpath.h"
+#include "global/types/translatablestring.h"
 
 #include "../types/types.h"
 
@@ -186,6 +187,10 @@ struct SymbolDefinition {
     SymbolShapeStyle shape;
 
     const SymbolHead& head(NoteHeadType type) const;
+
+    //! Those that come with the app have English names in the file, and are shown in the language of the interface
+    static constexpr char16_t BUILT_IN_PREFIX[] = u"builtin.";
+    muse::TranslatableString displayName() const;
 
     static String newId();
 };

@@ -50,6 +50,8 @@ public:
     //! The user's one, the built-in one, the one of the current score, or a glyph: the first that has this id
     virtual SymbolDefinitionPtr definition(const mu::engraving::String& id) const = 0;
     virtual SymbolSource source(const mu::engraving::String& id) const = 0;
+    //! The lines the definitions refer to
+    virtual SymbolDefinitions linesOf(const SymbolDefinitions& definitions) const = 0;
 
     //! Adds the definition to the library of the user, or puts it in the place of the one with the same id
     virtual muse::Ret save(const SymbolDefinitionPtr& definition) = 0;

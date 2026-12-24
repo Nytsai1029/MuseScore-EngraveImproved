@@ -135,3 +135,16 @@ TEST_F(Symbols_FinderTests, textOfASymbolFindsItAgain)
         EXPECT_EQ(entries.front().steps.front()->id, definition->id) << text.toStdString();
     }
 }
+
+TEST_F(Symbols_FinderTests, textOfAnEntryGivesTheEntryAgain)
+{
+    for (const char* text : { "pont -> tasto -> ord", "pont ->", "box -> 3", "pont -> 2" }) {
+        const std::vector<SymbolEntry> entries = m_finder.entries(QString::fromUtf8(text));
+        ASSERT_FALSE(entries.empty()) << text;
+        const std::vector<SymbolEntry> again = m_finder.entries(m_finder.textOf(entries.front()));
+        ASSERT_FALSE(again.empty()) << text;
+        EXPECT_EQ(again.front().steps, entries.front().steps) << text;
+        EXPECT_EQ(again.front().measures, entries.front().measures) << text;
+        EXPECT_EQ(again.front().isOpenEnd, entries.front().isOpenEnd) << text;
+    }
+}

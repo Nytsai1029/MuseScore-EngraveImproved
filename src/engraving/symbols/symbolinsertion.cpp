@@ -84,14 +84,15 @@ bool SymbolInsertion::isPlainLine(const String& id)
     return id == plainTransition()->id || id == plainDuration()->id;
 }
 
-static ChordRest* chordRestOf(EngravingItem* item)
+ChordRest* SymbolInsertion::chordRestOf(EngravingItem* item)
 {
-    for (EngravingItem* parent = item; parent; parent = parent->parentItem()) {
+    for (EngravingItem* parent = item; parent && !parent->isMeasure(); parent = parent->parentItem()) {
         if (parent->isChordRest()) {
             return toChordRest(parent);
         }
-        if (parent->isMeasure()) {
-            break;
+        if (parent->isSegment()) {
+            EngravingItem* element = item->track() == muse::nidx ? nullptr : toSegment(parent)->element(item->track());
+            return element && element->isChordRest() ? toChordRest(element) : nullptr;
         }
     }
     return nullptr;

@@ -26,9 +26,14 @@
 
 #include "engraving/dom/chord.h"
 #include "engraving/dom/masterscore.h"
+#include "engraving/dom/musicshape.h"
 #include "engraving/dom/note.h"
 #include "engraving/dom/segment.h"
+#include "engraving/dom/spanner.h"
 #include "engraving/dom/symbol.h"
+#include "engraving/dom/undo.h"
+#include "engraving/symbols/symbolcapture.h"
+#include "engraving/symbols/symboldrawing.h"
 #include "engraving/symbols/symbollibrary.h"
 #include "engraving/tests/utils/scorerw.h"
 #include "modularity/ioc.h"
@@ -177,13 +182,124 @@ TEST_F(Symbols_InserterTests, everyKindIsDrawn)
     }
 }
 
-TEST_F(Symbols_InserterTests, clusterReachesFromNoteToNote)
+TEST_F(Symbols_InserterTests, previewIsWhatTheScoreShows)
 {
-    const SymbolHead head = builtIn(u"builtin.head.cluster")->heads.at(2);
-    const SymbolHead stretched = SymbolPainter::stretched(head, 3.0);
-    const muse::RectF before = head.layers.front().path.boundingRect();
-    const muse::RectF after = stretched.layers.front().path.boundingRect().translated(stretched.layers.front().pos);
-    EXPECT_NEAR(after.top(), before.top(), 1e-6);
-    EXPECT_NEAR(after.bottom(), before.bottom() + 3.0, 1e-6);
-    EXPECT_NEAR(stretched.stemDown.y(), head.stemDown.y() + 3.0, 1e-6);
+    SymbolPreviewScore preview(muse::modularity::globalCtx());
+    const SymbolDefinitions all = SymbolLibraryService::loadBuiltIn();
+    struct Case {
+        String id;
+        size_t items;
+        ElementType type;
+    };
+    for (const Case& test : { Case { u"builtin.upBow", 2, ElementType::SYMBOL }, Case { u"builtin.line.arrow", 1, ElementType::TEXTLINE },
+                              Case { u"builtin.shape.box", 1, ElementType::MUSIC_SHAPE },
+                              Case { u"builtin.shape.cloud", 1, ElementType::MUSIC_SHAPE },
+                              Case { u"builtin.head.cluster", 12, ElementType::NOTE } }) {
+        const SymbolDefinitionPtr definition = SymbolLibraryService::find(all, test.id);
+        ASSERT_TRUE(definition) << test.id.toStdString();
+        preview.setDefinition(*definition, m_score->style());
+        EXPECT_EQ(preview.items().size(), test.items) << test.id.toStdString();
+        for (const EngravingItem* item : preview.items()) {
+            ASSERT_TRUE(item);
+            EXPECT_EQ(item->type(), test.type) << test.id.toStdString();
+        }
+    }
+    const MusicShape* box = nullptr;
+    preview.setDefinition(*SymbolLibraryService::find(all, u"builtin.shape.box"), m_score->style());
+    box = toMusicShape(preview.items().front());
+    EXPECT_TRUE(box->hasContinuation());
+}
+
+//---------------------------------------------------------
+//   Lines, boxes, noteheads
+//---------------------------------------------------------
+
+TEST_F(Symbols_InserterTests, everyKindGoesIntoTheScore)
+{
+    const SymbolDefinitions all = SymbolLibraryService::loadBuiltIn();
+    auto add = [&](const SymbolEntry& typed) {
+        SymbolEntry entry = typed;
+        for (SymbolDefinitionPtr& step : entry.steps) {
+            step = m_score->symbolLibrary()->definition(m_score->symbolLibrary()->merge({ step }).at(step->id));
+        }
+        m_score->select(m_score->firstMeasure(), SelectType::RANGE, 0);
+        const SymbolInsertion::Place place = SymbolInsertion::placeOfSelection(m_score.get()).value();
+        m_score->startCmd(muse::TranslatableString::untranslatable("test"));
+        const std::vector<EngravingItem*> added = SymbolInserter::addEntry(m_score.get(), place, entry);
+        m_score->endCmd();
+        return added;
+    };
+    auto undo = [&]() {
+        EditData editData;
+        m_score->undoRedo(true, &editData);
+    };
+    auto builtIn = [&](const char16_t* id) { return SymbolLibraryService::find(all, id); };
+
+    // sul pont. -> sul tasto ->
+    std::vector<EngravingItem*> added = add({ { builtIn(u"builtin.sulPonticello"), builtIn(u"builtin.sulTasto") }, true, 0 });
+    ASSERT_EQ(added.size(), size_t(4)); // two symbols and two lines
+    undo();
+
+    // sul pont. -> 2: for two measures
+    added = add({ { builtIn(u"builtin.sulPonticello") }, false, 2 });
+    ASSERT_EQ(added.size(), size_t(2));
+    EXPECT_EQ(toSpanner(added.back())->tick2(), Fraction(2, 1));
+    undo();
+
+    added = add({ { builtIn(u"builtin.line.arrow") } });
+    ASSERT_EQ(added.size(), size_t(1));
+    EXPECT_EQ(toSpanner(added.back())->tick2(), Fraction(1, 1));
+    undo();
+
+    added = add({ { builtIn(u"builtin.shape.box") }, false, 1 });
+    ASSERT_EQ(added.size(), size_t(1));
+    MusicShape* box = toMusicShape(added.back());
+    EXPECT_EQ(box->boxEnd(), Fraction(1, 1));
+    EXPECT_EQ(box->continuationMeasures(), 1);
+
+    // The box becomes another one, without its line
+    const SymbolEntry rounded { { m_score->symbolLibrary()->definition(
+                                      m_score->symbolLibrary()->merge({ builtIn(u"builtin.shape.roundedBox") }).at(u"builtin.shape.roundedBox")) } };
+    EXPECT_TRUE(SymbolInserter::canChangeItem(box, rounded));
+    EXPECT_FALSE(SymbolInserter::canChangeItem(box, { { builtIn(u"builtin.sulTasto") } }));
+    m_score->startCmd(muse::TranslatableString::untranslatable("test"));
+    SymbolInserter::changeItem(box, rounded);
+    m_score->endCmd();
+    EXPECT_EQ(box->definitionId(), rounded.steps.front()->id);
+    EXPECT_FALSE(box->hasContinuation());
+    undo();
+    EXPECT_EQ(box->continuationMeasures(), 1);
+    undo();
+
+    EXPECT_TRUE(add({ { builtIn(u"builtin.head.cluster") } }).empty()); // nothing new to select
+    EXPECT_TRUE(m_chords.at(0)->upNote()->headDefinition());
+    EXPECT_FALSE(m_chords.at(4)->upNote()->headDefinition());
+}
+
+TEST_F(Symbols_InserterTests, selectionBecomesASymbol)
+{
+    // A symbol with its note
+    const SymbolDefinitionPtr definition = builtIn(u"builtin.upBow");
+    const String id = m_score->symbolLibrary()->merge({ definition }).at(definition->id);
+    m_score->startCmd(muse::TranslatableString::untranslatable("test"));
+    EngravingItem* bow = SymbolInserter::addSymbols(m_score.get(), id, { m_chords.at(1) }).front();
+    m_score->endCmd();
+    Note* note = m_chords.at(1)->upNote();
+
+    const SymbolLayers layers = SymbolCapture::layersOf({ bow, note });
+    ASSERT_EQ(layers.size(), size_t(2));
+    EXPECT_EQ(layers.at(0).type, SymbolLayer::Type::Glyph); // still a glyph, which follows the font
+    EXPECT_EQ(layers.at(0).glyph, definition->layers.front().glyph);
+    EXPECT_EQ(layers.at(1).type, SymbolLayer::Type::Path);
+
+    // As far apart as in the score, with the lower end on the axis
+    const double spatium = m_score->style().spatium();
+    const SymbolDrawing::Params params = SymbolDrawing::params(m_score->style(), spatium);
+    const muse::RectF first = SymbolDrawing::layerBBox(layers.at(0), params);
+    const muse::RectF second = SymbolDrawing::layerBBox(layers.at(1), params);
+    auto bounds = [](const EngravingItem* item) { return item->ldata()->bbox().translated(item->pagePos()); };
+    EXPECT_NEAR(second.center().y() - first.center().y(), bounds(note).center().y() - bounds(bow).center().y(), 0.05 * spatium);
+    EXPECT_NEAR(second.width(), bounds(note).width(), 0.05 * spatium);
+    EXPECT_NEAR(first.united(second).bottom(), 0.0, 0.01 * spatium);
+    EXPECT_NEAR(first.united(second).center().x(), 0.0, 0.01 * spatium);
 }

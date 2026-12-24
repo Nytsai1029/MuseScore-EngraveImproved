@@ -67,8 +67,8 @@ void SymbolEntryModel::open()
     m_isFinderValid = false; // the score has other symbols than last time
     updateFinder();
 
-    const SymbolDefinitionPtr selected = inserter()->selected();
-    m_isReplacing = selected != nullptr;
+    const std::optional<SymbolEntry> selected = inserter()->selected();
+    m_isReplacing = selected.has_value();
     setError(QString());
     m_text = selected ? m_finder.textOf(*selected) : QString();
     emit textChanged();
@@ -272,7 +272,7 @@ void SymbolEntryModel::accept()
     }
 
     const SymbolEntry entry = m_entries.at(m_currentRow);
-    const Ret ret = m_isReplacing && entry.isSingle() ? inserter()->replaceSelected(entry.steps.front()) : inserter()->insert(entry);
+    const Ret ret = m_isReplacing ? inserter()->replaceSelected(entry) : inserter()->insert(entry);
     if (!ret) {
         setError(QString::fromStdString(ret.text()));
         return;

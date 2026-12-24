@@ -27,6 +27,7 @@
 #include "symboldefinition.h"
 
 namespace mu::engraving {
+class ChordRest;
 class EngravingItem;
 class MusicShape;
 class Note;
@@ -49,6 +50,9 @@ public:
 
     //! What is used for a technique without a line of its own
     static bool isPlainLine(const String& id);
+
+    //! The note or rest that an item belongs to, or that is at its beat. Nothing if there is none
+    static ChordRest* chordRestOf(EngravingItem* item);
 
     //! Nothing if there is no note and no rest in the selection
     static std::optional<Place> placeOfSelection(const Score* score);

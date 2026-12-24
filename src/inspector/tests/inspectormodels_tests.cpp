@@ -582,6 +582,11 @@ TEST_F(Inspector_UserSymbolTests, SettingsOfABox)
     m_model->continuation()->resetToDefault();
     EXPECT_EQ(box->tick2(), Fraction(1, 1));
 
+    // Changed in another way: by typing, or with the mouse
+    change([&]() { return box->undoSetContinuationMeasures(1), 0; });
+    m_model->onNotationChanged({ Pid::BOX_TICKS, Pid::SPANNER_TICKS }, {});
+    EXPECT_EQ(m_model->continuation()->value().toInt(), 1);
+
     m_model->isAutoHeight()->setValue(false);
     EXPECT_FALSE(box->isAutoHeight());
 }

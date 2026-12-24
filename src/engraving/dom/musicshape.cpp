@@ -25,6 +25,7 @@
 
 #include "global/containers.h"
 
+#include "../symbols/symboldrawing.h"
 #include "../symbols/symbollibrary.h"
 #include "../symbols/symbolpath.h"
 
@@ -318,15 +319,7 @@ SymbolDefinitionPtr MusicShape::continuationLine() const
         }
     }
 
-    static const SymbolDefinitionPtr plainArrow = []() {
-        auto definition = std::make_shared<SymbolDefinition>();
-        definition->kind = SymbolKind::Line;
-        definition->body.width = 0.35; // it runs along the middle staff line, and has to stand out from it
-        definition->endCap.type = SymbolLineCap::Type::Arrow;
-        definition->endCap.size = 1.75;
-        return definition;
-    }();
-    return plainArrow;
+    return SymbolDrawing::plainContinuation();
 }
 
 Fraction MusicShape::boxEnd() const
@@ -517,12 +510,12 @@ PropertyValue MusicShape::propertyDefault(Pid pid) const
 String MusicShape::accessibleInfo() const
 {
     const String type = isBox() ? muse::mtrc("engraving", "Box") : muse::mtrc("engraving", "Contour");
-    const String& name = definition()->name;
+    const String name = definition()->displayName().translated();
     return name.empty() ? type : String(u"%1: %2").arg(type, name);
 }
 
 muse::TranslatableString MusicShape::subtypeUserName() const
 {
-    return muse::TranslatableString::untranslatable(definition()->name);
+    return definition()->displayName();
 }
 }

@@ -10910,6 +10910,26 @@ followed by dashes</translation>
         <source>Enter a symbol by its name</source>
         <translation type="unfinished">Enter a symbol by its name</translation>
     </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolsuiactions.cpp" line="43"/>
+        <source>Edit symbol…</source>
+        <translation type="unfinished">Edit symbol…</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolsuiactions.cpp" line="48"/>
+        <source>Save selection as symbol…</source>
+        <translation type="unfinished">Save selection as symbol…</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolsuiactions.cpp" line="53"/>
+        <source>Add performance notes</source>
+        <translation type="unfinished">Add performance notes</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolsuiactions.cpp" line="54"/>
+        <source>Add the symbols of the score to a page before the music</source>
+        <translation type="unfinished">Add the symbols of the score to a page before the music</translation>
+    </message>
 </context>
 <context>
     <name>appshell</name>
@@ -17504,12 +17524,12 @@ Fret %1 on strings %2</translation>
         <translation type="unfinished">Staff text</translation>
     </message>
     <message>
-        <location filename="../../src/engraving/dom/musicshape.cpp" line="519"/>
+        <location filename="../../src/engraving/dom/musicshape.cpp" line="512"/>
         <source>Box</source>
         <translation type="unfinished">Box</translation>
     </message>
     <message>
-        <location filename="../../src/engraving/dom/musicshape.cpp" line="519"/>
+        <location filename="../../src/engraving/dom/musicshape.cpp" line="512"/>
         <source>Contour</source>
         <translation type="unfinished">Contour</translation>
     </message>
@@ -26347,7 +26367,7 @@ Fret %1 on strings %2</translation>
         <location filename="../../src/project/qml/MuseScore/Project/ScoresGridView.qml" line="200"/>
         <location filename="../../src/project/qml/MuseScore/Project/ScoresListView.qml" line="268"/>
         <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/GlyphPicker.qml" line="222"/>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/SymbolLibrary.qml" line="278"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/SymbolLibrary.qml" line="281"/>
         <source>No results found</source>
         <translation type="unfinished">No results found</translation>
     </message>
@@ -32503,80 +32523,80 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         </translation>
     </message>
     <message>
-        <location filename="../../src/notation/view/notationcontextmenumodel.cpp" line="121"/>
+        <location filename="../../src/notation/view/notationcontextmenumodel.cpp" line="123"/>
         <source>Clear measures</source>
         <translation type="unfinished">Clear measures</translation>
     </message>
     <message>
-        <location filename="../../src/notation/view/notationcontextmenumodel.cpp" line="123"/>
+        <location filename="../../src/notation/view/notationcontextmenumodel.cpp" line="125"/>
         <source>Delete measures</source>
         <translation type="unfinished">Delete measures</translation>
     </message>
     <message>
-        <location filename="../../src/notation/view/notationcontextmenumodel.cpp" line="135"/>
+        <location filename="../../src/notation/view/notationcontextmenumodel.cpp" line="137"/>
         <source>Insert measures</source>
         <translation type="unfinished">Insert measures</translation>
     </message>
     <message>
-        <location filename="../../src/notation/view/notationcontextmenumodel.cpp" line="137"/>
+        <location filename="../../src/notation/view/notationcontextmenumodel.cpp" line="139"/>
         <source>Move measures</source>
         <translation type="unfinished">Move measures</translation>
     </message>
     <message>
-        <location filename="../../src/notation/view/notationcontextmenumodel.cpp" line="139"/>
+        <location filename="../../src/notation/view/notationcontextmenumodel.cpp" line="141"/>
         <source>Create system from selection</source>
         <translation type="unfinished">Create system from selection</translation>
     </message>
     <message>
-        <location filename="../../src/notation/view/notationcontextmenumodel.cpp" line="217"/>
+        <location filename="../../src/notation/view/notationcontextmenumodel.cpp" line="219"/>
         <source>Add c&amp;hord symbol</source>
         <translation type="unfinished">Add c&amp;hord symbol</translation>
     </message>
     <message>
-        <location filename="../../src/notation/view/notationcontextmenumodel.cpp" line="233"/>
+        <location filename="../../src/notation/view/notationcontextmenumodel.cpp" line="235"/>
         <source>Hide</source>
         <translation type="unfinished">Hide</translation>
     </message>
     <message>
-        <location filename="../../src/notation/view/notationcontextmenumodel.cpp" line="242"/>
-        <location filename="../../src/notation/view/notationcontextmenumodel.cpp" line="276"/>
-        <location filename="../../src/notation/view/notationcontextmenumodel.cpp" line="418"/>
+        <location filename="../../src/notation/view/notationcontextmenumodel.cpp" line="244"/>
+        <location filename="../../src/notation/view/notationcontextmenumodel.cpp" line="278"/>
+        <location filename="../../src/notation/view/notationcontextmenumodel.cpp" line="428"/>
         <source>Select</source>
         <translation type="unfinished">Select</translation>
     </message>
     <message>
-        <location filename="../../src/notation/view/notationcontextmenumodel.cpp" line="295"/>
+        <location filename="../../src/notation/view/notationcontextmenumodel.cpp" line="305"/>
         <source>After selection…</source>
         <translation type="unfinished">After selection…</translation>
     </message>
     <message>
-        <location filename="../../src/notation/view/notationcontextmenumodel.cpp" line="296"/>
+        <location filename="../../src/notation/view/notationcontextmenumodel.cpp" line="306"/>
         <source>Before selection…</source>
         <translation type="unfinished">Before selection…</translation>
     </message>
     <message>
-        <location filename="../../src/notation/view/notationcontextmenumodel.cpp" line="298"/>
+        <location filename="../../src/notation/view/notationcontextmenumodel.cpp" line="308"/>
         <source>At start of score…</source>
         <translation type="unfinished">At start of score…</translation>
     </message>
     <message>
-        <location filename="../../src/notation/view/notationcontextmenumodel.cpp" line="299"/>
+        <location filename="../../src/notation/view/notationcontextmenumodel.cpp" line="309"/>
         <source>At end of score…</source>
         <translation type="unfinished">At end of score…</translation>
     </message>
     <message>
-        <location filename="../../src/notation/view/notationcontextmenumodel.cpp" line="308"/>
+        <location filename="../../src/notation/view/notationcontextmenumodel.cpp" line="318"/>
         <source>To previous system</source>
         <translation type="unfinished">To previous system</translation>
     </message>
     <message>
-        <location filename="../../src/notation/view/notationcontextmenumodel.cpp" line="309"/>
+        <location filename="../../src/notation/view/notationcontextmenumodel.cpp" line="319"/>
         <source>To next system</source>
         <translation type="unfinished">To next system</translation>
     </message>
     <message>
-        <location filename="../../src/notation/view/notationcontextmenumodel.cpp" line="337"/>
-        <location filename="../../src/notation/view/notationcontextmenumodel.cpp" line="350"/>
+        <location filename="../../src/notation/view/notationcontextmenumodel.cpp" line="347"/>
+        <location filename="../../src/notation/view/notationcontextmenumodel.cpp" line="360"/>
         <source>Add</source>
         <translation type="unfinished">Add</translation>
     </message>
@@ -59493,7 +59513,7 @@ The score will be saved as:
         <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="403"/>
         <location filename="../../src/symbols/qml/MuseScore/Symbols/SymbolLibrary.qml" line="66"/>
         <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="127"/>
-        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="368"/>
+        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="378"/>
         <source>Symbols</source>
         <translation type="unfinished">Symbols</translation>
     </message>
@@ -59527,8 +59547,8 @@ The score will be saved as:
     </message>
     <message>
         <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolLayersList.qml" line="83"/>
-        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="312"/>
-        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="345"/>
+        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="315"/>
+        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="350"/>
         <source>Delete</source>
         <translation type="unfinished">Delete</translation>
     </message>
@@ -59987,6 +60007,7 @@ The score will be saved as:
     </message>
     <message>
         <location filename="../../src/symbols/qml/MuseScore/Symbols/SymbolLibrary.qml" line="109"/>
+        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="455"/>
         <location filename="../../src/symbols/view/symboleditormodel.cpp" line="74"/>
         <source>New symbol</source>
         <translation type="unfinished">New symbol</translation>
@@ -60013,23 +60034,54 @@ The score will be saved as:
     </message>
     <message>
         <location filename="../../src/symbols/qml/MuseScore/Symbols/SymbolLibrary.qml" line="122"/>
+        <source>Add performance notes</source>
+        <translation type="unfinished">Add performance notes</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/SymbolLibrary.qml" line="124"/>
         <source>Import symbols…</source>
         <translation type="unfinished">Import symbols…</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/SymbolLibrary.qml" line="123"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/SymbolLibrary.qml" line="125"/>
         <source>Export My symbols…</source>
         <translation type="unfinished">Export My symbols…</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="47"/>
+        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="53"/>
         <source>Select a note or a rest first.</source>
         <translation type="unfinished">Select a note or a rest first.</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="92"/>
-        <source>Lines, noteheads and boxes can not be put into the score yet.</source>
-        <translation type="unfinished">Lines, noteheads and boxes can not be put into the score yet.</translation>
+        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="137"/>
+        <source>Only symbols can turn into one another.</source>
+        <translation type="unfinished">Only symbols can turn into one another.</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="145"/>
+        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="398"/>
+        <source>Select a note first.</source>
+        <translation type="unfinished">Select a note first.</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="419"/>
+        <source>There are no symbols in the score yet.</source>
+        <translation type="unfinished">There are no symbols in the score yet.</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="427"/>
+        <source>The performance notes have all symbols already.</source>
+        <translation type="unfinished">The performance notes have all symbols already.</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="431"/>
+        <source>Performance notes</source>
+        <translation type="unfinished">Performance notes</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="458"/>
+        <source>Nothing is drawn there.</source>
+        <translation type="unfinished">Nothing is drawn there.</translation>
     </message>
     <message>
         <location filename="../../src/symbols/internal/symbollibraryservice.cpp" line="193"/>
@@ -60118,7 +60170,7 @@ The score will be saved as:
     <message>
         <location filename="../../src/symbols/view/symbolentrymodel.cpp" line="233"/>
         <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="134"/>
-        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="386"/>
+        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="396"/>
         <source>My symbols</source>
         <translation type="unfinished">My symbols</translation>
     </message>
@@ -60159,22 +60211,27 @@ The score will be saved as:
         <translation type="unfinished">Export…</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="341"/>
+        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="312"/>
+        <source>Use for all notes of this drum</source>
+        <translation type="unfinished">Use for all notes of this drum</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="346"/>
         <source>Delete “%1” from My symbols?</source>
         <translation type="unfinished">Delete “%1” from My symbols?</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="343"/>
+        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="348"/>
         <source>Scores that use it keep it.</source>
         <translation type="unfinished">Scores that use it keep it.</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="373"/>
+        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="383"/>
         <source>Import symbols</source>
         <translation type="unfinished">Import symbols</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="393"/>
+        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="403"/>
         <source>Export symbols</source>
         <translation type="unfinished">Export symbols</translation>
     </message>
@@ -62658,30 +62715,41 @@ The score will be saved as:
         <translation type="unfinished">Reset note spacing</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/models/notation/symbols/usersymbolsettingsmodel.cpp" line="159"/>
+        <location filename="../../src/inspector/models/notation/symbols/usersymbolsettingsmodel.cpp" line="165"/>
         <source>Attach line</source>
         <translation type="unfinished">Attach line</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/models/notation/symbols/usersymbolsettingsmodel.cpp" line="184"/>
+        <location filename="../../src/inspector/models/notation/symbols/usersymbolsettingsmodel.cpp" line="190"/>
         <source>Change how long a box goes on</source>
         <translation type="unfinished">Change how long a box goes on</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/models/notation/symbols/usersymbolsettingsmodel.cpp" line="213"/>
+        <location filename="../../src/inspector/models/notation/symbols/usersymbolsettingsmodel.cpp" line="219"/>
         <source>Reset shape</source>
         <translation type="unfinished">Reset shape</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="103"/>
+        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="123"/>
+        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="148"/>
         <source>Add symbol</source>
         <translation type="unfinished">Add symbol</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="254"/>
-        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="279"/>
+        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="346"/>
+        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="367"/>
         <source>Change symbol</source>
         <translation type="unfinished">Change symbol</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="400"/>
+        <source>Change notehead</source>
+        <translation type="unfinished">Change notehead</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="430"/>
+        <source>Add performance notes</source>
+        <translation type="unfinished">Add performance notes</translation>
     </message>
 </context>
 <context>

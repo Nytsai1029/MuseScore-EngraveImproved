@@ -51,6 +51,8 @@ public:
 
     //! What to type to get the symbol again: its shortest word that is not better for another one
     QString textOf(const SymbolDefinition& definition) const;
+    //! With how long the last one lasts
+    QString textOf(const SymbolEntry& entry) const;
 
 private:
     SymbolDefinitions candidates(const SymbolEntryText::Step& step, bool isInChain) const;

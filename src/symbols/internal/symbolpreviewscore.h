@@ -21,6 +21,7 @@
  */
 #pragma once
 
+#include <map>
 #include <memory>
 #include <vector>
 
@@ -33,15 +34,13 @@ class QPainter;
 class QRectF;
 
 namespace mu::engraving {
+class EngravingItem;
 class MasterScore;
 class MStyle;
-class Note;
-class Symbol;
 }
 
 namespace mu::symbols {
-//! Two measures of music with a symbol in them, to see what it will look like in the score. The score itself lays
-//! symbols out; the other kinds are drawn where the score would put them
+//! A little music with a definition in it, laid out and drawn as in any score
 class SymbolPreviewScore : public muse::Injectable
 {
     muse::Inject<mu::engraving::rendering::IScoreRenderer> scoreRenderer = { this };
@@ -50,28 +49,24 @@ public:
     explicit SymbolPreviewScore(const muse::modularity::ContextPtr& iocCtx);
     ~SymbolPreviewScore();
 
-    bool isLoaded() const { return m_score != nullptr; }
-
-    //! \p style: the fonts are taken from it
-    void setDefinition(const SymbolDefinition& definition, const mu::engraving::MStyle& style);
+    //! \p style: the fonts are taken from it. \p lines: those that the definition refers to
+    void setDefinition(const SymbolDefinition& definition, const mu::engraving::MStyle& style, const SymbolDefinitions& lines = {});
 
     //! In black, as large as it can be in the rectangle
     void paint(QPainter* painter, const QRectF& rect, double maxPixelsPerSpatium) const;
 
-    const mu::engraving::MasterScore* score() const { return m_score.get(); }
-    const std::vector<mu::engraving::Symbol*>& symbols() const { return m_symbols; }
+    //! What shows the definition: symbols, lines, boxes, or notes
+    const std::vector<mu::engraving::EngravingItem*>& items() const { return m_items; }
 
 private:
-    void load();
-    void applyStyle(const mu::engraving::MStyle& style);
-    std::vector<mu::engraving::Note*> notes() const;
-    //! What is drawn over the music, with the room it takes on the page. Nothing for symbols
-    muse::RectF overlayBox() const;
-    void paintOverlay(muse::draw::Painter* painter) const;
-    void paintHeads(QPainter* painter, const QRectF& rect, double maxPixelsPerSpatium) const;
+    //! Each kind of definition has the music that suits it. Loaded when it is needed
+    mu::engraving::MasterScore* scoreFor(const SymbolDefinition& definition, const mu::engraving::MStyle& style);
+    std::unique_ptr<mu::engraving::MasterScore> load(const muse::String& name) const;
+    void applyStyle(mu::engraving::MasterScore* score, const mu::engraving::MStyle& style) const;
+    void insert(const SymbolDefinitionPtr& definition);
 
-    std::unique_ptr<mu::engraving::MasterScore> m_score;
-    std::vector<mu::engraving::Symbol*> m_symbols;
-    SymbolDefinition m_definition;
+    std::map<muse::String, std::unique_ptr<mu::engraving::MasterScore> > m_scores;
+    mu::engraving::MasterScore* m_score = nullptr; // the one that is shown
+    std::vector<mu::engraving::EngravingItem*> m_items;
 };
 }

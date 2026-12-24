@@ -21,8 +21,10 @@
  */
 #pragma once
 
+#include <optional>
+
 #include "modularity/imoduleinterface.h"
-#include "types/ret.h"
+#include "types/retval.h"
 
 #include "symbolstypes.h"
 
@@ -38,10 +40,21 @@ public:
     //! Adds it at the selection and selects it, as one step to undo. The text of the result is for the user
     virtual muse::Ret insert(const SymbolEntry& entry) = 0;
 
-    //! The symbol that is selected, if it is the only thing selected and has a definition
-    virtual SymbolDefinitionPtr selected() const = 0;
-    //! The selected symbol becomes another one, at the same place
-    virtual muse::Ret replaceSelected(const SymbolDefinitionPtr& definition) = 0;
+    //! The symbol, line, box or contour that is selected, if it is the only thing selected. Nothing otherwise
+    virtual std::optional<SymbolEntry> selected() const = 0;
+    //! It becomes another one, at the same place
+    virtual muse::Ret replaceSelected(const SymbolEntry& entry) = 0;
+
+    //! Whether a selected note is one of a drum, so that its notehead can be the one of the drum
+    virtual bool isDrumSelected() const = 0;
+    virtual muse::Ret setDrumNotehead(const SymbolDefinitionPtr& head) = 0;
+
+    //! Adds what the score uses to its performance notes, which are before the music
+    virtual muse::Ret addPerformanceNotes() = 0;
+
+    //! What is selected, as one new symbol in the library of the user
+    virtual bool canSaveSelection() const = 0;
+    virtual muse::RetVal<SymbolDefinitionPtr> saveSelection() = 0;
 
     //! Changes the definition in the current score, and so everything there that refers to it.
     //! Does nothing if the score does not have it

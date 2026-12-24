@@ -87,6 +87,8 @@ public:
                             const Params& params, const EngravingItem* item = nullptr);
     static void drawShape(const SymbolDefinition& definition, const SymbolShapeGeometry& geometry, const SymbolDefinition& continuation,
                           const Params& params, muse::draw::Painter* painter, const Color& color);
+    //! What follows a box if it has no line of its own for that: an arrow
+    static const SymbolDefinitionPtr& plainContinuation();
     //! For a picture of the shape without any music. A contour starts at the upper left corner of the area
     static SymbolShapeGeometry sampleGeometry(const SymbolShapeStyle& style, const RectF& area, double continuationLength, double spatium);
 
