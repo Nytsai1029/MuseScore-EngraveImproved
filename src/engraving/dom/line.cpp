@@ -1079,6 +1079,9 @@ void SLine::undoMoveStart(Fraction tickDiff)
         undoChangeProperty(Pid::SPANNER_TICK, newTick);
     }
     Fraction newDuration = ticks() - tickDiff;
+    if (newDuration <= Fraction(0, 1)) {
+        newDuration = std::min(ticks(), score()->endTick() - newTick); // it is pushed along, but not out of the score
+    }
     if (newDuration > Fraction(0, 1)) {
         undoChangeProperty(Pid::SPANNER_TICKS, newDuration);
     }

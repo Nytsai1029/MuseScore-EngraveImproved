@@ -602,6 +602,10 @@ Segment* MoveElementAnchors::findNewAnchorableSegment(const Segment* curSeg, boo
 
 void MoveElementAnchors::moveSegment(EngravingItem* element, Segment* newSeg, Fraction tickDiff)
 {
+    if (element->isSymbol() && newSeg->tick() >= element->score()->endTick()) {
+        return; // there is no beat, and the line that begins at the symbol would be outside the score
+    }
+
     switch (element->type()) {
     case ElementType::FIGURED_BASS:
         doMoveSegment(toFiguredBass(element), newSeg, tickDiff);
