@@ -30,10 +30,12 @@
 #include "draw/utils/pathrecorder.h"
 #include "global/io/buffer.h"
 
+#include "dom/accidental.h"
 #include "dom/chord.h"
 #include "dom/dynamic.h"
 #include "dom/excerpt.h"
 #include "dom/factory.h"
+#include "dom/ledgerline.h"
 #include "dom/masterscore.h"
 #include "dom/measure.h"
 #include "dom/mscore.h"
@@ -217,6 +219,71 @@ TEST_F(Engraving_MusicShapeTests, boxHoldsItsNotesAndNoOthers)
     EXPECT_FALSE(boundsOf(chordAt(7)).intersects(box));
     // And the whole staff
     EXPECT_LE(box.top(), m_score->systems().front()->staffYpage(0) - padding + 0.1);
+}
+
+TEST_F(Engraving_MusicShapeTests, boxHoldsAccidentalsAndLedgerLines)
+{
+    const MusicShape* shape = addShape(SymbolShapeStyle(), 5, 8);
+    const double padding = 0.75 * m_spatium;
+    for (const AccidentalType type : { AccidentalType::NONE, AccidentalType::SHARP, AccidentalType::FLAT2 }) {
+        for (const int beat : { 5, 7 }) { // the last one has a ledger line
+            change([&]() { m_score->changeAccidental(chordAt(beat)->upNote(), type); });
+            const Note* note = chordAt(beat)->upNote();
+            RectF all = boundsOf(chordAt(beat));
+            if (note->accidental()) {
+                all.unite(boundsOf(static_cast<const EngravingItem*>(note->accidental())));
+            }
+            for (const LedgerLine* line : note->chord()->ledgerLines()) {
+                all.unite(boundsOf(static_cast<const EngravingItem*>(line)));
+            }
+            EXPECT_GE(all.left() - boxOf(shape).left(), padding - 0.01) << beat << " " << int(type);
+            EXPECT_GE(boxOf(shape).right() - all.right(), padding - 0.01) << beat << " " << int(type);
+        }
+        const bool hasAccidental = type != AccidentalType::NONE;
+        const double first = hasAccidental ? boundsOf(static_cast<const EngravingItem*>(chordAt(5)->upNote()->accidental())).left()
+                             : boundsOf(chordAt(5)).left();
+        EXPECT_NEAR(boxOf(shape).left(), first - padding, 0.5 * m_spatium) << int(type); // and is not further away
+        EXPECT_LT(boundsOf(chordAt(4)).right(), boxOf(shape).left());
+    }
+}
+
+TEST_F(Engraving_MusicShapeTests, boxTakesAllOfAnEmptyMeasure)
+{
+    for (const staff_idx_t staff : { staff_idx_t(0), staff_idx_t(1) }) {
+        for (const int measure : { 1, 2 }) {
+            m_score->select(m_score->tick2measure(Fraction(measure, 1)), SelectType::SINGLE, staff);
+            m_score->cmdDeleteSelection();
+        }
+    }
+    for (const auto& [from, to] : std::vector<std::pair<int, int> > { { 1, 2 }, { 1, 3 }, { 2, 3 } }) {
+        const MusicShape* shape = addShape(SymbolShapeStyle(), 4 * from, 4 * to);
+        const Measure* first = m_score->tick2measure(Fraction(from, 1));
+        const Measure* last = m_score->tick2measure(Fraction(to - 1, 1));
+        const double start = boxOf(shape).left() - first->pagePos().x();
+        const double end = last->pagePos().x() + last->width() - boxOf(shape).right();
+        EXPECT_GT(start, 0.0) << from << " " << to;
+        EXPECT_LT(start, 2.0 * m_spatium) << from << " " << to;
+        EXPECT_NEAR(start, end, 0.25 * m_spatium) << from << " " << to;
+        m_score->undoRedo(true, nullptr);
+    }
+}
+
+TEST_F(Engraving_MusicShapeTests, boxStaysAtHiddenRests)
+{
+    const MusicShape* shape = addShape(SymbolShapeStyle(), 5, 7);
+    auto beats = [&]() { return RectF(PointF(segmentAt(5)->pagePos().x(), 0.0), PointF(segmentAt(7)->pagePos().x(), 1.0)); };
+    m_score->select(segmentAt(5)->element(0));
+    m_score->select(segmentAt(6)->element(0), SelectType::ADD);
+    m_score->cmdDeleteSelection();
+    change([&]() {
+        for (const Segment* segment : { segmentAt(5), segmentAt(6) }) {
+            ASSERT_TRUE(segment->element(0)->isRest());
+            segment->element(0)->undoChangeProperty(Pid::VISIBLE, false);
+        }
+    });
+    EXPECT_NEAR(boxOf(shape).left(), beats().left(), 1.5 * m_spatium);
+    EXPECT_LT(boxOf(shape).right(), beats().right());
+    EXPECT_GT(boxOf(shape).right(), segmentAt(6)->pagePos().x());
 }
 
 TEST_F(Engraving_MusicShapeTests, boxMakesRoomForItsEdges)
