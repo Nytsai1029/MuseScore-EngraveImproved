@@ -63,6 +63,8 @@ set(RENDERING_SCORE_SRC
     ${CMAKE_CURRENT_LIST_DIR}/segmentlayout.h
     ${CMAKE_CURRENT_LIST_DIR}/modifydom.cpp
     ${CMAKE_CURRENT_LIST_DIR}/modifydom.h
+    ${CMAKE_CURRENT_LIST_DIR}/musicshapelayout.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/musicshapelayout.h
     ${CMAKE_CURRENT_LIST_DIR}/alignmentlayout.cpp
     ${CMAKE_CURRENT_LIST_DIR}/alignmentlayout.h
     ${CMAKE_CURRENT_LIST_DIR}/masklayout.cpp

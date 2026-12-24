@@ -55,6 +55,7 @@
 #include "chordlayout.h"
 #include "masklayout.h"
 #include "measurelayout.h"
+#include "musicshapelayout.h"
 #include "slurtielayout.h"
 #include "systemlayout.h"
 #include "tlayout.h"
@@ -391,6 +392,7 @@ void PageLayout::collectPage(LayoutContext& ctx)
 
     for (const System* system : page->systems()) {
         SystemLayout::centerElementsBetweenStaves(system);
+        MusicShapeLayout::updateHeights(system);
     }
 
     if (ctx.conf().styleV(Sid::timeSigPlacement).value<TimeSigPlacement>() == TimeSigPlacement::ACROSS_STAVES

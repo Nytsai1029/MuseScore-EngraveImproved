@@ -382,6 +382,8 @@ enum class ElementType {
     TAPPING_HALF_SLUR     = int(mu::engraving::ElementType::TAPPING_HALF_SLUR),
     TAPPING_HALF_SLUR_SEGMENT = int(mu::engraving::ElementType::TAPPING_HALF_SLUR_SEGMENT),
     TAPPING_TEXT          = int(mu::engraving::ElementType::TAPPING_TEXT),
+    MUSIC_SHAPE           = int(mu::engraving::ElementType::MUSIC_SHAPE),
+    MUSIC_SHAPE_SEGMENT   = int(mu::engraving::ElementType::MUSIC_SHAPE_SEGMENT),
 
     ROOT_ITEM             = int(mu::engraving::ElementType::ROOT_ITEM),
     DUMMY                 = int(mu::engraving::ElementType::DUMMY),

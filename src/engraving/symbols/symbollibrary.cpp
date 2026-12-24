@@ -157,6 +157,7 @@ String mu::engraving::symbolDefinitionIdOf(const EngravingItem* item)
     case ElementType::SYMBOL:
     case ElementType::TEXTLINE:
     case ElementType::NOTELINE:
+    case ElementType::MUSIC_SHAPE:
         return item->getProperty(Pid::SYMBOL_DEFINITION).value<String>();
     default:
         return String();

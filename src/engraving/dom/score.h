@@ -998,6 +998,8 @@ public:
 
     const std::multimap<int, Spanner*>& spanner() const { return m_spanner.map(); }
     SpannerMap& spannerMap() { return m_spanner; }
+    //! Whether there are any boxes or contours: spacing asks this for every segment
+    bool hasMusicShapes() const { return m_spanner.hasMusicShapes(); }
     const SpannerMap& spannerMap() const { return m_spanner; }
     bool isSpannerStartEnd(const Fraction& tick, track_idx_t track) const;
     void removeSpanner(Spanner*);

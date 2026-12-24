@@ -521,6 +521,11 @@ static constexpr PropertyMetaData propertyList[] = {
 
     { Pid::SYMBOL_DEFINITION,       true,  "definition",            P_TYPE::STRING,             PropertyGroup::APPEARANCE,      QT_TRANSLATE_NOOP("engraving/propertyName", "symbol definition") },
     { Pid::LINE_PROFILE,            true,  "lineProfile",           P_TYPE::STRING,             PropertyGroup::APPEARANCE,      QT_TRANSLATE_NOOP("engraving/propertyName", "line thickness") },
+    { Pid::SHAPE_POINTS,            true,  "shapePoints",           P_TYPE::STRING,             PropertyGroup::APPEARANCE,      QT_TRANSLATE_NOOP("engraving/propertyName", "contour points") },
+    { Pid::SHAPE_TOP,               false, "shapeTop",              P_TYPE::SPATIUM,            PropertyGroup::POSITION,        QT_TRANSLATE_NOOP("engraving/propertyName", "box top edge") },
+    { Pid::SHAPE_BOTTOM,            false, "shapeBottom",           P_TYPE::SPATIUM,            PropertyGroup::POSITION,        QT_TRANSLATE_NOOP("engraving/propertyName", "box bottom edge") },
+    { Pid::SHAPE_AUTO_HEIGHT,       false, "shapeAutoHeight",       P_TYPE::BOOL,               PropertyGroup::POSITION,        QT_TRANSLATE_NOOP("engraving/propertyName", "automatic box height") },
+    { Pid::BOX_TICKS,               true,  "boxTicks",              P_TYPE::FRACTION,           PropertyGroup::NONE,            QT_TRANSLATE_NOOP("engraving/propertyName", "box length") },
 
     { Pid::END,                     false, "++end++",               P_TYPE::INT,                PropertyGroup::NONE,            "" }
 };

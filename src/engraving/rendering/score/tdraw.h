@@ -167,6 +167,7 @@ class Trill;
 class Tuplet;
 
 class VibratoSegment;
+class MusicShapeSegment;
 class Vibrato;
 class Volta;
 class VoltaSegment;
@@ -311,6 +312,7 @@ private:
     static void draw(const Tuplet* item, muse::draw::Painter* painter);
 
     static void draw(const VibratoSegment* item, muse::draw::Painter* painter);
+    static void draw(const MusicShapeSegment* item, muse::draw::Painter* painter);
     static void draw(const VoltaSegment* item, muse::draw::Painter* painter);
 
     static void draw(const WhammyBarSegment* item, muse::draw::Painter* painter);

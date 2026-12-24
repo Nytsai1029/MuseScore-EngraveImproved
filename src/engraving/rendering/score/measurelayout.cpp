@@ -667,6 +667,7 @@ static bool breakMultiMeasureRest(const LayoutContext& ctx, Measure* m)
         ElementType::VOLTA,
         ElementType::GRADUAL_TEMPO_CHANGE,
         ElementType::TEXTLINE,
+        ElementType::MUSIC_SHAPE,
     };
     // Break for spanners/textLines in this measure
     auto sl = ctx.dom().spannerMap().findOverlapping(m->tick().ticks(), m->endTick().ticks());

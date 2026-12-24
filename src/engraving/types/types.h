@@ -214,6 +214,8 @@ enum class ElementType : unsigned char {
     TAPPING_HALF_SLUR,
     TAPPING_HALF_SLUR_SEGMENT,
     TAPPING_TEXT,
+    MUSIC_SHAPE,
+    MUSIC_SHAPE_SEGMENT,
 
     ROOT_ITEM,
     DUMMY,

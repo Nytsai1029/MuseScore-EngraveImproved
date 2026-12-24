@@ -941,6 +941,7 @@ void Read460::pasteSymbols(XmlReader& e, ChordRest* dst)
                        || tag == "HarmonicMark"
                        || tag == "PickScrape"
                        || tag == "TextLine"
+                       || tag == "MusicShape"
                        || tag == "Pedal") {
                 // Spanners
                 if (destTrack >= maxTrack) {

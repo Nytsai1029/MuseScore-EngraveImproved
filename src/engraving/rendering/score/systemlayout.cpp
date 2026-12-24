@@ -1296,6 +1296,11 @@ void SystemLayout::layoutSystemElements(System* system, LayoutContext& ctx)
 
     layoutDynamicExpressionAndHairpins(elementsToLayout, ctx);
 
+    // Around the notes and what belongs to them; everything that follows stays outside
+    for (Spanner* shape : elementsToLayout.musicShapes) {
+        TLayout::layoutSystem(shape, system, ctx);
+    }
+
     processLines(system, ctx, elementsToLayout.allOtherSpanners);
 
     for (MeasureNumber* mno : elementsToLayout.measureNumbers) {
@@ -1592,6 +1597,9 @@ void SystemLayout::collectSpannersToLayout(ElementsToLayout& elements, const Lay
                 break;
             case ElementType::VOLTA:
                 elements.voltas.push_back(spanner);
+                break;
+            case ElementType::MUSIC_SHAPE:
+                elements.musicShapes.push_back(spanner);
                 break;
             case ElementType::TEXTLINE:
                 if (toTextLine(spanner)->definition() && spanner->anchor() != Spanner::Anchor::NOTE) {

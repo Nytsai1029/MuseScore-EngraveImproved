@@ -877,6 +877,7 @@ bool Spanner::canBeCrossStaff() const
     case ElementType::ARPEGGIO:
     case ElementType::GLISSANDO:
     case ElementType::NOTELINE:
+    case ElementType::MUSIC_SHAPE:
         return true;
     default:
         return false;

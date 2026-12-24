@@ -15906,6 +15906,34 @@ Fret %1 on strings %2</source>
             <numerusform>点弦文本</numerusform>
         </translation>
     </message>
+    <message numerus="yes">
+        <location filename="../../src/engraving/types/typesconv.cpp" line="628"/>
+        <source>box(es) or contour(s)</source>
+        <translation>
+            <numerusform>方框或轮廓</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../../src/engraving/types/typesconv.cpp" line="629"/>
+        <source>Box(es) or contour(s)</source>
+        <translation>
+            <numerusform>方框或轮廓</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../../src/engraving/types/typesconv.cpp" line="631"/>
+        <source>box or contour segment(s)</source>
+        <translation>
+            <numerusform>方框或轮廓片段</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../../src/engraving/types/typesconv.cpp" line="632"/>
+        <source>Box or contour segment(s)</source>
+        <translation>
+            <numerusform>方框或轮廓片段</numerusform>
+        </translation>
+    </message>
     <message>
         <location filename="../../src/engraving/types/typesconv.cpp" line="946"/>
         <source>x%1</source>
@@ -21051,6 +21079,31 @@ Fret %1 on strings %2</source>
         <location filename="../../src/engraving/dom/property.cpp" line="523"/>
         <source>line thickness</source>
         <translation>线条粗细</translation>
+    </message>
+    <message>
+        <location filename="../../src/engraving/dom/property.cpp" line="524"/>
+        <source>contour points</source>
+        <translation>轮廓控制点</translation>
+    </message>
+    <message>
+        <location filename="../../src/engraving/dom/property.cpp" line="525"/>
+        <source>box top edge</source>
+        <translation>方框上边缘</translation>
+    </message>
+    <message>
+        <location filename="../../src/engraving/dom/property.cpp" line="526"/>
+        <source>box bottom edge</source>
+        <translation>方框下边缘</translation>
+    </message>
+    <message>
+        <location filename="../../src/engraving/dom/property.cpp" line="527"/>
+        <source>automatic box height</source>
+        <translation>自动方框高度</translation>
+    </message>
+    <message>
+        <location filename="../../src/engraving/dom/property.cpp" line="528"/>
+        <source>box length</source>
+        <translation>方框长度</translation>
     </message>
     <message>
         <location filename="../../src/engraving/dom/property.cpp" line="92"/>

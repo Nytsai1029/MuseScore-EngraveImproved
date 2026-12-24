@@ -491,12 +491,14 @@ Shape SymbolDrawing::lineShape(const SymbolDefinition& definition, const SymbolL
             const double y = line.isBelow ? -size : size;
             box = RectF(isStart ? x : x - width, std::min(0.0, y), width, std::abs(y));
         } break;
-        case SymbolLineCap::Type::Layers:
-            for (const ShapeElement& element : shape(cap.layers, params).elements()) {
-                const RectF all = shape(cap.layers, params).bbox();
+        case SymbolLineCap::Type::Layers: {
+            const Shape layers = shape(cap.layers, params);
+            const RectF all = layers.bbox();
+            for (const ShapeElement& element : layers.elements()) {
                 result.add(turn.map(element.translated(isStart ? x - all.left() : x - all.right(), 0.0)), item);
             }
             return;
+        }
         }
         result.add(turn.map(box), item);
     };
@@ -507,4 +509,251 @@ Shape SymbolDrawing::lineShape(const SymbolDefinition& definition, const SymbolL
         addCap(definition.endCap, false);
     }
     return result;
+}
+
+//---------------------------------------------------------
+//   Shapes
+//---------------------------------------------------------
+
+std::vector<PointF> SymbolDrawing::contourCurve(const std::vector<PointF>& points, bool isClosed, bool isCurved)
+{
+    const size_t count = points.size();
+    if (count < 2) {
+        return points;
+    }
+    if (!isCurved || count == 2) {
+        std::vector<PointF> line = points;
+        if (isClosed) {
+            line.push_back(points.front());
+        }
+        return line;
+    }
+
+    // Catmull-Rom: through every point, in the direction from the one before to the one after
+    static constexpr int STEPS = 24;
+    auto at = [&](int i) {
+        if (isClosed) {
+            return points[(i + int(count)) % int(count)];
+        }
+        if (i < 0) {
+            return points[0] * 2.0 - points[1];
+        }
+        if (i >= int(count)) {
+            return points[count - 1] * 2.0 - points[count - 2];
+        }
+        return points[i];
+    };
+
+    std::vector<PointF> curve;
+    const int spans = int(count) - (isClosed ? 0 : 1);
+    curve.reserve(size_t(spans * STEPS + 1));
+    for (int i = 0; i < spans; ++i) {
+        const PointF p0 = at(i - 1);
+        const PointF p1 = at(i);
+        const PointF p2 = at(i + 1);
+        const PointF p3 = at(i + 2);
+        for (int step = 0; step < STEPS; ++step) {
+            const double t = double(step) / STEPS;
+            const double t2 = t * t;
+            const double t3 = t2 * t;
+            curve.push_back((p1 * 2.0 + (p2 - p0) * t + (p0 * 2.0 - p1 * 5.0 + p2 * 4.0 - p3) * t2
+                             + (p1 * 3.0 - p0 - p2 * 3.0 + p3) * t3) * 0.5);
+        }
+    }
+    curve.push_back(at(spans));
+    return curve;
+}
+
+static PointF pointAtX(const PointF& a, const PointF& b, double x)
+{
+    return PointF(x, a.y() + (b.y() - a.y()) * (x - a.x()) / (b.x() - a.x()));
+}
+
+std::vector<std::vector<PointF> > SymbolDrawing::cutToRange(const std::vector<PointF>& line, double from, double to)
+{
+    std::vector<std::vector<PointF> > pieces;
+    std::vector<PointF> piece;
+    auto finish = [&]() {
+        if (piece.size() > 1) {
+            pieces.push_back(piece);
+        }
+        piece.clear();
+    };
+
+    for (size_t i = 0; i + 1 < line.size(); ++i) {
+        PointF a = line[i];
+        PointF b = line[i + 1];
+        if (std::max(a.x(), b.x()) < from || std::min(a.x(), b.x()) > to) {
+            finish();
+            continue;
+        }
+        const bool startsOutside = a.x() < from || a.x() > to;
+        const bool endsOutside = b.x() < from || b.x() > to;
+        const PointF start = a;
+        if (startsOutside) {
+            finish();
+            a = pointAtX(start, b, start.x() < from ? from : to);
+        }
+        if (endsOutside) {
+            b = pointAtX(start, b, b.x() < from ? from : to);
+        }
+        if (piece.empty()) {
+            piece.push_back(a);
+        }
+        piece.push_back(b);
+        if (endsOutside) {
+            finish();
+        }
+    }
+    finish();
+    return pieces;
+}
+
+std::vector<PointF> SymbolDrawing::cutAreaToRange(const std::vector<PointF>& outline, double from, double to)
+{
+    // Sutherland and Hodgman, against the two upright edges
+    std::vector<PointF> area = outline;
+    for (const bool isLeft : { true, false }) {
+        const double edge = isLeft ? from : to;
+        auto isInside = [&](const PointF& point) { return isLeft ? point.x() >= edge : point.x() <= edge; };
+        std::vector<PointF> cut;
+        for (size_t i = 0; i < area.size(); ++i) {
+            const PointF& a = area[i];
+            const PointF& b = area[(i + 1) % area.size()];
+            if (isInside(a)) {
+                cut.push_back(a);
+            }
+            if (isInside(a) != isInside(b)) {
+                cut.push_back(pointAtX(a, b, edge));
+            }
+        }
+        area = std::move(cut);
+    }
+    return area;
+}
+
+static Pen strokePen(const SymbolShapeStyle& style, double spatium, const Color& color)
+{
+    const double width = style.strokeWidth * spatium;
+    Pen pen(color, width, PenStyle::SolidLine, PenCapStyle::FlatCap, PenJoinStyle::MiterJoin);
+    if (style.dash == LineType::DASHED) {
+        pen.setDashPattern({ 5.0, 5.0 });
+    } else if (style.dash == LineType::DOTTED) {
+        pen.setCapStyle(PenCapStyle::RoundCap);
+        pen.setDashPattern({ 0.01, 2.5 });
+    }
+    return pen;
+}
+
+//! Without the edges at which the box goes on in another system
+static PainterPath boxPath(const SymbolShapeGeometry& geometry, double radius)
+{
+    const RectF& box = geometry.box;
+    const double r = std::max(0.0, std::min({ radius, box.width() * 0.5, box.height() * 0.5 }));
+    PainterPath path;
+    if (geometry.hasLeft && geometry.hasRight) {
+        if (r > 0.0) {
+            path.addRoundedRect(box, r, r);
+        } else {
+            path.addRect(box);
+        }
+        return path;
+    }
+
+    static constexpr double KAPPA = 0.5522847498;
+    //! From the top line around one edge to the bottom line
+    auto addEdge = [&](double inner, double edge) {
+        const double sign = edge > inner ? 1.0 : -1.0;
+        const double k = r * (1.0 - KAPPA);
+        path.moveTo(inner, box.top());
+        path.lineTo(edge - sign * r, box.top());
+        if (r > 0.0) {
+            path.cubicTo(edge - sign * k, box.top(), edge, box.top() + k, edge, box.top() + r);
+        }
+        path.lineTo(edge, box.bottom() - r);
+        if (r > 0.0) {
+            path.cubicTo(edge, box.bottom() - k, edge - sign * k, box.bottom(), edge - sign * r, box.bottom());
+        }
+        path.lineTo(inner, box.bottom());
+    };
+    if (geometry.hasRight) {
+        addEdge(box.left(), box.right());
+    } else if (geometry.hasLeft) {
+        addEdge(box.right(), box.left());
+    } else {
+        path.moveTo(box.topLeft());
+        path.lineTo(box.topRight());
+        path.moveTo(box.bottomLeft());
+        path.lineTo(box.bottomRight());
+    }
+    return path;
+}
+
+void SymbolDrawing::drawShape(const SymbolDefinition& definition, const SymbolShapeGeometry& geometry,
+                              const SymbolDefinition& continuation, const Params& params, Painter* painter, const Color& color)
+{
+    const SymbolShapeStyle& style = definition.shape;
+    if (style.fillOpacity > 0.0) {
+        Color fill = color;
+        fill.setAlpha(int(std::lround(color.alpha() * style.fillOpacity)));
+        painter->setNoPen();
+        painter->setBrush(Brush(fill));
+        if (geometry.hasBox) {
+            const bool isWhole = geometry.hasLeft && geometry.hasRight;
+            const double radius = isWhole ? style.cornerRadius * params.spatium : 0.0;
+            painter->drawRoundedRect(geometry.box, radius, radius);
+        } else if (geometry.fill.size() > 2) {
+            painter->drawPolygon(geometry.fill.data(), geometry.fill.size(), FillRule::WindingFill);
+        }
+    }
+
+    painter->setBrush(BrushStyle::NoBrush);
+    if (style.strokeWidth > 0.0) {
+        Pen pen = strokePen(style, params.spatium, color);
+        if (geometry.hasBox) {
+            painter->setPen(pen);
+            painter->drawPath(boxPath(geometry, style.cornerRadius * params.spatium));
+        }
+        pen.setJoinStyle(PenJoinStyle::RoundJoin);
+        if (style.dash == LineType::SOLID) {
+            pen.setCapStyle(PenCapStyle::RoundCap);
+        }
+        painter->setPen(pen);
+        for (const std::vector<PointF>& stroke : geometry.strokes) {
+            painter->drawPolyline(stroke.data(), stroke.size());
+        }
+    }
+
+    if (geometry.hasContinuation) {
+        drawLine(continuation, geometry.continuation, params, painter, color);
+    }
+}
+
+Shape SymbolDrawing::shapeShape(const SymbolDefinition& definition, const SymbolShapeGeometry& geometry,
+                                const SymbolDefinition& continuation, const Params& params, const EngravingItem* item)
+{
+    Shape shape(Shape::Type::Composite);
+    // At least as wide as it takes to hit it with the mouse
+    const double half = std::max(definition.shape.strokeWidth * 0.5, 0.05) * params.spatium;
+    if (geometry.hasBox) {
+        // Only its edges: what is within can still be clicked
+        const RectF outer = geometry.box.adjusted(-half, -half, half, half);
+        shape.add(RectF(outer.left(), outer.top(), outer.width(), 2.0 * half), item);
+        shape.add(RectF(outer.left(), outer.bottom() - 2.0 * half, outer.width(), 2.0 * half), item);
+        if (geometry.hasLeft) {
+            shape.add(RectF(outer.left(), outer.top(), 2.0 * half, outer.height()), item);
+        }
+        if (geometry.hasRight) {
+            shape.add(RectF(outer.right() - 2.0 * half, outer.top(), 2.0 * half, outer.height()), item);
+        }
+    }
+    for (const std::vector<PointF>& stroke : geometry.strokes) {
+        for (size_t i = 0; i + 1 < stroke.size(); ++i) {
+            shape.add(RectF(stroke[i], stroke[i + 1]).normalized().adjusted(-half, -half, half, half), item);
+        }
+    }
+    if (geometry.hasContinuation) {
+        shape.add(lineShape(continuation, geometry.continuation, params, {}, item));
+    }
+    return shape;
 }

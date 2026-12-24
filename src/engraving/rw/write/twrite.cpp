@@ -103,6 +103,7 @@
 #include "dom/measurenumber.h"
 #include "dom/measurerepeat.h"
 #include "dom/mmrest.h"
+#include "dom/musicshape.h"
 #include "dom/mmrestrange.h"
 
 #include "dom/note.h"
@@ -365,6 +366,8 @@ void TWrite::writeItem(const EngravingItem* item, XmlWriter& xml, WriteContext& 
     case ElementType::TUPLET:       write(item_cast<const Tuplet*>(item), xml, ctx);
         break;
     case ElementType::VIBRATO:      write(item_cast<const Vibrato*>(item), xml, ctx);
+        break;
+    case ElementType::MUSIC_SHAPE:  write(item_cast<const MusicShape*>(item), xml, ctx);
         break;
     case ElementType::VOLTA:        write(item_cast<const Volta*>(item), xml, ctx);
         break;
@@ -2469,6 +2472,20 @@ void TWrite::write(const NoteLine* item, XmlWriter& xml, WriteContext& ctx)
     writeSymbolDefinition(item, xml, ctx);
     writeProperty(item, xml, Pid::LINE_PROFILE);
     writeProperties(static_cast<const TextLineBase*>(item), xml, ctx);
+    xml.endElement();
+}
+
+void TWrite::write(const MusicShape* item, XmlWriter& xml, WriteContext& ctx)
+{
+    if (!ctx.canWrite(item)) {
+        return;
+    }
+    xml.startElement(item);
+    writeSymbolDefinition(item, xml, ctx);
+    for (Pid pid : { Pid::BOX_TICKS, Pid::SHAPE_TOP, Pid::SHAPE_BOTTOM, Pid::SHAPE_AUTO_HEIGHT, Pid::SHAPE_POINTS }) {
+        writeProperty(item, xml, pid);
+    }
+    writeProperties(static_cast<const SLine*>(item), xml, ctx);
     xml.endElement();
 }
 

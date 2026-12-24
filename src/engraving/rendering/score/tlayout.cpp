@@ -96,6 +96,7 @@
 #include "dom/measurenumberbase.h"
 #include "dom/measurerepeat.h"
 #include "dom/mmrest.h"
+#include "dom/musicshape.h"
 #include "dom/mmrestrange.h"
 
 #include "dom/note.h"
@@ -169,6 +170,7 @@
 #include "tupletlayout.h"
 #include "horizontalspacing.h"
 #include "measurelayout.h"
+#include "musicshapelayout.h"
 #include "tappinglayout.h"
 #include "techniquelayout.h"
 #include "harmonylayout.h"
@@ -484,6 +486,10 @@ void TLayout::layoutItem(EngravingItem* item, LayoutContext& ctx)
     case ElementType::VIBRATO:          layoutVibrato(item_cast<Vibrato*>(item), ctx);
         break;
     case ElementType::VIBRATO_SEGMENT:  layoutVibratoSegment(item_cast<VibratoSegment*>(item), ctx);
+        break;
+    case ElementType::MUSIC_SHAPE:         layoutLine(item_cast<MusicShape*>(item), ctx);
+        break;
+    case ElementType::MUSIC_SHAPE_SEGMENT: MusicShapeLayout::layoutSegment(item_cast<MusicShapeSegment*>(item), ctx);
         break;
     case ElementType::VOLTA:            layoutVolta(item_cast<Volta*>(item), ctx);
         break;

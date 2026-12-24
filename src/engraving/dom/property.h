@@ -533,6 +533,11 @@ enum class Pid {
 
     SYMBOL_DEFINITION, // the id of a definition in the SymbolLibrary of the score: what the item looks like
     LINE_PROFILE, // the thickness along a line that is drawn as a band, see SymbolLineBody::profile. Empty: of its definition
+    SHAPE_POINTS, // the points of a contour: quarter notes from its start, and spatium from the top line of the staff
+    SHAPE_TOP, // how far the edges of a box are moved from where they would be (sp)
+    SHAPE_BOTTOM,
+    SHAPE_AUTO_HEIGHT, // a box is as high as what it encloses. Off: SHAPE_TOP and SHAPE_BOTTOM are from the top line
+    BOX_TICKS, // how long the frame of a box is, if a continuation line follows. Zero: as long as the whole
 
     END
 };

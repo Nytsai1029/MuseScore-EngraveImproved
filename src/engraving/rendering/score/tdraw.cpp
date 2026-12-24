@@ -88,6 +88,7 @@
 #include "dom/measurenumber.h"
 #include "dom/measurerepeat.h"
 #include "dom/mmrest.h"
+#include "dom/musicshape.h"
 #include "dom/mmrestrange.h"
 
 #include "dom/navigate.h"
@@ -404,6 +405,8 @@ void TDraw::drawItem(const EngravingItem* item, Painter* painter)
         break;
 
     case ElementType::VIBRATO_SEGMENT:      draw(item_cast<const VibratoSegment*>(item), painter);
+        break;
+    case ElementType::MUSIC_SHAPE_SEGMENT:  draw(item_cast<const MusicShapeSegment*>(item), painter);
         break;
     case ElementType::VOLTA_SEGMENT:        draw(item_cast<const VoltaSegment*>(item), painter);
         break;
@@ -3308,6 +3311,14 @@ void TDraw::draw(const Tuplet* item, Painter* painter)
             painter->drawPolyline(item->bracketR, 3);
         }
     }
+}
+
+void TDraw::draw(const MusicShapeSegment* item, Painter* painter)
+{
+    TRACE_DRAW_ITEM;
+    const MusicShape* shape = item->musicShape();
+    SymbolDrawing::drawShape(*shape->definition(), item->geometry(), *shape->continuationLine(), SymbolDrawing::params(item),
+                             painter, item->curColor(shape->visible(), shape->lineColor()));
 }
 
 void TDraw::draw(const VibratoSegment* item, Painter* painter)

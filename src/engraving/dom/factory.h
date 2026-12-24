@@ -258,6 +258,8 @@ public:
 
     static Vibrato* createVibrato(EngravingItem* parent, bool isAccessibleEnabled = true);
 
+    static MusicShape* createMusicShape(EngravingItem* parent, bool isAccessibleEnabled = true);
+
     static TextLine* createTextLine(EngravingItem* parent, bool isAccessibleEnabled = true);
 
     static Ottava* createOttava(EngravingItem* parent, bool isAccessibleEnabled = true);
