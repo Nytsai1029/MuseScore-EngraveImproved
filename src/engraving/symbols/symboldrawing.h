@@ -48,6 +48,24 @@ struct SymbolLineGeometry {
     double length() const;
 };
 
+//! Where a shape runs in one system
+struct SymbolShapeGeometry {
+    // Box
+    RectF box;
+    bool hasBox = false; // otherwise only its continuation is here
+    bool hasLeft = true; // no edge where it goes on in another system
+    bool hasRight = true;
+    SymbolLineGeometry continuation;
+    bool hasContinuation = false;
+    double heightToLastStaff = 0.0; // which the box has already, of the distance between its staves
+
+    // Contour
+    std::vector<PointF> points; // the ones it is made by, all of them
+    std::vector<std::vector<PointF> > strokes;
+    std::vector<PointF> fill;
+    double quarterWidth = 0.0; // how wide a quarter note is here, on average
+};
+
 //! Draws the layers of a symbol, and tells what space they take. For the score as well as for
 //! previews, where there is no item of the score
 class SymbolDrawing
@@ -65,6 +83,17 @@ public:
     static RectF layerBBox(const SymbolLayer& layer, const Params& params);
     static Shape shape(const SymbolLayers& layers, const Params& params, const EngravingItem* item = nullptr);
     static void draw(const SymbolLayers& layers, const Params& params, muse::draw::Painter* painter, const Color& color);
+    static Shape shapeShape(const SymbolDefinition& definition, const SymbolShapeGeometry& geometry, const SymbolDefinition& continuation,
+                            const Params& params, const EngravingItem* item = nullptr);
+    static void drawShape(const SymbolDefinition& definition, const SymbolShapeGeometry& geometry, const SymbolDefinition& continuation,
+                          const Params& params, muse::draw::Painter* painter, const Color& color);
+
+    //! The outline of a contour in short straight pieces: through all of its points, smoothly or not
+    static std::vector<PointF> contourCurve(const std::vector<PointF>& points, bool isClosed, bool isCurved);
+    //! The pieces of a line, and of the area within one, that are between two values of x
+    static std::vector<std::vector<PointF> > cutToRange(const std::vector<PointF>& line, double from, double to);
+    static std::vector<PointF> cutAreaToRange(const std::vector<PointF>& outline, double from, double to);
+
     //! A symbol of the score, with its own size and rotation. A placeholder if its definition is missing
     static Shape symbolShape(const Symbol* symbol);
     static void drawSymbol(const Symbol* symbol, muse::draw::Painter* painter);

@@ -153,6 +153,7 @@ void SpannerMap::collectIntervals(IntervalList& regularIntervals, IntervalList& 
 void SpannerMap::addSpanner(Spanner* s)
 {
     insert(std::pair<int, Spanner*>(s->tick().ticks(), s));
+    m_musicShapeCount += s->isMusicShape() ? 1 : 0;
     m_dirty = true;
 }
 
@@ -165,6 +166,7 @@ bool SpannerMap::removeSpanner(Spanner* s)
     for (auto i = begin(); i != end(); ++i) {
         if (i->second == s) {
             erase(i);
+            m_musicShapeCount -= s->isMusicShape() ? 1 : 0;
             m_dirty = true;
             return true;
         }

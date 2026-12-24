@@ -56,8 +56,9 @@ public:
     const_it cend() const { return std::multimap<int, Spanner*>::cend(); }
     void addSpanner(Spanner* s);
     bool removeSpanner(Spanner* s);
-    void clear() { std::multimap<int, Spanner*>::clear(); m_dirty = true; }
+    void clear() { std::multimap<int, Spanner*>::clear(); m_musicShapeCount = 0; m_dirty = true; }
     bool empty() const { return std::multimap<int, Spanner*>::empty(); }
+    bool hasMusicShapes() const { return m_musicShapeCount > 0; }
     void update() const;
     void setDirty() const { m_dirty = true; }     // must be called if a spanner changes start/length
 #ifndef NDEBUG
@@ -66,6 +67,7 @@ public:
 
 private:
 
+    int m_musicShapeCount = 0;
     mutable bool m_dirty = false;
     mutable interval_tree::IntervalTree<Spanner*> m_tree;
     mutable interval_tree::IntervalTree<Spanner*> m_collisionFreeTree;

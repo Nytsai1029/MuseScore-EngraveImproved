@@ -22,6 +22,7 @@
 #include <cfloat>
 
 #include "horizontalspacing.h"
+#include "musicshapelayout.h"
 #include "parenthesislayout.h"
 #include "stemlayout.h"
 
@@ -2289,9 +2290,10 @@ double HorizontalSpacing::minHorizontalDistance(const Segment* f, const Segment*
     // Allocate space to ensure minimum length of hanging ties or gliss at start of system
     // These only occur when one segment is a ChordRest and the other isn't
     // Allocate space to ensure minimum length of partial ties
+    const double boxEdges = MusicShapeLayout::edgeSpace(f, ns);
     if (f->isChordRestType() == ns->isChordRestType()) {
         w = std::max(w, minStemDistOnNonAdjacentCross(f, ns));
-        return w;
+        return w + boxEdges;
     }
 
     const bool repeatSeg = f->isStartRepeatBarLineType() || ns->isStartRepeatBarLineType();
@@ -2301,7 +2303,7 @@ double HorizontalSpacing::minHorizontalDistance(const Segment* f, const Segment*
 
     computeHangingLineWidth(f, ns, w, systemHeaderGap, systemEnd);
 
-    return w;
+    return w + boxEdges;
 }
 
 bool HorizontalSpacing::needsHeaderSpacingExceptions(const Segment* seg, const Segment* nextSeg)

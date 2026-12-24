@@ -192,6 +192,8 @@ class Tuplet;
 class VBox;
 class Vibrato;
 class VibratoSegment;
+class MusicShape;
+class MusicShapeSegment;
 class Volta;
 class VoltaSegment;
 class WhammyBar;
@@ -408,6 +410,7 @@ public:
     CONVERT(GradualTempoChange, GRADUAL_TEMPO_CHANGE)
     CONVERT(GradualTempoChangeSegment, GRADUAL_TEMPO_CHANGE_SEGMENT)
     CONVERT(Vibrato,       VIBRATO)
+    CONVERT(MusicShape,    MUSIC_SHAPE)
     CONVERT(PalmMute,      PALM_MUTE)
     CONVERT(PalmMuteSegment, PALM_MUTE_SEGMENT)
     CONVERT(WhammyBar,      WHAMMY_BAR)
@@ -419,6 +422,7 @@ public:
     CONVERT(PickScrape,      PICK_SCRAPE)
     CONVERT(PickScrapeSegment, PICK_SCRAPE_SEGMENT)
     CONVERT(VibratoSegment,  VIBRATO_SEGMENT)
+    CONVERT(MusicShapeSegment, MUSIC_SHAPE_SEGMENT)
     CONVERT(Symbol,        SYMBOL)
     CONVERT(FSymbol,       FSYMBOL)
     CONVERT(Fingering,     FINGERING)
@@ -508,6 +512,7 @@ public:
                || isTextLineBaseSegment()
                || isTrillSegment()
                || isVibratoSegment()
+               || isMusicShapeSegment()
                || isGuitarBendSegment()
                || isGuitarBendHoldSegment()
         ;
@@ -557,7 +562,8 @@ public:
 
     bool isSLine() const
     {
-        return isTextLineBase() || isTrill() || isGlissando() || isVibrato() || isGuitarBend() || isGuitarBendHold();
+        return isTextLineBase() || isTrill() || isGlissando() || isVibrato() || isGuitarBend() || isGuitarBendHold()
+               || isMusicShape();
     }
 
     bool isSpanner() const
@@ -854,6 +860,8 @@ CONVERT(GradualTempoChange)
 CONVERT(GradualTempoChangeSegment)
 CONVERT(Vibrato)
 CONVERT(VibratoSegment)
+CONVERT(MusicShape)
+CONVERT(MusicShapeSegment)
 CONVERT(PalmMute)
 CONVERT(PalmMuteSegment)
 CONVERT(WhammyBar)

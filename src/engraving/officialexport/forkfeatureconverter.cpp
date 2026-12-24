@@ -42,6 +42,7 @@
 #include "dom/keysig.h"
 #include "dom/layoutbreak.h"
 #include "dom/measure.h"
+#include "dom/musicshape.h"
 #include "dom/note.h"
 #include "dom/page.h"
 #include "dom/score.h"
@@ -227,13 +228,17 @@ void ForkFeatureConverter::convertSymbols()
     }
 }
 
-//! A line of the user that official can draw stays a line, any other one becomes an image in each system
+//! A line of the user that official can draw stays a line. Any other one, a box and a contour become an image
+//! in each system
 void ForkFeatureConverter::convertLines()
 {
     std::vector<TextLineBase*> lines;
-    forEachItem(m_score, [&lines](EngravingItem* item) {
+    std::vector<SLine*> images;
+    forEachItem(m_score, [&](EngravingItem* item) {
         if (item->isTextLineBase() && toTextLineBase(item)->definition()) {
             lines.push_back(toTextLineBase(item));
+        } else if (item->isMusicShape()) {
+            images.push_back(toMusicShape(item));
         }
     });
 
@@ -258,9 +263,12 @@ void ForkFeatureConverter::convertLines()
             set(Pid::BEGIN_HOOK_HEIGHT, Spatium(definition->startCap.size));
             set(Pid::END_HOOK_TYPE, definition->endCap.type == SymbolLineCap::Type::Hook ? HookType::HOOK_90 : HookType::NONE);
             set(Pid::END_HOOK_HEIGHT, Spatium(definition->endCap.size));
-            continue;
+        } else {
+            images.push_back(line);
         }
+    }
 
+    for (SLine* line : images) {
         m_report.addDropped(DroppedFeature::SymbolsAsImages);
         for (const SpannerSegment* segment : line->spannerSegments()) {
             const Measure* firstMeasure = segment->system() ? segment->system()->firstMeasure() : nullptr;

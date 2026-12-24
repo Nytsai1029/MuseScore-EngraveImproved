@@ -121,6 +121,7 @@ struct Constants
 
 //    3  - <SymbolDefinitions> of a <Score>: the user's symbols that are used in it, see SymbolDefinitionRW
 //       - <definition> of a <Symbol>, <TextLine> or <NoteLine>: the id of the one that is drawn in its place
+//       - <MusicShape>: a box or a contour
 //       - <lineProfile> of a <TextLine> or <NoteLine>: its thickness from one end to the other
 
     constexpr static int DIVISION = 480;

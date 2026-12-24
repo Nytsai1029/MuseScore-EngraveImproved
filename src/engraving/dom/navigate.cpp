@@ -784,6 +784,7 @@ EngravingItem* Score::nextElement()
         case ElementType::OTTAVA_SEGMENT:
         case ElementType::TRILL_SEGMENT:
         case ElementType::VIBRATO_SEGMENT:
+        case ElementType::MUSIC_SHAPE_SEGMENT:
         case ElementType::LET_RING_SEGMENT:
         case ElementType::GRADUAL_TEMPO_CHANGE_SEGMENT:
         case ElementType::PALM_MUTE_SEGMENT:
@@ -1037,6 +1038,7 @@ EngravingItem* Score::prevElement()
         case ElementType::OTTAVA_SEGMENT:
         case ElementType::TRILL_SEGMENT:
         case ElementType::VIBRATO_SEGMENT:
+        case ElementType::MUSIC_SHAPE_SEGMENT:
         case ElementType::PEDAL_SEGMENT: {
             SpannerSegment* s = toSpannerSegment(e);
             Spanner* sp = s->spanner();

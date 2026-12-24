@@ -88,6 +88,7 @@
 #include "../../dom/measurenumber.h"
 #include "../../dom/measurerepeat.h"
 #include "../../dom/mmrest.h"
+#include "../../dom/musicshape.h"
 #include "../../dom/mmrestrange.h"
 #include "../../dom/mscore.h"
 #include "../../dom/note.h"
@@ -342,6 +343,8 @@ void TRead::readItem(EngravingItem* item, XmlReader& xml, ReadContext& ctx)
     case ElementType::TUPLET: read(item_cast<Tuplet*>(item), xml, ctx);
         break;
     case ElementType::VIBRATO: read(item_cast<Vibrato*>(item), xml, ctx);
+        break;
+    case ElementType::MUSIC_SHAPE: read(item_cast<MusicShape*>(item), xml, ctx);
         break;
     case ElementType::VOLTA: read(item_cast<Volta*>(item), xml, ctx);
         break;
@@ -3647,6 +3650,24 @@ void TRead::read(NoteLine* nl, XmlReader& xml, ReadContext& ctx)
         const AsciiStringView tag(xml.name());
         if (TRead::readProperty(nl, tag, xml, ctx, Pid::NOTELINE_PLACEMENT)) {
         } else if (!readProperties(static_cast<TextLineBase*>(nl), xml, ctx)) {
+            xml.unknown();
+        }
+    }
+}
+
+void TRead::read(MusicShape* shape, XmlReader& xml, ReadContext& ctx)
+{
+    shape->eraseSpannerSegments();
+
+    while (xml.readNextStartElement()) {
+        const AsciiStringView tag(xml.name());
+        if (readSymbolDefinition(shape, xml)) {
+        } else if (TRead::readProperty(shape, tag, xml, ctx, Pid::BOX_TICKS)) {
+        } else if (TRead::readProperty(shape, tag, xml, ctx, Pid::SHAPE_TOP)) {
+        } else if (TRead::readProperty(shape, tag, xml, ctx, Pid::SHAPE_BOTTOM)) {
+        } else if (TRead::readProperty(shape, tag, xml, ctx, Pid::SHAPE_AUTO_HEIGHT)) {
+        } else if (TRead::readProperty(shape, tag, xml, ctx, Pid::SHAPE_POINTS)) {
+        } else if (!readProperties(static_cast<SLine*>(shape), xml, ctx)) {
             xml.unknown();
         }
     }

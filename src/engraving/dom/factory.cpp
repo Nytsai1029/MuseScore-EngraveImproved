@@ -69,6 +69,7 @@
 #include "measurerepeat.h"
 #include "mmrest.h"
 #include "mmrestrange.h"
+#include "musicshape.h"
 #include "note.h"
 #include "noteline.h"
 #include "ornament.h"
@@ -149,6 +150,7 @@ EngravingItem* Factory::doCreateItem(ElementType type, EngravingItem* parent)
     case ElementType::LET_RING:          return new LetRing(parent);
     case ElementType::GRADUAL_TEMPO_CHANGE: return new GradualTempoChange(parent);
     case ElementType::VIBRATO:           return new Vibrato(parent);
+    case ElementType::MUSIC_SHAPE:       return new MusicShape(parent);
     case ElementType::PALM_MUTE:         return new PalmMute(parent);
     case ElementType::WHAMMY_BAR:        return new WhammyBar(parent);
     case ElementType::RASGUEADO:         return new Rasgueado(parent);
@@ -270,6 +272,7 @@ EngravingItem* Factory::doCreateItem(ElementType type, EngravingItem* parent)
     case ElementType::LET_RING_SEGMENT:
     case ElementType::GRADUAL_TEMPO_CHANGE_SEGMENT:
     case ElementType::VIBRATO_SEGMENT:
+    case ElementType::MUSIC_SHAPE_SEGMENT:
     case ElementType::PALM_MUTE_SEGMENT:
     case ElementType::WHAMMY_BAR_SEGMENT:
     case ElementType::RASGUEADO_SEGMENT:
@@ -693,6 +696,8 @@ TripletFeel* Factory::createTripletFeel(Segment * parent, TripletFeelType type, 
 }
 
 CREATE_ITEM_IMPL(Vibrato, ElementType::VIBRATO, EngravingItem, isAccessibleEnabled)
+
+CREATE_ITEM_IMPL(MusicShape, ElementType::MUSIC_SHAPE, EngravingItem, isAccessibleEnabled)
 
 CREATE_ITEM_IMPL(TextLine, ElementType::TEXTLINE, EngravingItem, isAccessibleEnabled)
 

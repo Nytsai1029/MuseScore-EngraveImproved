@@ -334,6 +334,7 @@ void ConnectorInfoReader::readAddConnector(Measure* item, ConnectorInfoReader* i
     case ElementType::LET_RING:
     case ElementType::GRADUAL_TEMPO_CHANGE:
     case ElementType::VIBRATO:
+    case ElementType::MUSIC_SHAPE:
     case ElementType::PALM_MUTE:
     case ElementType::PARTIAL_LYRICSLINE:
     case ElementType::WHAMMY_BAR:
@@ -451,6 +452,7 @@ void ConnectorInfoReader::readAddConnector(Score* item, ConnectorInfoReader* inf
     case ElementType::PICK_SCRAPE:
     case ElementType::LET_RING:
     case ElementType::VIBRATO:
+    case ElementType::MUSIC_SHAPE:
     {
         Spanner* sp = toSpanner(info->connector());
         const Location& l = info->location();
