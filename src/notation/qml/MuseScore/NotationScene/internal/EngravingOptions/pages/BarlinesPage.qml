@@ -40,7 +40,7 @@ EoPage {
         EoNumber {
             sid: "barWidth"
             title: qsTrc("EditStyleBase", "Thin barline thickness:")
-            hint: qsTrc("notation/engravingoptions", "Normal barlines, and the thin line of final and repeat barlines.")
+            hint: qsTrc("notation/engravingoptions", "Also the thin lines of final and repeat barlines.")
             step: 0.01
         }
 
@@ -57,55 +57,48 @@ EoPage {
             EoNumber {
                 sid: "doubleBarWidth"
                 title: qsTrc("EditStyleBase", "Double barline thickness:")
-                hint: qsTrc("notation/engravingoptions", "Thickness of each of the two lines of a double barline.")
+                hint: qsTrc("notation/engravingoptions", "Each of the two lines.")
                 step: 0.01
             }
 
             EoNumber {
                 sid: "doubleBarDistance"
                 title: qsTrc("EditStyleBase", "Double barline distance:")
-                hint: qsTrc("notation/engravingoptions", "White space between the two lines of a double barline.")
+                hint: qsTrc("notation/engravingoptions", "Free space between the two lines.")
                 step: 0.01
             }
 
             EoNumber {
                 sid: "endBarWidth"
                 title: qsTrc("EditStyleBase", "Thick barline thickness:")
-                hint: qsTrc("notation/engravingoptions",
-                            "The thick line of final and repeat barlines, and the heavy barline.")
+                hint: qsTrc("notation/engravingoptions", "The thick line of final, repeat and heavy barlines.")
                 step: 0.01
             }
 
             EoNumber {
                 sid: "endBarDistance"
                 title: qsTrc("EditStyleBase", "Thick barline distance:")
-                hint: qsTrc("notation/engravingoptions",
-                            "White space between the thick line and the thin line beside it in final and repeat " +
-                            "barlines.")
+                hint: qsTrc("notation/engravingoptions", "Free space between the thick and the thin line.")
                 step: 0.01
             }
         }
 
         EoNumber {
             sid: "repeatBarlineDotSeparation"
-            title: qsTrc("notation/engravingoptions", "Repeat barline to dots distance")
-            hint: qsTrc("notation/engravingoptions",
-                        "White space between the thin line of a repeat barline and its two dots.")
+            title: qsTrc("notation/engravingoptions", "Dots to the thin line of a repeat")
             step: 0.01
         }
 
         EoToggle {
             sid: "repeatBarTips"
-            title: qsTrc("notation/engravingoptions", "Show repeat barline tips (“winged” repeats)")
+            title: qsTrc("notation/engravingoptions", "Winged repeat barlines")
         }
 
         EoToggle {
             sid: "scaleBarlines"
             music: "\\smallStaff c''1 | c''1"
-            title: qsTrc("notation/engravingoptions", "Scale barlines to staff size")
-            hint: qsTrc("notation/engravingoptions",
-                        "On a small staff the barlines become thinner and their lines closer together in proportion; " +
-                        "off keeps the full-size thicknesses on every staff.")
+            title: qsTrc("notation/engravingoptions", "Thinner barlines on small staves")
+            hint: qsTrc("notation/engravingoptions", "Off: the same thickness on all staves.")
         }
     }
 
@@ -116,45 +109,35 @@ EoPage {
         EoToggle {
             sid: "startBarlineSingle"
             music: "c''1 | c''1"
-            title: qsTrc("EditStyleBase", "Barline at start of single staff")
-            hint: qsTrc("notation/engravingoptions",
-                        "Draws a barline at the left end of every system which shows one staff only; a system with a " +
-                        "bracket has it in any case.")
+            title: qsTrc("notation/engravingoptions", "Single staff: line at the start")
+            hint: qsTrc("notation/engravingoptions", "Systems with a bracket have it anyway.")
         }
 
         EoToggle {
             sid: "startBarlineMultiple"
-            title: qsTrc("EditStyleBase", "Barline at start of multiple staves")
-            hint: qsTrc("notation/engravingoptions",
-                        "Draws the line which joins all staves at the left end of every system with more than one " +
-                        "staff.")
+            title: qsTrc("notation/engravingoptions", "Several staves: line at the start")
+            hint: qsTrc("notation/engravingoptions", "It joins all staves at the left.")
         }
     }
 
     EoSection {
         title: qsTrc("notation/engravingoptions", "Before a start repeat with a new key or time signature")
         hint: qsTrc("notation/engravingoptions",
-                    "These three settings act only at a start repeat barline; double barlines before ordinary " +
-                    "changes are set under Clefs, key and time signatures.")
+                    "Only at start-repeat barlines. For other changes, see ‘Clefs, key & time signatures’.")
         music: "c''2 c''2 \\bar \".|:\" \\key 2 \\time 3/4 c''2. | c''2."
 
         EoToggle {
             sid: "barlineBeforeSigChange"
-            title: qsTrc("notation/editstyle/barlines", "Show barline before key and time signature changes")
-            hint: qsTrc("notation/engravingoptions",
-                        "When a measure opening with a start repeat also brings a new key or time signature, a " +
-                        "barline closes the measure before, in front of the signatures; off, they follow the last " +
-                        "note with no barline.")
+            title: qsTrc("notation/engravingoptions", "Close the measure with a barline first")
+            hint: qsTrc("notation/engravingoptions", "Off: the new key or time follows the last note directly.")
         }
 
         EoToggle {
             sid: "doubleBarlineBeforeKeySig"
             music: "c''2 \\bar \".|:\" \\key 2 c''2"
             musicStyle: ({ barlineBeforeSigChange: true })
-            title: qsTrc("notation/editstyle/barlines", "Use double barline before key signatures")
-            hint: qsTrc("notation/engravingoptions",
-                        "That barline is a double barline when the key changes. Only with ‘Show barline before key " +
-                        "and time signature changes’ on.")
+            title: qsTrc("notation/engravingoptions", "Double before a key signature")
+            hint: qsTrc("notation/engravingoptions", "Only with the option above.")
             enabled: Boolean(page.value("barlineBeforeSigChange"))
         }
 
@@ -162,10 +145,8 @@ EoPage {
             sid: "doubleBarlineBeforeTimeSig"
             music: "c''2 \\bar \".|:\" \\time 3/4 c''2."
             musicStyle: ({ barlineBeforeSigChange: true })
-            title: qsTrc("notation/editstyle/barlines", "Use double barline before time signatures")
-            hint: qsTrc("notation/engravingoptions",
-                        "That barline is a double barline when the time signature changes. Only with ‘Show barline " +
-                        "before key and time signature changes’ on.")
+            title: qsTrc("notation/engravingoptions", "Double before a time signature")
+            hint: qsTrc("notation/engravingoptions", "Only with ‘Close the measure with a barline first’.")
             enabled: Boolean(page.value("barlineBeforeSigChange"))
         }
     }
@@ -207,59 +188,51 @@ EoPage {
 
         EoToggle {
             sid: "maskBarlinesForText"
-            title: qsTrc("EditStyleBase", "Mask barlines when intersecting text")
+            title: qsTrc("notation/engravingoptions", "Break barlines at text")
             hint: qsTrc("notation/engravingoptions",
-                        "A barline which joins two staves is broken off where it would run through a text between " +
-                        "them, such as a dynamic or a lyric; off, only a text whose own ‘Mask barlines’ property is " +
-                        "on does this.")
+                        "Where a barline between two staves would run through a dynamic, lyrics or other text. Off: " +
+                        "only for text which asks for it itself.")
         }
 
         EoNumber {
             sid: "maskBarlinesCollisionPadding"
             music: "\\staves 2 \\spanBarlines \\staff 2 g2 g2^\"dolce\" \\bar \"||\" g2"
             musicStyle: ({ maskBarlinesForText: true, measureSpacing: 1.4 })
-            title: qsTrc("notation/engravingoptions", "Distance at which a barline is broken")
-            hint: qsTrc("notation/engravingoptions",
-                        "A barline which passes closer than this to a text is broken there, even if it does not " +
-                        "touch it; given for 10 pt text and growing with the text size.")
+            title: qsTrc("notation/engravingoptions", "Break when text is closer than")
+            hint: qsTrc("notation/engravingoptions", "At a font size of 10 pt; grows with the font.")
             max: 2
         }
 
         EoNumber {
             sid: "maskBarlinesPadding"
             musicStyle: ({ maskBarlinesForText: true })
-            title: qsTrc("notation/engravingoptions", "Gap between text and barline")
+            title: qsTrc("notation/engravingoptions", "Gap above and below the text")
             hint: qsTrc("notation/engravingoptions",
-                        "White space left between the text and the ends of the broken barline; given for 10 pt text " +
-                        "and growing with the text size. Framed text gets no extra gap.")
+                        "At a font size of 10 pt; grows with the font. None around framed text.")
             max: 3
         }
 
         EoNumber {
             sid: "maskBarlinesPaddingMin"
             musicStyle: ({ maskBarlinesForText: true, maskBarlinesPadding: 0.0 })
-            title: qsTrc("notation/engravingoptions", "Smallest gap")
-            hint: qsTrc("notation/engravingoptions",
-                        "The gap between text and barline never becomes smaller than this, however small the text.")
+            title: qsTrc("notation/engravingoptions", "Gap, at least")
+            hint: qsTrc("notation/engravingoptions", "However small the font.")
             max: 3
         }
 
         EoNumber {
             sid: "maskBarlinesPaddingMax"
             musicStyle: ({ maskBarlinesForText: true, maskBarlinesPadding: 1.5 })
-            title: qsTrc("notation/engravingoptions", "Largest gap")
-            hint: qsTrc("notation/engravingoptions",
-                        "The gap between text and barline never becomes larger than this, however large the text.")
+            title: qsTrc("notation/engravingoptions", "Gap, at most")
+            hint: qsTrc("notation/engravingoptions", "However large the font.")
             max: 5
         }
 
         EoNumber {
             sid: "maskBarlinesMinFragmentLength"
             musicStyle: ({ maskBarlinesForText: true, maskBarlinesPadding: 0.25 })
-            title: qsTrc("notation/engravingoptions", "Shortest piece of barline left standing")
-            hint: qsTrc("notation/engravingoptions",
-                        "A stub of barline shorter than this, between two texts or between a text and the end of the " +
-                        "barline, is removed as well.")
+            title: qsTrc("notation/engravingoptions", "Drop pieces shorter than")
+            hint: qsTrc("notation/engravingoptions", "Pieces of barline left between two texts or at the end.")
             max: 3
         }
     }

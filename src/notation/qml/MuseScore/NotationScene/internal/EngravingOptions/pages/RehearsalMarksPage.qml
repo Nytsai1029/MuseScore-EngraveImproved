@@ -40,8 +40,7 @@ EoPage {
         EoChoice {
             sid: "rehearsalMarkPlacement"
             title: qsTrc("EditStyleBase", "Position:")
-            hint: qsTrc("notation/engravingoptions",
-                        "Side of the staff on which rehearsal marks are placed, unless one is flipped by hand.")
+            hint: qsTrc("notation/engravingoptions", "Those which were flipped by hand stay.")
             choices: [
                 { value: 0, title: qsTrc("notation/engravingoptions", "Above") },
                 { value: 1, title: qsTrc("notation/engravingoptions", "Below") }
@@ -50,9 +49,7 @@ EoPage {
 
         EoGrid {
             hint: qsTrc("notation/engravingoptions",
-                        "Offset: X moves the mark to the right, Y moves it down from the top staff line (above the " +
-                        "staff) or from the bottom staff line (below the staff), so a Y of −2 above means 2 sp over " +
-                        "the staff.")
+                        "Offset: sideways, and up or down from the nearest staff line; negative is up.")
             rowTitles: [
                 qsTrc("notation/engravingoptions", "Offset")
             ]
@@ -82,10 +79,8 @@ EoPage {
             sid: "rehearsalMarkMinDistance"
             music: "c''1 | a''4 \\mark \"B\" c'''4 e'''4 c'''4"
             musicStyle: ({ rehearsalMarkPlacement: 0 })
-            title: qsTrc("notation/engravingoptions", "Minimum distance from notes and signs")
-            hint: qsTrc("notation/engravingoptions",
-                        "Least vertical gap between a rehearsal mark and the notes or other signs which lie between " +
-                        "it and the staff.")
+            title: qsTrc("notation/engravingoptions", "Least gap to notes and signs")
+            hint: qsTrc("notation/engravingoptions", "Vertical.")
             min: -100
             step: 0.5
             decimals: 1
@@ -95,11 +90,9 @@ EoPage {
             sid: "rehearsalMarkTimeSigMargin"
             music: "c''1 | \\time 3/4 c''4 \\mark \"B\" e''4 g''4"
             musicStyle: ({ timeSigPlacement: 1 })
-            title: qsTrc("notation/engravingoptions", "Gap to a time signature above the staves")
+            title: qsTrc("notation/engravingoptions", "To a time signature above the staves")
             hint: qsTrc("notation/engravingoptions",
-                        "Where time signatures are placed above the staves, a rehearsal mark is moved to the right " +
-                        "until it clears the time signature by this much, given as a multiple of the x-height of its " +
-                        "font.")
+                        "The mark moves to its right. In heights of a small x of its font.")
             max: 5
             step: 0.1
         }
@@ -107,12 +100,8 @@ EoPage {
         EoToggle {
             sid: "rehearsalMarkAfterHeaderAtSystemStart"
             music: "\\key 2 \\time 4/4 d''4 \\mark \"A\" fis''4 a''4 fis''4"
-            title: qsTrc("notation/engravingoptions",
-                         "At the start of a system, place after the clef and key signature")
-            hint: qsTrc("notation/engravingoptions",
-                        "A rehearsal mark on the first note of a system starts where the clef, key signature and " +
-                        "time signature end; off, it starts at the left end of the staff, like a rehearsal mark over " +
-                        "a barline.")
+            title: qsTrc("notation/engravingoptions", "At the start of a system, after clef and key")
+            hint: qsTrc("notation/engravingoptions", "Off: at the left end of the staff.")
         }
 
         EoLink {

@@ -56,6 +56,10 @@ QtObject {
     //! page); no one: the music alone
     property string previewScope: ""
 
+    //! NOTE: false for a value whose measure the preview would draw at the wrong place (it finds by itself what a
+    //! distance is measured between)
+    property bool showsDimension: true
+
     //! NOTE: draw Bezier control polygons and control points on slurs and ties in the preview
     property bool showsControlPoints: false
 

@@ -41,25 +41,22 @@ EoPage {
             sid: "fermataPosAbove"
             title: qsTrc("notation/engravingoptions", "Position above the staff")
             hint: qsTrc("notation/engravingoptions",
-                        "Horizontal shift and height of a fermata placed above, measured from the top staff line " +
-                        "(negative is up); notes and signs in the way still push it further out.")
+                        "Sideways, and from the top staff line; negative is up. Notes and signs push it further.")
         }
 
         EoOffset {
             sid: "fermataPosBelow"
             title: qsTrc("notation/engravingoptions", "Position below the staff")
             hint: qsTrc("notation/engravingoptions",
-                        "Horizontal shift and depth of a fermata placed below, measured from the bottom staff line " +
-                        "(positive is down); notes and signs in the way still push it further out.")
+                        "Sideways, and from the bottom staff line; positive is down. Notes and signs push it " +
+                        "further.")
         }
 
         EoNumber {
             sid: "fermataMinDistance"
             music: "a''2 \\fermata c''2 \\fermata"
-            title: qsTrc("notation/engravingoptions", "Minimum distance from notes and signs")
-            hint: qsTrc("notation/engravingoptions",
-                        "Least vertical gap between a fermata and the note, articulations or other signs which lie " +
-                        "between it and the staff.")
+            title: qsTrc("notation/engravingoptions", "Least gap to notes and signs")
+            hint: qsTrc("notation/engravingoptions", "Vertical.")
             max: 1000
             step: 0.2
         }

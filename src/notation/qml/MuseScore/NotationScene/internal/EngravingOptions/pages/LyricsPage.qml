@@ -40,8 +40,7 @@ EoPage {
         EoChoice {
             sid: "lyricsPlacement"
             title: qsTrc("EditStyleBase", "Position:")
-            hint: qsTrc("notation/engravingoptions",
-                        "The side of the staff on which lyrics are placed unless a syllable is set otherwise.")
+            hint: qsTrc("notation/engravingoptions", "Syllables which were set by hand stay.")
             choices: [
                 { value: 0, title: qsTrc("notation/engravingoptions", "Above") },
                 { value: 1, title: qsTrc("notation/engravingoptions", "Below") }
@@ -51,10 +50,8 @@ EoPage {
         EoNumber {
             sid: "lyricsLineHeight"
             music: "c''4_\"1. Glo-\"_\"2. Ky-\" d''4_\"ri-\"_\"ri-\" e''2_\"a\"_\"e\""
-            title: qsTrc("EditStyleBase", "Line height (% of text size):")
-            hint: qsTrc("notation/engravingoptions",
-                        "Distance from the baseline of one verse to that of the next; 100 % is the natural line " +
-                        "spacing of the lyrics font.")
+            title: qsTrc("notation/engravingoptions", "Distance between verses")
+            hint: qsTrc("notation/engravingoptions", "100 % is the line height of the font.")
             min: 50
             max: 1000
             step: 1.0
@@ -65,40 +62,33 @@ EoPage {
         EoNumber {
             sid: "lyricsMinDistance"
             music: "c''8_\"Glo-\" d''8_\"ri-\" e''8_\"a\" f''8_\"in\" g''2_\"excelsis\""
-            title: qsTrc("notation/engravingoptions", "Minimum space between syllables")
-            hint: qsTrc("notation/engravingoptions",
-                        "Least horizontal gap between two neighbouring syllables of a verse; the notes are moved " +
-                        "apart to keep it.")
+            title: qsTrc("notation/engravingoptions", "Syllable to syllable")
+            hint: qsTrc("notation/engravingoptions", "Least gap; the notes move apart to keep it.")
             min: -100
         }
 
         EoToggle {
             sid: "lyricsAlignVerseNumber"
             music: "c''4_\"1. Glo-\"_\"2. Ky-\" d''4_\"ri-\"_\"ri-\" e''2_\"a\"_\"e\""
-            title: qsTrc("notation/engravingoptions", "Align verse numbers")
+            title: qsTrc("notation/engravingoptions", "Verse numbers stand to the left")
             hint: qsTrc("notation/engravingoptions",
-                        "A verse number or punctuation in front of a syllable hangs to the left and the word itself " +
-                        "is aligned with the note, so that the first words of all verses line up; off centres number " +
-                        "and word together.")
+                        "The word itself lines up with the note. Off: number and word are centered together.")
         }
 
         EoToggle {
             sid: "lyricsAvoidBarlines"
             music: "\\staves 2 \\spanBarlines c''2 c''2_\"Hallelujah\" | c''1_\"Amen\""
-            title: qsTrc("EditStyleBase", "Avoid barlines")
+            title: qsTrc("notation/engravingoptions", "Keep syllables off barlines")
             hint: qsTrc("notation/engravingoptions",
-                        "Where barlines run between the staves, a syllable is kept clear of the barline: the notes " +
-                        "are moved apart rather than letting text and barline overprint.")
+                        "Where a barline joins the staves, the notes move apart instead.")
         }
 
         EoNumber {
             sid: "lyricsAvoidBarlinesPadding"
             music: "\\staves 2 \\spanBarlines c''2 c''2_\"Hallelujah\" | c''1_\"Amen\""
             musicStyle: ({ lyricsAvoidBarlines: true })
-            title: qsTrc("notation/engravingoptions", "Distance from barlines")
-            hint: qsTrc("notation/engravingoptions",
-                        "With ‘Avoid barlines’ on: the gap kept between a syllable and the barline, as a multiple of " +
-                        "the height of a small letter x of the lyrics font.")
+            title: qsTrc("notation/engravingoptions", "To the barline")
+            hint: qsTrc("notation/engravingoptions", "In heights of a small x of the lyrics.")
             max: 3
             step: 0.05
             enabled: Boolean(page.value("lyricsAvoidBarlines"))
@@ -143,10 +133,8 @@ EoPage {
             sid: "lyricsMinTopDistance"
             music: "a4_\"Glo-\" g4_\"ri-\" f2_\"a\""
             musicStyle: ({ lyricsPlacement: 1 })
-            title: qsTrc("notation/engravingoptions", "Minimum distance from the notes of their own staff")
-            hint: qsTrc("notation/engravingoptions",
-                        "Least vertical gap between the lyrics and the notes, stems, slurs and other signs of the " +
-                        "staff they belong to; applies above and below alike.")
+            title: qsTrc("notation/engravingoptions", "To the notes of their own staff")
+            hint: qsTrc("notation/engravingoptions", "Least vertical gap, above and below the staff.")
             min: -100
             step: 0.5
             decimals: 1
@@ -156,10 +144,8 @@ EoPage {
             sid: "lyricsMinBottomDistance"
             music: "\\staves 2 c''4_\"1. Glo-\"_\"2. Ky-\" d''4_\"ri-\"_\"ri-\" e''2_\"a\"_\"e\""
             musicStyle: ({ lyricsPlacement: 1 })
-            title: qsTrc("notation/engravingoptions", "Minimum distance from the neighbouring staff")
-            hint: qsTrc("notation/engravingoptions",
-                        "Least vertical gap between the lyrics and the staff on their far side: the next staff down " +
-                        "for lyrics below, the next staff up for lyrics above.")
+            title: qsTrc("notation/engravingoptions", "To the next staff")
+            hint: qsTrc("notation/engravingoptions", "Least vertical gap, on the side away from their own staff.")
             min: -100
             step: 0.5
             decimals: 1
@@ -179,19 +165,17 @@ EoPage {
             sid: "lyricsDashMinLength"
             music: "c''8_\"Glo-\" d''8_\"ri-\" e''8_\"a\" f''8 g''2"
             musicStyle: ({ lyricsDashForce: true })
-            title: qsTrc("notation/engravingoptions", "Minimum dash length")
+            title: qsTrc("notation/engravingoptions", "Shortest dash")
             hint: qsTrc("notation/engravingoptions",
-                        "A dash is never drawn shorter than this; where two syllables stand closer, the dash is left " +
-                        "out, or the notes are moved apart if ‘Omit dash when space is limited’ is off.")
+                        "With less room it is left out, or the notes move apart; see ‘Leave out a dash which does " +
+                        "not fit’.")
             max: 9.99
         }
 
         EoNumber {
             sid: "lyricsDashMaxLength"
-            title: qsTrc("notation/engravingoptions", "Maximum dash length")
-            hint: qsTrc("notation/engravingoptions",
-                        "The length of a dash where there is room for it; in a narrower gap the dash is as long as " +
-                        "the gap allows.")
+            title: qsTrc("notation/engravingoptions", "Longest dash")
+            hint: qsTrc("notation/engravingoptions", "Used where there is enough room.")
             min: 0.05
             max: 9.99
         }
@@ -205,10 +189,8 @@ EoPage {
 
         EoNumber {
             sid: "lyricsDashYposRatio"
-            title: qsTrc("notation/engravingoptions", "Vertical position (% of text x-height)")
-            hint: qsTrc("notation/engravingoptions",
-                        "Height of the dash above the baseline of the text: 50 % puts it at half the height of a " +
-                        "small letter x.")
+            title: qsTrc("notation/engravingoptions", "Height of the dash")
+            hint: qsTrc("notation/engravingoptions", "50 % is half the height of a small x.")
             max: 200
             step: 5
             decimals: 0
@@ -218,9 +200,8 @@ EoPage {
         EoNumber {
             sid: "lyricsDashPad"
             music: "c''8_\"Glo-\" d''8_\"ri-\" e''4_\"a\""
-            title: qsTrc("notation/engravingoptions", "Minimum gap between dash and syllable")
-            hint: qsTrc("notation/engravingoptions",
-                        "Least white space between a dash and the syllables on either side of it.")
+            title: qsTrc("notation/engravingoptions", "Dash to syllable")
+            hint: qsTrc("notation/engravingoptions", "Least gap.")
             max: 1
             step: 0.01
         }
@@ -229,10 +210,8 @@ EoPage {
             sid: "lyricsDashMaxDistance"
             music: "c''1_\"Glo-\" | d''1 | e''1_\"ri\""
             musicStyle: ({ lyricsLimitDashCount: false, minMeasureWidth: 11.5 })
-            title: qsTrc("notation/engravingoptions", "Maximum distance between dashes")
-            hint: qsTrc("notation/engravingoptions",
-                        "Across a wide gap between two syllables the dash is repeated, so that two dashes are never " +
-                        "further apart than this.")
+            title: qsTrc("notation/engravingoptions", "Dash to dash, at most")
+            hint: qsTrc("notation/engravingoptions", "Over a long distance the dash is repeated this often.")
             min: 1
             step: 1
             decimals: 0
@@ -242,17 +221,14 @@ EoPage {
             sid: "lyricsLimitDashCount"
             musicStyle: ({ lyricsDashMaxDistance: 2 })
             title: qsTrc("notation/engravingoptions", "Limit the number of dashes")
-            hint: qsTrc("notation/engravingoptions",
-                        "Off, a long gap gets as many dashes as ‘Maximum distance between dashes’ calls for.")
+            hint: qsTrc("notation/engravingoptions", "Off: as many as the distance above asks for.")
         }
 
         EoNumber {
             sid: "lyricsMaxDashCount"
             musicStyle: ({ lyricsLimitDashCount: true, lyricsDashMaxDistance: 2 })
-            title: qsTrc("notation/engravingoptions", "Maximum number of dashes")
-            hint: qsTrc("notation/engravingoptions",
-                        "Between two syllables no more dashes than this are drawn, however wide the gap. Only with " +
-                        "‘Limit the number of dashes’ on.")
+            title: qsTrc("notation/engravingoptions", "At most")
+            hint: qsTrc("notation/engravingoptions", "Between two syllables. Only with the option above.")
             min: 1
             max: 99
             step: 1
@@ -263,30 +239,26 @@ EoPage {
         EoToggle {
             sid: "lyricsDashForce"
             music: "c''8_\"Glo-\" d''8_\"ri-\" e''8_\"a\" f''8 g''2"
-            title: qsTrc("notation/engravingoptions", "Omit dash when space is limited")
+            title: qsTrc("notation/engravingoptions", "Leave out a dash which does not fit")
             hint: qsTrc("notation/engravingoptions",
-                        "When two syllables of a word stand too close for a dash of the minimum length, the dash is " +
-                        "left out; off moves the notes apart so that every divided word shows its dash.")
+                        "Off: the notes move apart so that every divided word has its dash.")
             inverted: true
         }
 
         EoToggle {
             sid: "lyricsCenterDashedSyllables"
-            music: "c''4_\"1. Glo-\"_\"2. Ky-\" d''4_\"ri-\"_\"ri-\" e''2_\"a\"_\"e\""
-            title: qsTrc("notation/engravingoptions", "Never left-align syllables followed by dashes")
+            music: "r4 c''4_\"Glo-\" d''4( e''4) f''2_\"ri-\" g''2_\"a\""
+            title: qsTrc("notation/engravingoptions", "Center syllables with dashes under their note")
             hint: qsTrc("notation/engravingoptions",
-                        "A syllable which is held over several notes and continues with a dash stays centred under " +
-                        "its first note; off aligns it like a syllable with an extension line.")
+                        "When sung over several notes. Off: aligned like syllables with an extension line.")
         }
 
         EoToggle {
             sid: "lyricsShowDashIfSyllableOnFirstNote"
             music: "c''1_\"Glo-\" \\break d''1_\"ri\""
             systemWidth: 16
-            title: qsTrc("notation/engravingoptions", "Restate dash before syllable on first note of the system")
-            hint: qsTrc("notation/engravingoptions",
-                        "When a word is divided at a system break and its next syllable falls on the first note of " +
-                        "the new system, a dash is drawn in front of that syllable as well.")
+            title: qsTrc("notation/engravingoptions", "Repeat the dash at the start of a system")
+            hint: qsTrc("notation/engravingoptions", "When a word goes on with the first note of the new system.")
         }
 
         EoChoice {
@@ -294,10 +266,7 @@ EoPage {
             music: "c''1_\"Glo-\" \\break d''2 e''2_\"ri\""
             systemWidth: 16
             title: qsTrc("notation/engravingoptions", "Dash at the start of a system")
-            hint: qsTrc("notation/engravingoptions",
-                        "Where the dash stands when a word continues from the system before: centred between the " +
-                        "start of the music and the next syllable, right after the clef and key signature, or under " +
-                        "the first note.")
+            hint: qsTrc("notation/engravingoptions", "Where that dash stands.")
             presentation: "dropdown"
             choices: [
                 { value: 0, title: qsTrc("notation/engravingoptions", "Standard") },
@@ -309,10 +278,8 @@ EoPage {
         EoToggle {
             sid: "lyricsDashFirstAndLastGapAreHalf"
             musicStyle: ({ lyricsDashMaxDistance: 2, lyricsLimitDashCount: false })
-            title: qsTrc("notation/engravingoptions", "Halve the gap before the first and after the last dash")
-            hint: qsTrc("notation/engravingoptions",
-                        "When several dashes fill a gap, the space between a syllable and the dash nearest to it is " +
-                        "half the space between two dashes; off makes all the spaces equal.")
+            title: qsTrc("notation/engravingoptions", "Half gaps next to the syllables")
+            hint: qsTrc("notation/engravingoptions", "Off: all gaps are equal.")
             enabled: !Boolean(page.value("lyricsLimitDashCount")) || page.value("lyricsMaxDashCount") > 1
         }
     }
@@ -325,7 +292,7 @@ EoPage {
             sid: "lyricsMelismaAlign"
             title: qsTrc("EditStyleBase", "Alignment of syllables with an extension line:")
             hint: qsTrc("notation/engravingoptions",
-                        "How a syllable followed by an extension line is aligned to its first note.")
+                        "How a syllable with an extension line stands at its first note.")
             choices: [
                 { value: "left,baseline", title: qsTrc("notation/engravingoptions", "Left") },
                 { value: "center,baseline", title: qsTrc("notation/engravingoptions", "Center") },
@@ -337,10 +304,9 @@ EoPage {
             sid: "lyricsMelismaMinLength"
             music: "c''16_\"Ah__\" d''16 e''8_\"men\" f''4 g''2"
             musicStyle: ({ lyricsMelismaForce: true })
-            title: qsTrc("notation/engravingoptions", "Minimum length")
+            title: qsTrc("notation/engravingoptions", "Shortest line")
             hint: qsTrc("notation/engravingoptions",
-                        "An extension line which would be shorter than this is left out, or drawn at this length if " +
-                        "‘Omit extension line when space is limited’ is off.")
+                        "Shorter lines are left out; see ‘Leave out a line which does not fit’.")
             step: 0.1
         }
 
@@ -353,9 +319,7 @@ EoPage {
 
         EoNumber {
             sid: "lyricsMelismaPad"
-            title: qsTrc("notation/engravingoptions", "Gap between syllable and line")
-            hint: qsTrc("notation/engravingoptions",
-                        "White space between the end of a syllable and the start of its extension line.")
+            title: qsTrc("notation/engravingoptions", "Syllable to line")
             max: 1
             step: 0.01
         }
@@ -363,29 +327,23 @@ EoPage {
         EoToggle {
             sid: "lyricsMelismaForce"
             music: "c''16_\"Ah__\" d''16 e''8_\"men\" f''4 g''2"
-            title: qsTrc("EditStyleBase", "Omit extension line when space is limited")
-            hint: qsTrc("notation/engravingoptions",
-                        "When the notes of a melisma stand too close for a line of the minimum length, the line is " +
-                        "left out; off moves the notes apart so that every melisma shows its line.")
+            title: qsTrc("notation/engravingoptions", "Leave out a line which does not fit")
+            hint: qsTrc("notation/engravingoptions", "Off: the notes move apart to make room for it.")
             inverted: true
         }
 
         EoNumber {
             sid: "lyricsMelismaEndNoteheadWidthRatio"
-            title: qsTrc("notation/engravingoptions", "End of the line on the last note")
-            hint: qsTrc("notation/engravingoptions",
-                        "Where the line ends on the last note of the melisma, as a fraction of the notehead width " +
-                        "from its left edge: 1 is the right edge of the notehead, 0.5 its middle.")
+            title: qsTrc("notation/engravingoptions", "Where the line ends on the last note")
+            hint: qsTrc("notation/engravingoptions", "1: right edge of the notehead. 0.5: its middle.")
             max: 2
             step: 0.05
         }
 
         EoNumber {
             sid: "lyricsMelismaYOffset"
-            title: qsTrc("notation/engravingoptions", "Vertical position of the line")
-            hint: qsTrc("notation/engravingoptions",
-                        "Raises (negative) or lowers (positive) extension lines from their normal place, where the " +
-                        "lower edge of the line lies on the baseline of the text. Dashes are not affected.")
+            title: qsTrc("notation/engravingoptions", "Raise or lower the line")
+            hint: qsTrc("notation/engravingoptions", "From the bottom of the letters; negative is up.")
             min: -2
             max: 2
             step: 0.05

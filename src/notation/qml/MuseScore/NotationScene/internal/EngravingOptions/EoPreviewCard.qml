@@ -48,7 +48,8 @@ Rectangle {
     property alias isDraggable: preview.isDraggable
     property alias showsHandles: preview.showsHandles
     property alias showsControlPoints: preview.showsControlPoints
-    property alias showingProbed: preview.showingProbed
+    property alias showsDimension: preview.showsDimension
+    property alias dimensionText: preview.dimensionText
     property alias showingDefault: preview.showingDefault
     property alias dragMinimum: preview.dragMinimum
     property alias dragMaximum: preview.dragMaximum
@@ -60,6 +61,11 @@ Rectangle {
     readonly property alias hasEffect: preview.hasEffect
     readonly property alias hasHandle: preview.hasHandle
     readonly property alias activeProbeValue: preview.activeProbeValue
+    readonly property alias isDimensionHorizontal: preview.isDimensionHorizontal
+    readonly property alias hasDimension: preview.hasDimension
+    readonly property alias shownValue: preview.shownValue
+    readonly property alias changeDetail: preview.changeDetail
+    readonly property bool isShowingChange: preview.demo > 0
     readonly property alias isDragging: preview.isDragging
     readonly property alias dragValue: preview.dragValue
 
@@ -83,6 +89,57 @@ Rectangle {
 
     readonly property bool compareHeld: showHud && hudCompareBtn.held
     readonly property bool defaultHeld: showHud && hudDefaultBtn.held
+
+    //! NOTE: shows once what the option does: the value goes to the one it is shown with, stays there for a moment and
+    //! comes back
+    function demonstrate() {
+        if (AtStyle.reduceMotion || !preview.hasEffect || preview.isDragging || compareHeld || defaultHeld) {
+            return
+        }
+        changeAnim.stop()
+        demonstration.restart()
+    }
+
+    function stopDemonstration() {
+        demonstration.stop()
+        changeAnim.stop()
+        preview.demo = 0
+    }
+
+    function moveToChange(position) {
+        demonstration.stop()
+        changeAnim.stop()
+        if (AtStyle.reduceMotion) {
+            preview.demo = position
+            return
+        }
+        changeAnim.to = position
+        changeAnim.start()
+    }
+
+    onCompareHeldChanged: moveToChange(compareHeld ? 1 : 0)
+
+    onDefaultHeldChanged: {
+        if (defaultHeld) {
+            stopDemonstration()
+        }
+    }
+
+    NumberAnimation {
+        id: changeAnim
+        target: preview
+        property: "demo"
+        duration: 380
+        easing.type: Easing.InOutCubic
+    }
+
+    SequentialAnimation {
+        id: demonstration
+
+        NumberAnimation { target: preview; property: "demo"; to: 1; duration: 620; easing.type: Easing.InOutCubic }
+        PauseAnimation { duration: 420 }
+        NumberAnimation { target: preview; property: "demo"; to: 0; duration: 480; easing.type: Easing.InOutCubic }
+    }
 
     function clearCompareToggles() {
         hudCompareBtn.keyToggled = false
@@ -260,6 +317,12 @@ Rectangle {
                 height: Math.max(flick.height - root.padding - root.bottomContentPadding, contentSize.height)
 
                 accentColor: AtStyle.accent
+                dimensionFont: AtStyle.tabularFont(11, Font.DemiBold)
+
+                onDemoInterrupted: {
+                    demonstration.stop()
+                    changeAnim.stop()
+                }
 
                 onMusicChanged: {
                     flick.pendingScrollToChange = false
@@ -281,7 +344,7 @@ Rectangle {
                 onProbeValueChanged: root.markHudBackdropDirty(360, true)
                 onShowsHandlesChanged: root.markHudBackdropDirty(360, true)
                 onShowsControlPointsChanged: root.markHudBackdropDirty(360, true)
-                onShowingProbedChanged: root.markHudBackdropDirty(360, true)
+                onDemoChanged: root.markHudBackdropDirty(260, false)
                 onShowingDefaultChanged: root.markHudBackdropDirty(360, true)
                 onAccentColorChanged: root.markHudBackdropDirty(360, true)
                 onEffectChanged: root.markHudBackdropDirty(360, true)

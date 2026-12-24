@@ -55,8 +55,7 @@ EoPage {
         EoNumber {
             sid: "voltaHook"
             title: qsTrc("notation/editstyle/voltas", "Hook height:")
-            hint: qsTrc("notation/engravingoptions",
-                        "Length of the vertical strokes which close the volta bracket at its ends.")
+            hint: qsTrc("notation/engravingoptions", "Of the short lines at both ends.")
             step: 0.1
         }
 
@@ -64,6 +63,7 @@ EoPage {
             sid: "voltaLineWidth"
             title: qsTrc("notation", "Line thickness:")
             step: 0.01
+            showsDimension: false
         }
 
         EoChoice {
@@ -81,8 +81,7 @@ EoPage {
             music: "\\volta \"1.\" 2 c''1 | c''1"
             musicStyle: ({ voltaLineStyle: 1 })
             title: qsTrc("notation/engravingoptions", "Dash length")
-            hint: qsTrc("notation/engravingoptions",
-                        "Length of each dash as a multiple of the line thickness. Only with the line style ‘Dashed’.")
+            hint: qsTrc("notation/engravingoptions", "In line thicknesses.")
             min: 0.1
             max: 100
             step: 0.1
@@ -94,9 +93,7 @@ EoPage {
             music: "\\volta \"1.\" 2 c''1 | c''1"
             musicStyle: ({ voltaLineStyle: 1, voltaDashLineLen: 3 })
             title: qsTrc("notation/engravingoptions", "Gap length")
-            hint: qsTrc("notation/engravingoptions",
-                        "Length of the gap between two dashes as a multiple of the line thickness. Only with the " +
-                        "line style ‘Dashed’.")
+            hint: qsTrc("notation/engravingoptions", "In line thicknesses.")
             min: 0.1
             max: 100
             step: 0.1
@@ -106,10 +103,8 @@ EoPage {
         EoNumber {
             sid: "voltaMinDistance"
             music: "c''2 c''2 | \\volta \"1.\" 1 c'''2 c''2"
-            title: qsTrc("notation/engravingoptions", "Minimum distance from notes and signs")
-            hint: qsTrc("notation/engravingoptions",
-                        "Least vertical gap between a volta and the notes or other signs which lie between it and " +
-                        "the staff.")
+            title: qsTrc("notation/engravingoptions", "Least gap to notes and signs")
+            hint: qsTrc("notation/engravingoptions", "Vertical.")
             step: 0.1
         }
 
@@ -127,8 +122,7 @@ EoPage {
             music: "\\key 3 \\volta \"1.\" 1 a'1 | a'1"
             title: qsTrc("notation/engravingoptions", "Start at the beginning of a system")
             hint: qsTrc("notation/engravingoptions",
-                        "Whether a volta which begins or continues at the start of a system starts over the key " +
-                        "signature or just before the first note, after the key signature.")
+                        "At the start of a system: above the key signature, or after it.")
             choices: [
                 { value: false, title: qsTrc("notation/editstyle/voltas", "After key signature") },
                 { value: true, title: qsTrc("notation/editstyle/voltas", "On key signature") }
@@ -140,8 +134,7 @@ EoPage {
             music: "c''2 | \\volta \"1.\" 1 c''2 \\bar \":|.\" \\volta \"2.\" 1 c''2"
             title: qsTrc("notation/engravingoptions", "End hook at an end repeat")
             hint: qsTrc("notation/engravingoptions",
-                        "Whether the hook of a volta which ends at an end repeat barline aligns to the left or the " +
-                        "right edge of the thick barline.")
+                        "Which side of the thick line of a repeat barline the hook meets.")
             choices: [
                 { value: false, title: qsTrc("notation/editstyle/voltas", "To right side of barlines") },
                 { value: true, title: qsTrc("notation/editstyle/voltas", "To left side of barlines") }

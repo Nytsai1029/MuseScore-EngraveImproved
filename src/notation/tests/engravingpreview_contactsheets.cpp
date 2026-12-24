@@ -32,6 +32,7 @@
 
 #include <QDir>
 #include <QFile>
+#include <QFontMetrics>
 #include <QImage>
 #include <QPainter>
 #include <QRegularExpression>
@@ -43,6 +44,7 @@
 #include "engraving/dom/mscore.h"
 #include "engraving/style/style.h"
 #include "engraving/types/types.h"
+#include "engraving/types/typesconv.h"
 
 #include "notation/view/engravingoptions/engravingpreviewrenderer.h"
 #include "notation/view/engravingoptions/previewoverlay.h"
@@ -156,18 +158,49 @@ std::optional<PropertyValue> probeOf(const SourceBlock& option, const MStyle& st
                                              dragMinimumOf(option), dragStepOf(option), axisOf(option));
 }
 
+QString formatUiValue(const QVariant& value)
+{
+    if (value.typeId() == QMetaType::QPointF) {
+        const QPointF p = value.toPointF();
+        return QString("%1,%2").arg(p.x(), 0, 'f', 2).arg(p.y(), 0, 'f', 2);
+    }
+    if (value.typeId() == QMetaType::QSizeF) {
+        const QSizeF s = value.toSizeF();
+        return QString("%1x%2").arg(s.width(), 0, 'f', 2).arg(s.height(), 0, 'f', 2);
+    }
+    return value.toString().replace('\t', ' ').replace('\n', ' ');
+}
+
 //! One option on a sheet: its picture, marked as the pane marks it
 struct Cell {
     QString sid;
     QImage image;
     bool probed = true;
     bool hasEffect = true;
+    QString measures;       // the items a distance is measured between
 };
 
-Cell cellOf(const QString& sid, const MusicInfo& music, const MStyle& style,
-            const std::vector<EngravingPreviewRenderer::Override>& overrides,
-            const std::optional<PropertyValue>& probe)
+//! What an option does to its music, as the pane finds it: a choice and a text are shown with a value of their own,
+//! any other option with a change which is large enough to be seen
+EngravingPreviewRenderer::Effect effectOf(EngravingPreviewRenderer& renderer, const SourceBlock& option,
+                                          const MusicInfo& music, const MStyle& style,
+                                          const std::vector<EngravingPreviewRenderer::Override>& overrides, StyleId id,
+                                          std::optional<PropertyValue>& probe)
 {
+    if (option.type == "EoText" || (option.type == "EoChoice" && choiceValuesOf(option).size() >= 2)) {
+        probe = probeOf(option, style, overrides, id);
+        return renderer.effectOf(style, overrides, id, *probe, music.systemWidth);
+    }
+
+    const EngravingPreviewRenderer::ProbeRange range { dragMaximumOf(option), dragMinimumOf(option),
+                                                       dragStepOf(option), axisOf(option) };
+    return renderer.clearEffectOf(style, overrides, id, range, music.systemWidth, probe);
+}
+
+Cell cellOf(const SourceBlock& option, const MusicInfo& music, const MStyle& style,
+            const std::vector<EngravingPreviewRenderer::Override>& overrides)
+{
+    const QString sid = option.sid();
     Cell cell;
     cell.sid = sid;
 
@@ -178,12 +211,8 @@ Cell cellOf(const QString& sid, const MusicInfo& music, const MStyle& style,
     renderer.setShowsPage(music.showsPage);
 
     const StyleId id = MStyle::styleIdx(muse::String::fromQString(sid));
-    EngravingPreviewRenderer::Effect effect;
-    if (probe) {
-        effect = renderer.effectOf(style, overrides, id, *probe, music.systemWidth);
-    } else {
-        renderer.layout(style, overrides, music.systemWidth, id);
-    }
+    std::optional<PropertyValue> probe;
+    const EngravingPreviewRenderer::Effect effect = effectOf(renderer, option, music, style, overrides, id, probe);
 
     const double pixels = music.showsPage ? PIXELS_PER_STAFF_SPACE_OF_A_PAGE : PIXELS_PER_STAFF_SPACE;
     const QImage picture = renderer.picture(pixels);
@@ -192,6 +221,8 @@ Cell cellOf(const QString& sid, const MusicInfo& music, const MStyle& style,
 
     const QColor accent(0x4A, 0x7D, 0xD9);
     PreviewOverlay::Ghost ghost;
+    const bool isClear = effect.shift >= (music.showsPage ? EngravingPreviewRenderer::CLEAR_SHIFT_ON_PAGE
+                                          : EngravingPreviewRenderer::CLEAR_SHIFT);
     if (probe && !effect.isEmpty() && !effect.afterChanged.empty()) {
         std::vector<EngravingPreviewRenderer::Override> probed = overrides;
         probed.push_back({ id, *probe });
@@ -213,6 +244,10 @@ Cell cellOf(const QString& sid, const MusicInfo& music, const MStyle& style,
     if (!ghost.isNull()) {
         bounds = bounds.united(QRectF(ghost.offset, ghost.image.deviceIndependentSize()));
     }
+    const bool showsDimension = effect.dimension && option.property("showsDimension").value_or(QString()) != "false";
+    if (showsDimension) {
+        bounds.adjust(-24.0, -24.0, 24.0, 24.0);
+    }
     const int padLeft = CELL_PADDING + static_cast<int>(std::ceil(std::max(0.0, -bounds.left())));
     const int padTop = CELL_PADDING + static_cast<int>(std::ceil(std::max(0.0, -bounds.top())));
     const int padRight
@@ -227,12 +262,33 @@ Cell cellOf(const QString& sid, const MusicInfo& music, const MStyle& style,
     PreviewOverlay overlay;
     overlay.accent = accent;
     const QPointF offset(padLeft, padTop);
-    for (const muse::RectF& box : effect.changed) {
-        const QRectF rect(box.left() * pixels + offset.x(), box.top() * pixels + offset.y(),
-                          box.width() * pixels, box.height() * pixels);
-        overlay.washes.push_back(PreviewOverlay::washRectFor(rect, pixels));
+    const auto rectOf = [&offset, pixels](const muse::RectF& box) {
+        return QRectF(box.left() * pixels + offset.x(), box.top() * pixels + offset.y(),
+                      box.width() * pixels, box.height() * pixels);
+    };
+    if (!isClear) {
+        for (const muse::RectF& box : effect.changed) {
+            overlay.washes.push_back(PreviewOverlay::washRectFor(rectOf(box), pixels));
+        }
     }
-    if (effect.hasHandle) {
+    if (showsDimension) {
+        const EngravingPreviewRenderer::Dimension& measured = *effect.dimension;
+        const double shift = measured.isHorizontal ? offset.x() : offset.y();
+        PreviewOverlay::Dimension dimension;
+        dimension.isHorizontal = measured.isHorizontal;
+        dimension.from = measured.from * pixels + shift;
+        dimension.to = measured.to * pixels + shift;
+        dimension.fromBox = rectOf(measured.fromBox);
+        dimension.toBox = rectOf(measured.toBox);
+        dimension.text = formatUiValue(styleValueToUi(id, EngravingPreviewRenderer::valueOf(style, overrides, id)));
+        overlay.font.setPixelSize(11);
+        PreviewOverlay::placeDimension(dimension, picture, offset,
+                                       PreviewOverlay::dimensionTextSize(dimension.text, overlay.font),
+                                       QRectF(cell.image.rect()));
+        overlay.dimension = dimension;
+        cell.measures = QString("%1–%2").arg(TConv::toXml(measured.fromType).ascii(),
+                                             TConv::toXml(measured.toType).ascii());
+    } else if (effect.hasHandle) {
         overlay.handle = PreviewOverlay::Handle {
             offset + QPointF(effect.anchor.x(), effect.anchor.y()) * pixels,
             QPointF(effect.direction.x(), effect.direction.y())
@@ -260,12 +316,6 @@ void writeSheets(const QDir& dir, const QString& pageCode, const std::vector<Cel
         return;
     }
 
-    int widest = 0;
-    for (const Cell& cell : cells) {
-        widest = std::max(widest, cell.image.width());
-    }
-    const int columnWidth = std::max(widest, 200);
-
     int page = 0;
     int x = 0;
     int y = 0;
@@ -289,9 +339,16 @@ void writeSheets(const QDir& dir, const QString& pageCode, const std::vector<Cel
     };
 
     beginSheet();
+    const auto captionOf = [](const Cell& cell) {
+        return cell.probed && !cell.hasEffect ? cell.sid + " — NO EFFECT"
+               : cell.measures.isEmpty() ? cell.sid : cell.sid + " [" + cell.measures + "]";
+    };
+
     for (const Cell& cell : cells) {
         const int cellHeight = cell.image.height() + CAPTION_GAP + CAPTION_HEIGHT + CELL_PADDING;
-        if (x + columnWidth > SHEET_WIDTH) {
+        const int captionWidth = QFontMetrics(QFont()).horizontalAdvance(captionOf(cell));
+        const int cellWidth = std::max(cell.image.width(), captionWidth) + CELL_PADDING;
+        if (x + cellWidth > SHEET_WIDTH) {
             x = 0;
             y += rowHeight;
             rowHeight = 0;
@@ -301,14 +358,13 @@ void writeSheets(const QDir& dir, const QString& pageCode, const std::vector<Cel
             beginSheet();
         }
 
-        painter.drawImage(x + (columnWidth - cell.image.width()) / 2, y + CELL_PADDING, cell.image);
+        painter.drawImage(x + (cellWidth - cell.image.width()) / 2, y + CELL_PADDING, cell.image);
 
         painter.setPen(cell.probed && !cell.hasEffect ? QColor(0xD9, 0x3A, 0x3A) : QColor(0x33, 0x33, 0x33));
-        painter.drawText(QRect(x, y + CELL_PADDING + cell.image.height() + CAPTION_GAP, columnWidth, CAPTION_HEIGHT),
-                         Qt::AlignHCenter,
-                         cell.probed && !cell.hasEffect ? cell.sid + " — NO EFFECT" : cell.sid);
+        painter.drawText(QRect(x, y + CELL_PADDING + cell.image.height() + CAPTION_GAP, cellWidth, CAPTION_HEIGHT),
+                         Qt::AlignHCenter, captionOf(cell));
 
-        x += columnWidth;
+        x += cellWidth;
         rowHeight = std::max(rowHeight, cellHeight);
     }
     endSheet();
@@ -367,7 +423,11 @@ TEST(Notation_EngravingPreviewContactSheets, DISABLED_ContactSheets)
 
                 const std::vector<EngravingPreviewRenderer::Override> overrides
                     = musicStyleOf(option, grid, section, page);
-                cells.push_back(cellOf(sid, music, style, overrides, probeOf(option, style, overrides, id)));
+                cells.push_back(cellOf(option, music, style, overrides));
+                if (!cells.back().measures.isEmpty() || !cells.back().hasEffect) {
+                    printf("MEASURE %s | %s | %s\n", qPrintable(sid), qPrintable(cells.back().measures),
+                           cells.back().hasEffect ? "" : "NO EFFECT");
+                }
             }
         }
 
@@ -378,19 +438,6 @@ TEST(Notation_EngravingPreviewContactSheets, DISABLED_ContactSheets)
 }
 
 namespace {
-QString formatUiValue(const QVariant& value)
-{
-    if (value.typeId() == QMetaType::QPointF) {
-        const QPointF p = value.toPointF();
-        return QString("%1,%2").arg(p.x(), 0, 'f', 2).arg(p.y(), 0, 'f', 2);
-    }
-    if (value.typeId() == QMetaType::QSizeF) {
-        const QSizeF s = value.toSizeF();
-        return QString("%1x%2").arg(s.width(), 0, 'f', 2).arg(s.height(), 0, 'f', 2);
-    }
-    return value.toString().replace('\t', ' ').replace('\n', ' ');
-}
-
 struct AuditMetrics {
     double widthSp = 0.0;
     double heightSp = 0.0;

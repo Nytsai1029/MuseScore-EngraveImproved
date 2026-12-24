@@ -40,8 +40,7 @@ EoPage {
         EoChoice {
             sid: "staffTextPlacement"
             title: qsTrc("EditStyleBase", "Position:")
-            hint: qsTrc("notation/engravingoptions",
-                        "Side of the staff on which staff text is placed, unless one is flipped by hand.")
+            hint: qsTrc("notation/engravingoptions", "Those which were flipped by hand stay.")
             choices: [
                 { value: 0, title: qsTrc("notation/engravingoptions", "Above") },
                 { value: 1, title: qsTrc("notation/engravingoptions", "Below") }
@@ -50,9 +49,7 @@ EoPage {
 
         EoGrid {
             hint: qsTrc("notation/engravingoptions",
-                        "Offset: X moves the text to the right, Y moves it down from the top staff line (above the " +
-                        "staff) or from the bottom staff line (below the staff), so a Y of −2 above means 2 sp over " +
-                        "the staff.")
+                        "Offset: sideways, and up or down from the nearest staff line; negative is up.")
             rowTitles: [
                 qsTrc("notation/engravingoptions", "Offset")
             ]
@@ -82,10 +79,8 @@ EoPage {
             sid: "staffTextMinDistance"
             music: "a''4^\"pizz.\" c'''4 e'''4 c'''4"
             musicStyle: ({ staffTextPlacement: 0 })
-            title: qsTrc("notation/engravingoptions", "Minimum distance from notes and signs")
-            hint: qsTrc("notation/engravingoptions",
-                        "Least vertical gap between a staff text and the notes or other signs which lie between it " +
-                        "and the staff.")
+            title: qsTrc("notation/engravingoptions", "Least gap to notes and signs")
+            hint: qsTrc("notation/engravingoptions", "Vertical.")
             min: -100
             step: 0.5
             decimals: 1
@@ -104,45 +99,35 @@ EoPage {
         EoToggle {
             sid: "snapToDynamics"
             music: "e4 \\p \\expression \"dolce\" c''4 e''4 c''4"
-            title: qsTrc("notation/engravingoptions", "Snap to dynamics")
-            hint: qsTrc("notation/engravingoptions",
-                        "Expression text beside a dynamic is set at the height of the dynamic, and the two then move " +
-                        "up or down together.")
+            title: qsTrc("notation/engravingoptions", "Expression text at the height of a dynamic")
+            hint: qsTrc("notation/engravingoptions", "Both move together.")
         }
 
         EoToggle {
             sid: "snapBeforeDynamics"
-            title: qsTrc("notation/engravingoptions", "Place expression before dynamic")
-            hint: qsTrc("notation/engravingoptions",
-                        "Off: expression text on the same note as a dynamic follows it (‘p dolce’). On: it stands " +
-                        "before it (‘dolce p’).")
+            title: qsTrc("notation/engravingoptions", "Expression text before the dynamic")
+            hint: qsTrc("notation/engravingoptions", "On: dolce p. Off: p dolce.")
         }
 
         EoOffset {
             sid: "expressionPosAbove"
             music: "\\instrument voice c''4 \\expression \"dolce\" e''4 g''4 e''4"
             title: qsTrc("notation/engravingoptions", "Offset above the staff")
-            hint: qsTrc("notation/engravingoptions",
-                        "Horizontal shift and height of expression text placed above, measured from the top staff " +
-                        "line (negative is up); notes and signs in the way still push it further out.")
+            hint: qsTrc("notation/engravingoptions", "Sideways, and from the top staff line; negative is up.")
         }
 
         EoOffset {
             sid: "expressionPosBelow"
             music: "c'4 \\expression \"dolce\" e'4 g'4 e'4"
             title: qsTrc("notation/engravingoptions", "Offset below the staff")
-            hint: qsTrc("notation/engravingoptions",
-                        "Horizontal shift and depth of expression text placed below, measured from the bottom staff " +
-                        "line (positive is down); notes and signs in the way still push it further out.")
+            hint: qsTrc("notation/engravingoptions", "Sideways, and from the bottom staff line; positive is down.")
         }
 
         EoNumber {
             sid: "expressionMinDistance"
             music: "a4 \\expression \"dolce\" f4 d4 f4"
-            title: qsTrc("notation/engravingoptions", "Minimum distance from notes and signs")
-            hint: qsTrc("notation/engravingoptions",
-                        "Least vertical gap between expression text and the notes or other signs which lie between " +
-                        "it and the staff.")
+            title: qsTrc("notation/engravingoptions", "Least gap to notes and signs")
+            hint: qsTrc("notation/engravingoptions", "Vertical.")
         }
 
         EoLink {
@@ -153,15 +138,13 @@ EoPage {
 
     EoSection {
         title: qsTrc("notation/engravingoptions", "System text")
-        hint: qsTrc("notation/engravingoptions",
-                    "Text which belongs to the whole system instead of one staff, and so appears in every part.")
+        hint: qsTrc("notation/engravingoptions", "It belongs to the whole system, so every part shows it.")
         music: "c''4 \\systemText \"Tutti\" e''4 g''4 e''4"
 
         EoChoice {
             sid: "systemTextPlacement"
             title: qsTrc("EditStyleBase", "Position:")
-            hint: qsTrc("notation/engravingoptions",
-                        "Side of the staff on which system text is placed, unless one is flipped by hand.")
+            hint: qsTrc("notation/engravingoptions", "Those which were flipped by hand stay.")
             choices: [
                 { value: 0, title: qsTrc("notation/engravingoptions", "Above") },
                 { value: 1, title: qsTrc("notation/engravingoptions", "Below") }
@@ -173,19 +156,16 @@ EoPage {
             musicStyle: ({ systemTextPlacement: 1 })
             title: qsTrc("notation/engravingoptions", "Offset below the staff")
             hint: qsTrc("notation/engravingoptions",
-                        "Horizontal shift and depth of system text placed below, measured from the bottom staff line " +
-                        "(positive is down); notes and signs in the way still push it further out. The offset above " +
-                        "the staff is the ‘Offset’ of the text style ‘System’.")
+                        "Sideways, and from the bottom staff line. Above the staff, the text style ‘System’ sets " +
+                        "it.")
         }
 
         EoNumber {
             sid: "systemTextMinDistance"
             music: "a''4 \\systemText \"Tutti\" c'''4 e'''4 c'''4"
             musicStyle: ({ systemTextPlacement: 0 })
-            title: qsTrc("notation/engravingoptions", "Minimum distance from notes and signs")
-            hint: qsTrc("notation/engravingoptions",
-                        "Least vertical gap between system text and the notes or other signs which lie between it " +
-                        "and the staff.")
+            title: qsTrc("notation/engravingoptions", "Least gap to notes and signs")
+            hint: qsTrc("notation/engravingoptions", "Vertical.")
         }
 
         EoLink {
@@ -197,16 +177,13 @@ EoPage {
     EoSection {
         title: qsTrc("notation/engravingoptions", "Instrument changes")
         music: "c''4 \\instrumentChange \"To flute\" e''4 g''4 e''4"
-        hint: qsTrc("notation/engravingoptions",
-                    "The text which tells a player to change to another instrument (‘To Piccolo’).")
+        hint: qsTrc("notation/engravingoptions", "As ‘To Piccolo’.")
 
         EoChoice {
             sid: "instrumentChangePlacement"
             music: "c''4 \\instrumentChange \"To flute\" e''4 g''4 e''4"
             title: qsTrc("EditStyleBase", "Position:")
-            hint: qsTrc("notation/engravingoptions",
-                        "Side of the staff on which instrument change texts are placed, unless one is flipped by " +
-                        "hand.")
+            hint: qsTrc("notation/engravingoptions", "Those which were flipped by hand stay.")
             choices: [
                 { value: 0, title: qsTrc("notation/engravingoptions", "Above") },
                 { value: 1, title: qsTrc("notation/engravingoptions", "Below") }
@@ -217,10 +194,8 @@ EoPage {
             sid: "instrumentChangeMinDistance"
             music: "a''4 \\instrumentChange \"To flute\" c'''4 e'''4 c'''4"
             musicStyle: ({ instrumentChangePlacement: 0 })
-            title: qsTrc("notation/engravingoptions", "Minimum distance from notes and signs")
-            hint: qsTrc("notation/engravingoptions",
-                        "Least vertical gap between an instrument change text and the notes or other signs which lie " +
-                        "between it and the staff.")
+            title: qsTrc("notation/engravingoptions", "Least gap to notes and signs")
+            hint: qsTrc("notation/engravingoptions", "Vertical.")
         }
 
         EoLink {
@@ -233,15 +208,13 @@ EoPage {
         title: qsTrc("notation/engravingoptions", "Harp pedal diagrams")
         music: "c''4 \\harpPedals e''4 g''4 e''4"
         hint: qsTrc("notation/engravingoptions",
-                    "The pedal setting of the harp is shown either as a diagram or as text (the note names of the " +
-                    "seven strings); each kind has its own values.")
+                    "As a drawing or as the names of the strings; each has its own settings.")
 
         EoChoice {
             sid: "harpPedalDiagramPlacement"
             music: "c''4 \\harpPedals e''4 g''4 e''4"
             title: qsTrc("notation/engravingoptions", "Diagram: position")
-            hint: qsTrc("notation/engravingoptions",
-                        "Side of the staff on which harp pedal diagrams are placed, unless one is flipped by hand.")
+            hint: qsTrc("notation/engravingoptions", "Those which were flipped by hand stay.")
             choices: [
                 { value: 0, title: qsTrc("notation/engravingoptions", "Above") },
                 { value: 1, title: qsTrc("notation/engravingoptions", "Below") }
@@ -252,19 +225,15 @@ EoPage {
             sid: "harpPedalDiagramMinDistance"
             music: "a''4 \\harpPedals c'''4 e'''4 c'''4"
             musicStyle: ({ harpPedalDiagramPlacement: 0 })
-            title: qsTrc("notation/engravingoptions", "Diagram: minimum distance from notes and signs")
-            hint: qsTrc("notation/engravingoptions",
-                        "Least vertical gap between a harp pedal diagram and the notes or other signs which lie " +
-                        "between it and the staff.")
+            title: qsTrc("notation/engravingoptions", "Diagram: least gap to notes and signs")
+            hint: qsTrc("notation/engravingoptions", "Vertical.")
         }
 
         EoChoice {
             sid: "harpPedalTextDiagramPlacement"
             music: "c''4 \\harpPedalsText e''4 g''4 e''4"
             title: qsTrc("notation/engravingoptions", "Text: position")
-            hint: qsTrc("notation/engravingoptions",
-                        "Side of the staff on which harp pedal settings written as text are placed, unless one is " +
-                        "flipped by hand.")
+            hint: qsTrc("notation/engravingoptions", "Those which were flipped by hand stay.")
             choices: [
                 { value: 0, title: qsTrc("notation/engravingoptions", "Above") },
                 { value: 1, title: qsTrc("notation/engravingoptions", "Below") }
@@ -275,10 +244,8 @@ EoPage {
             sid: "harpPedalTextDiagramMinDistance"
             music: "a''4 \\harpPedalsText c'''4 e'''4 c'''4"
             musicStyle: ({ harpPedalTextDiagramPlacement: 0 })
-            title: qsTrc("notation/engravingoptions", "Text: minimum distance from notes and signs")
-            hint: qsTrc("notation/engravingoptions",
-                        "Least vertical gap between a harp pedal setting written as text and the notes or other " +
-                        "signs which lie between it and the staff.")
+            title: qsTrc("notation/engravingoptions", "Text: least gap to notes and signs")
+            hint: qsTrc("notation/engravingoptions", "Vertical.")
         }
 
         EoLink {

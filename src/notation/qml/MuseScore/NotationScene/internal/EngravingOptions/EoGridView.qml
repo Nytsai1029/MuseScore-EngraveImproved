@@ -67,7 +67,7 @@ FocusScope {
     //! NOTE: the smallest width a control asks for in a cell of its kind
     function minWidthOf(cell) {
         switch (cell.kind) {
-        case "number": return grid.compact ? 56 : 86
+        case "number": return grid.compact ? 64 : 86
         case "offset": return 176
         case "scale": return 124
         case "toggle": return 44

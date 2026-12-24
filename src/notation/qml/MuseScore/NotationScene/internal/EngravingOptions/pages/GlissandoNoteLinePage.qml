@@ -50,7 +50,7 @@ EoPage {
             sid: "glissandoLineStyle"
             musicStyle: ({ glissandoType: 0 })
             title: qsTrc("EditStyleBase", "Line style:")
-            hint: qsTrc("notation/engravingoptions", "Only for straight glissandos.")
+            hint: qsTrc("notation/engravingoptions", "For straight glissandos.")
             choices: [
                 { value: 0, title: qsTrc("notation/engravingoptions", "Solid") },
                 { value: 1, title: qsTrc("notation/engravingoptions", "Dashed") },
@@ -64,7 +64,7 @@ EoPage {
             musicStyle: ({ glissandoType: 0 })
             title: qsTrc("EditStyleBase", "Line thickness:")
             hint: qsTrc("notation/engravingoptions",
-                        "Only for straight glissandos; a wavy one takes its weight from the music font.")
+                        "For straight glissandos; the wavy line comes from the music font.")
             step: 0.01
             enabled: page.value("glissandoType") === 0
         }
@@ -74,8 +74,7 @@ EoPage {
             music: "c'2 \\glissando g''2"
             musicStyle: ({ glissandoType: 0, glissandoLineStyle: 1 })
             title: qsTrc("notation/engravingoptions", "Dash length")
-            hint: qsTrc("notation/engravingoptions",
-                        "Length of each dash as a multiple of the line thickness. Only with the line style ‘Dashed’.")
+            hint: qsTrc("notation/engravingoptions", "In line thicknesses.")
             min: 0.1
             max: 100
             step: 0.1
@@ -89,8 +88,7 @@ EoPage {
             musicStyle: ({ glissandoType: 0, glissandoLineStyle: 1 })
             title: qsTrc("notation/engravingoptions", "Gap length")
             hint: qsTrc("notation/engravingoptions",
-                        "Gap between two dashes as a multiple of the line thickness; it is evened out slightly so " +
-                        "that the line ends with a full dash. Only with the line style ‘Dashed’.")
+                        "In line thicknesses; adjusted a little so that the line ends with a full dash.")
             min: 0.1
             max: 100
             step: 0.1
@@ -102,9 +100,8 @@ EoPage {
             sid: "glissandoShowText"
             music: "c'2 \\glissando g''2"
             musicStyle: ({ minStraightGlissandoLength: 5 })
-            title: qsTrc("notation/engravingoptions", "Show text")
-            hint: qsTrc("notation/engravingoptions",
-                        "Writes the text below along the line, wherever the line is long enough to hold it.")
+            title: qsTrc("notation/engravingoptions", "Write text along the line")
+            hint: qsTrc("notation/engravingoptions", "Left out where the line is shorter than the text.")
         }
 
         EoText {
@@ -112,8 +109,7 @@ EoPage {
             music: "c'2 \\glissando g''2"
             musicStyle: ({ glissandoShowText: true, minStraightGlissandoLength: 5 })
             title: qsTrc("notation/engravingoptions", "Text")
-            hint: qsTrc("notation/engravingoptions",
-                        "The word written along the line, ‘gliss.’ by default. Only with ‘Show text’ on.")
+            hint: qsTrc("notation/engravingoptions", "Only with the option above.")
             enabled: page.value("glissandoShowText") === true
         }
 
@@ -121,8 +117,7 @@ EoPage {
             sid: "glissandoTextDistance"
             music: "c'2 \\glissando g''2"
             musicStyle: ({ glissandoType: 0, glissandoShowText: true, minStraightGlissandoLength: 5 })
-            title: qsTrc("notation/engravingoptions", "Text distance above a straight line")
-            hint: qsTrc("notation/engravingoptions", "How far the text is raised above a straight glissando line.")
+            title: qsTrc("notation/engravingoptions", "Text above a straight line")
             max: 2
             enabled: Boolean(page.value("glissandoShowText")) && page.value("glissandoType") === 0
         }
@@ -131,9 +126,8 @@ EoPage {
             sid: "glissandoTextDistanceWavy"
             music: "c'2 \\glissando g''2"
             musicStyle: ({ glissandoType: 1, glissandoShowText: true, minWigglyGlissandoLength: 5 })
-            title: qsTrc("notation/engravingoptions", "Text distance above a wavy line")
-            hint: qsTrc("notation/engravingoptions",
-                        "How far the text is raised above the middle of a wavy glissando line.")
+            title: qsTrc("notation/engravingoptions", "Text above a wavy line")
+            hint: qsTrc("notation/engravingoptions", "From the middle of the wave.")
             max: 2
             enabled: Boolean(page.value("glissandoShowText")) && page.value("glissandoType") === 1
         }
@@ -142,10 +136,8 @@ EoPage {
             sid: "minStraightGlissandoLength"
             music: "c'16 \\glissando g'16 r8 r4 r2"
             musicStyle: ({ glissandoType: 0 })
-            title: qsTrc("notation", "Min. length (straight):")
-            hint: qsTrc("notation/engravingoptions",
-                        "The two notes are spaced apart far enough for a straight glissando of at least this length. " +
-                        "Note-anchored lines use it too.")
+            title: qsTrc("notation/engravingoptions", "Shortest straight line")
+            hint: qsTrc("notation/engravingoptions", "The notes move apart for it. Also for note-anchored lines.")
             step: 0.1
             enabled: page.value("glissandoType") === 0
         }
@@ -154,9 +146,8 @@ EoPage {
             sid: "minWigglyGlissandoLength"
             music: "c'16 \\glissando g'16 r8 r4 r2"
             musicStyle: ({ glissandoType: 1 })
-            title: qsTrc("notation", "Min. length (wavy):")
-            hint: qsTrc("notation/engravingoptions",
-                        "The two notes are spaced apart far enough for a wavy glissando of at least this length.")
+            title: qsTrc("notation/engravingoptions", "Shortest wavy line")
+            hint: qsTrc("notation/engravingoptions", "The notes move apart for it.")
             step: 0.1
             enabled: page.value("glissandoType") === 1
         }
@@ -176,10 +167,7 @@ EoPage {
             playbackOnly: true
             presentation: "dropdown"
             title: qsTrc("notation/engravingoptions", "Playback")
-            hint: qsTrc("notation/engravingoptions",
-                        "Which notes sound between the two ends of a glissando: every semitone, only the white or " +
-                        "the black keys, the notes of the scale as written, or a continuous slide. For playback " +
-                        "only; nothing changes on the page.")
+            hint: qsTrc("notation/engravingoptions", "The notes which are heard between both ends.")
             choices: [
                 { value: 0, title: qsTrc("notation/engravingoptions", "Chromatic") },
                 { value: 1, title: qsTrc("notation/engravingoptions", "White keys") },
@@ -194,8 +182,7 @@ EoPage {
             playbackOnly: true
             title: qsTrc("notation/engravingoptions", "Playback on harp staves")
             hint: qsTrc("notation/engravingoptions",
-                        "‘Diatonic’ plays the strings as the current harp pedal diagram sets them; ‘Chromatic’ plays " +
-                        "every semitone. For playback only.")
+                        "Diatonic: the strings as the harp pedals are set. Chromatic: every semitone.")
             choices: [
                 { value: 3, title: qsTrc("notation/engravingoptions", "Diatonic") },
                 { value: 0, title: qsTrc("notation/engravingoptions", "Chromatic") }
@@ -227,8 +214,7 @@ EoPage {
             sid: "noteLineDashLineLen"
             musicStyle: ({ noteLineStyle: 1 })
             title: qsTrc("notation/engravingoptions", "Dash length")
-            hint: qsTrc("notation/engravingoptions",
-                        "Length of each dash as a multiple of the line thickness. Only with the line style ‘Dashed’.")
+            hint: qsTrc("notation/engravingoptions", "In line thicknesses.")
             min: 0.1
             max: 100
             step: 0.1
@@ -240,8 +226,7 @@ EoPage {
             musicStyle: ({ noteLineStyle: 1 })
             title: qsTrc("notation/engravingoptions", "Gap length")
             hint: qsTrc("notation/engravingoptions",
-                        "Gap between two dashes as a multiple of the line thickness; it is evened out slightly so " +
-                        "that the line ends with a full dash. Only with the line style ‘Dashed’.")
+                        "In line thicknesses; adjusted a little so that the line ends with a full dash.")
             min: 0.1
             max: 100
             step: 0.1
@@ -250,32 +235,26 @@ EoPage {
 
         EoNumber {
             sid: "noteAnchoredLineNoteDistance"
-            title: qsTrc("notation/engravingoptions", "Gap between the line and its notes")
-            hint: qsTrc("notation/engravingoptions",
-                        "Gap between each end of the line and the notehead, augmentation dots or accidental next to " +
-                        "it. Glissandos use it too.")
+            title: qsTrc("notation/engravingoptions", "Line to its notes")
+            hint: qsTrc("notation/engravingoptions", "Also to an accidental or dot. Also for glissandos.")
             max: 2
         }
 
         EoNumber {
             sid: "noteAnchoredLineSameLineSlant"
             music: "c''4 \\noteLine cis''4 r2"
-            title: qsTrc("notation/engravingoptions", "Slant between notes at the same staff position")
+            title: qsTrc("notation/engravingoptions", "Slant between notes on the same line")
             hint: qsTrc("notation/engravingoptions",
-                        "When both notes sit on the same line or space, one end of the line is lowered and the other " +
-                        "raised by this much, so that the line still shows whether the pitch rises or falls. " +
-                        "Glissandos use it too.")
+                        "One end goes down and the other up by this much. Also for glissandos.")
             max: 1
         }
 
         EoNumber {
             sid: "noteAnchoredLineTabSlant"
             music: "\\tab c'4 \\noteLine d'4 r2"
-            title: qsTrc("notation/engravingoptions", "Slant on tablature staves")
+            title: qsTrc("notation/engravingoptions", "Slant on tablature")
             hint: qsTrc("notation/engravingoptions",
-                        "On tablature one end of the line is lowered and the other raised by this fraction of the " +
-                        "distance between two strings, so that a slide along one string is not drawn flat. " +
-                        "Glissandos use it too.")
+                        "As a part of the distance between two strings. Also for glissandos.")
             max: 1
         }
 

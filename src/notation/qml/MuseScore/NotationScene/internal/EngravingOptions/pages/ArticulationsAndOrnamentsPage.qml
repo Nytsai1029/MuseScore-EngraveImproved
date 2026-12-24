@@ -40,8 +40,7 @@ EoPage {
         EoNumber {
             sid: "articulationMag"
             title: qsTrc("EditStyleBase", "Articulation size:")
-            hint: qsTrc("notation/engravingoptions",
-                        "Size of articulations, ornaments and fermatas relative to their normal size.")
+            hint: qsTrc("notation/engravingoptions", "Also ornaments and fermatas. 100 % is normal.")
             max: 300
             step: 1
             decimals: 0
@@ -51,41 +50,34 @@ EoPage {
         EoNumber {
             sid: "articulationMinDistance"
             music: "a'4->-! b'4->-!"
-            title: qsTrc("notation/engravingoptions", "Minimum vertical distance")
-            hint: qsTrc("notation/engravingoptions",
-                        "Least vertical gap between two articulations stacked on one note, and between an " +
-                        "articulation and a slur or another sign which it must clear.")
+            title: qsTrc("notation/engravingoptions", "Articulation to articulation")
+            hint: qsTrc("notation/engravingoptions", "Vertical gap on the same note; also to slurs.")
             step: 0.1
+            showsDimension: false
         }
 
         EoNumber {
             sid: "propertyDistanceHead"
             music: "a''4-> b''4->"
-            title: qsTrc("EditStyleBase", "Distance from notehead:")
+            title: qsTrc("notation/engravingoptions", "To the notehead")
             hint: qsTrc("notation/engravingoptions",
-                        "Vertical gap between the notehead and the nearest articulation on the notehead side when " +
-                        "that mark stands outside the staff; inside the staff, staccato and tenuto sit in the middle " +
-                        "of the next space.")
+                        "Outside the staff. Inside it, dots and dashes sit in the middle of the next space.")
             step: 0.1
         }
 
         EoNumber {
             sid: "propertyDistanceStem"
             music: "<< { e''2-> c''2-> } \\\\ { g'2 e'2 } >>"
-            title: qsTrc("notation/engravingoptions", "Distance from stem")
-            hint: qsTrc("notation/engravingoptions",
-                        "Vertical gap between the tip of the stem or flag and the nearest articulation on the stem " +
-                        "side.")
+            title: qsTrc("notation/engravingoptions", "To the stem end")
+            hint: qsTrc("notation/engravingoptions", "On the stem side; from the flag if there is one.")
             step: 0.1
         }
 
         EoNumber {
             sid: "propertyDistance"
             music: "b'4-> c''4->"
-            title: qsTrc("EditStyleBase", "Distance from staff:")
-            hint: qsTrc("notation/engravingoptions",
-                        "Accents and other articulations which are kept outside the staff stay at least this far " +
-                        "from the outer staff line.")
+            title: qsTrc("notation/engravingoptions", "To the staff")
+            hint: qsTrc("notation/engravingoptions", "For signs which stand outside the staff, such as accents.")
             step: 0.1
         }
 
@@ -94,8 +86,7 @@ EoPage {
             music: "<< { e''4-. c''4-. } \\\\ { g'4 e'4 } >>"
             title: qsTrc("EditStyleBase", "Articulation alignment when positioned at the stem")
             hint: qsTrc("notation/engravingoptions",
-                        "Whether a staccato dot, tenuto or similar mark at the stem end of a note is centred on the " +
-                        "stem, on the notehead, or halfway between the two.")
+                        "At the stem end, a dot or dash stands over the stem, over the notehead, or in between.")
             presentation: "list"
             choices: [
                 { value: 0, title: qsTrc("notation/engravingoptions", "Align with stem") },
@@ -110,9 +101,8 @@ EoPage {
             musicStyle: ({ articulationStaccatoCloseToNote: true })
             title: qsTrc("notation/engravingoptions", "Keep combined articulations together")
             hint: qsTrc("notation/engravingoptions",
-                        "‘Always keep together’: a staccato or tenuto on a note which also has an accent or another " +
-                        "mark outside the staff moves out of the staff to join it. ‘Prefer closeness to notehead’ " +
-                        "leaves it next to the notehead, so that the two may be far apart.")
+                        "A dot or dash with an accent on the same note: next to the accent, or next to the " +
+                        "notehead.")
             presentation: "list"
             choices: [
                 { value: true, title: qsTrc("notation/engravingoptions", "Always keep together") },
@@ -125,10 +115,8 @@ EoPage {
         EoNumber {
             sid: "articulationHorizontalPadding"
             music: "c''16-> d''16-> e''16-> f''16-> c''4"
-            title: qsTrc("notation/engravingoptions", "Horizontal padding")
-            hint: qsTrc("notation/engravingoptions",
-                        "Least horizontal gap which note spacing keeps between an articulation or fermata and the " +
-                        "items next to it in the staff.")
+            title: qsTrc("notation/engravingoptions", "Sideways gap to neighbours")
+            hint: qsTrc("notation/engravingoptions", "Kept when the notes are spaced.")
             max: 5
             step: 0.05
         }
@@ -136,11 +124,8 @@ EoPage {
         EoNumber {
             sid: "articulationSkylineMinHorizontalClearance"
             music: "c''16->[ a''16-> c''16-> a''16->] c''4"
-            title: qsTrc("notation/engravingoptions", "Sideways clearance when avoiding collisions")
-            hint: qsTrc("notation/engravingoptions",
-                        "An articulation, ornament or fermata is pushed away from the staff by anything above or " +
-                        "below it, and also by anything closer than this to its left or right; 0 lets it stand right " +
-                        "beside its neighbours.")
+            title: qsTrc("notation/engravingoptions", "Also avoid signs this far to the side")
+            hint: qsTrc("notation/engravingoptions", "0: only what is right above or below.")
             max: 2
         }
 
@@ -149,9 +134,8 @@ EoPage {
             music: "e'4-. g'4-> a'4 \\turn"
             title: qsTrc("notation/engravingoptions", "Position of articulations and ornaments")
             hint: qsTrc("notation/engravingoptions",
-                        "‘Auto’ puts staccato, tenuto, accents and the like on the notehead side, or on the stem " +
-                        "side where the staff has several voices; ornaments go above for voices 1 and 3 and below " +
-                        "for voices 2 and 4. ‘Above’ and ‘Below’ put them all on one side of the notes.")
+                        "Automatic: on the notehead side, with several voices on the stem side; ornaments above, " +
+                        "for voices 2 and 4 below.")
             choices: [
                 { value: 2, title: qsTrc("notation/engravingoptions", "Auto") },
                 { value: 0, title: qsTrc("notation/engravingoptions", "Above") },
@@ -164,9 +148,7 @@ EoPage {
             music: "c''4 \\luteFinger thumb b'4 \\luteFinger 1 d''4 \\luteFinger 2 c''4 \\luteFinger 3"
             musicStyle: ({ articulationMag: 1.4 })
             title: qsTrc("notation/engravingoptions", "Position of lute right-hand fingering")
-            hint: qsTrc("notation/engravingoptions",
-                        "The dots and strokes which name the fingers of the right hand in lute music: below the " +
-                        "notes (default), above them, or ‘Auto’ as for articulations.")
+            hint: qsTrc("notation/engravingoptions", "Dots and strokes for the right hand in lute music.")
             choices: [
                 { value: 2, title: qsTrc("notation/engravingoptions", "Auto") },
                 { value: 0, title: qsTrc("notation/engravingoptions", "Above") },
@@ -178,10 +160,7 @@ EoPage {
             sid: "articulationAnchorOther"
             music: "c''4 \\downbow d''4 \\upbow"
             title: qsTrc("notation/engravingoptions", "Position of bowings and other playing marks")
-            hint: qsTrc("notation/engravingoptions",
-                        "Up bow and down bow, harmonics, open and stopped signs, snap pizzicato and the other signs " +
-                        "which are not articulations in the narrow sense: above the notes (default), below them, or " +
-                        "‘Auto’ as for articulations.")
+            hint: qsTrc("notation/engravingoptions", "Up and down bow, harmonics, open and stopped, snap pizzicato…")
             choices: [
                 { value: 2, title: qsTrc("notation/engravingoptions", "Auto") },
                 { value: 0, title: qsTrc("notation/engravingoptions", "Above") },
@@ -198,9 +177,7 @@ EoPage {
             music: "e'4-^ g'4-^"
             musicStyle: ({ articulationAnchorDefault: 2 })
             title: qsTrc("notation/engravingoptions", "Marcato always above the staff")
-            hint: qsTrc("notation/engravingoptions",
-                        "Marcato marks stand above the staff whatever the stem direction; off puts them on the " +
-                        "notehead side like other articulations.")
+            hint: qsTrc("notation/engravingoptions", "Off: on the notehead side like the others.")
             enabled: page.value("articulationAnchorDefault") === 2
         }
 
@@ -209,8 +186,7 @@ EoPage {
             music: "b'4-. a'4-."
             title: qsTrc("notation/engravingoptions", "Staccato next to the notehead")
             hint: qsTrc("notation/engravingoptions",
-                        "The dot sits right at the notehead, in a staff space if need be and inside slurs; off " +
-                        "stacks it outside the staff and outside slurs, with accents and the other articulations.")
+                        "Inside the staff and inside slurs. Off: outside, like accents.")
         }
 
         EoToggle {
@@ -218,17 +194,14 @@ EoPage {
             music: "b'4-- a'4--"
             title: qsTrc("notation/engravingoptions", "Tenuto next to the notehead")
             hint: qsTrc("notation/engravingoptions",
-                        "The dash sits right at the notehead, in a staff space if need be and inside slurs; off " +
-                        "stacks it outside the staff and outside slurs, with accents and the other articulations.")
+                        "Inside the staff and inside slurs. Off: outside, like accents.")
         }
 
         EoNumber {
             sid: "articulationStaccatoAccentKern"
             music: "a''4-.-> b''4-.->"
-            title: qsTrc("notation/engravingoptions", "Accent drawn towards a staccato dot")
-            hint: qsTrc("notation/engravingoptions",
-                        "Outside the staff, an accent stacked on a staccato dot is moved towards the dot by this " +
-                        "much, so that the two read as one sign.")
+            title: qsTrc("notation/engravingoptions", "Accent closer to a staccato dot")
+            hint: qsTrc("notation/engravingoptions", "So that both read as one sign. Outside the staff.")
             max: 1
         }
 
@@ -236,10 +209,8 @@ EoPage {
             sid: "articulationTenutoTieClearance"
             music: "a''2--~ a''2"
             musicStyle: ({ articulationTenutoCloseToNote: true })
-            title: qsTrc("notation/engravingoptions", "Tenuto: extra distance from notehead next to a tie")
-            hint: qsTrc("notation/engravingoptions",
-                        "Added to ‘Distance from notehead’ when the tenuto stands outside the staff on the side " +
-                        "where a tie starts or ends, so that the tie passes between notehead and mark.")
+            title: qsTrc("notation/engravingoptions", "Tenuto beside a tie: further from the notehead")
+            hint: qsTrc("notation/engravingoptions", "The tie passes between them.")
             max: 3
             enabled: Boolean(page.value("articulationTenutoCloseToNote"))
         }
@@ -248,10 +219,8 @@ EoPage {
             sid: "articulationStaccatoTieClearance"
             music: "a''2-.~ a''2"
             musicStyle: ({ articulationStaccatoCloseToNote: true })
-            title: qsTrc("notation/engravingoptions", "Staccato: extra distance from notehead next to a tie")
-            hint: qsTrc("notation/engravingoptions",
-                        "Added to ‘Distance from notehead’ when the staccato dot stands outside the staff on the " +
-                        "side where a tie starts or ends, so that the tie passes between notehead and dot.")
+            title: qsTrc("notation/engravingoptions", "Staccato beside a tie: further from the notehead")
+            hint: qsTrc("notation/engravingoptions", "The tie passes between them.")
             max: 3
             enabled: Boolean(page.value("articulationStaccatoCloseToNote"))
         }
@@ -263,19 +232,15 @@ EoPage {
 
         EoNumber {
             sid: "ornamentAccidentalDistance"
-            title: qsTrc("notation/engravingoptions", "Accidental: distance from the ornament")
-            hint: qsTrc("notation/engravingoptions",
-                        "Vertical gap between a trill, turn or other ornament and the small accidental above or " +
-                        "below it.")
+            title: qsTrc("notation/engravingoptions", "Accidental to the ornament")
+            hint: qsTrc("notation/engravingoptions", "Vertical gap to a trill or turn.")
             max: 2
         }
 
         EoNumber {
             sid: "ornamentAccidentalMag"
             title: qsTrc("notation/engravingoptions", "Accidental: size")
-            hint: qsTrc("notation/engravingoptions",
-                        "Size of the accidentals above and below ornaments as a multiple of a normal accidental; 0.6 " +
-                        "is 60 %.")
+            hint: qsTrc("notation/engravingoptions", "0.6 is 60 % of a normal accidental.")
             min: 0.3
             max: 1.5
         }
@@ -288,18 +253,14 @@ EoPage {
         EoNumber {
             sid: "chordlineThickness"
             title: qsTrc("notation", "Line thickness:")
-            hint: qsTrc("notation/engravingoptions",
-                        "Thickness of the straight and curved lines; the wavy forms are symbols of the music font " +
-                        "and keep their own weight.")
+            hint: qsTrc("notation/engravingoptions", "Not for wavy ones, which come from the music font.")
             step: 0.01
         }
 
         EoNumber {
             sid: "chordlineHeight"
-            title: qsTrc("notation/engravingoptions", "Height")
-            hint: qsTrc("notation/engravingoptions",
-                        "How far a straight or curved line rises or falls, as long as it has not been reshaped by " +
-                        "hand.")
+            title: qsTrc("notation/engravingoptions", "Rise or fall")
+            hint: qsTrc("notation/engravingoptions", "For straight and curved ones.")
             min: 0.25
             max: 4
             step: 0.05
@@ -308,9 +269,7 @@ EoPage {
         EoNumber {
             sid: "chordlineWidthRatio"
             title: qsTrc("notation/engravingoptions", "Width")
-            hint: qsTrc("notation/engravingoptions",
-                        "Horizontal extent as a multiple of the height; 1.2 makes the line a little wider than it is " +
-                        "tall.")
+            hint: qsTrc("notation/engravingoptions", "In heights: 1.2 is a little wider than high.")
             min: 0.25
             max: 4
             step: 0.05
@@ -318,20 +277,18 @@ EoPage {
 
         EoNumber {
             sid: "chordlineNoteDistance"
-            title: qsTrc("notation/engravingoptions", "Distance from the note")
-            hint: qsTrc("notation/engravingoptions",
-                        "Horizontal gap between the line and whatever lies at its height on that side of the chord: " +
-                        "the notehead, an augmentation dot or an accidental.")
+            title: qsTrc("notation/engravingoptions", "To the note")
+            hint: qsTrc("notation/engravingoptions", "Sideways, from the notehead, dot or accidental.")
             max: 2
             step: 0.01
         }
 
         EoNumber {
             sid: "chordlineVerticalOffset"
-            title: qsTrc("notation/engravingoptions", "Start height above or below the notehead centre")
+            title: qsTrc("notation/engravingoptions", "Height at the note")
             hint: qsTrc("notation/engravingoptions",
-                        "Falls and scoops meet the note this far below the middle of the notehead, doits and plops " +
-                        "this far above it.")
+                        "Falls and scoops meet the note this much below its middle, doits and plops this much " +
+                        "above.")
             max: 1
             step: 0.05
         }
@@ -339,10 +296,8 @@ EoPage {
         EoNumber {
             sid: "chordlineWavyOffsetAbove"
             music: "c''2 \\doitWavy c''2 \\plopWavy"
-            title: qsTrc("notation/engravingoptions", "Wavy doits and plops: shift downwards")
-            hint: qsTrc("notation/engravingoptions",
-                        "A fine adjustment which lowers the wavy symbol so that it meets the note at the right " +
-                        "height in the chosen music font.")
+            title: qsTrc("notation/engravingoptions", "Wavy doits and plops: lower by")
+            hint: qsTrc("notation/engravingoptions", "To fit the chosen music font.")
             min: -1
             max: 1
             step: 0.005
@@ -352,10 +307,8 @@ EoPage {
         EoNumber {
             sid: "chordlineWavyOffsetBelow"
             music: "c''2 \\fallWavy c''2 \\scoopWavy"
-            title: qsTrc("notation/engravingoptions", "Wavy falls and scoops: shift upwards")
-            hint: qsTrc("notation/engravingoptions",
-                        "A fine adjustment which raises the wavy symbol, which otherwise hangs below its start " +
-                        "height by its full height.")
+            title: qsTrc("notation/engravingoptions", "Wavy falls and scoops: raise by")
+            hint: qsTrc("notation/engravingoptions", "To fit the chosen music font.")
             min: -1
             max: 1
             step: 0.005
@@ -365,10 +318,8 @@ EoPage {
         EoNumber {
             sid: "chordlineHorizontalPadding"
             music: "c''8[ c''8] \\fall c''8[ c''8] \\fall c''2"
-            title: qsTrc("notation/engravingoptions", "Horizontal padding")
-            hint: qsTrc("notation/engravingoptions",
-                        "Least horizontal gap which note spacing keeps between a fall, doit, plop or scoop and the " +
-                        "items before and after it.")
+            title: qsTrc("notation/engravingoptions", "Sideways gap to neighbours")
+            hint: qsTrc("notation/engravingoptions", "Kept when the notes are spaced.")
             max: 5
             step: 0.05
         }
@@ -376,9 +327,8 @@ EoPage {
         EoNumber {
             sid: "chordlineBarlinePadding"
             music: "c''2 c''2 \\fall | c''2 \\scoop c''2"
-            title: qsTrc("notation/engravingoptions", "Distance from a barline")
-            hint: qsTrc("notation/engravingoptions",
-                        "Least horizontal gap between a fall, doit, plop or scoop and a barline.")
+            title: qsTrc("notation/engravingoptions", "To a barline")
+            hint: qsTrc("notation/engravingoptions", "Least gap.")
             max: 5
             step: 0.05
         }
@@ -391,9 +341,7 @@ EoPage {
             sid: "breathMarkYOffset"
             music: "c''2 \\breathe c''2"
             title: qsTrc("notation/engravingoptions", "Breath mark: vertical position")
-            hint: qsTrc("notation/engravingoptions",
-                        "Height of breath marks relative to the top staff line, or the bottom line for a mark placed " +
-                        "below; negative values are above that line.")
+            hint: qsTrc("notation/engravingoptions", "From the nearest staff line; negative is above it.")
             min: -5
             max: 5
             step: 0.1
@@ -404,9 +352,7 @@ EoPage {
             music: "c''2 \\caesura c''2"
             title: qsTrc("notation/engravingoptions", "Caesura: vertical position")
             hint: qsTrc("notation/engravingoptions",
-                        "Height of the foot of a caesura relative to the top staff line, or the bottom line for a " +
-                        "mark placed below; positive values are below that line, so 1 sp lets the strokes cut " +
-                        "through the line.")
+                        "From the nearest staff line to its lower end; positive is below the line.")
             min: -5
             max: 5
             step: 0.1
@@ -415,10 +361,8 @@ EoPage {
         EoNumber {
             sid: "breathHorizontalPadding"
             music: "c''8[ c''8] \\breathe c''8[ c''8] \\breathe c''2"
-            title: qsTrc("notation/engravingoptions", "Horizontal padding")
-            hint: qsTrc("notation/engravingoptions",
-                        "Least horizontal gap which note spacing keeps between a breath mark or caesura and the " +
-                        "items before and after it.")
+            title: qsTrc("notation/engravingoptions", "Sideways gap to neighbours")
+            hint: qsTrc("notation/engravingoptions", "Kept when the notes are spaced.")
             max: 5
             step: 0.05
         }
@@ -427,8 +371,7 @@ EoPage {
     EoSection {
         title: qsTrc("notation/engravingoptions", "Keyboard hand brackets")
         music: "<e' g' c''>2 \\handBracket right <e' g' c''>2 \\handBracket left"
-        hint: qsTrc("notation/engravingoptions",
-                    "The angled brackets which mark notes to be played with the left or the right hand.")
+        hint: qsTrc("notation/engravingoptions", "The angled brackets which show the left or right hand.")
 
         EoNumber {
             sid: "keyboardHandBracketShortSide"

@@ -24,6 +24,7 @@
 #include <algorithm>
 #include <cmath>
 
+#include <QFontMetricsF>
 #include <QPainter>
 #include <QPainterPath>
 #include <QPen>
@@ -44,6 +45,15 @@ static constexpr double HANDLE_RING = 1.5;
 static constexpr double HANDLE_LINE = 16.0;
 static constexpr double ARROW_HEAD = 4.5;
 static constexpr double CONTROL_POINT_SIZE = 4.0;
+
+//! NOTE Of a dimension, in pixels: the arrow heads, the arrows outside of a distance too small for them, how far the
+//! thin lines go beyond the measuring line, and how far from the items the measuring line may be
+static constexpr double DIMENSION_HEAD = 5.0;
+static constexpr double DIMENSION_OUTER_ARROW = 13.0;
+static constexpr double DIMENSION_ROOM_FOR_HEADS = 18.0;
+static constexpr double DIMENSION_OVERSHOOT = 3.0;
+static constexpr double DIMENSION_REACH = 26.0;
+static constexpr double DIMENSION_TEXT_GAP = 3.0;
 
 QRectF PreviewOverlay::washRectFor(const QRectF& itemRect, double pixelsPerStaffSpace)
 {
@@ -236,6 +246,115 @@ PreviewOverlay::Ghost PreviewOverlay::removedGhost(const QImage& before, const Q
     return result;
 }
 
+namespace {
+//! A point from its coordinates along and across the measured direction
+QPointF pointAt(double along, double across, bool isHorizontal)
+{
+    return isHorizontal ? QPointF(along, across) : QPointF(across, along);
+}
+
+double acrossStart(const QRectF& box, bool isHorizontal)
+{
+    return isHorizontal ? box.top() : box.left();
+}
+
+double acrossEnd(const QRectF& box, bool isHorizontal)
+{
+    return isHorizontal ? box.bottom() : box.right();
+}
+
+//! How far a line has to go from an item to reach a place beside it; 0 if the item is there
+double distanceTo(const QRectF& box, double across, bool isHorizontal)
+{
+    return std::max({ 0.0, acrossStart(box, isHorizontal) - across, across - acrossEnd(box, isHorizontal) });
+}
+
+//! How much ink of the picture is in a rectangle (in the frame of the picture), in logical pixels
+double inkIn(const QImage& picture, const QRectF& rect)
+{
+    const double dpr = picture.devicePixelRatio();
+    const QRect pixels = QRectF(rect.topLeft() * dpr, rect.size() * dpr).toAlignedRect().intersected(picture.rect());
+    int ink = 0;
+    for (int y = pixels.top(); y <= pixels.bottom(); ++y) {
+        const QRgb* row = reinterpret_cast<const QRgb*>(picture.constScanLine(y));
+        for (int x = pixels.left(); x <= pixels.right(); ++x) {
+            ink += qAlpha(row[x]) > 64 ? 1 : 0;
+        }
+    }
+
+    return ink / (dpr * dpr);
+}
+}
+
+QSizeF PreviewOverlay::dimensionTextSize(const QString& text, const QFont& font)
+{
+    const QFontMetricsF metrics(font);
+    return QSizeF(metrics.horizontalAdvance(text) + 8.0, metrics.height() + 2.0);
+}
+
+void PreviewOverlay::placeDimension(Dimension& dimension, const QImage& picture, const QPointF& pictureOffset,
+                                    const QSizeF& textSize, const QRectF& bounds)
+{
+    const bool isHorizontal = dimension.isHorizontal;
+    const double low = std::min(dimension.from, dimension.to);
+    const double high = std::max(dimension.from, dimension.to);
+    const bool hasRoomForHeads = high - low >= DIMENSION_ROOM_FOR_HEADS;
+    const double lineLow = hasRoomForHeads ? low + 1.0 : low - DIMENSION_OUTER_ARROW;
+    const double lineHigh = hasRoomForHeads ? high - 1.0 : high + DIMENSION_OUTER_ARROW;
+
+    const auto inkOf = [&](const QRectF& rect) {
+        return inkIn(picture, rect.translated(-pictureOffset));
+    };
+    const auto outside = [&bounds](const QRectF& rect) {
+        return std::max(0.0, bounds.left() - rect.left()) + std::max(0.0, rect.right() - bounds.right())
+               + std::max(0.0, bounds.top() - rect.top()) + std::max(0.0, rect.bottom() - bounds.bottom());
+    };
+
+    //! NOTE The text stands beside the measuring line, or beyond one of its ends
+    const auto textCentres = [&](double across) {
+        const double middle = (low + high) / 2.0;
+        const double textAlong = isHorizontal ? textSize.width() : textSize.height();
+        const double textAcross = isHorizontal ? textSize.height() : textSize.width();
+        const double beside = textAcross / 2.0 + DIMENSION_TEXT_GAP;
+        const double beyond = textAlong / 2.0 + DIMENSION_TEXT_GAP;
+        return std::vector<QPointF> {
+            pointAt(middle, across - beside, isHorizontal),
+            pointAt(middle, across + beside, isHorizontal),
+            pointAt(std::max(high, lineHigh) + beyond, across, isHorizontal),
+            pointAt(std::min(low, lineLow) - beyond, across, isHorizontal)
+        };
+    };
+
+    const double firstAcross = std::min(acrossStart(dimension.fromBox, isHorizontal),
+                                        acrossStart(dimension.toBox, isHorizontal)) - DIMENSION_REACH;
+    const double lastAcross = std::max(acrossEnd(dimension.fromBox, isHorizontal),
+                                       acrossEnd(dimension.toBox, isHorizontal)) + DIMENSION_REACH;
+
+    double bestCost = 1e9;
+    for (double across = firstAcross; across <= lastAcross; across += 2.0) {
+        const QRectF path = QRectF(pointAt(lineLow, across - 2.5, isHorizontal),
+                                   pointAt(lineHigh, across + 2.5, isHorizontal)).normalized();
+        const double lineCost = inkOf(path) + outside(path) * 20.0
+                                + distanceTo(dimension.fromBox, across, isHorizontal) * 0.7
+                                + distanceTo(dimension.toBox, across, isHorizontal) * 0.7;
+        if (lineCost >= bestCost) {
+            continue;
+        }
+
+        double preference = 0.0;
+        for (const QPointF& centre : textCentres(across)) {
+            const QRectF text(centre - QPointF(textSize.width(), textSize.height()) / 2.0, textSize);
+            const double cost = lineCost + inkOf(text) * 0.6 + outside(text) * 20.0 + preference;
+            preference += 2.0;
+            if (cost < bestCost) {
+                bestCost = cost;
+                dimension.across = across;
+                dimension.textCentre = centre;
+            }
+        }
+    }
+}
+
 void PreviewOverlay::paintBelow(QPainter* painter) const
 {
     painter->save();
@@ -252,6 +371,7 @@ void PreviewOverlay::paintAbove(QPainter* painter) const
     painter->setRenderHint(QPainter::Antialiasing, true);
 
     paintControlPolygons(painter);
+    paintDimension(painter);
     paintHandle(painter);
 
     painter->restore();
@@ -290,6 +410,78 @@ void PreviewOverlay::paintControlPolygons(QPainter* painter) const
                                      CONTROL_POINT_SIZE, CONTROL_POINT_SIZE));
         }
     }
+}
+
+void PreviewOverlay::paintDimension(QPainter* painter) const
+{
+    if (!dimension) {
+        return;
+    }
+
+    const bool isHorizontal = dimension->isHorizontal;
+    const double across = dimension->across;
+    const auto at = [isHorizontal](double along, double acrossAt) {
+        return pointAt(along, acrossAt, isHorizontal);
+    };
+
+    //! NOTE The thin lines, from the items to a little beyond the measuring line
+    QColor thin = accent;
+    thin.setAlphaF(0.75);
+    painter->setPen(QPen(thin, 1.0));
+    const auto drawWitness = [&](double along, const QRectF& box) {
+        const double start = acrossStart(box, isHorizontal);
+        const double end = acrossEnd(box, isHorizontal);
+        const double from = across < start ? start : across > end ? end : across - DIMENSION_OVERSHOOT;
+        const double to = across < start ? across - DIMENSION_OVERSHOOT : across + DIMENSION_OVERSHOOT;
+        painter->drawLine(at(along, from), at(along, to));
+    };
+    drawWitness(dimension->from, dimension->fromBox);
+    drawWitness(dimension->to, dimension->toBox);
+
+    const double low = std::min(dimension->from, dimension->to);
+    const double high = std::max(dimension->from, dimension->to);
+    const bool hasRoomForHeads = high - low >= DIMENSION_ROOM_FOR_HEADS;
+
+    painter->setPen(QPen(accent, 1.5));
+    painter->setBrush(accent);
+    //! NOTE An arrow head whose tip is at a measured place, and which comes from the side `from` (-1: from the left)
+    const auto drawHead = [&](double along, double from) {
+        const double base = along + from * DIMENSION_HEAD;
+        QPainterPath head(at(along, across));
+        head.lineTo(at(base, across - DIMENSION_HEAD * 0.5));
+        head.lineTo(at(base, across + DIMENSION_HEAD * 0.5));
+        head.closeSubpath();
+        painter->fillPath(head, accent);
+    };
+    if (hasRoomForHeads) {
+        painter->drawLine(at(low + DIMENSION_HEAD, across), at(high - DIMENSION_HEAD, across));
+        drawHead(low, 1.0);
+        drawHead(high, -1.0);
+    } else {
+        //! NOTE A handle sits at the place which moves, instead of the arrow
+        const bool isLowMoving = dimension->to < dimension->from;
+        if (!handle || !isLowMoving) {
+            painter->drawLine(at(low - DIMENSION_OUTER_ARROW, across), at(low - DIMENSION_HEAD, across));
+            drawHead(low, -1.0);
+        }
+        if (!handle || isLowMoving) {
+            painter->drawLine(at(high + DIMENSION_HEAD, across), at(high + DIMENSION_OUTER_ARROW, across));
+            drawHead(high, 1.0);
+        }
+    }
+
+    if (dimension->text.isEmpty()) {
+        return;
+    }
+
+    const QSizeF textSize = dimensionTextSize(dimension->text, font);
+    const QRectF text(dimension->textCentre - QPointF(textSize.width(), textSize.height()) / 2.0, textSize);
+    painter->setPen(Qt::NoPen);
+    painter->setBrush(QColor(255, 255, 255, 225));
+    painter->drawRoundedRect(text, WASH_RADIUS, WASH_RADIUS);
+    painter->setPen(accent);
+    painter->setFont(font);
+    painter->drawText(text, Qt::AlignCenter, dimension->text);
 }
 
 //! The dot, with a line which goes on in the direction the value moves the picture, ending in an arrow head

@@ -30,6 +30,8 @@
 
 #include <QCoreApplication>
 #include <QImage>
+#include <QMouseEvent>
+#include <QPainter>
 #include <QQmlEngine>
 #include <QQuickItem>
 #include <QQuickWindow>
@@ -138,7 +140,7 @@ TEST_F(Notation_EngravingPreviewTests, changingTargetDiscardsPreviousEffectBefor
     using testing::NiceMock;
     using testing::Return;
 
-    class PreviewItem : public EngravingPreview
+    class ItemUnderTest : public EngravingPreview
     {
     public:
         using EngravingPreview::EngravingPreview;
@@ -160,7 +162,7 @@ TEST_F(Notation_EngravingPreviewTests, changingTargetDiscardsPreviousEffectBefor
 
     QQmlEngine engine;
     QQuickWindow window;
-    PreviewItem preview(window.contentItem());
+    ItemUnderTest preview(window.contentItem());
     QQmlEngine::setContextForObject(&preview, engine.rootContext());
     preview.setMusic("\\parenthesize c''2 \\parenthesize e''2");
     preview.setActiveSid("parenthesisNoteHeightToThicknessRatio");
@@ -206,6 +208,158 @@ TEST_F(Notation_EngravingPreviewTests, changingTargetDiscardsPreviousEffectBefor
     EXPECT_FALSE(preview.activeProbeValue().isValid());
     EXPECT_FALSE(preview.hasEffect());
     EXPECT_EQ(sidChanges, 3);
+}
+
+namespace {
+class PreviewItem : public EngravingPreview
+{
+public:
+    using EngravingPreview::EngravingPreview;
+    using EngravingPreview::componentComplete;
+
+    QImage painted()
+    {
+        QImage image(size().toSize(), QImage::Format_ARGB32_Premultiplied);
+        image.fill(Qt::white);
+        QPainter painter(&image);
+        paint(&painter);
+        return image;
+    }
+
+    bool press(const QPointF& at)
+    {
+        QMouseEvent event(QEvent::MouseButtonPress, at, at, Qt::LeftButton, Qt::LeftButton, {});
+        mousePressEvent(&event);
+        return isDragging();
+    }
+
+    void move(const QPointF& to)
+    {
+        QMouseEvent event(QEvent::MouseMove, to, to, Qt::NoButton, Qt::LeftButton, {});
+        mouseMoveEvent(&event);
+    }
+
+    void release(const QPointF& at)
+    {
+        QMouseEvent event(QEvent::MouseButtonRelease, at, at, Qt::LeftButton, Qt::NoButton, {});
+        mouseReleaseEvent(&event);
+    }
+};
+
+//! A preview in a window, of the style of a new score
+struct PreviewInWindow {
+    std::unique_ptr<MasterScore> score { compat::ScoreAccess::createMasterScoreWithBaseStyle(nullptr) };
+    QQmlEngine engine;
+    QQuickWindow window;
+    std::unique_ptr<PreviewItem> preview;
+
+    PreviewInWindow(const QString& music, const QString& sid, const QString& dimensionText)
+    {
+        using testing::NiceMock;
+        using testing::Return;
+
+        auto elements = std::make_shared<NiceMock<NotationElementsMock> >();
+        ON_CALL(*elements, msScore()).WillByDefault(Return(score.get()));
+        auto notation = std::make_shared<NiceMock<NotationMock> >();
+        ON_CALL(*notation, elements()).WillByDefault(Return(elements));
+        auto context = std::make_shared<NiceMock<mu::context::GlobalContextMock> >();
+        ON_CALL(*context, currentNotation()).WillByDefault(Return(notation));
+        muse::modularity::globalIoc()->registerExport<mu::context::IGlobalContext>("utests", context);
+
+        preview = std::make_unique<PreviewItem>(window.contentItem());
+        QQmlEngine::setContextForObject(preview.get(), engine.rootContext());
+        preview->setSize(QSizeF(400.0, 200.0));
+        preview->setMusic(music);
+        preview->setActiveSid(sid);
+        preview->setDimensionText(dimensionText);
+        preview->componentComplete();
+        QCoreApplication::processEvents();
+    }
+
+    ~PreviewInWindow()
+    {
+        preview.reset();
+        muse::modularity::globalIoc()->unregister<mu::context::IGlobalContext>("utests");
+    }
+};
+}
+
+/**
+ * @TEST_CASE demoPassesThroughTheValuesInBetween
+ * @details On the way to the value a number is shown with, the picture shows the values in between; at the end it is
+ *          the one of the real value again, and a change of the music ends it
+ */
+TEST_F(Notation_EngravingPreviewTests, demoPassesThroughTheValuesInBetween)
+{
+    PreviewInWindow shown("c''32[ c'' c'' c'']", "minNoteDistance", "0.35 sp");
+    PreviewItem& preview = *shown.preview;
+    ASSERT_TRUE(preview.hasEffect());
+    ASSERT_TRUE(preview.hasDimension());
+    EXPECT_TRUE(preview.isDimensionHorizontal());
+    EXPECT_FALSE(preview.shownValue().isValid());
+
+    const double current = shown.score->style().styleS(Sid::minNoteDistance).val();
+    const double target = preview.activeProbeValue().toDouble();
+    const QImage atRest = preview.painted();
+
+    preview.setDemo(0.5);
+    ASSERT_TRUE(preview.shownValue().isValid());
+    EXPECT_DOUBLE_EQ(preview.shownValue().toDouble(), (current + target) / 2.0);
+    EXPECT_NE(preview.painted(), atRest);
+
+    preview.setDemo(0.0);
+    EXPECT_FALSE(preview.shownValue().isValid());
+    EXPECT_EQ(preview.painted(), atRest);
+
+    int interruptions = 0;
+    QObject::connect(&preview, &EngravingPreview::demoInterrupted, &preview, [&interruptions]() { ++interruptions; });
+    preview.setDemo(1.0);
+    preview.setMusic("c''16[ c'' c'' c'']");
+    QCoreApplication::processEvents();
+    EXPECT_EQ(interruptions, 1);
+    EXPECT_DOUBLE_EQ(preview.demo(), 0.0);
+}
+
+/**
+ * @TEST_CASE theEndOfTheMeasuringLineIsDragged
+ * @details The handle of a measured distance is the end of its line, also while a demonstration plays: dragged by a
+ *          staff space to the right, the distance grows by one
+ */
+TEST_F(Notation_EngravingPreviewTests, theEndOfTheMeasuringLineIsDragged)
+{
+    PreviewInWindow shown("c''4 d''4", "systemHeaderDistance", "2.50 sp");
+    PreviewItem& preview = *shown.preview;
+    ASSERT_TRUE(preview.hasDimension());
+    ASSERT_TRUE(preview.hasHandle());
+    preview.setDragMinimum(0.0);
+    preview.setDragMaximum(99.0);
+    preview.setDragStep(0.05);
+    preview.setZoom(2.5);
+    QCoreApplication::processEvents();
+
+    preview.setDemo(0.5);
+    preview.painted();
+
+    //! NOTE The line runs along the upper edge of the changed area or its lower one, with the text on the other side
+    const QRectF area = preview.changeBox();
+    QPointF grabbed;
+    for (double y = area.top(); y <= area.bottom() && !preview.isDragging(); y += 2.0) {
+        grabbed = QPointF(area.right(), y);
+        preview.press(grabbed);
+    }
+    ASSERT_TRUE(preview.isDragging());
+    EXPECT_DOUBLE_EQ(preview.demo(), 0.0);
+
+    QVariant dropped;
+    QObject::connect(&preview, &EngravingPreview::valueDropped, &preview,
+                     [&dropped](const QVariant& value) { dropped = value; });
+    const QPointF to = grabbed + QPointF(7.0 * preview.zoom(), 0.0);
+    preview.move(to);
+    QCoreApplication::processEvents();
+    preview.release(to);
+
+    ASSERT_TRUE(dropped.isValid());
+    EXPECT_NEAR(dropped.toDouble(), shown.score->style().styleS(Sid::systemHeaderDistance).val() + 1.0, 0.051);
 }
 
 /**
@@ -771,10 +925,203 @@ TEST_F(Notation_EngravingPreviewTests, staffLinesAreMarkedOnlyIfNothingElseIs)
 
     after = before;
     after[1].box.translate(0.0, 1.0);
-    after[3].box.setHeight(4.5);    // the lines too, but a note changed
+    after[3].box.setWidth(13.0);    // the lines too, as the staff is as long as its music, but a note changed
     marked = EngravingPreviewRenderer::markedChanges(before, after);
     ASSERT_EQ(marked.pairs.size(), 1u);
     EXPECT_EQ(marked.pairs.front().first.type, ElementType::NOTE);
+
+    after[3].box.setHeight(4.5);    // thicker lines did change themselves
+    marked = EngravingPreviewRenderer::markedChanges(before, after);
+    EXPECT_EQ(marked.pairs.size(), 2u);
+}
+
+/**
+ * @TEST_CASE aNoteIsMarkedWithItsStem
+ * @details What stands at the same beat as the first item of a carried run is marked with it, so that a ghost shows
+ *          whole notes; what stands at a later beat is not
+ */
+TEST_F(Notation_EngravingPreviewTests, aNoteIsMarkedWithItsStem)
+{
+    std::vector<EngravingPreviewRenderer::Item> before = {
+        itemAt(ElementType::NOTE, 0, 0, 2.0, 0.0),
+        itemAt(ElementType::NOTE, 0, 480, 6.0, 0.0),
+        itemAt(ElementType::NOTE, 0, 960, 10.0, 0.0),
+        itemAt(ElementType::STEM, 0, 480, 6.9, 0.0, 0.1, 3.5),
+        itemAt(ElementType::STEM, 0, 960, 10.9, 0.0, 0.1, 3.5),
+    };
+    std::vector<EngravingPreviewRenderer::Item> after = before;
+    for (size_t i = 1; i < after.size(); ++i) {
+        after[i].box.translate(1.0, 0.0);
+    }
+
+    const EngravingPreviewRenderer::MarkedChanges marked = EngravingPreviewRenderer::markedChanges(before, after);
+
+    ASSERT_EQ(marked.pairs.size(), 2u);
+    for (const auto& pair : marked.pairs) {
+        EXPECT_EQ(pair.first.tick, 480);
+    }
+}
+
+namespace {
+//! What the value `id` measures in the music, found as the pane does
+std::optional<EngravingPreviewRenderer::Dimension> measuredIn(EngravingPreviewRenderer& renderer, const MStyle& style,
+                                                              StyleId id,
+                                                              const std::vector<EngravingPreviewRenderer::Override>&
+                                                              overrides = {})
+{
+    EngravingPreviewRenderer::ProbeRange range;
+    range.minimum = 0.0;
+    std::optional<PropertyValue> probe;
+    return renderer.clearEffectOf(style, overrides, id, range, 0.0, probe).dimension;
+}
+}
+
+/**
+ * @TEST_CASE aDistanceIsMeasuredBetweenItsItems
+ * @details The two places which a distance is measured between are as far apart as the value says, and are those of
+ *          the items it is about
+ */
+TEST_F(Notation_EngravingPreviewTests, aDistanceIsMeasuredBetweenItsItems)
+{
+    struct Case {
+        const char* music;
+        StyleId id;
+        ElementType from;
+        ElementType to;
+        bool isHorizontal;
+    };
+    const Case cases[] = {
+        { "c''32[ c'' c'' c'']", Sid::minNoteDistance, ElementType::NOTE, ElementType::NOTE, true },
+        { "c''16 | \\time 3/4 c''16", Sid::timesigNoteDistance, ElementType::TIMESIG, ElementType::STEM, true },
+        { "\\time 1/4 c''4 | c''4 | c''4", Sid::minMeasureWidth, ElementType::BAR_LINE, ElementType::BAR_LINE, true },
+        { "c''2~ c''2", Sid::tieInsideInset, ElementType::NOTE, ElementType::TIE_SEGMENT, true },
+        { "a4 \\f", Sid::dynamicsMinDistance, ElementType::NOTE, ElementType::DYNAMIC, false },
+    };
+
+    const MStyle style = baseStyle();
+    for (const Case& c : cases) {
+        const std::string name = MStyle::valueName(c.id);
+        auto renderer = laidOut(QString::fromUtf8(c.music), style);
+        ASSERT_TRUE(renderer) << name;
+
+        const auto dimension = measuredIn(*renderer, style, c.id, { { Sid::tiePlacementSingleNote, TiePlacement::INSIDE } });
+        ASSERT_TRUE(dimension) << name;
+        EXPECT_EQ(dimension->isHorizontal, c.isHorizontal) << name;
+        EXPECT_NEAR(std::abs(dimension->to - dimension->from), style.styleS(c.id).val(), 0.03) << name;
+        EXPECT_EQ(dimension->fromType, c.from) << name;
+        EXPECT_EQ(dimension->toType, c.to) << name;
+    }
+}
+
+/**
+ * @TEST_CASE aThicknessIsMeasuredAcrossTheLine
+ * @details The one of the staff lines is measured on a line, not on the staff
+ */
+TEST_F(Notation_EngravingPreviewTests, aThicknessIsMeasuredAcrossTheLine)
+{
+    const MStyle style = baseStyle();
+    auto renderer = laidOut("c''4 d''4", style);
+    ASSERT_TRUE(renderer);
+
+    for (StyleId id : { Sid::stemWidth, Sid::staffLineWidth }) {
+        const auto dimension = measuredIn(*renderer, style, id);
+        ASSERT_TRUE(dimension) << MStyle::valueName(id);
+        EXPECT_NEAR(std::abs(dimension->to - dimension->from), style.styleS(id).val(), 0.01) << MStyle::valueName(id);
+        EXPECT_EQ(dimension->fromType, dimension->toType) << MStyle::valueName(id);
+    }
+}
+
+/**
+ * @TEST_CASE aDistanceToASmallClefCountsLess
+ * @details The distance beside a clef change is measured although the small clef makes it smaller than the value
+ */
+TEST_F(Notation_EngravingPreviewTests, aDistanceToASmallClefCountsLess)
+{
+    const MStyle style = baseStyle();
+    auto renderer = laidOut("c''16[ \\clef bass e16]", style);
+    ASSERT_TRUE(renderer);
+
+    const auto dimension = measuredIn(*renderer, style, Sid::noteClefDistance,
+                                      { { Sid::spacingDensity, PropertyValue(1.0) } });
+    ASSERT_TRUE(dimension);
+    EXPECT_EQ(dimension->fromType, ElementType::NOTE);
+    EXPECT_EQ(dimension->toType, ElementType::CLEF);
+    EXPECT_LT(dimension->scale, 1.0);
+    EXPECT_NEAR(std::abs(dimension->to - dimension->from),
+                style.styleS(Sid::noteClefDistance).val() * dimension->scale, 0.03);
+}
+
+/**
+ * @TEST_CASE whatIsNoDistanceIsNotMeasured
+ * @details A ratio, a switch and a distance which the music does not show have no dimension
+ */
+TEST_F(Notation_EngravingPreviewTests, whatIsNoDistanceIsNotMeasured)
+{
+    const MStyle style = baseStyle();
+    auto renderer = laidOut("c''2 c''4 c''8 c''8", style);
+    ASSERT_TRUE(renderer);
+
+    for (StyleId id : { Sid::measureSpacing, Sid::beamNoSlope, Sid::lyricsMinDistance }) {
+        EXPECT_FALSE(measuredIn(*renderer, style, id)) << MStyle::valueName(id);
+    }
+}
+
+/**
+ * @TEST_CASE aChangeIsMadeLargeEnoughToBeSeen
+ * @details The step is made larger until something moves by a good part of a staff space, within the range of the
+ *          control; if more of a value does nothing, less of it is tried
+ */
+TEST_F(Notation_EngravingPreviewTests, aChangeIsMadeLargeEnoughToBeSeen)
+{
+    const MStyle style = baseStyle();
+    auto renderer = laidOut("\\time 2/4 c''4 d''4", style);
+    ASSERT_TRUE(renderer);
+
+    const double current = style.styleS(Sid::systemHeaderTimeSigDistance).val();
+    EngravingPreviewRenderer::ProbeRange range;
+    std::optional<PropertyValue> probe;
+    EngravingPreviewRenderer::Effect effect
+        = renderer->clearEffectOf(style, {}, Sid::systemHeaderTimeSigDistance, range, 0.0, probe);
+    ASSERT_TRUE(probe);
+    EXPECT_GE(effect.shift, EngravingPreviewRenderer::CLEAR_SHIFT);
+    EXPECT_GE(probe->value<Spatium>().val(), current + EngravingPreviewRenderer::CLEAR_SHIFT);
+
+    range.maximum = current + 0.25;
+    range.minimum = current;
+    renderer->clearEffectOf(style, {}, Sid::systemHeaderTimeSigDistance, range, 0.0, probe);
+    ASSERT_TRUE(probe);
+    EXPECT_DOUBLE_EQ(probe->value<Spatium>().val(), current + 0.25);
+
+    //! NOTE The last system is stretched already: a higher threshold than its fill changes nothing below 100 %
+    auto pinned = laidOut("c''1 | \\break c''1", style);
+    ASSERT_TRUE(pinned);
+    const std::vector<EngravingPreviewRenderer::Override> overrides {
+        { Sid::minMeasureWidth, PropertyValue(Spatium(30.0)) }
+    };
+    range = EngravingPreviewRenderer::ProbeRange();
+    range.maximum = 30.0;
+    range.minimum = 2.0;
+    effect = pinned->clearEffectOf(style, overrides, Sid::minMeasureWidth, range, 0.0, probe);
+    ASSERT_TRUE(probe);
+    EXPECT_FALSE(effect.isEmpty());
+    EXPECT_LT(probe->value<Spatium>().val(), 30.0);
+}
+
+/**
+ * @TEST_CASE valueBetweenIsOnTheWay
+ * @details Numbers, distances, points and scales have values in between; a switch has none
+ */
+TEST_F(Notation_EngravingPreviewTests, valueBetweenIsOnTheWay)
+{
+    const auto distance = EngravingPreviewRenderer::valueBetween(Spatium(1.0), Spatium(3.0), 0.25);
+    ASSERT_TRUE(distance);
+    EXPECT_DOUBLE_EQ(distance->value<Spatium>().val(), 1.5);
+
+    const auto point = EngravingPreviewRenderer::valueBetween(muse::PointF(0.0, 2.0), muse::PointF(1.0, 4.0), 0.5);
+    ASSERT_TRUE(point);
+    EXPECT_EQ(point->value<muse::PointF>(), muse::PointF(0.5, 3.0));
+
+    EXPECT_FALSE(EngravingPreviewRenderer::valueBetween(false, true, 0.5));
 }
 
 /**
@@ -844,53 +1191,6 @@ const char* const EFFECT_TEST_PAGES[] = {
     "HammerOnsPullOffsAndTappingPage", "StaffTextPage", "TempoTextPage", "RehearsalMarksPage",
     "ChordSymbolsPage", "FretboardDiagramsPage", "FiguredBassPage", "TablaturePage"
 };
-
-//! NOTE The options whose value nothing in the layout reads, each with the code fact which shows it
-const std::map<QString, const char*>& optionsWhichAreDead()
-{
-    static const std::map<QString, const char*> OPTIONS {
-        { "slurMinDistance",
-          "only written when a pre-4.3 file is read (style.cpp:473); no layout code reads it" },
-        { "tieMinDistance",
-          "only written when a pre-4.3 file is read (style.cpp:472); no layout code reads it" },
-    };
-
-    return OPTIONS;
-}
-
-//! NOTE The options whose situation is not written yet. This list must only shrink: an option which starts
-//! to show an effect fails the test as a stale entry, so take it off the list.
-const std::set<QString>& optionsWhoseMusicCannotShowItYet()
-{
-    static const std::set<QString> OPTIONS {
-        // custom-positioning deficit pass & medium/large slant inner-stem reductions (beamtremololayout.cpp)
-        "beamCustomEndStemMaxShortening",
-        "beamCustomLedgerGroupMaxShortening",
-        "beamInnerStemShorteningLargeSlant",
-        "beamInnerStemShorteningMediumSlant",
-        // read460/tread.cpp:1821 rejects AccidentalBracket::BRACE (3) when reading a 4.60 file
-        "bracketedAccidentalBraceYOffset",
-        "flagStemMaxHeight",
-        "fullMeasureRestMinHorizontalClearance",
-        // narrow 0.25-sp length-threshold boundaries (slurtielayout.cpp:3141, 3523)
-        "slurShoulderLengthLong",
-        "slurShoulderLengthMedium",
-        "slurShoulderLengthShort",
-        "tieArcStaffLineShortLength",
-        // avoidCollisions (slurtielayout.cpp:1621, 1639) applies the slant reduction only to a slur with a
-        // collision in its middle third and none in its left third, rising more than the reduction angle, and
-        // longer than this; the probe moves the limit by 0.25 sp, so the slur must also be 8 to 8.25 sp long:
-        // none of 660 slurs tried (four to six notes, spacing in steps of 0.01) met all of it at once
-        "slurSlantReductionMinLength",
-        // adjustTieForStaffLines (slurtielayout.cpp:3000-3017) treats a tie as small only on an inner note of a
-        // chord with outside placement whose arc needs a staff-line correction, and the tie must also be 0.7 to
-        // 0.95 sp high for the probe to matter: none of 233 ties tried (inner ties of five chords, spacing in steps
-        // of 0.04, minimum tie height 0.5 to 1.0 sp) met both
-        "tieSmallMaxHeight",
-    };
-
-    return OPTIONS;
-}
 
 //! NOTE The options whose music cannot fit 44 × 20 staff spaces, each with the reason. The systems of a picture stand
 //! 5 staff spaces apart, but two systems of a grand staff are still about 37 staff spaces high. This list must only
@@ -987,8 +1287,7 @@ PropertyValue textProbeOf(const MStyle& style, const std::vector<EngravingPrevie
 
 /**
  * @TEST_CASE previewShowsWhatTheOptionDoes
- * @details For every option of the pages of notes and rests whose music is a plain text, changing the value
- *          by the visible step the preview takes changes the picture
+ * @details For every option with music, changing the value as the preview does changes the picture
  */
 TEST_F(Notation_EngravingPreviewTests, previewShowsWhatTheOptionDoes)
 {
@@ -1083,7 +1382,9 @@ TEST_F(Notation_EngravingPreviewTests, previewShowsWhatTheOptionDoes)
                     = musicStyleOf(option, grid, section, page);
                 const std::optional<PropertyValue> choiceProbe
                     = option.type == "EoChoice" ? choiceProbeOf(option, style, overrides, id) : std::nullopt;
-                const std::optional<PropertyValue> probe
+                //! NOTE As the pane does: a choice and a text have a value they are shown with, anything else is
+                //! changed by as much as is seen
+                std::optional<PropertyValue> probe
                     = choiceProbe ? choiceProbe
                       : option.type == "EoText" ? std::optional<PropertyValue>(textProbeOf(style, overrides, id))
                       : EngravingPreviewRenderer::probeOf(style, overrides, id, dragMaximumOf(option),
@@ -1100,16 +1401,13 @@ TEST_F(Notation_EngravingPreviewTests, previewShowsWhatTheOptionDoes)
                 }
 
                 ++checked;
-                const bool dead = optionsWhichAreDead().count(sid);
-                const bool notYet = optionsWhoseMusicCannotShowItYet().count(sid);
-                if (dead || notYet) {
-                    EXPECT_TRUE(renderer->effectOf(style, overrides, id, *probe, systemWidth).isEmpty())
-                        << name << ": " << sid.toStdString() << " is on the allow-list but shows an effect"
-                        << (dead ? " — its dead-option reason is stale" : " — take it off the not-yet list");
-                    continue;
-                }
-
-                EXPECT_FALSE(renderer->effectOf(style, overrides, id, *probe, systemWidth).isEmpty())
+                const EngravingPreviewRenderer::ProbeRange range { dragMaximumOf(option), dragMinimumOf(option),
+                                                                   dragStepOf(option), axisOf(option) };
+                const EngravingPreviewRenderer::Effect effect
+                    = choiceProbe || option.type == "EoText"
+                      ? renderer->effectOf(style, overrides, id, *probe, systemWidth)
+                      : renderer->clearEffectOf(style, overrides, id, range, systemWidth, probe);
+                EXPECT_FALSE(effect.isEmpty())
                     << name << ": the music of " << sid.toStdString() << " does not show it: " << music.toStdString();
             }
         }

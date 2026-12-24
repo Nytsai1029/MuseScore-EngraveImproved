@@ -40,8 +40,7 @@ EoPage {
             sid: "guitarBendUseFull"
             music: "\\tab a'4 \\bend b'4 r2"
             title: qsTrc("notation/engravingoptions", "Label for full bends")
-            hint: qsTrc("notation/engravingoptions",
-                        "How a bend of a whole tone is labelled above its arrow on tablature staves.")
+            hint: qsTrc("notation/engravingoptions", "What a whole-tone bend shows on tablature.")
             choices: [
                 { value: false, title: qsTrc("notation/engravingoptions", "1") },
                 { value: true, title: qsTrc("notation/engravingoptions", "full") }
@@ -51,18 +50,16 @@ EoPage {
         EoToggle {
             sid: "useCueSizeFretForGraceBends"
             music: "\\tab \\grace g'8 \\bend a'4 r4"
-            title: qsTrc("notation/engravingoptions", "Use cue sized numbers for grace note bends")
+            title: qsTrc("notation/engravingoptions", "Small fret numbers for grace note bends")
             hint: qsTrc("notation/engravingoptions",
-                        "Off: on tablature the fret number of a grace note which starts a bend or pre-bend stays " +
-                        "full size. On: it is as small as any other grace note.")
+                        "Off: a grace note which begins a bend keeps the normal size on tablature.")
         }
 
         EoNumber {
             sid: "minGuitarBendLength"
             music: "a'16 \\bend b'16 r8 r4 r2"
-            title: qsTrc("notation/engravingoptions", "Minimum length")
-            hint: qsTrc("notation/engravingoptions",
-                        "The two notes of a bend are spaced apart far enough for a bend of at least this length.")
+            title: qsTrc("notation/engravingoptions", "Shortest bend")
+            hint: qsTrc("notation/engravingoptions", "The notes move apart for it.")
             max: 10
             step: 0.1
             decimals: 1
@@ -86,26 +83,23 @@ EoPage {
 
         EoNumber {
             sid: "guitarBendNoteVerticalPadding"
-            title: qsTrc("notation/engravingoptions", "Vertical gap to the noteheads")
-            hint: qsTrc("notation/engravingoptions", "Vertical gap between each end of the bend line and its notehead.")
+            title: qsTrc("notation/engravingoptions", "End to notehead")
+            hint: qsTrc("notation/engravingoptions", "Vertical gap.")
             max: 2
         }
 
         EoNumber {
             sid: "guitarBendNoteHorizontalIndent"
-            title: qsTrc("notation/engravingoptions", "Inset of the ends from the notehead centres")
+            title: qsTrc("notation/engravingoptions", "Ends move in by")
             hint: qsTrc("notation/engravingoptions",
-                        "How far the start of the bend line lies to the right of the centre of its notehead, and its " +
-                        "end to the left; inside a chord it is measured from the edge of the notehead instead.")
+                        "From the middle of the notehead; inside a chord, from its edge.")
             max: 2
         }
 
         EoNumber {
             sid: "guitarBendMinVertexHeight"
-            title: qsTrc("notation/engravingoptions", "Peak height of the shortest bends")
-            hint: qsTrc("notation/engravingoptions",
-                        "How far the corner of the angled bend line stands off the straight line between its two " +
-                        "ends, for a bend one staff space long.")
+            title: qsTrc("notation/engravingoptions", "Height of the shortest bends")
+            hint: qsTrc("notation/engravingoptions", "Of the peak above the line between both ends.")
             max: 5
         }
 
@@ -113,26 +107,23 @@ EoPage {
             sid: "guitarBendMaxVertexHeight"
             music: "a'1 \\bend b'1"
             musicStyle: ({ measureSpacing: 2.2 })
-            title: qsTrc("notation/engravingoptions", "Greatest peak height")
-            hint: qsTrc("notation/engravingoptions", "The peak of a long bend never stands higher than this.")
+            title: qsTrc("notation/engravingoptions", "Height, at most")
+            hint: qsTrc("notation/engravingoptions", "For long bends.")
             max: 8
         }
 
         EoNumber {
             sid: "guitarBendVertexHeightGrowth"
-            title: qsTrc("notation/engravingoptions", "Peak height gained with length")
-            hint: qsTrc("notation/engravingoptions",
-                        "How much higher the peak stands for every staff space of bend length beyond the first.")
+            title: qsTrc("notation/engravingoptions", "Longer bends rise by")
+            hint: qsTrc("notation/engravingoptions", "For each staff space of length beyond the first.")
             max: 1
             step: 0.01
         }
 
         EoNumber {
             sid: "guitarBendStaffLineClearance"
-            title: qsTrc("notation/engravingoptions", "Gap to staff lines")
-            hint: qsTrc("notation/engravingoptions",
-                        "Ends and peak of a bend line inside the staff are moved until they are at least this far " +
-                        "from the nearest staff line, so that they do not merge with it.")
+            title: qsTrc("notation/engravingoptions", "To a staff line")
+            hint: qsTrc("notation/engravingoptions", "Ends and peak move until they are this far away.")
             max: 0.5
             step: 0.01
         }
@@ -140,28 +131,24 @@ EoPage {
         EoNumber {
             sid: "guitarBendChordPadding"
             music: "<a' e''>4 \\bend <b' e''>4 r2"
-            title: qsTrc("notation/engravingoptions", "Gap to stems and other notes of the chord")
-            hint: qsTrc("notation/engravingoptions",
-                        "Horizontal gap kept between an end of the bend line and a stem, a dot or another note of " +
-                        "the chord which stands at the same height.")
+            title: qsTrc("notation/engravingoptions", "To a stem or another note of the chord")
+            hint: qsTrc("notation/engravingoptions", "Sideways gap; also to dots.")
             max: 2
         }
 
         EoNumber {
             sid: "guitarBendSlightBendNoteGap"
             music: "a'4 \\slightBend r4"
-            title: qsTrc("notation/engravingoptions", "Slight bend: gap after the notehead")
-            hint: qsTrc("notation/engravingoptions",
-                        "Horizontal gap between the notehead and the start of the little curve of a quarter-tone " +
-                        "bend.")
+            title: qsTrc("notation/engravingoptions", "Slight bend: from the notehead")
+            hint: qsTrc("notation/engravingoptions", "Sideways gap to the small quarter-tone curve.")
             max: 2
         }
 
         EoNumber {
             sid: "guitarBendSlightBendRaise"
             music: "a'4 \\slightBend r4"
-            title: qsTrc("notation/engravingoptions", "Slight bend: start height above the note")
-            hint: qsTrc("notation/engravingoptions", "How far above the middle of the notehead the curve starts.")
+            title: qsTrc("notation/engravingoptions", "Slight bend: start above the note")
+            hint: qsTrc("notation/engravingoptions", "From the middle of the notehead.")
             min: -1
             max: 2
         }
@@ -170,7 +157,7 @@ EoPage {
             sid: "guitarBendSlightBendWidth"
             music: "a'4 \\slightBend r4"
             title: qsTrc("notation/engravingoptions", "Slight bend: width")
-            hint: qsTrc("notation/engravingoptions", "Horizontal length of the curve; also used on tablature staves.")
+            hint: qsTrc("notation/engravingoptions", "Also on tablature.")
             min: 0.25
             max: 5
         }
@@ -179,7 +166,7 @@ EoPage {
             sid: "guitarBendSlightBendHeight"
             music: "a'4 \\slightBend r4"
             title: qsTrc("notation/engravingoptions", "Slight bend: height")
-            hint: qsTrc("notation/engravingoptions", "How far the curve rises from its start to its tip.")
+            hint: qsTrc("notation/engravingoptions", "From its start to its top.")
             min: 0.25
             max: 5
         }
@@ -192,7 +179,7 @@ EoPage {
         EoNumber {
             sid: "guitarBendLineWidthTab"
             title: qsTrc("EditStyleBase", "Line thickness:")
-            hint: qsTrc("notation/engravingoptions", "Also the thickness of the dashed hold line.")
+            hint: qsTrc("notation/engravingoptions", "Also of the dashed hold line.")
             max: 10
             step: 0.01
         }
@@ -213,65 +200,54 @@ EoPage {
 
         EoNumber {
             sid: "guitarBendHeightAboveTABStaff"
-            title: qsTrc("EditStyleBase", "Height above staff (line distances):")
-            hint: qsTrc("notation/engravingoptions",
-                        "How high above the top line of the tablature staff a bend curve rises before its arrowhead, " +
-                        "as a multiple of the distance between two string lines.")
+            title: qsTrc("notation/engravingoptions", "Height above the staff")
+            hint: qsTrc("notation/engravingoptions", "In string distances, without the arrow.")
             step: 0.1
         }
 
         EoNumber {
             sid: "guitarBendPartialBendHeight"
             music: "\\tab a'4 \\bend b'4 \\bend cis''4 r4"
-            title: qsTrc("notation/engravingoptions", "Partial bend height")
+            title: qsTrc("notation/engravingoptions", "Height of a further bend")
             hint: qsTrc("notation/engravingoptions",
-                        "How far a bend which continues from another bend rises above it, and how far a release " +
-                        "which does not return to the unbent note drops.")
+                        "How far a bend rises after another one, or a partial release falls.")
             step: 0.1
         }
 
         EoNumber {
             sid: "guitarBendTabNoteVerticalPadding"
             music: "\\tab \\grace a'8 \\preBend b'4"
-            title: qsTrc("notation/engravingoptions", "Vertical gap to the fret numbers")
-            hint: qsTrc("notation/engravingoptions",
-                        "Vertical gap between a fret number and the start of a pre-bend above it, or the arrowhead " +
-                        "of a full release coming down to it.")
+            title: qsTrc("notation/engravingoptions", "To the fret number, vertically")
+            hint: qsTrc("notation/engravingoptions", "For pre-bends and full releases.")
             max: 2
         }
 
         EoNumber {
             sid: "guitarBendTabNoteHorizontalIndent"
-            title: qsTrc("notation/engravingoptions", "Horizontal gap to the fret number")
-            hint: qsTrc("notation/engravingoptions",
-                        "Gap between the right edge of the fret number and the start of the bend curve.")
+            title: qsTrc("notation/engravingoptions", "To the fret number, sideways")
             max: 2
         }
 
         EoNumber {
             sid: "guitarBendTabTextPadding"
-            title: qsTrc("notation/engravingoptions", "Gap between arrow and bend amount")
-            hint: qsTrc("notation/engravingoptions",
-                        "Vertical gap between the tip of the arrow and the label of the bend (‘full’, ‘½’…).")
+            title: qsTrc("notation/engravingoptions", "Arrow to its text")
+            hint: qsTrc("notation/engravingoptions", "As ‘full’ or ‘½’.")
             max: 2
         }
 
         EoNumber {
             sid: "guitarBendTabMinWidth"
             music: "\\tab a'16 \\bend b'16 r8 r4 r2"
-            title: qsTrc("notation/engravingoptions", "Minimum width of a bend")
-            hint: qsTrc("notation/engravingoptions",
-                        "A bend curve is never drawn narrower than this, however close its notes are.")
+            title: qsTrc("notation/engravingoptions", "Narrowest bend")
+            hint: qsTrc("notation/engravingoptions", "However close the notes are.")
             max: 5
         }
 
         EoNumber {
             sid: "guitarBendHoldLineEndInset"
             music: "\\tab a'4 \\bend b'4~ b'4 c''4"
-            title: qsTrc("notation/engravingoptions", "Hold line: gap before the next note")
-            hint: qsTrc("notation/engravingoptions",
-                        "The dashed hold line runs on past its last note and stops this far before the following " +
-                        "note or barline, unless another bend starts on that last note.")
+            title: qsTrc("notation/engravingoptions", "Hold line to the next note")
+            hint: qsTrc("notation/engravingoptions", "Also to a barline.")
             max: 5
         }
     }
@@ -279,21 +255,18 @@ EoPage {
     EoSection {
         title: qsTrc("notation/engravingoptions", "Legacy bends")
         music: "a'4 \\oldBend r4"
-        hint: qsTrc("notation/engravingoptions",
-                    "Bends of the old kind, as found in scores from earlier versions and in some imported Guitar Pro " +
-                    "files.")
+        hint: qsTrc("notation/engravingoptions", "From older scores and some imported Guitar Pro files.")
 
         EoNumber {
             sid: "bendArrowWidth"
-            title: qsTrc("EditStyleBase", "Arrow width:")
-            hint: qsTrc("notation/engravingoptions", "Width of the arrowhead, which is as high as it is wide.")
+            title: qsTrc("notation/engravingoptions", "Size of the arrow")
+            hint: qsTrc("notation/engravingoptions", "It is as high as it is wide.")
             step: 0.1
         }
 
         EoNumber {
             sid: "bendLineWidth"
             title: qsTrc("EditStyleBase", "Line thickness:")
-            hint: qsTrc("notation/engravingoptions", "Thickness of the curve and of the shaft of the arrow.")
             step: 0.01
         }
     }
@@ -305,7 +278,7 @@ EoPage {
         EoNumber {
             sid: "tremoloBarYOffset"
             title: qsTrc("notation/engravingoptions", "Height above the staff")
-            hint: qsTrc("notation/engravingoptions", "How far above the top staff line the curve starts.")
+            hint: qsTrc("notation/engravingoptions", "Where the curve begins, from the top line.")
             max: 8
             step: 0.1
             decimals: 1
@@ -313,10 +286,9 @@ EoPage {
 
         EoNumber {
             sid: "tremoloBarHeightScale"
-            title: qsTrc("notation/engravingoptions", "Height of the curve")
+            title: qsTrc("notation/engravingoptions", "Depth of the curve")
             hint: qsTrc("notation/engravingoptions",
-                        "Height in sp drawn for each hundredth of a semitone of pitch change: at 0.02 a dip of a " +
-                        "semitone is 2 sp deep.")
+                        "Per hundredth of a semitone: 0.02 draws a dip of one semitone 2 sp deep.")
             min: 0.005
             max: 0.1
             step: 0.005

@@ -40,10 +40,7 @@ EoPage {
         EoChoice {
             sid: "fretPlacement"
             title: qsTrc("EditStyleBase", "Position:")
-            hint: qsTrc("notation/engravingoptions",
-                        "Side of the staff on which fretboard diagrams are placed, unless one is flipped by hand. " +
-                        "Below the staff a diagram hangs under the lowest note or sign at ‘Minimum distance from " +
-                        "notes and signs’; ‘Distance above the staff’ is not used there.")
+            hint: qsTrc("notation/engravingoptions", "Those which were flipped by hand stay.")
             choices: [
                 { value: 0, title: qsTrc("notation/engravingoptions", "Above") },
                 { value: 1, title: qsTrc("notation/engravingoptions", "Below") }
@@ -53,10 +50,9 @@ EoPage {
         EoNumber {
             sid: "fretY"
             musicStyle: ({ fretPlacement: 0 })
-            title: qsTrc("notation/engravingoptions", "Distance above the staff")
+            title: qsTrc("notation/engravingoptions", "Above the staff")
             hint: qsTrc("notation/engravingoptions",
-                        "Gap between the top staff line and the bottom of the diagram, before collision avoidance " +
-                        "moves it further up.")
+                        "From the top line to the bottom of the diagram; notes and signs push it higher.")
             min: -100
             max: 100
             step: 0.05
@@ -66,9 +62,7 @@ EoPage {
         EoNumber {
             sid: "fretMag"
             title: qsTrc("notation", "Scale:")
-            hint: qsTrc("notation/engravingoptions",
-                        "Size of all fretboard diagrams; string and fret spacing, dots and line thicknesses grow " +
-                        "with it.")
+            hint: qsTrc("notation/engravingoptions", "Of the whole diagram, with its dots and lines.")
             min: 10
             max: 500
             step: 5
@@ -79,9 +73,7 @@ EoPage {
         EoChoice {
             sid: "fretOrientation"
             title: qsTrc("notation", "Orientation:")
-            hint: qsTrc("notation/engravingoptions",
-                        "Vertical: the nut is at the top and the strings run downwards. Horizontal: the diagram lies " +
-                        "on its side with the nut at the left.")
+            hint: qsTrc("notation/engravingoptions", "Vertical: nut at the top. Horizontal: nut on the left.")
             choices: [
                 { value: 0, title: qsTrc("notation/engravingoptions", "Vertical") },
                 { value: 1, title: qsTrc("notation/engravingoptions", "Horizontal") }
@@ -92,10 +84,8 @@ EoPage {
             sid: "fretMinDistance"
             music: "e'''2 \\fretDiagram \"x32010\" a'2"
             musicStyle: ({ fretPlacement: 0 })
-            title: qsTrc("notation/engravingoptions", "Minimum distance from notes and signs")
-            hint: qsTrc("notation/engravingoptions",
-                        "Least vertical gap between a fretboard diagram and the notes or other signs which lie " +
-                        "between it and the staff.")
+            title: qsTrc("notation/engravingoptions", "Least gap to notes and signs")
+            hint: qsTrc("notation/engravingoptions", "Vertical.")
             min: -100
             step: 0.5
             decimals: 1
@@ -105,10 +95,8 @@ EoPage {
             sid: "fretDiagramPadding"
             music: "c''4 \\fretDiagram \"x32010\" a'4 \\fretDiagram \"x02210\" f'4 \\fretDiagram \"133211\" g'4 " +
                    "\\fretDiagram \"320003\""
-            title: qsTrc("notation/engravingoptions", "Gap between neighbouring diagrams")
-            hint: qsTrc("notation/engravingoptions",
-                        "Notes are spaced apart far enough to keep this horizontal gap between two fretboard " +
-                        "diagrams.")
+            title: qsTrc("notation/engravingoptions", "Diagram to diagram")
+            hint: qsTrc("notation/engravingoptions", "Least gap; the notes move apart for it.")
             max: 5
             step: 0.05
         }
@@ -116,10 +104,8 @@ EoPage {
         EoNumber {
             sid: "harmonyFretDiagramPadding"
             music: "c''4 \\chordSymbol \"Cmaj7(#11)\" a'4 \\fretDiagram \"x02210\" r2"
-            title: qsTrc("notation/engravingoptions", "Gap between a diagram and a neighbouring chord symbol")
-            hint: qsTrc("notation/engravingoptions",
-                        "Notes are spaced apart far enough to keep this horizontal gap between a fretboard diagram " +
-                        "and a chord symbol on the next or previous note.")
+            title: qsTrc("notation/engravingoptions", "Diagram to a chord symbol beside it")
+            hint: qsTrc("notation/engravingoptions", "Least gap; the notes move apart for it.")
             max: 5
             step: 0.05
         }
@@ -149,9 +135,7 @@ EoPage {
             sid: "fretNutThickness"
             musicStyle: ({ fretNut: true })
             title: qsTrc("notation", "Nut line thickness:")
-            hint: qsTrc("notation/engravingoptions",
-                        "Thickness of the heavy top line; it is only drawn heavy when the diagram starts at the " +
-                        "first fret.")
+            hint: qsTrc("notation/engravingoptions", "Drawn thick only when the diagram begins at the first fret.")
             min: 0
             max: 2
             step: 0.05
@@ -168,7 +152,7 @@ EoPage {
         EoNumber {
             sid: "fretDotSpatiumSize"
             title: qsTrc("notation/engravingoptions", "Dot size")
-            hint: qsTrc("notation/engravingoptions", "Diameter of the dots which show where the fingers go.")
+            hint: qsTrc("notation/engravingoptions", "Diameter of the finger dots.")
             min: 0.05
             max: 2
             step: 0.05
@@ -176,25 +160,23 @@ EoPage {
 
         EoNumber {
             sid: "fretMarkerSizeRatio"
-            title: qsTrc("notation/engravingoptions", "Size of the open and mute markers")
-            hint: qsTrc("notation/engravingoptions",
-                        "Size of the ○ and × above the nut, as a fraction of the string spacing.")
+            title: qsTrc("notation/engravingoptions", "○ and ×: size")
+            hint: qsTrc("notation/engravingoptions", "In string distances.")
             min: 0.2
             max: 1.5
         }
 
         EoNumber {
             sid: "fretMarkerNutDistance"
-            title: qsTrc("notation/engravingoptions", "Gap between the markers and the nut")
+            title: qsTrc("notation/engravingoptions", "○ and ×: gap to the nut")
             max: 2
         }
 
         EoNumber {
             sid: "fretMarkerLineThicknessRatio"
-            title: qsTrc("notation/engravingoptions", "Line thickness of the markers")
+            title: qsTrc("notation/engravingoptions", "○ and ×: line thickness")
             hint: qsTrc("notation/engravingoptions",
-                        "Thickness of the ○ and × and of the outlined dot shapes (cross, square, triangle), as a " +
-                        "multiple of the string line thickness.")
+                        "In string line thicknesses. Also for crosses, squares and triangles.")
             min: 0.2
             max: 5
             step: 0.1
@@ -205,8 +187,7 @@ EoPage {
             sid: "fretStyleExtended"
             title: qsTrc("notation/engravingoptions", "Fretboard style")
             hint: qsTrc("notation/engravingoptions",
-                        "Trimmed: the strings end at the last fret line. Extended: they run on for half a fret, as " +
-                        "if the fretboard continued.")
+                        "Trimmed: the strings end at the last fret. Extended: they go on for half a fret.")
             choices: [
                 { value: false, title: qsTrc("notation/engravingoptions", "Trimmed") },
                 { value: true, title: qsTrc("notation/engravingoptions", "Extended") }
@@ -217,14 +198,12 @@ EoPage {
     EoSection {
         title: qsTrc("notation/engravingoptions", "Fret number")
         music: "c''2 \\fretDiagram \"x35553\" at 3 r2"
-        hint: qsTrc("notation/engravingoptions", "The number beside a diagram which does not start at the first fret.")
+        hint: qsTrc("notation/engravingoptions", "Beside diagrams which do not begin at the first fret.")
 
         EoChoice {
             sid: "fretNumPos"
             title: qsTrc("notation/engravingoptions", "Side of the diagram")
-            hint: qsTrc("notation/engravingoptions",
-                        "On which side of the diagram the number of its first fret stands; a horizontal diagram has " +
-                        "it below or above instead.")
+            hint: qsTrc("notation/engravingoptions", "For horizontal diagrams: below or above.")
             choices: [
                 { value: 0, title: page.value("fretOrientation") === 1 ? qsTrc("notation", "Bottom")
                                                                       : qsTrc("notation", "Left") },
@@ -235,8 +214,8 @@ EoPage {
 
         EoNumber {
             sid: "fretNumPadding"
-            title: qsTrc("notation/engravingoptions", "Gap between the number and the diagram")
-            hint: qsTrc("notation/engravingoptions", "As a fraction of the string spacing.")
+            title: qsTrc("notation/engravingoptions", "Number to the diagram")
+            hint: qsTrc("notation/engravingoptions", "In string distances.")
             max: 3
         }
 
@@ -253,9 +232,7 @@ EoPage {
             sid: "fretCustomSuffix"
             musicStyle: ({ fretUseCustomSuffix: true })
             title: qsTrc("notation", "Custom suffix:")
-            hint: qsTrc("notation/engravingoptions",
-                        "Text written directly after the fret number, for example ‘fr’ to give ‘3fr’. Only with " +
-                        "‘Format’ set to ‘Number with suffix’.")
+            hint: qsTrc("notation/engravingoptions", "‘fr’ makes ‘3fr’.")
             enabled: page.value("fretUseCustomSuffix") === true
         }
 
@@ -272,14 +249,13 @@ EoPage {
         EoToggle {
             sid: "fretShowFingerings"
             title: qsTrc("notation", "Show fingerings")
-            hint: qsTrc("notation/engravingoptions",
-                        "Shows the finger numbers entered for a diagram, in a row under its strings.")
+            hint: qsTrc("notation/engravingoptions", "Below the strings.")
         }
 
         EoNumber {
             sid: "fretDiagramFingeringDistance"
             musicStyle: ({ fretShowFingerings: true })
-            title: qsTrc("notation/engravingoptions", "Gap between the diagram and its fingerings")
+            title: qsTrc("notation/engravingoptions", "Diagram to its fingerings")
             max: 2
             enabled: page.value("fretShowFingerings") === true
         }
@@ -287,9 +263,7 @@ EoPage {
         EoChoice {
             sid: "barreAppearanceSlur"
             title: qsTrc("notation/engravingoptions", "Barré appearance")
-            hint: qsTrc("notation/engravingoptions",
-                        "Line: a thick bar across the barred strings. Slur: an arc over them, with a dot on every " +
-                        "string.")
+            hint: qsTrc("notation/engravingoptions", "Line: a thick bar. Slur: dots with an arc above.")
             choices: [
                 { value: false, title: qsTrc("notation/engravingoptions", "Line") },
                 { value: true, title: qsTrc("notation/engravingoptions", "Slur") }
@@ -300,8 +274,7 @@ EoPage {
             sid: "barreLineWidth"
             musicStyle: ({ barreAppearanceSlur: false })
             title: qsTrc("notation/engravingoptions", "Barré line thickness")
-            hint: qsTrc("notation/engravingoptions",
-                        "As a percentage of the dot size. Only with ‘Barré appearance’ set to ‘Line’.")
+            hint: qsTrc("notation/engravingoptions", "In % of the dot size. For ‘Line’.")
             min: 5
             max: 200
             step: 5
@@ -312,9 +285,7 @@ EoPage {
 
         EoGrid {
             title: qsTrc("notation/engravingoptions", "Slur-style barrés")
-            hint: qsTrc("notation/engravingoptions",
-                        "Arc height is given as a fraction of the fret spacing; the thickness for three strings is " +
-                        "also used for wider barrés. Only with ‘Barré appearance’ set to ‘Slur’.")
+            hint: qsTrc("notation/engravingoptions", "For ‘Slur’. Height in fret distances.")
             rowTitles: [
                 qsTrc("notation/engravingoptions", "Arc height"),
                 qsTrc("notation/engravingoptions", "Thickness")
@@ -392,11 +363,8 @@ EoPage {
             sid: "barreSlurShoulderOffsetRatio"
             music: "c''1 \\fretDiagram \"x24432\" barre 2"
             musicStyle: ({ barreAppearanceSlur: true, fretMag: 1.8 })
-            title: qsTrc("notation/engravingoptions", "Shoulder position of the barré arc")
-            hint: qsTrc("notation/engravingoptions",
-                        "How far in from each end the arc reaches its full height, as a fraction of its length: a " +
-                        "small value gives a flat top with steep ends, 0.5 a pointed arc. Only with ‘Barré " +
-                        "appearance’ set to ‘Slur’.")
+            title: qsTrc("notation/engravingoptions", "Shape of the arc")
+            hint: qsTrc("notation/engravingoptions", "Smaller: flat top and steep ends. 0.5: pointed. For ‘Slur’.")
             max: 0.5
             step: 0.01
             enabled: page.value("barreAppearanceSlur") === true
@@ -409,17 +377,15 @@ EoPage {
     }
 
     EoSection {
-        title: qsTrc("notation/engravingoptions", "Defaults of the diagram properties")
+        title: qsTrc("notation/engravingoptions", "New diagrams")
         music: "c''2 \\fretDiagram \"x32010\" b'2 \\fretDiagram \"x02210\""
         hint: qsTrc("notation/engravingoptions",
-                    "A fretboard diagram follows these values until it is given its own in the Properties panel. " +
-                    "Diagrams taken from the palette or made from a chord symbol bring their own number of strings " +
-                    "and frets.")
+                    "Used until a diagram is changed in the Properties panel. Those from the palette or a chord " +
+                    "symbol bring their own strings and frets.")
 
         EoNumber {
             sid: "fretStrings"
             title: qsTrc("inspector", "Strings")
-            hint: qsTrc("notation/engravingoptions", "Number of strings of a diagram which has not been given its own.")
             min: 1
             max: 12
             step: 1
@@ -429,8 +395,6 @@ EoPage {
         EoNumber {
             sid: "fretFrets"
             title: qsTrc("inspector", "Visible frets")
-            hint: qsTrc("notation/engravingoptions",
-                        "Number of frets drawn in a diagram which has not been given its own.")
             min: 1
             max: 24
             step: 1
@@ -440,9 +404,7 @@ EoPage {
         EoToggle {
             sid: "fretNut"
             title: qsTrc("inspector", "Show nut")
-            hint: qsTrc("notation/engravingoptions",
-                        "The thick line of the nut is drawn at the top of every diagram which starts at the first " +
-                        "fret, unless ‘Show nut’ was switched off for that diagram.")
+            hint: qsTrc("notation/engravingoptions", "For diagrams which begin at the first fret.")
         }
     }
 }

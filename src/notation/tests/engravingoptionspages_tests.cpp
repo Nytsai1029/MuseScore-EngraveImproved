@@ -175,6 +175,59 @@ TEST_F(Notation_EngravingOptionsPagesTests, everyOptionNamesAStyleValue)
 }
 
 /**
+ * @TEST_CASE noOptionDoesNothing
+ * @details A style value which no layout code reads, or which something else always overrules, is not offered on a
+ *          page (All style values has it). Each has the reason
+ */
+TEST_F(Notation_EngravingOptionsPagesTests, noOptionDoesNothing)
+{
+    static const std::map<QString, const char*> DEAD {
+        { "autoplaceVerticalAlignRange", "nothing reads LayoutConfiguration::verticalAlignRange()" },
+        { "barGraceDistance", "nothing reads it: the padding table has no pair of barline and grace note" },
+        { "beamCustomMaxSlantForTwoNotes", "nothing reads it: the slants for two notes are those of the table" },
+        { "bracketedAccidentalBraceYOffset", "braces around an accidental are gone from the interface" },
+        { "figuredBassFontFamily", "TLayout::layoutFiguredBassItem always takes the first font" },
+        { "slurMinDistance", "only written when a file of before 4.3 is read" },
+        { "tieMinDistance", "only written when a file of before 4.3 is read" },
+        { "trillPlacement", "TLayout::layoutTrillSegment takes the side from the anchor of the ornament" },
+    };
+
+    for (const QString& file : pageFiles()) {
+        for (const QString& name : sidsOptionsClaim(readText(OPTIONS_DIR + "/pages/" + file))) {
+            const auto found = DEAD.find(name);
+            EXPECT_EQ(found, DEAD.end()) << file.toStdString() << ": " << name.toStdString() << " does nothing: "
+                                         << (found != DEAD.end() ? found->second : "");
+        }
+    }
+}
+
+/**
+ * @TEST_CASE noPropertyOfTheDialogIsBoundToItself
+ * @details `name: name` inside of a sourceComponent is the property itself, not the object of the dialog with this id:
+ *          the preview pane once had no dialog state this way, and with it no guides and no handle
+ */
+TEST_F(Notation_EngravingOptionsPagesTests, noPropertyOfTheDialogIsBoundToItself)
+{
+    static const QRegularExpression SELF_BINDING(R"re(^\s*(\w+):\s*\1\s*$)re", QRegularExpression::MultilineOption);
+
+    QStringList files { OPTIONS_DIR + "/../../EngravingOptionsDialog.qml" };
+    for (const char* folder : { "", "/editors", "/pages" }) {
+        const QDir dir(OPTIONS_DIR + folder);
+        for (const QString& name : dir.entryList({ "*.qml" }, QDir::Files)) {
+            files << dir.filePath(name);
+        }
+    }
+    ASSERT_GT(files.size(), 50);
+
+    for (const QString& file : files) {
+        const QString text = readText(file);
+        ASSERT_FALSE(text.isEmpty()) << file.toStdString();
+        const QRegularExpressionMatch match = SELF_BINDING.match(text);
+        EXPECT_FALSE(match.hasMatch()) << file.toStdString() << ": " << match.captured().trimmed().toStdString();
+    }
+}
+
+/**
  * @TEST_CASE noStyleValueIsOnTwoPages
  * @details A style value is the `sid` or in the `extraSids` of one option at most
  */

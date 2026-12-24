@@ -43,9 +43,8 @@ EoPage {
             sid: "chordStyle"
             title: qsTrc("notation/editstyle/chordsymbols", "Preset")
             hint: qsTrc("notation/engravingoptions",
-                        "‘Standard’ sets chord symbols in the text font, ‘Jazz’ in the handwritten MuseJazz font " +
-                        "with small raised modifiers, ‘Legacy MuseScore’ as versions before 4.6 drew them; ‘Custom " +
-                        "file’ uses a style file of your own.")
+                        "Standard: in the text font. Jazz: handwritten, with raised modifiers. Legacy: as before " +
+                        "MuseScore 4.6. Custom file: your own style file.")
             presentation: "list"
             choices: [
                 { value: 0, title: qsTrc("notation/engravingoptions", "Standard") },
@@ -88,8 +87,8 @@ EoPage {
             sid: "chordSymbolSpelling"
             title: qsTrc("notation/editstyle/chordsymbols", "Spelling")
             hint: qsTrc("notation/engravingoptions",
-                        "How note names are written. Standard: B♭ and B. German: B♭ and H. Full German: B and H, " +
-                        "with Fis, Es and the like. Solfeggio: Do Re Mi. French: Do Ré Mi.")
+                        "Standard: B♭, B. German: B♭, H. Full German: B, H, Fis, Es. Solfeggio: Do Re Mi. French: " +
+                        "Do Ré Mi.")
             presentation: "dropdown"
             choices: [
                 { value: 0, title: qsTrc("notation/engravingoptions", "Standard") },
@@ -104,17 +103,15 @@ EoPage {
             sid: "automaticCapitalization"
             musicStyle: ({ lowerCaseMinorChords: true })
             title: qsTrc("notation/editstyle/chordsymbols", "Automatically capitalize note names")
-            hint: qsTrc("notation/engravingoptions",
-                        "Off: note names stay in upper or lower case exactly as they were typed.")
+            hint: qsTrc("notation/engravingoptions", "Off: as typed.")
         }
 
         EoToggle {
             sid: "lowerCaseMinorChords"
             musicStyle: ({ automaticCapitalization: true })
-            title: qsTrc("notation/engravingoptions", "Lowercase minor chords")
+            title: qsTrc("notation/engravingoptions", "Lowercase roots of minor chords")
             hint: qsTrc("notation/engravingoptions",
-                        "The root of minor, diminished and half-diminished chords is written in lower case (c for C " +
-                        "minor). Only with ‘Automatically capitalize note names’ on.")
+                        "As c for C minor; also diminished chords. Only with automatic capitalization.")
             enabled: page.value("automaticCapitalization") === true
         }
 
@@ -122,9 +119,7 @@ EoPage {
             sid: "lowerCaseBassNotes"
             musicStyle: ({ automaticCapitalization: true })
             title: qsTrc("notation/editstyle/chordsymbols", "Lowercase bass notes")
-            hint: qsTrc("notation/engravingoptions",
-                        "The bass note after the slash is written in lower case (C/e). Only with ‘Automatically " +
-                        "capitalize note names’ on.")
+            hint: qsTrc("notation/engravingoptions", "As C/e. Only with automatic capitalization.")
             enabled: page.value("automaticCapitalization") === true
         }
 
@@ -133,8 +128,7 @@ EoPage {
             musicStyle: ({ automaticCapitalization: true, chordSymbolSpelling: 3 })
             title: qsTrc("notation/editstyle/chordsymbols", "All caps note names")
             hint: qsTrc("notation/engravingoptions",
-                        "Note names of more than one letter are written entirely in capitals (DO, FIS instead of Do, " +
-                        "Fis). Only with ‘Automatically capitalize note names’ on.")
+                        "As DO and FIS instead of Do and Fis. Only with automatic capitalization.")
             enabled: page.value("automaticCapitalization") === true
         }
 
@@ -150,8 +144,8 @@ EoPage {
 
         EoGrid {
             hint: qsTrc("notation/engravingoptions",
-                        "Scale is the size relative to the root letter. The vertical offset is a percentage of the " +
-                        "height of a capital letter; negative values raise, positive values lower.")
+                        "Scale: relative to the root letter. Vertical offset: in % of the height of a capital " +
+                        "letter; negative is up.")
             rowTitles: [
                 qsTrc("notation/engravingoptions", "Scale"),
                 qsTrc("notation/engravingoptions", "Vertical offset")
@@ -211,19 +205,16 @@ EoPage {
         EoToggle {
             sid: "verticallyStackModifiers"
             music: "c''2 \\chordSymbol \"C7b9#11\" r2"
-            title: qsTrc("notation/editstyle/chordsymbols", "Vertically stack modifiers")
-            hint: qsTrc("notation/engravingoptions",
-                        "Two or more modifiers are set one above the other after the chord symbol instead of in a " +
-                        "row.")
+            title: qsTrc("notation/engravingoptions", "Stack modifiers")
+            hint: qsTrc("notation/engravingoptions", "Two or more stand above each other instead of in a row.")
         }
 
         EoNumber {
             sid: "chordStackedModifierMag"
             music: "c''2 \\chordSymbol \"C7b9#11\" r2"
             musicStyle: ({ verticallyStackModifiers: true })
-            title: qsTrc("notation/engravingoptions", "Scale of stacked modifiers")
-            hint: qsTrc("notation/engravingoptions",
-                        "Size of modifiers which are stacked, relative to the modifier size set above.")
+            title: qsTrc("notation/engravingoptions", "Stacked modifiers: scale")
+            hint: qsTrc("notation/engravingoptions", "Relative to the modifier scale above.")
             min: 10
             max: 999
             step: 5
@@ -241,9 +232,7 @@ EoPage {
             sid: "chordBassNoteStagger"
             musicStyle: ({ chordStyle: 0 })
             title: qsTrc("notation/engravingoptions", "Bass note of slash chords")
-            hint: qsTrc("notation/engravingoptions",
-                        "Whether the bass note after the slash stays on the line of the chord symbol (A7/G) or is " +
-                        "set lower, diagonally below the slash.")
+            hint: qsTrc("notation/engravingoptions", "As A7/G on one line, or with the bass note lower.")
             choices: [
                 { value: false, title: qsTrc("notation/engravingoptions", "On the same line") },
                 { value: true, title: qsTrc("notation/engravingoptions", "Lowered diagonally") }
@@ -254,8 +243,7 @@ EoPage {
         EoNumber {
             sid: "chordBassNoteScale"
             title: qsTrc("notation", "Bass note scale:")
-            hint: qsTrc("notation/engravingoptions",
-                        "Size of the bass note after the slash relative to the root letter.")
+            hint: qsTrc("notation/engravingoptions", "Relative to the root letter.")
             min: 0
             max: 999
             step: 5
@@ -267,10 +255,8 @@ EoPage {
             sid: "chordBassNoteStackedOffset"
             music: "c''2 \\chordSymbol \"C7b9#11/E\" r2"
             musicStyle: ({ verticallyStackModifiers: true })
-            title: qsTrc("notation/engravingoptions", "Extra gap before the bass note after stacked modifiers")
-            hint: qsTrc("notation/engravingoptions",
-                        "When the chord symbol has stacked modifiers, or is a 6/9 chord, the slash and bass note are " +
-                        "moved to the right by this much, as a multiple of the height of a capital letter.")
+            title: qsTrc("notation/engravingoptions", "Bass note further right after stacked modifiers")
+            hint: qsTrc("notation/engravingoptions", "In heights of a capital letter. Also for 6/9 chords.")
             min: -0.5
             max: 1
             step: 0.01
@@ -278,9 +264,8 @@ EoPage {
 
         EoNumber {
             sid: "polychordDividerThickness"
-            title: qsTrc("notation/engravingoptions", "Polychord divider thickness")
-            hint: qsTrc("notation/engravingoptions",
-                        "Thickness of the horizontal line between the upper and the lower chord of a polychord.")
+            title: qsTrc("notation/engravingoptions", "Polychord line: thickness")
+            hint: qsTrc("notation/engravingoptions", "Of the line between the two chords.")
             min: 0
             max: 99
             step: 0.01
@@ -289,8 +274,8 @@ EoPage {
 
         EoNumber {
             sid: "polychordDividerSpacing"
-            title: qsTrc("notation/engravingoptions", "Polychord divider spacing")
-            hint: qsTrc("notation/engravingoptions", "White space left above and below the line.")
+            title: qsTrc("notation/engravingoptions", "Polychord line: gap")
+            hint: qsTrc("notation/engravingoptions", "Above and below the line.")
             min: 0
             max: 99
             step: 0.05
@@ -306,9 +291,7 @@ EoPage {
         EoChoice {
             sid: "chordSymPosition"
             title: qsTrc("notation", "Alignment to notehead:")
-            hint: qsTrc("notation/engravingoptions",
-                        "Which part of a chord symbol is lined up with its note: left edges together, centred over " +
-                        "the notehead, or right edges together.")
+            hint: qsTrc("notation/engravingoptions", "Which part of the symbol stands at the note.")
             choices: [
                 { value: 0, title: qsTrc("notation/engravingoptions", "Left") },
                 { value: 2, title: qsTrc("notation/engravingoptions", "Centre") },
@@ -319,21 +302,17 @@ EoPage {
         EoToggle {
             sid: "verticallyAlignChordSymbols"
             music: "c''2 \\chordSymbol \"C\" c'''2 \\chordSymbol \"Am7\""
-            title: qsTrc("notation/engravingoptions",
-                         "Vertically align chord symbols and fretboard diagrams on the same system")
+            title: qsTrc("notation/engravingoptions", "All chord symbols of a system at one height")
             hint: qsTrc("notation/engravingoptions",
-                        "All chord symbols of a system stand at one height, that of the one which had to be placed " +
-                        "furthest from the staff, instead of each as close as its own notes allow; fretboard " +
-                        "diagrams are lined up in the same way.")
+                        "As high as the highest one. Also for fretboard diagrams. Off: each as close to the staff " +
+                        "as it can.")
         }
 
         EoChoice {
             sid: "chordAlignmentToFretboard"
             music: "c''2 \\fretDiagram \"x32010\" \\chordSymbol \"Cmaj7(#11)\" r2"
             title: qsTrc("notation", "Alignment to fretboard diagram:")
-            hint: qsTrc("notation/engravingoptions",
-                        "For a chord symbol which stands on a fretboard diagram: lined up with the left edge of the " +
-                        "diagram, centred over it, or lined up with its right edge.")
+            hint: qsTrc("notation/engravingoptions", "For chord symbols above a fretboard diagram.")
             choices: [
                 { value: 0, title: qsTrc("notation/engravingoptions", "Left") },
                 { value: 2, title: qsTrc("notation/engravingoptions", "Centre") },
@@ -345,10 +324,8 @@ EoPage {
             sid: "chordAlignmentExcludeModifiers"
             music: "c''2 \\chordSymbol \"C7sus4\" g'2 \\chordSymbol \"G\""
             musicStyle: ({ chordSymPosition: 2 })
-            title: qsTrc("notation/editstyle/chordsymbols", "Exclude modifiers from horizontal alignment")
-            hint: qsTrc("notation/engravingoptions",
-                        "Only the part of the chord symbol before its first modifier is centred or right-aligned; " +
-                        "the modifiers hang out to the right.")
+            title: qsTrc("notation/engravingoptions", "Align without the modifiers")
+            hint: qsTrc("notation/engravingoptions", "Only what comes before them is centered or right-aligned.")
             enabled: page.value("chordSymPosition") !== 0 || page.value("chordAlignmentToFretboard") !== 0
         }
 
@@ -356,10 +333,8 @@ EoPage {
             sid: "minHarmonyDistance"
             music: "e'''4 \\chordSymbol \"C7\" c'''4 a''4 c'''4"
             musicStyle: ({ harmonyPlacement: 0 })
-            title: qsTrc("notation/engravingoptions", "Minimum distance from notes and signs")
-            hint: qsTrc("notation/engravingoptions",
-                        "Least vertical gap between a chord symbol and the notes or other signs which lie between it " +
-                        "and the staff.")
+            title: qsTrc("notation/engravingoptions", "Least gap to notes and signs")
+            hint: qsTrc("notation/engravingoptions", "Vertical.")
             min: -100
             step: 0.5
             decimals: 1
@@ -369,10 +344,9 @@ EoPage {
             sid: "harmonyHarmonyDistance"
             music: "c''8 \\chordSymbol \"Cmaj7\" d''8 \\chordSymbol \"Dm7\" e''8 \\chordSymbol \"Em7\" f''8 " +
                    "\\chordSymbol \"Fmaj7\" g''2"
-            title: qsTrc("notation", "Min. space between chord symbols:")
+            title: qsTrc("notation/engravingoptions", "Chord symbol to chord symbol")
             hint: qsTrc("notation/engravingoptions",
-                        "Notes are spaced apart far enough to keep this horizontal gap between neighbouring chord " +
-                        "symbols; half of it is kept between a chord symbol and a barline.")
+                        "Least gap; the notes move apart for it. Half of it to a barline.")
             min: 0
             max: 99
             step: 0.1
@@ -383,11 +357,9 @@ EoPage {
             sid: "harmonyFretDist"
             music: "c''2 \\fretDiagram \"x32010\" \\chordSymbol \"Cmaj7(#11)\" r2"
             musicStyle: ({ minHarmonyDistance: 0 })
-            title: qsTrc("notation", "Min. space to fretboard diagram:")
+            title: qsTrc("notation/engravingoptions", "Above a fretboard diagram")
             hint: qsTrc("notation/engravingoptions",
-                        "Height of a chord symbol above the nut of the fretboard diagram it stands on. It also keeps " +
-                        "‘Minimum distance from notes and signs’ from the top of the diagram, where the ○ and × " +
-                        "markers are; with the default values that distance is the larger one.")
+                        "From the nut. At small values, the least gap to the ○ and × marks counts instead.")
             min: 0
             max: 99
             step: 0.05
@@ -397,8 +369,7 @@ EoPage {
         EoChoice {
             sid: "harmonyPlacement"
             title: qsTrc("notation/engravingoptions", "Above or below the staff")
-            hint: qsTrc("notation/engravingoptions",
-                        "Side of the staff on which chord symbols are placed, unless one is flipped by hand.")
+            hint: qsTrc("notation/engravingoptions", "Those which were flipped by hand stay.")
             choices: [
                 { value: 0, title: qsTrc("notation/engravingoptions", "Above") },
                 { value: 1, title: qsTrc("notation/engravingoptions", "Below") }
@@ -410,9 +381,8 @@ EoPage {
             musicStyle: ({ harmonyPlacement: 1 })
             title: qsTrc("notation/engravingoptions", "Offset below the staff")
             hint: qsTrc("notation/engravingoptions",
-                        "Horizontal shift and depth of a chord symbol placed below, measured from the bottom staff " +
-                        "line (positive is down); notes and signs in the way still push it further out. The offset " +
-                        "above the staff is the ‘Offset’ of the text style ‘Chord symbol’.")
+                        "Sideways, and from the bottom staff line. Above the staff, the text style ‘Chord symbol’ " +
+                        "sets it.")
         }
 
         EoOffset {
@@ -420,8 +390,7 @@ EoPage {
             music: "c''2 \\chordSymbol \"C7\" alternate g'2 \\chordSymbol \"G7\" alternate"
             musicStyle: ({ harmonyPlacement: 1 })
             title: qsTrc("notation/engravingoptions", "Offset below the staff, alternate text style")
-            hint: qsTrc("notation/engravingoptions",
-                        "The same offset for chord symbols which use the text style ‘Chord symbol (alternate)’.")
+            hint: qsTrc("notation/engravingoptions", "For the text style ‘Chord symbol (alternate)’.")
         }
 
         EoLink {
@@ -439,8 +408,8 @@ EoPage {
             playbackOnly: true
             title: qsTrc("notation", "Interpretation:")
             hint: qsTrc("notation/engravingoptions",
-                        "‘Literal’ plays exactly the notes the chord symbol names; ‘Jazz’ voices it as a jazz player " +
-                        "would, adding or leaving out notes.")
+                        "Literal: only the notes of the symbol. Jazz: as a jazz player would, with a few notes " +
+                        "added or left out.")
             choices: [
                 { value: false, title: qsTrc("notation/engravingoptions", "Jazz") },
                 { value: true, title: qsTrc("notation/engravingoptions", "Literal") }
@@ -452,7 +421,7 @@ EoPage {
             playbackOnly: true
             presentation: "dropdown"
             title: qsTrc("notation", "Voicing:")
-            hint: qsTrc("notation/engravingoptions", "How the notes of the chord are spread when it is played.")
+            hint: qsTrc("notation/engravingoptions", "How the notes of the chord are spread.")
             choices: [
                 { value: 0, title: qsTrc("notation/engravingoptions", "Automatic") },
                 { value: 1, title: qsTrc("notation/engravingoptions", "Root only") },
@@ -469,7 +438,7 @@ EoPage {
             playbackOnly: true
             presentation: "list"
             title: qsTrc("notation", "Duration:")
-            hint: qsTrc("notation/engravingoptions", "How long the chord sounds when it is played.")
+            hint: qsTrc("notation/engravingoptions", "How long the chord sounds.")
             choices: [
                 { value: 0, title: qsTrc("notation/engravingoptions", "Until next chord symbol") },
                 { value: 1, title: qsTrc("notation/engravingoptions", "Until end of measure") },
@@ -486,8 +455,7 @@ EoPage {
             sid: "capoPosition"
             title: qsTrc("notation", "Capo fret position:")
             hint: qsTrc("notation/engravingoptions",
-                        "With a capo at this fret, every chord symbol is followed in parentheses by the chord " +
-                        "actually fingered, e.g. E♭ (D) with the capo at fret 1; 0 shows nothing.")
+                        "Writes the chord to finger in parentheses after each symbol, as E♭ (D) at fret 1. 0: none.")
             min: 0
             max: 11
             step: 1
@@ -498,14 +466,11 @@ EoPage {
     EoSection {
         title: qsTrc("notation/engravingoptions", "Roman numerals and Nashville numbers")
         music: "c'4 \\romanNumeral \"I\" f'4 \\romanNumeral \"IV\" g'4 \\romanNumeral \"V7\" c'4 \\romanNumeral \"I\""
-        hint: qsTrc("notation/engravingoptions",
-                    "The two other kinds of harmony text: Roman numeral analysis (‘V7/IV’) and Nashville numbers.")
 
         EoChoice {
             sid: "romanNumeralPlacement"
             title: qsTrc("notation/engravingoptions", "Roman numerals: position")
-            hint: qsTrc("notation/engravingoptions",
-                        "Side of the staff on which Roman numerals are placed, unless one is flipped by hand.")
+            hint: qsTrc("notation/engravingoptions", "Those which were flipped by hand stay.")
             choices: [
                 { value: 0, title: qsTrc("notation/engravingoptions", "Above") },
                 { value: 1, title: qsTrc("notation/engravingoptions", "Below") }
@@ -517,17 +482,15 @@ EoPage {
             musicStyle: ({ romanNumeralPlacement: 1 })
             title: qsTrc("notation/engravingoptions", "Roman numerals: offset below the staff")
             hint: qsTrc("notation/engravingoptions",
-                        "Horizontal shift and depth of a Roman numeral placed below, measured from the bottom staff " +
-                        "line (positive is down); notes and signs in the way still push it further out. The offset " +
-                        "above the staff is the ‘Offset’ of the text style ‘Roman numeral analysis’.")
+                        "Sideways, and from the bottom staff line. Above the staff, the text style ‘Roman numeral " +
+                        "analysis’ sets it.")
         }
 
         EoChoice {
             sid: "nashvilleNumberPlacement"
             music: "c''4 \\nashville \"1\" f''4 \\nashville \"4\" g''4 \\nashville \"5\" c''4 \\nashville \"1\""
             title: qsTrc("notation/engravingoptions", "Nashville numbers: position")
-            hint: qsTrc("notation/engravingoptions",
-                        "Side of the staff on which Nashville numbers are placed, unless one is flipped by hand.")
+            hint: qsTrc("notation/engravingoptions", "Those which were flipped by hand stay.")
             choices: [
                 { value: 0, title: qsTrc("notation/engravingoptions", "Above") },
                 { value: 1, title: qsTrc("notation/engravingoptions", "Below") }
@@ -540,9 +503,8 @@ EoPage {
             musicStyle: ({ nashvilleNumberPlacement: 1 })
             title: qsTrc("notation/engravingoptions", "Nashville numbers: offset below the staff")
             hint: qsTrc("notation/engravingoptions",
-                        "Horizontal shift and depth of a Nashville number placed below, measured from the bottom " +
-                        "staff line (positive is down); notes and signs in the way still push it further out. The " +
-                        "offset above the staff is the ‘Offset’ of the text style ‘Nashville number’.")
+                        "Sideways, and from the bottom staff line. Above the staff, the text style ‘Nashville " +
+                        "number’ sets it.")
         }
 
         EoLink {

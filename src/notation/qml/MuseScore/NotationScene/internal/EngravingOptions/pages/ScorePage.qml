@@ -40,11 +40,10 @@ EoPage {
 
         EoChoice {
             sid: "musicalSymbolFont"
-            title: qsTrc("EditStyleBase", "Musical symbols font:")
+            title: qsTrc("notation/engravingoptions", "Music font")
             hint: qsTrc("notation/engravingoptions",
-                        "The font of the notes, rests, clefs and every other music symbol. With ‘Automatically load " +
-                        "style settings based on font’ on, the line thicknesses and distances which the font " +
-                        "recommends are loaded with it.")
+                        "Draws the notes, rests, clefs and all other signs. With ‘Automatically load style settings " +
+                        "based on font’ on, it also brings the line thicknesses and distances the font recommends.")
             presentation: "dropdown"
             choices: page.model.choices("musicFonts")
         }
@@ -76,10 +75,9 @@ EoPage {
         EoChoice {
             sid: "musicalTextFont"
             music: "c''4 \\tempo \"<sym>metNoteQuarterUp</sym> = 120\" d''4 \\chordSymbol \"Bb7\" e''2"
-            title: qsTrc("EditStyleBase", "Musical text font:")
+            title: qsTrc("notation/engravingoptions", "Font of music signs in text")
             hint: qsTrc("notation/engravingoptions",
-                        "The font of music symbols which stand inside text: the note of a metronome mark, the " +
-                        "accidentals of a chord symbol.")
+                        "Draws the note in a metronome mark and the accidentals of chord symbols.")
             presentation: "dropdown"
             choices: page.model.choices("musicTextFonts")
         }
@@ -100,18 +98,17 @@ EoPage {
             music: "\\transpose -1 -2 \\key 2 c''4 d''4 e''4 f''4"
             title: qsTrc("EditStyleBase", "Display in concert pitch")
             hint: qsTrc("notation/engravingoptions",
-                        "Transposing instruments are written at sounding pitch instead of in their own " +
-                        "transposition.")
+                        "On: transposing instruments are shown at the pitch they sound. Off: at the pitch the " +
+                        "player reads.")
         }
 
         EoToggle {
             sid: "crossMeasureValues"
             music: "c''2 c''2~ | c''4 c''2."
-            title: qsTrc("notation/engravingoptions", "Write a note tied across a barline as one note value")
+            title: qsTrc("notation/engravingoptions", "Write notes tied over a barline as one longer note")
             hint: qsTrc("notation/engravingoptions",
-                        "Early-music notation (experimental): a note tied over the barline to a single note is drawn " +
-                        "before the barline as one longer note when the two add up to one note value; the tie and " +
-                        "the second note are not drawn.")
+                        "As in early music: two tied notes which add up to one note value become a single note " +
+                        "before the barline. Experimental.")
         }
 
         EoToggle {
@@ -122,11 +119,10 @@ EoPage {
                 staffDistance: 3.0,
                 minVerticalDistance: 0.5
             })
-            title: qsTrc("notation/engravingoptions", "System markings below the bottom staff")
+            title: qsTrc("notation/engravingoptions", "Tempo, rehearsal marks and voltas below the bottom staff")
             hint: qsTrc("notation/engravingoptions",
-                        "Where the bottom staff of the score also carries the system markings (tempo, rehearsal " +
-                        "marks, voltas…), they stand below that staff instead of above it. The Layout panel sets " +
-                        "this itself when the system markings are moved under the last instrument.")
+                        "Applies when the bottom staff also shows these signs. Moving the system markings below the " +
+                        "last instrument in the Layout panel turns this on.")
         }
     }
 
@@ -137,9 +133,7 @@ EoPage {
             sid: "textSubSuperscriptSizeRatio"
             music: "a'4^\"1<sup>st</sup>\" a'4^\"H<sub>2</sub>O\""
             title: qsTrc("notation/engravingoptions", "Size")
-            hint: qsTrc("notation/engravingoptions",
-                        "The size of superscript and subscript characters as a fraction of the text around them: 0.6 " +
-                        "is 60%.")
+            hint: qsTrc("notation/engravingoptions", "Relative to the text around it: 0.6 is 60 % of its size.")
             min: 0.3
             max: 1
             step: 0.05
@@ -150,9 +144,7 @@ EoPage {
             music: "a'4^\"1<sup>st</sup>\""
             title: qsTrc("notation/engravingoptions", "Superscript position")
             hint: qsTrc("notation/engravingoptions",
-                        "Where the baseline of a superscript lies against the baseline of the text, in x-heights of " +
-                        "the text; negative is above, so −0.9 lifts it by nine tenths of the height of a lower-case " +
-                        "x.")
+                        "How high the raised letters stand, in heights of a small x. Negative is up.")
             min: -2
             max: 1
             step: 0.05
@@ -163,8 +155,7 @@ EoPage {
             music: "a'4^\"H<sub>2</sub>O\""
             title: qsTrc("notation/engravingoptions", "Subscript position")
             hint: qsTrc("notation/engravingoptions",
-                        "Where the baseline of a subscript lies against the baseline of the text, in x-heights of " +
-                        "the text; positive is below, so 0.5 lowers it by half the height of a lower-case x.")
+                        "How low the lowered letters stand, in heights of a small x. Positive is down.")
             min: -1
             max: 2
             step: 0.05
@@ -178,9 +169,8 @@ EoPage {
             sid: "enableIndentationOnFirstSystem"
             music: "c''1 \\break c''1"
             systemWidth: 22
-            title: qsTrc("EditStyleBase", "Enable indentation on first system")
-            hint: qsTrc("notation/engravingoptions",
-                        "Applies to the first system of the score and to the first system after every section break.")
+            title: qsTrc("notation/engravingoptions", "Indent the first system")
+            hint: qsTrc("notation/engravingoptions", "Also the first system after every section break.")
         }
 
         EoNumber {
@@ -188,10 +178,8 @@ EoPage {
             music: "c''1 \\break c''1"
             systemWidth: 22
             musicStyle: ({ enableIndentationOnFirstSystem: true })
-            title: qsTrc("EditStyleBase", "First system indentation:")
-            hint: qsTrc("notation/engravingoptions",
-                        "The staves of the first system start at least this far from the left page margin; wider " +
-                        "instrument names push them further.")
+            title: qsTrc("notation/engravingoptions", "Indentation")
+            hint: qsTrc("notation/engravingoptions", "Long instrument names can push the staves in further.")
             max: 1000
             step: 0.5
             enabled: Boolean(page.value("enableIndentationOnFirstSystem"))
@@ -205,12 +193,10 @@ EoPage {
             sid: "hideEmptyStaves"
             music: "\\staves 2 \\hideStavesIndividually c''1"
             musicStyle: ({ dontHideStavesInFirstSystem: false })
-            title: qsTrc("EditStyleBase", "Automatically hide all empty staves")
+            title: qsTrc("notation/engravingoptions", "Hide empty staves")
             hint: qsTrc("notation/engravingoptions",
-                        "A staff which has no notes in a system is left out of that system. The staves of a piano or " +
-                        "other multi-staff instrument go only when all of them are empty, unless ‘Only hide staves " +
-                        "on a system if the entire instrument is empty’ is off in the instrument’s settings, as in " +
-                        "the preview.")
+                        "A staff without notes is left out of that system. The staves of one instrument, such as a " +
+                        "piano, are only left out together, unless the instrument’s own settings say otherwise.")
         }
 
         EoToggle {
@@ -234,9 +220,9 @@ EoPage {
                 akkoladeDistance: 4.5,
                 minSystemDistance: 5.5
             })
-            title: qsTrc("EditStyleBase", "Don’t hide empty staves in first system")
+            title: qsTrc("notation/engravingoptions", "Show all staves in the first system")
             hint: qsTrc("notation/engravingoptions",
-                        "The first system of the score, and of every section, then shows all the instruments.")
+                        "So that every instrument is seen once, also after each section break.")
             enabled: Boolean(page.value("hideEmptyStaves"))
         }
 
@@ -244,10 +230,8 @@ EoPage {
             sid: "alwaysShowBracketsWhenEmptyStavesAreHidden"
             music: "\\staves 2 \\hideStavesIndividually \\group bracket c''1"
             musicStyle: ({ hideEmptyStaves: true, dontHideStavesInFirstSystem: false })
-            title: qsTrc("EditStyleBase", "Show brackets when spanning a single staff")
-            hint: qsTrc("notation/engravingoptions",
-                        "When hiding staves leaves a bracket or brace around a single staff, it is still drawn; off, " +
-                        "it is left out.")
+            title: qsTrc("notation/engravingoptions", "Keep brackets and braces on a single staff")
+            hint: qsTrc("notation/engravingoptions", "For groups of which all other staves are hidden.")
             enabled: Boolean(page.value("hideEmptyStaves"))
         }
 
@@ -255,10 +239,8 @@ EoPage {
             sid: "alwaysShowSquareBracketsWhenEmptyStavesAreHidden"
             music: "\\staves 2 \\hideStavesIndividually \\group square c''1"
             musicStyle: ({ hideEmptyStaves: true, dontHideStavesInFirstSystem: false })
-            title: qsTrc("EditStyleBase", "Show square brackets when spanning a single staff")
-            hint: qsTrc("notation/engravingoptions",
-                        "When hiding staves leaves a square bracket around a single staff, it is still drawn; off, " +
-                        "it is left out.")
+            title: qsTrc("notation/engravingoptions", "Keep square brackets on a single staff")
+            hint: qsTrc("notation/engravingoptions", "For groups of which all other staves are hidden.")
             enabled: Boolean(page.value("hideEmptyStaves"))
         }
     }
@@ -274,7 +256,7 @@ EoPage {
                 enableIndentationOnFirstSystem: true,
                 firstSystemIndentationValue: 8.0
             })
-            title: qsTrc("EditStyleBase", "Hide if there is only 1 instrument")
+            title: qsTrc("notation/engravingoptions", "Hide the name of a solo instrument")
         }
 
         EoChoice {
@@ -284,9 +266,8 @@ EoPage {
                 hideInstrumentNameIfOneInstrument: false,
                 subsSystemInstNameVisibility: 1
             })
-            title: qsTrc("notation/engravingoptions", "On first system of sections")
-            hint: qsTrc("notation/engravingoptions",
-                        "That is, the first system of the score and the first system after every section break.")
+            title: qsTrc("notation/engravingoptions", "Names at the first system")
+            hint: qsTrc("notation/engravingoptions", "Also at the first system after every section break.")
             choices: [
                 { value: 0, title: qsTrc("notation/engravingoptions", "Long name") },
                 { value: 1, title: qsTrc("notation/engravingoptions", "Short name") },
@@ -302,7 +283,7 @@ EoPage {
                 hideInstrumentNameIfOneInstrument: false,
                 firstSystemInstNameVisibility: 0
             })
-            title: qsTrc("EditStyleBase", "On subsequent systems:")
+            title: qsTrc("notation/engravingoptions", "Names at all other systems")
             choices: [
                 { value: 0, title: qsTrc("notation/engravingoptions", "Long name") },
                 { value: 1, title: qsTrc("notation/engravingoptions", "Short name") },
@@ -318,10 +299,8 @@ EoPage {
                 firstSystemInstNameVisibility: 0,
                 subsSystemInstNameVisibility: 1
             })
-            title: qsTrc("EditStyleBase", "Distance from staff:")
-            hint: qsTrc("notation/engravingoptions",
-                        "The gap between the instrument names and the staves; where there are brackets, it is " +
-                        "measured from the outermost bracket.")
+            title: qsTrc("notation/engravingoptions", "Distance between name and staff")
+            hint: qsTrc("notation/engravingoptions", "Measured from the outermost bracket or brace if there is one.")
             step: 0.1
         }
 
@@ -334,10 +313,9 @@ EoPage {
                 subsSystemInstNameVisibility: 1,
                 longInstrumentFontSize: 16
             })
-            title: qsTrc("notation/engravingoptions", "Widen the distance for larger name fonts")
+            title: qsTrc("notation/engravingoptions", "Widen this distance with larger names")
             hint: qsTrc("notation/engravingoptions",
-                        "‘Distance from staff’ is multiplied by how much larger the instrument-name font is than its " +
-                        "default size; off, the distance stays exactly as set.")
+                        "Off: the distance above is kept exactly, whatever the font size.")
         }
     }
 
@@ -350,8 +328,8 @@ EoPage {
             playbackOnly: true
             title: qsTrc("notation/engravingoptions", "Swung note value")
             hint: qsTrc("notation/engravingoptions",
-                        "Pairs of eighth notes, or of sixteenth notes, are played long–short throughout the score; a " +
-                        "swing text in the score takes over from the place where it stands.")
+                        "Pairs of these notes are played long–short. A swing text in the score takes over from " +
+                        "where it stands.")
             choices: [
                 { value: "", title: qsTrc("notation/engravingoptions", "Off") },
                 { value: "eighth", title: qsTrc("notation/engravingoptions", "Eighth note") },
@@ -364,8 +342,7 @@ EoPage {
             playbackOnly: true
             title: qsTrc("notation/engravingoptions", "Swing ratio")
             hint: qsTrc("notation/engravingoptions",
-                        "The share of the beat which the first note of a swung pair takes: 50% is even, 67% a " +
-                        "triplet swing. No effect while ‘Swung note value’ is ‘Off’.")
+                        "Share of the pair which the first note gets: 50 % is even, 67 % a triplet swing.")
             min: 25
             max: 99
             step: 1
@@ -381,10 +358,10 @@ EoPage {
         EoNumber {
             sid: "minVerticalDistance"
             music: "\\staves 2 << { g1 } \\\\ { \\staff 2 a'1 } >>"
-            title: qsTrc("EditStyleBase", "Min. vertical distance:")
+            title: qsTrc("notation/engravingoptions", "Least gap between two staves’ contents")
             hint: qsTrc("notation/engravingoptions",
-                        "The least white space between the lowest note or mark of a staff and the highest note or " +
-                        "mark of the staff below it; staves and systems are moved apart to keep it.")
+                        "Between the lowest note or sign of a staff and the highest one of the staff below. Staves " +
+                        "and systems move apart to keep it.")
             min: -999.99
             step: 0.1
         }
@@ -392,35 +369,20 @@ EoPage {
         EoNumber {
             sid: "skylineMinHorizontalClearance"
             music: "c8 c''8 \\f c''4 c''2"
-            title: qsTrc("EditStyleBase", "Min. horizontal distance:")
+            title: qsTrc("notation/engravingoptions", "Sideways gap which counts as clear")
             hint: qsTrc("notation/engravingoptions",
-                        "Two marks, one above the other, count as colliding and are moved apart vertically when they " +
-                        "pass each other sideways by less than this.")
-        }
-
-        EoChoice {
-            sid: "autoplaceVerticalAlignRange"
-            music: "c'4 \\ff d'4 \\pp | e'4 \\ff f'4 \\pp"
-            title: qsTrc("EditStyleBase", "Vertical align range:")
-            hint: qsTrc("notation/engravingoptions",
-                        "Scope over which compatible markings, such as dynamics, align vertically during automatic " +
-                        "placement.")
-            choices: [
-                { value: 0, title: qsTrc("notation/editstyle", "Segment") },
-                { value: 1, title: qsTrc("notation/editstyle", "Measure") },
-                { value: 2, title: qsTrc("notation/editstyle", "System") }
-            ]
+                        "Two signs one above the other are moved apart vertically when they pass each other " +
+                        "sideways by less than this.")
         }
 
         EoToggle {
             sid: "autoplaceEnabled"
             music: "c'4 \\ff d'4 \\pp"
-            title: qsTrc("notation/engravingoptions", "Enable automatic placement")
+            title: qsTrc("notation/engravingoptions", "Move signs out of each other’s way")
             hint: qsTrc("notation/engravingoptions",
-                        "Off: nothing is moved out of the way of anything else. Every sign stands at its default " +
-                        "position or where it was dragged, collisions are left as they are, and notes are spaced by " +
-                        "their duration alone, with no extra room for accidentals, dots or lyrics. The same switch " +
-                        "as the command ‘Toggle automatic placement for entire score’.")
+                        "Off: every sign stays at its default place or where you dragged it, even if it collides; " +
+                        "accidentals, dots and lyrics get no extra room between the notes. Same as ‘Toggle " +
+                        "automatic placement for entire score’.")
         }
     }
 }

@@ -71,7 +71,22 @@ public:
         int tick = -1;
         int system = -1;    // index of the system the item stands on; -1 if outside any system
         muse::RectF box;    // in staff spaces, from the top left corner of the picture
+        muse::PointF origin;                // where the item stands: the baseline of a text, the line of a note
         std::vector<muse::PointF> curve;    // of a slur or tie: start, bezier 1, bezier 2, end; else empty
+    };
+
+    //! NOTE What a distance measures in the picture: two places which are as far apart as the value says, one which
+    //! stays where it is and one which moves with the value. In staff spaces, in the layout as it is
+    struct Dimension {
+        bool isHorizontal = false;
+        double from = 0.0;                  // the coordinate of the place which stays
+        double to = 0.0;                    // the coordinate of the place which moves
+        muse::RectF fromBox;                // the items which have these places
+        muse::RectF toBox;
+        engraving::ElementType fromType = engraving::ElementType::INVALID;
+        engraving::ElementType toType = engraving::ElementType::INVALID;
+        bool isCentred = false;             // a thickness: both ends move, each by half
+        double scale = 1.0;                 // less than 1 between small notes or signs, where the value counts less
     };
 
     //! NOTE What a change of one style value does to the picture
@@ -84,6 +99,12 @@ public:
         std::vector<muse::RectF> removed;
         //! how far the probed picture's origin shifts relative to the layout as it is, in staff spaces
         muse::PointF probeFrameShift;
+        //! the size of the probed picture, in staff spaces
+        muse::SizeF probedSize;
+        //! how far the change moves an edge at the most, in staff spaces; 0 if only the painting changes
+        double shift = 0.0;
+        //! what the value measures, if it is a distance and the picture has it
+        std::optional<Dimension> dimension;
         bool hasHandle = false;
         muse::PointF anchor;                // where the handle sits: on the edge which moves most
         muse::PointF direction;             // the unit vector along which that edge moves when the value grows
@@ -130,6 +151,32 @@ public:
     Effect effectOf(const engraving::MStyle& style, const std::vector<Override>& overrides, StyleId id,
                     const PropertyValue& probe, double systemWidthSp = 0.0);
 
+    //! NOTE An edge which moves by this much, in staff spaces, is seen to move: on a page, which is shown smaller,
+    //! it has to move further
+    static constexpr double CLEAR_SHIFT = 0.5;
+    static constexpr double CLEAR_SHIFT_ON_PAGE = 3.0;
+
+    //! NOTE How a value may be changed to see what it does: within the range of its control, along one axis of a
+    //! point ("x" or "y")
+    struct ProbeRange {
+        double maximum = 1e9;
+        double minimum = -1e9;
+        double step = 0.0;
+        QString axis;
+    };
+
+    //! NOTE What the value `id` does, shown with a change which is large enough to be seen: the step is made larger
+    //! until something moves by a good part of a staff space, or the range ends. `probe` gets the value which was
+    //! taken; it has none if the value cannot be probed
+    Effect clearEffectOf(const engraving::MStyle& style, const std::vector<Override>& overrides, StyleId id,
+                         const ProbeRange& range, double systemWidthSp, std::optional<PropertyValue>& probe);
+
+    //! NOTE What a value measures: of all the places which move as much as the value changes, one which is as far from
+    //! a place which stays as the value says. `before` and `after` are two layouts in the same frame. Public for the
+    //! tests
+    static std::optional<Dimension> dimensionOf(const std::vector<Item>& before, const std::vector<Item>& after,
+                                                const PropertyValue& value, const PropertyValue& probe);
+
     //! NOTE The items of two layouts of the same music, marked: which of them the change really moves or
     //! reshapes (the pairs), and which exist in one layout only (the boxes; afterBoxes keeps only those added
     //! in the probed layout). `pairs` keeps `before` first
@@ -142,8 +189,8 @@ public:
 
     //! NOTE Which items are marked as changed between two layouts of the same music: an item which is only
     //! carried along is not (the same size, moved horizontally only, by as much as the nearest item to its left
-    //! on the same staff; the first item of such a run stays marked). The staff lines are marked only if nothing
-    //! else is. Public for the tests
+    //! on the same staff; the first item of such a run stays marked, with what stands at the same beat). The staff
+    //! lines are marked only if nothing else is, or if they became thicker. Public for the tests
     static MarkedChanges markedChanges(const std::vector<Item>& before, const std::vector<Item>& after);
 
     //! NOTE The value of `id` as the music is laid out with it: the style's, unless an override of the same id
@@ -152,10 +199,16 @@ public:
 
     //! NOTE What a value is changed to, to see what it does: a visible step in the direction which has room
     //! (within `[minimum, maximum]`) — of a scale, in both dimensions; of a point with `axis` ("x"/"y"), along
-    //! that axis only —, or the other value of a switch. Nothing for a value which a handle cannot take
+    //! that axis only —, or the other value of a switch. Nothing for a value which a handle cannot take.
+    //! `reach` makes the step so many times larger
     static std::optional<PropertyValue> probeOf(const engraving::MStyle& style, const std::vector<Override>& overrides,
                                                 StyleId id, double maximum = 1e9, double minimum = -1e9,
-                                                double step = 0.0, const QString& axis = QString());
+                                                double step = 0.0, const QString& axis = QString(),
+                                                double reach = 1.0);
+
+    //! NOTE The value a part of the way from one to the other (0 to 1), of the values which have one in between: a
+    //! number, a distance, a point, a scale
+    static std::optional<PropertyValue> valueBetween(const PropertyValue& from, const PropertyValue& to, double part);
 
     //! NOTE The score, for what the items do not tell
     const engraving::MasterScore* score() const;
@@ -176,6 +229,19 @@ public:
     static void makePreviewStyle(engraving::MStyle& style, double systemWidthSp, StyleId keptId = StyleId::NOSTYLE);
 
 private:
+    //! NOTE A layout, as far as it is compared with another one
+    struct Snapshot {
+        std::vector<Item> items;
+        std::vector<Item> pages;    // the area inside of the margins of each page, if the picture shows the pages
+        muse::PointF originSp;
+        muse::SizeF size;
+        QImage picture;
+    };
+
+    Snapshot snapshot() const;
+    Effect effectBetween(const Snapshot& before, Snapshot after, StyleId id, const PropertyValue& current,
+                         const PropertyValue& probe) const;
+
     //! NOTE The part of the first page which the picture shows: what is printed, plus a margin around it,
     //! in page coordinates. It is made once, at the end of layout()
     muse::RectF pictureRect() const { return m_pictureRect; }

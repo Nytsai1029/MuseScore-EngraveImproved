@@ -38,8 +38,8 @@ EoPage {
 
         EoGrid {
             hint: qsTrc("notation/engravingoptions",
-                        "The let ring values, except the position, also shape rasgueado, whammy bar and harmonic " +
-                        "mark lines; the palm mute values also shape pick scrape lines.")
+                        "The let ring values also apply to rasgueado, tremolo bar and harmonic lines, the palm mute " +
+                        "values to pick scrapes.")
             rowTitles: [
                 qsTrc("notation/engravingoptions", "Position"),
                 qsTrc("notation/engravingoptions", "Offset above the staff"),
@@ -60,8 +60,7 @@ EoPage {
             EoChoice {
                 sid: "letRingPlacement"
                 music: "c'4 \\startLetRing e'4 g'4 c''4 | e''2 \\stopLetRing c''2"
-                hint: qsTrc("notation/engravingoptions",
-                            "Side of the staff on which let ring lines are placed, unless one is flipped by hand.")
+                hint: qsTrc("notation/engravingoptions", "Those which were flipped by hand stay.")
                 choices: [
                     { value: 0, title: qsTrc("notation/engravingoptions", "Above") },
                     { value: 1, title: qsTrc("notation/engravingoptions", "Below") }
@@ -71,8 +70,7 @@ EoPage {
             EoChoice {
                 sid: "palmMutePlacement"
                 hint: qsTrc("notation/engravingoptions",
-                            "Side of the staff on which palm mute lines are placed, unless one is flipped by hand. " +
-                            "Pick scrape lines follow it too.")
+                            "Those which were flipped by hand stay. Pick scrapes follow this too.")
                 choices: [
                     { value: 0, title: qsTrc("notation/engravingoptions", "Above") },
                     { value: 1, title: qsTrc("notation/engravingoptions", "Below") }
@@ -139,9 +137,7 @@ EoPage {
                 sid: "letRingDashLineLen"
                 music: "c'4 \\startLetRing e'4 g'4 c''4 | e''2 \\stopLetRing c''2"
                 musicStyle: ({ letRingLineStyle: 1 })
-                hint: qsTrc("notation/engravingoptions",
-                            "Length of each dash as a multiple of the line thickness. Only with the line style " +
-                            "‘Dashed’.")
+                hint: qsTrc("notation/engravingoptions", "In line thicknesses.")
                 min: 0.1
                 max: 100
                 step: 0.1
@@ -151,9 +147,7 @@ EoPage {
             EoNumber {
                 sid: "palmMuteDashLineLen"
                 musicStyle: ({ palmMuteLineStyle: 1 })
-                hint: qsTrc("notation/engravingoptions",
-                            "Length of each dash as a multiple of the line thickness. Only with the line style " +
-                            "‘Dashed’.")
+                hint: qsTrc("notation/engravingoptions", "In line thicknesses.")
                 min: 0.1
                 max: 100
                 step: 0.1
@@ -165,8 +159,7 @@ EoPage {
                 music: "c'4 \\startLetRing e'4 g'4 c''4 | e''2 \\stopLetRing c''2"
                 musicStyle: ({ letRingLineStyle: 1 })
                 hint: qsTrc("notation/engravingoptions",
-                            "Gap between two dashes as a multiple of the line thickness; it is evened out slightly " +
-                            "so that the line ends with a full dash. Only with the line style ‘Dashed’.")
+                            "In line thicknesses; adjusted a little so that the line ends with a full dash.")
                 min: 0.1
                 max: 100
                 step: 0.1
@@ -177,8 +170,7 @@ EoPage {
                 sid: "palmMuteDashGapLen"
                 musicStyle: ({ palmMuteLineStyle: 1 })
                 hint: qsTrc("notation/engravingoptions",
-                            "Gap between two dashes as a multiple of the line thickness; it is evened out slightly " +
-                            "so that the line ends with a full dash. Only with the line style ‘Dashed’.")
+                            "In line thicknesses; adjusted a little so that the line ends with a full dash.")
                 min: 0.1
                 max: 100
                 step: 0.1
@@ -188,9 +180,7 @@ EoPage {
             EoChoice {
                 sid: "letRingEndHookType"
                 music: "c'4 \\startLetRing e'4 g'4 c''4 | e''2 \\stopLetRing c''2"
-                hint: qsTrc("notation/engravingoptions",
-                            "How the line ends: without a hook, with a hook at a right angle or at 45°, or with a " +
-                            "short stroke across the line (T-style, the default).")
+                hint: qsTrc("notation/engravingoptions", "How the line ends.")
                 choices: [
                     { value: 0, title: qsTrc("notation/engravingoptions", "No hook") },
                     { value: 1, title: qsTrc("notation/engravingoptions", "Hooked 90°") },
@@ -201,9 +191,7 @@ EoPage {
 
             EoChoice {
                 sid: "palmMuteEndHookType"
-                hint: qsTrc("notation/engravingoptions",
-                            "How the line ends: without a hook, with a hook at a right angle or at 45°, or with a " +
-                            "short stroke across the line (T-style, the default).")
+                hint: qsTrc("notation/engravingoptions", "How the line ends.")
                 choices: [
                     { value: 0, title: qsTrc("notation/engravingoptions", "No hook") },
                     { value: 1, title: qsTrc("notation/engravingoptions", "Hooked 90°") },
@@ -217,8 +205,7 @@ EoPage {
                 music: "c'4 \\startLetRing e'4 g'4 c''4 | e''2 \\stopLetRing c''2"
                 musicStyle: ({ letRingEndHookType: 3 })
                 hint: qsTrc("notation/engravingoptions",
-                            "Length of the stroke which closes the line: a T-shaped end reaches this far to both " +
-                            "sides of the line, a hook this far towards the staff.")
+                            "A T hook reaches this far to both sides, other hooks towards the staff.")
                 min: -99
                 step: 0.1
                 enabled: page.value("letRingEndHookType") !== 0
@@ -228,8 +215,7 @@ EoPage {
                 sid: "palmMuteHookHeight"
                 musicStyle: ({ palmMuteEndHookType: 3 })
                 hint: qsTrc("notation/engravingoptions",
-                            "Length of the stroke which closes the line: a T-shaped end reaches this far to both " +
-                            "sides of the line, a hook this far towards the staff.")
+                            "A T hook reaches this far to both sides, other hooks towards the staff.")
                 min: -99
                 step: 0.1
                 enabled: page.value("palmMuteEndHookType") !== 0
@@ -261,19 +247,17 @@ EoPage {
         EoText {
             sid: "letRingText"
             music: "c'4 \\startLetRing e'4 g'4 c''4 | e''2 \\stopLetRing c''2"
-            title: qsTrc("notation/engravingoptions", "Let ring text")
+            title: qsTrc("notation/engravingoptions", "Let ring: text")
             hint: qsTrc("notation/engravingoptions",
-                        "The text with which let ring lines begin and which they repeat on each following system; a " +
-                        "line whose text was changed by hand keeps its own.")
+                        "Also at the start of the next systems. Lines with a text of their own keep it.")
         }
 
         EoText {
             sid: "palmMuteText"
             music: "c'4 \\startPalmMute e'4 g'4 c''4 | e''2 \\stopPalmMute c''2"
-            title: qsTrc("notation/engravingoptions", "Palm mute text")
+            title: qsTrc("notation/engravingoptions", "Palm mute: text")
             hint: qsTrc("notation/engravingoptions",
-                        "The text with which palm mute lines begin and which they repeat on each following system; a " +
-                        "line whose text was changed by hand keeps its own.")
+                        "Also at the start of the next systems. Lines with a text of their own keep it.")
         }
 
         EoLink {

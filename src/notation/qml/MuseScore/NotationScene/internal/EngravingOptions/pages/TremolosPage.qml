@@ -35,45 +35,36 @@ EoPage {
     EoSection {
         title: qsTrc("notation/engravingoptions", "Strokes")
         hint: qsTrc("notation/engravingoptions",
-                    "These values shape the strokes of single-note tremolos. The strokes of two-note tremolos are " +
-                    "drawn like beams, with the beam thickness and beam distance of the Beams page.")
+                    "For tremolos on a single note. Those between two notes are drawn like beams.")
         music: "\\stemUp c''8:16 \\noBeam d''8:32 \\noBeam"
 
         EoNumber {
             sid: "tremoloWidth"
-            title: qsTrc("notation", "Stroke width:")
-            hint: qsTrc("notation/engravingoptions",
-                        "Length of each stroke of a single-note tremolo, from its left end to its right end.")
+            title: qsTrc("notation/engravingoptions", "Length of a stroke")
         }
 
         EoNumber {
             sid: "tremoloLineWidth"
-            title: qsTrc("notation", "Stroke thickness:")
-            hint: qsTrc("notation/engravingoptions", "Thickness of each stroke of a single-note tremolo.")
+            title: qsTrc("notation/engravingoptions", "Thickness of a stroke")
         }
 
         EoNumber {
             sid: "tremoloDistance"
-            title: qsTrc("notation", "Distance between strokes:")
-            hint: qsTrc("notation/engravingoptions",
-                        "Measured from the upper edge of one stroke to the upper edge of the next, so it includes " +
-                        "the thickness of a stroke.")
+            title: qsTrc("notation/engravingoptions", "Stroke to stroke")
+            hint: qsTrc("notation/engravingoptions", "From top edge to top edge.")
+            showsDimension: false
         }
 
         EoNumber {
             sid: "tremoloNoteSidePadding"
-            title: qsTrc("notation", "Distance from notehead:")
-            hint: qsTrc("notation/engravingoptions",
-                        "The strokes stay at least this far from the notehead: where the stem is too short for that, " +
-                        "it is made longer.")
+            title: qsTrc("notation/engravingoptions", "Notehead to the nearest stroke")
+            hint: qsTrc("notation/engravingoptions", "The stem grows if there is not enough room.")
         }
 
         EoNumber {
             sid: "tremoloOutSidePadding"
-            title: qsTrc("notation", "Distance from stem end:")
-            hint: qsTrc("notation/engravingoptions",
-                        "Gap between the end of the stem and the stroke nearest to it. On flagged and beamed notes " +
-                        "the room for the flag or the beams comes on top.")
+            title: qsTrc("notation/engravingoptions", "Stem end to the nearest stroke")
+            hint: qsTrc("notation/engravingoptions", "Flags and beams take their room in addition.")
         }
     }
 
@@ -85,10 +76,8 @@ EoPage {
             sid: "tremoloFlagOffsetStraight"
             music: "\\stemUp c'8:16"
             musicStyle: ({ useStraightNoteFlags: true })
-            title: qsTrc("notation/engravingoptions", "Extra distance from stem end, straight flag")
-            hint: qsTrc("notation/engravingoptions",
-                        "On a note with a straight flag the strokes are set this much further from the stem end than " +
-                        "‘Distance from stem end’, to leave room for the flag.")
+            title: qsTrc("notation/engravingoptions", "Further from the stem end: straight flag")
+            hint: qsTrc("notation/engravingoptions", "Makes room for the flag.")
             max: 3
             enabled: Boolean(page.value("useStraightNoteFlags"))
         }
@@ -97,8 +86,8 @@ EoPage {
             sid: "tremoloFlagOffsetUp"
             music: "\\stemUp c''8:16 \\noBeam"
             musicStyle: ({ useStraightNoteFlags: false })
-            title: qsTrc("notation/engravingoptions", "Extra distance from stem end, curved flag, stem up")
-            hint: qsTrc("notation/engravingoptions", "The same on an up-stem note with a curved flag.")
+            title: qsTrc("notation/engravingoptions", "Further from the stem end: curved flag, stem up")
+            hint: qsTrc("notation/engravingoptions", "Makes room for the flag.")
             max: 3
             enabled: !Boolean(page.value("useStraightNoteFlags"))
         }
@@ -107,9 +96,8 @@ EoPage {
             sid: "tremoloFlagOffsetDown"
             music: "\\stemDown e'8:16 \\noBeam"
             musicStyle: ({ useStraightNoteFlags: false })
-            title: qsTrc("notation/engravingoptions", "Extra distance from stem end, curved flag, stem down")
-            hint: qsTrc("notation/engravingoptions",
-                        "The same on a down-stem note with a curved flag, whose flag is shaped differently.")
+            title: qsTrc("notation/engravingoptions", "Further from the stem end: curved flag, stem down")
+            hint: qsTrc("notation/engravingoptions", "Makes room for the flag.")
             max: 3
             enabled: !Boolean(page.value("useStraightNoteFlags"))
         }
@@ -118,9 +106,8 @@ EoPage {
             sid: "tremoloMultiFlagOffsetStraight"
             music: "\\stemUp c'16:8"
             musicStyle: ({ useStraightNoteFlags: true })
-            title: qsTrc("notation/engravingoptions", "Further distance for two or more straight flags")
-            hint: qsTrc("notation/engravingoptions",
-                        "Added once more when the note has two or more straight flags (sixteenth notes and shorter).")
+            title: qsTrc("notation/engravingoptions", "Further still: two or more straight flags")
+            hint: qsTrc("notation/engravingoptions", "For sixteenth notes and shorter.")
             max: 3
             enabled: Boolean(page.value("useStraightNoteFlags"))
         }
@@ -129,9 +116,8 @@ EoPage {
             sid: "tremoloMultiFlagOffset"
             music: "\\stemUp c'16:8"
             musicStyle: ({ useStraightNoteFlags: false })
-            title: qsTrc("notation/engravingoptions", "Further distance for two or more curved flags")
-            hint: qsTrc("notation/engravingoptions",
-                        "Added once more when the note has two or more curved flags (sixteenth notes and shorter).")
+            title: qsTrc("notation/engravingoptions", "Further still: two or more curved flags")
+            hint: qsTrc("notation/engravingoptions", "For sixteenth notes and shorter.")
             max: 3
             enabled: !Boolean(page.value("useStraightNoteFlags"))
         }
@@ -139,20 +125,17 @@ EoPage {
         EoNumber {
             sid: "tremoloBuzzRollOffsetUp"
             music: "\\stemUp c'4:z"
-            title: qsTrc("notation/engravingoptions", "Buzz roll extra distance from stem end, stem up")
-            hint: qsTrc("notation/engravingoptions",
-                        "A buzz roll (the Z on the stem) on an up-stem note is set this much further from the stem " +
-                        "end.")
+            title: qsTrc("notation/engravingoptions", "Buzz roll: further from the stem end")
+            hint: qsTrc("notation/engravingoptions", "For the Z on stems which point up.")
             max: 2
         }
 
         EoNumber {
             sid: "tremoloSingleNoteSlant"
             music: "\\stemUp c''8:16 \\noBeam d''8:32 \\noBeam"
-            title: qsTrc("notation/engravingoptions", "Slant of single-note tremolo strokes")
+            title: qsTrc("notation/engravingoptions", "Slant of a stroke")
             hint: qsTrc("notation/engravingoptions",
-                        "How much each stroke rises from its left end to its right end, as a multiple of the stroke " +
-                        "thickness: 1 lifts the right end by one thickness, 0 draws level strokes.")
+                        "In stroke thicknesses: 1 raises the right end by one, 0 is level.")
             max: 3
         }
     }
@@ -166,9 +149,8 @@ EoPage {
             music: "\\tremolo 32 { c''2 e''2 }"
             title: qsTrc("notation/engravingoptions", "Strokes between two half notes")
             hint: qsTrc("notation/engravingoptions",
-                        "‘Default’: all strokes stop short of both stems. ‘Traditional’: all strokes join the two " +
-                        "stems like beams. ‘Traditional alternative’: only the outer stroke joins the stems, the " +
-                        "others stop short of them. Not used on tablature staves.")
+                        "Default: no stroke touches the stems. Traditional: all do, like beams. Traditional " +
+                        "alternative: only the outer one does.")
             presentation: "tiles"
             tileWidth: 168
             tileHeight: 84
@@ -183,10 +165,8 @@ EoPage {
             sid: "tremoloTwoNoteStemGap"
             music: "\\tremolo 32 { c''2 e''2 }"
             musicStyle: ({ tremoloStyle: 0 })
-            title: qsTrc("notation/engravingoptions", "Gap between strokes and stems")
-            hint: qsTrc("notation/engravingoptions",
-                        "Horizontal gap between each of the two stems and the ends of the strokes, where the strokes " +
-                        "do not join the stems (in the traditional alternate style: for the inner strokes).")
+            title: qsTrc("notation/engravingoptions", "Stroke to stem")
+            hint: qsTrc("notation/engravingoptions", "Where the strokes do not touch the stems.")
             max: 3
             enabled: page.value("tremoloStyle") !== 1
         }
@@ -195,10 +175,10 @@ EoPage {
             sid: "tremoloTwoNoteMinStrokeLength"
             music: "\\tremolo 16 { c''8 d''8 }"
             musicStyle: ({ tremoloStyle: 0 })
-            title: qsTrc("notation/engravingoptions", "Shortest stroke before the gap is reduced")
+            title: qsTrc("notation/engravingoptions", "Shortest stroke")
             hint: qsTrc("notation/engravingoptions",
-                        "When the two notes stand so close that the strokes would be shorter than this, the gap to " +
-                        "the stems is narrowed to keep them this long.")
+                        "When the notes stand close, the gap to the stems shrinks before a stroke gets shorter than " +
+                        "this.")
             max: 3
             enabled: page.value("tremoloStyle") !== 1
         }
@@ -207,10 +187,8 @@ EoPage {
             sid: "tremoloTwoNoteMinStemGap"
             music: "\\tremolo 16 { c''8 d''8 }"
             musicStyle: ({ tremoloStyle: 0, tremoloTwoNoteMinStrokeLength: 2.5 })
-            title: qsTrc("notation/engravingoptions", "Smallest gap between strokes and stems")
-            hint: qsTrc("notation/engravingoptions",
-                        "The narrowing never takes the gap below this, even if the strokes then become shorter than " +
-                        "‘Shortest stroke before the gap is reduced’.")
+            title: qsTrc("notation/engravingoptions", "Stroke to stem, at least")
+            hint: qsTrc("notation/engravingoptions", "Counts more than the shortest stroke.")
             max: 3
             enabled: page.value("tremoloStyle") !== 1
         }

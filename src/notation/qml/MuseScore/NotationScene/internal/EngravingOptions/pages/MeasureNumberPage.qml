@@ -48,10 +48,10 @@ EoPage {
             sid: "showMeasureNumberOne"
             music: "c''4 c''4 | c''2 | c''2"
             musicStyle: ({ showMeasureNumber: true })
-            title: qsTrc("notation/editstyle/voltas", "Show initial measure number")
+            title: qsTrc("notation/engravingoptions", "Number the first measure too")
             hint: qsTrc("notation/engravingoptions",
-                        "The first measure of the score, and of every section, gets its number too. Numbering at a " +
-                        "regular interval then counts 1, 6, 11 … instead of 5, 10, 15 …")
+                        "Also the first measure of every section. With a regular interval, the numbers become 1, 6, " +
+                        "11… instead of 5, 10, 15…")
             enabled: Boolean(page.value("showMeasureNumber"))
         }
 
@@ -62,8 +62,7 @@ EoPage {
             musicStyle: ({ showMeasureNumber: true, measureNumberInterval: 1 })
             title: qsTrc("notation/editstyle/voltas", "Frequency")
             hint: qsTrc("notation/engravingoptions",
-                        "Whether the first measure of every system is numbered, or measures at a regular interval " +
-                        "wherever they fall.")
+                        "Once at the start of every system, or every few measures wherever they fall.")
             choices: [
                 { value: true, title: qsTrc("notation/editstyle/voltas", "Start of each system") },
                 { value: false, title: qsTrc("notation/engravingoptions", "At a regular interval") }
@@ -77,8 +76,7 @@ EoPage {
             musicStyle: ({ showMeasureNumber: true, measureNumberSystem: false })
             title: qsTrc("notation/engravingoptions", "Interval")
             hint: qsTrc("notation/engravingoptions",
-                        "A number is shown every this many measures: 5 numbers measures 5, 10, 15 … Only with the " +
-                        "frequency ‘At a regular interval’.")
+                        "5 numbers the measures 5, 10, 15… Only with ‘At a regular interval’.")
             min: 1
             max: 99
             step: 1
@@ -93,8 +91,8 @@ EoPage {
             musicStyle: ({ showMeasureNumber: true, measureNumberSystem: false, measureNumberInterval: 1 })
             title: qsTrc("notation/engravingoptions", "Placement in the system")
             hint: qsTrc("notation/engravingoptions",
-                        "The numbers stand above the top staff of each system, below its bottom staff, on the staves " +
-                        "which also carry tempo and rehearsal marks, or on every staff.")
+                        "Above the top staff, below the bottom staff, at the staves which also show tempo and " +
+                        "rehearsal marks, or at every staff.")
             presentation: "dropdown"
             choices: [
                 { value: 0, title: qsTrc("notation/engravingoptions", "Above system") },
@@ -111,8 +109,7 @@ EoPage {
             musicStyle: ({ showMeasureNumber: true, measureNumberSystem: false, measureNumberInterval: 1 })
             title: qsTrc("notation/editstyle/voltas", "Text style")
             hint: qsTrc("notation/engravingoptions",
-                        "The text style which gives the numbers their font, size and frame; ‘Measure number " +
-                        "(alternate)’ is a second, bolder and framed style kept for this purpose.")
+                        "Sets font, size and frame. ‘Measure number (alternate)’ is a second, bold and framed one.")
             presentation: "dropdown"
             choices: page.model.choices("textStyles")
             enabled: Boolean(page.value("showMeasureNumber"))
@@ -144,9 +141,7 @@ EoPage {
                 measureNumberPlacementMode: 3
             })
             title: qsTrc("notation/engravingoptions", "Above or below the staff")
-            hint: qsTrc("notation/engravingoptions",
-                        "Used only with the placement ‘On all staves’; with the other placements the numbers stand " +
-                        "above the staff, or below it for ‘Below system’.")
+            hint: qsTrc("notation/engravingoptions", "Only with ‘On all staves’.")
             choices: [
                 { value: 0, title: qsTrc("notation/engravingoptions", "Above") },
                 { value: 1, title: qsTrc("notation/engravingoptions", "Below") }
@@ -159,9 +154,7 @@ EoPage {
             music: "c''4 c''4 | c''2 | c''2"
             musicStyle: ({ showMeasureNumber: true, measureNumberSystem: false, measureNumberInterval: 1 })
             title: qsTrc("notation/editstyle/voltas", "Alignment")
-            hint: qsTrc("notation/engravingoptions",
-                        "Whether the number begins at, is centred on, or ends at the point it is aligned to: the " +
-                        "barline or the measure, as chosen under ‘Align’.")
+            hint: qsTrc("notation/engravingoptions", "Which side of the number stands at the barline or measure.")
             choices: [
                 { value: 0, title: qsTrc("notation/engravingoptions", "Left") },
                 { value: 2, title: qsTrc("notation/engravingoptions", "Center") },
@@ -181,8 +174,7 @@ EoPage {
             })
             title: qsTrc("notation/editstyle/voltas", "Align")
             hint: qsTrc("notation/engravingoptions",
-                        "To the barline: the number sits at the barline which begins its measure. To the measure: at " +
-                        "the left end, the middle or the right end of the measure, after any clef and key signature.")
+                        "To the barline, or into the measure after its clef and signatures.")
             choices: [
                 { value: true, title: qsTrc("notation/editstyle/voltas", "To the barline") },
                 { value: false, title: qsTrc("notation/editstyle/voltas", "To the measure") }
@@ -204,9 +196,7 @@ EoPage {
                 sid: "measureNumberPosAbove"
                 music: "c''4 c''4 | c''2 | c''2"
                 musicStyle: ({ showMeasureNumber: true, measureNumberSystem: false, measureNumberInterval: 1 })
-                hint: qsTrc("notation/engravingoptions",
-                            "The sideways and vertical shift of a number which stands above the staff; a negative " +
-                            "vertical value moves it further up. Applies with the text style ‘Measure number’.")
+                hint: qsTrc("notation/engravingoptions", "Sideways and up or down; negative goes up.")
                 enabled: Boolean(page.value("showMeasureNumber"))
             }
 
@@ -219,9 +209,7 @@ EoPage {
                     measureNumberInterval: 1,
                     measureNumberPlacementMode: 1
                 })
-                hint: qsTrc("notation/engravingoptions",
-                            "The sideways and vertical shift of a number which stands below the staff; a positive " +
-                            "vertical value moves it further down. Applies with the text style ‘Measure number’.")
+                hint: qsTrc("notation/engravingoptions", "Sideways and up or down; positive goes down.")
                 enabled: Boolean(page.value("showMeasureNumber"))
             }
 
@@ -235,9 +223,7 @@ EoPage {
                     measureNumberTextStyle: 16
                 })
                 title: qsTrc("notation/engravingoptions", "Offset above the staff with the alternate text style")
-                hint: qsTrc("notation/engravingoptions",
-                            "Takes the place of the offset above the staff while the text style is ‘Measure number " +
-                            "(alternate)’; a negative vertical value moves the number further up.")
+                hint: qsTrc("notation/engravingoptions", "Used with ‘Measure number (alternate)’; negative goes up.")
                 enabled: Boolean(page.value("showMeasureNumber"))
             }
 
@@ -253,8 +239,7 @@ EoPage {
                 })
                 title: qsTrc("notation/engravingoptions", "Offset below the staff with the alternate text style")
                 hint: qsTrc("notation/engravingoptions",
-                            "Takes the place of the offset below the staff while the text style is ‘Measure number " +
-                            "(alternate)’.")
+                            "Used with ‘Measure number (alternate)’; positive goes down.")
                 enabled: Boolean(page.value("showMeasureNumber"))
             }
         }
@@ -263,11 +248,9 @@ EoPage {
             sid: "measureNumberOneLineStaffOffset"
             music: "\\lines 1 f''1 | f''1 | f''1"
             musicStyle: ({ showMeasureNumber: true, measureNumberSystem: false, measureNumberInterval: 1 })
-            title: qsTrc("notation/engravingoptions", "Distance from a one-line staff")
+            title: qsTrc("notation/engravingoptions", "Extra distance on a one-line staff")
             hint: qsTrc("notation/engravingoptions",
-                        "On a staff with a single line, such as a percussion line, the numbers start this far above " +
-                        "or below the line, because the barlines reach beyond it. Also used for the measure number " +
-                        "ranges at multimeasure rests.")
+                        "There the barlines reach beyond the line, so the numbers start further out.")
             max: 6
             step: 0.1
             enabled: Boolean(page.value("showMeasureNumber"))
@@ -284,10 +267,9 @@ EoPage {
                 measureNumberVPlacement: 0,
                 measureNumberHPlacement: 0
             })
-            title: qsTrc("notation/engravingoptions", "Least gap to a barline")
+            title: qsTrc("notation/engravingoptions", "Least gap to a barline between staves")
             hint: qsTrc("notation/engravingoptions",
-                        "A left- or right-aligned number which would touch a barline running between the staves is " +
-                        "moved sideways until it is this far from it; centred numbers stay where they are.")
+                        "A number which would touch the barline moves sideways. Centred numbers stay.")
             max: 2
             enabled: Boolean(page.value("showMeasureNumber")) && page.value("measureNumberHPlacement") !== 2
         }
@@ -302,10 +284,8 @@ EoPage {
                 measureNumberAlignToBarline: false,
                 measureNumberHPlacement: 2
             })
-            title: qsTrc("notation/engravingoptions", "Minimum distance from notes and signs")
-            hint: qsTrc("notation/engravingoptions",
-                        "Least vertical gap between a measure number and the notes or other signs which lie between " +
-                        "it and the staff.")
+            title: qsTrc("notation/engravingoptions", "Least gap to notes and signs")
+            hint: qsTrc("notation/engravingoptions", "Between the number and what stands between it and the staff.")
             enabled: Boolean(page.value("showMeasureNumber"))
         }
     }
@@ -319,9 +299,8 @@ EoPage {
             sid: "mmRestShowMeasureNumberRange"
             music: "c''1 | R1 | R1 | R1 | c''1"
             musicStyle: ({ createMultiMeasureRests: true })
-            title: qsTrc("notation/editstyle/voltas", "Show measure number ranges")
-            hint: qsTrc("notation/engravingoptions",
-                        "A multimeasure rest shows the first and the last measure number it covers, such as 12–19.")
+            title: qsTrc("notation/engravingoptions", "Show the measures a multimeasure rest covers")
+            hint: qsTrc("notation/engravingoptions", "As 12–19.")
         }
 
         EoChoice {
@@ -329,7 +308,7 @@ EoPage {
             music: "c''1 | R1 | R1 | R1 | c''1"
             musicStyle: ({ createMultiMeasureRests: true, mmRestShowMeasureNumberRange: true })
             title: qsTrc("notation/editstyle/voltas", "Bracket type")
-            hint: qsTrc("notation/engravingoptions", "What encloses the range: [12–19], (12–19) or 12–19.")
+            hint: qsTrc("notation/engravingoptions", "[12–19], (12–19) or 12–19.")
             choices: [
                 { value: 0, title: qsTrc("notation/engravingoptions", "Square brackets") },
                 { value: 1, title: qsTrc("notation/engravingoptions", "Parentheses") },
@@ -343,7 +322,7 @@ EoPage {
             music: "c''1 | R1 | R1 | R1 | c''1"
             musicStyle: ({ createMultiMeasureRests: true, mmRestShowMeasureNumberRange: true })
             title: qsTrc("notation/editstyle/voltas", "Text style")
-            hint: qsTrc("notation/engravingoptions", "The text style which gives the range its font and size.")
+            hint: qsTrc("notation/engravingoptions", "Sets font and size.")
             presentation: "dropdown"
             choices: page.model.choices("textStyles")
             enabled: Boolean(page.value("mmRestShowMeasureNumberRange"))
@@ -367,7 +346,7 @@ EoPage {
             musicStyle: ({ createMultiMeasureRests: true, mmRestShowMeasureNumberRange: true })
             title: qsTrc("notation/editstyle/voltas", "Alignment")
             hint: qsTrc("notation/engravingoptions",
-                        "The range stands at the left end of the measure, centred over it, or at its right end.")
+                        "At the left end, in the middle or at the right end of the measure.")
             choices: [
                 { value: 0, title: qsTrc("notation/engravingoptions", "Left") },
                 { value: 2, title: qsTrc("notation/engravingoptions", "Center") },
@@ -393,9 +372,7 @@ EoPage {
                     mmRestShowMeasureNumberRange: true,
                     mmRestRangeVPlacement: 0
                 })
-                hint: qsTrc("notation/engravingoptions",
-                            "The sideways and vertical shift of a range which stands above the staff; a negative " +
-                            "vertical value moves it further up.")
+                hint: qsTrc("notation/engravingoptions", "Sideways and up or down; negative goes up.")
                 enabled: Boolean(page.value("mmRestShowMeasureNumberRange"))
                          && page.value("mmRestRangeVPlacement") === 0
             }
@@ -408,9 +385,7 @@ EoPage {
                     mmRestShowMeasureNumberRange: true,
                     mmRestRangeVPlacement: 1
                 })
-                hint: qsTrc("notation/engravingoptions",
-                            "The sideways and vertical shift of a range which stands below the staff; a positive " +
-                            "vertical value moves it further down.")
+                hint: qsTrc("notation/engravingoptions", "Sideways and up or down; positive goes down.")
                 enabled: Boolean(page.value("mmRestShowMeasureNumberRange"))
                          && page.value("mmRestRangeVPlacement") === 1
             }
@@ -421,9 +396,7 @@ EoPage {
             music: "c''1 | R1 | R1 | R1 | c''1"
             musicStyle: ({ createMultiMeasureRests: true, mmRestShowMeasureNumberRange: true })
             title: qsTrc("notation/engravingoptions", "Separator")
-            hint: qsTrc("notation/engravingoptions",
-                        "The character between the first and the last number of the range; an en dash by default, as " +
-                        "in 12–19.")
+            hint: qsTrc("notation/engravingoptions", "Between the first and the last number, as the dash in 12–19.")
             enabled: Boolean(page.value("mmRestShowMeasureNumberRange"))
         }
 
@@ -436,10 +409,8 @@ EoPage {
                 mmRestRangeVPlacement: 0,
                 mmRestNumberPos: -2.0
             })
-            title: qsTrc("notation/engravingoptions", "Minimum distance from notes and signs")
-            hint: qsTrc("notation/engravingoptions",
-                        "Least vertical gap between a measure number range and the notes or other signs which lie " +
-                        "between it and the staff.")
+            title: qsTrc("notation/engravingoptions", "Least gap to notes and signs")
+            hint: qsTrc("notation/engravingoptions", "Between the range and what stands between it and the staff.")
             enabled: Boolean(page.value("mmRestShowMeasureNumberRange"))
         }
 

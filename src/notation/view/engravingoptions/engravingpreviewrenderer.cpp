@@ -71,6 +71,9 @@ static constexpr double SYSTEM_DISTANCE = 5.0;
 //! than anything above a staff reaches
 static constexpr double FIRST_SYSTEM_TOP = 40.0;
 
+//! NOTE The text over the arrow of an old bend is painted outside of its box, by up to this much, in staff spaces
+static constexpr double BEND_TEXT_ROOM = 2.5;
+
 //! NOTE Room around what is printed, in staff spaces: half of a line on the edge and the antialiasing of a
 //! glyph would be cut otherwise
 static constexpr double PICTURE_MARGIN = 0.5;
@@ -138,7 +141,8 @@ muse::RectF drawnBoxOf(const Page* page)
     muse::RectF result;
     for (EngravingItem* item : page->elements()) {
         if (item != page && item->isPrintable() && isDrawn(item)) {
-            result.unite(item->pageBoundingRect());
+            const double above = item->isBend() ? BEND_TEXT_ROOM * item->spatium() : 0.0;
+            result.unite(item->pageBoundingRect().adjusted(0.0, -above, 0.0, 0.0));
         }
     }
 
@@ -397,7 +401,8 @@ void EngravingPreviewRenderer::paint(muse::draw::Painter& painter, double pixels
         //! only what is drawn (a layout break above the first system is not): the music is moved back to it
         const Page* page = m_score->pages().front();
         options.toPage = 0;
-        options.trimMarginPixelSize = static_cast<int>(std::ceil(PICTURE_MARGIN * m_score->style().spatium()));
+        options.trimMarginPixelSize
+            = static_cast<int>(std::ceil((PICTURE_MARGIN + BEND_TEXT_ROOM) * m_score->style().spatium()));
         const double trim = options.trimMarginPixelSize;
         painter.translate(page->tbbox().adjusted(-trim, -trim, trim, trim).topLeft() - pictureRect().topLeft());
     }
@@ -560,6 +565,7 @@ void collectItem(void* data, EngravingItem* item)
         }
     }
     result.box = inStaffSpaces(item->ldata()->bbox().translated(item->pagePos()), origin, spatium);
+    result.origin = (item->pagePos() - origin) / spatium;
     result.curve = curveOf(item, origin, spatium);
 
     collector->items->push_back(std::move(result));
@@ -754,6 +760,21 @@ static int staffGroupOf(int track)
     return track < 0 ? -1 : track / static_cast<int>(VOICES);
 }
 
+//! NOTE Whether an item belongs to the notes of its beat: a clef, a signature or a barline stands before them
+static bool isOfNotes(ElementType type)
+{
+    switch (type) {
+    case ElementType::CLEF:
+    case ElementType::KEYSIG:
+    case ElementType::TIMESIG:
+    case ElementType::BAR_LINE:
+    case ElementType::AMBITUS:
+        return false;
+    default:
+        return true;
+    }
+}
+
 EngravingPreviewRenderer::MarkedChanges EngravingPreviewRenderer::markedChanges(const std::vector<Item>& before,
                                                                               const std::vector<Item>& after)
 {
@@ -786,9 +807,10 @@ EngravingPreviewRenderer::MarkedChanges EngravingPreviewRenderer::markedChanges(
         }
     }
 
-    //! NOTE The order in which the items follow each other on their staff in their system, in the layout as it is:
-    //! the predecessor of an item is the item nearest to its left on the same staff and system
-    std::vector<int> predecessorOf(before.size(), -1);
+    //! NOTE An item which differs but is only carried along — the change moved what is to its left on the same staff
+    //! and system, in the layout as it is, and it followed by as much — is not marked. The first item of such a run
+    //! stays marked, and so do the items of the same beat: a note is shown with its stem
+    std::vector<bool> carried(pairs.size(), false);
     {
         std::map<std::pair<int, int>, std::vector<size_t> > groups;
         for (size_t b = 0; b < before.size(); ++b) {
@@ -800,36 +822,24 @@ EngravingPreviewRenderer::MarkedChanges EngravingPreviewRenderer::markedChanges(
                 return before[a].box.left() < before[b].box.left();
             });
             for (size_t k = 1; k < group.size(); ++k) {
-                predecessorOf[group[k]] = static_cast<int>(group[k - 1]);
+                const size_t pairIndex = pairOf[group[k]];
+                const size_t neighbourIndex = pairOf[group[k - 1]];
+                if (pairIndex == NO_PAIR || neighbourIndex == NO_PAIR) {
+                    continue;
+                }
+
+                const auto& [was, is] = pairs[pairIndex];
+                const auto& [neighbourWas, neighbourIs] = pairs[neighbourIndex];
+                const double dx = is.box.left() - was.box.left();
+                if (!differ(was, is) || !isCarriedAlong(was, is, dx)
+                    || differ(neighbourIs.box.left() - neighbourWas.box.left(), dx)) {
+                    continue;
+                }
+
+                const bool isOfMarkedBeat = was.tick >= 0 && was.tick == neighbourWas.tick && !carried[neighbourIndex]
+                                            && isOfNotes(was.type) && isOfNotes(neighbourWas.type);
+                carried[pairIndex] = !isOfMarkedBeat;
             }
-        }
-    }
-
-    //! NOTE An item which differs but is only carried along — the change moved what is to its left and it
-    //! followed by as much — is not marked; the first item of such a run stays marked
-    std::vector<bool> carried(pairs.size(), false);
-    for (size_t b = 0; b < before.size(); ++b) {
-        const size_t pairIndex = pairOf[b];
-        if (pairIndex == NO_PAIR) {
-            continue;
-        }
-
-        const Item& was = pairs[pairIndex].first;
-        const Item& is = pairs[pairIndex].second;
-        const double dx = is.box.left() - was.box.left();
-        if (!differ(was, is) || !isCarriedAlong(was, is, dx)) {
-            continue;
-        }
-
-        const int predecessor = predecessorOf[b];
-        if (predecessor < 0 || pairOf[static_cast<size_t>(predecessor)] == NO_PAIR) {
-            continue;
-        }
-
-        const std::pair<Item, Item>& neighbour = pairs[pairOf[static_cast<size_t>(predecessor)]];
-        const double neighbourDx = neighbour.second.box.left() - neighbour.first.box.left();
-        if (!differ(neighbourDx, dx)) {
-            carried[pairIndex] = true;
         }
     }
 
@@ -848,9 +858,11 @@ EngravingPreviewRenderer::MarkedChanges EngravingPreviewRenderer::markedChanges(
         return pair.first.type == engraving::ElementType::STAFF_LINES;
     });
     if (!onlyStaffLinesMarked) {
+        //! NOTE Lines which became thicker did change themselves
         result.pairs.erase(std::remove_if(result.pairs.begin(), result.pairs.end(),
                                           [](const std::pair<Item, Item>& pair) {
-            return pair.first.type == engraving::ElementType::STAFF_LINES;
+            return pair.first.type == engraving::ElementType::STAFF_LINES
+                   && !differ(pair.first.box.height(), pair.second.box.height());
         }), result.pairs.end());
     }
 
@@ -868,6 +880,197 @@ EngravingPreviewRenderer::MarkedChanges EngravingPreviewRenderer::markedChanges(
     return result;
 }
 
+//---------------------------------------------------------
+//   What a distance measures
+//---------------------------------------------------------
+
+namespace {
+//! NOTE How much a measured distance may differ from the value, in staff spaces
+constexpr double MEASURED_WITHIN = 0.03;
+
+//! NOTE A distance which is smaller cannot be drawn
+constexpr double SMALLEST_DIMENSION = 0.04;
+
+//! NOTE The least part of a value which counts, between two small items
+constexpr double SMALLEST_SCALE = 0.55;
+
+//! NOTE Two items further apart than this across the measured direction are not measured against each other
+constexpr double FURTHEST_ACROSS = 3.0;
+
+//! NOTE The number a distance has along one axis, if the value is a distance
+std::optional<double> numberOf(const PropertyValue& value, bool isHorizontal)
+{
+    if (value.type() == P_TYPE::SPATIUM) {
+        return value.value<Spatium>().val();
+    }
+    if (value.type() == P_TYPE::POINT) {
+        const muse::PointF point = value.value<muse::PointF>();
+        return isHorizontal ? point.x() : point.y();
+    }
+
+    return std::nullopt;
+}
+
+double startOf(const muse::RectF& box, bool isHorizontal)
+{
+    return isHorizontal ? box.left() : box.top();
+}
+
+double endOf(const muse::RectF& box, bool isHorizontal)
+{
+    return isHorizontal ? box.right() : box.bottom();
+}
+
+//! NOTE The places of an item which a distance can be measured from: its edges (of a staff, its outer lines), where it
+//! stands, the ends of a curve
+std::vector<double> placesOf(const EngravingPreviewRenderer::Item& item, bool isHorizontal)
+{
+    double inset = 0.0;
+    if (item.type == ElementType::STAFF_LINES && !isHorizontal) {
+        //! NOTE The lines are a whole or one and a half staff spaces apart: what is left is the thickness of a line
+        inset = 0.5 * std::fmod(item.box.height(), 0.5);
+    }
+
+    std::vector<double> places { startOf(item.box, isHorizontal) + inset, endOf(item.box, isHorizontal) - inset };
+    if (item.type != ElementType::STAFF_LINES && item.type != ElementType::PAGE) {
+        places.push_back(isHorizontal ? item.origin.x() : item.origin.y());
+    }
+    if (!item.curve.empty()) {
+        places.push_back(isHorizontal ? item.curve.front().x() : item.curve.front().y());
+        places.push_back(isHorizontal ? item.curve.back().x() : item.curve.back().y());
+    }
+
+    return places;
+}
+
+struct MeasuredPlace {
+    const EngravingPreviewRenderer::Item* item = nullptr;
+    double at = 0.0;
+    double part = 0.0;      // how far it moves to the right or down, as a part of how much the value grows
+};
+
+//! NOTE How far apart two items are across the measured direction; 0 if they are beside each other
+double distanceAcross(const muse::RectF& a, const muse::RectF& b, bool isHorizontal)
+{
+    return std::max({ 0.0, startOf(b, !isHorizontal) - endOf(a, !isHorizontal),
+                      startOf(a, !isHorizontal) - endOf(b, !isHorizontal) });
+}
+}
+
+std::optional<EngravingPreviewRenderer::Dimension>
+EngravingPreviewRenderer::dimensionOf(const std::vector<Item>& before, const std::vector<Item>& after,
+                                      const PropertyValue& value, const PropertyValue& probe)
+{
+    //! NOTE Of an offset, how high something stands says more than how far it is shifted sideways
+    for (bool isHorizontal : { false, true }) {
+        const std::optional<double> number = numberOf(value, isHorizontal);
+        const std::optional<double> probed = numberOf(probe, isHorizontal);
+        if (!number || !probed || std::abs(*number) < SMALLEST_DIMENSION || !differ(*number, *probed)) {
+            continue;
+        }
+        const double change = *probed - *number;
+
+        std::vector<MeasuredPlace> places;
+        std::optional<Dimension> best;
+        double bestCost = 1.0;
+
+        const auto take = [&](const MeasuredPlace& from, const MeasuredPlace& to, bool isCentred, double scale,
+                              double cost) {
+            if (cost < bestCost) {
+                bestCost = cost;
+                best = Dimension { isHorizontal, from.at, to.at, from.item->box, to.item->box, from.item->type,
+                                   to.item->type, isCentred, scale };
+            }
+        };
+
+        size_t j = 0;
+        for (size_t i = 0; i < before.size(); ++i) {
+            while (j < after.size() && kindComesBefore(after[j], before[i])) {
+                ++j;
+            }
+            if (j >= after.size() || kindComesBefore(before[i], after[j])) {
+                continue;
+            }
+
+            const Item& was = before[i];
+            const Item& is = after[j++];
+            const std::vector<double> placesWas = placesOf(was, isHorizontal);
+            const std::vector<double> placesIs = placesOf(is, isHorizontal);
+            if (placesWas.size() != placesIs.size()) {
+                continue;
+            }
+
+            for (size_t p = 0; p < placesWas.size(); ++p) {
+                places.push_back({ &was, placesWas[p], (placesIs[p] - placesWas[p]) / change });
+            }
+
+            //! NOTE The thickness of the lines of a staff is seen on its first line
+            const double thickens = (was.box.top() - is.box.top()) / change;
+            if (was.type == ElementType::STAFF_LINES && !isHorizontal && std::abs(thickens - 0.5) < 0.02) {
+                take({ &was, was.box.top() }, { &was, was.box.top() + *number }, true, 1.0, 0.0);
+            }
+        }
+
+        const auto standsBetween = [&](const Item& item, const MeasuredPlace& from, const MeasuredPlace& to) {
+            const double low = std::min(from.at, to.at) + MEASURED_WITHIN;
+            const double high = std::max(from.at, to.at) - MEASURED_WITHIN;
+            return item.type != ElementType::STAFF_LINES && &item != from.item && &item != to.item
+                   && startOf(item.box, isHorizontal) > low && endOf(item.box, isHorizontal) < high
+                   && distanceAcross(item.box, to.item->box, isHorizontal) <= 0.0;
+        };
+
+        //! NOTE The distance from one place to the other is the value, and grows by as much as the value. The place
+        //! which moves is the end of it; the one it is measured from stays, or is moved along
+        for (const MeasuredPlace& to : places) {
+            if (!differ(to.part, 0.0)) {
+                continue;
+            }
+            for (const MeasuredPlace& from : places) {
+                //! NOTE Between small notes or signs the value counts less: then the distance grows by less as well
+                const double grows = to.part - from.part;
+                const double scale = std::abs(grows);
+                const double error = std::abs((to.at - from.at) - grows * *number);
+                if (scale < SMALLEST_SCALE || scale > 1.02 || error > MEASURED_WITHIN
+                    || std::abs(from.part) > std::abs(to.part) + 0.02) {
+                    continue;
+                }
+
+                //! NOTE Two systems, or a system and its page, are measured by their staves
+                const bool isStaff = from.item->type == ElementType::STAFF_LINES;
+                const bool isBetweenStaves = isStaff && to.item->type == ElementType::STAFF_LINES;
+                const bool isOfPage = from.item->type == ElementType::PAGE || to.item->type == ElementType::PAGE;
+                const double across = distanceAcross(from.item->box, to.item->box, isHorizontal);
+                if ((from.item->system != to.item->system && !isBetweenStaves && !isOfPage)
+                    || (across > FURTHEST_ACROSS && !isStaff)) {
+                    continue;
+                }
+
+                //! NOTE Of several distances which fit: one of a single item (a thickness, a length), then one from
+                //! what does not move, between things which are alike and next to each other; the width of a measure is
+                //! measured from barline to barline
+                const bool isOwn = from.item == to.item;
+                const bool isAlike = from.item->type == to.item->type;
+                const bool isMeasure = isAlike && from.item->type == ElementType::BAR_LINE;
+                const bool isObstructed = std::any_of(before.begin(), before.end(), [&](const Item& item) {
+                    return standsBetween(item, from, to);
+                });
+                //! NOTE An offset counts from the staff
+                const double staffCost = (value.type() == P_TYPE::POINT) == isStaff ? 0.0 : 0.15;
+                const double cost = error * 5.0 + across * 0.2 + (isObstructed ? 0.5 : 0.0) + staffCost
+                                    + (isOwn ? 0.0 : isAlike ? 0.04 : 0.05) + (differ(from.part, 0.0) ? 0.1 : 0.0)
+                                    + (scale < 0.98 ? 0.3 : 0.0) - (isMeasure ? 0.2 : 0.0);
+                take(from, to, isOwn && differ(from.part, 0.0), scale < 0.98 ? scale : 1.0, cost);
+            }
+        }
+
+        if (best) {
+            return best;
+        }
+    }
+
+    return std::nullopt;
+}
+
 PropertyValue EngravingPreviewRenderer::valueOf(const MStyle& style, const std::vector<Override>& overrides,
                                                 StyleId id)
 {
@@ -881,43 +1084,161 @@ PropertyValue EngravingPreviewRenderer::valueOf(const MStyle& style, const std::
     return value;
 }
 
+//! NOTE How many times larger than its first step a probe is made, one after the other, to have a change which is seen;
+//! then to the other side, for a value of which more does nothing
+static constexpr double PROBE_REACHES[] = { 1.0, 2.0, 4.0, 8.0, -1.0, -2.0, -4.0, -8.0 };
+
+EngravingPreviewRenderer::Snapshot EngravingPreviewRenderer::snapshot() const
+{
+    std::vector<Item> pages;
+    if (m_showsPage && isLoaded()) {
+        const double spatium = m_score->style().spatium();
+        for (const Page* page : m_score->pages()) {
+            const muse::RectF area = page->ldata()->bbox().adjusted(page->lm(), page->tm(), -page->rm(), -page->bm());
+            Item item;
+            item.type = ElementType::PAGE;
+            item.box = inStaffSpaces(area.translated(page->pos()), pictureRect().topLeft(), spatium);
+            item.origin = item.box.topLeft();
+            pages.push_back(std::move(item));
+        }
+    }
+
+    return { items(), std::move(pages), pictureOriginInStaffSpaces(), sizeInStaffSpaces(),
+             picture(COMPARED_PIXELS_PER_STAFF_SPACE) };
+}
+
 EngravingPreviewRenderer::Effect EngravingPreviewRenderer::effectOf(const MStyle& style,
                                                                     const std::vector<Override>& overrides, StyleId id,
                                                                     const PropertyValue& probe, double systemWidthSp)
 {
     layout(style, overrides, systemWidthSp, id);
-    const std::vector<Item> before = items();
-    const muse::PointF originBefore = pictureRect().topLeft();
-    const double spatiumBefore = m_score->style().spatium();
-    const QImage pictureBefore = picture(COMPARED_PIXELS_PER_STAFF_SPACE);
+    const Snapshot before = snapshot();
 
     std::vector<Override> probed = overrides;
     probed.push_back({ id, probe });
     layout(style, probed, systemWidthSp, id);
-    std::vector<Item> after = items();
-    const muse::PointF originAfter = pictureRect().topLeft();
-    const double spatiumAfter = m_score->style().spatium();
-    const QImage pictureAfter = picture(COMPARED_PIXELS_PER_STAFF_SPACE);
+    Snapshot after = snapshot();
 
     //! NOTE The picture is the one of the real values
     layout(style, overrides, systemWidthSp, id);
 
+    return effectBetween(before, std::move(after), id, valueOf(style, overrides, id), probe);
+}
+
+EngravingPreviewRenderer::Effect EngravingPreviewRenderer::clearEffectOf(const MStyle& style,
+                                                                         const std::vector<Override>& overrides,
+                                                                         StyleId id, const ProbeRange& range,
+                                                                         double systemWidthSp,
+                                                                         std::optional<PropertyValue>& probe)
+{
+    probe.reset();
+
+    layout(style, overrides, systemWidthSp, id);
+    const Snapshot before = snapshot();
+    const PropertyValue current = valueOf(style, overrides, id);
+
+    Effect result;
+    std::optional<Dimension> dimension;
+    std::optional<PropertyValue> tried;
+    const bool isDistance = current.type() == P_TYPE::SPATIUM || current.type() == P_TYPE::POINT;
+    const double clearShift = m_showsPage ? CLEAR_SHIFT_ON_PAGE : CLEAR_SHIFT;
+    for (double reach : PROBE_REACHES) {
+        if (reach < 0.0 && !result.isEmpty()) {
+            break;
+        }
+
+        const std::optional<PropertyValue> next
+            = probeOf(style, overrides, id, range.maximum, range.minimum, range.step, range.axis,
+                      isDistance ? reach * clearShift / CLEAR_SHIFT : reach);
+        if (!next) {
+            break;
+        }
+        if (next == tried || next == current) {
+            continue;
+        }
+        //! NOTE What is seen already is not made more than three times as large: a thin line stays a line
+        const std::optional<double> number = numberOf(current, false);
+        const std::optional<double> nextNumber = numberOf(*next, false);
+        if (!result.isEmpty() && number && nextNumber && differ(*number, 0.0)
+            && std::abs(*nextNumber) > 3.0 * std::abs(*number)) {
+            break;
+        }
+        tried = next;
+
+        std::vector<Override> probed = overrides;
+        probed.push_back({ id, *next });
+        layout(style, probed, systemWidthSp, id);
+        Effect effect = effectBetween(before, snapshot(), id, current, *next);
+
+        //! NOTE The smallest step says best what the value measures: a larger one can meet another limit
+        if (!dimension) {
+            dimension = effect.dimension;
+        }
+
+        const bool isBetter = !probe || (result.isEmpty() && !effect.isEmpty())
+                              || effect.shift > result.shift + SAME_WITHIN;
+        if (isBetter) {
+            result = std::move(effect);
+            probe = next;
+        }
+
+        const bool isOnlyPainted = !result.isEmpty() && result.shift <= 0.0;
+        if (isOnlyPainted || result.shift >= clearShift) {
+            break;
+        }
+    }
+
+    layout(style, overrides, systemWidthSp, id);
+
+    result.dimension = dimension;
+    if (dimension && result.hasHandle) {
+        //! NOTE The handle is the end of the measured distance: it goes where the pointer goes
+        const muse::PointF axis = dimension->isHorizontal ? muse::PointF(1.0, 0.0) : muse::PointF(0.0, 1.0);
+        const muse::PointF centre = dimension->toBox.center();
+        const double number = numberOf(current, dimension->isHorizontal).value_or(1.0);
+        result.anchor = dimension->isHorizontal ? muse::PointF(dimension->to, centre.y())
+                        : muse::PointF(centre.x(), dimension->to);
+        result.direction = axis * ((dimension->to > dimension->from) == (number > 0.0) ? 1.0 : -1.0);
+        result.staffSpacesPerUnit = dimension->isCentred ? 0.5 : dimension->scale;
+    }
+
+    return result;
+}
+
+EngravingPreviewRenderer::Effect EngravingPreviewRenderer::effectBetween(const Snapshot& snapshotBefore,
+                                                                         Snapshot snapshotAfter, StyleId id,
+                                                                         const PropertyValue& current,
+                                                                         const PropertyValue& probe) const
+{
+    const std::vector<Item>& before = snapshotBefore.items;
+    std::vector<Item>& after = snapshotAfter.items;
+
     //! NOTE The top or left edge of the picture may move with the probe: the origins of the two item
     //! lists differ then, and everything would seem to have moved. The items of the probed layout are
     //! brought into the frame of the layout as it is before they are compared
-    const muse::PointF frameShift(originAfter.x() / spatiumAfter - originBefore.x() / spatiumBefore,
-                                  originAfter.y() / spatiumAfter - originBefore.y() / spatiumBefore);
+    const muse::PointF frameShift = snapshotAfter.originSp - snapshotBefore.originSp;
     for (Item& item : after) {
         item.box.translate(frameShift);
+        item.origin += frameShift;
         for (muse::PointF& point : item.curve) {
             point += frameShift;
         }
     }
 
-    const PropertyValue current = valueOf(style, overrides, id);
-
     Effect effect;
     effect.probeFrameShift = frameShift;
+    effect.probedSize = snapshotAfter.size;
+    if (snapshotBefore.pages.empty()) {
+        effect.dimension = dimensionOf(before, after, current, probe);
+    } else {
+        std::vector<Item> beforeOnPage = before;
+        std::vector<Item> afterOnPage = after;
+        beforeOnPage.insert(beforeOnPage.end(), snapshotBefore.pages.begin(), snapshotBefore.pages.end());
+        afterOnPage.insert(afterOnPage.end(), snapshotAfter.pages.begin(), snapshotAfter.pages.end());
+        std::stable_sort(beforeOnPage.begin(), beforeOnPage.end(), comesBefore);
+        std::stable_sort(afterOnPage.begin(), afterOnPage.end(), comesBefore);
+        effect.dimension = dimensionOf(beforeOnPage, afterOnPage, current, probe);
+    }
     std::optional<EdgeShift> largest;
 
     const MarkedChanges marked = markedChanges(before, after);
@@ -947,7 +1268,7 @@ EngravingPreviewRenderer::Effect EngravingPreviewRenderer::effectOf(const MStyle
                                                 || id == Sid::oddFooterR || id == Sid::evenFooterL
                                                 || id == Sid::evenFooterC || id == Sid::evenFooterR);
     if (effect.changed.empty() || isHeaderFooter) {
-        const std::vector<muse::RectF> diffBoxes = differingParts(pictureBefore, pictureAfter);
+        const std::vector<muse::RectF> diffBoxes = differingParts(snapshotBefore.picture, snapshotAfter.picture);
         if (effect.changed.empty()) {
             for (const muse::RectF& box : diffBoxes) {
                 effect.changed.push_back(box);
@@ -967,6 +1288,8 @@ EngravingPreviewRenderer::Effect EngravingPreviewRenderer::effectOf(const MStyle
             }
         }
     }
+
+    effect.shift = largest ? std::abs(largest->shift) : 0.0;
 
     const std::optional<double> valueChange = differenceOf(current, probe);
     if (largest && valueChange && differ(*valueChange, 0.0)) {
@@ -991,13 +1314,17 @@ static constexpr double PROBE_PART_OF_A_NUMBER = 0.5;
 std::optional<PropertyValue> EngravingPreviewRenderer::probeOf(const MStyle& style,
                                                                const std::vector<Override>& overrides,
                                                                StyleId id, double maximum, double minimum,
-                                                               double step, const QString& axis)
+                                                               double step, const QString& axis, double reach)
 {
     const PropertyValue current = valueOf(style, overrides, id);
     const double lo = std::min(minimum, maximum);
     const double hi = std::max(minimum, maximum);
 
     const auto stepBounded = [lo, hi, step](double value, double amount) {
+        if (amount < 0.0) {
+            return std::max(std::min(value, lo), value + amount);
+        }
+
         const double upRoom = hi - value;
         const double downRoom = value - lo;
         if (amount <= upRoom + 1e-9) {
@@ -1019,39 +1346,41 @@ std::optional<PropertyValue> EngravingPreviewRenderer::probeOf(const MStyle& sty
     case P_TYPE::BOOL:
         return PropertyValue(!current.toBool());
     case P_TYPE::INT: {
-        const double delta = step >= 1.0 ? std::round(step) : 1.0;
+        const double delta = (step >= 1.0 ? std::round(step) : 1.0) * reach;
         return PropertyValue(static_cast<int>(std::lround(stepBounded(current.toInt(), delta))));
     }
     case P_TYPE::REAL: {
         const double value = current.toReal();
-        const double amount = std::max(PROBE_AMOUNT, std::abs(value) * PROBE_PART_OF_A_NUMBER);
+        const double amount = std::max(PROBE_AMOUNT, std::abs(value) * PROBE_PART_OF_A_NUMBER) * reach;
         return PropertyValue(stepBounded(value, amount));
     }
     case P_TYPE::SPATIUM: {
         const double value = current.value<Spatium>().val();
-        const double amount = step >= 1.0 ? std::max(step, std::abs(value) * 0.25) : PROBE_AMOUNT;
+        const double amount = (step >= 1.0 ? std::max(step, std::abs(value) * 0.25) : PROBE_AMOUNT) * reach;
         return PropertyValue(Spatium(stepBounded(value, amount)));
     }
     case P_TYPE::POINT: {
+        const double amount = PROBE_AMOUNT * reach;
         const muse::PointF point = current.value<muse::PointF>();
-        const auto stepY = [&stepBounded, lo](double y) {
-            if (y < 0.0 && y - PROBE_AMOUNT >= lo - 1e-9) {
-                return y - PROBE_AMOUNT;
+        const auto stepY = [&stepBounded, lo, amount](double y) {
+            if (y < 0.0 && y - amount >= lo - 1e-9) {
+                return y - amount;
             }
-            return stepBounded(y, PROBE_AMOUNT);
+            return stepBounded(y, amount);
         };
         if (axis == QLatin1String("x")) {
-            return PropertyValue(muse::PointF(stepBounded(point.x(), PROBE_AMOUNT), point.y()));
+            return PropertyValue(muse::PointF(stepBounded(point.x(), amount), point.y()));
         }
         if (axis == QLatin1String("y")) {
             return PropertyValue(muse::PointF(point.x(), stepY(point.y())));
         }
-        return PropertyValue(muse::PointF(stepBounded(point.x(), PROBE_AMOUNT), stepY(point.y())));
+        return PropertyValue(muse::PointF(stepBounded(point.x(), amount), stepY(point.y())));
     }
     case P_TYPE::SCALE: {
+        const double amount = PROBE_AMOUNT * reach;
         const ScaleF scale = current.value<ScaleF>();
-        return PropertyValue(ScaleF(stepBounded(scale.width(), PROBE_AMOUNT),
-                                    stepBounded(scale.height(), PROBE_AMOUNT)));
+        return PropertyValue(ScaleF(stepBounded(scale.width(), amount),
+                                    stepBounded(scale.height(), amount)));
     }
     case P_TYPE::TEXT_STYLE: {
         const std::vector<TextStyleType>& styles = allTextStyles();
@@ -1062,6 +1391,37 @@ std::optional<PropertyValue> EngravingPreviewRenderer::probeOf(const MStyle& sty
         const auto it = std::find(styles.begin(), styles.end(), currentStyle);
         const size_t next = it == styles.end() ? 0 : (static_cast<size_t>(it - styles.begin()) + 1) % styles.size();
         return PropertyValue(styles[next]);
+    }
+    default:
+        return std::nullopt;
+    }
+}
+
+std::optional<PropertyValue> EngravingPreviewRenderer::valueBetween(const PropertyValue& from, const PropertyValue& to,
+                                                                    double part)
+{
+    if (from.type() != to.type()) {
+        return std::nullopt;
+    }
+
+    const auto between = [part](double a, double b) {
+        return a + (b - a) * part;
+    };
+
+    switch (from.type()) {
+    case P_TYPE::REAL:
+        return PropertyValue(between(from.toReal(), to.toReal()));
+    case P_TYPE::SPATIUM:
+        return PropertyValue(Spatium(between(from.value<Spatium>().val(), to.value<Spatium>().val())));
+    case P_TYPE::POINT: {
+        const muse::PointF a = from.value<muse::PointF>();
+        const muse::PointF b = to.value<muse::PointF>();
+        return PropertyValue(muse::PointF(between(a.x(), b.x()), between(a.y(), b.y())));
+    }
+    case P_TYPE::SCALE: {
+        const ScaleF a = from.value<ScaleF>();
+        const ScaleF b = to.value<ScaleF>();
+        return PropertyValue(ScaleF(between(a.width(), b.width()), between(a.height(), b.height())));
     }
     default:
         return std::nullopt;

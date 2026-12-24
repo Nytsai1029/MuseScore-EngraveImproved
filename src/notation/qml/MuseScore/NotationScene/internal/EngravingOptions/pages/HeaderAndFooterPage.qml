@@ -72,7 +72,7 @@ EoPage {
             sid: "headerOddEven"
             musicStyle: ({ showHeader: true })
             title: qsTrc("EditStyleBase", "Different odd/even pages")
-            hint: qsTrc("notation/engravingoptions", "Off, the texts of the odd pages are used on every page.")
+            hint: qsTrc("notation/engravingoptions", "Off: all pages use the text of the odd pages.")
             enabled: Boolean(page.value("showHeader"))
         }
 
@@ -165,7 +165,7 @@ EoPage {
             sid: "footerOddEven"
             musicStyle: ({ showFooter: true, oddFooterR: "$p", evenFooterL: "$p" })
             title: qsTrc("EditStyleBase", "Different odd/even pages")
-            hint: qsTrc("notation/engravingoptions", "Off, the texts of the odd pages are used on every page.")
+            hint: qsTrc("notation/engravingoptions", "Off: all pages use the text of the odd pages.")
             enabled: Boolean(page.value("showFooter"))
         }
 

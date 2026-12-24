@@ -39,10 +39,8 @@ EoPage {
 
         EoNumber {
             sid: "tabFretPadding"
-            title: qsTrc("EditStyleBase", "Padding around fret numbers:")
-            hint: qsTrc("notation/engravingoptions",
-                        "How much of the string line is left blank on each side of a fret number; the same space " +
-                        "separates a number from its parentheses.")
+            title: qsTrc("notation/engravingoptions", "Gap in the string beside a number")
+            hint: qsTrc("notation/engravingoptions", "Also between a number and its parentheses.")
             min: 0
             max: 2
             step: 0.05
@@ -50,10 +48,9 @@ EoPage {
 
         EoNumber {
             sid: "tabFretPaddingScale"
-            title: qsTrc("notation/engravingoptions", "Minimum gap between fret numbers")
+            title: qsTrc("notation/engravingoptions", "Number to number")
             hint: qsTrc("notation/engravingoptions",
-                        "As a multiple of the minimum gap which notes keep from each other on a standard staff: at " +
-                        "1.5 tightly spaced fret numbers stand half as far apart again.")
+                        "Relative to ‘Least gap between notes’: 1.5 keeps half as much again.")
             min: 0.5
             max: 5
             step: 0.1
@@ -63,11 +60,9 @@ EoPage {
         EoToggle {
             sid: "preferSameStringForTranspose"
             noPreviewReason: qsTrc("notation/engravingoptions",
-                                   "Editing option — only affects fret assignment when transposing music, not current score engraving.")
-            title: qsTrc("EditStyleBase", "Prefer the same string when transposing")
-            hint: qsTrc("notation/engravingoptions",
-                        "When the music is transposed, each note stays on its string wherever the new fret can be " +
-                        "played, instead of being fretted afresh at the lowest position.")
+                                   "Works while transposing, so there is nothing to see here.")
+            title: qsTrc("notation/engravingoptions", "Keep notes on their string when transposing")
+            hint: qsTrc("notation/engravingoptions", "As long as the new fret can be played.")
         }
 
         EoLink {
@@ -84,7 +79,7 @@ EoPage {
             sid: "tabShowTiedFret"
             presentation: "list"
             title: qsTrc("notation/engravingoptions", "Tied fret marks")
-            hint: qsTrc("notation/engravingoptions", "What is drawn for a note which is tied to the one before it.")
+            hint: qsTrc("notation/engravingoptions", "What stands at a note which is tied to the one before.")
             choices: [
                 { value: 0, title: qsTrc("notation/engravingoptions", "Show ties and repeat fret marks") },
                 { value: 1, title: qsTrc("notation/engravingoptions", "Show ties only") },
@@ -98,9 +93,8 @@ EoPage {
             presentation: "list"
             title: qsTrc("notation/engravingoptions", "Parentheses indicating ties")
             hint: qsTrc("notation/engravingoptions",
-                        "Where the fret number of a tied note is left out, it can still be given in parentheses as a " +
-                        "reminder after a system break or a barline. Not used with ‘Show ties and repeat fret " +
-                        "marks’.")
+                        "A reminder in parentheses after a system break or barline, where the tied number is left " +
+                        "out.")
             choices: [
                 { value: 0, title: qsTrc("notation/engravingoptions", "Only show at the start of a system") },
                 { value: 1, title: qsTrc("notation/engravingoptions", "Always show at the start of a measure") },
@@ -113,11 +107,9 @@ EoPage {
             sid: "parenthesizeTiedFretIfArticulation"
             music: "\\tab common e'2~ e'2-. g'2 r2"
             musicStyle: ({ tabShowTiedFret: 1 })
-            title: qsTrc("notation/engravingoptions",
-                         "Always show parenthesized fret marks when articulation markings are present")
+            title: qsTrc("notation/engravingoptions", "Always, if the note has an articulation")
             hint: qsTrc("notation/engravingoptions",
-                        "A tied note which carries an articulation, a fall or doit, a vibrato or tremolo bar, or " +
-                        "which starts a glissando, gets its fret number in parentheses wherever it stands.")
+                        "Also with a fall, vibrato, tremolo bar or a slide which begins there.")
             enabled: page.value("tabShowTiedFret") !== 0
         }
     }
@@ -125,8 +117,7 @@ EoPage {
     EoSection {
         title: qsTrc("notation/engravingoptions", "Marks shown on tablature staves")
         hint: qsTrc("notation/engravingoptions",
-                    "Which marks are shown on simple and on common tablature staves; a mark which is switched off " +
-                    "stays in the score and on a linked standard staff.")
+                    "Marks which are off stay in the score and on the linked standard staff.")
 
         EoGrid {
             hint: qsTrc("notation/engravingoptions",
@@ -332,9 +323,8 @@ EoPage {
 
         EoNumber {
             sid: "stringTuningsMeasureStartDistance"
-            title: qsTrc("notation/engravingoptions", "Distance from the start of the measure")
-            hint: qsTrc("notation/engravingoptions",
-                        "How far to the right of the left edge of its measure the string tunings indication begins.")
+            title: qsTrc("notation/engravingoptions", "From the start of the measure")
+            hint: qsTrc("notation/engravingoptions", "Where the tuning mark begins.")
             min: -5
             max: 10
             step: 0.1
