@@ -23,11 +23,9 @@
 #include "factory.h"
 #include "chordrest.h"
 #include "measure.h"
-#include "musicshape.h"
 #include "range.h"
 #include "score.h"
 #include "segment.h"
-#include "spanner.h"
 #include "stafftypechange.h"
 #include "tie.h"
 #include "undo.h"
@@ -72,33 +70,11 @@ void MasterScore::splitMeasure(const Fraction& tick)
     }
 
     ScoreRange range;
-    range.read(measure->first(), measure->last());
+    range.read(measure->first(), measure->last(), false);
 
     Fraction stick = measure->tick();
     Fraction etick = measure->endTick();
-    MusicShape::undoRemoveFrom(this, stick, etick);
-
-    std::list<std::tuple<Spanner*, Fraction, Fraction> > sl;
-    for (auto i : spanner()) {
-        Spanner* s = i.second;
-        EngravingItem* start = s->startElement();
-        EngravingItem* end = s->endElement();
-        if (s->tick() >= stick && s->tick() < etick) {
-            start = nullptr;
-        }
-        if (s->tick2() >= stick && s->tick2() < etick) {
-            end = nullptr;
-        }
-        if (start != s->startElement() || end != s->endElement()) {
-            sl.push_back(std::make_tuple(s, s->tick(), s->ticks()));
-            undo(new ChangeStartEndSpanner(s, start, end));
-        }
-        if (s->tick() < stick && s->tick2() > stick) {
-            sl.push_back(std::make_tuple(s, s->tick(), s->ticks()));
-        }
-    }
-
-    const std::vector<MusicShape::Beats> beatsOfShapes = MusicShape::beatsOver(this, stick);
+    RangeSpanners spanners(range, this, stick, etick);
 
     MeasureBase* nm = measure->next();
 
@@ -171,18 +147,7 @@ void MasterScore::splitMeasure(const Fraction& tick)
 
     range.write(this, m1->tick());
 
-    for (auto i : sl) {
-        Spanner* s      = std::get<0>(i);
-        Fraction t      = std::get<1>(i);
-        Fraction ticks  = std::get<2>(i);
-        if (s->tick() != t) {
-            s->undoChangeProperty(Pid::SPANNER_TICK, t);
-        }
-        if (s->ticks() != ticks) {
-            s->undoChangeProperty(Pid::SPANNER_TICKS, ticks);
-        }
-    }
-    MusicShape::undoRestoreBeats(beatsOfShapes);
+    spanners.undoRestore();
 
     for (size_t staffIdx = 0; staffIdx < nstaves(); ++staffIdx) {
         Staff* staff = staves().at(staffIdx);
