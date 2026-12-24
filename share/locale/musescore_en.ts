@@ -10900,6 +10900,16 @@ followed by dashes</translation>
         <source>Select all points of the current glyph outline</source>
         <translation type="unfinished">Select all points of the current glyph outline</translation>
     </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolsuiactions.cpp" line="37"/>
+        <source>Enter symbol…</source>
+        <translation type="unfinished">Enter symbol…</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolsuiactions.cpp" line="38"/>
+        <source>Enter a symbol by its name</source>
+        <translation type="unfinished">Enter a symbol by its name</translation>
+    </message>
 </context>
 <context>
     <name>appshell</name>
@@ -10994,7 +11004,7 @@ followed by dashes</translation>
         <translation type="unfinished">Manage parts…</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="775"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="796"/>
         <location filename="../../src/appshell/qml/Atelier/AtelierToolBar.qml" line="590"/>
         <location filename="../../src/project/qml/MuseScore/Project/AtelierScoresPage.qml" line="468"/>
         <source>Input</source>
@@ -11102,7 +11112,7 @@ followed by dashes</translation>
         <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="657"/>
         <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="128"/>
         <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="512"/>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="691"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="712"/>
         <location filename="../../src/appshell/qml/FontDesignPage/FontDesignPage.qml" line="56"/>
         <location filename="../../src/appshell/qml/NotationPage/NotationPage.qml" line="365"/>
         <location filename="../../src/appshell_web/qml/NotationFrame.qml" line="68"/>
@@ -11127,18 +11137,18 @@ followed by dashes</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="514"/>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="851"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="872"/>
         <location filename="../../src/appshell/qml/NotationPage/NotationPage.qml" line="396"/>
         <source>Selection filter</source>
         <translation type="unfinished">Selection filter</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="740"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="761"/>
         <source>Notes, dynamics and text are entered in Input.</source>
         <translation type="unfinished">Notes, dynamics and text are entered in Input.</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="741"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="762"/>
         <source>Offsets and ledger lines are in Engrave.</source>
         <translation type="unfinished">Offsets and ledger lines are in Engrave.</translation>
     </message>
@@ -11147,7 +11157,7 @@ followed by dashes</translation>
         <translation type="unfinished">Stem, beam, ledger lines and offsets are in Engrave.</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="775"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="796"/>
         <location filename="../../src/appshell/qml/Atelier/AtelierToolBar.qml" line="591"/>
         <location filename="../../src/project/qml/MuseScore/Project/AtelierScoresPage.qml" line="484"/>
         <source>Engrave</source>
@@ -25856,7 +25866,7 @@ Fret %1 on strings %2</translation>
         <translation type="unfinished">Delete</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="795"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="816"/>
         <location filename="../../src/commonscene/qml/MuseScore/Atelier/AtTabs.qml" line="389"/>
         <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontLintDialog.qml" line="171"/>
         <location filename="../../src/framework/uicomponents/qml/Muse/UiComponents/PopupPanel.qml" line="290"/>
@@ -30231,7 +30241,7 @@ pickup measure</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="513"/>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="825"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="846"/>
         <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/AtelierInstrumentPicker.qml" line="87"/>
         <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/InstrumentsView.qml" line="55"/>
         <location filename="../../src/project/qml/MuseScore/Project/AtelierNewScoreDialog.qml" line="174"/>
@@ -30793,7 +30803,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
     <name>notation</name>
     <message>
         <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="515"/>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="874"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="895"/>
         <location filename="../../src/appshell/qml/NotationPage/NotationPage.qml" line="424"/>
         <source>History</source>
         <translation type="unfinished">History</translation>
@@ -59939,6 +59949,7 @@ The score will be saved as:
     </message>
     <message>
         <location filename="../../src/symbols/qml/MuseScore/Symbols/SymbolEditorDialog.qml" line="112"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/SymbolEntryBox.qml" line="177"/>
         <source>Symbol</source>
         <translation type="unfinished">Symbol</translation>
     </message>
@@ -59962,6 +59973,12 @@ The score will be saved as:
         <location filename="../../src/symbols/qml/MuseScore/Symbols/SymbolEditorDialog.qml" line="271"/>
         <source>Zoom in</source>
         <translation type="unfinished">Zoom in</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/SymbolEntryBox.qml" line="163"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/SymbolEntryBox.qml" line="187"/>
+        <source>Enter symbol</source>
+        <translation type="unfinished">Enter symbol</translation>
     </message>
     <message>
         <location filename="../../src/symbols/qml/MuseScore/Symbols/SymbolLibrary.qml" line="85"/>
@@ -60079,26 +60096,47 @@ The score will be saved as:
         <source>There is nothing in this file that can be drawn.</source>
         <translation type="unfinished">There is nothing in this file that can be drawn.</translation>
     </message>
+    <message numerus="yes">
+        <location filename="../../src/symbols/view/symbolentrymodel.cpp" line="221"/>
+        <source>%n measure(s)</source>
+        <translation type="unfinished">
+            <numerusform>%n measure(s)</numerusform>
+            <numerusform>%n measure(s)</numerusform>
+        </translation>
+    </message>
     <message>
+        <location filename="../../src/symbols/view/symbolentrymodel.cpp" line="224"/>
+        <source>To the end of the selection</source>
+        <translation type="unfinished">To the end of the selection</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/view/symbolentrymodel.cpp" line="231"/>
         <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="128"/>
         <source>Music font</source>
         <translation type="unfinished">Music font</translation>
     </message>
     <message>
+        <location filename="../../src/symbols/view/symbolentrymodel.cpp" line="233"/>
+        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="134"/>
+        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="386"/>
+        <source>My symbols</source>
+        <translation type="unfinished">My symbols</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/view/symbolentrymodel.cpp" line="234"/>
         <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="132"/>
         <source>In this score</source>
         <translation type="unfinished">In this score</translation>
     </message>
     <message>
+        <location filename="../../src/symbols/view/symbolentrymodel.cpp" line="270"/>
+        <source>There is no symbol of this name.</source>
+        <translation type="unfinished">There is no symbol of this name.</translation>
+    </message>
+    <message>
         <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="133"/>
         <source>Recent</source>
         <translation type="unfinished">Recent</translation>
-    </message>
-    <message>
-        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="134"/>
-        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="386"/>
-        <source>My symbols</source>
-        <translation type="unfinished">My symbols</translation>
     </message>
     <message>
         <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="304"/>

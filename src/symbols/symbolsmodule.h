@@ -28,6 +28,7 @@
 namespace mu::symbols {
 class SymbolInserter;
 class SymbolLibraryService;
+class SymbolsUiActions;
 class SymbolsModule : public muse::modularity::IModuleSetup
 {
 public:
@@ -43,5 +44,6 @@ public:
 private:
     std::shared_ptr<SymbolLibraryService> m_library;
     std::shared_ptr<SymbolInserter> m_inserter;
+    std::shared_ptr<SymbolsUiActions> m_uiActions;
 };
 }

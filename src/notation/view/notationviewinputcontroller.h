@@ -225,6 +225,7 @@ private:
     void updateTextCursorPosition();
 
     bool isAnchorEditingEvent(QKeyEvent* event) const;
+    bool isSymbolEditingEvent(const QKeyEvent* event) const;
 
     bool tryPercussionShortcut(QKeyEvent* event);
 

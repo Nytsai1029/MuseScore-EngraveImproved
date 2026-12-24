@@ -865,6 +865,11 @@
     <seq>Shift+F2</seq>
     </SC>
   <SC>
+    <key>symbol-entry</key>
+    <seq>Shift+P</seq>
+    <autorepeat>0</autorepeat>
+    </SC>
+  <SC>
     <key>find</key>
     <std>22</std>
     </SC>
