@@ -146,6 +146,82 @@ static bool reachesOver(const ShapeElement& element, const MusicShape* shape)
     return other->tick() < shape->tick() || other->tick2() > shape->tick2();
 }
 
+MusicShapeLayout::BoxEdges MusicShapeLayout::fittedEdges(const MusicShape* shape, const System* system)
+{
+    const Fraction systemStart = system->firstMeasure()->tick();
+    const Fraction systemEnd = system->endTick();
+    const Fraction boxEnd = shape->boxEnd();
+    const double padding = paddingOf(shape);
+    const auto [firstStaff, lastStaff] = visibleStaves(shape, system);
+
+    BoxEdges edges;
+    edges.left = system->firstNoteRestSegmentX(true);
+    edges.right = system->endingXForOpenEndedLines();
+    edges.lineEnd = edges.right;
+
+    std::optional<std::pair<double, double> > content;
+    std::optional<std::pair<double, double> > beats; // if there is nothing to see
+    auto add = [](std::optional<std::pair<double, double> >& range, const std::pair<double, double>& added) {
+        range = range ? std::make_pair(std::min(range->first, added.first), std::max(range->second, added.second)) : added;
+    };
+    forEachChordRestSegment(system, [&](const Segment& chordRests, double x) {
+        if (chordRests.tick() < shape->tick() || chordRests.tick() >= boxEnd) {
+            return;
+        }
+        add(beats, { x, x + shape->score()->noteHeadWidth() });
+        for (staff_idx_t staff = firstStaff; staff <= lastStaff && firstStaff != muse::nidx; ++staff) {
+            if (const auto here = contentOf(chordRests, staff, x, padding)) {
+                add(content, *here);
+            }
+        }
+    });
+    if (!content) {
+        content = beats;
+    }
+    if (shape->tick() >= systemStart && content) {
+        edges.left = content->first - padding;
+    }
+    if (boxEnd <= systemEnd && content) {
+        edges.right = content->second + padding;
+    }
+
+    if (shape->tick2() < systemEnd) {
+        const double gap = 0.5 * shape->spatium();
+        forEachChordRestSegment(system, [&](const Segment& chordRests, double x) {
+            if (chordRests.tick() >= shape->tick2()) {
+                edges.lineEnd = std::min(edges.lineEnd, x - gap);
+            }
+        });
+        // Not through the barline before that note
+        const Measure* measure = shape->score()->tick2measure(shape->tick2());
+        if (measure && measure->tick() == shape->tick2()) {
+            edges.lineEnd = std::min(edges.lineEnd, measure->x() - gap);
+        }
+    }
+    return edges;
+}
+
+Fraction MusicShapeLayout::beatAfter(const System* system, double x)
+{
+    Fraction tick = system->endTick();
+    forEachChordRestSegment(system, [&](const Segment& chordRests, double begin) {
+        if (chordRests.tick() >= tick) {
+            return;
+        }
+        double end = begin + system->score()->noteHeadWidth();
+        for (staff_idx_t staff = 0; staff < system->staves().size(); ++staff) {
+            const EngravingItem* first = system->staff(staff)->show() ? chordRests.element(staff2track(staff)) : nullptr;
+            if (first && first->isRest() && toRest(first)->isFullMeasureRest()) {
+                end = contentOf(chordRests, staff, begin, 0.0).value_or(std::make_pair(begin, end)).second;
+            }
+        }
+        if (0.5 * (begin + end) > x) {
+            tick = chordRests.tick();
+        }
+    });
+    return tick;
+}
+
 void MusicShapeLayout::layoutBox(MusicShapeSegment* segment)
 {
     const MusicShape* shape = segment->musicShape();
@@ -157,8 +233,6 @@ void MusicShapeLayout::layoutBox(MusicShapeSegment* segment)
     const Fraction boxEnd = shape->boxEnd();
     const double spatium = segment->spatium();
     const double padding = paddingOf(shape);
-    const double openStart = system->firstNoteRestSegmentX(true);
-    const double openEnd = system->endingXForOpenEndedLines();
     const auto [firstStaff, lastStaff] = visibleStaves(shape, system);
     if (firstStaff == muse::nidx) {
         return;
@@ -168,35 +242,11 @@ void MusicShapeLayout::layoutBox(MusicShapeSegment* segment)
     geometry.hasLeft = shape->tick() >= systemStart;
     geometry.hasRight = boxEnd <= systemEnd;
 
-    double left = openStart;
-    double right = openEnd;
+    const BoxEdges fitted = fittedEdges(shape, system);
+    const double left = fitted.left + (geometry.hasLeft ? shape->left().val() * spatium : 0.0);
+    const double right = std::max(left + MusicShape::MIN_BOX_SIZE * spatium,
+                                  fitted.right + (geometry.hasRight ? shape->right().val() * spatium : 0.0));
     if (geometry.hasBox) {
-        std::optional<std::pair<double, double> > content;
-        std::optional<std::pair<double, double> > beats; // if there is nothing to see
-        auto add = [](std::optional<std::pair<double, double> >& range, const std::pair<double, double>& added) {
-            range = range ? std::make_pair(std::min(range->first, added.first), std::max(range->second, added.second)) : added;
-        };
-        forEachChordRestSegment(system, [&](const Segment& chordRests, double x) {
-            if (chordRests.tick() < shape->tick() || chordRests.tick() >= boxEnd) {
-                return;
-            }
-            add(beats, { x, x + shape->score()->noteHeadWidth() });
-            for (staff_idx_t staff = firstStaff; staff <= lastStaff; ++staff) {
-                if (const auto here = contentOf(chordRests, staff, x, padding)) {
-                    add(content, *here);
-                }
-            }
-        });
-        if (!content) {
-            content = beats;
-        }
-        if (geometry.hasLeft && content) {
-            left = content->first - padding;
-        }
-        if (geometry.hasRight && content) {
-            right = content->second + padding;
-        }
-
         const double staffHeight = system->staff(lastStaff)->bbox().height();
         double top = shape->top().val() * spatium;
         double bottom = shape->bottom().val() * spatium;
@@ -224,29 +274,14 @@ void MusicShapeLayout::layoutBox(MusicShapeSegment* segment)
         geometry.hasContinuation = true;
         geometry.continuation.hasStartCap = boxEnd >= systemStart;
         geometry.continuation.hasEndCap = shape->tick2() <= systemEnd;
-        double end = openEnd;
-        if (shape->tick2() < systemEnd) {
-            forEachChordRestSegment(system, [&](const Segment& chordRests, double x) {
-                if (chordRests.tick() < shape->tick2()) {
-                    return;
-                }
-                end = std::min(end, x - 0.5 * spatium);
-            });
-            // Not through the barline before that note
-            if (const Measure* measure = shape->score()->tick2measure(shape->tick2())) {
-                if (measure->tick() == shape->tick2()) {
-                    end = std::min(end, measure->x() - 0.5 * spatium);
-                }
-            }
-        }
-        const double y = system->staff(firstStaff)->bbox().height() * 0.5;
-        geometry.continuation.start = PointF(geometry.hasBox ? right : openStart, y);
+        const double end = fitted.lineEnd + (geometry.continuation.hasEndCap ? shape->lineEnd().val() * spatium : 0.0);
+        const double y = system->staff(firstStaff)->bbox().height() * 0.5 + shape->lineY().val() * spatium;
+        geometry.continuation.start = PointF(geometry.hasBox ? right : system->firstNoteRestSegmentX(true), y);
         geometry.continuation.end = PointF(std::max(end, geometry.continuation.start.x()), y);
     }
 }
 
-//! Where the beats of a system are: quarter notes of the score, and the middle of the noteheads there
-static std::vector<PointF> beatsOf(const System* system, staff_idx_t staff)
+std::vector<PointF> MusicShapeLayout::beatsOf(const System* system, staff_idx_t staff)
 {
     std::vector<PointF> beats;
     forEachChordRestSegment(system, [&](const Segment& chordRests, double x) {
@@ -258,7 +293,7 @@ static std::vector<PointF> beatsOf(const System* system, staff_idx_t staff)
     return beats;
 }
 
-static double xOfBeat(const std::vector<PointF>& beats, double quarter)
+double MusicShapeLayout::xOfBeat(const std::vector<PointF>& beats, double quarter)
 {
     if (quarter <= beats.front().x()) {
         return beats.front().y();
@@ -271,6 +306,21 @@ static double xOfBeat(const std::vector<PointF>& beats, double quarter)
         }
     }
     return beats.back().y();
+}
+
+double MusicShapeLayout::beatAtX(const std::vector<PointF>& beats, double x)
+{
+    if (x <= beats.front().y()) {
+        return beats.front().x();
+    }
+    for (size_t i = 1; i < beats.size(); ++i) {
+        const PointF& a = beats[i - 1];
+        const PointF& b = beats[i];
+        if (x <= b.y()) {
+            return b.y() > a.y() ? a.x() + (b.x() - a.x()) * (x - a.y()) / (b.y() - a.y()) : b.x();
+        }
+    }
+    return beats.back().x();
 }
 
 void MusicShapeLayout::layoutContour(MusicShapeSegment* segment)
@@ -291,9 +341,6 @@ void MusicShapeLayout::layoutContour(MusicShapeSegment* segment)
     for (const PointF& point : points) {
         geometry.points.push_back(place(point));
     }
-    if (beats.size() > 1 && beats.back().x() > beats.front().x()) {
-        geometry.quarterWidth = (beats.back().y() - beats.front().y()) / (beats.back().x() - beats.front().x());
-    }
 
     // The curve is made in beats, cut to those of this system, and only then put in its place
     const double from = system->firstMeasure()->tick().toDouble() * TICKS_TO_QUARTERS - start;
@@ -312,20 +359,21 @@ void MusicShapeLayout::layoutContour(MusicShapeSegment* segment)
 void MusicShapeLayout::addToSkyline(const MusicShapeSegment* segment)
 {
     const MusicShape* shape = segment->musicShape();
-    if (!segment->addToSkyline() || !shape->definition()->avoidsCollisions) {
+    if (!segment->addToSkyline() || !shape->definition()->avoidsCollisions || shape->isBeingMoved()) {
         return;
     }
     const System* system = segment->system();
     const SymbolShapeGeometry& geometry = segment->geometry();
+    const PointF offset = segment->offset();
     if (geometry.hasBox) {
         const double half = shape->shapeStyle().strokeWidth * segment->spatium() * 0.5;
-        const RectF box = geometry.box.adjusted(-half, -half, half, half);
+        const RectF box = geometry.box.adjusted(-half, -half, half, half).translated(offset);
         const auto [firstStaff, lastStaff] = visibleStaves(shape, system);
         system->staff(firstStaff)->skyline().north().add(ShapeElement(box, segment));
         // If it was not laid out again, its bottom is where updateHeights has put it
         system->staff(lastStaff)->skyline().south().add(ShapeElement(box.adjusted(0.0, 0.0, 0.0, -geometry.heightToLastStaff), segment));
     } else if (!shape->isBox()) {
-        system->staff(segment->staffIdx())->skyline().add(segment->shape());
+        system->staff(segment->staffIdx())->skyline().add(segment->shape().translated(offset));
     }
 }
 

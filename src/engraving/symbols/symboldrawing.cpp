@@ -812,6 +812,43 @@ SymbolShapeGeometry SymbolDrawing::sampleGeometry(const SymbolShapeStyle& style,
     return geometry;
 }
 
+Shape SymbolDrawing::filledArea(const SymbolDefinition& definition, const SymbolShapeGeometry& geometry, double columnWidth,
+                                const EngravingItem* item)
+{
+    Shape shape(Shape::Type::Composite);
+    const std::vector<PointF>& outline = geometry.fill;
+    if (definition.shape.fillOpacity <= 0.0 || columnWidth <= 0.0) {
+        return shape;
+    }
+    if (geometry.hasBox) {
+        shape.add(geometry.box, item);
+        return shape;
+    }
+    if (outline.size() < 3) {
+        return shape;
+    }
+    const auto [first, last] = std::minmax_element(outline.cbegin(), outline.cend(), [](const PointF& a, const PointF& b) {
+        return a.x() < b.x();
+    });
+    for (double left = first->x(); left < last->x(); left += columnWidth) {
+        const double width = std::min(columnWidth, last->x() - left);
+        const double x = left + 0.5 * width;
+        std::vector<double> crossings;
+        for (size_t i = 0; i < outline.size(); ++i) {
+            const PointF& a = outline[i];
+            const PointF& b = outline[(i + 1) % outline.size()];
+            if ((a.x() <= x) != (b.x() <= x)) {
+                crossings.push_back(a.y() + (b.y() - a.y()) * (x - a.x()) / (b.x() - a.x()));
+            }
+        }
+        std::sort(crossings.begin(), crossings.end());
+        for (size_t i = 0; i + 1 < crossings.size(); i += 2) {
+            shape.add(RectF(left, crossings[i], width, crossings[i + 1] - crossings[i]), item);
+        }
+    }
+    return shape;
+}
+
 Shape SymbolDrawing::shapeShape(const SymbolDefinition& definition, const SymbolShapeGeometry& geometry,
                                 const SymbolDefinition& continuation, const Params& params, const EngravingItem* item)
 {
@@ -832,7 +869,15 @@ Shape SymbolDrawing::shapeShape(const SymbolDefinition& definition, const Symbol
     }
     for (const std::vector<PointF>& stroke : geometry.strokes) {
         for (size_t i = 0; i + 1 < stroke.size(); ++i) {
-            shape.add(RectF(stroke[i], stroke[i + 1]).normalized().adjusted(-half, -half, half, half), item);
+            // A slanted line is not as large as the area between its ends
+            const PointF delta = stroke[i + 1] - stroke[i];
+            const double slant = std::min(std::abs(delta.x()), std::abs(delta.y()));
+            const int pieces = std::clamp(static_cast<int>(std::ceil(slant / (0.5 * params.spatium))), 1, 200);
+            for (int piece = 0; piece < pieces; ++piece) {
+                const PointF from = stroke[i] + delta * (double(piece) / pieces);
+                const PointF to = stroke[i] + delta * (double(piece + 1) / pieces);
+                shape.add(RectF(from, to).normalized().adjusted(-half, -half, half, half), item);
+            }
         }
     }
     if (geometry.hasContinuation) {

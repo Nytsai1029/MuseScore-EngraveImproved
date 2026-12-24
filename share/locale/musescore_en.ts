@@ -17524,12 +17524,12 @@ Fret %1 on strings %2</translation>
         <translation type="unfinished">Staff text</translation>
     </message>
     <message>
-        <location filename="../../src/engraving/dom/musicshape.cpp" line="555"/>
+        <location filename="../../src/engraving/dom/musicshape.cpp" line="565"/>
         <source>Box</source>
         <translation type="unfinished">Box</translation>
     </message>
     <message>
-        <location filename="../../src/engraving/dom/musicshape.cpp" line="555"/>
+        <location filename="../../src/engraving/dom/musicshape.cpp" line="565"/>
         <source>Contour</source>
         <translation type="unfinished">Contour</translation>
     </message>
@@ -21864,11 +21864,31 @@ Fret %1 on strings %2</translation>
     </message>
     <message>
         <location filename="../../src/engraving/dom/property.cpp" line="527"/>
+        <source>box left edge</source>
+        <translation type="unfinished">box left edge</translation>
+    </message>
+    <message>
+        <location filename="../../src/engraving/dom/property.cpp" line="528"/>
+        <source>box right edge</source>
+        <translation type="unfinished">box right edge</translation>
+    </message>
+    <message>
+        <location filename="../../src/engraving/dom/property.cpp" line="529"/>
+        <source>box arrow end</source>
+        <translation type="unfinished">box arrow end</translation>
+    </message>
+    <message>
+        <location filename="../../src/engraving/dom/property.cpp" line="530"/>
+        <source>box arrow height</source>
+        <translation type="unfinished">box arrow height</translation>
+    </message>
+    <message>
+        <location filename="../../src/engraving/dom/property.cpp" line="531"/>
         <source>automatic box height</source>
         <translation type="unfinished">automatic box height</translation>
     </message>
     <message>
-        <location filename="../../src/engraving/dom/property.cpp" line="528"/>
+        <location filename="../../src/engraving/dom/property.cpp" line="532"/>
         <source>box length</source>
         <translation type="unfinished">box length</translation>
     </message>
@@ -59668,7 +59688,7 @@ The score will be saved as:
     <message>
         <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="398"/>
         <location filename="../../src/symbols/qml/MuseScore/Symbols/SymbolEditorDialog.qml" line="143"/>
-        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="259"/>
+        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="265"/>
         <source>Line</source>
         <translation type="unfinished">Line</translation>
     </message>
@@ -59744,13 +59764,13 @@ The score will be saved as:
     </message>
     <message>
         <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="456"/>
-        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="261"/>
+        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="267"/>
         <source>Start</source>
         <translation type="unfinished">Start</translation>
     </message>
     <message>
         <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="472"/>
-        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="264"/>
+        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="270"/>
         <source>End</source>
         <translation type="unfinished">End</translation>
     </message>
@@ -59923,7 +59943,7 @@ The score will be saved as:
     </message>
     <message>
         <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolToolStrip.qml" line="120"/>
-        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="225"/>
+        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="231"/>
         <source>Straight line</source>
         <translation type="unfinished">Straight line</translation>
     </message>
@@ -59949,7 +59969,7 @@ The score will be saved as:
     </message>
     <message>
         <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolToolStrip.qml" line="140"/>
-        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="402"/>
+        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="408"/>
         <source>Import SVG</source>
         <translation type="unfinished">Import SVG</translation>
     </message>
@@ -60086,7 +60106,7 @@ The score will be saved as:
     </message>
     <message>
         <location filename="../../src/symbols/internal/symbolinserter.cpp" line="488"/>
-        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="136"/>
+        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="138"/>
         <source>The symbol is too large.</source>
         <translation type="unfinished">The symbol is too large.</translation>
     </message>
@@ -60126,62 +60146,62 @@ The score will be saved as:
         <translation type="unfinished">New shape</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="161"/>
+        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="163"/>
         <source>Save the changes to “%1”?</source>
         <translation type="unfinished">Save the changes to “%1”?</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="180"/>
+        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="182"/>
         <source>Changes this score and My symbols</source>
         <translation type="unfinished">Changes this score and My symbols</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="180"/>
+        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="182"/>
         <source>Changes this score only</source>
         <translation type="unfinished">Changes this score only</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="182"/>
+        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="184"/>
         <source>Changes My symbols only</source>
         <translation type="unfinished">Changes My symbols only</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="225"/>
+        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="231"/>
         <source>Outline</source>
         <translation type="unfinished">Outline</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="255"/>
+        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="261"/>
         <source>Quarter</source>
         <translation type="unfinished">Quarter</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="255"/>
+        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="261"/>
         <source>Half</source>
         <translation type="unfinished">Half</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="256"/>
+        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="262"/>
         <source>Whole</source>
         <translation type="unfinished">Whole</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="256"/>
+        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="262"/>
         <source>Breve</source>
         <translation type="unfinished">Breve</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="319"/>
+        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="325"/>
         <source>Plain</source>
         <translation type="unfinished">Plain</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="401"/>
+        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="407"/>
         <source>SVG files</source>
         <translation type="unfinished">SVG files</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="411"/>
+        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="417"/>
         <source>There is nothing in this file that can be drawn.</source>
         <translation type="unfinished">There is nothing in this file that can be drawn.</translation>
     </message>
@@ -61102,12 +61122,12 @@ The score will be saved as:
         <translation type="unfinished">Cluster</translation>
     </message>
     <message>
-        <location filename="../../src/engraving/symbols/symbolinsertion.cpp" line="57"/>
+        <location filename="../../src/engraving/symbols/symbolinsertion.cpp" line="58"/>
         <source>Transition line</source>
         <translation type="unfinished">Transition line</translation>
     </message>
     <message>
-        <location filename="../../src/engraving/symbols/symbolinsertion.cpp" line="73"/>
+        <location filename="../../src/engraving/symbols/symbolinsertion.cpp" line="74"/>
         <location filename="../../src/symbols/internal/symbolnames.cpp" line="184"/>
         <source>Duration line</source>
         <translation type="unfinished">Duration line</translation>
@@ -61739,7 +61759,7 @@ The score will be saved as:
     <message>
         <location filename="../../src/engraving/tests/voiceswitching_tests.cpp" line="119"/>
         <location filename="../../src/inspector/models/inspectormodelwithvoiceandpositionoptions.cpp" line="163"/>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6290"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6300"/>
         <source>Change voice</source>
         <translation type="unfinished">Change voice</translation>
     </message>
@@ -62019,63 +62039,63 @@ The score will be saved as:
     </message>
     <message>
         <location filename="../../src/notation/internal/notationinteraction.cpp" line="4471"/>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="4543"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="4553"/>
         <source>Nudge</source>
         <translation type="unfinished">Nudge</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="4509"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="4519"/>
         <source>Change space before note</source>
         <translation type="unfinished">Change space before note</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="4667"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="4677"/>
         <source>Edit text</source>
         <translation type="unfinished">Edit text</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5096"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5106"/>
         <source>Keystroke edit</source>
         <extracomment>Means: an editing operation triggered by a keystroke</extracomment>
         <translation type="unfinished">Keystroke edit</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5176"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5186"/>
         <source>Move element anchors</source>
         <translation type="unfinished">Move element anchors</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5222"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5232"/>
         <source>Split measure</source>
         <translation type="unfinished">Split measure</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5237"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5247"/>
         <source>Join measures</source>
         <translation type="unfinished">Join measures</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5390"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5400"/>
         <source>Add horizontal frame</source>
         <translation type="unfinished">Add horizontal frame</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5391"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5401"/>
         <source>Add vertical frame</source>
         <translation type="unfinished">Add vertical frame</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5392"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5402"/>
         <source>Add text frame</source>
         <translation type="unfinished">Add text frame</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5393"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5403"/>
         <source>Add fretboard diagram legend</source>
         <translation type="unfinished">Add fretboard diagram legend</translation>
     </message>
     <message numerus="yes">
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5394"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5404"/>
         <source>Add %n measure(s)</source>
         <translation type="unfinished">
             <numerusform>Add %n measure(s)</numerusform>
@@ -62083,240 +62103,240 @@ The score will be saved as:
         </translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5461"/>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5496"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5471"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5506"/>
         <source>Repeat selection</source>
         <translation type="unfinished">Repeat selection</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5518"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5528"/>
         <source>Paste</source>
         <translation type="unfinished">Paste</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5594"/>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5635"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5604"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5645"/>
         <source>Delete</source>
         <translation type="unfinished">Delete</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5623"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5633"/>
         <source>Reset</source>
         <translation type="unfinished">Reset</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5651"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5661"/>
         <source>Flip direction</source>
         <translation type="unfinished">Flip direction</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5664"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5674"/>
         <source>Flip horizontally</source>
         <translation type="unfinished">Flip horizontally</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5724"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5734"/>
         <source>Add ottava</source>
         <translation type="unfinished">Add ottava</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5731"/>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5771"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5741"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5781"/>
         <location filename="../../src/notation/view/internal/dynamicpopupmodel.cpp" line="217"/>
         <source>Add hairpin</source>
         <translation type="unfinished">Add hairpin</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5832"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5842"/>
         <source>Add brackets</source>
         <translation type="unfinished">Add brackets</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5837"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5847"/>
         <source>Add braces</source>
         <translation type="unfinished">Add braces</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5842"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5852"/>
         <source>Add parentheses</source>
         <translation type="unfinished">Add parentheses</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5869"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5879"/>
         <source>Toggle accidental</source>
         <translation type="unfinished">Toggle accidental</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5912"/>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8413"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5922"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8423"/>
         <source>Toggle articulation</source>
         <translation type="unfinished">Toggle articulation</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5929"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5939"/>
         <source>Toggle augmentation dots</source>
         <translation type="unfinished">Toggle augmentation dots</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5963"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5973"/>
         <source>Add grace note</source>
         <translation type="unfinished">Add grace note</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5990"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6000"/>
         <location filename="../../src/notation/internal/notationnoteinput.cpp" line="712"/>
         <source>Add tuplet</source>
         <translation type="unfinished">Add tuplet</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6011"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6021"/>
         <source>Set beam type</source>
         <translation type="unfinished">Set beam type</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6023"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6033"/>
         <source>Decrease duration</source>
         <translation type="unfinished">Decrease duration</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6024"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6034"/>
         <source>Increase duration</source>
         <translation type="unfinished">Increase duration</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6041"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6051"/>
         <location filename="../../src/notation/view/internal/dynamicpopupmodel.cpp" line="209"/>
         <source>Change hairpin type</source>
         <translation type="unfinished">Change hairpin type</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6084"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6094"/>
         <location filename="../../src/notation/view/internal/dynamicpopupmodel.cpp" line="169"/>
         <source>Add dynamic</source>
         <translation type="unfinished">Add dynamic</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6135"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6145"/>
         <source>Toggle layout break</source>
         <translation type="unfinished">Toggle layout break</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6142"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6152"/>
         <source>Move measure to previous system</source>
         <translation type="unfinished">Move measure to previous system</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6149"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6159"/>
         <source>Move measure to next system</source>
         <translation type="unfinished">Move measure to next system</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6156"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6166"/>
         <source>Lock/unlock selected system(s)</source>
         <translation type="unfinished">Lock/unlock selected system(s)</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6163"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6173"/>
         <source>Lock/unlock all systems</source>
         <translation type="unfinished">Lock/unlock all systems</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6170"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6180"/>
         <source>Create system from selection</source>
         <translation type="unfinished">Create system from selection</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6177"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6187"/>
         <source>Apply system lock to selection</source>
         <translation type="unfinished">Apply system lock to selection</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6187"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6197"/>
         <source>Measures per system</source>
         <translation type="unfinished">Measures per system</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6200"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6210"/>
         <source>Fit music (reflow systems)</source>
         <translation type="unfinished">Fit music (reflow systems)</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6213"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6223"/>
         <source>Transposition</source>
         <translation type="unfinished">Transposition</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6237"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6247"/>
         <source>Swap voices</source>
         <translation type="unfinished">Swap voices</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6268"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6278"/>
         <source>Add interval</source>
         <translation type="unfinished">Add interval</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6275"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6285"/>
         <source>Enter note at fret %1</source>
         <translation type="unfinished">Enter note at fret %1</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6301"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6311"/>
         <source>Change voice assignment</source>
         <translation type="unfinished">Change voice assignment</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6312"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6322"/>
         <source>Add note-anchored line</source>
         <translation type="unfinished">Add note-anchored line</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6395"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6405"/>
         <source>Add text</source>
         <translation type="unfinished">Add text</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6463"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6473"/>
         <source>Add image</source>
         <translation type="unfinished">Add image</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6482"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6492"/>
         <source>Add figured bass</source>
         <translation type="unfinished">Add figured bass</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6497"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6507"/>
         <source>Increase layout stretch</source>
         <translation type="unfinished">Increase layout stretch</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6498"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6508"/>
         <source>Decrease layout stretch</source>
         <translation type="unfinished">Decrease layout stretch</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6521"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6531"/>
         <source>Add time signature</source>
         <translation type="unfinished">Add time signature</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6532"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6542"/>
         <source>Explode</source>
         <translation type="unfinished">Explode</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6543"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6553"/>
         <source>Implode</source>
         <translation type="unfinished">Implode</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6554"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6564"/>
         <source>Realize chord symbols</source>
         <translation type="unfinished">Realize chord symbols</translation>
     </message>
     <message numerus="yes">
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6600"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6610"/>
         <source>Delete %n measure(s)</source>
         <translation type="unfinished">
             <numerusform>Delete %n measure(s)</numerusform>
@@ -62324,183 +62344,183 @@ The score will be saved as:
         </translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6611"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6621"/>
         <source>Delete range</source>
         <translation type="unfinished">Delete range</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6618"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6628"/>
         <source>Remove empty trailing measures</source>
         <translation type="unfinished">Remove empty trailing measures</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6629"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6639"/>
         <source>Fill with slashes</source>
         <translation type="unfinished">Fill with slashes</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6640"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6650"/>
         <source>Toggle rhythmic slash notation</source>
         <translation type="unfinished">Toggle rhythmic slash notation</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6647"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6657"/>
         <source>Change enharmonic spelling</source>
         <translation type="unfinished">Change enharmonic spelling</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6654"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6664"/>
         <source>Optimize enharmonic spelling</source>
         <translation type="unfinished">Optimize enharmonic spelling</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6661"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6671"/>
         <source>Regroup rhythms</source>
         <translation type="unfinished">Regroup rhythms</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6668"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6678"/>
         <source>Resequence rehearsal marks</source>
         <translation type="unfinished">Resequence rehearsal marks</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6675"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6685"/>
         <source>Reset layout stretch</source>
         <translation type="unfinished">Reset layout stretch</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6682"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6692"/>
         <source>Reset text style overrides</source>
         <translation type="unfinished">Reset text style overrides</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6689"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6699"/>
         <source>Reset beams</source>
         <translation type="unfinished">Reset beams</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6706"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6716"/>
         <source>Reset shapes and positions</source>
         <translation type="unfinished">Reset shapes and positions</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6726"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6736"/>
         <source>Reset to default layout</source>
         <translation type="unfinished">Reset to default layout</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6753"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6763"/>
         <source>Set score view settings</source>
         <translation type="unfinished">Set score view settings</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6924"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="6934"/>
         <source>Navigate to lyrics</source>
         <translation type="unfinished">Navigate to lyrics</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="7053"/>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="7112"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="7063"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="7122"/>
         <source>Navigate to next syllable</source>
         <translation type="unfinished">Navigate to next syllable</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="7291"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="7301"/>
         <source>Navigate to verse</source>
         <translation type="unfinished">Navigate to verse</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="7348"/>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="7438"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="7358"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="7448"/>
         <source>Navigate to next chord symbol</source>
         <translation type="unfinished">Navigate to next chord symbol</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="7481"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="7491"/>
         <source>Navigate to chord symbol</source>
         <translation type="unfinished">Navigate to chord symbol</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="7538"/>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="7584"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="7548"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="7594"/>
         <source>Navigate to next figured bass</source>
         <translation type="unfinished">Navigate to next figured bass</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="7632"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="7642"/>
         <source>Navigate to figured bass</source>
         <translation type="unfinished">Navigate to figured bass</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="7931"/>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="7938"/>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="7998"/>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8058"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="7941"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="7948"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8008"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8068"/>
         <source>Enter lyrics extension line</source>
         <translation type="unfinished">Enter lyrics extension line</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8083"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8093"/>
         <source>Add lyrics verse</source>
         <translation type="unfinished">Add lyrics verse</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8131"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8141"/>
         <source>Enter guitar bend</source>
         <translation type="unfinished">Enter guitar bend</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8204"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8214"/>
         <source>Add fretboard diagram</source>
         <translation type="unfinished">Add fretboard diagram</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8337"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8347"/>
         <source>Format text</source>
         <translation type="unfinished">Format text</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8357"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8367"/>
         <source>Toggle subscript</source>
         <translation type="unfinished">Toggle subscript</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8359"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8369"/>
         <source>Toggle superscript</source>
         <translation type="unfinished">Toggle superscript</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8361"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8371"/>
         <source>Toggle subscript/superscript</source>
         <translation type="unfinished">Toggle subscript/superscript</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8418"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8428"/>
         <source>Toggle ornament</source>
         <translation type="unfinished">Toggle ornament</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8423"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8433"/>
         <source>Toggle automatic placement</source>
         <translation type="unfinished">Toggle automatic placement</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8434"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8444"/>
         <source>Add clef</source>
         <translation type="unfinished">Add clef</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8439"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8449"/>
         <source>Add accidental</source>
         <translation type="unfinished">Add accidental</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8444"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8454"/>
         <source>Transpose semitone</source>
         <translation type="unfinished">Transpose semitone</translation>
     </message>
     <message>
-        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8450"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="8460"/>
         <source>Transpose diatonically</source>
         <translation type="unfinished">Transpose diatonically</translation>
     </message>

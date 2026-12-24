@@ -31,6 +31,8 @@
 
 #include "masterscore.h"
 #include "measure.h"
+#include "mscoreview.h"
+#include "musicshapedrag.h"
 #include "score.h"
 #include "segment.h"
 #include "staff.h"
@@ -52,6 +54,10 @@ static const std::vector<Pid> SHAPE_PROPERTIES {
     Pid::BOX_TICKS,
     Pid::SHAPE_TOP,
     Pid::SHAPE_BOTTOM,
+    Pid::SHAPE_LEFT,
+    Pid::SHAPE_RIGHT,
+    Pid::SHAPE_END,
+    Pid::SHAPE_LINE_Y,
     Pid::SHAPE_AUTO_HEIGHT,
     Pid::SHAPE_POINTS,
 };
@@ -77,6 +83,14 @@ EngravingItem* MusicShapeSegment::propertyDelegate(Pid pid)
 PropertyValue MusicShapeSegment::propertyDefault(Pid pid) const
 {
     return pid == Pid::Z ? PropertyValue(SHAPE_Z) : LineSegment::propertyDefault(pid);
+}
+
+//! Notes lie over it, and are hit first
+Shape MusicShapeSegment::hitShape() const
+{
+    Shape hit = LineSegment::hitShape();
+    hit.add(SymbolDrawing::filledArea(*musicShape()->definition(), m_geometry, 0.5 * spatium(), this));
+    return hit;
 }
 
 int MusicShapeSegment::gripsCount() const
@@ -122,140 +136,106 @@ std::vector<PointF> MusicShapeSegment::gripsPositions(const EditData&) const
 
 void MusicShapeSegment::startEditDrag(EditData& ed)
 {
-    ElementEditDataPtr eed = ed.getData(this);
-    if (!eed) {
-        return;
-    }
-    if (musicShape()->isBox()) {
-        for (Pid pid : { Pid::SPANNER_TICK, Pid::SPANNER_TICKS, Pid::BOX_TICKS, Pid::SHAPE_TOP, Pid::SHAPE_BOTTOM }) {
-            eed->pushProperty(pid);
-        }
-    } else {
-        eed->pushProperty(Pid::SHAPE_POINTS);
-    }
-    const std::vector<PointF> grips = gripsPositions(ed);
-    const size_t index = static_cast<size_t>(ed.curGrip);
-    m_dragX = index < grips.size() ? grips[index].x() - pagePos().x() : 0.0;
+    const bool isOfThis = static_cast<int>(ed.curGrip) < gripsCount();
+    musicShape()->m_drag = std::make_shared<MusicShapeDrag>(this, isOfThis ? ed.curGrip : Grip::NO_GRIP);
 }
 
 void MusicShapeSegment::editDrag(EditData& ed)
 {
-    m_dragX += ed.evtDelta.x();
-    if (musicShape()->isBox()) {
-        dragBoxGrip(BoxGrip(ed.curGrip), ed);
-    } else {
-        dragPoint(static_cast<size_t>(ed.curGrip), ed.evtDelta);
+    if (!musicShape()->m_drag) {
+        return;
     }
-    triggerLayout();
-}
+    MusicShapeDrag& drag = *musicShape()->m_drag;
+    drag.moveBy(drag.delta() + ed.evtDelta);
 
-//! The beat in the system that is the nearest to a place: where notes begin, and the end of the system
-static Fraction nearestTick(const System* system, double x)
-{
-    Fraction tick = system->endTick();
-    double distance = std::abs(system->endingXForOpenEndedLines() - x);
-    for (const MeasureBase* measure : system->measures()) {
-        if (!measure->isMeasure()) {
-            continue;
-        }
-        for (const Segment& segment : toMeasure(measure)->segments()) {
-            if (!segment.isChordRestType() || !segment.enabled()) {
-                continue;
-            }
-            const double here = std::abs(measure->x() + segment.x() - x);
-            if (here < distance) {
-                distance = here;
-                tick = segment.tick();
-            }
+    // In another system, the handle belongs to another segment
+    MusicShapeSegment* dragged = drag.segment();
+    if (dragged != this) {
+        score()->select(dragged);
+        if (ed.view()) {
+            ed.view()->changeEditElement(dragged);
         }
     }
-    return tick;
 }
 
-void MusicShapeSegment::dragBoxGrip(BoxGrip grip, const EditData& ed)
-{
-    MusicShape* shape = musicShape();
-    const double dy = ed.evtDelta.y() / spatium();
-    switch (grip) {
-    case BoxGrip::Top:
-        shape->setProperty(Pid::SHAPE_TOP, Spatium(shape->top().val() + dy));
-        return;
-    case BoxGrip::Bottom:
-        shape->setProperty(Pid::SHAPE_BOTTOM, Spatium(shape->bottom().val() + dy));
-        return;
-    case BoxGrip::Start:
-    case BoxGrip::End:
-    case BoxGrip::BoxEnd:
-        break;
-    }
-
-    const System* parentSystem = system();
-    if (!parentSystem) {
-        return;
-    }
-    const Fraction tick = nearestTick(parentSystem, m_dragX);
-    const Fraction boxEnd = shape->boxEnd();
-    const Fraction end = shape->tick2();
-    if (grip == BoxGrip::Start && tick < boxEnd) {
-        const bool hasContinuation = shape->hasContinuation();
-        shape->setProperty(Pid::SPANNER_TICK, tick);
-        shape->setProperty(Pid::SPANNER_TICKS, end - tick);
-        shape->setBoxTicks(hasContinuation ? boxEnd - tick : Fraction(0, 1));
-    } else if (grip == BoxGrip::End && tick > shape->tick()) {
-        // Without a continuation the frame grows; with one, it is the line, which is not shorter than the frame
-        const bool hasContinuation = shape->hasContinuation();
-        shape->setProperty(Pid::SPANNER_TICKS, (hasContinuation ? std::max(tick, boxEnd) : tick) - shape->tick());
-        shape->setBoxTicks(shape->tick2() > boxEnd && hasContinuation ? boxEnd - shape->tick() : Fraction(0, 1));
-    } else if (grip == BoxGrip::BoxEnd && tick > shape->tick() && tick <= end) {
-        shape->setBoxTicks(tick < end ? tick - shape->tick() : Fraction(0, 1));
-    }
-}
-
-void MusicShapeSegment::dragPoint(size_t index, const PointF& delta)
-{
-    std::vector<PointF> points = musicShape()->contourPoints();
-    if (index >= points.size()) {
-        return;
-    }
-    const double width = m_geometry.quarterWidth;
-    points[index] += PointF(width > 0.0 ? delta.x() / width : 0.0, delta.y() / spatium());
-    musicShape()->setContourPoints(points);
-}
-
-//! What was changed on the way becomes one change that can be undone, and that reaches the linked shapes
 void MusicShapeSegment::endEditDrag(EditData& ed)
 {
-    const ElementEditDataPtr eed = ed.getData(this);
-    if (!eed) {
+    finishDrag(ed);
+}
+
+void MusicShapeSegment::startDrag(EditData&)
+{
+    musicShape()->m_drag = nullptr; // what is grabbed is only known when the mouse moves
+}
+
+RectF MusicShapeSegment::drag(EditData& ed)
+{
+    const RectF before = canvasBoundingRect();
+    std::shared_ptr<MusicShapeDrag>& drag = musicShape()->m_drag;
+    if (!drag) {
+        drag = std::make_shared<MusicShapeDrag>(this, ed.pos - ed.moveDelta);
+    }
+    drag->moveBy(ed.moveDelta);
+    return canvasBoundingRect().united(before);
+}
+
+void MusicShapeSegment::endDrag(EditData& ed)
+{
+    finishDrag(ed);
+}
+
+void MusicShapeSegment::finishDrag(EditData& ed)
+{
+    const std::shared_ptr<MusicShapeDrag> drag = std::move(musicShape()->m_drag);
+    if (!drag) {
         return;
     }
-    MusicShape* shape = musicShape();
-    std::vector<std::pair<Pid, PropertyValue> > changed;
-    for (const PropertyData& before : eed->propertyData) {
-        const PropertyValue now = shape->getProperty(before.id);
-        if (now != before.data) {
-            changed.emplace_back(before.id, now);
-            shape->setProperty(before.id, before.data);
+    MusicShape* shape = drag->finish();
+    if (shape != musicShape() && !shape->segmentsEmpty()) {
+        score()->select(shape->frontSegment());
+        if (ed.view()) {
+            ed.view()->changeEditElement(shape->frontSegment());
         }
-    }
-    eed->propertyData.clear();
-    for (const auto& [pid, value] : changed) {
-        shape->undoChangeProperty(pid, value);
     }
     score()->hideAnchors();
 }
 
+//! The keys that move the ends of a line to other beats do so for the edges of a box, which then stand where their music does
 bool MusicShapeSegment::edit(EditData& ed)
 {
-    // The keys that move the ends of a line to other beats do so for the ends of a box
-    if (!musicShape()->isBox() || ed.curGrip > Grip::END) {
+    MusicShape* shape = musicShape();
+    if (!shape->isBox() || ed.curGrip == Grip::NO_GRIP) {
         return false;
     }
-    const Fraction boxEnd = musicShape()->boxEnd();
-    const bool hasContinuation = musicShape()->hasContinuation();
+    const BoxGrip grip = BoxGrip(ed.curGrip);
+    const Fraction boxEnd = shape->boxEnd();
+    const Fraction end = shape->tick2();
+    const bool hasContinuation = shape->hasContinuation();
+
+    if (grip == BoxGrip::BoxEnd) {
+        if (!isEditAllowed(ed) || (ed.key != Key_Left && ed.key != Key_Right)) {
+            return false;
+        }
+        const Fraction beat = ed.key == Key_Left ? MusicShapeDrag::previousBeat(score(), boxEnd) : MusicShapeDrag::nextBeat(score(), boxEnd);
+        if (beat > shape->tick() && beat < end) {
+            shape->undoChangeProperty(Pid::BOX_TICKS, beat - shape->tick());
+            shape->undoResetProperty(Pid::SHAPE_RIGHT);
+        }
+        return true;
+    }
+    if (grip != BoxGrip::Start && grip != BoxGrip::End) {
+        return false;
+    }
+
+    const Fraction start = shape->tick();
     const bool isEdited = LineSegment::edit(ed);
-    if (hasContinuation && musicShape()->boxEnd() != boxEnd && musicShape()->tick() < boxEnd) {
-        musicShape()->undoChangeProperty(Pid::BOX_TICKS, boxEnd - musicShape()->tick()); // only the start has moved
+    if (shape->tick() != start) {
+        if (hasContinuation && shape->tick() < boxEnd) {
+            shape->undoChangeProperty(Pid::BOX_TICKS, boxEnd - shape->tick()); // only the start has moved
+        }
+        shape->undoResetProperty(Pid::SHAPE_LEFT);
+    } else if (shape->tick2() != end) {
+        shape->undoResetProperty(hasContinuation ? Pid::SHAPE_END : Pid::SHAPE_RIGHT);
     }
     return isEdited;
 }
@@ -277,6 +257,10 @@ MusicShape::MusicShape(const MusicShape& other)
     m_boxTicks = other.m_boxTicks;
     m_top = other.m_top;
     m_bottom = other.m_bottom;
+    m_left = other.m_left;
+    m_right = other.m_right;
+    m_lineEnd = other.m_lineEnd;
+    m_lineY = other.m_lineY;
     m_isAutoHeight = other.m_isAutoHeight;
     m_points = other.m_points;
 }
@@ -413,6 +397,7 @@ void MusicShape::undoSetContinuationMeasures(int measures)
     const Fraction end = endOfContinuation(score(), frameEnd, measures);
     undoChangeProperty(Pid::BOX_TICKS, end > frameEnd ? frameEnd - tick() : Fraction(0, 1));
     undoChangeProperty(Pid::SPANNER_TICKS, end - tick());
+    undoResetProperty(Pid::SHAPE_END);
 }
 
 staff_idx_t MusicShape::staffIdx2() const
@@ -464,6 +449,11 @@ void MusicShape::setContourPoints(const std::vector<PointF>& points)
     }
 }
 
+bool MusicShape::isBeingMoved() const
+{
+    return m_drag && m_drag->isWhole();
+}
+
 PropertyValue MusicShape::getProperty(Pid pid) const
 {
     switch (pid) {
@@ -475,6 +465,14 @@ PropertyValue MusicShape::getProperty(Pid pid) const
         return m_top;
     case Pid::SHAPE_BOTTOM:
         return m_bottom;
+    case Pid::SHAPE_LEFT:
+        return m_left;
+    case Pid::SHAPE_RIGHT:
+        return m_right;
+    case Pid::SHAPE_END:
+        return m_lineEnd;
+    case Pid::SHAPE_LINE_Y:
+        return m_lineY;
     case Pid::SHAPE_AUTO_HEIGHT:
         return m_isAutoHeight;
     case Pid::SHAPE_POINTS:
@@ -501,6 +499,18 @@ bool MusicShape::setProperty(Pid pid, const PropertyValue& value)
     case Pid::SHAPE_BOTTOM:
         m_bottom = value.value<Spatium>();
         break;
+    case Pid::SHAPE_LEFT:
+        m_left = value.value<Spatium>();
+        break;
+    case Pid::SHAPE_RIGHT:
+        m_right = value.value<Spatium>();
+        break;
+    case Pid::SHAPE_END:
+        m_lineEnd = value.value<Spatium>();
+        break;
+    case Pid::SHAPE_LINE_Y:
+        m_lineY = value.value<Spatium>();
+        break;
     case Pid::SHAPE_AUTO_HEIGHT:
         m_isAutoHeight = value.toBool();
         break;
@@ -524,6 +534,10 @@ PropertyValue MusicShape::propertyDefault(Pid pid) const
         return Fraction(0, 1);
     case Pid::SHAPE_TOP:
     case Pid::SHAPE_BOTTOM:
+    case Pid::SHAPE_LEFT:
+    case Pid::SHAPE_RIGHT:
+    case Pid::SHAPE_END:
+    case Pid::SHAPE_LINE_Y:
         return Spatium();
     case Pid::SHAPE_AUTO_HEIGHT:
         return true;
@@ -532,6 +546,18 @@ PropertyValue MusicShape::propertyDefault(Pid pid) const
     default:
         return SLine::propertyDefault(pid);
     }
+}
+
+void MusicShape::reset()
+{
+    std::vector<Pid> edges { Pid::SHAPE_LEFT, Pid::SHAPE_RIGHT, Pid::SHAPE_END, Pid::SHAPE_LINE_Y };
+    if (m_isAutoHeight) { // otherwise they are its height
+        edges.insert(edges.end(), { Pid::SHAPE_TOP, Pid::SHAPE_BOTTOM });
+    }
+    for (const Pid pid : edges) {
+        undoResetProperty(pid);
+    }
+    SLine::reset();
 }
 
 String MusicShape::accessibleInfo() const

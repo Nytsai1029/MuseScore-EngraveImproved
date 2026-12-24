@@ -212,6 +212,8 @@ set(DOM_SRC
     ${CMAKE_CURRENT_LIST_DIR}/mscoreview.h
     ${CMAKE_CURRENT_LIST_DIR}/musicshape.cpp
     ${CMAKE_CURRENT_LIST_DIR}/musicshape.h
+    ${CMAKE_CURRENT_LIST_DIR}/musicshapedrag.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/musicshapedrag.h
     ${CMAKE_CURRENT_LIST_DIR}/navigate.cpp
     ${CMAKE_CURRENT_LIST_DIR}/navigate.h
     ${CMAKE_CURRENT_LIST_DIR}/note.cpp

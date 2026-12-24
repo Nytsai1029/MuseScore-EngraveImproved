@@ -21142,6 +21142,26 @@ Fret %1 on strings %2</source>
     </message>
     <message>
         <location filename="../../src/engraving/dom/property.cpp" line="527"/>
+        <source>box left edge</source>
+        <translation>方框左边缘</translation>
+    </message>
+    <message>
+        <location filename="../../src/engraving/dom/property.cpp" line="528"/>
+        <source>box right edge</source>
+        <translation>方框右边缘</translation>
+    </message>
+    <message>
+        <location filename="../../src/engraving/dom/property.cpp" line="529"/>
+        <source>box arrow end</source>
+        <translation>方框箭头终点</translation>
+    </message>
+    <message>
+        <location filename="../../src/engraving/dom/property.cpp" line="530"/>
+        <source>box arrow height</source>
+        <translation>方框箭头高度</translation>
+    </message>
+    <message>
+        <location filename="../../src/engraving/dom/property.cpp" line="527"/>
         <source>automatic box height</source>
         <translation>自动方框高度</translation>
     </message>

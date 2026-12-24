@@ -22,6 +22,7 @@
 #pragma once
 
 #include <utility>
+#include <vector>
 
 #include "types/types.h"
 
@@ -46,6 +47,22 @@ public:
 
     //! What the edges of boxes need between two segments that follow each other
     static double edgeSpace(const Segment* segment, const Segment* nextSegment);
+
+    //! In the system. Where the shape is not in it, or goes on in another one, the edge is the one of its music
+    struct BoxEdges {
+        double left = 0.0;
+        double right = 0.0;
+        double lineEnd = 0.0; // of the line behind the box
+    };
+    //! Where the edges are if none of them was moved by the user
+    static BoxEdges fittedEdges(const MusicShape* shape, const System* system);
+    //! The first beat whose notes are more to the right of x than to the left. The end of the system if there is none
+    static Fraction beatAfter(const System* system, double x);
+
+    //! Where the beats of a system are: quarter notes of the score, and the middle of the noteheads there
+    static std::vector<PointF> beatsOf(const System* system, staff_idx_t staff);
+    static double xOfBeat(const std::vector<PointF>& beats, double quarter);
+    static double beatAtX(const std::vector<PointF>& beats, double x);
 
     //! The first and the last of its staves that this system shows. The same one twice, nidx: none
     static std::pair<staff_idx_t, staff_idx_t> visibleStaves(const MusicShape* shape, const System* system);

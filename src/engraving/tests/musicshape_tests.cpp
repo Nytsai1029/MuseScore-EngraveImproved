@@ -39,6 +39,7 @@
 #include "dom/masterscore.h"
 #include "dom/measure.h"
 #include "dom/mscore.h"
+#include "dom/mscoreview.h"
 #include "dom/musicshape.h"
 #include "dom/note.h"
 #include "dom/part.h"
@@ -196,6 +197,78 @@ static std::vector<MusicShape*> shapesOf(const Score* score)
     }
     return shapes;
 }
+
+//! Drags as the mouse does in the app: in several steps, with a layout after each of them
+class Mouse : public MuseScoreView
+{
+public:
+    using Grip = MusicShapeSegment::BoxGrip;
+
+    void drag(EngravingItem* item, int grip, const PointF& delta, int steps = 5)
+    {
+        run(item, grip, [&](EditData& data) {
+            data.evtDelta = delta * (1.0 / steps);
+            for (int i = 0; i < steps; ++i) {
+                m_item->editDrag(data);
+                item->score()->update();
+            }
+        });
+    }
+
+    //! Like an arrow key: without a layout in between
+    void nudge(EngravingItem* item, int grip, const PointF& delta)
+    {
+        run(item, grip, [&](EditData& data) {
+            data.evtDelta = delta;
+            m_item->editDrag(data);
+        });
+    }
+
+    //! All of it
+    void dragItem(EngravingItem* item, const PointF& grabbedAt, const PointF& delta, int steps = 5)
+    {
+        m_item = item;
+        Score* score = item->score();
+        score->startCmd(TranslatableString::untranslatable("Music shape tests"));
+        EditData data(this);
+        item->startDrag(data);
+        for (int i = 1; i <= steps; ++i) {
+            data.moveDelta = delta * (double(i) / steps);
+            data.evtDelta = delta * (1.0 / steps);
+            data.pos = grabbedAt + data.moveDelta;
+            item->drag(data);
+            score->update();
+        }
+        item->endDrag(data);
+        score->endCmd();
+    }
+
+    EngravingItem* item() const { return m_item; }
+
+    void changeEditElement(EngravingItem* item) override { m_item = item; }
+    void dataChanged(const RectF&) override {}
+    void updateAll() override {}
+    void drawBackground(Painter*, const RectF&) const override {}
+
+private:
+    template<typename Func>
+    void run(EngravingItem* item, int grip, Func func)
+    {
+        m_item = item;
+        Score* score = item->score();
+        score->startCmd(TranslatableString::untranslatable("Music shape tests"));
+        EditData data(this);
+        data.curGrip = ::mu::engraving::Grip(grip);
+        item->startEdit(data);
+        item->startEditDrag(data);
+        func(data);
+        m_item->endEditDrag(data);
+        m_item->endEdit(data);
+        score->endCmd();
+    }
+
+    EngravingItem* m_item = nullptr;
+};
 
 //---------------------------------------------------------
 //   Boxes
@@ -437,49 +510,426 @@ TEST_F(Engraving_MusicShapeTests, fixedHeightDoesNotFollowTheNotes)
 //   Dragging
 //---------------------------------------------------------
 
-TEST_F(Engraving_MusicShapeTests, edgesCanBeDragged)
+static PointF gripOf(const MusicShape* shape, MusicShapeSegment::BoxGrip grip, bool isLast = false)
 {
-    MusicShape* shape = addShape(SymbolShapeStyle(), 1, 6, 2);
-    auto drag = [&](MusicShapeSegment::BoxGrip grip, const PointF& to) {
-        EngravingItem* segment = shape->frontSegment();
-        const PointF from = segment->gripsPositions().at(size_t(grip));
-        EditData data;
-        data.curGrip = Grip(int(grip));
-        m_score->startCmd(TranslatableString::untranslatable("Music shape tests"));
-        segment->startEdit(data);
-        segment->startEditDrag(data);
-        data.evtDelta = (to - from) * 0.5;
-        segment->editDrag(data);
-        segment->editDrag(data);
-        segment->endEditDrag(data);
-        m_score->endCmd();
+    const SpannerSegment* segment = isLast ? shape->backSegment() : shape->frontSegment();
+    return segment->gripsPositions().at(size_t(grip)) - segment->pagePos() + segment->canvasPos();
+}
+
+TEST_F(Engraving_MusicShapeTests, edgesStayUnderTheMouse)
+{
+    using Grip = MusicShapeSegment::BoxGrip;
+    for (const double mag : { 1.0, 0.6 }) {
+        change([&]() { m_score->staff(0)->undoChangeProperty(Pid::MAG, mag); });
+        for (const int boxBeats : { 0, 3 }) {
+            MusicShape* shape = addShape(SymbolShapeStyle(), 4, boxBeats > 0 ? 9 : 7, boxBeats);
+            const std::string before = xmlOf(m_score.get());
+            std::vector<Grip> grips { Grip::Start, Grip::End };
+            if (boxBeats > 0) {
+                grips.push_back(Grip::BoxEnd);
+            }
+            for (const Grip grip : grips) {
+                ASSERT_EQ(shape->frontSegment()->gripsCount(), boxBeats > 0 ? 5 : 4);
+                const double most = grip == Grip::BoxEnd ? 6.0 : 14.0; // not over the next edge
+                const double sign = grip == Grip::Start ? -1.0 : 1.0;
+                for (const double sp : { 0.05, 0.3, 1.0, 2.7, 6.0, 11.3, 14.0, -0.3, -1.0, -4.4, -7.0 }) {
+                    if (sp > most) {
+                        continue;
+                    }
+                    const PointF from = gripOf(shape, grip);
+                    Mouse().drag(shape->frontSegment(), int(grip), PointF(sign * sp * m_spatium, 0.0));
+                    EXPECT_NEAR(gripOf(shape, grip).x() - from.x(), sign * sp * m_spatium, 0.01 * m_spatium)
+                        << int(grip) << " " << sp << " " << boxBeats << " " << mag;
+                    // And stays there
+                    m_score->setLayoutAll();
+                    m_score->doLayout();
+                    EXPECT_NEAR(gripOf(shape, grip).x() - from.x(), sign * sp * m_spatium, 0.01 * m_spatium);
+                    EXPECT_EQ(shape->hasContinuation(), boxBeats > 0);
+
+                    m_score->undoRedo(true, nullptr); // one step
+                    EXPECT_EQ(xmlOf(m_score.get()), before);
+                }
+            }
+            m_score->undoRedo(true, nullptr);
+        }
+    }
+}
+
+TEST_F(Engraving_MusicShapeTests, notesBelongToTheBoxOnceItsEdgePassesThem)
+{
+    using Grip = MusicShapeSegment::BoxGrip;
+    MusicShape* shape = addShape(SymbolShapeStyle(), 4, 7);
+    auto dragTo = [&](Grip grip, double x) {
+        Mouse().drag(shape->frontSegment(), int(grip), PointF(x - gripOf(shape, grip).x(), 0.0));
     };
-    using BoxGrip = MusicShapeSegment::BoxGrip;
-    ASSERT_EQ(shape->frontSegment()->gripsCount(), 5);
+    auto middle = [&](int beat) {
+        const Note* note = chordAt(beat)->upNote();
+        return note->canvasPos().x() + 0.5 * m_score->noteHeadWidth();
+    };
+    for (const auto& [sp, end] : std::vector<std::pair<double, int> > { { -0.2, 8 }, { 0.2, 9 } }) {
+        dragTo(Grip::End, middle(8) + sp * m_spatium);
+        EXPECT_EQ(shape->tick2(), Fraction(end, 4)) << sp;
+    }
+    for (const auto& [sp, start] : std::vector<std::pair<double, int> > { { 0.2, 3 }, { -0.2, 2 } }) {
+        dragTo(Grip::Start, middle(2) + sp * m_spatium);
+        EXPECT_EQ(shape->tick(), Fraction(start, 4)) << sp;
+    }
+    // One note stays in it, and it does not turn inside out
+    dragTo(Grip::Start, middle(8) + 20.0 * m_spatium);
+    EXPECT_EQ(shape->tick(), Fraction(8, 4));
+    EXPECT_EQ(shape->tick2(), Fraction(9, 4));
+    EXPECT_GE(boxOf(shape).width(), 0.99 * m_spatium);
+}
 
-    drag(BoxGrip::BoxEnd, boundsOf(chordAt(5)).center());
-    EXPECT_EQ(shape->boxEnd(), Fraction(5, 4));
-    EXPECT_EQ(shape->tick2(), Fraction(6, 4));
-    drag(BoxGrip::End, boundsOf(chordAt(12)).center());
-    EXPECT_EQ(shape->boxEnd(), Fraction(5, 4));
-    EXPECT_EQ(shape->tick2(), Fraction(12, 4));
-    drag(BoxGrip::Start, boundsOf(chordAt(3)).center());
-    EXPECT_EQ(shape->tick(), Fraction(3, 4));
-    EXPECT_EQ(shape->boxEnd(), Fraction(5, 4));
-    EXPECT_EQ(shape->tick2(), Fraction(12, 4));
+TEST_F(Engraving_MusicShapeTests, movedEdgesFollowTheMusic)
+{
+    using Grip = MusicShapeSegment::BoxGrip;
+    MusicShape* shape = addShape(SymbolShapeStyle(), 5, 11, 2);
+    Mouse().drag(shape->frontSegment(), int(Grip::Start), PointF(-1.5 * m_spatium, 0.0));
+    Mouse().drag(shape->frontSegment(), int(Grip::BoxEnd), PointF(1.2 * m_spatium, 0.0));
+    Mouse().drag(shape->frontSegment(), int(Grip::End), PointF(-1.7 * m_spatium, 0.0));
+    const Fraction start = shape->tick();
+    const Fraction boxEnd = shape->boxEnd();
+    const Fraction end = shape->tick2();
+    auto distances = [&]() {
+        const SymbolShapeGeometry& geometry = toMusicShapeSegment(shape->frontSegment())->geometry();
+        const double x = shape->frontSegment()->pagePos().x();
+        return std::array<double, 3> { x + geometry.box.left() - segmentAt(5)->pagePos().x(),
+                                       x + geometry.box.right() - segmentAt(6)->pagePos().x(),
+                                       x + geometry.continuation.end.x() - m_score->tick2segment(end)->pagePos().x() };
+    };
+    const std::array<double, 3> before = distances();
+    change([&]() { m_score->tick2measure(Fraction(1, 1))->undoChangeProperty(Pid::USER_STRETCH, 2.0); });
+    for (size_t i = 0; i < before.size(); ++i) {
+        EXPECT_NEAR(distances()[i], before[i], 0.02 * m_spatium) << i;
+    }
+    change([&]() { m_score->insertMeasure(m_score->firstMeasure()); });
+    EXPECT_EQ(shape->tick(), start + Fraction(1, 1));
+    EXPECT_EQ(shape->boxEnd(), boxEnd + Fraction(1, 1));
+    EXPECT_NEAR(shape->left().val(), -1.5, 0.01);
+}
 
-    const double bottom = boxOf(shape).bottom();
-    drag(BoxGrip::Bottom, shape->frontSegment()->gripsPositions().at(3) + PointF(0.0, 2.0 * m_spatium));
-    EXPECT_NEAR(boxOf(shape).bottom(), bottom + 2.0 * m_spatium, 0.01 * m_spatium);
+TEST_F(Engraving_MusicShapeTests, arrowCanBeMoved)
+{
+    using Grip = MusicShapeSegment::BoxGrip;
+    MusicShape* shape = addShape(SymbolShapeStyle(), 4, 9, 2);
+    auto geometry = [&]() -> const SymbolShapeGeometry& { return toMusicShapeSegment(shape->frontSegment())->geometry(); };
+    const RectF box = geometry().box;
+    const PointF end = geometry().continuation.end;
 
-    // One step back for each of them
+    // To the side, by a hand that is not quite steady
+    Mouse().drag(shape->frontSegment(), int(Grip::End), PointF(4.4, 0.6) * m_spatium);
+    EXPECT_NEAR(geometry().continuation.end.x() - end.x(), 4.4 * m_spatium, 0.01 * m_spatium);
+    EXPECT_NEAR(geometry().continuation.end.y(), end.y(), 1e-6);
+    // Up: the whole line, which stays level and at the box
+    Mouse().drag(shape->frontSegment(), int(Grip::End), PointF(0.0, -3.3) * m_spatium);
+    EXPECT_NEAR(geometry().continuation.end.x() - end.x(), 4.4 * m_spatium, 0.01 * m_spatium);
+    EXPECT_NEAR(geometry().continuation.end.y() - end.y(), -3.3 * m_spatium, 0.01 * m_spatium);
+    EXPECT_NEAR(geometry().continuation.start.y(), geometry().continuation.end.y(), 1e-6);
+    EXPECT_NEAR(geometry().continuation.start.x(), geometry().box.right(), 1e-6);
+    // By the line itself
+    const PointF onLine = shape->frontSegment()->canvasPos() + (geometry().continuation.start + geometry().continuation.end) * 0.5;
+    Mouse().dragItem(shape->frontSegment(), onLine, PointF(-2.0, 4.0) * m_spatium);
+    EXPECT_NEAR(geometry().continuation.end.x() - end.x(), 2.4 * m_spatium, 0.01 * m_spatium);
+    EXPECT_NEAR(geometry().continuation.end.y() - end.y(), 0.7 * m_spatium, 0.01 * m_spatium);
+    EXPECT_NEAR(geometry().box.left(), box.left(), 0.01 * m_spatium);
+    EXPECT_NEAR(geometry().box.right(), box.right(), 0.01 * m_spatium);
+    // Not away with it: it is as short as it gets
+    Mouse().drag(shape->frontSegment(), int(Grip::End), PointF(-60.0, 0.0) * m_spatium);
+    EXPECT_TRUE(shape->hasContinuation());
+    EXPECT_EQ(shape->boxEnd(), Fraction(6, 4));
+    EXPECT_NEAR(geometry().continuation.length(), 0.0, 0.01 * m_spatium);
+
     for (int i = 0; i < 4; ++i) {
         m_score->undoRedo(true, nullptr);
     }
-    EXPECT_EQ(shape->tick(), Fraction(1, 4));
-    EXPECT_EQ(shape->boxEnd(), Fraction(3, 4));
-    EXPECT_EQ(shape->tick2(), Fraction(6, 4));
+    EXPECT_NEAR(geometry().continuation.end.x(), end.x(), 0.01 * m_spatium);
+    EXPECT_NEAR(geometry().continuation.end.y(), end.y(), 1e-6);
+}
+
+TEST_F(Engraving_MusicShapeTests, heightCanBeDragged)
+{
+    using Grip = MusicShapeSegment::BoxGrip;
+    MusicShape* shape = addShape(SymbolShapeStyle(), 1, 6);
+    const RectF before = boxOf(shape);
+    Mouse().drag(shape->frontSegment(), int(Grip::Bottom), PointF(3.0, 2.0) * m_spatium);
+    Mouse().drag(shape->frontSegment(), int(Grip::Top), PointF(3.0, -1.5) * m_spatium);
+    EXPECT_NEAR(boxOf(shape).bottom(), before.bottom() + 2.0 * m_spatium, 0.01 * m_spatium);
+    EXPECT_NEAR(boxOf(shape).top(), before.top() - 1.5 * m_spatium, 0.01 * m_spatium);
+    EXPECT_NEAR(boxOf(shape).left(), before.left(), 0.01 * m_spatium);
+    Mouse().drag(shape->frontSegment(), int(Grip::Top), PointF(0.0, 60.0) * m_spatium);
+    EXPECT_NEAR(boxOf(shape).height(), MusicShape::MIN_BOX_SIZE * m_spatium, 0.01 * m_spatium);
+    m_score->undoRedo(true, nullptr);
+    m_score->undoRedo(true, nullptr);
+    m_score->undoRedo(true, nullptr);
     EXPECT_NEAR(shape->bottom().val(), 0.0, 1e-9);
+    EXPECT_NEAR(boxOf(shape).top(), before.top(), 0.01 * m_spatium);
+}
+
+TEST_F(Engraving_MusicShapeTests, edgesReachOtherSystems)
+{
+    using Grip = MusicShapeSegment::BoxGrip;
+    const double systems = segmentAt(16)->system()->pagePos().y() - segmentAt(0)->system()->pagePos().y();
+    auto xOf = [&](int beat) { return chordAt(beat)->upNote()->canvasPos().x() - 0.5 * m_spatium; };
+    for (const int boxBeats : { 0, 2 }) {
+        MusicShape* shape = addShape(SymbolShapeStyle(), 5, 9, boxBeats);
+        const std::string before = xmlOf(m_score.get());
+
+        // Down into the next one, and the handle goes with the mouse
+        Mouse mouse;
+        const PointF from = gripOf(shape, Grip::End);
+        mouse.drag(shape->frontSegment(), int(Grip::End), PointF(xOf(19) - from.x(), systems));
+        ASSERT_EQ(shape->spannerSegments().size(), size_t(2)) << boxBeats;
+        EXPECT_EQ(mouse.item(), shape->backSegment());
+        EXPECT_EQ(shape->tick2(), Fraction(19, 4));
+        EXPECT_NEAR(gripOf(shape, Grip::End, true).x(), xOf(19), 0.01 * m_spatium);
+        if (boxBeats > 0) {
+            EXPECT_EQ(shape->boxEnd(), Fraction(7, 4));
+            EXPECT_NEAR(shape->lineY().val(), 0.0, 0.05); // at the same height in its own system
+        }
+
+        // And back
+        mouse.drag(shape->backSegment(), int(Grip::End), PointF(xOf(11) - xOf(19), -systems));
+        ASSERT_EQ(shape->spannerSegments().size(), size_t(1));
+        EXPECT_EQ(mouse.item(), shape->frontSegment());
+        EXPECT_EQ(shape->tick2(), Fraction(11, 4));
+        EXPECT_NEAR(gripOf(shape, Grip::End).x(), xOf(11), 0.01 * m_spatium);
+
+        m_score->undoRedo(true, nullptr);
+        m_score->undoRedo(true, nullptr);
+        EXPECT_EQ(xmlOf(m_score.get()), before);
+
+        // An undo leaves nothing behind
+        EXPECT_EQ(shape->spannerSegments().size(), size_t(1));
+        const PointF there = gripOf(shape, Grip::Start);
+        mouse.dragItem(shape->frontSegment(), PointF(), PointF(2.0 * m_spatium, 0.0));
+        EXPECT_NEAR(gripOf(shape, Grip::Start).x() - there.x(), 2.0 * m_spatium, 0.01 * m_spatium);
+        m_score->undoRedo(true, nullptr);
+        m_score->undoRedo(true, nullptr);
+    }
+}
+
+TEST_F(Engraving_MusicShapeTests, movedBoxBelongsToTheNotesThere)
+{
+    MusicShape* shape = addShape(SymbolShapeStyle(), 4, 9, 2);
+    const std::string xml = xmlOf(m_score.get());
+    const RectF box = boxOf(shape);
+    auto end = [&]() {
+        return shape->frontSegment()->pagePos().x() + toMusicShapeSegment(shape->frontSegment())->geometry().continuation.end.x();
+    };
+    const double arrow = end();
+    const double dx = chordAt(8)->upNote()->pagePos().x() - chordAt(4)->upNote()->pagePos().x();
+
+    Mouse().dragItem(shape->frontSegment(), shape->frontSegment()->canvasPos() + PointF(box.left(), box.center().y()),
+                     PointF(dx, 0.4 * m_spatium));
+    EXPECT_EQ(shape->tick(), Fraction(8, 4));
+    EXPECT_EQ(shape->boxEnd(), Fraction(10, 4));
+    EXPECT_NEAR(boxOf(shape).left() - box.left(), dx, 0.01 * m_spatium);
+    EXPECT_NEAR(boxOf(shape).width(), box.width(), 0.01 * m_spatium);
+    EXPECT_NEAR(end() - arrow, dx, 0.01 * m_spatium);
+    EXPECT_TRUE(shape->frontSegment()->offset().isNull());
+    EXPECT_NEAR(shape->top().val(), 0.0, 1e-9); // it is around these notes
+    EXPECT_TRUE(boxOf(shape).contains(boundsOf(chordAt(8))));
+
+    // Down, on purpose
+    const RectF there = boxOf(shape);
+    Mouse().dragItem(shape->frontSegment(), PointF(), PointF(0.0, 2.5 * m_spatium));
+    EXPECT_NEAR(boxOf(shape).top() - there.top(), 2.5 * m_spatium, 0.01 * m_spatium);
+    EXPECT_NEAR(boxOf(shape).bottom() - there.bottom(), 2.5 * m_spatium, 0.01 * m_spatium);
+    EXPECT_NEAR(boxOf(shape).left(), there.left(), 0.01 * m_spatium);
+
+    m_score->undoRedo(true, nullptr);
+    m_score->undoRedo(true, nullptr);
+    EXPECT_EQ(xmlOf(m_score.get()), xml);
+}
+
+TEST_F(Engraving_MusicShapeTests, boxMovesToAnotherStaffAndSystem)
+{
+    TestUtils::createParts(m_score.get(), 2);
+    m_score->setLayoutAll();
+    m_score->doLayout();
+    // Where the staves are while nothing has to make room for the box
+    const std::array<std::array<double, 2>, 2> staves {
+        std::array<double, 2> { segmentAt(0)->system()->staffYpage(0), segmentAt(0)->system()->staffYpage(1) },
+        std::array<double, 2> { segmentAt(16)->system()->staffYpage(0), segmentAt(16)->system()->staffYpage(1) }
+    };
+    MusicShape* shape = addShape(SymbolShapeStyle(), 4, 7);
+    auto countIn = [&](size_t part) { return shapesOf(m_score->excerpts().at(part)->excerptScore()).size(); };
+    ASSERT_EQ(countIn(0), 1u);
+    ASSERT_EQ(countIn(1), 0u);
+
+    const double y = segmentAt(0)->system()->staffYpage(0);
+    const double x = chordAt(20)->upNote()->canvasPos().x() - chordAt(4)->upNote()->canvasPos().x();
+    struct Case {
+        PointF delta;
+        staff_idx_t staff;
+        int tick;
+    };
+    const std::vector<Case> cases {
+        { PointF(0.0, staves[0][1] - y + 1.4 * m_spatium), 1, 4 },
+        { PointF(x, staves[1][0] - y - 1.4 * m_spatium), 0, 20 },
+        { PointF(x, staves[1][1] - y + 1.4 * m_spatium), 1, 20 },
+    };
+    for (const Case& test : cases) {
+        const RectF box = boxOf(shape);
+        Mouse mouse;
+        mouse.dragItem(shape->frontSegment(), PointF(), test.delta);
+        const std::vector<MusicShape*> shapes = shapesOf(m_score.get());
+        ASSERT_EQ(shapes.size(), 1u);
+        const MusicShape* moved = shapes.front();
+        EXPECT_EQ(moved->staffIdx(), test.staff);
+        EXPECT_EQ(moved->staffIdx2(), test.staff);
+        EXPECT_EQ(moved->tick(), Fraction(test.tick, 4));
+        EXPECT_NEAR(boxOf(moved).left() - box.left(), test.delta.x(), 0.01 * m_spatium);
+        EXPECT_NEAR(moved->top().val(), 0.0, 1e-9);
+        EXPECT_TRUE(boxOf(moved).contains(boundsOf(chordAt(test.tick, staff2track(test.staff)))));
+        EXPECT_EQ(countIn(0), test.staff == 0 ? 1u : 0u);
+        EXPECT_EQ(countIn(1), test.staff == 1 ? 1u : 0u);
+        ASSERT_EQ(m_score->selection().elements().size(), test.staff == 0 ? 0u : 1u); // another box is there
+        if (test.staff == 1) {
+            EXPECT_EQ(m_score->selection().element(), moved->frontSegment());
+            EXPECT_EQ(mouse.item(), moved->frontSegment());
+        }
+        m_score->undoRedo(true, nullptr);
+        m_score->deselectAll();
+        ASSERT_EQ(shapesOf(m_score.get()), std::vector<MusicShape*> { shape });
+        EXPECT_EQ(shape->tick(), Fraction(1, 1));
+        EXPECT_EQ(shape->staffIdx(), 0u);
+        EXPECT_NEAR(boxOf(shape).left(), box.left(), 0.01 * m_spatium);
+        EXPECT_EQ(countIn(0), 1u);
+        EXPECT_EQ(countIn(1), 0u);
+    }
+
+    // Over both staves there is no other place for it in a system
+    MusicShape* tall = addShape(SymbolShapeStyle(), 8, 10, 0, VOICES);
+    Mouse().dragItem(tall->frontSegment(), PointF(), PointF(0.0, 9.0 * m_spatium));
+    EXPECT_EQ(tall->staffIdx(), 0u);
+    EXPECT_EQ(tall->staffIdx2(), 1u);
+}
+
+TEST_F(Engraving_MusicShapeTests, boxWithHiddenStavesStaysOnItsStaves)
+{
+    MusicShape* shape = addShape(SymbolShapeStyle(), 0, 4, 0, VOICES);
+    for (const size_t hidden : { 0, 1 }) {
+        m_score->parts().at(hidden)->setShow(false);
+        m_score->setLayoutAll();
+        m_score->doLayout();
+        const RectF box = boxOf(shape);
+        Mouse().dragItem(shape->frontSegment(), PointF(), PointF(6.0, 0.0) * m_spatium);
+        EXPECT_EQ(shapesOf(m_score.get()).front(), shape);
+        EXPECT_EQ(shape->staffIdx(), 0u) << hidden;
+        EXPECT_EQ(shape->staffIdx2(), 1u) << hidden;
+        EXPECT_NEAR(boxOf(shape).left() - box.left(), 6.0 * m_spatium, 0.01 * m_spatium);
+        EXPECT_NEAR(boxOf(shape).height(), box.height(), 6.0 * m_spatium);
+        m_score->undoRedo(true, nullptr);
+        m_score->parts().at(hidden)->setShow(true);
+    }
+}
+
+TEST_F(Engraving_MusicShapeTests, boxOverTwoSystemsMovesWithBothEnds)
+{
+    MusicShape* shape = addShape(SymbolShapeStyle(), 12, 19);
+    ASSERT_EQ(shape->spannerSegments().size(), size_t(2));
+    const double left = boxOf(shape, 0).left();
+    const double right = boxOf(shape, 1).right();
+    Mouse().dragItem(shape->backSegment(), PointF(), PointF(-5.0 * m_spatium, 0.0));
+    EXPECT_NEAR(boxOf(shape, 0).left() - left, -5.0 * m_spatium, 0.01 * m_spatium);
+    EXPECT_NEAR(boxOf(shape, 1).right() - right, -5.0 * m_spatium, 0.01 * m_spatium);
+    ASSERT_EQ(shape->spannerSegments().size(), size_t(2));
+}
+
+TEST_F(Engraving_MusicShapeTests, keysNudgeAndReset)
+{
+    using Grip = MusicShapeSegment::BoxGrip;
+    MusicShape* shape = addShape(SymbolShapeStyle(), 4, 11, 3);
+    const std::array<Grip, 3> grips { Grip::Start, Grip::End, Grip::BoxEnd };
+    const std::array<Pid, 3> pids { Pid::SHAPE_LEFT, Pid::SHAPE_END, Pid::SHAPE_RIGHT };
+    for (size_t i = 0; i < grips.size(); ++i) {
+        Mouse().nudge(shape->frontSegment(), int(grips[i]), PointF(0.1 * m_spatium, 0.0));
+        Mouse().nudge(shape->frontSegment(), int(grips[i]), PointF(0.1 * m_spatium, 0.0));
+        EXPECT_NEAR(shape->getProperty(pids[i]).value<Spatium>().val(), 0.2, 0.001) << i;
+    }
+    Mouse().nudge(shape->frontSegment(), int(Grip::End), PointF(0.0, 0.1 * m_spatium));
+    EXPECT_NEAR(shape->lineY().val(), 0.1, 0.001);
+
+    // Without a handle, all of it
+    EXPECT_EQ(shape->frontSegment()->defaultGrip(), mu::engraving::Grip::NO_GRIP);
+    const RectF box = boxOf(shape);
+    for (const PointF& delta : { PointF(0.1, 0.0), PointF(0.0, -0.1), PointF(0.0, -0.1) }) {
+        Mouse().nudge(shape->frontSegment(), int(mu::engraving::Grip::NO_GRIP), delta * m_spatium);
+    }
+    EXPECT_NEAR(boxOf(shape).left() - box.left(), 0.1 * m_spatium, 0.01 * m_spatium);
+    EXPECT_NEAR(boxOf(shape).right() - box.right(), 0.1 * m_spatium, 0.01 * m_spatium);
+    EXPECT_NEAR(boxOf(shape).top() - box.top(), -0.2 * m_spatium, 0.01 * m_spatium);
+    EXPECT_NEAR(shape->lineY().val(), -0.1, 0.001);
+    for (int i = 0; i < 3; ++i) {
+        m_score->undoRedo(true, nullptr);
+    }
+
+    // From beat to beat, where the edge stands as if it was never moved
+    auto press = [&](Grip grip, int key) {
+        Mouse mouse;
+        EditData data(&mouse);
+        data.curGrip = mu::engraving::Grip(int(grip));
+        data.key = key;
+        data.modifiers = ShiftModifier;
+        change([&]() {
+            EngravingItem* segment = shape->frontSegment();
+            segment->startEdit(data);
+            EXPECT_TRUE(segment->edit(data));
+        });
+    };
+    press(Grip::BoxEnd, Key_Right);
+    EXPECT_EQ(shape->boxEnd(), Fraction(8, 4));
+    EXPECT_NEAR(shape->right().val(), 0.0, 1e-9);
+    press(Grip::Start, Key_Left);
+    EXPECT_LT(shape->tick(), Fraction(4, 4));
+    EXPECT_NEAR(shape->left().val(), 0.0, 1e-9);
+    EXPECT_EQ(shape->boxEnd(), Fraction(8, 4));
+    press(Grip::End, Key_Left);
+    EXPECT_LT(shape->tick2(), Fraction(11, 4));
+    EXPECT_NEAR(shape->lineEnd().val(), 0.0, 1e-9);
+    EXPECT_NEAR(shape->lineY().val(), 0.1, 0.001);
+
+    // Reset position
+    for (const Pid pid : { Pid::SHAPE_LEFT, Pid::SHAPE_RIGHT, Pid::SHAPE_END, Pid::SHAPE_LINE_Y, Pid::SHAPE_TOP, Pid::SHAPE_BOTTOM }) {
+        change([&, id = pid]() { shape->undoChangeProperty(id, Spatium(1.5)); });
+    }
+    const Fraction boxEnd = shape->boxEnd();
+    change([&]() { shape->frontSegment()->reset(); });
+    for (const Pid pid : { Pid::SHAPE_LEFT, Pid::SHAPE_RIGHT, Pid::SHAPE_END, Pid::SHAPE_LINE_Y, Pid::SHAPE_TOP, Pid::SHAPE_BOTTOM }) {
+        EXPECT_NEAR(shape->getProperty(pid).value<Spatium>().val(), 0.0, 1e-9) << int(pid);
+    }
+    EXPECT_EQ(shape->boxEnd(), boxEnd);
+    change([&]() {
+        shape->undoChangeProperty(Pid::SHAPE_AUTO_HEIGHT, false);
+        shape->undoChangeProperty(Pid::SHAPE_BOTTOM, Spatium(5.0));
+    });
+    change([&]() { shape->frontSegment()->reset(); });
+    EXPECT_NEAR(shape->bottom().val(), 5.0, 1e-9); // this is its height
+}
+
+TEST_F(Engraving_MusicShapeTests, boxMovedByItsOffsetIsAvoidedWhereItIs)
+{
+    // As it was done before
+    MusicShape* shape = addShape(SymbolShapeStyle(), 5, 7);
+    change([&]() { shape->frontSegment()->undoChangeProperty(Pid::OFFSET, PointF(0.0, -6.0 * m_spatium)); });
+    StaffText* text = Factory::createStaffText(segmentAt(5));
+    text->setPlainText(u"ad lib.");
+    text->setTrack(0);
+    text->setParent(segmentAt(5));
+    change([&]() { m_score->undoAddElement(text); });
+    EXPECT_LE(boundsOf(static_cast<const EngravingItem*>(text)).bottom(), boxOf(shape).top());
+
+    // Its edges are dragged from where they are, and once it is moved the offset is gone
+    using Grip = MusicShapeSegment::BoxGrip;
+    const PointF grip = gripOf(shape, Grip::End);
+    Mouse().drag(shape->frontSegment(), int(Grip::End), PointF(3.0 * m_spatium, 0.0));
+    EXPECT_NEAR(gripOf(shape, Grip::End).x() - grip.x(), 3.0 * m_spatium, 0.01 * m_spatium);
+    const RectF box = boxOf(shape);
+    Mouse().dragItem(shape->frontSegment(), PointF(), PointF(2.0 * m_spatium, 0.0));
+    EXPECT_TRUE(shape->frontSegment()->offset().isNull());
+    EXPECT_NEAR(boxOf(shape).left() - box.left(), 2.0 * m_spatium, 0.01 * m_spatium);
 }
 
 //---------------------------------------------------------
@@ -578,9 +1028,100 @@ TEST_F(Engraving_MusicShapeTests, contourPointsCanBeDragged)
     EXPECT_NEAR(shape->frontSegment()->gripsPositions().at(1).y(), from.y(), 0.01 * m_spatium);
 }
 
+TEST_F(Engraving_MusicShapeTests, contourPointsStayUnderTheMouse)
+{
+    // Over a barline and notes at uneven distances
+    change([&]() { m_score->tick2measure(Fraction(1, 1))->undoChangeProperty(Pid::USER_STRETCH, 2.0); });
+    MusicShape* shape = addShape(contourStyle({ PointF(0.0, 2.0), PointF(0.5, 0.0), PointF(1.0, 2.0) }), 1, 9);
+    auto grip = [&](size_t index) {
+        const SpannerSegment* segment = shape->frontSegment();
+        return segment->gripsPositions().at(index) - segment->pagePos() + segment->canvasPos();
+    };
+    for (const PointF& delta : { PointF(3.0, 1.0), PointF(-4.0, -2.5), PointF(14.0, 0.0), PointF(-0.3, 0.2) }) {
+        const PointF from = grip(1);
+        Mouse().drag(shape->frontSegment(), 1, delta * m_spatium);
+        EXPECT_NEAR(grip(1).x() - from.x(), delta.x() * m_spatium, 0.01 * m_spatium) << delta.x();
+        const bool isLevel = std::abs(delta.y()) < 0.1;
+        EXPECT_NEAR(grip(1).y() - from.y(), isLevel ? 0.0 : delta.y() * m_spatium, 0.01 * m_spatium) << delta.x();
+    }
+}
+
+TEST_F(Engraving_MusicShapeTests, filledShapesCanBeClickedOnTheirArea)
+{
+    SymbolShapeStyle contour = contourStyle({ PointF(0.0, 2.0), PointF(0.5, -4.0), PointF(1.0, 2.0), PointF(0.5, 8.0) });
+    contour.closed = true;
+    SymbolShapeStyle box;
+    for (SymbolShapeStyle style : { contour, box }) {
+        for (const double opacity : { 0.0, 0.2 }) {
+            style.fillOpacity = opacity;
+            const MusicShape* shape = addShape(style, 1, 7);
+            const SpannerSegment* segment = shape->frontSegment();
+            const RectF bounds = segment->ldata()->bbox();
+            const PointF middle = bounds.center() + PointF(0.0, 0.3 * m_spatium) + segment->pagePos();
+            const PointF corner = bounds.topLeft() + PointF(0.4, 0.4) * m_spatium + segment->pagePos();
+            const bool isBox = style.type == SymbolShapeStyle::Type::Box;
+            EXPECT_EQ(segment->hitShapeContains(middle), opacity > 0.0) << isBox;
+            EXPECT_EQ(segment->hitShapeContains(corner), isBox && opacity > 0.0) << isBox; // outside of the contour
+            m_score->undoRedo(true, nullptr);
+        }
+    }
+}
+
+TEST_F(Engraving_MusicShapeTests, movedContourBelongsToItsNewBeats)
+{
+    MusicShape* shape = addShape(contourStyle({ PointF(0.0, 4.0), PointF(0.4, -1.0), PointF(1.0, 2.0) }), 1, 5);
+    const std::string xml = xmlOf(m_score.get());
+    auto points = [&]() {
+        std::vector<PointF> result;
+        const MusicShapeSegment* segment = toMusicShapeSegment(shape->frontSegment());
+        for (const PointF& point : segment->geometry().points) {
+            result.push_back(point + segment->pagePos());
+        }
+        return result;
+    };
+    const std::vector<PointF> before = points();
+    const PointF delta(18.3 * m_spatium, 2.5 * m_spatium);
+    Mouse().dragItem(shape->frontSegment(), PointF(), delta);
+    EXPECT_GE(shape->tick(), Fraction(3, 4));
+    EXPECT_TRUE(shape->frontSegment()->offset().isNull());
+    for (size_t i = 0; i < before.size(); ++i) {
+        EXPECT_NEAR(points()[i].x() - before[i].x(), delta.x(), 0.01 * m_spatium) << i;
+        EXPECT_NEAR(points()[i].y() - before[i].y(), delta.y(), 0.01 * m_spatium) << i;
+    }
+    m_score->undoRedo(true, nullptr);
+    EXPECT_EQ(xmlOf(m_score.get()), xml);
+
+    // Onto the other staff in the next system
+    const double x = chordAt(20)->upNote()->canvasPos().x() - chordAt(4)->upNote()->canvasPos().x();
+    const double y = segmentAt(16)->system()->staffYpage(1) - segmentAt(0)->system()->staffYpage(0);
+    Mouse().dragItem(shape->frontSegment(), PointF(), PointF(x, y));
+    ASSERT_EQ(shapesOf(m_score.get()).size(), 1u);
+    const MusicShape* moved = shapesOf(m_score.get()).front();
+    EXPECT_EQ(moved->staffIdx(), 1u);
+    EXPECT_GE(moved->tick(), Fraction(4, 1));
+    const MusicShapeSegment* segment = toMusicShapeSegment(moved->frontSegment());
+    for (size_t i = 1; i < before.size(); ++i) { // the first one would be before the first beat of the system
+        EXPECT_NEAR(segment->pagePos().x() + segment->geometry().points[i].x() - before[i].x(), x, 0.01 * m_spatium) << i;
+    }
+    m_score->undoRedo(true, nullptr);
+
+    // In two systems all points move by the same time
+    MusicShape* across = addShape(contourStyle({ PointF(0.0, 0.0), PointF(1.0, 8.0) }), 12, 20);
+    ASSERT_EQ(across->spannerSegments().size(), size_t(2));
+    const std::vector<PointF> beats = across->contourPoints();
+    Mouse().dragItem(across->frontSegment(), PointF(), PointF(-4.0 * m_spatium, 0.0));
+    EXPECT_LT(across->contourPoints()[0].x(), beats[0].x() - 0.2);
+    EXPECT_NEAR(across->contourPoints()[0].x() - beats[0].x(), across->contourPoints()[1].x() - beats[1].x(), 1e-3);
+}
+
 //---------------------------------------------------------
 //   Files, parts, clipboard
 //---------------------------------------------------------
+
+static const std::vector<std::pair<Pid, Spatium> > MOVED_EDGES {
+    { Pid::SHAPE_LEFT, Spatium(-0.75) }, { Pid::SHAPE_RIGHT, Spatium(1.125) }, { Pid::SHAPE_END, Spatium(-2.5) },
+    { Pid::SHAPE_LINE_Y, Spatium(3.0) }
+};
 
 TEST_F(Engraving_MusicShapeTests, shapesSurviveSaving)
 {
@@ -588,6 +1129,9 @@ TEST_F(Engraving_MusicShapeTests, shapesSurviveSaving)
     MusicShape* contour = addShape(contourStyle({ PointF(0.0, 0.0), PointF(1.0, 4.0) }, true), 3, 9);
     change([&]() {
         box->undoChangeProperty(Pid::SHAPE_TOP, Spatium(-1.5));
+        for (const auto& [pid, value] : MOVED_EDGES) {
+            box->undoChangeProperty(pid, value);
+        }
         contour->undoChangeProperty(Pid::SHAPE_POINTS, String(u"0 1 2.5 -3.25 6 4"));
     });
 
@@ -602,6 +1146,9 @@ TEST_F(Engraving_MusicShapeTests, shapesSurviveSaving)
         EXPECT_EQ(found[i]->staffIdx2(), shapes[i]->staffIdx2());
         EXPECT_EQ(found[i]->boxTicks(), shapes[i]->boxTicks());
         EXPECT_EQ(found[i]->top(), shapes[i]->top());
+        for (const auto& [pid, value] : MOVED_EDGES) {
+            EXPECT_EQ(found[i]->getProperty(pid), shapes[i]->getProperty(pid)) << int(pid);
+        }
         EXPECT_EQ(found[i]->contourPoints(), shapes[i]->contourPoints());
         EXPECT_EQ(found[i]->z(), shapes[i]->z());
         ASSERT_EQ(found[i]->spannerSegments().size(), shapes[i]->spannerSegments().size());
@@ -625,8 +1172,20 @@ TEST_F(Engraving_MusicShapeTests, partsAndCopiesHaveThem)
     Score* part = TestUtils::createPart(m_score.get());
     ASSERT_TRUE(part);
     ASSERT_EQ(shapesOf(part).size(), size_t(1));
-    change([&]() { box->undoChangeProperty(Pid::BOX_TICKS, Fraction(1, 4)); });
+    change([&]() {
+        box->undoChangeProperty(Pid::BOX_TICKS, Fraction(1, 4));
+        for (const auto& [pid, value] : MOVED_EDGES) {
+            box->undoChangeProperty(pid, value);
+        }
+    });
     EXPECT_EQ(shapesOf(part).front()->boxTicks(), Fraction(1, 4));
+    // The part has an edge of its own once it was moved there
+    part->setLayoutAll();
+    part->doLayout();
+    EXPECT_EQ(shapesOf(part).front()->left(), box->left());
+    Mouse().drag(shapesOf(part).front()->frontSegment(), int(MusicShapeSegment::BoxGrip::Start), PointF(-0.5 * m_spatium, 0.0));
+    EXPECT_NEAR(shapesOf(part).front()->left().val(), -1.25, 0.001);
+    EXPECT_NEAR(box->left().val(), -0.75, 0.001);
     const MusicShape* later = addShape(SymbolShapeStyle(), 9, 11);
     EXPECT_EQ(shapesOf(part).size(), size_t(2));
     EXPECT_TRUE(later->links());
@@ -647,6 +1206,9 @@ TEST_F(Engraving_MusicShapeTests, partsAndCopiesHaveThem)
     EXPECT_EQ(pasted[0]->tick(), Fraction(17, 4));
     EXPECT_EQ(pasted[0]->tick2(), Fraction(23, 4));
     EXPECT_EQ(pasted[0]->boxTicks(), Fraction(1, 4));
+    for (const auto& [pid, value] : MOVED_EDGES) {
+        EXPECT_EQ(pasted[0]->getProperty(pid).value<Spatium>(), value) << int(pid);
+    }
     EXPECT_FALSE(pasted[0]->definition()->id.empty());
 }
 

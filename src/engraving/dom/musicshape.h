@@ -21,6 +21,7 @@
  */
 #pragma once
 
+#include <memory>
 #include <vector>
 
 #include "../symbols/symboldrawing.h"
@@ -29,6 +30,7 @@
 
 namespace mu::engraving {
 class MusicShape;
+class MusicShapeDrag;
 
 //---------------------------------------------------------
 //   @@ MusicShapeSegment
@@ -62,11 +64,17 @@ public:
     const SymbolShapeGeometry& geometry() const { return m_geometry; }
     SymbolShapeGeometry& mutGeometry() { return m_geometry; }
 
+    Shape hitShape() const override;
+
     int gripsCount() const override;
     Grip initialEditModeGrip() const override { return Grip::END; }
-    Grip defaultGrip() const override { return Grip::END; }
+    Grip defaultGrip() const override { return Grip::NO_GRIP; } // without a handle, all of it moves
     std::vector<PointF> gripsPositions(const EditData& = EditData()) const override;
     std::vector<LineF> gripAnchorLines(Grip) const override { return {}; }
+
+    void startDrag(EditData&) override;
+    RectF drag(EditData&) override;
+    void endDrag(EditData&) override;
 
 protected:
     void startEditDrag(EditData&) override;
@@ -75,11 +83,9 @@ protected:
     bool edit(EditData&) override;
 
 private:
-    void dragBoxGrip(BoxGrip grip, const EditData&);
-    void dragPoint(size_t index, const PointF& delta);
+    void finishDrag(EditData&);
 
     SymbolShapeGeometry m_geometry;
-    double m_dragX = 0.0; // where the mouse is in the system, while a vertical edge is dragged
 };
 
 //---------------------------------------------------------
@@ -96,6 +102,7 @@ class MusicShape final : public SLine
 
 public:
     static constexpr size_t MAX_POINTS = 64;
+    static constexpr double MIN_BOX_SIZE = 1.0; // sp
 
     MusicShape(EngravingItem* parent);
     MusicShape(const MusicShape&);
@@ -138,6 +145,10 @@ public:
 
     Spatium top() const { return m_top; }
     Spatium bottom() const { return m_bottom; }
+    Spatium left() const { return m_left; }
+    Spatium right() const { return m_right; }
+    Spatium lineEnd() const { return m_lineEnd; }
+    Spatium lineY() const { return m_lineY; }
     bool isAutoHeight() const { return m_isAutoHeight; }
     staff_idx_t staffIdx2() const;
     bool isOverSeveralStaves() const { return staffIdx2() > staffIdx(); }
@@ -149,9 +160,13 @@ public:
     std::vector<PointF> contourPoints() const;
     void setContourPoints(const std::vector<PointF>& points);
 
+    //! All of it is under the mouse. Nothing makes room for it until it is dropped: a staff would flee from it
+    bool isBeingMoved() const;
+
     PropertyValue getProperty(Pid) const override;
     bool setProperty(Pid, const PropertyValue&) override;
     PropertyValue propertyDefault(Pid) const override;
+    void reset() override;
 
     muse::TranslatableString subtypeUserName() const override;
     String accessibleInfo() const override;
@@ -161,7 +176,14 @@ private:
     Fraction m_boxTicks { 0, 1 };
     Spatium m_top;
     Spatium m_bottom;
+    Spatium m_left;
+    Spatium m_right;
+    Spatium m_lineEnd;
+    Spatium m_lineY;
     bool m_isAutoHeight = true;
     std::vector<PointF> m_points;
+
+    friend class MusicShapeSegment;
+    std::shared_ptr<MusicShapeDrag> m_drag; // while it is dragged, by whichever of its segments
 };
 }

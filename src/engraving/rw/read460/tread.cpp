@@ -3668,6 +3668,10 @@ void TRead::read(MusicShape* shape, XmlReader& xml, ReadContext& ctx)
         } else if (TRead::readProperty(shape, tag, xml, ctx, Pid::BOX_TICKS)) {
         } else if (TRead::readProperty(shape, tag, xml, ctx, Pid::SHAPE_TOP)) {
         } else if (TRead::readProperty(shape, tag, xml, ctx, Pid::SHAPE_BOTTOM)) {
+        } else if (TRead::readProperty(shape, tag, xml, ctx, Pid::SHAPE_LEFT)) {
+        } else if (TRead::readProperty(shape, tag, xml, ctx, Pid::SHAPE_RIGHT)) {
+        } else if (TRead::readProperty(shape, tag, xml, ctx, Pid::SHAPE_END)) {
+        } else if (TRead::readProperty(shape, tag, xml, ctx, Pid::SHAPE_LINE_Y)) {
         } else if (TRead::readProperty(shape, tag, xml, ctx, Pid::SHAPE_AUTO_HEIGHT)) {
         } else if (TRead::readProperty(shape, tag, xml, ctx, Pid::SHAPE_POINTS)) {
         } else if (!readProperties(static_cast<SLine*>(shape), xml, ctx)) {

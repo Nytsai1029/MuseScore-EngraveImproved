@@ -2484,7 +2484,8 @@ void TWrite::write(const MusicShape* item, XmlWriter& xml, WriteContext& ctx)
     }
     xml.startElement(item);
     writeSymbolDefinition(item, xml, ctx);
-    for (Pid pid : { Pid::BOX_TICKS, Pid::SHAPE_TOP, Pid::SHAPE_BOTTOM, Pid::SHAPE_AUTO_HEIGHT, Pid::SHAPE_POINTS }) {
+    for (Pid pid : { Pid::BOX_TICKS, Pid::SHAPE_TOP, Pid::SHAPE_BOTTOM, Pid::SHAPE_LEFT, Pid::SHAPE_RIGHT, Pid::SHAPE_END,
+                     Pid::SHAPE_LINE_Y, Pid::SHAPE_AUTO_HEIGHT, Pid::SHAPE_POINTS }) {
         writeProperty(item, xml, pid);
     }
     if (ctx.clipboardmode() && item->isOverSeveralStaves()) {
