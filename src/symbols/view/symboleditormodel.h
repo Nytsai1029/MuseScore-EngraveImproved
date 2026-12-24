@@ -147,6 +147,9 @@ private:
     SymbolEditorDocument m_document;
     std::unique_ptr<SymbolCanvasController> m_canvas;
     // The score and the library can have different versions of one symbol. Only those that looked the same are changed
+    //! The name it was opened with, and how it is shown in the language of the interface until it is edited
+    mu::engraving::String m_openedName;
+    QString m_shownName;
     bool m_isInLibrary = true;
     bool m_isInScore = false;
     bool m_isNew = false;
