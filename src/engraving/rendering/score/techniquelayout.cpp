@@ -51,6 +51,51 @@ double TechniqueLayout::distanceFromStaff(const EngravingItem* item, const Symbo
     return ((definition ? definition->distance : 0.0) + halfLine) * item->spatium();
 }
 
+static bool isLaidOutAsAWhole(const Spanner* spanner)
+{
+    return spanner->isMusicShape() || (spanner->isTextLine() && toTextLine(spanner)->definition());
+}
+
+void TechniqueLayout::extendLayoutRange(const Score* score, Fraction& startTick, Fraction& endTick)
+{
+    for (bool isExtended = true; isExtended;) {
+        isExtended = false;
+        const Measure* first = score->tick2measure(startTick);
+        const Measure* last = score->tick2measure(endTick);
+        if (!first || !last) {
+            return;
+        }
+        if (first->prevMeasure()) {
+            first = first->prevMeasure(); // the layout begins there
+        }
+        // Those that only touch it belong to it too: they share a symbol
+        for (const auto& interval : score->spannerMap().findOverlapping(first->tick().ticks(), last->endTick().ticks())) {
+            const Spanner* spanner = interval.value;
+            if (!isLaidOutAsAWhole(spanner)) {
+                continue;
+            }
+            if (spanner->tick() < first->tick()) {
+                startTick = spanner->tick();
+                isExtended = true;
+            }
+            const Measure* end = score->tick2measure(spanner->tick2());
+            if (end && end->tick() > last->tick()) {
+                endTick = std::max(endTick, spanner->tick2());
+                isExtended = true;
+            }
+        }
+    }
+}
+
+bool TechniqueLayout::isInLayoutRange(const Spanner* spanner, const LayoutContext& ctx)
+{
+    if (!ctx.conf().isLinearMode()) {
+        return true;
+    }
+    const Measure* last = spanner->score()->tick2measure(ctx.state().endTick());
+    return spanner->tick2() >= ctx.state().startTick() && (!last || spanner->tick() <= last->endTick());
+}
+
 static double leftOf(const Symbol* symbol)
 {
     return symbol->systemPos().x() + symbol->ldata()->bbox().left();
@@ -61,12 +106,23 @@ static double rightOf(const Symbol* symbol)
     return symbol->systemPos().x() + symbol->ldata()->bbox().right();
 }
 
-//! The symbol at an end of the line, unless it has a line on that side already
-static Symbol* symbolAt(const std::vector<Symbol*>& symbols, const TextLineSegment* segment, const Fraction& tick, bool isStart)
+//! The symbol at an end of the line, unless it has another line on that side already
+static Symbol* symbolAt(const TextLineSegment* segment, const Fraction& tick, bool isStart)
 {
-    for (Symbol* symbol : symbols) {
-        const bool isFree = isStart ? !symbol->ldata()->itemSnappedAfter() : !symbol->ldata()->itemSnappedBefore();
-        if (isFree && symbol->tick() == tick && symbol->staffIdx() == segment->staffIdx() && symbol->definition()
+    std::vector<EngravingItem*> items;
+    for (const SegmentType type : { SegmentType::ChordRest, SegmentType::TimeTick }) {
+        const Segment* beat = segment->score()->tick2segment(tick, true, type);
+        if (beat && beat->system() == segment->system()) { // not one that a multimeasure rest stands for
+            items.insert(items.end(), beat->annotations().begin(), beat->annotations().end());
+        }
+    }
+    for (EngravingItem* item : items) {
+        Symbol* symbol = item->isSymbol() ? toSymbol(item) : nullptr;
+        if (!symbol) {
+            continue;
+        }
+        const EngravingItem* snapped = isStart ? symbol->ldata()->itemSnappedAfter() : symbol->ldata()->itemSnappedBefore();
+        if ((!snapped || snapped == segment) && symbol->staffIdx() == segment->staffIdx() && symbol->definition()
             && symbol->placement() == segment->textLine()->placement() && symbol->visible() == segment->visible()) {
             return symbol;
         }
@@ -75,12 +131,12 @@ static Symbol* symbolAt(const std::vector<Symbol*>& symbols, const TextLineSegme
 }
 
 //! Takes from the line what the symbols at its ends take up
-static void fitBetweenSymbols(TextLineSegment* segment, const std::vector<Symbol*>& symbols)
+static void fitBetweenSymbols(TextLineSegment* segment)
 {
     const TextLine* line = segment->textLine();
     const double gap = GAP * segment->spatium();
-    Symbol* before = segment->isSingleBeginType() ? symbolAt(symbols, segment, line->tick(), true) : nullptr;
-    Symbol* after = segment->isSingleEndType() ? symbolAt(symbols, segment, line->tick2(), false) : nullptr;
+    Symbol* before = segment->isSingleBeginType() ? symbolAt(segment, line->tick(), true) : nullptr;
+    Symbol* after = segment->isSingleEndType() ? symbolAt(segment, line->tick2(), false) : nullptr;
 
     double left = segment->ldata()->pos().x();
     double right = left + segment->ipos2().x();
@@ -125,12 +181,20 @@ void TechniqueLayout::layout(System* system, const std::vector<Symbol*>& symbols
 
     std::vector<TextLineSegment*> segments;
     for (Spanner* line : lines) {
+        if (!isInLayoutRange(line, ctx)) {
+            // Its symbols and the notes are not laid out now: it only moves with them to the left or right
+            const double y = line->segmentsEmpty() ? 0.0 : line->frontSegment()->ldata()->pos().y();
+            TextLineSegment* segment = toTextLineSegment(TLayout::layoutSystem(line, system, ctx));
+            fitBetweenSymbols(segment);
+            segment->mutldata()->setPosY(y);
+            continue;
+        }
         TextLineSegment* segment = toTextLineSegment(TLayout::layoutSystem(line, system, ctx));
         segment->mutldata()->disconnectSnappedItems();
         segments.push_back(segment);
     }
     for (TextLineSegment* segment : segments) {
-        fitBetweenSymbols(segment, symbols);
+        fitBetweenSymbols(segment);
         placeAtStaff(segment);
     }
 

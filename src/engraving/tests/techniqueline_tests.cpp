@@ -358,6 +358,74 @@ TEST_F(Engraving_TechniqueLineTests, changedDefinitionAndUndo)
     EXPECT_NEAR(after.height(), before.height(), 1e-6);
 }
 
+TEST_F(Engraving_TechniqueLineTests, changedDistanceReachesTheLine)
+{
+    const TextLine* line = addLine(lineDefinition(), 3, 6); // over notes far above the staff
+    const double before = boxOf(segmentOf(line)).bottom();
+    SymbolDefinition changed = lineDefinition();
+    changed.distance += 1.0;
+    change([&]() {
+        m_score->undo(new ChangeSymbolDefinition(m_score.get(), u"line", std::make_shared<const SymbolDefinition>(changed)));
+    });
+    const double after = boxOf(segmentOf(line)).bottom();
+    EXPECT_NEAR(after, before - m_spatium, 0.05 * m_spatium);
+
+    // As it is when the score is opened again
+    const std::unique_ptr<MasterScore> reopened = saveAndReopen(m_score.get(), u"technique-lines-distance.mscz");
+    EXPECT_NEAR(boxOf(segmentOf(firstLine(reopened.get()))).bottom(), after, 0.01);
+    m_score->undoRedo(true, nullptr);
+    EXPECT_NEAR(boxOf(segmentOf(line)).bottom(), before, 0.01);
+}
+
+TEST_F(Engraving_TechniqueLineTests, keysMoveTheEndWithItsSymbol)
+{
+    addSymbol(textSymbol(u"pont."), 0);
+    Symbol* tasto = addSymbol(textSymbol(u"tasto"), 5);
+    TextLine* line = addLine(lineDefinition(), 0, 5);
+    ASSERT_EQ(line->frontSegment()->ldata()->itemSnappedAfter(), tasto);
+    EditData ed;
+    ed.curGrip = Grip::END;
+    ed.key = Key_Right;
+    ed.modifiers = ShiftModifier;
+    change([&]() { static_cast<EngravingItem*>(line->frontSegment())->edit(ed); });
+    EXPECT_GT(line->tick2(), Fraction(5, 4));
+    EXPECT_EQ(tasto->tick(), line->tick2());
+    EXPECT_EQ(line->frontSegment()->ldata()->itemSnappedAfter(), tasto);
+    m_score->undoRedo(true, nullptr);
+    EXPECT_EQ(line->tick2(), Fraction(5, 4));
+    EXPECT_EQ(tasto->tick(), Fraction(5, 4));
+}
+
+TEST_F(Engraving_TechniqueLineTests, continuousViewKeepsThemTogether)
+{
+    Symbol* pont = addSymbol(textSymbol(u"pont."), 1);
+    Symbol* tasto = addSymbol(textSymbol(u"tasto"), 6);
+    TextLine* line = addLine(lineDefinition(), 1, 6);
+    m_score->setLayoutMode(LayoutMode::LINE);
+    m_score->doLayout();
+    std::vector<RectF> before;
+    const std::vector<const EngravingItem*> chain { pont, segmentOf(line), tasto };
+    for (const EngravingItem* item : chain) {
+        before.push_back(boxOf(item));
+    }
+    ASSERT_GT(before[1].left(), before[0].right());
+    ASSERT_LT(before[1].right(), before[2].left());
+
+    // Far away, within, and at one of the symbols
+    for (const int beat : { 28, 4, 6 }) {
+        Note* note = const_cast<Note*>(noteAt(beat));
+        change([&]() { note->undoChangeProperty(Pid::PITCH, note->pitch() + 1); });
+        const std::vector<const EngravingItem*> now { pont, segmentOf(line), tasto };
+        for (size_t i = 0; i < now.size(); ++i) {
+            EXPECT_NEAR(boxOf(now[i]).top(), before[i].top(), 0.01 * m_spatium) << beat << " " << i;
+            EXPECT_NEAR(boxOf(now[i]).left(), before[i].left(), 2.0 * m_spatium) << beat << " " << i;
+        }
+        EXPECT_GT(boxOf(now[1]).left(), boxOf(now[0]).right()) << beat;
+        EXPECT_LT(boxOf(now[1]).right(), boxOf(now[2]).left()) << beat;
+        m_score->undoRedo(true, nullptr);
+    }
+}
+
 TEST_F(Engraving_TechniqueLineTests, thicknessCanBeDragged)
 {
     SymbolDefinition definition = lineDefinition(SymbolLineBody::Type::Profile, SymbolLineCap::Type::None);
@@ -472,6 +540,30 @@ TEST_F(Engraving_TechniqueLineTests, chainCanBeCopied)
 }
 
 //! Any line whose definition is not there is drawn as an ordinary one
+TEST_F(Engraving_TechniqueLineTests, singleLineCanBeCopied)
+{
+    TextLine* line = addLine(lineDefinition(), 0, 5);
+    m_score->select(line->frontSegment());
+    ByteArray data = m_score->selection().mimeData();
+
+    // Into a score that does not know the definition, and near its end
+    const std::unique_ptr<MasterScore> other(ScoreRW::readScore(SCORE));
+    for (const int beat : { 8, 30 }) {
+        ChordRest* target = toChordRest(other->tick2segment(Fraction(beat, 4), false, SegmentType::ChordRest)->element(VOICES));
+        other->select(toChord(target)->upNote());
+        other->startCmd(TranslatableString::untranslatable("Technique line tests"));
+        other->cmdPasteSymbol(data, nullptr);
+        other->endCmd();
+    }
+    ASSERT_EQ(other->spanner().size(), 2u);
+    for (const auto& pair : other->spanner()) {
+        const TextLine* pasted = toTextLine(pair.second);
+        EXPECT_TRUE(pasted->definition());
+        EXPECT_EQ(pasted->staffIdx(), 1u);
+        EXPECT_EQ(pasted->tick2(), pasted->tick() == Fraction(2, 1) ? Fraction(13, 4) : Fraction(8, 1));
+    }
+}
+
 TEST_F(Engraving_TechniqueLineTests, lineWithoutDefinitionIsAnOrdinaryOne)
 {
     TextLine* line = addLine(lineDefinition(), 0, 6);

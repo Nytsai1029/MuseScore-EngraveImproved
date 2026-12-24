@@ -1408,7 +1408,7 @@ void SingleLayout::layout(MusicShapeSegment* item, const Context&)
     const double spatium = item->spatium();
     const double continuation = shape->isBox() && shape->hasContinuation() ? item->pos2().x() * 0.4 : 0.0;
     const RectF area(0.0, 0.0, item->pos2().x() - continuation, 4.0 * spatium);
-    item->mutGeometry() = SymbolDrawing::sampleShape(shape->shapeStyle(), area, continuation, spatium);
+    item->mutGeometry() = SymbolDrawing::sampleGeometry(shape->shapeStyle(), area, continuation, spatium);
     item->mutldata()->setShape(SymbolDrawing::shapeShape(*shape->definition(), item->geometry(), *shape->continuationLine(),
                                                          SymbolDrawing::params(item), item));
     item->setOffset(PointF());

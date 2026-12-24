@@ -26,6 +26,7 @@
 
 #include "rw/read400/tread.h"
 #include "rw/rwregister.h"
+#include "symbols/symbollibrary.h"
 #include "types/typesconv.h"
 
 #include "articulation.h"
@@ -43,11 +44,13 @@
 #include "measure.h"
 #include "measurerepeat.h"
 #include "mscoreview.h"
+#include "musicshape.h"
 #include "part.h"
 #include "rest.h"
 #include "score.h"
 #include "sig.h"
 #include "staff.h"
+#include "textline.h"
 #include "tie.h"
 #include "timesig.h"
 
@@ -494,6 +497,23 @@ void Score::cmdPaste(const IMimeData* ms, MuseScoreView* view, Fraction scale)
 }
 }
 
+//! A line of the user, a box or a contour begins where the target does, and is as long as it was
+static void pasteDefinedSpanner(const Spanner* copied, const EngravingItem* target)
+{
+    Score* score = target->score();
+    const track_idx_t track = staff2track(target->staffIdx());
+    const track_idx_t track2 = track + (copied->track2() == muse::nidx ? 0 : trackZeroVoice(copied->track2()) - trackZeroVoice(copied->track()));
+
+    Spanner* spanner = toSpanner(copied->clone());
+    spanner->setScore(score);
+    spanner->eraseSpannerSegments();
+    spanner->setTrack(track);
+    spanner->setTrack2(track2 < score->ntracks() ? track2 : track);
+    spanner->setTick(target->tick());
+    spanner->setTick2(std::min(target->tick() + copied->ticks(), score->endTick()));
+    score->undoAddElement(spanner);
+}
+
 void Score::cmdPasteSymbol(muse::ByteArray& data, MuseScoreView* view, Fraction scale)
 {
     std::vector<EngravingItem*> droppedElements;
@@ -539,6 +559,12 @@ void Score::cmdPasteSymbol(muse::ByteArray& data, MuseScoreView* view, Fraction 
 
     for (EngravingItem* target : targetElements) {
         addRefresh(target->pageBoundingRect()); // layout() ?!
+        if (el->isMusicShape() || (el->isTextLine() && !symbolDefinitionIdOf(el.get()).empty())) {
+            if (target->staffIdx() != muse::nidx) {
+                pasteDefinedSpanner(toSpanner(el.get()), target);
+            }
+            continue;
+        }
         el->setTrack(target->track());
 
         EditData ddata(view);

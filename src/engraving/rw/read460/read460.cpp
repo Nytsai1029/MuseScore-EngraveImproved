@@ -951,9 +951,12 @@ void Read460::pasteSymbols(XmlReader& e, ChordRest* dst)
                 }
                 Spanner* s = toSpanner(Factory::createItemByName(tag, score->dummy()));
                 s->setTrack(destTrack);
+                s->setTrack2(destTrack);
                 TRead::readItem(s, e, ctx);
                 s->setTrack(destTrack);
-                s->setTrack2(destTrack);
+                if (!s->isMusicShape() || s->track2() >= maxTrack) { // a box can be over several staves
+                    s->setTrack2(destTrack);
+                }
                 s->setTick(destTick);
                 score->undoAddElement(s);
             } else if (tag == "Harmony" || tag == "FretDiagram") {

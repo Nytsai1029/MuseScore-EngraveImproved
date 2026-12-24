@@ -43,6 +43,7 @@
 #include "dom/instrument.h"
 #include "dom/keysig.h"
 #include "dom/layoutbreak.h"
+#include "dom/ledgerline.h"
 #include "dom/measure.h"
 #include "dom/musicshape.h"
 #include "dom/note.h"
@@ -202,14 +203,15 @@ void ForkFeatureConverter::convertSymbols()
     std::reverse(symbols.begin(), symbols.end());
     for (Symbol* symbol : symbols) {
         const SymbolDefinitionPtr definition = symbol->definition();
-        if (!definition || definition->layers.empty()) {
+        if (!definition || SymbolDrawing::definitionShape(*definition, SymbolDrawing::params(symbol)).empty()) {
             m_report.addDropped(DroppedFeature::MissingSymbols);
             removeSymbol(symbol);
             continue;
         }
 
-        const SymbolLayer& layer = definition->layers.front();
-        const bool isGlyph = definition->layers.size() == 1 && layer.type == SymbolLayer::Type::Glyph && muse::RealIsNull(layer.angle);
+        const SymbolLayer layer = definition->layers.empty() ? SymbolLayer() : definition->layers.front();
+        const bool isGlyph = definition->kind == SymbolKind::Symbol && definition->layers.size() == 1
+                             && layer.type == SymbolLayer::Type::Glyph && muse::RealIsNull(layer.angle);
         if (!isGlyph) {
             m_report.addDropped(DroppedFeature::SymbolsAsImages);
             addImageOf(symbol, symbol->parentItem());
@@ -300,6 +302,31 @@ void ForkFeatureConverter::convertLines()
     }
 }
 
+//! Official draws no ledger lines for a hidden note. Those that it leaves out belong to the outermost note
+//! that needs them
+static std::vector<const EngravingItem*> lostLedgerLines(const Note* note)
+{
+    std::vector<const EngravingItem*> lines;
+    if (!note->visible()) {
+        return lines;
+    }
+    const double tolerance = 0.25 * note->spatium();
+    for (const LedgerLine* line : note->chord()->ledgerLines()) {
+        const double direction = line->line() < 0 ? -1.0 : 1.0;
+        const double y = line->pagePos().y() * direction;
+        auto distance = [&](const Note* n) { return n->pagePos().y() * direction - y; };
+        const bool isMine = distance(note) > -tolerance
+                            && std::none_of(note->chord()->notes().cbegin(), note->chord()->notes().cend(), [&](const Note* other) {
+            return other != note && other->visible() && distance(other) > -tolerance
+                   && (!other->headDefinition() || distance(other) > distance(note));
+        });
+        if (isMine && line->visible()) {
+            lines.push_back(line);
+        }
+    }
+    return lines;
+}
+
 //! A picture of the user's notehead, attached to the note, whose own notehead is hidden
 void ForkFeatureConverter::convertNoteheads()
 {
@@ -311,7 +338,7 @@ void ForkFeatureConverter::convertNoteheads()
     });
     // All of the pictures first: the notes of a cluster are drawn as one
     for (Note* note : notes) {
-        addImageOf(note, note);
+        addImageOf(note, note, lostLedgerLines(note));
         m_report.addDropped(DroppedFeature::SymbolsAsImages);
     }
     for (Note* note : notes) {
@@ -332,13 +359,19 @@ void ForkFeatureConverter::convertNoteheads()
 }
 
 //! A picture of the item where it stands, for what official has no form for at all
-void ForkFeatureConverter::addImageOf(const EngravingItem* item, EngravingItem* parent)
+void ForkFeatureConverter::addImageOf(const EngravingItem* item, EngravingItem* parent, const std::vector<const EngravingItem*>& alsoShown)
 {
     const double pixelRatio = MScore::pixelRatio;
     const bool wasPrinting = m_score->printing();
     MScore::pixelRatio = 1.0;
     m_score->setPrinting(true); // in its own color, whatever is selected and however the screen shows it
-    const muse::draw::PathRecorder::Items drawing = muse::draw::PathRecorder::record([item](muse::draw::Painter* painter) {
+    const muse::draw::PathRecorder::Items drawing = muse::draw::PathRecorder::record([&](muse::draw::Painter* painter) {
+        for (const EngravingItem* other : alsoShown) {
+            const PointF pos = other->pagePos() - item->pagePos();
+            painter->translate(pos);
+            rendering::score::TDraw::drawItem(other, painter);
+            painter->translate(-pos);
+        }
         rendering::score::TDraw::drawItem(item, painter);
     }, DPI);
     MScore::pixelRatio = pixelRatio;

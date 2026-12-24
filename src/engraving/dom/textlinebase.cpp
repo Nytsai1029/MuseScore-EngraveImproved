@@ -38,6 +38,7 @@
 #include "system.h"
 #include "text.h"
 
+#include "translation.h"
 #include "log.h"
 
 using namespace mu;
@@ -366,6 +367,12 @@ void TextLineBase::setLineProfile(const std::vector<PointF>& profile)
 {
     m_lineProfile = profile;
     SymbolLineBody::normalizeProfile(m_lineProfile);
+}
+
+String TextLineBase::accessibleInfo() const
+{
+    const SymbolDefinitionPtr shown = definition();
+    return shown ? String(u"%1: %2").arg(muse::mtrc("engraving", "Line"), shown->name) : SLine::accessibleInfo();
 }
 
 PropertyValue TextLineBase::styleValue(Pid pid, Sid sid) const

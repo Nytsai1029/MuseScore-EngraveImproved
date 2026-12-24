@@ -64,6 +64,7 @@
 #include "measure.h"
 #include "measurerepeat.h"
 #include "mscoreview.h"
+#include "musicshape.h"
 #include "navigate.h"
 #include "note.h"
 #include "noteline.h"
@@ -3548,7 +3549,6 @@ void Score::deleteOrShortenOutSpannersFromRange(const Fraction& t1, const Fracti
         ElementType::OTTAVA,
         ElementType::TRILL,
         ElementType::VIBRATO,
-        ElementType::MUSIC_SHAPE,
     };
 
     // undoRemoveElement and undoChangeProperty also handle linked elements, so we need
@@ -6355,6 +6355,16 @@ void Score::undoRemoveStaff(Staff* staff)
     for (auto it = m_spanner.cbegin(); it != m_spanner.cend(); ++it) {
         Spanner* spanner = it->second;
 
+        if (spanner->isMusicShape() && toMusicShape(spanner)->isOverSeveralStaves()) {
+            // It stays over the others
+            if (spanner->staffIdx() == staffIndex) {
+                spanner->undoChangeProperty(Pid::TRACK, spanner->track() + VOICES);
+            } else if (toMusicShape(spanner)->staffIdx2() == staffIndex) {
+                spanner->undoChangeProperty(Pid::SPANNER_TRACK2, staff2track(staffIndex - 1));
+            }
+            continue;
+        }
+
         if (allowRemoveWhenRemovingStaves(spanner, staffIndex)) {
             spannersToRemove.push_back(spanner);
         }
@@ -6804,6 +6814,30 @@ void Score::undoAddElement(EngravingItem* element, bool addToLinkedStaves, bool 
             && et != ElementType::PLAY_COUNT_TEXT)
         ) {
         doUndoAddElement(element);
+        return;
+    }
+
+    if (et == ElementType::MUSIC_SHAPE && toMusicShape(element)->isOverSeveralStaves()) {
+        // To each score that has one of these staves
+        const MusicShape* shape = toMusicShape(element);
+        for (Score* score : scoreList()) {
+            if (score == this) {
+                if (!elementToRelink) {
+                    doUndoAddElement(element);
+                }
+                continue;
+            }
+            const auto [track, track2] = shape->tracksInScore(score);
+            if (!addToLinkedStaves || track == muse::nidx) {
+                continue;
+            }
+            MusicShape* linked = toMusicShape(element->linkedClone());
+            linked->setScore(score);
+            linked->setSelected(false);
+            linked->setTrack(track);
+            linked->setTrack2(track2);
+            score->doUndoAddElement(linked);
+        }
         return;
     }
 
@@ -7811,6 +7845,10 @@ void Score::undoInsertTime(const Fraction& tick, const Fraction& len)
         }
     }
     for (Spanner* s : sl) {
+        if (s->isMusicShape() && !toMusicShape(s)->undoFollowInsertedTime(tick, len)) {
+            undoRemoveElement(s);
+            continue;
+        }
         if (len > Fraction(0, 1)) {
             if (tick == s->tick() && s->isVolta()) {
                 s->undoChangeProperty(Pid::SPANNER_TICKS, s->ticks() + len);

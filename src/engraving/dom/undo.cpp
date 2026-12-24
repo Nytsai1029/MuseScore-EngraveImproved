@@ -3306,6 +3306,11 @@ void ChangeSymbolDefinition::flip(EditData*)
         forEachItem(score, [this](EngravingItem* item) {
             if (symbolDefinitionIdOf(item) == m_id) {
                 item->styleChanged(); // what the user has not set on the item itself follows
+                if (item->isSpanner()) {
+                    for (SpannerSegment* segment : toSpanner(item)->spannerSegments()) {
+                        segment->styleChanged();
+                    }
+                }
             }
         });
         score->setLayoutAll();

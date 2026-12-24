@@ -47,6 +47,9 @@ public:
         std::vector<Note*> notes;
     };
 
+    //! What is used for a technique without a line of its own
+    static bool isPlainLine(const String& id);
+
     //! Nothing if there is no note and no rest in the selection
     static std::optional<Place> placeOfSelection(const Score* score);
 

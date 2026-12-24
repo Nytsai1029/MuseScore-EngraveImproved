@@ -16789,6 +16789,21 @@ Fret %1 on strings %2</source>
         <source>Staff text</source>
         <translation>谱表文本</translation>
     </message>
+    <message>
+        <location filename="../../src/engraving/dom/musicshape.cpp" line="519"/>
+        <source>Box</source>
+        <translation>方框</translation>
+    </message>
+    <message>
+        <location filename="../../src/engraving/dom/musicshape.cpp" line="519"/>
+        <source>Contour</source>
+        <translation>轮廓</translation>
+    </message>
+    <message>
+        <location filename="../../src/engraving/dom/textlinebase.cpp" line="375"/>
+        <source>Line</source>
+        <translation>线条</translation>
+    </message>
 </context>
 <context>
     <name>engraving/bagpipeembellishment</name>
@@ -40750,17 +40765,17 @@ The score will be saved as:
         <translation>重置音符间距</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/models/notation/symbols/usersymbolsettingsmodel.cpp" line="160"/>
+        <location filename="../../src/inspector/models/notation/symbols/usersymbolsettingsmodel.cpp" line="159"/>
         <source>Attach line</source>
         <translation>更改线条附着方式</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/models/notation/symbols/usersymbolsettingsmodel.cpp" line="185"/>
+        <location filename="../../src/inspector/models/notation/symbols/usersymbolsettingsmodel.cpp" line="184"/>
         <source>Change how long a box goes on</source>
         <translation>更改方框延续长度</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/models/notation/symbols/usersymbolsettingsmodel.cpp" line="214"/>
+        <location filename="../../src/inspector/models/notation/symbols/usersymbolsettingsmodel.cpp" line="213"/>
         <source>Reset shape</source>
         <translation>重置形状</translation>
     </message>

@@ -2487,6 +2487,9 @@ void TWrite::write(const MusicShape* item, XmlWriter& xml, WriteContext& ctx)
     for (Pid pid : { Pid::BOX_TICKS, Pid::SHAPE_TOP, Pid::SHAPE_BOTTOM, Pid::SHAPE_AUTO_HEIGHT, Pid::SHAPE_POINTS }) {
         writeProperty(item, xml, pid);
     }
+    if (ctx.clipboardmode() && item->isOverSeveralStaves()) {
+        xml.tag("staves", static_cast<int>(item->staffIdx2() - item->staffIdx() + 1)); // in a score, the end tells it
+    }
     writeProperties(static_cast<const SLine*>(item), xml, ctx);
     xml.endElement();
 }

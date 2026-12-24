@@ -3663,6 +3663,8 @@ void TRead::read(MusicShape* shape, XmlReader& xml, ReadContext& ctx)
     while (xml.readNextStartElement()) {
         const AsciiStringView tag(xml.name());
         if (readSymbolDefinition(shape, xml)) {
+        } else if (tag == "staves") {
+            shape->setTrack2(shape->track() + (std::max(xml.readInt(), 1) - 1) * VOICES);
         } else if (TRead::readProperty(shape, tag, xml, ctx, Pid::BOX_TICKS)) {
         } else if (TRead::readProperty(shape, tag, xml, ctx, Pid::SHAPE_TOP)) {
         } else if (TRead::readProperty(shape, tag, xml, ctx, Pid::SHAPE_BOTTOM)) {

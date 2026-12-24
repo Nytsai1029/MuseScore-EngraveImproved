@@ -1732,7 +1732,14 @@ void TLayout::layoutTBox(const TBox* item, TBox::LayoutData* ldata, const Layout
     } else {
         h = textLD->bbox().height();
     }
-    double y = item->topMargin() * DPMM;
+    // It holds the symbols of a legend beside its text
+    const double textHeight = h;
+    for (const EngravingItem* e : item->el()) {
+        if (e->isSymbol() && !toSymbol(e)->definitionId().empty()) {
+            h = std::max(h, SymbolDrawing::symbolShape(toSymbol(e)).bbox().height());
+        }
+    }
+    double y = item->topMargin() * DPMM + (h - textHeight) * 0.5;
     textLD->setPos(item->leftMargin() * DPMM, y);
     h += item->topMargin() * DPMM + item->bottomMargin() * DPMM;
     ldata->setBbox(0.0, 0.0, item->system()->width(), h);
@@ -6193,6 +6200,11 @@ void TLayout::layoutDefinedSymbol(const Symbol* item, Symbol::LayoutData* ldata)
     if (parent->isNote()) {
         const Note* note = toNote(parent);
         pos.setX(note->bboxXShift() + note->headBodyWidth() * 0.5);
+    } else if (parent->isTBox()) {
+        // In a legend: in the margin, level with the middle of the text
+        const TBox* frame = toTBox(parent);
+        pos.setX(std::max(frame->leftMargin() * DPMM * 0.5 - box.center().x(), -box.left()));
+        pos.setY((frame->ldata()->bbox().height() + (frame->topMargin() - frame->bottomMargin()) * DPMM) * 0.5 - box.center().y());
     } else if (parent->isSegment()) {
         const auto [left, right] = widthAtBeat(toSegment(parent), item->track());
         switch (definition ? definition->align : AlignH::HCENTER) {

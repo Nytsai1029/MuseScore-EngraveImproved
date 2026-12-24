@@ -27,6 +27,7 @@
 
 namespace mu::engraving {
 class EngravingItem;
+class Score;
 class Spanner;
 class Symbol;
 class System;
@@ -42,6 +43,11 @@ class TechniqueLayout
 {
 public:
     static void layout(System* system, const std::vector<Symbol*>& symbols, const std::vector<Spanner*>& lines, LayoutContext& ctx);
+
+    //! In continuous view, only the measures around a change are laid out. What hangs together there, lines of the
+    //! user with their symbols, boxes and contours, is laid out as a whole or stays at its height
+    static void extendLayoutRange(const Score* score, Fraction& startTick, Fraction& endTick);
+    static bool isInLayoutRange(const Spanner* spanner, const LayoutContext& ctx);
 
     //! How far something with this definition is from the staff before it gives way to anything else
     static double distanceFromStaff(const EngravingItem* item, const SymbolDefinitionPtr& definition);

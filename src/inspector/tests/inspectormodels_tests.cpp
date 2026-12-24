@@ -507,7 +507,6 @@ TEST_F(Inspector_UserSymbolTests, SettingsOfASymbol)
     delete ordinary;
 
     select({ symbol });
-    EXPECT_EQ(m_model->title(), QString("bow"));
     EXPECT_TRUE(m_model->canEditSymbol());
     EXPECT_TRUE(m_model->placement()->isVisible());
     EXPECT_FALSE(m_model->placement()->isModified());

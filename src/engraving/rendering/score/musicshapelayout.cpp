@@ -33,6 +33,9 @@
 
 #include "symbols/symboldrawing.h"
 
+#include "layoutcontext.h"
+#include "techniquelayout.h"
+
 using namespace mu::engraving;
 using namespace mu::engraving::rendering::score;
 
@@ -65,12 +68,28 @@ static void forEachChordRestSegment(const System* system, Func func)
     }
 }
 
-void MusicShapeLayout::layoutSegment(MusicShapeSegment* segment, LayoutContext&)
+std::pair<staff_idx_t, staff_idx_t> MusicShapeLayout::visibleStaves(const MusicShape* shape, const System* system)
+{
+    std::pair<staff_idx_t, staff_idx_t> visible { muse::nidx, muse::nidx };
+    for (staff_idx_t i = shape->staffIdx(); i <= shape->staffIdx2() && i < system->staves().size(); ++i) {
+        if (system->staff(i)->show()) {
+            visible = { std::min(visible.first, i), i };
+        }
+    }
+    return visible;
+}
+
+void MusicShapeLayout::layoutSegment(MusicShapeSegment* segment, LayoutContext& ctx)
 {
     const System* system = segment->system();
     IF_ASSERT_FAILED(system && system->firstMeasure()) {
         return;
     }
+    const staff_idx_t firstStaff = visibleStaves(segment->musicShape(), system).first;
+    if (firstStaff != muse::nidx) {
+        segment->setTrack(staff2track(firstStaff));
+    }
+    const SymbolShapeGeometry before = segment->geometry();
     if (segment->staff()) {
         segment->mutldata()->setMag(segment->staff()->staffMag(segment->tick()));
     }
@@ -81,6 +100,12 @@ void MusicShapeLayout::layoutSegment(MusicShapeSegment* segment, LayoutContext&)
 
     if (segment->musicShape()->isBox()) {
         layoutBox(segment);
+        SymbolShapeGeometry& geometry = segment->mutGeometry();
+        if (!TechniqueLayout::isInLayoutRange(segment->musicShape(), ctx) && geometry.hasBox && before.hasBox) {
+            // The notes it holds are not laid out now, so the skyline knows nothing of them. Only its x can have changed
+            geometry.box = RectF(PointF(geometry.box.left(), before.box.top()), PointF(geometry.box.right(), before.box.bottom()));
+            geometry.heightToLastStaff = before.heightToLastStaff;
+        }
     } else {
         layoutContour(segment);
     }
@@ -88,6 +113,17 @@ void MusicShapeLayout::layoutSegment(MusicShapeSegment* segment, LayoutContext&)
                                                             *segment->musicShape()->continuationLine(),
                                                             SymbolDrawing::params(segment), segment));
     addToSkyline(segment);
+}
+
+//! Another box or contour that goes on outside of this one: it is around it, or crosses it
+static bool reachesOver(const ShapeElement& element, const MusicShape* shape)
+{
+    const EngravingItem* item = element.item();
+    if (!item || !item->isMusicShapeSegment()) {
+        return false;
+    }
+    const MusicShape* other = toMusicShapeSegment(item)->musicShape();
+    return other->tick() < shape->tick() || other->tick2() > shape->tick2();
 }
 
 void MusicShapeLayout::layoutBox(MusicShapeSegment* segment)
@@ -103,8 +139,10 @@ void MusicShapeLayout::layoutBox(MusicShapeSegment* segment)
     const double padding = paddingOf(shape);
     const double openStart = system->firstNoteRestSegmentX(true);
     const double openEnd = system->endingXForOpenEndedLines();
-    const staff_idx_t firstStaff = shape->staffIdx();
-    const staff_idx_t lastStaff = shape->staffIdx2();
+    const auto [firstStaff, lastStaff] = visibleStaves(shape, system);
+    if (firstStaff == muse::nidx) {
+        return;
+    }
 
     geometry.hasBox = shape->tick() < systemEnd && boxEnd > systemStart;
     geometry.hasLeft = shape->tick() >= systemStart;
@@ -142,12 +180,12 @@ void MusicShapeLayout::layoutBox(MusicShapeSegment* segment)
             double highest = 0.0;
             double lowest = staffHeight;
             for (const ShapeElement& element : system->staff(firstStaff)->skyline().north().elements()) {
-                if (element.right() > left && element.left() < right) {
+                if (element.right() > left && element.left() < right && !reachesOver(element, shape)) {
                     highest = std::min(highest, element.top());
                 }
             }
             for (const ShapeElement& element : system->staff(lastStaff)->skyline().south().elements()) {
-                if (element.right() > left && element.left() < right) {
+                if (element.right() > left && element.left() < right && !reachesOver(element, shape)) {
                     lowest = std::max(lowest, element.bottom());
                 }
             }
@@ -258,10 +296,11 @@ void MusicShapeLayout::addToSkyline(const MusicShapeSegment* segment)
     if (geometry.hasBox) {
         const double half = shape->shapeStyle().strokeWidth * segment->spatium() * 0.5;
         const RectF box = geometry.box.adjusted(-half, -half, half, half);
-        system->staff(shape->staffIdx())->skyline().north().add(ShapeElement(box, segment));
-        system->staff(shape->staffIdx2())->skyline().south().add(ShapeElement(box, segment));
+        const auto [firstStaff, lastStaff] = visibleStaves(shape, system);
+        system->staff(firstStaff)->skyline().north().add(ShapeElement(box, segment));
+        system->staff(lastStaff)->skyline().south().add(ShapeElement(box, segment));
     } else if (!shape->isBox()) {
-        system->staff(shape->staffIdx())->skyline().add(segment->shape());
+        system->staff(segment->staffIdx())->skyline().add(segment->shape());
     }
 }
 
@@ -274,10 +313,11 @@ void MusicShapeLayout::updateHeights(const System* system)
         MusicShapeSegment* segment = toMusicShapeSegment(spannerSegment);
         const MusicShape* shape = segment->musicShape();
         SymbolShapeGeometry& geometry = segment->mutGeometry();
-        if (!geometry.hasBox || shape->staffIdx() == shape->staffIdx2()) {
+        const auto [firstStaff, lastStaff] = visibleStaves(shape, system);
+        if (!geometry.hasBox || firstStaff == lastStaff) {
             continue;
         }
-        const double height = system->staff(shape->staffIdx2())->y() - system->staff(shape->staffIdx())->y();
+        const double height = system->staff(lastStaff)->y() - system->staff(firstStaff)->y();
         geometry.box.setBottom(geometry.box.bottom() + height - geometry.heightToLastStaff);
         geometry.heightToLastStaff = height;
         segment->mutldata()->setShape(SymbolDrawing::shapeShape(*shape->definition(), geometry, *shape->continuationLine(),

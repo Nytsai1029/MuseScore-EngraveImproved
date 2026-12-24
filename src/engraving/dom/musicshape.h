@@ -122,6 +122,8 @@ public:
     bool hasContinuation() const { return boxEnd() < tick2(); }
     //! For how many measures it goes on after the frame. What is left of the one in which the frame ends is the first
     int continuationMeasures() const;
+    //! The frame and the points of a contour stay with their music. False if nothing is left of the frame
+    bool undoFollowInsertedTime(const Fraction& tick, const Fraction& len);
     void undoSetContinuationMeasures(int measures);
     static Fraction endOfContinuation(const Score* score, const Fraction& boxEnd, int measures);
 
@@ -129,6 +131,9 @@ public:
     Spatium bottom() const { return m_bottom; }
     bool isAutoHeight() const { return m_isAutoHeight; }
     staff_idx_t staffIdx2() const;
+    bool isOverSeveralStaves() const { return staffIdx2() > staffIdx(); }
+    //! Where it belongs in another score with some of these staves: from the first to the last of them. Nowhere: nidx
+    std::pair<track_idx_t, track_idx_t> tracksInScore(const Score* other) const;
 
     // Contour
     //! x: quarter notes from the start, y: spatium from the top line of the staff
@@ -140,6 +145,7 @@ public:
     PropertyValue propertyDefault(Pid) const override;
 
     muse::TranslatableString subtypeUserName() const override;
+    String accessibleInfo() const override;
 
 private:
     String m_definitionId;

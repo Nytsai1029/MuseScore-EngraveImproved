@@ -79,6 +79,11 @@ static SymbolDefinitionPtr plainDuration()
     return line;
 }
 
+bool SymbolInsertion::isPlainLine(const String& id)
+{
+    return id == plainTransition()->id || id == plainDuration()->id;
+}
+
 static ChordRest* chordRestOf(EngravingItem* item)
 {
     for (EngravingItem* parent = item; parent; parent = parent->parentItem()) {
@@ -288,9 +293,14 @@ bool SymbolInsertion::setDrumNoteheads(Score* score, const Place& place, const S
     const String id = head ? head->id : String();
     std::map<Instrument*, std::pair<Part*, std::set<int> > > drums;
     for (const Note* note : place.notes) {
-        if (note->staff()->isDrumStaff(note->tick())) {
-            auto& drum = drums[note->part()->instrument(note->tick())];
-            drum.first = note->part();
+        if (!note->staff()->isDrumStaff(note->tick())) {
+            continue;
+        }
+        for (EngravingObject* linked : note->linkList()) {
+            // Each part has a drumset of its own
+            Part* part = toNote(linked)->part();
+            auto& drum = drums[part->instrument(note->tick())];
+            drum.first = part;
             drum.second.insert(note->pitch());
         }
     }

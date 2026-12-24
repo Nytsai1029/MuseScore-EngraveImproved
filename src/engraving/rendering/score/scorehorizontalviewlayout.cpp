@@ -53,6 +53,8 @@
 #include "horizontalspacing.h"
 #include "tremololayout.h"
 #include "slurtielayout.h"
+#include "musicshapelayout.h"
+#include "techniquelayout.h"
 
 #include "log.h"
 
@@ -61,13 +63,16 @@ using namespace mu::engraving::rendering::score;
 
 void ScoreHorizontalViewLayout::layoutHorizontalView(Score* score, LayoutContext& ctx, const Fraction& stick, const Fraction& etick)
 {
-    ctx.mutState().setEndTick(etick);
+    Fraction startTick = stick;
+    Fraction endTick = etick;
+    TechniqueLayout::extendLayoutRange(score, startTick, endTick);
+    ctx.mutState().setEndTick(endTick);
 
     //---------------------------------------------------
     //    initialize layout context lc
     //---------------------------------------------------
 
-    MeasureBase* m = score->tick2measure(stick);
+    MeasureBase* m = score->tick2measure(startTick);
     if (m == 0) {
         m = score->first();
     }
@@ -162,6 +167,7 @@ void ScoreHorizontalViewLayout::layoutLinear(LayoutContext& ctx)
     SystemLayout::layoutSystemElements(system, ctx);
 
     SystemLayout::layout2(system, ctx);     // compute staff distances
+    MusicShapeLayout::updateHeights(system);
 
     for (MeasureBase* mb : system->measures()) {
         if (!mb->isMeasure()) {
