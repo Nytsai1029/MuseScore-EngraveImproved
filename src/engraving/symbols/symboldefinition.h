@@ -90,6 +90,15 @@ struct SymbolLineBody {
     String glyph;
     //! x: from 0 (the start) to 1 (the end), y: the thickness there
     std::vector<PointF> profile;
+    //! Drawn in the middle of the line, which makes room for it: 2″. Where it stands along the line does not matter
+    SymbolLayers middle;
+
+    //! The first text of it
+    String middleText() const;
+    //! Another text in the place of this one, which looks as before; otherwise the layer itself. Without a text, there is none
+    void setMiddleText(const SymbolLayer& layer);
+    //! As it is typed: 2'' is two seconds, 2″
+    static String withPrimes(const String& text);
 
     //! In order, and within the line
     static void normalizeProfile(std::vector<PointF>& profile);

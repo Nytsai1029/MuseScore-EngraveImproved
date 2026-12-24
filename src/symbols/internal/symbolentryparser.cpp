@@ -24,6 +24,8 @@
 #include <QRegularExpression>
 #include <QStringList>
 
+#include "engraving/symbols/symboldefinition.h"
+
 using namespace mu::symbols;
 
 static constexpr int MAX_MEASURES = 999;
@@ -88,6 +90,29 @@ static SymbolEntryText::Step stepOf(const QString& text)
     return step;
 }
 
+//! Takes what is meant to be in the middle of a line out of the text, or a duration in minutes and seconds
+static QString takeBracket(QString& text, const QRegularExpression& arrow)
+{
+    static const QRegularExpression BRACKET(QString::fromUtf8("[\\[［【](.*?)(?:[\\]］】]|$)"));
+    static const QRegularExpression DURATION(QString::fromUtf8(
+                                                 "^\\s*(?:(?:ca?|circa)\\b\\.?|[~≈约約])?\\s*\\d[\\d\\s.,:+~′″–—-]*[′″]\\s*$"),
+                                             QRegularExpression::CaseInsensitiveOption);
+    auto withPrimes = [](const QString& typed) { return mu::engraving::SymbolLineBody::withPrimes(typed).toQString(); };
+
+    const QRegularExpressionMatch match = BRACKET.match(text);
+    if (match.hasMatch()) {
+        text.replace(match.capturedStart(), match.capturedLength(), " ");
+        return withPrimes(match.captured(1)).trimmed();
+    }
+    const qsizetype arrowAt = text.indexOf(arrow);
+    const QString duration = withPrimes(text.left(arrowAt)); // all of it without an arrow
+    if (DURATION.match(duration).hasMatch()) {
+        text = arrowAt < 0 ? QString() : text.mid(arrowAt);
+        return duration.trimmed();
+    }
+    return QString();
+}
+
 SymbolEntryText SymbolEntryParser::parse(const QString& text)
 {
     // A dash or two and a tip, or an arrow. With a Chinese keyboard the tip is 》 and the dash can be —
@@ -95,16 +120,21 @@ SymbolEntryText SymbolEntryParser::parse(const QString& text)
     static const QRegularExpression MEASURES(QString::fromUtf8("^(\\d{1,3})\\s*(m|bars?|measures?|小节|小節)?$"));
 
     SymbolEntryText result;
+    QString names = text;
+    result.bracket = takeBracket(names, ARROW);
 
     // Only the wide characters here: the dashes are still needed
-    const QString narrow = text.normalized(QString::NormalizationForm_KC);
+    const QString narrow = names.normalized(QString::NormalizationForm_KC);
     const QStringList parts = narrow.split(ARROW);
+    if (!result.bracket.isEmpty() && normalized(parts.front()).isEmpty()) {
+        result.steps.push_back(SymbolEntryText::Step());
+    }
 
     for (int i = 0; i < parts.size(); ++i) {
         const QString part = normalized(parts.at(i));
         const bool isLast = i == parts.size() - 1;
         if (part.isEmpty()) {
-            result.isOpenEnd = isLast && !result.steps.empty();
+            result.isOpenEnd = isLast && i > 0 && !result.steps.empty();
             continue;
         }
 

@@ -66,6 +66,8 @@ SymbolLayers* SymbolEditorDocument::layersOf(SymbolDefinition& definition, Part 
         return &definition.startCap.layers;
     case Part::EndCap:
         return &definition.endCap.layers;
+    case Part::Middle:
+        return &definition.body.middle;
     case Part::HeadWhole:
     case Part::HeadHalf:
     case Part::HeadQuarter:
@@ -146,6 +148,8 @@ bool SymbolEditorDocument::hasPart(const SymbolDefinition& definition, Part part
         return (isBox || definition.kind == SymbolKind::Line) && definition.startCap.type == SymbolLineCap::Type::Layers;
     case Part::EndCap:
         return (isBox || definition.kind == SymbolKind::Line) && definition.endCap.type == SymbolLineCap::Type::Layers;
+    case Part::Middle:
+        return (isBox || definition.kind == SymbolKind::Line) && !definition.body.middle.empty();
     case Part::BoxLine:
         return isBox && definition.body.type == SymbolLineBody::Type::Profile;
     case Part::HeadWhole:

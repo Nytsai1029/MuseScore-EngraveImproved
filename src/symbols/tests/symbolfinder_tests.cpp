@@ -84,6 +84,48 @@ TEST_F(Symbols_FinderTests, whatIsTypedIsUnderstood)
     }
 }
 
+TEST_F(Symbols_FinderTests, bracketsWithAText)
+{
+    static const std::vector<std::tuple<const char*, const char*, const char*> > CASES {
+        { "2''", "line.timeBracket", "2″" }, { "ca. 10\"", "line.timeBracket", "ca. 10″" }, { "[free]", "line.timeBracket", "free" },
+        { "2'' -> 3", "line.timeBracket=3", "2″" }, { "dashed [accel.]", "line.dashed", "accel." }, { "括号 [自由]", "line.timeBracket", "自由" },
+        { "time bracket", "line.timeBracket", "" }, { "时长括号", "line.timeBracket", "" },
+        { "pont [x]", "nothing", "" }, { "pont -> tasto [x]", "nothing", "" },
+    };
+    for (const auto& [typed, expected, text] : CASES) {
+        EXPECT_EQ(best(typed), expected) << "typed: " << typed;
+        const std::vector<SymbolEntry> entries = m_finder.entries(QString::fromUtf8(typed));
+        if (!entries.empty()) {
+            EXPECT_EQ(entries.front().text.toStdString(), text) << "typed: " << typed;
+            EXPECT_EQ(m_finder.entries(m_finder.textOf(entries.front())).front().text, entries.front().text); // and it is found again
+            EXPECT_EQ(m_finder.entries(m_finder.textOf(entries.front())).front().steps, entries.front().steps);
+        }
+    }
+
+    // One of the user with a text is offered too, after the plain one
+    SymbolDefinition own;
+    own.id = u"mine";
+    own.name = u"Mine";
+    own.kind = SymbolKind::Line;
+    SymbolLayer text;
+    text.type = SymbolLayer::Type::Text;
+    text.text = u"x";
+    own.body.middle = { text };
+    m_finder.setDefinitions({ { std::make_shared<const SymbolDefinition>(own) }, m_builtIn });
+    const std::vector<SymbolEntry> entries = m_finder.entries("5''");
+    ASSERT_EQ(entries.size(), size_t(2));
+    EXPECT_EQ(idOf(entries.front().steps.front()), "line.timeBracket");
+    EXPECT_EQ(m_finder.textOf(entries.front()).toStdString(), "5″");
+    EXPECT_EQ(m_finder.textOf(entries.back()).toStdString(), "Mine [5″]");
+
+    // The plain one stays the one for this, also without a text of its own
+    SymbolDefinition empty = *SymbolLibraryService::find(m_builtIn, u"builtin.line.timeBracket");
+    empty.body.middle.clear();
+    m_finder.setDefinitions({ { std::make_shared<const SymbolDefinition>(empty) }, m_builtIn });
+    EXPECT_EQ(best("5''"), "line.timeBracket");
+    EXPECT_EQ(best("[free]"), "line.timeBracket");
+}
+
 TEST_F(Symbols_FinderTests, curatedSymbolsComeBeforeGlyphs)
 {
     const std::vector<SymbolEntry> entries = m_finder.entries("behind bridge");

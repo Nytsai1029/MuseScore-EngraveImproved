@@ -298,6 +298,7 @@ void SymbolDrawing::draw(const SymbolLayers& layers, const Params& params, Paint
 
 static constexpr double CAP_GAP = 0.3; // spatium, between a symbol at the end of a line and the line
 static constexpr double ARROW_HALF_WIDTH = 0.4; // of the length of its head
+static constexpr double MIDDLE_MIN_PIECE = 0.5; // spatium, of a line on either side of what is in its middle
 
 double SymbolLineGeometry::length() const
 {
@@ -386,6 +387,57 @@ static std::vector<std::pair<double, double> > dashes(LineType type, double leng
     return result;
 }
 
+SymbolLayer SymbolDrawing::middleText(const String& text, const Params& params)
+{
+    SymbolLayer layer;
+    layer.type = SymbolLayer::Type::Text;
+    layer.fontSize = 12.0;
+    layer.text = text;
+
+    const FontMetrics metrics(textFont(layer, params));
+    bool isTall = false;
+    for (size_t i = 0; i < text.size(); ++i) {
+        isTall = isTall || text.at(i).isDigit() || text.at(i) != text.at(i).toLower();
+    }
+    layer.pos.setY((isTall ? metrics.capHeight() : metrics.xHeight()) * 0.5 / params.spatium);
+    return layer;
+}
+
+SymbolDrawing::Middle SymbolDrawing::middleOf(const SymbolLineBody& body, const SymbolLineGeometry& line, double x1, double x2,
+                                              const Params& params)
+{
+    Middle middle;
+    middle.pieces = { { x1, x2 } };
+    // Of a line in several systems, it is in one of them
+    if ((body.middle.empty() && line.text.empty()) || line.from > 0.5 || line.to <= 0.5) {
+        return middle;
+    }
+
+    if (line.text.empty()) {
+        middle.layers = body.middle;
+    } else {
+        SymbolLineBody own = body;
+        own.setMiddleText(middleText(line.text, params));
+        middle.layers = own.middle;
+    }
+
+    const RectF box = shape(middle.layers, params).bbox();
+    const double center = (x1 + x2) * 0.5;
+    const double half = box.width() * 0.5 + MIDDLE_GAP * params.spatium;
+    PointF offset(center - box.center().x(), 0.0);
+    if (center - half - x1 >= MIDDLE_MIN_PIECE * params.spatium) {
+        middle.pieces = { { x1, center - half }, { center + half, x2 } };
+    } else {
+        // There is no room in the line: beside it, away from the staff
+        const double distance = (MIDDLE_GAP + body.width * 0.5) * params.spatium;
+        offset.setY(line.isBelow ? distance - box.top() : -distance - box.bottom());
+    }
+    for (SymbolLayer& layer : middle.layers) {
+        layer.pos += offset / params.spatium;
+    }
+    return middle;
+}
+
 void SymbolDrawing::drawBody(const SymbolLineBody& body, const std::vector<PointF>& profile, const SymbolLineGeometry& line,
                              double x1, double x2, const Params& params, Painter* painter, const Color& color)
 {
@@ -467,7 +519,16 @@ void SymbolDrawing::drawLine(const SymbolDefinition& definition, const SymbolLin
     const double lineWidth = definition.body.width * params.spatium;
     const double x1 = line.hasStartCap ? capLength(definition.startCap, definition.body, params) : 0.0;
     const double x2 = length - (line.hasEndCap ? capLength(definition.endCap, definition.body, params) : 0.0);
-    drawBody(definition.body, profile.empty() ? definition.body.profile : profile, line, x1, x2, params, painter, color);
+    const Middle middle = middleOf(definition.body, line, x1, x2, params);
+    for (const auto& [from, to] : middle.pieces) {
+        SymbolLineGeometry piece = line;
+        if (middle.pieces.size() > 1) {
+            piece.from = line.from + (line.to - line.from) * (from - x1) / (x2 - x1);
+            piece.to = line.from + (line.to - line.from) * (to - x1) / (x2 - x1);
+        }
+        drawBody(definition.body, profile.empty() ? definition.body.profile : profile, piece, from, to, params, painter, color);
+    }
+    draw(middle.layers, params, painter, color);
     if (line.hasStartCap) {
         drawCap(definition.startCap, true, line.isBelow, 0.0, lineWidth, params, painter, color);
     }
@@ -511,16 +572,30 @@ Shape SymbolDrawing::lineShape(const SymbolDefinition& definition, const SymbolL
     // Short pieces, so that the shape follows a slope and a changing thickness
     const bool isLevel = RealIsNull(line.end.y() - line.start.y());
     const bool isEven = body.type != SymbolLineBody::Type::Profile;
-    const int pieces = isLevel && isEven ? 1 : std::clamp(int(std::ceil(length / spatium)), 1, 200);
-    const PointF step = (line.end - line.start) / double(pieces);
-    for (int i = 0; i < pieces; ++i) {
-        const PointF from = line.start + step * double(i);
-        const double half = std::max({ halfHeightAt(double(i) / pieces), halfHeightAt((i + 0.5) / pieces), halfHeightAt((i + 1.0) / pieces) });
-        result.add(RectF(from, from + step).normalized().adjusted(0.0, -half, 0.0, half), item);
+    const double capStart = line.hasStartCap ? capLength(definition.startCap, body, params) : 0.0;
+    const double capEnd = line.hasEndCap ? capLength(definition.endCap, body, params) : 0.0;
+    const Middle middle = middleOf(body, line, capStart, length - capEnd, params);
+    std::vector<std::pair<double, double> > parts { { 0.0, 1.0 } }; // of the whole length, with the caps
+    if (middle.pieces.size() > 1) {
+        parts = { { 0.0, middle.pieces.front().second / length }, { middle.pieces.back().first / length, 1.0 } };
+    }
+    for (const auto& [first, last] : parts) {
+        const int pieces = isLevel && isEven ? 1 : std::clamp(int(std::ceil(length * (last - first) / spatium)), 1, 200);
+        const PointF start = line.start + (line.end - line.start) * first;
+        const PointF step = (line.end - line.start) * (last - first) / double(pieces);
+        auto at = [&, first = first, last = last](double i) { return first + (last - first) * i / pieces; };
+        for (int i = 0; i < pieces; ++i) {
+            const PointF from = start + step * double(i);
+            const double half = std::max({ halfHeightAt(at(i)), halfHeightAt(at(i + 0.5)), halfHeightAt(at(i + 1.0)) });
+            result.add(RectF(from, from + step).normalized().adjusted(0.0, -half, 0.0, half), item);
+        }
     }
 
     const Transform turn = Transform().translate(line.start.x(), line.start.y())
                            .rotate(std::atan2(line.end.y() - line.start.y(), line.end.x() - line.start.x()) * 180.0 / M_PI);
+    for (const SymbolLayer& layer : middle.layers) {
+        result.add(turn.map(layerBBox(layer, params)), item);
+    }
     auto addCap = [&](const SymbolLineCap& cap, bool isStart) {
         const double x = isStart ? 0.0 : length;
         const double size = cap.size * spatium;

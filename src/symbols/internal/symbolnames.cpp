@@ -191,6 +191,7 @@ static const char* const NAMES[] {
     QT_TRANSLATE_NOOP("symbols/names", "Wavy line"),
     QT_TRANSLATE_NOOP("symbols/names", "Zigzag line"),
     QT_TRANSLATE_NOOP("symbols/names", "Wide vibrato line"),
+    QT_TRANSLATE_NOOP("symbols/names", "Time bracket"),
     QT_TRANSLATE_NOOP("symbols/names", "Bow pressure, increasing"),
     QT_TRANSLATE_NOOP("symbols/names", "Bow pressure, decreasing"),
     QT_TRANSLATE_NOOP("symbols/names", "Bow pressure, increasing and decreasing"),

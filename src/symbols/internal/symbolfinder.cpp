@@ -30,9 +30,12 @@
 using namespace mu::symbols;
 using namespace mu::engraving;
 
+static constexpr char16_t TIME_BRACKET[] = u"builtin.line.timeBracket";
+
 void SymbolFinder::setDefinitions(const std::vector<SymbolDefinitions>& sources)
 {
     m_curated.clear();
+    m_brackets.clear();
     std::set<String> ids;
     for (const SymbolDefinitions& source : sources) {
         for (const SymbolDefinitionPtr& definition : source) {
@@ -44,6 +47,10 @@ void SymbolFinder::setDefinitions(const std::vector<SymbolDefinitions>& sources)
                 words << word;
             }
             m_curated.add(definition, words);
+            const bool isPlain = definition->id == TIME_BRACKET; // whatever the user has made of it
+            if (definition->kind == SymbolKind::Line && (isPlain || !definition->body.middleText().empty())) {
+                m_brackets.insert(isPlain ? m_brackets.begin() : m_brackets.end(), definition);
+            }
         }
     }
 }
@@ -107,11 +114,29 @@ SymbolDefinitions SymbolFinder::candidates(const SymbolEntryText::Step& step, bo
     return result;
 }
 
+std::vector<SymbolEntry> SymbolFinder::brackets(const SymbolEntryText& typed) const
+{
+    if (typed.steps.size() > 1) {
+        return {}; // only symbols turn into one another
+    }
+    const SymbolEntryText::Step& step = typed.steps.front();
+    std::vector<SymbolEntry> entries;
+    for (const SymbolDefinitionPtr& definition : step.text.isEmpty() ? m_brackets : candidates(step, false)) {
+        if (definition->kind == SymbolKind::Line) {
+            entries.push_back({ { definition }, typed.isOpenEnd, typed.measures, typed.bracket });
+        }
+    }
+    return entries;
+}
+
 std::vector<SymbolEntry> SymbolFinder::entries(const QString& text) const
 {
     const SymbolEntryText typed = SymbolEntryParser::parse(text);
     if (typed.isEmpty()) {
         return {};
+    }
+    if (!typed.bracket.isEmpty()) {
+        return brackets(typed);
     }
 
     const bool isChain = typed.steps.size() > 1;
@@ -167,8 +192,15 @@ QString SymbolFinder::textOf(const SymbolDefinition& definition) const
 QString SymbolFinder::textOf(const SymbolEntry& entry) const
 {
     QStringList steps;
-    for (const SymbolDefinitionPtr& step : entry.steps) {
-        steps << textOf(*step);
+    if (!entry.text.empty()) {
+        const QString text = entry.text;
+        const bool isPlain = !m_brackets.empty() && m_brackets.front()->id == entry.steps.front()->id;
+        const bool isDuration = SymbolEntryParser::parse(text).bracket == text;
+        steps << (isPlain ? QString() : textOf(*entry.steps.front()) + " ") + (isPlain && isDuration ? text : "[" + text + "]");
+    } else {
+        for (const SymbolDefinitionPtr& step : entry.steps) {
+            steps << textOf(*step);
+        }
     }
     if (entry.measures > 0) {
         steps << QString::number(entry.measures);

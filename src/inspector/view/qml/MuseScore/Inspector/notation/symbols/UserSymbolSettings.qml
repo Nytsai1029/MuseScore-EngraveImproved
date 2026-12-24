@@ -105,6 +105,18 @@ Column {
         }
     }
 
+    TextSection {
+        id: lineTextSection
+
+        visible: Boolean(root.model) && root.model.lineText.isVisible
+        titleText: qsTrc("inspector", "Text")
+        propertyItem: root.model ? root.model.lineText : null
+
+        navigationName: "LineText"
+        navigationPanel: root.navigationPanel
+        navigationRowStart: placementSection.navigationRowEnd + 8
+    }
+
     FlatRadioButtonGroupPropertyView {
         id: anchorSection
 

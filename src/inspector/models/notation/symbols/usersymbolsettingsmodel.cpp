@@ -52,6 +52,9 @@ void UserSymbolSettingsModel::createProperties()
         onPropertyValueChanged(pid, newValue.toDouble() / 100);
     });
     m_angle = buildPropertyItem(Pid::SYMBOL_ANGLE);
+    m_lineText = buildPropertyItem(Pid::BEGIN_TEXT, [this](const Pid, const QVariant& newValue) {
+        setLineText(SymbolLineBody::withPrimes(newValue.toString()));
+    }, nullptr, [this](const Pid) { setLineText(String()); });
     m_lineAnchor = buildPropertyItem(Pid::ANCHOR, [this](const Pid, const QVariant& newValue) {
         attachLines(newValue.toInt() == int(Spanner::Anchor::NOTE) ? SymbolDefinition::Anchor::Note : SymbolDefinition::Anchor::Beat);
     });
@@ -113,6 +116,23 @@ void UserSymbolSettingsModel::loadProperties()
     m_angle->setIsVisible(!symbols.empty());
 
     const QList<EngravingItem*> lines = beatLines + elementsOf(ElementType::NOTELINE);
+    QVariant text;
+    bool hasOwnText = false;
+    for (EngravingItem* item : lines) {
+        const TextLineBase* line = toTextLineBase(item);
+        const QString shown = line->middleText();
+        hasOwnText = hasOwnText || !line->beginText().empty();
+        if (item != lines.front() && text != QVariant(shown)) {
+            text = QVariant();
+            break;
+        }
+        text = shown;
+    }
+    m_lineText->updateCurrentValue(text);
+    m_lineText->setIsEnabled(!lines.empty());
+    m_lineText->setIsVisible(!lines.empty());
+    m_lineText->setIsModified(hasOwnText);
+
     loadPropertyItem(m_lineAnchor, lines);
     m_lineAnchor->setIsVisible(!lines.empty());
     m_lineAnchor->setIsModified(false);
@@ -147,7 +167,7 @@ void UserSymbolSettingsModel::onNotationChanged(const PropertyIdSet&, const Styl
 
 void UserSymbolSettingsModel::resetProperties()
 {
-    for (PropertyItem* item : { m_placement, m_size, m_angle, m_isAutoHeight }) {
+    for (PropertyItem* item : { m_placement, m_size, m_angle, m_lineText, m_isAutoHeight }) {
         if (item->isVisible()) {
             item->resetToDefault();
         }
@@ -158,6 +178,18 @@ void UserSymbolSettingsModel::resetProperties()
 //---------------------------------------------------------
 //   Changes that take more than a property
 //---------------------------------------------------------
+
+//! With an empty text, the line shows the one of its definition
+void UserSymbolSettingsModel::setLineText(const String& text)
+{
+    beginCommand(muse::TranslatableString("undoableAction", "Change text of line"));
+    for (EngravingItem* item : elementsOf(ElementType::TEXTLINE) + elementsOf(ElementType::NOTELINE)) {
+        item->undoChangeProperty(Pid::BEGIN_TEXT, text);
+    }
+    updateNotation();
+    endCommand();
+    loadProperties();
+}
 
 void UserSymbolSettingsModel::attachLines(SymbolDefinition::Anchor anchor)
 {

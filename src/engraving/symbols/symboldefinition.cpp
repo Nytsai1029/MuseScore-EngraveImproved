@@ -41,6 +41,55 @@ const SymbolHead& SymbolDefinition::head(NoteHeadType type) const
     return heads[index];
 }
 
+String SymbolLineBody::middleText() const
+{
+    for (const SymbolLayer& layer : middle) {
+        if (layer.type == SymbolLayer::Type::Text) {
+            return layer.text;
+        }
+    }
+    return String();
+}
+
+void SymbolLineBody::setMiddleText(const SymbolLayer& layer)
+{
+    const auto text = std::find_if(middle.begin(), middle.end(), [](const SymbolLayer& other) {
+        return other.type == SymbolLayer::Type::Text;
+    });
+    if (layer.text.empty()) {
+        if (text != middle.end()) {
+            middle.erase(text);
+        }
+    } else if (text != middle.end()) {
+        text->text = layer.text;
+    } else {
+        middle = { layer };
+    }
+}
+
+String SymbolLineBody::withPrimes(const String& text)
+{
+    // The marks that keyboards have, and what they are turned into while typing
+    static const String SINGLE(u"'\u2018\u2019\u2032\uFF07");
+    static const String DOUBLE(u"\"\u201C\u201D\u2033\uFF02");
+    auto isSingle = [&text](size_t i) { return i < text.size() && SINGLE.contains(text.at(i)); };
+
+    String result;
+    for (size_t i = 0; i < text.size(); ++i) {
+        const Char ch = text.at(i);
+        const bool isAfterDigit = i > 0 && text.at(i - 1).isDigit();
+        const size_t length = isSingle(i) && isSingle(i + 1) ? 2 : 1;
+        const bool isInWord = i + length < text.size() && text.at(i + length).isLetter(); // the 80's
+        if (!isAfterDigit || isInWord || !(isSingle(i) || DOUBLE.contains(ch))) {
+            result += ch;
+            continue;
+        }
+        result += Char(isSingle(i) && length == 1 ? u'\u2032' : u'\u2033');
+        i += length - 1;
+    }
+    return result;
+}
+
 void SymbolLineBody::normalizeProfile(std::vector<PointF>& profile)
 {
     std::stable_sort(profile.begin(), profile.end(), [](const PointF& a, const PointF& b) { return a.x() < b.x(); });

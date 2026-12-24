@@ -40815,6 +40815,11 @@ The score will be saved as:
         <translation>重置音符间距</translation>
     </message>
     <message>
+        <location filename="../../src/inspector/models/notation/symbols/usersymbolsettingsmodel.cpp" line="185"/>
+        <source>Change text of line</source>
+        <translation>更改线条文本</translation>
+    </message>
+    <message>
         <location filename="../../src/inspector/models/notation/symbols/usersymbolsettingsmodel.cpp" line="165"/>
         <source>Attach line</source>
         <translation>更改线条附着方式</translation>
@@ -62583,6 +62588,11 @@ The score will be saved as:
         <translation>二全音符</translation>
     </message>
     <message>
+        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="360"/>
+        <source>Middle</source>
+        <translation>中间</translation>
+    </message>
+    <message>
         <location filename="../../src/symbols/view/symboleditormodel.cpp" line="319"/>
         <source>Plain</source>
         <translation>普通</translation>
@@ -63575,6 +63585,11 @@ The score will be saved as:
         <location filename="../../src/symbols/internal/symbolnames.cpp" line="193"/>
         <source>Wide vibrato line</source>
         <translation>宽颤音线</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="194"/>
+        <source>Time bracket</source>
+        <translation>时长括号</translation>
     </message>
     <message>
         <location filename="../../src/symbols/internal/symbolnames.cpp" line="194"/>

@@ -70,8 +70,8 @@ public:
     static std::vector<EngravingItem*> addSymbols(Score* score, const Place& place, const std::vector<SymbolDefinitionPtr>& symbols,
                                                   bool lasts = false, const std::vector<SymbolDefinitionPtr>& plainLines = {});
 
-    //! A line from the beginning of the place to its end
-    static EngravingItem* addLine(Score* score, const Place& place, const SymbolDefinitionPtr& line);
+    //! A line from the beginning of the place to its end. \p text: in its middle, instead of the one of the definition
+    static EngravingItem* addLine(Score* score, const Place& place, const SymbolDefinitionPtr& line, const String& text = String());
 
     //! Around the place. \p measures: for how many measures after it a box goes on.
     //! \p hideRests: the rests under the line that tells so are made invisible

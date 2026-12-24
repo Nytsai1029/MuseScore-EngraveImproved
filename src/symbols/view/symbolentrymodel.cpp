@@ -25,11 +25,13 @@
 
 #include "engraving/dom/engravingitem.h"
 #include "engraving/iengravingfont.h"
+#include "engraving/symbols/symboldrawing.h"
 #include "notation/inotation.h"
 #include "translation.h"
 
 #include "../internal/glyphsymbols.h"
 #include "../internal/symbolnames.h"
+#include "scorestyle.h"
 
 using namespace mu::symbols;
 using namespace mu::engraving;
@@ -223,7 +225,14 @@ QVariant SymbolEntryModel::data(const QModelIndex& index, int role) const
     case StepsRole: {
         QVariantList steps;
         for (const SymbolDefinitionPtr& definition : entry.steps) {
-            steps << QVariantMap { { "name", SymbolNames::displayName(*definition) }, { "definition", QVariant::fromValue(definition) } };
+            SymbolDefinitionPtr shown = definition;
+            if (!entry.text.empty()) {
+                SymbolDefinition line = *definition;
+                line.body.setMiddleText(SymbolDrawing::middleText(entry.text, SymbolDrawing::params(currentScoreStyle(globalContext().get()),
+                                                                                                   SPATIUM20)));
+                shown = std::make_shared<const SymbolDefinition>(line);
+            }
+            steps << QVariantMap { { "name", SymbolNames::displayName(*definition) }, { "definition", QVariant::fromValue(shown) } };
         }
         return steps;
     }

@@ -36,6 +36,7 @@ class UserSymbolSettingsModel : public AbstractInspectorModel
     Q_PROPERTY(mu::inspector::PropertyItem * placement READ placement CONSTANT)
     Q_PROPERTY(mu::inspector::PropertyItem * size READ size CONSTANT)
     Q_PROPERTY(mu::inspector::PropertyItem * angle READ angle CONSTANT)
+    Q_PROPERTY(mu::inspector::PropertyItem * lineText READ lineText CONSTANT)
     Q_PROPERTY(mu::inspector::PropertyItem * lineAnchor READ lineAnchor CONSTANT)
     Q_PROPERTY(mu::inspector::PropertyItem * isAutoHeight READ isAutoHeight CONSTANT)
     Q_PROPERTY(mu::inspector::PropertyItem * continuation READ continuation CONSTANT)
@@ -56,10 +57,12 @@ public:
     void resetProperties() override;
     void onNotationChanged(const engraving::PropertyIdSet& changedPropertyIdSet,
                            const engraving::StyleIdSet& changedStyleIdSet) override;
+    bool shouldUpdateOnEmptyPropertyAndStyleIdSets() const override { return true; } // the definition can change too
 
     PropertyItem* placement() const { return m_placement; }
     PropertyItem* size() const { return m_size; }
     PropertyItem* angle() const { return m_angle; }
+    PropertyItem* lineText() const { return m_lineText; }
     PropertyItem* lineAnchor() const { return m_lineAnchor; }
     PropertyItem* isAutoHeight() const { return m_isAutoHeight; }
     PropertyItem* continuation() const { return m_continuation; }
@@ -75,6 +78,7 @@ signals:
 
 private:
     QList<engraving::EngravingItem*> elementsOf(engraving::ElementType type) const;
+    void setLineText(const engraving::String& text);
     void attachLines(engraving::SymbolDefinition::Anchor anchor);
     void setContinuation(int measures);
 
@@ -83,6 +87,7 @@ private:
     PropertyItem* m_placement = nullptr;
     PropertyItem* m_size = nullptr;
     PropertyItem* m_angle = nullptr;
+    PropertyItem* m_lineText = nullptr;
     PropertyItem* m_lineAnchor = nullptr;
     PropertyItem* m_isAutoHeight = nullptr;
     PropertyItem* m_continuation = nullptr;

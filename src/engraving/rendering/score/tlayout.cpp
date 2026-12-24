@@ -6708,6 +6708,7 @@ void TLayout::layoutDefinedLineSegment(TextLineBaseSegment* item)
     geometry.hasStartCap = item->isSingleBeginType();
     geometry.hasEndCap = item->isSingleEndType();
     geometry.isBelow = line->placeBelow() && line->anchor() != Spanner::Anchor::NOTE;
+    geometry.text = line->beginText();
     const Measure* firstMeasure = item->system() ? item->system()->firstMeasure() : nullptr;
     if (firstMeasure && line->ticks() > Fraction(0, 1)) {
         const double ticks = line->ticks().toDouble();

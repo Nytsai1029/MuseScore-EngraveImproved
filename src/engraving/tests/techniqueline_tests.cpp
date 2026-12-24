@@ -50,6 +50,8 @@
 #include "rw/mscsaver.h"
 #include "rw/rwregister.h"
 #include "rw/xmlreader.h"
+#include "style/defaultstyle.h"
+#include "symbols/symbolinsertion.h"
 #include "symbols/symbollibrary.h"
 #include "symbols/symbolpath.h"
 
@@ -759,6 +761,230 @@ TEST_F(Engraving_TechniqueLineTests, noteAnchoredLineFollowsItsNotes)
     EXPECT_LT(geometry.end.y(), -m_spatium); // up to the higher note
     EXPECT_GT(geometry.end.x(), m_spatium);
     EXPECT_GT(boxOf(segmentOf(line)).height(), m_spatium);
+}
+
+//---------------------------------------------------------
+//   A text in the middle: 2″
+//---------------------------------------------------------
+
+static SymbolDefinition bracketDefinition(const String& text = u"2\u2033")
+{
+    SymbolDefinition definition = lineDefinition(SymbolLineBody::Type::Single, SymbolLineCap::Type::Hook);
+    definition.id = u"bracket";
+    definition.startCap.type = SymbolLineCap::Type::Hook;
+    definition.body.setMiddleText(SymbolDrawing::middleText(text, SymbolDrawing::params(DefaultStyle::defaultStyle(), SPATIUM20)));
+    return definition;
+}
+
+//! The parts of a segment from the left to the right: the hooks, the two pieces of the line and the text
+static std::vector<RectF> partsOf(const TextLineBaseSegment* segment)
+{
+    std::vector<RectF> parts;
+    const Shape shape = segment->shape();
+    for (const ShapeElement& element : shape.elements()) {
+        parts.push_back(element);
+    }
+    std::sort(parts.begin(), parts.end(), [](const RectF& a, const RectF& b) { return a.center().x() < b.center().x(); });
+    return parts;
+}
+
+TEST_F(Engraving_TechniqueLineTests, primesAreTypedInManyWays)
+{
+    static const std::vector<std::pair<const char16_t*, const char16_t*> > CASES {
+        { u"2''", u"2\u2033" }, { u"2\"", u"2\u2033" }, { u"2\u201D", u"2\u2033" }, { u"2\u2019\u2019", u"2\u2033" }, { u"2\u2033", u"2\u2033" },
+        { u"2\u2032'", u"2\u2033" }, { u"2'", u"2\u2032" }, { u"1'30''", u"1\u203230\u2033" }, { u"1'30\"", u"1\u203230\u2033" },
+        { u"ca. 5''", u"ca. 5\u2033" }, { u"5''-10''", u"5\u2033-10\u2033" }, { u"2\uFF02", u"2\u2033" },
+        { u"", u"" }, { u"free", u"free" }, { u"don't", u"don't" }, { u"the 80's", u"the 80's" }, { u"\"free\"", u"\"free\"" }, { u"'", u"'" },
+    };
+    for (const auto& [typed, expected] : CASES) {
+        EXPECT_EQ(SymbolLineBody::withPrimes(typed), String(expected)) << String(typed).toStdString();
+        EXPECT_EQ(SymbolLineBody::withPrimes(expected), String(expected)); // once is enough
+    }
+}
+
+TEST_F(Engraving_TechniqueLineTests, textStandsInTheMiddleOfTheLine)
+{
+    const TextLine* line = addLine(bracketDefinition(), 0, 4);
+    const TextLineBaseSegment* segment = segmentOf(line);
+    const SymbolLineGeometry& geometry = segment->definedLine();
+    const std::vector<RectF> parts = partsOf(segment);
+    ASSERT_EQ(parts.size(), size_t(5));
+
+    const RectF text = parts.at(2);
+    const RectF left = parts.at(1);
+    const RectF right = parts.at(3);
+    EXPECT_NEAR(text.center().x(), geometry.length() * 0.5, 0.01);
+    EXPECT_NEAR(text.center().y(), 0.0, 0.15 * m_spatium); // level with the line
+    EXPECT_NEAR(text.left() - left.right(), SymbolDrawing::MIDDLE_GAP * m_spatium, 0.01);
+    EXPECT_NEAR(right.left() - text.right(), SymbolDrawing::MIDDLE_GAP * m_spatium, 0.01);
+    EXPECT_NEAR(left.width(), right.width(), 0.01);
+    EXPECT_GT(parts.front().bottom(), 0.9 * m_spatium); // the hooks go down on both sides
+    EXPECT_NEAR(parts.back().bottom(), parts.front().bottom(), 0.01);
+
+    // It is drawn as the shape says
+    const PathRecorder::Items drawn = PathRecorder::record([&](Painter* painter) {
+        SymbolDrawing::drawLine(*line->definition(), geometry, SymbolDrawing::params(segment), painter, Color::BLACK);
+    }, DPI);
+    EXPECT_GE(drawn.size(), 5u);
+}
+
+TEST_F(Engraving_TechniqueLineTests, eachBracketCanHaveItsOwnText)
+{
+    TextLine* first = addLine(bracketDefinition(), 0, 4);
+    TextLine* second = addLine(bracketDefinition(), 4, 8);
+    const double width = partsOf(segmentOf(second)).at(2).width();
+    change([&]() { second->undoChangeProperty(Pid::BEGIN_TEXT, String(u"ca. 15\u2033"), PropertyFlags::NOSTYLE); });
+    EXPECT_EQ(first->middleText(), String(u"2\u2033"));
+    EXPECT_EQ(second->middleText(), String(u"ca. 15\u2033"));
+    EXPECT_GT(partsOf(segmentOf(second)).at(2).width(), 2.0 * width);
+    EXPECT_NEAR(partsOf(segmentOf(first)).at(2).width(), width, 0.01);
+
+    // Another text in the definition reaches the one that has none of its own
+    change([&]() {
+        m_score->undo(new ChangeSymbolDefinition(m_score.get(), u"bracket",
+                                                 std::make_shared<const SymbolDefinition>(bracketDefinition(u"free"))));
+    });
+    EXPECT_EQ(first->middleText(), String(u"free"));
+    EXPECT_EQ(second->middleText(), String(u"ca. 15\u2033"));
+    m_score->undoRedo(true, nullptr);
+
+    const std::unique_ptr<MasterScore> reopened = saveAndReopen(m_score.get(), u"technique-lines-text.mscz");
+    std::vector<String> texts;
+    for (const auto& pair : reopened->spanner()) {
+        texts.push_back(toTextLine(pair.second)->middleText());
+        EXPECT_EQ(partsOf(segmentOf(toTextLine(pair.second))).size(), size_t(5));
+    }
+    EXPECT_EQ(texts, std::vector<String>({ u"2\u2033", u"ca. 15\u2033" }));
+    EXPECT_EQ(xmlOf(reopened.get()), xmlOf(saveAndReopen(reopened.get(), u"technique-lines-text-again.mscz").get()));
+
+    m_score->undoRedo(true, nullptr);
+    EXPECT_EQ(second->middleText(), String(u"2\u2033"));
+    EXPECT_NEAR(partsOf(segmentOf(second)).at(2).width(), width, 0.01);
+}
+
+TEST_F(Engraving_TechniqueLineTests, anyLineCanHaveATextOfItsOwn)
+{
+    for (const SymbolLineBody::Type type : { SymbolLineBody::Type::Single, SymbolLineBody::Type::Double, SymbolLineBody::Type::Glyphs,
+                                             SymbolLineBody::Type::Profile }) {
+        SymbolDefinition definition = lineDefinition(type);
+        definition.id = u"line" + String::number(static_cast<int>(type));
+        definition.body.glyph = u"wiggleTrill";
+        definition.body.profile = { PointF(0.0, 0.5), PointF(1.0, 1.5) };
+        TextLine* line = addLine(definition, 0, 4);
+        const double width = boxOf(segmentOf(line)).width();
+        change([&]() { line->undoChangeProperty(Pid::BEGIN_TEXT, String(u"accel."), PropertyFlags::NOSTYLE); });
+        const SymbolLineGeometry& geometry = segmentOf(line)->definedLine();
+        EXPECT_NEAR(boxOf(segmentOf(line)).width(), width, 0.01);
+
+        // Nothing of the line is where the text is
+        const double middle = geometry.length() * 0.5;
+        double widest = 0.0;
+        for (const RectF& part : partsOf(segmentOf(line))) {
+            if (part.left() < middle && part.right() > middle - m_spatium) {
+                EXPECT_LT(part.width(), 7.0 * m_spatium);
+                widest = std::max(widest, part.width());
+            }
+        }
+        EXPECT_GT(widest, 2.0 * m_spatium);
+        change([&]() { m_score->undoRemoveElement(line); });
+    }
+}
+
+TEST_F(Engraving_TechniqueLineTests, textWithoutRoomStandsBesideTheLine)
+{
+    TextLine* line = addLine(bracketDefinition(), 0, 1);
+    change([&]() { line->undoChangeProperty(Pid::BEGIN_TEXT, String(u"as long as possible"), PropertyFlags::NOSTYLE); });
+    for (const PlacementV placement : { PlacementV::ABOVE, PlacementV::BELOW }) {
+        change([&]() { line->undoChangeProperty(Pid::PLACEMENT, placement, PropertyFlags::UNSTYLED); });
+        const TextLineBaseSegment* segment = segmentOf(line);
+        const double lineWidth = 0.15 * m_spatium;
+        RectF text;
+        bool isWhole = false;
+        for (const RectF& part : partsOf(segment)) {
+            text = part.width() > text.width() ? part : text;
+            isWhole = isWhole || std::abs(part.width() - segment->definedLine().length()) < 0.01;
+        }
+        EXPECT_TRUE(isWhole);
+        // On the other side than the hooks, and so than the staff
+        EXPECT_TRUE(placement == PlacementV::ABOVE ? text.bottom() < -lineWidth : text.top() > lineWidth);
+    }
+}
+
+TEST_F(Engraving_TechniqueLineTests, textStandsInOneSystemOnly)
+{
+    // Six measures: two in the first system, four in the second one
+    const TextLine* line = addLine(bracketDefinition(), 8, 32);
+    ASSERT_EQ(line->spannerSegments().size(), size_t(2));
+    EXPECT_EQ(partsOf(segmentOf(line, 0)).size(), size_t(2)); // a hook and the line
+    EXPECT_EQ(partsOf(segmentOf(line, 1)).size(), size_t(4)); // two pieces, the text and a hook
+
+    // The middle is exactly where the system ends
+    const TextLine* even = addLine(bracketDefinition(), 8, 24);
+    EXPECT_EQ(partsOf(segmentOf(even, 0)).size() + partsOf(segmentOf(even, 1)).size(), size_t(6));
+}
+
+TEST_F(Engraving_TechniqueLineTests, partsAndCopiesHaveTheText)
+{
+    TextLine* line = addLine(bracketDefinition(), 0, 4);
+    change([&]() { line->undoChangeProperty(Pid::BEGIN_TEXT, String(u"5\u2033"), PropertyFlags::NOSTYLE); });
+    Score* part = TestUtils::createPart(m_score.get());
+    ASSERT_TRUE(part);
+    part->doLayout();
+    ASSERT_TRUE(firstLine(part));
+    EXPECT_EQ(firstLine(part)->middleText(), String(u"5\u2033"));
+    change([&]() { line->undoChangeProperty(Pid::BEGIN_TEXT, String(u"7\u2033"), PropertyFlags::NOSTYLE); });
+    EXPECT_EQ(firstLine(part)->middleText(), String(u"7\u2033"));
+
+    m_score->select(line->frontSegment());
+    ByteArray data = m_score->selection().mimeData();
+    const std::unique_ptr<MasterScore> other(ScoreRW::readScore(SCORE));
+    other->select(toChord(other->tick2segment(Fraction(2, 1), false, SegmentType::ChordRest)->element(VOICES))->upNote());
+    other->startCmd(TranslatableString::untranslatable("Technique line tests"));
+    other->cmdPasteSymbol(data, nullptr);
+    other->endCmd();
+    ASSERT_TRUE(firstLine(other.get()));
+    EXPECT_EQ(firstLine(other.get())->middleText(), String(u"7\u2033"));
+
+    // From beats to notes
+    TextLineBase* onNotes = nullptr;
+    change([&]() { onNotes = SymbolInsertion::attachLine(line, SymbolDefinition::Anchor::Note); });
+    ASSERT_TRUE(onNotes && onNotes->isNoteLine());
+    EXPECT_EQ(onNotes->middleText(), String(u"7\u2033"));
+}
+
+TEST_F(Engraving_TechniqueLineTests, highNotesKeepClearOfTheText)
+{
+    const TextLine* line = addLine(bracketDefinition(), 0, 4);
+    const std::vector<RectF> parts = partsOf(segmentOf(line));
+    ASSERT_EQ(parts.size(), size_t(5));
+    for (int beat = 0; beat < 4; ++beat) {
+        for (const RectF& part : parts) {
+            EXPECT_FALSE(part.translated(segmentOf(line)->pagePos()).intersects(boxOf(noteAt(beat)))) << beat;
+        }
+    }
+}
+
+TEST_F(Engraving_TechniqueLineTests, officialGetsTheTextToo)
+{
+    // Official has no line with a text in its middle
+    const RectF wanted = boxOf(segmentOf(addLine(bracketDefinition(), 0, 4)));
+    const OfficialExportReport report = OfficialLayoutBaker::bake(m_score.get());
+    EXPECT_EQ(report.dropped.at(DroppedFeature::SymbolsAsImages), 1);
+    const std::unique_ptr<MasterScore> reopened = saveAndReopen(m_score.get(), u"technique-lines-official-text.mscz");
+    ASSERT_TRUE(reopened);
+    EXPECT_FALSE(firstLine(reopened.get()));
+    reopened->setOfficialCompat(true);
+    reopened->setLayoutAll();
+    reopened->doLayout();
+    size_t images = 0;
+    for (const EngravingItem* item : LayoutSnapshot::laidOutItems(reopened.get())) {
+        if (item->isImage()) {
+            ++images;
+            EXPECT_NEAR(boxOf(item).x(), wanted.x(), 0.05 * m_spatium);
+            EXPECT_NEAR(boxOf(item).y(), wanted.y(), 0.05 * m_spatium);
+        }
+    }
+    EXPECT_EQ(images, size_t(1));
 }
 
 //---------------------------------------------------------

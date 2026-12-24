@@ -255,3 +255,28 @@ TEST_F(Symbols_EditorModelTests, plainLinesOfTechniquesCanBeChanged)
     EXPECT_TRUE(m_service->remove(duration));
     EXPECT_EQ(m_service->plainLines().back()->body.dash, LineType::DASHED);
 }
+
+TEST_F(Symbols_EditorModelTests, lineGetsATextInItsMiddle)
+{
+    open(String(), static_cast<int>(SymbolKind::Line));
+    EXPECT_TRUE(value("line.text").toString().isEmpty());
+    const int parts = static_cast<int>(m_model->parts().size());
+    m_model->setValue("line.text", "3''");
+    EXPECT_EQ(value("line.text").toString(), QString::fromUtf8("3″"));
+    ASSERT_GT(m_model->parts().size(), parts); // it can be drawn too
+
+    // Its size stays when the text is another one
+    m_model->setPart(static_cast<int>(SymbolEditorDocument::Part::Middle));
+    ASSERT_TRUE(m_model->document()->hasLayers());
+    m_model->document()->selectAll();
+    m_model->setValue("layer.fontSize", 20.0);
+    m_model->setValue("line.text", "free");
+    ASSERT_EQ(m_model->document()->definition().body.middle.size(), size_t(1));
+    EXPECT_EQ(m_model->document()->definition().body.middle.front().fontSize, 20.0);
+
+    m_model->setValue("line.text", QString());
+    EXPECT_EQ(m_model->parts().size(), parts);
+    EXPECT_EQ(m_model->document()->part(), SymbolEditorDocument::Part::Main);
+    m_model->undo(); // both texts are one step: they were typed one after the other
+    EXPECT_EQ(value("line.text").toString(), QString::fromUtf8("3″"));
+}
