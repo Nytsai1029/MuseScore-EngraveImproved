@@ -131,10 +131,8 @@ void SymbolLegend::add(Score* score, const String& title, const std::vector<Entr
 
     TBox* last = nullptr;
     for (const Entry& entry : entries) {
-        String text = u"<b>" + TextBase::plainToXmlText(entry.name) + u"</b>";
-        if (!entry.description.empty()) {
-            text += u"\n" + TextBase::plainToXmlText(entry.description);
-        }
+        const String description = entry.description.empty() ? String() : u"\n" + entry.description;
+        const String text = u"<b>" + TextBase::plainToXmlText(entry.name) + u"</b>" + TextBase::plainToXmlText(description);
         TBox* frame = addFrame(text);
         frame->setLeftMargin(margin);
         frame->setTopMargin(SPACE_BETWEEN_ENTRIES);

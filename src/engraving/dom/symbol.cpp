@@ -151,6 +151,11 @@ SymbolDefinitionPtr Symbol::definition() const
     return m_definitionId.empty() ? nullptr : score()->masterScore()->symbolLibrary()->definition(m_definitionId);
 }
 
+bool Symbol::allowTimeAnchor() const
+{
+    return !m_definitionId.empty() && explicitParent() && explicitParent()->isSegment();
+}
+
 void Symbol::setDefinitionId(const String& id)
 {
     if (m_definitionId == id) {
