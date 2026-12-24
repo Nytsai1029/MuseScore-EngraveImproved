@@ -35,6 +35,8 @@
 #include "undo.h"
 
 #include "iengravingfont.h"
+#include "officialexport/forkfeatureconverter.h"
+#include "symbols/symbollibrary.h"
 
 #include "arpeggio.h"
 #include "bend.h"
@@ -3285,6 +3287,31 @@ void ChangeMetaTags::flip(EditData*)
     std::map<String, String> t = score->metaTags();
     score->setMetaTags(metaTags);
     metaTags = t;
+}
+
+//---------------------------------------------------------
+//   ChangeSymbolDefinition::flip
+//---------------------------------------------------------
+
+void ChangeSymbolDefinition::flip(EditData*)
+{
+    SymbolLibrary* library = m_score->symbolLibrary();
+    const SymbolDefinitionPtr before = library->definition(m_id);
+    if (m_definition) {
+        library->setDefinition(m_definition);
+    } else {
+        library->removeDefinition(m_id);
+    }
+
+    for (Score* score : m_score->scoreList()) {
+        ForkFeatureConverter::forEachItem(score, [this, &before](EngravingItem* item) {
+            if (symbolDefinitionIdOf(item) == m_id) {
+                symbolDefinitionChanged(item, before, m_definition);
+            }
+        });
+        score->setLayoutAll();
+    }
+    m_definition = before;
 }
 
 //---------------------------------------------------------

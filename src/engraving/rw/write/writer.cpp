@@ -22,6 +22,8 @@
 #include "writer.h"
 
 #include "../types/types.h"
+#include "../../symbols/symboldefinitionrw.h"
+#include "../../symbols/symbollibrary.h"
 
 #include "dom/score.h"
 #include "dom/masterscore.h"
@@ -192,6 +194,11 @@ void Writer::write(Score* score, XmlWriter& xml, WriteContext& ctx, compat::Writ
         if ((!MScore::testMode && !MScore::saveTemplateMode) || (t.first != "platform" && t.first != "creationDate")) {
             xml.tag("metaTag", { { "name", t.first.toXmlEscaped() } }, t.second);
         }
+    }
+
+    const SymbolLibrary* symbols = score->masterScore()->symbolLibrary();
+    if (!symbols->isEmpty() && !score->officialCompat()) {
+        SymbolDefinitionRW::write(xml, symbols->withReferences(SymbolLibrary::usedIds(score)));
     }
 
     if (score->m_scoreOrder.isValid()) {

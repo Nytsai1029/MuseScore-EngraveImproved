@@ -34,6 +34,7 @@
 #include "iengravingfont.h"
 #include "types/typesconv.h"
 #include "types/symnames.h"
+#include "symbols/symboldrawing.h"
 #include "dom/score.h"
 #include "dom/utils.h"
 
@@ -6079,6 +6080,11 @@ void TLayout::layoutSymbol(const Symbol* item, Symbol::LayoutData* ldata, const 
         return;
     }
 
+    if (!item->definitionId().empty()) {
+        layoutDefinedSymbol(item, ldata);
+        return;
+    }
+
     LD_INDEPENDENT;
 
     if (ldata->isValid()) {
@@ -6129,6 +6135,73 @@ void TLayout::layoutSymbol(const Symbol* item, Symbol::LayoutData* ldata, const 
             break;
         }
     }
+}
+
+//! The notes or the rest above whose beat a symbol stands: from where to where they reach
+static std::pair<double, double> widthAtBeat(const Segment* segment, track_idx_t track)
+{
+    const EngravingItem* element = segment->element(track);
+    if (!element) {
+        element = segment->elementAt(trackZeroVoice(track));
+    }
+    if (element && element->isChord()) {
+        const Chord* chord = toChord(element);
+        const Note* note = chord->up() ? chord->downNote() : chord->upNote();
+        const double x = chord->pos().x() + note->pos().x() + note->bboxXShift();
+        return { x, x + note->headBodyWidth() };
+    }
+    if (element && element->isRest() && !toRest(element)->isFullMeasureRest()) {
+        const RectF box = element->ldata()->bbox().translated(element->pos());
+        return { box.left(), box.right() };
+    }
+    return { 0.0, element ? element->symWidth(SymId::noteheadBlack) : 0.0 };
+}
+
+//! A symbol of the user. On a beat it stands above or below the staff; on a note, the point it is
+//! attached by lies in the middle of the notehead
+void TLayout::layoutDefinedSymbol(const Symbol* item, Symbol::LayoutData* ldata)
+{
+    if (item->staff()) {
+        ldata->setMag(item->staff()->staffMag(item->tick()));
+    }
+
+    const SymbolDefinitionPtr definition = item->definition();
+    const EngravingItem* parent = item->parentItem();
+    const double spatium = item->spatium();
+
+    Shape shape(Shape::Type::Composite);
+    if (definition) {
+        shape = SymbolDrawing::shape(definition->layers, SymbolDrawing::params(item), item);
+    }
+    if (shape.empty()) {
+        shape.add(SymbolDrawing::placeholder(spatium), item);
+    }
+    ldata->setShape(shape);
+
+    const RectF box = shape.bbox();
+    PointF pos;
+    if (parent->isNote()) {
+        const Note* note = toNote(parent);
+        pos.setX(note->bboxXShift() + note->headBodyWidth() * 0.5);
+    } else if (parent->isSegment()) {
+        const auto [left, right] = widthAtBeat(toSegment(parent), item->track());
+        switch (definition ? definition->align : AlignH::HCENTER) {
+        case AlignH::LEFT:
+            pos.setX(left - box.left());
+            break;
+        case AlignH::HCENTER:
+            pos.setX((left + right) * 0.5 - box.center().x());
+            break;
+        case AlignH::RIGHT:
+            pos.setX(right - box.right());
+            break;
+        }
+
+        const double distance = item->minDistance().val() * spatium;
+        const double staffHeight = item->staff() ? item->staff()->staffHeight(item->tick()) : 0.0;
+        pos.setY(item->placeAbove() ? -distance - box.bottom() : staffHeight + distance - box.top());
+    }
+    ldata->setPos(pos);
 }
 
 void TLayout::layoutFSymbol(const FSymbol* item, FSymbol::LayoutData* ldata)

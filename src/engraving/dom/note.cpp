@@ -1746,7 +1746,16 @@ EngravingItem* Note::drop(EditData& data)
     case ElementType::REHEARSAL_MARK:
         return ch->drop(data);
 
-    case ElementType::SYMBOL:
+    case ElementType::SYMBOL: {
+        const SymbolDefinitionPtr definition = toSymbol(e)->definition();
+        if (definition && definition->anchor == SymbolDefinition::Anchor::Beat) {
+            return ch->drop(data);
+        }
+        e->setParent(this);
+        score()->undoAddElement(e);
+        return e;
+    }
+
     case ElementType::IMAGE:
         e->setParent(this);
         score()->undoAddElement(e);

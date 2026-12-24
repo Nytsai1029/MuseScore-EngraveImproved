@@ -421,6 +421,10 @@ bool Autoplace::itemsShouldIgnoreEachOther(const EngravingItem* itemToAutoplace,
         return true;
     }
 
+    if (type1 == ElementType::SYMBOL && type2 == ElementType::SYMBOL) {
+        return false; // the user's symbols stack up, others are not placed automatically
+    }
+
     if (type1 == type2) {
         // Items of same type should ignore each other in most cases
         static const std::set<ElementType> TEXT_BASED_TYPES_WHICH_IGNORE_EACH_OTHER {

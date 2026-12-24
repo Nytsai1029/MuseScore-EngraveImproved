@@ -27,6 +27,7 @@
 #include "types/typesconv.h"
 #include "style/style.h"
 #include "style/defaultstyle.h"
+#include "symbols/symboldrawing.h"
 
 #include "dom/accidental.h"
 #include "dom/actionicon.h"
@@ -2887,6 +2888,17 @@ void TDraw::draw(const StringTunings* item, Painter* painter)
 void TDraw::draw(const Symbol* item, Painter* painter)
 {
     TRACE_DRAW_ITEM;
+
+    if (!item->definitionId().empty()) {
+        const SymbolDefinitionPtr definition = item->definition();
+        if (definition && !definition->layers.empty()) {
+            SymbolDrawing::draw(definition->layers, SymbolDrawing::params(item), painter, item->curColor());
+        } else if (!item->score()->printing()) {
+            SymbolDrawing::drawPlaceholder(item->spatium(), painter, item->configuration()->invisibleColor());
+        }
+        return;
+    }
+
     bool tabStaff = item->staff() ? item->staff()->isTabStaff(item->tick()) : false;
 
     if (!item->isNoteDot() || !tabStaff) {

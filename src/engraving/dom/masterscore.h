@@ -41,6 +41,7 @@ struct LayoutFingerprintReport;
 class MscReader;
 class MscWriter;
 class MscLoader;
+class SymbolLibrary;
 }
 
 namespace mu::engraving::compat {
@@ -131,6 +132,8 @@ public:
     const LayoutFingerprintReport& layoutFingerprintReport() const;
     muse::async::Notification layoutFingerprintReportChanged() const;
     LayoutFingerprintCheck* layoutFingerprintCheck() const { return m_layoutFingerprintCheck.get(); }
+    //! The definitions of the user's symbols, for this score and its parts
+    SymbolLibrary* symbolLibrary() const { return m_symbolLibrary.get(); }
     //! Of the score being laid out, master or part. Not owned.
     const SegmentPins* segmentPins() const { return m_segmentPins; }
     void setSegmentPins(const SegmentPins* pins) { m_segmentPins = pins; }
@@ -270,6 +273,7 @@ private:
     bool m_officialCompat = false;
     int m_forkFormatVersion = 0;
     std::unique_ptr<LayoutFingerprintCheck> m_layoutFingerprintCheck;
+    std::unique_ptr<SymbolLibrary> m_symbolLibrary;
     const SegmentPins* m_segmentPins = nullptr;
 
     CmdState m_cmdState;       // modified during cmd processing

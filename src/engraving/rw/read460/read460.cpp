@@ -24,6 +24,8 @@
 #include <algorithm>
 
 #include "../types/types.h"
+#include "../../symbols/symboldefinitionrw.h"
+#include "../../symbols/symbollibrary.h"
 
 #include "dom/anchors.h"
 #include "dom/audio.h"
@@ -183,6 +185,13 @@ bool Read460::readScore410(Score* score, XmlReader& e, ReadContext& ctx)
         } else if (tag == "metaTag") {
             String name = e.attribute("name");
             score->setMetaTag(name, e.readText());
+        } else if (tag == SymbolDefinitionRW::LIST_TAG) {
+            SymbolLibrary* library = score->masterScore()->symbolLibrary();
+            for (const SymbolDefinitionPtr& definition : SymbolDefinitionRW::read(e)) {
+                if (!library->definition(definition->id)) { // a part has the ones of its master
+                    library->setDefinition(definition);
+                }
+            }
         } else if (tag == "Order") {
             ScoreOrder order;
             order.read(e);

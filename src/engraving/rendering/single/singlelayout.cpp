@@ -27,6 +27,7 @@
 #include "draw/fontmetrics.h"
 
 #include "types/typesconv.h"
+#include "symbols/symboldrawing.h"
 #include "types/symnames.h"
 
 #include "compat/dummyelement.h"
@@ -1597,7 +1598,9 @@ void SingleLayout::layout(StringTunings* item, const Context& ctx)
 void SingleLayout::layout(Symbol* item, const Context&)
 {
     RectF bbox = item->symBbox(item->sym());
-    if (item->isKeyboardHandBracketSymbol()) {
+    if (const SymbolDefinitionPtr definition = item->definition()) {
+        bbox = SymbolDrawing::shape(definition->layers, SymbolDrawing::params(item)).bbox();
+    } else if (item->isKeyboardHandBracketSymbol()) {
         bbox = item->keyboardHandBracketBBox();
     } else if (item->isTimeSigBracketSymbol()) {
         bbox = item->timeSigBracketBBox();

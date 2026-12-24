@@ -531,6 +531,8 @@ enum class Pid {
 
     TEXT_SLANT_ANGLE, // degrees, positive rises to the right; only applied to text with DIAGONAL set
 
+    SYMBOL_DEFINITION, // the id of a definition in the SymbolLibrary of the score: what the item looks like
+
     END
 };
 

@@ -18991,6 +18991,16 @@ Fret %1 on strings %2</source>
         <source>Gaps in ties across key or time signatures</source>
         <translation>穿过调号或拍号时的延音线留白</translation>
     </message>
+    <message>
+        <location filename="../../src/engraving/officialexport/upstreamformat.cpp" line="98"/>
+        <source>Custom symbols, which are saved as images</source>
+        <translation>自定义符号（以图像形式保存）</translation>
+    </message>
+    <message>
+        <location filename="../../src/engraving/officialexport/upstreamformat.cpp" line="100"/>
+        <source>Custom symbols whose definition is missing</source>
+        <translation>缺少定义的自定义符号</translation>
+    </message>
 </context>
 <context>
     <name>engraving/ottavatype</name>
@@ -21031,6 +21041,11 @@ Fret %1 on strings %2</source>
         <location filename="../../src/engraving/dom/property.cpp" line="516"/>
         <source>slant angle</source>
         <translation>倾斜角度</translation>
+    </message>
+    <message>
+        <location filename="../../src/engraving/dom/property.cpp" line="522"/>
+        <source>symbol definition</source>
+        <translation>符号定义</translation>
     </message>
     <message>
         <location filename="../../src/engraving/dom/property.cpp" line="92"/>

@@ -13480,8 +13480,8 @@ Published under the &lt;a href=&quot;%1&quot;&gt;GNU General Public License vers
         <location filename="../../src/engraving/dom/barline.cpp" line="1187"/>
         <location filename="../../src/engraving/dom/chordrest.cpp" line="1092"/>
         <location filename="../../src/engraving/dom/chordrest.cpp" line="1103"/>
-        <location filename="../../src/engraving/dom/note.cpp" line="3645"/>
-        <location filename="../../src/engraving/dom/note.cpp" line="3657"/>
+        <location filename="../../src/engraving/dom/note.cpp" line="3654"/>
+        <location filename="../../src/engraving/dom/note.cpp" line="3666"/>
         <location filename="../../src/engraving/dom/segment.cpp" line="2717"/>
         <source>Start of %1</source>
         <translation type="unfinished">Start of %1</translation>
@@ -13490,8 +13490,8 @@ Published under the &lt;a href=&quot;%1&quot;&gt;GNU General Public License vers
         <location filename="../../src/engraving/dom/barline.cpp" line="1190"/>
         <location filename="../../src/engraving/dom/chordrest.cpp" line="1095"/>
         <location filename="../../src/engraving/dom/chordrest.cpp" line="1105"/>
-        <location filename="../../src/engraving/dom/note.cpp" line="3649"/>
-        <location filename="../../src/engraving/dom/note.cpp" line="3665"/>
+        <location filename="../../src/engraving/dom/note.cpp" line="3658"/>
+        <location filename="../../src/engraving/dom/note.cpp" line="3674"/>
         <location filename="../../src/engraving/dom/segment.cpp" line="2732"/>
         <source>End of %1</source>
         <translation type="unfinished">End of %1</translation>
@@ -13800,102 +13800,102 @@ Fret %1 on strings %2</translation>
         <translation type="unfinished">%1 (sounding as %2%3)</translation>
     </message>
     <message>
-        <location filename="../../src/engraving/dom/note.cpp" line="2273"/>
+        <location filename="../../src/engraving/dom/note.cpp" line="2282"/>
         <source>Acciaccatura</source>
         <translation type="unfinished">Acciaccatura</translation>
     </message>
     <message>
-        <location filename="../../src/engraving/dom/note.cpp" line="2275"/>
+        <location filename="../../src/engraving/dom/note.cpp" line="2284"/>
         <source>Appoggiatura</source>
         <translation type="unfinished">Appoggiatura</translation>
     </message>
     <message>
-        <location filename="../../src/engraving/dom/note.cpp" line="2279"/>
+        <location filename="../../src/engraving/dom/note.cpp" line="2288"/>
         <source>Grace note after</source>
         <translation type="unfinished">Grace note after</translation>
     </message>
     <message>
-        <location filename="../../src/engraving/dom/note.cpp" line="2283"/>
+        <location filename="../../src/engraving/dom/note.cpp" line="2292"/>
         <source>Grace note before</source>
         <translation type="unfinished">Grace note before</translation>
     </message>
     <message>
-        <location filename="../../src/engraving/dom/note.cpp" line="2285"/>
+        <location filename="../../src/engraving/dom/note.cpp" line="2294"/>
         <source>Note</source>
         <translation type="unfinished">Note</translation>
     </message>
     <message>
-        <location filename="../../src/engraving/dom/note.cpp" line="3552"/>
-        <location filename="../../src/engraving/dom/note.cpp" line="3590"/>
+        <location filename="../../src/engraving/dom/note.cpp" line="3561"/>
+        <location filename="../../src/engraving/dom/note.cpp" line="3599"/>
         <location filename="../../src/engraving/dom/rest.cpp" line="542"/>
         <location filename="../../src/engraving/dom/rest.cpp" line="554"/>
         <source>Voice: %1</source>
         <translation type="unfinished">Voice: %1</translation>
     </message>
     <message>
-        <location filename="../../src/engraving/dom/note.cpp" line="3560"/>
+        <location filename="../../src/engraving/dom/note.cpp" line="3569"/>
         <source>(on %1‰ off %2‰)</source>
         <extracomment>Note-on and note-off times relative to note duration, expressed in thousandths (per mille)</extracomment>
         <translation type="unfinished">(on %1‰ off %2‰)</translation>
     </message>
     <message>
-        <location filename="../../src/engraving/dom/note.cpp" line="3566"/>
-        <location filename="../../src/engraving/dom/note.cpp" line="3595"/>
+        <location filename="../../src/engraving/dom/note.cpp" line="3575"/>
+        <location filename="../../src/engraving/dom/note.cpp" line="3604"/>
         <source>Beat slash</source>
         <translation type="unfinished">Beat slash</translation>
     </message>
     <message>
-        <location filename="../../src/engraving/dom/note.cpp" line="3566"/>
-        <location filename="../../src/engraving/dom/note.cpp" line="3595"/>
+        <location filename="../../src/engraving/dom/note.cpp" line="3575"/>
+        <location filename="../../src/engraving/dom/note.cpp" line="3604"/>
         <source>Rhythm slash</source>
         <translation type="unfinished">Rhythm slash</translation>
     </message>
     <message>
-        <location filename="../../src/engraving/dom/note.cpp" line="3570"/>
-        <location filename="../../src/engraving/dom/note.cpp" line="3599"/>
+        <location filename="../../src/engraving/dom/note.cpp" line="3579"/>
+        <location filename="../../src/engraving/dom/note.cpp" line="3608"/>
         <source>%1; String: %2; Fret: %3</source>
         <translation type="unfinished">%1; String: %2; Fret: %3</translation>
     </message>
     <message>
-        <location filename="../../src/engraving/dom/note.cpp" line="3576"/>
+        <location filename="../../src/engraving/dom/note.cpp" line="3585"/>
         <source>%1; Pitch: %2; Duration: %3%4%5</source>
         <translation type="unfinished">%1; Pitch: %2; Duration: %3%4%5</translation>
     </message>
     <message>
-        <location filename="../../src/engraving/dom/note.cpp" line="3605"/>
+        <location filename="../../src/engraving/dom/note.cpp" line="3614"/>
         <source>%1 head %2</source>
         <extracomment>head as in note head. %1 is head type (circle, cross, etc.). %2 is pitch (e.g. Db4).</extracomment>
         <translation type="unfinished">%1 head %2</translation>
     </message>
     <message>
-        <location filename="../../src/engraving/dom/note.cpp" line="3607"/>
+        <location filename="../../src/engraving/dom/note.cpp" line="3616"/>
         <location filename="../../src/engraving/dom/rest.cpp" line="557"/>
         <source>Cross-staff above</source>
         <translation type="unfinished">Cross-staff above</translation>
     </message>
     <message>
-        <location filename="../../src/engraving/dom/note.cpp" line="3609"/>
+        <location filename="../../src/engraving/dom/note.cpp" line="3618"/>
         <location filename="../../src/engraving/dom/rest.cpp" line="559"/>
         <source>Cross-staff below</source>
         <translation type="unfinished">Cross-staff below</translation>
     </message>
     <message>
-        <location filename="../../src/engraving/dom/note.cpp" line="3613"/>
+        <location filename="../../src/engraving/dom/note.cpp" line="3622"/>
         <source>too low</source>
         <translation type="unfinished">too low</translation>
     </message>
     <message>
-        <location filename="../../src/engraving/dom/note.cpp" line="3615"/>
+        <location filename="../../src/engraving/dom/note.cpp" line="3624"/>
         <source>too high</source>
         <translation type="unfinished">too high</translation>
     </message>
     <message>
-        <location filename="../../src/engraving/dom/note.cpp" line="3617"/>
+        <location filename="../../src/engraving/dom/note.cpp" line="3626"/>
         <source>too low for amateurs</source>
         <translation type="unfinished">too low for amateurs</translation>
     </message>
     <message>
-        <location filename="../../src/engraving/dom/note.cpp" line="3619"/>
+        <location filename="../../src/engraving/dom/note.cpp" line="3628"/>
         <source>too high for amateurs</source>
         <translation type="unfinished">too high for amateurs</translation>
     </message>
@@ -19694,6 +19694,16 @@ Fret %1 on strings %2</translation>
         <source>Gaps in ties across key or time signatures</source>
         <translation type="unfinished">Gaps in ties across key or time signatures</translation>
     </message>
+    <message>
+        <location filename="../../src/engraving/officialexport/upstreamformat.cpp" line="98"/>
+        <source>Custom symbols, which are saved as images</source>
+        <translation type="unfinished">Custom symbols, which are saved as images</translation>
+    </message>
+    <message>
+        <location filename="../../src/engraving/officialexport/upstreamformat.cpp" line="100"/>
+        <source>Custom symbols whose definition is missing</source>
+        <translation type="unfinished">Custom symbols whose definition is missing</translation>
+    </message>
 </context>
 <context>
     <name>engraving/ottavatype</name>
@@ -21749,6 +21759,11 @@ Fret %1 on strings %2</translation>
         <location filename="../../src/engraving/dom/property.cpp" line="520"/>
         <source>slant angle</source>
         <translation type="unfinished">slant angle</translation>
+    </message>
+    <message>
+        <location filename="../../src/engraving/dom/property.cpp" line="522"/>
+        <source>symbol definition</source>
+        <translation type="unfinished">symbol definition</translation>
     </message>
 </context>
 <context>
@@ -26111,7 +26126,7 @@ Fret %1 on strings %2</translation>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoAllValuesView.qml" line="314"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="171"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="178"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="214"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="215"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="151"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="154"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoTextStylesView.qml" line="241"/>
@@ -49050,7 +49065,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
     </message>
     <message>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewCard.qml" line="577"/>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="348"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="349"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TremolosPage.qml" line="158"/>
         <source>Default</source>
         <translation type="unfinished">Default</translation>
@@ -50122,7 +50137,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">On</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="347"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="348"/>
         <source>Default: %1</source>
         <translation type="unfinished">Default: %1</translation>
     </message>
@@ -50135,32 +50150,32 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Preview</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="423"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="424"/>
         <source>Live score sync is paused — preview shows buffered edits until applied or OK.</source>
         <translation type="unfinished">Live score sync is paused — preview shows buffered edits until applied or OK.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="456"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="457"/>
         <source>Playback option — affects audio playback only and does not change score engraving.</source>
         <translation type="unfinished">Playback option — affects audio playback only and does not change score engraving.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="458"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="459"/>
         <source>No live preview is available for this option.</source>
         <translation type="unfinished">No live preview is available for this option.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="319"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="320"/>
         <source>Show control points &amp; guides</source>
         <translation type="unfinished">Show control points &amp; guides</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="321"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="322"/>
         <source>Show guides &amp; handle</source>
         <translation type="unfinished">Show guides &amp; handle</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="322"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="323"/>
         <source>Show change guides</source>
         <translation type="unfinished">Show change guides</translation>
     </message>
@@ -50174,27 +50189,27 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Drag the blue handle on the preview to adjust.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="324"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="325"/>
         <source>Hold to preview: %1</source>
         <translation type="unfinished">Hold to preview: %1</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="325"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="326"/>
         <source>Hold to preview change</source>
         <translation type="unfinished">Hold to preview change</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="327"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="328"/>
         <source>Hold for default: %1</source>
         <translation type="unfinished">Hold for default: %1</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="328"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="329"/>
         <source>Hold to compare default</source>
         <translation type="unfinished">Hold to compare default</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="560"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoPreviewPane.qml" line="561"/>
         <source>This music does not show the option.</source>
         <translation type="unfinished">This music does not show the option.</translation>
     </message>

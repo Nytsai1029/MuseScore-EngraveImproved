@@ -50,6 +50,8 @@ private:
     void pinBeams();
     void splitSlurs();
     void pinDirections();
+    void convertSymbols();
+    void replaceByImage(EngravingItem* item);
     void stripStyle();
     void stripItems();
     void stripItem(EngravingItem* item);

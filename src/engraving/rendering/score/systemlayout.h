@@ -143,6 +143,7 @@ private:
         std::vector<HarpPedalDiagram*> harpDiagrams;
         std::vector<FretDiagram*> fretDiagrams;
         std::vector<StaffText*> staffText;
+        std::vector<Symbol*> definedSymbols; // the ones that stand for a symbol of the user
         std::vector<InstrumentChange*> instrChanges;
         std::vector<SystemText*> systemText;
         std::vector<EngravingItem*> playTechCapoStringTunTripletFeel;
