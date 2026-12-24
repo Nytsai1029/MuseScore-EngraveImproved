@@ -452,6 +452,61 @@ TEST_F(Engraving_TechniqueLineTests, symbolMovesToOtherBeatsWithItsLines)
     EXPECT_NEAR(boxOf(tasto).left(), x + distance, 0.5 * m_spatium); // where the mouse has left it
 }
 
+TEST_F(Engraving_TechniqueLineTests, symbolStaysInsideTheScore)
+{
+    const Fraction end = m_score->endTick();
+    Symbol* symbol = addSymbol(textSymbol(u"pont."), static_cast<int>((end * 4).toDouble()) - 1);
+    TextLine* line = addLine(lineDefinition(), static_cast<int>((end * 4).toDouble()) - 1, static_cast<int>((end * 4).toDouble()));
+    for (int i = 0; i < 6; ++i) {
+        change([&]() { MoveElementAnchors::moveElementAnchors(symbol, Key_Right, ShiftModifier); });
+        EXPECT_LT(symbol->tick(), end);
+        EXPECT_EQ(line->tick(), symbol->tick());
+        EXPECT_EQ(line->tick2(), end);
+    }
+    EXPECT_GT(symbol->tick(), end - Fraction(1, 4));
+
+    m_score->startCmd(TranslatableString::untranslatable("Technique line tests"));
+    EditData ed;
+    static_cast<EngravingItem*>(symbol)->startDrag(ed);
+    for (int i = 0; i < 4; ++i) {
+        ed.evtDelta = PointF(5 * m_spatium, 0.0);
+        ed.delta += ed.evtDelta;
+        ed.moveDelta = ed.delta;
+        static_cast<EngravingItem*>(symbol)->drag(ed);
+        m_score->update();
+    }
+    static_cast<EngravingItem*>(symbol)->endDrag(ed);
+    m_score->endCmd();
+    EXPECT_LT(symbol->tick(), end);
+    EXPECT_EQ(line->tick(), symbol->tick());
+
+    const std::unique_ptr<MasterScore> reopened = saveAndReopen(m_score.get(), u"technique-lines-end.mscz");
+    EXPECT_EQ(reopened->spanner().size(), m_score->spanner().size());
+}
+
+TEST_F(Engraving_TechniqueLineTests, symbolThatJumpsOverItsLinePushesIt)
+{
+    const int beats = static_cast<int>((m_score->endTick() * 4).toDouble());
+    Symbol* symbol = addSymbol(textSymbol(u"pont."), beats - 4);
+    TextLine* line = addLine(lineDefinition(), beats - 4, beats - 2);
+    const double distance = m_score->tick2segment(Fraction(beats - 1, 4), false, SegmentType::ChordRest)->pagePos().x()
+                            - symbol->segment()->pagePos().x();
+    m_score->startCmd(TranslatableString::untranslatable("Technique line tests"));
+    EditData ed;
+    static_cast<EngravingItem*>(symbol)->startDrag(ed);
+    ed.evtDelta = ed.delta = ed.moveDelta = PointF(distance, 0.0); // at once
+    static_cast<EngravingItem*>(symbol)->drag(ed);
+    m_score->update();
+    static_cast<EngravingItem*>(symbol)->endDrag(ed);
+    m_score->endCmd();
+    EXPECT_EQ(symbol->tick(), Fraction(beats - 1, 4));
+    EXPECT_EQ(line->tick(), symbol->tick());
+    EXPECT_EQ(line->tick2(), m_score->endTick());
+    m_score->undoRedo(true, nullptr);
+    EXPECT_EQ(line->tick(), Fraction(beats - 4, 4));
+    EXPECT_EQ(line->tick2(), Fraction(beats - 2, 4));
+}
+
 TEST_F(Engraving_TechniqueLineTests, placesBetweenBeatsComeBackOnUndo)
 {
     // A place without a note is there for a while only, unless something was at it
