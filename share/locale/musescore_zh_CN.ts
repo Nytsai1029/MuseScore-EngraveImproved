@@ -10595,6 +10595,16 @@ followed by dashes</source>
         <translation>选择当前字形轮廓的全部节点</translation>
     </message>
     <message>
+        <location filename="../../src/symbols/internal/symbolsuiactions.cpp" line="37"/>
+        <source>Enter symbol…</source>
+        <translation>输入符号…</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolsuiactions.cpp" line="38"/>
+        <source>Enter a symbol by its name</source>
+        <translation>按名称输入符号</translation>
+    </message>
+    <message>
         <location filename="../../src/notation/internal/notationuiactions.cpp" line="408"/>
         <source>Classic style dialog…</source>
         <translation>经典样式对话框…</translation>
@@ -62295,6 +62305,7 @@ The score will be saved as:
     </message>
     <message>
         <location filename="../../src/symbols/qml/MuseScore/Symbols/SymbolEditorDialog.qml" line="112"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/SymbolEntryBox.qml" line="177"/>
         <source>Symbol</source>
         <translation>符号</translation>
     </message>
@@ -62318,6 +62329,12 @@ The score will be saved as:
         <location filename="../../src/symbols/qml/MuseScore/Symbols/SymbolEditorDialog.qml" line="271"/>
         <source>Zoom in</source>
         <translation>放大</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/SymbolEntryBox.qml" line="163"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/SymbolEntryBox.qml" line="187"/>
+        <source>Enter symbol</source>
+        <translation>输入符号</translation>
     </message>
     <message>
         <location filename="../../src/symbols/qml/MuseScore/Symbols/SymbolLibrary.qml" line="85"/>
@@ -62435,26 +62452,46 @@ The score will be saved as:
         <source>There is nothing in this file that can be drawn.</source>
         <translation>此文件中没有可绘制的内容。</translation>
     </message>
+    <message numerus="yes">
+        <location filename="../../src/symbols/view/symbolentrymodel.cpp" line="221"/>
+        <source>%n measure(s)</source>
+        <translation>
+            <numerusform>%n 小节</numerusform>
+        </translation>
+    </message>
     <message>
+        <location filename="../../src/symbols/view/symbolentrymodel.cpp" line="224"/>
+        <source>To the end of the selection</source>
+        <translation>至所选内容末尾</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/view/symbolentrymodel.cpp" line="231"/>
         <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="128"/>
         <source>Music font</source>
         <translation>音乐字体</translation>
     </message>
     <message>
+        <location filename="../../src/symbols/view/symbolentrymodel.cpp" line="233"/>
+        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="134"/>
+        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="386"/>
+        <source>My symbols</source>
+        <translation>我的符号</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/view/symbolentrymodel.cpp" line="234"/>
         <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="132"/>
         <source>In this score</source>
         <translation>本乐谱</translation>
     </message>
     <message>
+        <location filename="../../src/symbols/view/symbolentrymodel.cpp" line="270"/>
+        <source>There is no symbol of this name.</source>
+        <translation>没有这个名称的符号。</translation>
+    </message>
+    <message>
         <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="133"/>
         <source>Recent</source>
         <translation>最近使用</translation>
-    </message>
-    <message>
-        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="134"/>
-        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="386"/>
-        <source>My symbols</source>
-        <translation>我的符号</translation>
     </message>
     <message>
         <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="304"/>

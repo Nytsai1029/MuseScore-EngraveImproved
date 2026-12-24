@@ -633,6 +633,27 @@ Item {
             visible: root.isOpen("notationStatusBar")
         }
 
+        // ----- The box to type a symbol in, at the selection -----
+
+        SymbolEntryBox {
+            anchors.fill: parent
+            z: 15
+
+            backdrop: root.glassBackdrop
+            notationView: root.notationView
+            freeArea: Qt.rect(z1Chrome.centerSpanX, AtStyle.toolBarHeight, z1Chrome.centerSpanWidth,
+                              parent.height - AtStyle.toolBarHeight - AtStyle.windowMargin)
+
+            navigationSection: root.noteInputKeyNavSec
+            navigationOrder: 100
+
+            onClosed: {
+                if (Boolean(notationViewLoader.item)) {
+                    notationViewLoader.item.defaultNavigationControl.requestActive()
+                }
+            }
+        }
+
         // ----- Hover-pill pane resizers in the 8px outer gutters -----
 
         AtelierPaneResizer {

@@ -50,6 +50,8 @@ set(MODULE_SRC
     ${CMAKE_CURRENT_LIST_DIR}/internal/symbolpreviewscore.h
     ${CMAKE_CURRENT_LIST_DIR}/internal/symbolsearch.cpp
     ${CMAKE_CURRENT_LIST_DIR}/internal/symbolsearch.h
+    ${CMAKE_CURRENT_LIST_DIR}/internal/symbolsuiactions.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/internal/symbolsuiactions.h
     ${CMAKE_CURRENT_LIST_DIR}/view/glyphpickermodel.cpp
     ${CMAKE_CURRENT_LIST_DIR}/view/glyphpickermodel.h
     ${CMAKE_CURRENT_LIST_DIR}/view/scorestyle.h
@@ -57,6 +59,8 @@ set(MODULE_SRC
     ${CMAKE_CURRENT_LIST_DIR}/view/symbolcanvas.h
     ${CMAKE_CURRENT_LIST_DIR}/view/symboleditormodel.cpp
     ${CMAKE_CURRENT_LIST_DIR}/view/symboleditormodel.h
+    ${CMAKE_CURRENT_LIST_DIR}/view/symbolentrymodel.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/view/symbolentrymodel.h
     ${CMAKE_CURRENT_LIST_DIR}/view/symbolgroups.cpp
     ${CMAKE_CURRENT_LIST_DIR}/view/symbolgroups.h
     ${CMAKE_CURRENT_LIST_DIR}/view/symbollibrarymodel.cpp

@@ -25,13 +25,16 @@
 
 #include "modularity/ioc.h"
 #include "ui/iinteractiveuriregister.h"
+#include "ui/iuiactionsregister.h"
 #include "ui/iuiengine.h"
 
 #include "internal/symbolinserter.h"
 #include "internal/symbollibraryservice.h"
+#include "internal/symbolsuiactions.h"
 #include "view/glyphpickermodel.h"
 #include "view/symbolcanvas.h"
 #include "view/symboleditormodel.h"
+#include "view/symbolentrymodel.h"
 #include "view/symbollibrarymodel.h"
 #include "view/symbolpreview.h"
 #include "view/symbolview.h"
@@ -53,6 +56,7 @@ void SymbolsModule::registerExports()
 {
     m_library = std::make_shared<SymbolLibraryService>(iocContext());
     m_inserter = std::make_shared<SymbolInserter>(iocContext());
+    m_uiActions = std::make_shared<SymbolsUiActions>(iocContext());
 
     ioc()->registerExport<ISymbolLibraryService>(moduleName(), m_library);
     ioc()->registerExport<ISymbolInserter>(moduleName(), m_inserter);
@@ -60,6 +64,9 @@ void SymbolsModule::registerExports()
 
 void SymbolsModule::resolveImports()
 {
+    if (auto ar = ioc()->resolve<ui::IUiActionsRegister>(moduleName())) {
+        ar->reg(m_uiActions);
+    }
     if (auto ir = ioc()->resolve<ui::IInteractiveUriRegister>(moduleName())) {
         ir->registerQmlUri(Uri("musescore://symbols/editor"), "MuseScore/Symbols/SymbolEditorDialog.qml");
     }
@@ -77,6 +84,7 @@ void SymbolsModule::registerUiTypes()
     qmlRegisterType<SymbolCanvas>("MuseScore.Symbols", 1, 0, "SymbolCanvas");
     qmlRegisterType<SymbolEditorModel>("MuseScore.Symbols", 1, 0, "SymbolEditorModel");
     qmlRegisterType<SymbolLibraryModel>("MuseScore.Symbols", 1, 0, "SymbolLibraryModel");
+    qmlRegisterType<SymbolEntryModel>("MuseScore.Symbols", 1, 0, "SymbolEntryModel");
     qmlRegisterType<GlyphPickerModel>("MuseScore.Symbols", 1, 0, "GlyphPickerModel");
 
     ioc()->resolve<ui::IUiEngine>(moduleName())->addSourceImportPath(symbols_QML_IMPORT);
@@ -88,6 +96,7 @@ void SymbolsModule::onInit(const IApplication::RunMode& mode)
         return;
     }
     m_library->init();
+    m_uiActions->init();
 }
 
 void SymbolsModule::onDeinit()
@@ -96,4 +105,5 @@ void SymbolsModule::onDeinit()
     ioc()->unregisterIfRegistered<ISymbolInserter>(moduleName(), m_inserter);
     m_library.reset();
     m_inserter.reset();
+    m_uiActions.reset();
 }

@@ -37,6 +37,7 @@
 
 #include "engraving/dom/drumset.h"
 #include "engraving/dom/shadownote.h"
+#include "engraving/dom/symbol.h"
 
 #include "defer.h"
 
@@ -1510,12 +1511,27 @@ bool NotationViewInputController::isAnchorEditingEvent(QKeyEvent* event) const
     return selectedItem && selectedItem->allowTimeAnchor() && anchorEditingKeyCombo;
 }
 
+//! NOTE Return on a symbol of the user opens the entry box with it, as it starts editing on a text
+bool NotationViewInputController::isSymbolEditingEvent(const QKeyEvent* event) const
+{
+    if (event->modifiers() & ~Qt::KeypadModifier || (event->key() != Qt::Key_Return && event->key() != Qt::Key_Enter)
+        || uiConfiguration()->currentSkin() != "atelier") {
+        return false;
+    }
+    const EngravingItem* item = viewInteraction()->selection()->element();
+    return item && item->isSymbol() && !toSymbol(item)->definitionId().empty();
+}
+
 bool NotationViewInputController::shortcutOverrideEvent(QKeyEvent* event)
 {
     auto key = event->key();
 
     const bool editTextKeysFound = key == Qt::Key_Return || key == Qt::Key_Enter;
     if (editTextKeysFound && startTextEditingAllowed()) {
+        return true;
+    }
+
+    if (isSymbolEditingEvent(event)) {
         return true;
     }
 
@@ -1540,6 +1556,9 @@ void NotationViewInputController::keyPressEvent(QKeyEvent* event)
 
     if (startTextEditingAllowed() && (event->key() == Qt::Key_Return || event->key() == Qt::Key_Enter)) {
         dispatcher()->dispatch("edit-text");
+        event->accept();
+    } else if (isSymbolEditingEvent(event)) {
+        dispatcher()->dispatch("symbol-entry");
         event->accept();
     } else if (event->key() == Qt::Key_Escape && m_mouseDownInfo.dragAction == MouseDownInfo::PasteRangeOnRelease) {
         // Cancel "Alt+click to paste range"
