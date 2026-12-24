@@ -67,6 +67,13 @@ static const ElementStyle symbolStyle {
 // their own values in the same Pids, so they must not be styled or they are never written.
 static const ElementStyle plainSymbolStyle {};
 
+// A symbol of the user has these from its definition, see Symbol::styleValue. The style values here only
+// serve one whose definition is missing
+static const ElementStyle definedSymbolStyle {
+    { Sid::textLinePlacement,   Pid::PLACEMENT },
+    { Sid::textLineMinDistance, Pid::MIN_DISTANCE },
+};
+
 static PointF rotateKeyboardHandBracketPoint(const PointF& point, double angle)
 {
     if (angle == 0.0) {
@@ -149,38 +156,37 @@ void Symbol::setDefinitionId(const String& id)
     if (m_definitionId == id) {
         return;
     }
-    const SymbolDefinitionPtr before = definition();
     m_definitionId = id;
-    definitionChanged(before, definition());
-}
-
-PlacementV Symbol::defaultPlacement(const SymbolDefinitionPtr& definition)
-{
-    return definition ? definition->placement : PlacementV::BELOW;
-}
-
-Spatium Symbol::defaultMinDistance(const SymbolDefinitionPtr& definition)
-{
-    return Spatium(definition ? definition->distance : 0.0);
-}
-
-void Symbol::definitionChanged(const SymbolDefinitionPtr& before, const SymbolDefinitionPtr& after)
-{
-    if (placement() == defaultPlacement(before)) {
-        setPlacement(defaultPlacement(after));
-    }
-    if (minDistance() == defaultMinDistance(before)) {
-        setMinDistance(defaultMinDistance(after));
-    }
-    if (after && after->kind == SymbolKind::Symbol) {
-        // For applications that know nothing of definitions, as near as a single glyph gets
-        const auto glyph = std::find_if(after->layers.cbegin(), after->layers.cend(), [](const SymbolLayer& layer) {
-            return layer.type == SymbolLayer::Type::Glyph;
-        });
-        m_sym = glyph != after->layers.cend() ? SymNames::symIdByName(glyph->glyph) : SymId::noSym;
-        updateElementStyle();
-    }
+    updateElementStyle();
+    styleChanged();
     mutldata()->reset();
+}
+
+SymId Symbol::fallbackSym() const
+{
+    const SymbolDefinitionPtr shown = definition();
+    if (!shown) {
+        return m_sym;
+    }
+    for (const SymbolLayer& layer : shown->layers) {
+        if (layer.type == SymbolLayer::Type::Glyph) {
+            return SymNames::symIdByName(layer.glyph);
+        }
+    }
+    return SymId::noSym;
+}
+
+PropertyValue Symbol::styleValue(Pid pid, Sid sid) const
+{
+    if (const SymbolDefinitionPtr shown = definition()) {
+        if (pid == Pid::PLACEMENT) {
+            return shown->placement;
+        }
+        if (pid == Pid::MIN_DISTANCE) {
+            return Spatium(shown->distance);
+        }
+    }
+    return BSymbol::styleValue(pid, sid);
 }
 
 //---------------------------------------------------------
@@ -190,11 +196,12 @@ void Symbol::definitionChanged(const SymbolDefinitionPtr& before, const SymbolDe
 void Symbol::updateElementStyle()
 {
     const ElementStyle* current = styledProperties();
-    if (current != &symbolStyle && current != &plainSymbolStyle) {
+    if (current != &symbolStyle && current != &plainSymbolStyle && current != &definedSymbolStyle) {
         return;
     }
 
-    const ElementStyle* style = isKeyboardHandBracketSymbol() ? &symbolStyle : &plainSymbolStyle;
+    const ElementStyle* style = !m_definitionId.empty() ? &definedSymbolStyle
+                                : isKeyboardHandBracketSymbol() ? &symbolStyle : &plainSymbolStyle;
     if (current != style) {
         initElementStyle(style);
     }
@@ -677,16 +684,6 @@ PropertyValue Symbol::propertyDefault(Pid propertyId) const
         return SymId::accidentalSharp;
     case Pid::SYMBOL_DEFINITION:
         return String();
-    case Pid::PLACEMENT:
-        if (!m_definitionId.empty()) {
-            return defaultPlacement(definition());
-        }
-        break;
-    case Pid::MIN_DISTANCE:
-        if (!m_definitionId.empty()) {
-            return defaultMinDistance(definition());
-        }
-        break;
     case Pid::SYMBOL_ANGLE:
         return 0.0;
     case Pid::SYMBOLS_SIZE:

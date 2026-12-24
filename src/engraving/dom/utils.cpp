@@ -24,6 +24,7 @@
 
 #include <cmath>
 #include <map>
+#include <unordered_set>
 
 #include "containers.h"
 
@@ -1936,5 +1937,67 @@ bool isElementInFretBox(const EngravingItem* item)
         return toFretDiagram(item)->isInFretBox();
     }
     return false;
+}
+
+void forEachItem(Score* score, const std::function<void(EngravingItem*)>& func)
+{
+    std::unordered_set<const EngravingItem*> seen;
+
+    std::function<void(EngravingItem*)> visit = [&](EngravingItem* item) {
+        if (!item || !seen.insert(item).second) {
+            return;
+        }
+        func(item);
+
+        if (item->isSpanner()) {
+            for (SpannerSegment* segment : toSpanner(item)->spannerSegments()) {
+                visit(segment);
+            }
+        }
+        if (item->isNote()) {
+            visit(toNote(item)->tieFor());
+            visit(toNote(item)->tieBack());
+        }
+        for (EngravingObject* child : item->scanChildren()) {
+            if (child && child->isEngravingItem()) {
+                visit(toEngravingItem(child));
+            }
+        }
+    };
+
+    auto visitMeasure = [&](Measure* measure) {
+        for (EngravingItem* item : measure->el()) {
+            visit(item);
+        }
+        for (Segment& segment : measure->segments()) {
+            for (EngravingItem* item : segment.elist()) {
+                visit(item);
+            }
+            for (EngravingItem* item : segment.annotations()) {
+                visit(item);
+            }
+        }
+    };
+
+    for (MeasureBase* measureBase = score->first(); measureBase; measureBase = measureBase->next()) {
+        if (!measureBase->isMeasure()) {
+            for (EngravingItem* item : measureBase->el()) {
+                visit(item);
+            }
+            continue;
+        }
+        Measure* measure = toMeasure(measureBase);
+        visitMeasure(measure);
+        if (measure->mmRest()) {
+            visitMeasure(measure->mmRest());
+        }
+    }
+
+    for (const auto& [tick, spanner] : score->spanner()) {
+        visit(spanner);
+    }
+    for (Spanner* spanner : score->unmanagedSpanners()) {
+        visit(spanner);
+    }
 }
 }

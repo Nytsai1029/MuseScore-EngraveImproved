@@ -66,6 +66,7 @@
 #include "stem.h"
 #include "stemslash.h"
 #include "sticking.h"
+#include "symbol.h"
 #include "tie.h"
 #include "tremolosinglechord.h"
 #include "tremolotwochord.h"
@@ -1180,6 +1181,13 @@ muse::ByteArray Selection::symbolListMimeData() const
             break;
         case ElementType::STICKING:
             seg = toSticking(e)->segment();
+            break;
+        case ElementType::SYMBOL:
+            // ignore symbols attached to notes, rests or barlines
+            if (!e->explicitParent()->isSegment()) {
+                continue;
+            }
+            seg = toSymbol(e)->segment();
             break;
         case ElementType::FIGURED_BASS:
             seg = toFiguredBass(e)->segment();

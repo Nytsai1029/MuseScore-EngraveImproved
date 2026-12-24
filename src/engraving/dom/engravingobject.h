@@ -259,7 +259,7 @@ public:
     virtual PropertyFlags* propertyFlagsList() const { return m_propertyFlagsList; }
     virtual PropertyFlags propertyFlags(Pid) const;
     bool isStyled(Pid pid) const;
-    PropertyValue styleValue(Pid, Sid) const;
+    virtual PropertyValue styleValue(Pid, Sid) const;
 
     virtual void setPropertyFlags(Pid, PropertyFlags);
 

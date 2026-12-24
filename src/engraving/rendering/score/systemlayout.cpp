@@ -57,6 +57,7 @@
 #include "dom/staff.h"
 #include "dom/stafflines.h"
 #include "dom/system.h"
+#include "dom/textline.h"
 #include "dom/tie.h"
 #include "dom/timesig.h"
 #include "dom/tremolosinglechord.h"
@@ -64,6 +65,7 @@
 #include "dom/tuplet.h"
 #include "dom/volta.h"
 
+#include "techniquelayout.h"
 #include "tlayout.h"
 #include "alignmentlayout.h"
 #include "autoplace.h"
@@ -1324,12 +1326,7 @@ void SystemLayout::layoutSystemElements(System* system, LayoutContext& ctx)
         layoutHarmonies(elementsToLayout.harmonies, system, ctx);
     }
 
-    for (Symbol* symbol : elementsToLayout.definedSymbols) {
-        TLayout::layoutItem(symbol, ctx);
-        if (symbol->definition() && symbol->definition()->avoidsCollisions) {
-            Autoplace::autoplaceSegmentElement(symbol, symbol->mutldata());
-        }
-    }
+    TechniqueLayout::layout(system, elementsToLayout.definedSymbols, elementsToLayout.definedLines, ctx);
 
     for (StaffText* st : elementsToLayout.staffText) {
         TLayout::layoutItem(st, ctx);
@@ -1595,6 +1592,13 @@ void SystemLayout::collectSpannersToLayout(ElementsToLayout& elements, const Lay
                 break;
             case ElementType::VOLTA:
                 elements.voltas.push_back(spanner);
+                break;
+            case ElementType::TEXTLINE:
+                if (toTextLine(spanner)->definition() && spanner->anchor() != Spanner::Anchor::NOTE) {
+                    elements.definedLines.push_back(spanner);
+                } else {
+                    elements.allOtherSpanners.push_back(spanner);
+                }
                 break;
             case ElementType::HAIRPIN:
                 elements.hairpins.push_back(spanner);

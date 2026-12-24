@@ -170,6 +170,7 @@
 #include "horizontalspacing.h"
 #include "measurelayout.h"
 #include "tappinglayout.h"
+#include "techniquelayout.h"
 #include "harmonylayout.h"
 #include "markerlayout.h"
 #include "measurenumberlayout.h"
@@ -6082,6 +6083,7 @@ void TLayout::layoutSymbol(const Symbol* item, Symbol::LayoutData* ldata, const 
 
     if (!item->definitionId().empty()) {
         layoutDefinedSymbol(item, ldata);
+        layoutLeafs(item, ctx);
         return;
     }
 
@@ -6119,6 +6121,11 @@ void TLayout::layoutSymbol(const Symbol* item, Symbol::LayoutData* ldata, const 
     }
     ldata->setPos(p);
 
+    layoutLeafs(item, ctx);
+}
+
+void TLayout::layoutLeafs(const BSymbol* item, const LayoutContext& ctx)
+{
     // see BSymbol::add
     for (EngravingItem* e : item->leafs()) {
         switch (e->type()) {
@@ -6167,15 +6174,7 @@ void TLayout::layoutDefinedSymbol(const Symbol* item, Symbol::LayoutData* ldata)
 
     const SymbolDefinitionPtr definition = item->definition();
     const EngravingItem* parent = item->parentItem();
-    const double spatium = item->spatium();
-
-    Shape shape(Shape::Type::Composite);
-    if (definition) {
-        shape = SymbolDrawing::shape(definition->layers, SymbolDrawing::params(item), item);
-    }
-    if (shape.empty()) {
-        shape.add(SymbolDrawing::placeholder(spatium), item);
-    }
+    const Shape shape = SymbolDrawing::symbolShape(item);
     ldata->setShape(shape);
 
     const RectF box = shape.bbox();
@@ -6197,7 +6196,8 @@ void TLayout::layoutDefinedSymbol(const Symbol* item, Symbol::LayoutData* ldata)
             break;
         }
 
-        const double distance = item->minDistance().val() * spatium;
+        // Not the distance of the item: automatic placement sees to that, and changes it when the item is moved
+        const double distance = TechniqueLayout::distanceFromStaff(item, definition);
         const double staffHeight = item->staff() ? item->staff()->staffHeight(item->tick()) : 0.0;
         pos.setY(item->placeAbove() ? -distance - box.bottom() : staffHeight + distance - box.top());
     }
@@ -6583,6 +6583,9 @@ void TLayout::layoutBaseTextBase1(TextBase* item, const LayoutContext&)
 
 Shape TLayout::textLineBaseSegmentShape(const TextLineBaseSegment* item)
 {
+    if (item->textLineBase()->definition()) {
+        return item->shape(); // see layoutDefinedLineSegment
+    }
     LAYOUT_CALL_ITEM(item);
     Shape shape;
     if (!item->text()->empty()) {
@@ -6626,6 +6629,9 @@ void TLayout::layoutTextLineSegment(TextLineSegment* item, LayoutContext& ctx)
     LAYOUT_CALL_ITEM(item);
     TextLineSegment::LayoutData* ldata = item->mutldata();
     layoutTextLineBaseSegment(item, ctx);
+    if (item->textLine()->definition()) {
+        return; // TechniqueLayout goes on from here
+    }
     if (item->isStyled(Pid::OFFSET)) {
         item->roffset() = item->textLine()->propertyDefault(Pid::OFFSET).value<PointF>();
     }
@@ -6664,11 +6670,48 @@ void TLayout::layoutTextLineBase(TextLineBase* item, LayoutContext& ctx)
     layoutLine(item, ctx);
 }
 
+//! A line of the user, between the two ends that are set already
+void TLayout::layoutDefinedLineSegment(TextLineBaseSegment* item)
+{
+    const TextLineBase* line = item->textLineBase();
+    const SymbolDefinitionPtr definition = line->definition();
+    const SymbolDrawing::Params params = SymbolDrawing::params(item);
+
+    SymbolLineGeometry geometry;
+    geometry.end = item->pos2();
+    if (!line->diagonal()) {
+        geometry.end.setY(0.0);
+    }
+    geometry.hasStartCap = item->isSingleBeginType();
+    geometry.hasEndCap = item->isSingleEndType();
+    geometry.isBelow = line->placeBelow() && line->anchor() != Spanner::Anchor::NOTE;
+    const Measure* firstMeasure = item->system() ? item->system()->firstMeasure() : nullptr;
+    if (firstMeasure && line->ticks() > Fraction(0, 1)) {
+        const double ticks = line->ticks().toDouble();
+        geometry.from = std::max(0.0, (firstMeasure->tick() - line->tick()).toDouble() / ticks);
+        geometry.to = std::min(1.0, (item->system()->endTick() - line->tick()).toDouble() / ticks);
+    }
+    if (geometry.end.x() <= 0.0 && !line->diagonal()) {
+        geometry.end = PointF(); // there is no room for it
+    }
+    item->setDefinedLine(geometry);
+
+    const Shape shape = SymbolDrawing::lineShape(*definition, geometry, params, line->lineProfile(), item);
+    item->mutldata()->setShape(shape.empty() ? Shape(RectF(), item) : shape);
+    item->setLineLength(geometry.length());
+}
+
 void TLayout::layoutTextLineBaseSegment(TextLineBaseSegment* item, LayoutContext& ctx)
 {
     TextLineBaseSegment::LayoutData* ldata = item->mutldata();
     item->npointsRef() = 0;
     TextLineBase* tl = item->textLineBase();
+    if (tl->definition()) {
+        item->text()->setXmlText(String());
+        item->endText()->setXmlText(String());
+        layoutDefinedLineSegment(item);
+        return;
+    }
     const double _spatium = tl->spatium();
     const bool isSingleOrBegin = item->isSingleBeginType();
 

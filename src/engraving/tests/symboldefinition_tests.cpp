@@ -38,6 +38,7 @@
 #include "dom/page.h"
 #include "dom/segment.h"
 #include "dom/staff.h"
+#include "dom/stafftype.h"
 #include "dom/symbol.h"
 #include "dom/system.h"
 #include "dom/undo.h"
@@ -561,12 +562,15 @@ TEST_F(Engraving_SymbolDefinitionTests, changedDefinitionReachesScoreAndParts)
     addSymbol(score.get(), boxDefinition(u"other"), noteAt(score.get(), 5));
     Score* part = TestUtils::createPart(score.get());
     ASSERT_TRUE(part);
+    part->setIsOpen(true);
+    for (Score* s : score->scoreList()) { // the part comes with a title frame for the score
+        s->setLayoutAll();
+        s->doLayout();
+    }
 
     auto boxes = [&]() {
         std::vector<RectF> result;
         for (Score* s : { static_cast<Score*>(score.get()), part }) {
-            s->setLayoutAll();
-            s->doLayout();
             for (const Symbol* symbol : symbolsOf(s)) {
                 result.push_back(boxOf(symbol));
             }
@@ -601,27 +605,136 @@ TEST_F(Engraving_SymbolDefinitionTests, changedDefinitionReachesScoreAndParts)
         }
     }
 
-    EditData data;
-    score->undoStack()->undo(&data);
+    score->undoRedo(true, nullptr);
     EXPECT_TRUE(isSame(boxes(), before));
-    score->undoStack()->redo(&data);
+    score->undoRedo(false, nullptr);
     EXPECT_TRUE(isSame(boxes(), after));
 }
 
+//! Also when the definition comes to be what the user had set, and back again
 TEST_F(Engraving_SymbolDefinitionTests, ownSettingsOfAnItemStay)
 {
     const std::unique_ptr<MasterScore> score = readScore();
     Symbol* symbol = addSymbol(score.get(), boxDefinition(u"box"), noteAt(score.get(), 1));
-    symbol->setMinDistance(Spatium(3.0));
+    score->startCmd(TranslatableString::untranslatable("Symbol tests"));
+    symbol->undoChangeProperty(Pid::PLACEMENT, PlacementV::BELOW, PropertyFlags::UNSTYLED);
+    symbol->undoChangeProperty(Pid::MIN_DISTANCE, Spatium(3.0), PropertyFlags::UNSTYLED);
+    score->endCmd();
+    const Symbol* other = addSymbol(score.get(), boxDefinition(u"box"), noteAt(score.get(), 5));
 
     SymbolDefinition changed = boxDefinition(u"box");
-    changed.distance = 1.0;
+    changed.distance = 3.0;
     changed.placement = PlacementV::BELOW;
+    for (const SymbolDefinitionPtr& definition : { ptr(changed), SymbolDefinitionPtr() }) {
+        score->startCmd(TranslatableString::untranslatable("Symbol tests"));
+        score->undo(new ChangeSymbolDefinition(score.get(), u"box", definition));
+        score->endCmd();
+        score->undoRedo(true, nullptr);
+        EXPECT_EQ(symbol->minDistance(), Spatium(3.0));
+        EXPECT_EQ(symbol->placement(), PlacementV::BELOW);
+        EXPECT_EQ(other->minDistance(), Spatium(0.5));
+        EXPECT_EQ(other->placement(), PlacementV::ABOVE);
+    }
+}
+
+TEST_F(Engraving_SymbolDefinitionTests, movedSymbolStaysWhereItIsPut)
+{
+    struct Move {
+        int beat;
+        PointF by; // spatium
+    };
+    for (const Move& move : { Move { 1, PointF(0.0, 2.0) }, Move { 1, PointF(0.5, -3.0) }, Move { 4, PointF(0.1, 0.0) },
+                              Move { 4, PointF(0.0, 1.5) } }) {
+        const std::unique_ptr<MasterScore> score = readScore();
+        const double spatium = score->style().spatium();
+        Symbol* symbol = addSymbol(score.get(), boxDefinition(u"box"), noteAt(score.get(), move.beat));
+        const PointF before = symbol->pagePos();
+
+        score->startCmd(TranslatableString::untranslatable("Symbol tests"));
+        symbol->undoChangeProperty(Pid::OFFSET, PropertyValue::fromValue(symbol->offset() + move.by * spatium));
+        score->endCmd();
+        const PointF wanted = before + move.by * spatium;
+        EXPECT_NEAR(symbol->pagePos().x(), wanted.x(), 0.01 * spatium);
+        EXPECT_NEAR(symbol->pagePos().y(), wanted.y(), 0.01 * spatium);
+
+        for (int i = 0; i < 2; ++i) {
+            score->setLayoutAll();
+            score->doLayout();
+            EXPECT_NEAR(symbol->pagePos().x(), wanted.x(), 0.01 * spatium) << move.beat << " layout " << i;
+            EXPECT_NEAR(symbol->pagePos().y(), wanted.y(), 0.01 * spatium) << move.beat << " layout " << i;
+        }
+
+        const std::unique_ptr<MasterScore> reopened = saveAndReopen(score.get(), u"symbols-moved.mscz");
+        EXPECT_NEAR(symbolsOf(reopened.get()).at(0)->pagePos().y(), wanted.y(), 0.01 * spatium);
+
+        score->undoRedo(true, nullptr);
+        score->setLayoutAll();
+        score->doLayout();
+        EXPECT_NEAR(symbol->pagePos().y(), before.y(), 0.01 * spatium);
+    }
+}
+
+TEST_F(Engraving_SymbolDefinitionTests, draggedSymbolFollowsTheMouse)
+{
+    const std::unique_ptr<MasterScore> score = readScore();
+    const double spatium = score->style().spatium();
+    Symbol* symbol = addSymbol(score.get(), boxDefinition(u"box"), noteAt(score.get(), 4)); // lifted over a high note
+    const PointF before = symbol->pagePos();
+
+    EditData data;
     score->startCmd(TranslatableString::untranslatable("Symbol tests"));
-    score->undo(new ChangeSymbolDefinition(score.get(), u"box", ptr(changed)));
+    symbol->startDrag(data);
+    PointF total;
+    for (const PointF& step : { PointF(0.3, -1.0), PointF(0.0, -1.0), PointF(0.2, 2.5) }) {
+        total += step * spatium;
+        data.delta = total;
+        data.evtDelta = step * spatium;
+        symbol->drag(data);
+        symbol->triggerLayout();
+        score->doLayoutRange(symbol->tick(), symbol->tick());
+    }
+    symbol->endDrag(data);
     score->endCmd();
-    EXPECT_EQ(symbol->minDistance(), Spatium(3.0)); // set by the user
-    EXPECT_EQ(symbol->placement(), PlacementV::BELOW); // not set
+    EXPECT_NEAR(symbol->pagePos().x(), before.x() + total.x(), 0.01 * spatium);
+    EXPECT_NEAR(symbol->pagePos().y(), before.y() + total.y(), 0.01 * spatium);
+}
+
+TEST_F(Engraving_SymbolDefinitionTests, sizeAndRotationOfAnItemCount)
+{
+    const std::unique_ptr<MasterScore> score = readScore();
+    const double spatium = score->style().spatium();
+    Symbol* symbol = addSymbol(score.get(), boxDefinition(u"box", 4.0), noteAt(score.get(), 1)); // 2 by 4
+    score->startCmd(TranslatableString::untranslatable("Symbol tests"));
+    symbol->undoChangeProperty(Pid::SYMBOLS_SIZE, 0.5);
+    symbol->undoChangeProperty(Pid::SYMBOL_ANGLE, 90.0);
+    score->endCmd();
+    EXPECT_NEAR(boxOf(symbol).width(), 2.065 * spatium, 0.01 * spatium);
+    EXPECT_NEAR(boxOf(symbol).height(), 1.065 * spatium, 0.01 * spatium);
+}
+
+TEST_F(Engraving_SymbolDefinitionTests, smallStaffHasSmallSymbols)
+{
+    const std::unique_ptr<MasterScore> score = readScore();
+    const Symbol* symbol = addSymbol(score.get(), boxDefinition(u"box"), noteAt(score.get(), 1));
+    const double before = boxOf(symbol).height();
+    score->staff(0)->staffType(Fraction(0, 1))->setUserMag(0.7);
+    score->setLayoutAll();
+    score->doLayout();
+    EXPECT_NEAR(boxOf(symbol).height(), before * 0.7, 0.01 * before);
+    EXPECT_NEAR(boxOf(symbol).center().x(), headCenter(noteAt(score.get(), 1)), 0.1);
+}
+
+TEST_F(Engraving_SymbolDefinitionTests, whatIsAttachedToASymbolIsShown)
+{
+    const std::unique_ptr<MasterScore> score = readScore();
+    Symbol* symbol = addSymbol(score.get(), boxDefinition(u"box"), noteAt(score.get(), 1));
+    Symbol* attached = Factory::createSymbol(symbol);
+    attached->setDefinitionId(u"box");
+    attached->setTrack(0);
+    symbol->add(attached);
+    score->setLayoutAll();
+    score->doLayout();
+    EXPECT_FALSE(attached->ldata()->bbox().isEmpty());
 }
 
 //---------------------------------------------------------
@@ -642,7 +755,8 @@ TEST_F(Engraving_SymbolDefinitionTests, scoreKeepsTheSymbolsItUses)
     addSymbol(score.get(), used, noteAt(score.get(), 1));
     SymbolDefinition onNote = boxDefinition(u"onNote");
     onNote.anchor = SymbolDefinition::Anchor::Note;
-    addSymbol(score.get(), onNote, noteAt(score.get(), 6))->setPlacement(PlacementV::BELOW);
+    addSymbol(score.get(), onNote, noteAt(score.get(), 6))->undoChangeProperty(Pid::PLACEMENT, PlacementV::BELOW,
+                                                                             PropertyFlags::UNSTYLED);
     score->symbolLibrary()->setDefinition(ptr(boxDefinition(u"unused")));
 
     const std::unique_ptr<MasterScore> reopened = saveAndReopen(score.get(), u"symbols-saved.mscz");

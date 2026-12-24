@@ -89,6 +89,10 @@ struct SymbolLineBody {
     String glyph;
     //! x: from 0 (the start) to 1 (the end), y: the thickness there
     std::vector<PointF> profile;
+
+    //! In order, and within the line
+    static void normalizeProfile(std::vector<PointF>& profile);
+    static double thicknessAt(const std::vector<PointF>& profile, double x);
 };
 
 struct SymbolLineCap {

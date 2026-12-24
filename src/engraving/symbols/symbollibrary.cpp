@@ -25,8 +25,7 @@
 
 #include "../dom/engravingitem.h"
 #include "../dom/masterscore.h"
-#include "../dom/symbol.h"
-#include "../officialexport/forkfeatureconverter.h"
+#include "../dom/utils.h"
 
 #include "symboldefinitionrw.h"
 
@@ -143,7 +142,7 @@ String SymbolLibrary::mergeOne(const SymbolDefinitionPtr& definition)
 std::set<String> SymbolLibrary::usedIds(Score* score)
 {
     std::set<String> ids;
-    ForkFeatureConverter::forEachItem(score, [&ids](EngravingItem* item) {
+    forEachItem(score, [&ids](EngravingItem* item) {
         const String id = symbolDefinitionIdOf(item);
         if (!id.empty()) {
             ids.insert(id);
@@ -156,6 +155,8 @@ String mu::engraving::symbolDefinitionIdOf(const EngravingItem* item)
 {
     switch (item->type()) {
     case ElementType::SYMBOL:
+    case ElementType::TEXTLINE:
+    case ElementType::NOTELINE:
         return item->getProperty(Pid::SYMBOL_DEFINITION).value<String>();
     default:
         return String();
@@ -169,11 +170,4 @@ SymbolDefinitionPtr mu::engraving::symbolDefinitionOf(const EngravingItem* item)
         return nullptr;
     }
     return item->score()->masterScore()->symbolLibrary()->definition(id);
-}
-
-void mu::engraving::symbolDefinitionChanged(EngravingItem* item, const SymbolDefinitionPtr& before, const SymbolDefinitionPtr& after)
-{
-    if (item->isSymbol()) {
-        toSymbol(item)->definitionChanged(before, after);
-    }
 }

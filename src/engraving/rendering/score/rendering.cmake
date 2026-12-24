@@ -41,6 +41,8 @@ set(RENDERING_SCORE_SRC
     ${CMAKE_CURRENT_LIST_DIR}/verticalgapdata.h
     ${CMAKE_CURRENT_LIST_DIR}/systemlayout.cpp
     ${CMAKE_CURRENT_LIST_DIR}/systemlayout.h
+    ${CMAKE_CURRENT_LIST_DIR}/techniquelayout.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/techniquelayout.h
     ${CMAKE_CURRENT_LIST_DIR}/harmonylayout.cpp
     ${CMAKE_CURRENT_LIST_DIR}/harmonylayout.h
     ${CMAKE_CURRENT_LIST_DIR}/tremololayout.cpp

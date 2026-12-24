@@ -22,6 +22,7 @@
 
 #include "alignmentlayout.h"
 #include "systemlayout.h"
+#include "techniquelayout.h"
 
 #include "dom/dynamic.h"
 #include "dom/expression.h"
@@ -29,6 +30,7 @@
 #include "dom/hairpin.h"
 #include "dom/hammeronpulloff.h"
 #include "dom/harmony.h"
+#include "dom/symbol.h"
 #include "dom/system.h"
 #include "dom/tapping.h"
 #include "dom/text.h"
@@ -246,6 +248,9 @@ double AlignmentLayout::yOpticalCenter(const EngravingItem* item)
         }
         break;
     }
+    case ElementType::SYMBOL:
+        curY += TechniqueLayout::opticalCenterY(toSymbol(item));
+        break;
     default:
         break;
     }

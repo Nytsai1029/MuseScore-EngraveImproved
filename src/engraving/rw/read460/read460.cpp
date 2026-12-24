@@ -907,6 +907,7 @@ void Read460::pasteSymbols(XmlReader& e, ChordRest* dst)
                        || tag == "Sticking"
                        || tag == "Capo"
                        || tag == "HarpPedalDiagram"
+                       || tag == "Symbol"
                        || tag == "StringTunings") {
                 if (destTrack >= maxTrack) {
                     LOGD() << "No track for " << tag;

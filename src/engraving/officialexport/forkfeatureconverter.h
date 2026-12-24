@@ -21,8 +21,6 @@
  */
 #pragma once
 
-#include <functional>
-
 #include "officialexportreport.h"
 
 namespace mu::engraving {
@@ -42,16 +40,14 @@ public:
 
     void convert();
 
-    //! Every item of the score, spanners and what multimeasure rests hide included
-    static void forEachItem(Score* score, const std::function<void(EngravingItem*)>& func);
-
 private:
     void pinBreaks();
     void pinBeams();
     void splitSlurs();
     void pinDirections();
     void convertSymbols();
-    void replaceByImage(EngravingItem* item);
+    void convertLines();
+    void addImageOf(const EngravingItem* item, EngravingItem* parent);
     void stripStyle();
     void stripItems();
     void stripItem(EngravingItem* item);

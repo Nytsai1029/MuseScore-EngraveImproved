@@ -2222,8 +2222,8 @@ void SingleDraw::draw(const StaffTypeChange* item, Painter* painter)
 void SingleDraw::draw(const Symbol* item, Painter* painter)
 {
     TRACE_DRAW_ITEM;
-    if (const SymbolDefinitionPtr definition = item->definition()) {
-        SymbolDrawing::draw(definition->layers, SymbolDrawing::params(item), painter, item->curColor());
+    if (!item->definitionId().empty()) {
+        SymbolDrawing::drawSymbol(item, painter);
         return;
     }
     if (!item->isNoteDot() || !item->staff()->isTabStaff(item->tick())) {

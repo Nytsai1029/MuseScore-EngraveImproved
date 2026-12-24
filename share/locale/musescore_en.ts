@@ -21765,6 +21765,11 @@ Fret %1 on strings %2</translation>
         <source>symbol definition</source>
         <translation type="unfinished">symbol definition</translation>
     </message>
+    <message>
+        <location filename="../../src/engraving/dom/property.cpp" line="523"/>
+        <source>line thickness</source>
+        <translation type="unfinished">line thickness</translation>
+    </message>
 </context>
 <context>
     <name>engraving/scoreorder</name>

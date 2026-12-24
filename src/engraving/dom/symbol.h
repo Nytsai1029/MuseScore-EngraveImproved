@@ -76,7 +76,8 @@ public:
     void setDefinitionId(const String& id);
     //! Nothing for an ordinary symbol, and if the library does not have the definition
     SymbolDefinitionPtr definition() const;
-    void definitionChanged(const SymbolDefinitionPtr& before, const SymbolDefinitionPtr& after);
+    //! The nearest single glyph, for applications that know nothing of definitions
+    SymId fallbackSym() const;
 
     static bool isKeyboardHandBracketSymbol(SymId sym);
     bool isKeyboardHandBracketSymbol() const { return m_definitionId.empty() && isKeyboardHandBracketSymbol(m_sym); }
@@ -134,8 +135,7 @@ protected:
     Spatium m_timeSigBracketLineWidth;
 
 private:
-    static PlacementV defaultPlacement(const SymbolDefinitionPtr& definition);
-    static Spatium defaultMinDistance(const SymbolDefinitionPtr& definition);
+    PropertyValue styleValue(Pid, Sid) const override;
 
     void updateElementStyle();
 };

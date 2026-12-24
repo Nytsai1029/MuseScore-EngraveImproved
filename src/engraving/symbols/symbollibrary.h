@@ -71,6 +71,4 @@ private:
 //! What an item of the score refers to
 SymbolDefinitionPtr symbolDefinitionOf(const EngravingItem* item);
 String symbolDefinitionIdOf(const EngravingItem* item);
-//! What the user has not set on the item itself follows its definition. Either of them can be missing
-void symbolDefinitionChanged(EngravingItem* item, const SymbolDefinitionPtr& before, const SymbolDefinitionPtr& after);
 }

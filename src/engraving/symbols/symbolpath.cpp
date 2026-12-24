@@ -108,6 +108,29 @@ std::optional<std::vector<double> > SymbolPath::numbersFromString(const String& 
     }
 }
 
+String SymbolPath::pointsToString(const std::vector<PointF>& points)
+{
+    String text;
+    for (const PointF& point : points) {
+        text += (text.empty() ? u"" : u" ") + numberToString(point.x()) + u" " + numberToString(point.y());
+    }
+    return text;
+}
+
+std::optional<std::vector<PointF> > SymbolPath::pointsFromString(const String& text)
+{
+    const std::optional<std::vector<double> > numbers = numbersFromString(text);
+    if (!numbers || numbers->size() % 2 != 0) {
+        return std::nullopt;
+    }
+    std::vector<PointF> points;
+    points.reserve(numbers->size() / 2);
+    for (size_t i = 0; i < numbers->size(); i += 2) {
+        points.emplace_back((*numbers)[i], (*numbers)[i + 1]);
+    }
+    return points;
+}
+
 String SymbolPath::toString(const PainterPath& path)
 {
     String result;

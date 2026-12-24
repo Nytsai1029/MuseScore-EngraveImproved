@@ -43,6 +43,10 @@ public:
     //! The numbers of a list separated by spaces or commas. Nothing if there is anything else in it
     static std::optional<std::vector<double> > numbersFromString(const muse::String& text);
 
+    //! Points as "x y x y"
+    static muse::String pointsToString(const std::vector<muse::PointF>& points);
+    static std::optional<std::vector<muse::PointF> > pointsFromString(const muse::String& text);
+
     static constexpr double MAX_COORDINATE = 1000.0; // spatium
     static constexpr size_t MAX_ELEMENTS = 50000;
 };

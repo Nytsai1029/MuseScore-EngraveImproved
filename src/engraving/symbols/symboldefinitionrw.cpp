@@ -165,12 +165,7 @@ public:
 
     void add(const AsciiStringView& name, const std::vector<PointF>& points)
     {
-        String text;
-        for (const PointF& point : points) {
-            text += (text.empty() ? u"" : u" ") + SymbolPath::numberToString(point.x())
-                    + u" " + SymbolPath::numberToString(point.y());
-        }
-        add(name, text);
+        add(name, SymbolPath::pointsToString(points));
     }
 
     const XmlWriter::Attributes& attributes() const { return m_attributes; }
@@ -203,16 +198,12 @@ static std::vector<PointF> readPoints(const XmlReader& xml, const char* name)
     if (!xml.hasAttribute(name)) {
         return {};
     }
-    const std::optional<std::vector<double> > numbers = SymbolPath::numbersFromString(xml.attribute(name));
-    if (!numbers || numbers->size() % 2 != 0 || numbers->size() / 2 > MAX_POINTS) {
+    const std::optional<std::vector<PointF> > points = SymbolPath::pointsFromString(xml.attribute(name));
+    if (!points || points->size() > MAX_POINTS) {
         LOGW() << "not a list of points: " << name;
         return {};
     }
-    std::vector<PointF> points;
-    for (size_t i = 0; i < numbers->size(); i += 2) {
-        points.emplace_back((*numbers)[i], (*numbers)[i + 1]);
-    }
-    return points;
+    return *points;
 }
 
 static PointF readPoint(const XmlReader& xml, const char* name)
@@ -378,11 +369,7 @@ static void readBody(XmlReader& xml, SymbolLineBody& body)
     body.gap = readNumber(xml, "gap", body.gap, 0.0, 20.0);
     body.glyph = xml.attribute("glyph");
     body.profile = readPoints(xml, "profile");
-    std::stable_sort(body.profile.begin(), body.profile.end(),
-                     [](const PointF& a, const PointF& b) { return a.x() < b.x(); });
-    for (PointF& point : body.profile) {
-        point = PointF(std::clamp(point.x(), 0.0, 1.0), std::max(point.y(), 0.0));
-    }
+    SymbolLineBody::normalizeProfile(body.profile);
     xml.skipCurrentElement();
 }
 

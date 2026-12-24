@@ -25,6 +25,8 @@
 
 #include "../types/types.h"
 
+#include "../symbols/symboldrawing.h"
+
 #include "line.h"
 #include "property.h"
 
@@ -74,7 +76,19 @@ public:
 
     static RectF boundingBoxOfLine(const PointF& p1, const PointF& p2, double lw2, bool isDottedLine);
 
+    //! Where the line runs if it is drawn after a definition of the user
+    const SymbolLineGeometry& definedLine() const { return m_definedLine; }
+    void setDefinedLine(const SymbolLineGeometry& line) { m_definedLine = line; }
+
+    int gripsCount() const override;
+    std::vector<PointF> gripsPositions(const EditData& = EditData()) const override;
+    std::vector<LineF> gripAnchorLines(Grip) const override;
+
 protected:
+    void startEditDrag(EditData&) override;
+    void editDrag(EditData&) override;
+    void endEditDrag(EditData&) override;
+    PropertyValue styleValue(Pid, Sid) const override;
 
     Text* m_text = nullptr;
     Text* m_endText = nullptr;
@@ -83,6 +97,14 @@ protected:
     int m_npoints = 0;
     double m_lineLength = 0;
     bool m_twoLines = false;
+
+private:
+    //! The points of the thickness profile that this segment shows: each has a grip, after the ones of the line
+    std::vector<size_t> profilePointsHere() const;
+    //! The point that a grip belongs to, or nidx
+    size_t profilePointOf(Grip grip) const;
+
+    SymbolLineGeometry m_definedLine;
 };
 
 //---------------------------------------------------------
@@ -137,10 +159,27 @@ public:
 
     static const std::array<Pid, 28>& textLineBasePropertyIds();
 
+    //! The line of the user it is drawn as: its id in the library of the score, or empty. Only for lines that
+    //! have no meaning of their own (text lines and note-anchored lines)
+    const String& definitionId() const { return m_definitionId; }
+    //! Nothing for an ordinary line, and if the library does not have the definition: it is then drawn as it is
+    SymbolDefinitionPtr definition() const;
+    bool canHaveDefinition() const { return isTextLine() || isNoteLine(); }
+
+    //! Its own thickness profile, or the one of its definition
+    std::vector<PointF> lineProfile() const;
+    void setLineProfile(const std::vector<PointF>& profile);
+
     void reset() override;
 
 protected:
     friend class TextLineBaseSegment;
+
+    PropertyValue styleValue(Pid, Sid) const override;
+
+private:
+    String m_definitionId;
+    std::vector<PointF> m_lineProfile;
 };
 
 inline bool isSystemTextLine(const EngravingItem* element)

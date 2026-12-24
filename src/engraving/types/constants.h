@@ -120,7 +120,8 @@ struct Constants
 //       - <ignoreCollisions> of a <Segment>: what auto-place off did to its spacing before, see CompatUtils
 
 //    3  - <SymbolDefinitions> of a <Score>: the user's symbols that are used in it, see SymbolDefinitionRW
-//       - <definition> of a <Symbol>: the id of the one that is drawn in its place
+//       - <definition> of a <Symbol>, <TextLine> or <NoteLine>: the id of the one that is drawn in its place
+//       - <lineProfile> of a <TextLine> or <NoteLine>: its thickness from one end to the other
 
     constexpr static int DIVISION = 480;
     constexpr static BeatsPerSecond DEFAULT_TEMPO = 2.0; //default tempo is equal 120 bpm
