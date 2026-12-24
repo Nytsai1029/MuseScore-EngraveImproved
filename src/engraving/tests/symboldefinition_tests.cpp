@@ -183,7 +183,17 @@ static std::vector<SymbolDefinitionPtr> oneOfEachKind()
     shape.shape.closed = true;
     shape.shape.curved = false;
 
-    return { ptr(line), ptr(symbol), ptr(head), ptr(shape) };
+    SymbolDefinition box;
+    box.id = u"box";
+    box.name = u"Box";
+    box.kind = SymbolKind::Shape;
+    box.shape.hasOwnLine = true;
+    box.body.dash = LineType::DASHED;
+    box.body.width = 0.4;
+    box.endCap.type = SymbolLineCap::Type::Layers;
+    box.endCap.layers = { glyphLayer(u"fermataAbove") };
+
+    return { ptr(line), ptr(symbol), ptr(head), ptr(shape), ptr(box) };
 }
 
 static Segment* segmentAt(Score* score, int beat)

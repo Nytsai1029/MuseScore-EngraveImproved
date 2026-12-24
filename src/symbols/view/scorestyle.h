@@ -27,11 +27,16 @@
 #include "notation/inotation.h"
 
 namespace mu::symbols {
+inline mu::engraving::Score* currentScore(const context::IGlobalContext* context)
+{
+    const notation::INotationPtr notation = context ? context->currentNotation() : nullptr;
+    return notation ? notation->elements()->msScore() : nullptr;
+}
+
 //! The style symbols are shown with: of the current score, or of a new one
 inline const mu::engraving::MStyle& currentScoreStyle(const context::IGlobalContext* context)
 {
-    const notation::INotationPtr notation = context ? context->currentNotation() : nullptr;
-    const mu::engraving::Score* score = notation ? notation->elements()->msScore() : nullptr;
+    const mu::engraving::Score* score = currentScore(context);
     return score ? score->style() : mu::engraving::gpaletteScore->style();
 }
 }

@@ -171,11 +171,11 @@ void SymbolPreviewScore::setDefinition(const SymbolDefinition& definition, const
     m_score->symbolLibrary()->setDefinition(std::make_shared<const SymbolDefinition>(shown));
 
     m_score->startCmd(TranslatableString::untranslatable("Preview"));
-    insert(m_score->symbolLibrary()->definition(shown.id));
+    insert(m_score->symbolLibrary()->definition(shown.id), lines);
     m_score->endCmd();
 }
 
-void SymbolPreviewScore::insert(const SymbolDefinitionPtr& definition)
+void SymbolPreviewScore::insert(const SymbolDefinitionPtr& definition, const SymbolDefinitions& lines)
 {
     // | . . _ | . . _ |: the first note lies in the staff, the fifth one is high
     const std::vector<Note*> notes = notesOf(m_score);
@@ -194,7 +194,7 @@ void SymbolPreviewScore::insert(const SymbolDefinitionPtr& definition)
         const bool isTechnique = !definition->durationLine.empty() || !definition->transitionLine.empty();
         if (isTechnique && definition->anchor == SymbolDefinition::Anchor::Beat) {
             // How it turns into another one, and how it lasts
-            m_items = SymbolInsertion::addSymbols(m_score, place(0, 5), { definition, definition }, true);
+            m_items = SymbolInsertion::addSymbols(m_score, place(0, 5), { definition, definition }, true, lines);
             break;
         }
         for (const size_t i : { size_t(0), size_t(4) }) {

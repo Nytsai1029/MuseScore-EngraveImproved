@@ -27,6 +27,7 @@ set(MODULE_TEST_SRC
     ${CMAKE_CURRENT_LIST_DIR}/environment.cpp
     ${CMAKE_CURRENT_LIST_DIR}/starterset_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/symboleditor_tests.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/symboleditormodel_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/symbolentryparser_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/symbolfinder_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/symbolinserter_tests.cpp

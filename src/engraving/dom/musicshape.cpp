@@ -295,15 +295,13 @@ SymbolDefinitionPtr MusicShape::definition() const
 
 SymbolDefinitionPtr MusicShape::continuationLine() const
 {
-    const String& id = shapeStyle().continuationLine;
-    if (!id.empty()) {
-        const SymbolDefinitionPtr found = score()->masterScore()->symbolLibrary()->definition(id);
-        if (found && found->kind == SymbolKind::Line) {
-            return found;
-        }
+    const SymbolDefinitionPtr box = definition();
+    if (box->shape.hasOwnLine) {
+        return box;
     }
-
-    return SymbolDrawing::plainContinuation();
+    const String& id = box->shape.continuationLine;
+    const SymbolDefinitionPtr named = id.empty() ? nullptr : score()->masterScore()->symbolLibrary()->definition(id);
+    return named && named->kind == SymbolKind::Line ? named : SymbolDrawing::plainContinuation();
 }
 
 Fraction MusicShape::boxEnd() const

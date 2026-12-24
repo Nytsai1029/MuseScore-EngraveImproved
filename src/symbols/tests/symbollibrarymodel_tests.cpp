@@ -96,3 +96,56 @@ TEST_F(Symbols_LibraryModelTests, rowsAreFoundAgain)
     EXPECT_LE(firstNow, first);
     EXPECT_GT(firstNow + 4, first);
 }
+
+TEST_F(Symbols_LibraryModelTests, changedBuiltInSymbolStaysInItsPlace)
+{
+    const String id(u"builtin.shape.box");
+    auto tiles = [&]() {
+        std::vector<QVariantMap> found;
+        for (int row = 0; row < m_model->rowCount(); ++row) {
+            for (const QVariant& item : m_model->data(m_model->index(row), m_model->roleNames().key("items")).toList()) {
+                if (item.toMap()["definition"].value<SymbolDefinitionPtr>()->id == id) {
+                    found.push_back(item.toMap());
+                }
+            }
+        }
+        return found;
+    };
+    auto menuIds = [&](const QVariantMap& item) {
+        QStringList ids;
+        for (const QVariant& entry : m_model->menuItems(item)) {
+            ids << entry.toMap()["id"].toString();
+        }
+        return ids;
+    };
+    auto showAll = [&]() { // the model is not told of changes here
+        m_model->setSearchText("nothing");
+        m_model->setSearchText(QString());
+    };
+    ASSERT_EQ(tiles().size(), size_t(1));
+    const QString group = tiles().front()["group"].toString();
+    EXPECT_TRUE(menuIds(tiles().front()).contains("edit"));
+    EXPECT_TRUE(menuIds(tiles().front()).contains("editCopy"));
+    EXPECT_FALSE(menuIds(tiles().front()).contains("reset"));
+
+    SymbolDefinition changed = *m_service->definition(id);
+    changed.shape.strokeWidth = 0.5;
+    EXPECT_TRUE(m_service->save(std::make_shared<const SymbolDefinition>(changed)));
+    showAll();
+    ASSERT_EQ(tiles().size(), size_t(1)); // and not in My symbols too
+    EXPECT_EQ(tiles().front()["group"].toString(), group);
+    EXPECT_EQ(tiles().front()["definition"].value<SymbolDefinitionPtr>()->shape.strokeWidth, 0.5);
+    EXPECT_TRUE(menuIds(tiles().front()).contains("reset"));
+    EXPECT_FALSE(menuIds(tiles().front()).contains("delete"));
+
+    m_model->setSearchText("box"); // it is what is found, and once
+    ASSERT_EQ(tiles().size(), size_t(1));
+    EXPECT_EQ(tiles().front()["definition"].value<SymbolDefinitionPtr>()->shape.strokeWidth, 0.5);
+    m_model->setSearchText(QString());
+
+    m_model->handleMenuItem("reset", tiles().front());
+    showAll();
+    ASSERT_EQ(tiles().size(), size_t(1));
+    EXPECT_NE(tiles().front()["definition"].value<SymbolDefinitionPtr>()->shape.strokeWidth, 0.5);
+    EXPECT_TRUE(m_service->own().empty());
+}

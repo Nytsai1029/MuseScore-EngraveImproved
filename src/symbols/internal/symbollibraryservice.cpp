@@ -30,6 +30,7 @@
 
 #include "engraving/dom/masterscore.h"
 #include "engraving/symbols/symboldefinitionrw.h"
+#include "engraving/symbols/symbolinsertion.h"
 #include "engraving/symbols/symbollibrary.h"
 #include "io/file.h"
 #include "multiinstances/resourcelockguard.h"
@@ -397,6 +398,27 @@ const SymbolDefinitions& SymbolLibraryService::own() const
     return m_own;
 }
 
+bool SymbolLibraryService::isChangedBuiltIn(const String& id) const
+{
+    return find(m_own, id) && (find(builtIn(), id) || SymbolInsertion::isPlainLine(id));
+}
+
+SymbolDefinitions SymbolLibraryService::builtInAsChanged() const
+{
+    SymbolDefinitions definitions = builtIn();
+    for (SymbolDefinitionPtr& definition : definitions) {
+        if (const SymbolDefinitionPtr changed = find(m_own, definition->id)) {
+            definition = changed;
+        }
+    }
+    return definitions;
+}
+
+SymbolDefinitions SymbolLibraryService::plainLines() const
+{
+    return { definition(SymbolInsertion::PLAIN_TRANSITION), definition(SymbolInsertion::PLAIN_DURATION) };
+}
+
 static MasterScore* currentMasterScore(const mu::context::IGlobalContext* context)
 {
     const mu::notation::IMasterNotationPtr master = context ? context->currentMasterNotation() : nullptr;
@@ -443,6 +465,9 @@ SymbolDefinitionPtr SymbolLibraryService::definition(const String& id) const
     if (const SymbolDefinitionPtr definition = find(builtIn(), id)) {
         return definition;
     }
+    if (const SymbolDefinitionPtr definition = SymbolInsertion::plainLine(id)) {
+        return definition;
+    }
     if (const MasterScore* score = currentMasterScore(globalContext().get())) {
         if (const SymbolDefinitionPtr definition = score->symbolLibrary()->definition(id)) {
             return definition;
@@ -457,7 +482,7 @@ SymbolSource SymbolLibraryService::source(const String& id) const
     if (find(m_own, id)) {
         return SymbolSource::Own;
     }
-    if (find(builtIn(), id)) {
+    if (find(builtIn(), id) || SymbolInsertion::isPlainLine(id)) {
         return SymbolSource::BuiltIn;
     }
     if (GlyphSymbols::glyphOf(id) != SymId::noSym) {

@@ -43,6 +43,7 @@ public:
         Main,       // the symbol, the body of a line, or a shape
         StartCap,
         EndCap,
+        BoxLine,    // the line behind a box, by itself
         HeadWhole,  // in the order of SymbolDefinition::heads
         HeadHalf,
         HeadQuarter,
@@ -124,6 +125,8 @@ private:
         Selection selection;
     };
 
+    //! A part can go with a change, as the drawing of an end that becomes an arrow
+    static bool hasPart(const SymbolDefinition& definition, Part part);
     void pushStep(const State& before);
     void changeLayersOf(State& state, const LayerChange& change);
 

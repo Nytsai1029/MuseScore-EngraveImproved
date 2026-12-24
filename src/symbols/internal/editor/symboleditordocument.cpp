@@ -60,6 +60,8 @@ SymbolLayers* SymbolEditorDocument::layersOf(SymbolDefinition& definition, Part 
     switch (part) {
     case Part::Main:
         return definition.kind == SymbolKind::Symbol ? &definition.layers : nullptr;
+    case Part::BoxLine:
+        return nullptr;
     case Part::StartCap:
         return &definition.startCap.layers;
     case Part::EndCap:
@@ -134,6 +136,27 @@ const SymbolLayer* SymbolEditorDocument::selectedLayer() const
 //   Changes
 //---------------------------------------------------------
 
+bool SymbolEditorDocument::hasPart(const SymbolDefinition& definition, Part part)
+{
+    const bool isBox = definition.kind == SymbolKind::Shape && definition.shape.type == SymbolShapeStyle::Type::Box;
+    switch (part) {
+    case Part::Main:
+        return definition.kind != SymbolKind::Notehead;
+    case Part::StartCap:
+        return (isBox || definition.kind == SymbolKind::Line) && definition.startCap.type == SymbolLineCap::Type::Layers;
+    case Part::EndCap:
+        return (isBox || definition.kind == SymbolKind::Line) && definition.endCap.type == SymbolLineCap::Type::Layers;
+    case Part::BoxLine:
+        return isBox && definition.body.type == SymbolLineBody::Type::Profile;
+    case Part::HeadWhole:
+    case Part::HeadHalf:
+    case Part::HeadQuarter:
+    case Part::HeadBreve:
+        break;
+    }
+    return definition.kind == SymbolKind::Notehead;
+}
+
 void SymbolEditorDocument::pushStep(const State& before)
 {
     m_undo.push_back(before);
@@ -154,8 +177,7 @@ void SymbolEditorDocument::change(const Change& change, const std::string& name)
     const State before = m_state;
     change(m_state.definition);
 
-    // Of another kind it has other parts
-    if (m_state.definition.kind != before.definition.kind) {
+    if (!hasPart(m_state.definition, m_state.part)) {
         m_state.part = m_state.definition.kind == SymbolKind::Notehead ? Part::HeadQuarter : Part::Main;
         m_state.selection.clear();
     }

@@ -485,6 +485,26 @@ TEST_F(Symbols_EditorTests, contourIsDrawnByItsPoints)
     EXPECT_LE(m_document.definition().shape.points.size(), SymbolCanvasController::MAX_POINTS);
 }
 
+TEST_F(Symbols_EditorTests, lineBehindABoxIsDrawnByItsPoints)
+{
+    openKind(SymbolKind::Shape, [](SymbolDefinition& definition) {
+        definition.shape.hasOwnLine = true;
+        definition.body.type = SymbolLineBody::Type::Profile;
+        definition.body.profile = { PointF(0.0, 0.0), PointF(1.0, 1.0) };
+    });
+    EXPECT_TRUE(m_canvas.points().empty()); // of the box itself
+    m_document.setPart(EditedPart::BoxLine);
+    ASSERT_EQ(m_canvas.points().size(), size_t(2));
+    m_canvas.doubleClick({ PointF(5.0, -1.0) });
+    expectPoint(m_document.definition().body.profile.at(1), 0.5, 2.0);
+
+    // A part that is not there any more is not shown any more
+    m_document.change([](SymbolDefinition& definition) { definition.body.type = SymbolLineBody::Type::Single; });
+    EXPECT_EQ(m_document.part(), EditedPart::Main);
+    m_canvas.undo();
+    EXPECT_EQ(m_document.part(), EditedPart::BoxLine);
+}
+
 TEST_F(Symbols_EditorTests, stemPointIsMoved)
 {
     openKind(SymbolKind::Notehead, [](SymbolDefinition& definition) {

@@ -462,6 +462,58 @@ TEST_F(Engraving_MusicShapeTests, continuationTellsHowLongToRepeat)
     EXPECT_LT(last->pagePos().x() + second.continuation.end.x(), boundsOf(chordAt(24)).left());
 }
 
+TEST_F(Engraving_MusicShapeTests, boxDrawsItsOwnLine)
+{
+    MusicShape* shape = addShape(SymbolShapeStyle(), 4, 8, 2);
+    const SymbolDefinitionPtr plain = shape->definition();
+    EXPECT_EQ(shape->continuationLine(), SymbolDrawing::plainContinuation());
+    auto look = [&](const std::function<void(SymbolDefinition&)>& func) {
+        SymbolDefinition definition = *plain;
+        func(definition);
+        change([&]() {
+            m_score->undo(new ChangeSymbolDefinition(m_score.get(), definition.id, std::make_shared<const SymbolDefinition>(definition)));
+        });
+    };
+    auto heightOfTheLine = [&]() {
+        double height = 0.0;
+        const Shape outline = shape->frontSegment()->shape();
+        for (const ShapeElement& element : outline.elements()) {
+            if (element.left() > boxOf(shape).center().x() - shape->frontSegment()->pagePos().x()
+                && element.right() > boxOf(shape).right() - shape->frontSegment()->pagePos().x() + m_spatium) {
+                height = std::max(height, element.height());
+            }
+        }
+        return height / m_spatium;
+    };
+    const double arrow = heightOfTheLine();
+    look([](SymbolDefinition& definition) {
+        definition.shape.hasOwnLine = true;
+        definition.body.type = SymbolLineBody::Type::Double;
+        definition.body.gap = 4.0;
+    });
+    EXPECT_EQ(shape->continuationLine(), shape->definition());
+    EXPECT_GT(heightOfTheLine(), arrow + 1.0);
+
+    // Saved, reopened and undone
+    const std::unique_ptr<MasterScore> reopened = saveAndReopen(m_score.get(), u"music-shapes-own-line.mscz");
+    ASSERT_EQ(shapesOf(reopened.get()).size(), 1u);
+    EXPECT_EQ(shapesOf(reopened.get()).front()->continuationLine()->body.gap, 4.0);
+    m_score->undoRedo(true, nullptr);
+    EXPECT_NEAR(heightOfTheLine(), arrow, 1e-6);
+
+    // As it was saved before: it names a line
+    SymbolDefinition line;
+    line.id = u"line";
+    line.kind = SymbolKind::Line;
+    line.body.type = SymbolLineBody::Type::Double;
+    line.body.gap = 3.0;
+    m_score->symbolLibrary()->setDefinition(std::make_shared<const SymbolDefinition>(line));
+    look([](SymbolDefinition& definition) { definition.shape.continuationLine = u"line"; });
+    EXPECT_EQ(shape->continuationLine()->id, String(u"line"));
+    look([](SymbolDefinition& definition) { definition.shape.continuationLine = u"gone"; });
+    EXPECT_EQ(shape->continuationLine(), SymbolDrawing::plainContinuation());
+}
+
 TEST_F(Engraving_MusicShapeTests, continuationCanBeCountedInMeasures)
 {
     MusicShape* shape = addShape(SymbolShapeStyle(), 1, 3); // within the first measure

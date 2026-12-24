@@ -35,6 +35,7 @@ StyledFlickable {
 
     readonly property var values: root.editor.values
     readonly property int kind: root.values["kind"] ?? 0
+    readonly property bool isBox: root.kind === 3 && root.values["shape.type"] === 0
     readonly property bool hasSelection: root.editor.selectedCount > 0
     readonly property int layerType: root.values["layer.type"] ?? -1
 
@@ -162,8 +163,31 @@ StyledFlickable {
         property string name: ""
         property var choices: []
         property int order: 0
+        //! NOTE: what is chosen is a line, which can be opened
+        property bool isLine: false
+
+        AtToolButton {
+            anchors.right: dropdown.left
+            anchors.rightMargin: 4
+            anchors.verticalCenter: parent.verticalCenter
+            visible: choiceRow.isLine
+
+            icon: IconCode.EDIT
+            toolTipTitle: qsTrc("symbols", "Edit line…")
+            contentColor: AtStyle.text
+
+            navigation.name: choiceRow.name + ".edit"
+            navigation.panel: root.navigationPanel
+            navigation.row: choiceRow.order
+            navigation.column: 1
+            navigation.onHighlightChanged: root.showRow(choiceRow, navigation.highlight)
+
+            onClicked: root.editor.editLine(choiceRow.name)
+        }
 
         StyledDropdown {
+            id: dropdown
+
             anchors.fill: parent
 
             model: choiceRow.choices
@@ -392,99 +416,6 @@ StyledFlickable {
             }
         }
 
-        // ---------- a line ----------
-
-        Section {
-            title: qsTrc("symbols", "Line")
-            visible: root.kind === 1
-
-            ChoiceRow {
-                title: qsTrc("symbols", "Drawn as")
-                name: "line.type"
-                order: 20
-                choices: [
-                    { text: qsTrc("symbols", "Single line"), value: 1 },
-                    { text: qsTrc("symbols", "Double line"), value: 2 },
-                    { text: qsTrc("symbols", "Repeated glyph"), value: 3 },
-                    { text: qsTrc("symbols", "Changing thickness"), value: 4 },
-                    { text: qsTrc("symbols", "Nothing"), value: 0 }
-                ]
-            }
-
-            ChoiceRow {
-                visible: root.values["line.type"] === 1 || root.values["line.type"] === 2
-                title: qsTrc("symbols", "Style")
-                name: "line.dash"
-                order: 21
-                choices: root.dashes
-            }
-
-            NumberRow {
-                visible: root.values["line.type"] === 1 || root.values["line.type"] === 2
-                title: qsTrc("symbols", "Line width")
-                name: "line.width"
-                order: 22
-                step: 0.02
-                minimum: 0.01
-                maximum: 10
-            }
-
-            NumberRow {
-                visible: root.values["line.type"] === 2
-                title: qsTrc("symbols", "Gap")
-                name: "line.gap"
-                order: 23
-                maximum: 10
-            }
-
-            ChoiceRow {
-                visible: root.values["line.type"] === 3
-                title: qsTrc("symbols", "Glyph")
-                name: "line.glyph"
-                order: 24
-                choices: [
-                    { text: qsTrc("symbols", "Wavy"), value: "wiggleTrill" },
-                    { text: qsTrc("symbols", "Zigzag"), value: "wiggleSawtooth" },
-                    { text: qsTrc("symbols", "Wide vibrato"), value: "wiggleVibratoWide" },
-                    { text: qsTrc("symbols", "Square wave"), value: "wiggleSquareWave" },
-                    { text: qsTrc("symbols", "Circles"), value: "wiggleCircular" },
-                    { text: qsTrc("symbols", "Irregular"), value: "wiggleRandom1" }
-                ]
-            }
-
-            ChoiceRow {
-                title: qsTrc("symbols", "Start")
-                name: "startCap.type"
-                order: 25
-                choices: root.caps
-            }
-
-            NumberRow {
-                visible: root.values["startCap.type"] >= 1 && root.values["startCap.type"] <= 3
-                title: qsTrc("symbols", "Size")
-                name: "startCap.size"
-                order: 26
-                minimum: -10
-                maximum: 10
-            }
-
-            ChoiceRow {
-                title: qsTrc("symbols", "End")
-                name: "endCap.type"
-                order: 27
-                choices: root.caps
-            }
-
-            NumberRow {
-                visible: root.values["endCap.type"] >= 1 && root.values["endCap.type"] <= 3
-                title: qsTrc("symbols", "Size")
-                name: "endCap.size"
-                order: 28
-                minimum: -10
-                maximum: 10
-            }
-        }
-
         // ---------- a notehead ----------
 
         Section {
@@ -507,7 +438,7 @@ StyledFlickable {
             SegmentRow {
                 title: qsTrc("symbols", "Type")
                 name: "shape.type"
-                order: 50
+                order: 20
                 segments: [
                     { title: qsTrc("symbols", "Box"), value: 0 },
                     { title: qsTrc("symbols", "Contour"), value: 1 }
@@ -517,14 +448,14 @@ StyledFlickable {
             ChoiceRow {
                 title: qsTrc("symbols", "Style")
                 name: "shape.dash"
-                order: 51
+                order: 21
                 choices: root.dashes
             }
 
             NumberRow {
                 title: qsTrc("symbols", "Line width")
                 name: "shape.width"
-                order: 52
+                order: 22
                 step: 0.02
                 maximum: 10
             }
@@ -533,7 +464,7 @@ StyledFlickable {
                 visible: root.values["shape.type"] === 0
                 title: qsTrc("symbols", "Corner radius")
                 name: "shape.radius"
-                order: 53
+                order: 23
                 maximum: 10
             }
 
@@ -541,7 +472,7 @@ StyledFlickable {
                 visible: root.values["shape.type"] === 0
                 title: qsTrc("symbols", "Distance to the notes")
                 name: "shape.padding"
-                order: 54
+                order: 24
                 maximum: 10
             }
 
@@ -549,33 +480,127 @@ StyledFlickable {
                 visible: root.values["shape.type"] === 1
                 text: qsTrc("symbols", "Closed")
                 name: "shape.closed"
-                order: 55
+                order: 25
             }
 
             FlagRow {
                 visible: root.values["shape.type"] === 1
                 text: qsTrc("symbols", "Curved")
                 name: "shape.curved"
-                order: 56
+                order: 26
             }
 
             NumberRow {
                 visible: root.values["shape.type"] === 0 || Boolean(root.values["shape.closed"])
                 title: qsTrc("symbols", "Fill")
                 name: "shape.fill"
-                order: 57
+                order: 27
                 step: 0.05
                 decimals: 2
                 maximum: 1
                 unit: ""
             }
 
+        }
+
+        // ---------- a line, or the one behind a box ----------
+
+        Section {
+            title: root.isBox ? qsTrc("symbols", "Continuation") : qsTrc("symbols", "Line")
+            visible: root.kind === 1 || root.isBox
+
             ChoiceRow {
-                visible: root.values["shape.type"] === 0
-                title: qsTrc("symbols", "Continuation")
-                name: "shape.continuationLine"
-                order: 58
-                choices: root.editor.lines
+                visible: root.isBox
+                title: qsTrc("symbols", "Preset")
+                name: "boxLine"
+                order: 29
+                choices: root.editor.boxLines
+            }
+
+            ChoiceRow {
+                title: qsTrc("symbols", "Drawn as")
+                name: "line.type"
+                order: 30
+                choices: [
+                    { text: qsTrc("symbols", "Single line"), value: 1 },
+                    { text: qsTrc("symbols", "Double line"), value: 2 },
+                    { text: qsTrc("symbols", "Repeated glyph"), value: 3 },
+                    { text: qsTrc("symbols", "Changing thickness"), value: 4 },
+                    { text: qsTrc("symbols", "Nothing"), value: 0 }
+                ]
+            }
+
+            ChoiceRow {
+                visible: root.values["line.type"] === 1 || root.values["line.type"] === 2
+                title: qsTrc("symbols", "Style")
+                name: "line.dash"
+                order: 31
+                choices: root.dashes
+            }
+
+            NumberRow {
+                visible: root.values["line.type"] === 1 || root.values["line.type"] === 2
+                title: qsTrc("symbols", "Line width")
+                name: "line.width"
+                order: 32
+                step: 0.02
+                minimum: 0.01
+                maximum: 10
+            }
+
+            NumberRow {
+                visible: root.values["line.type"] === 2
+                title: qsTrc("symbols", "Gap")
+                name: "line.gap"
+                order: 33
+                maximum: 10
+            }
+
+            ChoiceRow {
+                visible: root.values["line.type"] === 3
+                title: qsTrc("symbols", "Glyph")
+                name: "line.glyph"
+                order: 34
+                choices: [
+                    { text: qsTrc("symbols", "Wavy"), value: "wiggleTrill" },
+                    { text: qsTrc("symbols", "Zigzag"), value: "wiggleSawtooth" },
+                    { text: qsTrc("symbols", "Wide vibrato"), value: "wiggleVibratoWide" },
+                    { text: qsTrc("symbols", "Square wave"), value: "wiggleSquareWave" },
+                    { text: qsTrc("symbols", "Circles"), value: "wiggleCircular" },
+                    { text: qsTrc("symbols", "Irregular"), value: "wiggleRandom1" }
+                ]
+            }
+
+            ChoiceRow {
+                title: qsTrc("symbols", "Start")
+                name: "startCap.type"
+                order: 35
+                choices: root.caps
+            }
+
+            NumberRow {
+                visible: root.values["startCap.type"] >= 1 && root.values["startCap.type"] <= 3
+                title: qsTrc("symbols", "Size")
+                name: "startCap.size"
+                order: 36
+                minimum: -10
+                maximum: 10
+            }
+
+            ChoiceRow {
+                title: qsTrc("symbols", "End")
+                name: "endCap.type"
+                order: 37
+                choices: root.caps
+            }
+
+            NumberRow {
+                visible: root.values["endCap.type"] >= 1 && root.values["endCap.type"] <= 3
+                title: qsTrc("symbols", "Size")
+                name: "endCap.size"
+                order: 38
+                minimum: -10
+                maximum: 10
             }
         }
 
@@ -638,6 +663,7 @@ StyledFlickable {
                 visible: root.kind === 0
                 title: qsTrc("symbols", "Duration line")
                 name: "durationLine"
+                isLine: true
                 order: 65
                 choices: root.editor.lines
             }
@@ -646,6 +672,7 @@ StyledFlickable {
                 visible: root.kind === 0
                 title: qsTrc("symbols", "Transition line")
                 name: "transitionLine"
+                isLine: true
                 order: 66
                 choices: root.editor.lines
             }
@@ -655,6 +682,23 @@ StyledFlickable {
 
         Section {
             title: qsTrc("symbols", "Library")
+
+            AtSwitchRow {
+                id: defaultRow
+
+                visible: root.editor.canBeDefault
+                width: parent.width
+                font: AtStyle.font(12.5)
+                text: qsTrc("symbols", "Use as default")
+                checked: root.editor.isDefault
+
+                navigation.name: "isDefault"
+                navigation.panel: root.navigationPanel
+                navigation.row: 69
+                navigation.onHighlightChanged: root.showRow(defaultRow, navigation.highlight)
+
+                onToggled: root.editor.isDefault = !root.editor.isDefault
+            }
 
             TextRow {
                 title: qsTrc("symbols", "Entry words")

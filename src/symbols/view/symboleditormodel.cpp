@@ -32,6 +32,7 @@
 #include "engraving/iengravingfont.h"
 #include "engraving/symbols/symboldefinitionrw.h"
 #include "engraving/symbols/symboldrawing.h"
+#include "engraving/symbols/symbolinsertion.h"
 #include "engraving/symbols/symbollibrary.h"
 #include "engraving/types/symnames.h"
 #include "translation.h"
@@ -89,8 +90,7 @@ String SymbolEditorModel::newName(SymbolKind kind) const
 
 void SymbolEditorModel::load(const QString& id, bool isFromScore, int kind)
 {
-    const notation::INotationPtr notation = globalContext()->currentNotation();
-    const Score* score = notation ? notation->elements()->msScore() : nullptr;
+    const Score* score = currentScore(globalContext().get());
     const SymbolDefinitionPtr inScore = score && !id.isEmpty() ? score->masterScore()->symbolLibrary()->definition(id) : nullptr;
     const SymbolDefinitionPtr inLibrary = library()->source(id) == SymbolSource::Own ? library()->definition(id) : nullptr;
     const SymbolDefinitionPtr draft = id.isEmpty() ? library()->takeDraft() : nullptr;
@@ -99,11 +99,11 @@ void SymbolEditorModel::load(const QString& id, bool isFromScore, int kind)
     auto isLikeOpened = [&opened](const SymbolDefinitionPtr& definition) {
         return definition && opened && SymbolDefinitionRW::isSameLook(*definition, *opened);
     };
+    m_isFromScore = isFromScore && inScore;
     m_isDraft = draft != nullptr;
     m_isNew = m_isDraft || !opened;
     m_isInLibrary = m_isNew || !isFromScore || isLikeOpened(inLibrary);
     m_isInScore = isLikeOpened(inScore);
-    emit scopeChanged();
 
     SymbolDefinition definition = opened ? *opened : SymbolDefinition();
     if (!opened) {
@@ -114,10 +114,23 @@ void SymbolEditorModel::load(const QString& id, bool isFromScore, int kind)
             definition.anchor = SymbolDefinition::Anchor::Note;
         }
     }
+    if (definition.kind == SymbolKind::Shape && !definition.shape.hasOwnLine) {
+        const String& named = definition.shape.continuationLine;
+        const SymbolDefinitionPtr inUse = isFromScore && score && !named.empty() ? score->masterScore()->symbolLibrary()->definition(named)
+                                          : nullptr;
+        const SymbolDefinitionPtr line = inUse || named.empty() ? inUse : library()->definition(named);
+        giveOwnLine(definition, line ? *line : *SymbolDrawing::plainContinuation());
+    }
     m_openedName = definition.name;
     m_shownName = SymbolNames::displayName(definition);
     m_document.open(definition);
+    emit scopeChanged();
     emit linesChanged();
+
+    library()->changed().onNotify(this, [this]() {
+        emit linesChanged();
+        emit changed(); // a line can have another look now
+    }, async::Asyncable::AsyncMode::AsyncSetRepeat);
 }
 
 bool SymbolEditorModel::canSave() const
@@ -134,13 +147,17 @@ bool SymbolEditorModel::save()
 
     SymbolDefinition definition = m_document.definition();
     definition.name = definition.name.trimmed();
+    if (definition.kind == SymbolKind::Shape && (definition.shape.type == SymbolShapeStyle::Type::Contour || boxLine().isEmpty())) {
+        giveOwnLine(definition, SymbolDefinition());
+        definition.shape.hasOwnLine = false; // the plain arrow
+    }
     if (!SymbolDefinitionRW::isWithinLimits(definition)) {
         setError(muse::qtrc("symbols", "The symbol is too large."));
         return false;
     }
     const auto saved = std::make_shared<const SymbolDefinition>(definition);
     if (m_isInLibrary) {
-        const Ret ret = library()->save(saved);
+        const Ret ret = library()->save(defaultOf(saved));
         if (!ret) {
             setError(QString::fromStdString(ret.text()));
             return false;
@@ -150,6 +167,22 @@ bool SymbolEditorModel::save()
         inserter()->changeDefinition(saved);
     }
     return true;
+}
+
+SymbolDefinitionPtr SymbolEditorModel::defaultOf(const SymbolDefinitionPtr& saved) const
+{
+    const SymbolDefinitionPtr original = m_isFromScore && !saved->copyOf.empty() && library()->source(saved->id) == SymbolSource::Score
+                                         ? library()->definition(saved->copyOf) : nullptr;
+    if (!original) {
+        return saved;
+    }
+    SymbolDefinition changed = *saved;
+    changed.id = original->id;
+    changed.copyOf = original->copyOf;
+    if (changed.name == m_openedName) {
+        changed.name = original->name;
+    }
+    return std::make_shared<const SymbolDefinition>(changed);
 }
 
 bool SymbolEditorModel::hasChanges() const
@@ -178,10 +211,39 @@ QString SymbolEditorModel::scope() const
     if (m_isNew) {
         return QString();
     }
-    if (m_isInScore) {
-        return m_isInLibrary ? muse::qtrc("symbols", "Changes this score and My symbols") : muse::qtrc("symbols", "Changes this score only");
+    if (m_isInScore && !m_isInLibrary) {
+        return muse::qtrc("symbols", "Changes this score only");
     }
-    return muse::qtrc("symbols", "Changes My symbols only");
+    if (isBuiltIn()) {
+        return m_isInScore ? muse::qtrc("symbols", "Changes this score and what is added from now on")
+               : muse::qtrc("symbols", "Changes what is added from now on");
+    }
+    return m_isInScore ? muse::qtrc("symbols", "Changes this score and My symbols") : muse::qtrc("symbols", "Changes My symbols only");
+}
+
+bool SymbolEditorModel::isBuiltIn() const
+{
+    const SymbolDefinition& definition = m_document.definition();
+    const String& id = m_isFromScore && !definition.copyOf.empty() ? definition.copyOf : definition.id;
+    return library()->isChangedBuiltIn(id) || library()->source(id) == SymbolSource::BuiltIn;
+}
+
+bool SymbolEditorModel::canBeDefault() const
+{
+    return m_isFromScore;
+}
+
+bool SymbolEditorModel::isDefault() const
+{
+    return m_isInLibrary;
+}
+
+void SymbolEditorModel::setIsDefault(bool isDefault)
+{
+    if (m_isInLibrary != isDefault) {
+        m_isInLibrary = isDefault;
+        emit scopeChanged();
+    }
 }
 
 void SymbolEditorModel::setError(const QString& error)
@@ -207,12 +269,36 @@ QVariantMap SymbolEditorModel::values() const
     if (m_document.definition().name == m_openedName) {
         values["name"] = m_shownName;
     }
+    values["boxLine"] = boxLine();
     return values;
+}
+
+void SymbolEditorModel::editLine(const QString& name)
+{
+    QString id = values().value(name).toString();
+    if (id.isEmpty()) {
+        id = String(name == "durationLine" ? SymbolInsertion::PLAIN_DURATION : SymbolInsertion::PLAIN_TRANSITION).toQString();
+    }
+    UriQuery uri("musescore://symbols/editor");
+    uri.addParam("symbolId", Val(id.toStdString()));
+    uri.addParam("isFromScore", Val(m_isFromScore));
+    interactive()->open(uri);
 }
 
 void SymbolEditorModel::setValue(const QString& name, const QVariant& value)
 {
+    if (name == "boxLine") {
+        const String id = value.toString();
+        const SymbolDefinitionPtr line = id.empty() ? SymbolDrawing::plainContinuation() : library()->definition(id);
+        if (line) {
+            m_document.change([&line](SymbolDefinition& definition) { giveOwnLine(definition, *line); });
+        }
+        return;
+    }
     SymbolProperties::write(m_document, name, value);
+    if (m_document.definition().kind == SymbolKind::Shape && !m_document.definition().shape.hasOwnLine) { // it was something else
+        m_document.joinToLastStep([](SymbolDefinition& definition) { giveOwnLine(definition, *SymbolDrawing::plainContinuation()); });
+    }
 }
 
 QVariant SymbolEditorModel::definition() const
@@ -261,8 +347,12 @@ QVariantList SymbolEditorModel::parts() const
         return { part(muse::qtrc("symbols", "Quarter"), EditedPart::HeadQuarter), part(muse::qtrc("symbols", "Half"), EditedPart::HeadHalf),
                  part(muse::qtrc("symbols", "Whole"), EditedPart::HeadWhole), part(muse::qtrc("symbols", "Breve"), EditedPart::HeadBreve) };
     }
-    if (definition.kind == SymbolKind::Line) {
-        QVariantList parts { part(muse::qtrc("symbols", "Line"), EditedPart::Main) };
+    const bool isBox = definition.kind == SymbolKind::Shape && definition.shape.type == SymbolShapeStyle::Type::Box;
+    if (definition.kind == SymbolKind::Line || isBox) {
+        QVariantList parts { part(isBox ? muse::qtrc("symbols", "Box") : muse::qtrc("symbols", "Line"), EditedPart::Main) };
+        if (isBox && definition.body.type == SymbolLineBody::Type::Profile) {
+            parts << part(muse::qtrc("symbols", "Line"), EditedPart::BoxLine);
+        }
         if (definition.startCap.type == SymbolLineCap::Type::Layers) {
             parts << part(muse::qtrc("symbols", "Start"), EditedPart::StartCap);
         }
@@ -330,8 +420,57 @@ QVariantList SymbolEditorModel::lines() const
             }
         }
     };
-    add(library()->own());
-    add(library()->builtIn());
+    SymbolDefinitions own = library()->own();
+    own.erase(std::remove_if(own.begin(), own.end(), [this](const SymbolDefinitionPtr& definition) {
+        return library()->isChangedBuiltIn(definition->id);
+    }), own.end());
+    add(own);
+    add(library()->builtInAsChanged());
+    return list;
+}
+
+void SymbolEditorModel::giveOwnLine(SymbolDefinition& box, const SymbolDefinition& like)
+{
+    box.body = like.body;
+    box.startCap = like.startCap;
+    box.endCap = like.endCap;
+    box.shape.hasOwnLine = true;
+    box.shape.continuationLine = String();
+}
+
+static const QString OWN_LINE("own");
+
+//! The one it looks like. Empty: the plain arrow
+QString SymbolEditorModel::boxLine() const
+{
+    auto lookOf = [](const SymbolDefinition& definition) {
+        SymbolDefinition look;
+        look.kind = SymbolKind::Line;
+        look.body = definition.body;
+        look.startCap = definition.startCap;
+        look.endCap = definition.endCap;
+        return look;
+    };
+    const SymbolDefinition own = lookOf(m_document.definition());
+    if (SymbolDefinitionRW::isSame(own, lookOf(*SymbolDrawing::plainContinuation()))) {
+        return QString();
+    }
+    for (const QVariant& line : lines()) {
+        const QString id = line.toMap()["value"].toString();
+        const SymbolDefinitionPtr definition = id.isEmpty() ? nullptr : library()->definition(id);
+        if (definition && SymbolDefinitionRW::isSame(own, lookOf(*definition))) {
+            return id;
+        }
+    }
+    return OWN_LINE;
+}
+
+QVariantList SymbolEditorModel::boxLines() const
+{
+    QVariantList list = lines();
+    if (boxLine() == OWN_LINE) {
+        list.prepend(QVariantMap { { "text", muse::qtrc("symbols", "Own style") }, { "value", OWN_LINE } });
+    }
     return list;
 }
 

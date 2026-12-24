@@ -38,7 +38,7 @@ using namespace muse::draw;
 using namespace mu::engraving;
 
 static constexpr const char* FILE_TAG = "SymbolLibrary";
-static constexpr int FILE_VERSION = 1;
+static constexpr int FILE_VERSION = 2; // 2: a box has a line of its own
 
 static constexpr size_t MAX_LAYERS = 500;
 static constexpr double MAX_POSITION = 100.0; // spatium
@@ -477,6 +477,9 @@ static void writeDefinition(XmlWriter& xml, const SymbolDefinition& definition)
         break;
     case SymbolKind::Shape:
         writeShape(xml, definition.shape);
+        if (definition.shape.hasOwnLine) {
+            writeLine(xml, definition);
+        }
         break;
     }
 
@@ -516,6 +519,7 @@ static SymbolDefinitionPtr readDefinition(XmlReader& xml)
             readBehaviour(xml, *definition);
         } else if (tag == "Body") {
             readBody(xml, definition->body);
+            definition->shape.hasOwnLine = definition->kind == SymbolKind::Shape;
         } else if (tag == "StartCap") {
             readCap(xml, definition->startCap);
         } else if (tag == "EndCap") {

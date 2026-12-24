@@ -64,9 +64,14 @@ class SymbolEditorModel : public QObject, public muse::Injectable, public muse::
 
     //! The lines a symbol can refer to: { "text", "value" }
     Q_PROPERTY(QVariantList lines READ lines NOTIFY linesChanged)
+    //! The same ones for the line behind a box, which takes the look of one of them (the value "boxLine")
+    Q_PROPERTY(QVariantList boxLines READ boxLines NOTIFY changed)
     Q_PROPERTY(QString error READ error NOTIFY errorChanged)
     //! Where a change arrives. Empty for a new one
     Q_PROPERTY(QString scope READ scope NOTIFY scopeChanged)
+    //! One of the score can also become what is added from now on
+    Q_PROPERTY(bool canBeDefault READ canBeDefault NOTIFY scopeChanged)
+    Q_PROPERTY(bool isDefault READ isDefault WRITE setIsDefault NOTIFY scopeChanged)
 
     muse::Inject<ISymbolLibraryService> library = { this };
     muse::Inject<ISymbolInserter> inserter = { this };
@@ -87,6 +92,8 @@ public:
     Q_INVOKABLE void askToSave();
 
     Q_INVOKABLE void setValue(const QString& name, const QVariant& value);
+    //! Opens the line that the value refers to, or the plain one: "durationLine", "transitionLine"
+    Q_INVOKABLE void editLine(const QString& name);
 
     Q_INVOKABLE void selectLayer(int index, bool isAdded);
     //! \p from, \p to: rows of the list
@@ -119,8 +126,12 @@ public:
     bool canRedo() const;
     bool canSave() const;
     QVariantList lines() const;
+    QVariantList boxLines() const;
     QString error() const;
     QString scope() const;
+    bool canBeDefault() const;
+    bool isDefault() const;
+    void setIsDefault(bool isDefault);
 
     // For the canvas
     SymbolEditorDocument* document();
@@ -139,17 +150,24 @@ signals:
 
 private:
     void setError(const QString& error);
+    //! While it is edited, a box always has a line of its own
+    static void giveOwnLine(SymbolDefinition& box, const SymbolDefinition& like);
+    QString boxLine() const;
     muse::RectF boxOf(const SymbolLayer& layer) const;
     mu::engraving::String newName(SymbolKind kind) const;
+    bool isBuiltIn() const;
+    //! A copy in a score that got an id of its own takes the place of what it is a copy of
+    SymbolDefinitionPtr defaultOf(const SymbolDefinitionPtr& saved) const;
     void attachStems(mu::engraving::SymId id);
     static QString layerTitle(const SymbolLayer& layer);
 
     SymbolEditorDocument m_document;
     std::unique_ptr<SymbolCanvasController> m_canvas;
-    // The score and the library can have different versions of one symbol. Only those that looked the same are changed
     //! The name it was opened with, and how it is shown in the language of the interface until it is edited
     mu::engraving::String m_openedName;
     QString m_shownName;
+    // The score and the library can have different versions of one symbol. Only those that looked the same are changed
+    bool m_isFromScore = false;
     bool m_isInLibrary = true;
     bool m_isInScore = false;
     bool m_isNew = false;

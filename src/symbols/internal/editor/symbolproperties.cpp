@@ -146,7 +146,6 @@ static const std::map<QString, Property>& properties()
         { "shape.radius", NUMBER(shape.cornerRadius, 0.0, 10.0) },
         { "shape.padding", NUMBER(shape.padding, 0.0, 10.0) },
         { "shape.fill", NUMBER(shape.fillOpacity, 0.0, 1.0) },
-        { "shape.continuationLine", TEXT(shape.continuationLine) },
         { "shape.closed", FLAG(shape.closed) },
         { "shape.curved", FLAG(shape.curved) },
     };
