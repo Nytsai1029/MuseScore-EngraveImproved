@@ -150,6 +150,11 @@ Item {
                     accessible.role: MUAccessible.ListItem
                     accessible.name: modelData.title
                     onTriggered: root.editor.selectLayer(modelData.index, false)
+                    onHighlightChanged: {
+                        if (navigationControl.highlight) {
+                            list.positionViewAtIndex(model.index, ListView.Contain)
+                        }
+                    }
                 }
 
                 NavigationFocusBorder {

@@ -34,6 +34,7 @@
 #include "engraving/dom/symbol.h"
 #include "engraving/dom/undo.h"
 #include "engraving/symbols/symbolcapture.h"
+#include "engraving/symbols/symboldefinitionrw.h"
 #include "engraving/symbols/symbollegend.h"
 #include "engraving/symbols/symbollibrary.h"
 #include "global/containers.h"
@@ -64,6 +65,23 @@ Score* SymbolInserter::score() const
     return notation ? notation->elements()->msScore() : nullptr;
 }
 
+void SymbolInserter::endTextEditing() const
+{
+    const notation::INotationInteractionPtr interaction = globalContext()->currentNotation()->interaction();
+    if (!interaction->isTextEditingStarted()) {
+        return;
+    }
+    // An empty text goes away, and with it the place
+    ChordRest* chordRest = nullptr;
+    if (EngravingItem* text = score()->selection().element()) {
+        chordRest = SymbolInsertion::chordRestOf(text);
+    }
+    interaction->endEditText();
+    if (chordRest && score()->selection().isNone()) {
+        interaction->select({ chordRest->isChord() ? static_cast<EngravingItem*>(toChord(chordRest)->upNote()) : chordRest });
+    }
+}
+
 void SymbolInserter::beginChange(const TranslatableString& name) const
 {
     globalContext()->currentNotation()->undoStack()->prepareChanges(name);
@@ -87,6 +105,7 @@ void SymbolInserter::endChange(const std::vector<EngravingItem*>& toSelect) cons
         notation->interaction()->select(items);
     }
     notation->notationChanged().notify();
+    notation->interaction()->dropChanged().notify(); // the keyboard goes back to the score
 }
 
 //---------------------------------------------------------
@@ -99,6 +118,7 @@ Ret SymbolInserter::insert(const SymbolEntry& entry)
     if (!score || entry.steps.empty()) {
         return make_ret(Ret::Code::UnknownError);
     }
+    endTextEditing();
     if (score->selection().isNone()) {
         return nothingSelected();
     }
@@ -319,14 +339,21 @@ bool SymbolInserter::canChangeItem(const EngravingItem* item, const SymbolEntry&
 void SymbolInserter::changeItem(EngravingItem* item, const SymbolEntry& entry)
 {
     const SymbolDefinitionPtr& definition = entry.steps.front();
+    const bool isOther = symbolDefinitionIdOf(item) != definition->id;
     item->undoChangeProperty(Pid::SYMBOL_DEFINITION, definition->id);
     if (item->isMusicShape()) {
-        item->undoResetProperty(Pid::SHAPE_POINTS);
-        if (toMusicShape(item)->isBox()) {
-            toMusicShape(item)->undoSetContinuationMeasures(std::max(entry.measures, entry.isOpenEnd ? 1 : 0));
+        if (isOther) {
+            item->undoResetProperty(Pid::SHAPE_POINTS);
+        }
+        MusicShape* shape = toMusicShape(item);
+        const int measures = std::max(entry.measures, entry.isOpenEnd ? 1 : 0);
+        if (shape->isBox() && measures != shape->continuationMeasures()) { // the line can end within a measure
+            shape->undoSetContinuationMeasures(measures);
         }
     } else if (item->isTextLineBase()) {
-        item->undoResetProperty(Pid::LINE_PROFILE);
+        if (isOther) {
+            item->undoResetProperty(Pid::LINE_PROFILE);
+        }
         if (item->isTextLine() && entry.measures > 0) {
             const Fraction end = MusicShape::endOfContinuation(item->score(), item->tick(), entry.measures);
             item->undoChangeProperty(Pid::SPANNER_TICKS, end - item->tick());
@@ -360,10 +387,12 @@ Ret SymbolInserter::replaceSelected(const SymbolEntry& entry)
 void SymbolInserter::changeDefinition(const SymbolDefinitionPtr& definition)
 {
     Score* score = this->score();
-    if (!score || !score->masterScore()->symbolLibrary()->definition(definition->id)) {
+    const SymbolDefinitionPtr before = score ? score->masterScore()->symbolLibrary()->definition(definition->id) : nullptr;
+    if (!before || SymbolDefinitionRW::isSame(*before, *definition)) {
         return;
     }
 
+    endTextEditing();
     beginChange(TranslatableString("undoableAction", "Change symbol"));
     const std::map<String, String> ids = score->masterScore()->symbolLibrary()->merge(library()->linesOf({ definition }));
     SymbolDefinition changed = *definition;
@@ -414,6 +443,7 @@ Ret SymbolInserter::addPerformanceNotes()
     if (!current) {
         return make_ret(Ret::Code::UnknownError);
     }
+    endTextEditing();
     Score* score = current->masterScore();
     if (SymbolLibrary::usedIds(score).empty()) {
         return make_ret(Ret::Code::UnknownError, muse::trc("symbols", "There are no symbols in the score yet."));
@@ -437,17 +467,11 @@ Ret SymbolInserter::addPerformanceNotes()
 //   A symbol of what is in the score
 //---------------------------------------------------------
 
-bool SymbolInserter::canSaveSelection() const
+RetVal<SymbolDefinitionPtr> SymbolInserter::symbolOfSelection() const
 {
     const Score* score = this->score();
-    return score && !score->selection().isNone();
-}
-
-RetVal<SymbolDefinitionPtr> SymbolInserter::saveSelection()
-{
-    const Score* score = this->score();
-    if (!canSaveSelection()) {
-        return RetVal<SymbolDefinitionPtr>(make_ret(Ret::Code::UnknownError));
+    if (!score || score->selection().isNone()) {
+        return RetVal<SymbolDefinitionPtr>(nothingSelected());
     }
 
     auto symbol = std::make_shared<SymbolDefinition>();
@@ -460,7 +484,8 @@ RetVal<SymbolDefinitionPtr> SymbolInserter::saveSelection()
     if (score->selection().elements().front()->placeBelow()) {
         symbol->placement = PlacementV::BELOW;
     }
-
-    const Ret ret = library()->save(symbol);
-    return ret ? RetVal<SymbolDefinitionPtr>::make_ok(symbol) : RetVal<SymbolDefinitionPtr>(ret);
+    if (!SymbolDefinitionRW::isWithinLimits(*symbol)) {
+        return RetVal<SymbolDefinitionPtr>(make_ret(Ret::Code::UnknownError, muse::trc("symbols", "The symbol is too large.")));
+    }
+    return RetVal<SymbolDefinitionPtr>::make_ok(symbol);
 }

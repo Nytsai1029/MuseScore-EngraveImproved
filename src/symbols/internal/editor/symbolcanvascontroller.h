@@ -117,6 +117,8 @@ public:
     PathNodes nodes() const;
     std::optional<PathNodes::Ref> selectedNode() const { return m_node; }
     bool isPenDrawing() const { return !m_penNodes.empty(); }
+    //! Whether finishing now adds something to the document
+    bool hasUnfinishedPath() const { return m_penNodes.size() > 1; }
 
     //! The points of a thickness profile or of a contour, on the canvas
     std::vector<muse::PointF> points() const;

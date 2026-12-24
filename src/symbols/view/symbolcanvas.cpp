@@ -288,6 +288,8 @@ std::function<void()> SymbolCanvas::actionOf(const QKeyEvent* event) const
         case Qt::Key_V: return [model]() { model->paste(); };
         case Qt::Key_D: return [model]() { model->duplicateSelected(); };
         case Qt::Key_A: return [model]() { model->selectAll(); };
+        case Qt::Key_BracketRight: return [model]() { model->moveSelectedLayer(1); };
+        case Qt::Key_BracketLeft: return [model]() { model->moveSelectedLayer(-1); };
         default: return nullptr;
         }
     }

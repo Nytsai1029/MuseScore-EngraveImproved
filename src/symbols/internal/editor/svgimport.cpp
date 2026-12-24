@@ -22,11 +22,11 @@
 #include "svgimport.h"
 
 #include <algorithm>
-#include <map>
 #include <utility>
 
 #include "draw/types/transform.h"
 #include "draw/utils/pathrecorder.h"
+#include "engraving/symbols/symbolpath.h"
 
 #include "layergeometry.h"
 
@@ -75,17 +75,19 @@ SymbolLayers SvgImport::layers(const ByteArray& svg)
 
     // Too many parts to work with: those that are drawn in the same way become one
     if (items.size() > MAX_LAYERS) {
-        std::map<std::pair<bool, double>, PathRecorder::Item> joined;
+        PathRecorder::Items joined;
         for (const PathRecorder::Item& item : items) {
-            auto [it, isNew] = joined.insert({ { item.filled, item.strokeWidth }, item });
-            if (!isNew) {
-                append(it->second.path, item.path);
+            const auto same = std::find_if(joined.begin(), joined.end(), [&item](const PathRecorder::Item& other) {
+                return other.filled == item.filled && other.strokeWidth == item.strokeWidth
+                       && other.path.elementCount() + item.path.elementCount() <= mu::engraving::SymbolPath::MAX_ELEMENTS;
+            });
+            if (same == joined.end()) {
+                joined.push_back(item);
+            } else {
+                append(same->path, item.path);
             }
         }
-        items.clear();
-        for (auto& pair : joined) {
-            items.push_back(std::move(pair.second));
-        }
+        items = std::move(joined);
     }
 
     SymbolLayers layers;

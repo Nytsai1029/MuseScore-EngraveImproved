@@ -56,7 +56,10 @@ SymbolLibraryModel::SymbolLibraryModel(QObject* parent)
 {
     m_scoreTimer.setSingleShot(true);
     m_scoreTimer.setInterval(SCORE_DELAY);
-    connect(&m_scoreTimer, &QTimer::timeout, this, &SymbolLibraryModel::updateGroups);
+    connect(&m_scoreTimer, &QTimer::timeout, this, [this]() {
+        m_isFinderValid = false;
+        updateGroups();
+    });
 }
 
 void SymbolLibraryModel::load()
@@ -68,10 +71,12 @@ void SymbolLibraryModel::load()
     globalContext()->currentNotationChanged().onNotify(this, [this]() {
         listenToNotation();
         setError(QString());
+        m_isFinderValid = false;
         updateGroups();
     });
     listenToNotation();
     updateGroups();
+    setError(library()->problem());
 }
 
 void SymbolLibraryModel::listenToNotation()
@@ -95,7 +100,7 @@ void SymbolLibraryModel::updateFinder()
     if (m_isFinderValid) {
         return;
     }
-    m_finder.setDefinitions({ library()->own(), library()->builtIn(), library()->inScore() });
+    m_finder.setDefinitions({ library()->inScore(), library()->own(), library()->builtIn() }); // as changed in the score
     if (!m_finder.hasGlyphs()) {
         m_finder.setGlyphs(GlyphSymbols::glyphsOf({ engravingFonts()->fallbackFont() }));
     }
@@ -150,14 +155,24 @@ void SymbolLibraryModel::updateGroups()
         });
     });
     if (!isSame) {
+        beginResetModel(); // rowKey is still asked for the old rows
         m_groups = std::move(groups);
-        updateRows();
+        fillRows();
+        endResetModel();
+        emit rowsChanged();
     }
 }
 
 void SymbolLibraryModel::updateRows()
 {
     beginResetModel();
+    fillRows();
+    endResetModel();
+    emit rowsChanged();
+}
+
+void SymbolLibraryModel::fillRows()
+{
     m_rows.clear();
     for (size_t i = 0; i < m_groups.size(); ++i) {
         m_rows.push_back({ i, -1 });
@@ -168,7 +183,6 @@ void SymbolLibraryModel::updateRows()
             m_rows.push_back({ i, first });
         }
     }
-    endResetModel();
 }
 
 void SymbolLibraryModel::toggleGroup(const QString& group)
@@ -177,6 +191,29 @@ void SymbolLibraryModel::toggleGroup(const QString& group)
         m_closedGroups.insert(group);
     }
     updateRows();
+}
+
+QString SymbolLibraryModel::rowKey(int row) const
+{
+    if (row < 0 || row >= rowCount()) {
+        return QString();
+    }
+    const Row& shown = m_rows.at(row);
+    return m_groups.at(shown.group).id + ":" + QString::number(shown.first);
+}
+
+int SymbolLibraryModel::rowOf(const QString& key) const
+{
+    // With another number of columns, its first tile is somewhere within a row
+    const QString group = key.section(':', 0, -2);
+    const int first = key.section(':', -1).toInt();
+    int found = -1;
+    for (int row = 0; row < rowCount(); ++row) {
+        if (m_groups.at(m_rows.at(row).group).id == group && m_rows.at(row).first <= first) {
+            found = row;
+        }
+    }
+    return found;
 }
 
 int SymbolLibraryModel::rowCount(const QModelIndex&) const
@@ -327,11 +364,8 @@ void SymbolLibraryModel::handleMenuItem(const QString& menuId, const QVariantMap
     if (menuId == "edit") {
         openEditor(definition->id, item["group"].toString() == SCORE_GROUP);
     } else if (menuId == "editCopy") {
-        const RetVal<SymbolDefinitionPtr> copy = library()->duplicate(definition);
-        showResult(copy.ret);
-        if (copy.ret) {
-            openEditor(copy.val->id, false);
-        }
+        library()->setDraft(*definition);
+        openEditor(QString(), false);
     } else if (menuId == "duplicate") {
         showResult(library()->duplicate(definition).ret);
     } else if (menuId == "save") {
@@ -344,8 +378,17 @@ void SymbolLibraryModel::handleMenuItem(const QString& menuId, const QVariantMap
         exportSymbols({ definition }, SymbolNames::displayName(*definition));
     } else if (menuId == "delete") {
         const std::string question = muse::qtrc("symbols", "Delete “%1” from My symbols?").arg(definition->name.toQString()).toStdString();
+        const SymbolDefinitions& own = library()->own();
+        const int users = static_cast<int>(std::count_if(own.cbegin(), own.cend(), [&definition](const SymbolDefinitionPtr& other) {
+            return other->durationLine == definition->id || other->transitionLine == definition->id
+                   || other->shape.continuationLine == definition->id;
+        }));
+        std::string text = muse::trc("symbols", "Scores that use it keep it.");
+        if (users > 0) {
+            text += "\n" + muse::qtrc("symbols", "%n of My symbols use(s) this line and will get a plain one.", nullptr, users).toStdString();
+        }
         const IInteractive::Result result = interactive()->warningSync(
-            question, muse::trc("symbols", "Scores that use it keep it."),
+            question, text,
             { interactive()->buttonData(IInteractive::Button::Cancel),
               IInteractive::ButtonData(DELETE_BUTTON, muse::trc("symbols", "Delete"), true) }, DELETE_BUTTON);
         if (result.button() == DELETE_BUTTON) {

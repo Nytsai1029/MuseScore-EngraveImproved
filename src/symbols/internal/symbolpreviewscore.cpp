@@ -111,7 +111,6 @@ void SymbolPreviewScore::applyStyle(MasterScore* score, const MStyle& style) con
     own.set(Sid::showHeader, false);
     own.set(Sid::showFooter, false);
     own.set(Sid::showMeasureNumber, false);
-    own.set(Sid::genClef, false); // more room for the notes
     own.set(Sid::enableIndentationOnFirstSystem, false);
     own.set(Sid::firstSystemInstNameVisibility, static_cast<int>(InstrumentLabelVisibility::HIDE));
     own.set(Sid::lastSystemFillLimit, 1.0);

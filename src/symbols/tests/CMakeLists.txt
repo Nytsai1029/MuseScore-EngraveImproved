@@ -30,6 +30,7 @@ set(MODULE_TEST_SRC
     ${CMAKE_CURRENT_LIST_DIR}/symbolentryparser_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/symbolfinder_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/symbolinserter_tests.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/symbollibrarymodel_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/symbollibraryservice_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/symbolproperties_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/symbolsearch_tests.cpp

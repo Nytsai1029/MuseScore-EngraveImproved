@@ -86,6 +86,8 @@ public:
     void addLayers(const SymbolLayers& layers);
     void removeSelected();
     void duplicateSelected();
+    //! One layer up (1) or down (-1), if there is one selected
+    void moveSelectedLayer(int by);
     //! \p to: where the layer is afterwards
     void moveLayer(size_t from, size_t to);
 

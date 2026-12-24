@@ -47,11 +47,12 @@ void SymbolsActionController::editSelected()
 
 void SymbolsActionController::saveSelection()
 {
-    const RetVal<SymbolDefinitionPtr> saved = inserter()->saveSelection();
-    if (saved.ret) {
-        openEditor(saved.val->id, false);
+    const RetVal<SymbolDefinitionPtr> symbol = inserter()->symbolOfSelection();
+    if (symbol.ret) {
+        library()->setDraft(*symbol.val);
+        openEditor(mu::engraving::String(), false);
     } else {
-        showError(saved.ret);
+        showError(symbol.ret);
     }
 }
 

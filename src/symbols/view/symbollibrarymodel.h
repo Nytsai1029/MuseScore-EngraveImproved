@@ -72,6 +72,10 @@ public:
     Q_INVOKABLE void load();
     Q_INVOKABLE void toggleGroup(const QString& group);
 
+    //! What a row shows, to find it again when the rows have changed
+    Q_INVOKABLE QString rowKey(int row) const;
+    Q_INVOKABLE int rowOf(const QString& key) const;
+
     // An item is what the roles give: { "id", "name", "definition", "group" }
     Q_INVOKABLE void insert(const QVariantMap& item);
     //! { "id", "title", "enabled" }
@@ -86,6 +90,8 @@ public:
     Q_INVOKABLE bool hasOwn() const;
 
 signals:
+    //! After modelReset, which the list may be told of after others
+    void rowsChanged();
     void searchTextChanged();
     void columnsChanged();
     void activeChanged();
@@ -115,6 +121,7 @@ private:
     void updateGroups();
     void updateFinder();
     void updateRows();
+    void fillRows();
     void setError(const QString& error);
     void showResult(const muse::Ret& ret);
 

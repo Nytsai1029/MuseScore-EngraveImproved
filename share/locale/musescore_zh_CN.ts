@@ -40810,24 +40810,24 @@ The score will be saved as:
         <translation>重置形状</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="123"/>
-        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="148"/>
+        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="143"/>
+        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="168"/>
         <source>Add symbol</source>
         <translation>添加符号</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="346"/>
-        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="367"/>
+        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="373"/>
+        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="396"/>
         <source>Change symbol</source>
         <translation>更改符号</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="400"/>
+        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="429"/>
         <source>Change notehead</source>
         <translation>更改符头</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="430"/>
+        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="460"/>
         <source>Add performance notes</source>
         <translation>添加演奏说明</translation>
     </message>
@@ -61879,8 +61879,8 @@ The score will be saved as:
     <message>
         <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="403"/>
         <location filename="../../src/symbols/qml/MuseScore/Symbols/SymbolLibrary.qml" line="66"/>
-        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="127"/>
-        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="378"/>
+        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="132"/>
+        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="421"/>
         <source>Symbols</source>
         <translation>符号</translation>
     </message>
@@ -61908,14 +61908,14 @@ The score will be saved as:
     </message>
     <message>
         <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolLayersList.qml" line="62"/>
-        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="306"/>
+        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="343"/>
         <source>Duplicate</source>
         <translation>创建副本</translation>
     </message>
     <message>
         <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolLayersList.qml" line="83"/>
-        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="315"/>
-        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="350"/>
+        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="352"/>
+        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="393"/>
         <source>Delete</source>
         <translation>删除</translation>
     </message>
@@ -61925,350 +61925,351 @@ The score will be saved as:
         <translation>设置</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="61"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="71"/>
         <source>Solid</source>
         <translation>实线</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="62"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="72"/>
         <source>Dashed</source>
         <translation>虚线</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="63"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="73"/>
         <source>Dotted</source>
         <translation>点线</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="66"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="76"/>
         <source>None</source>
         <translation>无</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="67"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="77"/>
         <source>Arrow</source>
         <translation>箭头</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="68"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="78"/>
         <source>Open arrow</source>
         <translation>开口箭头</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="69"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="79"/>
         <source>Hook</source>
         <translation>钩</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="70"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="80"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/SymbolEditorDialog.qml" line="241"/>
         <source>Drawing</source>
         <translation>自绘图形</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="246"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="259"/>
         <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolToolStrip.qml" line="119"/>
         <source>Text</source>
         <translation>文字</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="265"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="279"/>
         <source>Selection</source>
         <translation>所选图层</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="285"/>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="450"/>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="466"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="299"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="464"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="480"/>
         <source>Size</source>
         <translation>大小</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="297"/>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="402"/>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="504"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="311"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="416"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="518"/>
         <source>Style</source>
         <translation>样式</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="306"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="320"/>
         <source>Bold</source>
         <translation>粗体</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="307"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="321"/>
         <source>Italic</source>
         <translation>斜体</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="328"/>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="410"/>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="511"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="342"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="424"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="525"/>
         <source>Line width</source>
         <translation>线宽</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="338"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="352"/>
         <source>Filled</source>
         <translation>填充</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="344"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="358"/>
         <source>Horizontal position</source>
         <translation>水平位置</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="351"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="365"/>
         <source>Vertical position</source>
         <translation>垂直位置</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="359"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="373"/>
         <source>Scale</source>
         <translation>缩放</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="370"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="384"/>
         <source>Rotation</source>
         <translation>旋转</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="384"/>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/SymbolEditorDialog.qml" line="112"/>
-        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="217"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="398"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/SymbolEditorDialog.qml" line="143"/>
+        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="259"/>
         <source>Line</source>
         <translation>线条</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="388"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="402"/>
         <source>Drawn as</source>
         <translation>线型</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="392"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="406"/>
         <source>Single line</source>
         <translation>单线</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="393"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="407"/>
         <source>Double line</source>
         <translation>双线</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="394"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="408"/>
         <source>Repeated glyph</source>
         <translation>重复字形</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="395"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="409"/>
         <source>Changing thickness</source>
         <translation>粗细渐变</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="396"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="410"/>
         <source>Nothing</source>
         <translation>无</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="420"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="434"/>
         <source>Gap</source>
         <translation>间隙</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="428"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="442"/>
         <source>Glyph</source>
         <translation>字形</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="432"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="446"/>
         <source>Wavy</source>
         <translation>波浪</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="433"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="447"/>
         <source>Zigzag</source>
         <translation>锯齿</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="434"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="448"/>
         <source>Wide vibrato</source>
         <translation>宽颤音</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="435"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="449"/>
         <source>Square wave</source>
         <translation>方波</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="436"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="450"/>
         <source>Circles</source>
         <translation>圆圈</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="437"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="451"/>
         <source>Irregular</source>
         <translation>不规则</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="442"/>
-        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="219"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="456"/>
+        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="261"/>
         <source>Start</source>
         <translation>起点</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="458"/>
-        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="222"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="472"/>
+        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="264"/>
         <source>End</source>
         <translation>终点</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="477"/>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/SymbolEditorDialog.qml" line="112"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="491"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/SymbolEditorDialog.qml" line="143"/>
         <source>Notehead</source>
         <translation>符头</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="481"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="495"/>
         <source>One head for the whole chord</source>
         <translation>整个和弦共用一个符头</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="490"/>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/SymbolEditorDialog.qml" line="113"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="504"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/SymbolEditorDialog.qml" line="144"/>
         <source>Shape</source>
         <translation>图形</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="494"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="508"/>
         <source>Type</source>
         <translation>类型</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="498"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="512"/>
         <source>Box</source>
         <translation>方框</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="499"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="513"/>
         <source>Contour</source>
         <translation>轮廓</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="520"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="534"/>
         <source>Corner radius</source>
         <translation>圆角半径</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="528"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="542"/>
         <source>Distance to the notes</source>
         <translation>与音符的距离</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="536"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="550"/>
         <source>Closed</source>
         <translation>闭合</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="543"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="557"/>
         <source>Curved</source>
         <translation>平滑曲线</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="550"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="564"/>
         <source>Fill</source>
         <translation>填充</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="565"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="575"/>
         <source>Continuation</source>
         <translation>延续线</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="575"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="585"/>
         <source>In the score</source>
         <translation>在乐谱中</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="580"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="590"/>
         <source>Attached to</source>
         <translation>依附于</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="584"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="594"/>
         <source>Beat</source>
         <translation>拍点</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="585"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="595"/>
         <source>Note</source>
         <translation>音符</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="591"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="601"/>
         <source>Side of the staff</source>
         <translation>谱表位置</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="595"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="605"/>
         <source>Above</source>
         <translation>上方</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="596"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="606"/>
         <source>Below</source>
         <translation>下方</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="602"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="612"/>
         <source>Alignment</source>
         <translation>对齐</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="606"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="616"/>
         <source>Left</source>
         <translation>左</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="607"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="617"/>
         <source>Center</source>
         <translation>居中</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="608"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="618"/>
         <source>Right</source>
         <translation>右</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="614"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="624"/>
         <source>Distance</source>
         <translation>距离</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="622"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="632"/>
         <source>Avoid collisions</source>
         <translation>避免碰撞</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="629"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="639"/>
         <source>Duration line</source>
         <translation>持续线</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="637"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="647"/>
         <source>Transition line</source>
         <translation>过渡线</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="647"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="657"/>
         <source>Library</source>
         <translation>符号库</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="650"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="660"/>
         <source>Entry words</source>
         <translation>输入词</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="656"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="666"/>
         <source>Description</source>
         <translation>说明</translation>
     </message>
@@ -62289,7 +62290,7 @@ The score will be saved as:
     </message>
     <message>
         <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolToolStrip.qml" line="120"/>
-        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="183"/>
+        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="225"/>
         <source>Straight line</source>
         <translation>直线</translation>
     </message>
@@ -62315,7 +62316,7 @@ The score will be saved as:
     </message>
     <message>
         <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolToolStrip.qml" line="140"/>
-        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="360"/>
+        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="402"/>
         <source>Import SVG</source>
         <translation>导入 SVG</translation>
     </message>
@@ -62335,29 +62336,29 @@ The score will be saved as:
         <translation>符号编辑器</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/SymbolEditorDialog.qml" line="112"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/SymbolEditorDialog.qml" line="143"/>
         <location filename="../../src/symbols/qml/MuseScore/Symbols/SymbolEntryBox.qml" line="177"/>
         <source>Symbol</source>
         <translation>符号</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/SymbolEditorDialog.qml" line="127"/>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/SymbolEditorDialog.qml" line="132"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/SymbolEditorDialog.qml" line="158"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/SymbolEditorDialog.qml" line="163"/>
         <source>Name</source>
         <translation>名称</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/SymbolEditorDialog.qml" line="249"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/SymbolEditorDialog.qml" line="304"/>
         <source>Zoom out</source>
         <translation>缩小</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/SymbolEditorDialog.qml" line="260"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/SymbolEditorDialog.qml" line="315"/>
         <source>Show all</source>
         <translation>显示全部</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/SymbolEditorDialog.qml" line="271"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/SymbolEditorDialog.qml" line="326"/>
         <source>Zoom in</source>
         <translation>放大</translation>
     </message>
@@ -62374,7 +62375,7 @@ The score will be saved as:
     </message>
     <message>
         <location filename="../../src/symbols/qml/MuseScore/Symbols/SymbolLibrary.qml" line="109"/>
-        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="455"/>
+        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="479"/>
         <location filename="../../src/symbols/view/symboleditormodel.cpp" line="74"/>
         <source>New symbol</source>
         <translation>新符号</translation>
@@ -62415,48 +62416,64 @@ The score will be saved as:
         <translation>导出“我的符号”…</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="53"/>
+        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="54"/>
         <source>Select a note or a rest first.</source>
         <translation>请先选中音符或休止符。</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="137"/>
+        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="157"/>
         <source>Only symbols can turn into one another.</source>
         <translation>只有符号之间可以过渡。</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="145"/>
-        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="398"/>
+        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="165"/>
+        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="427"/>
         <source>Select a note first.</source>
         <translation>请先选择一个音符。</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="419"/>
+        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="449"/>
         <source>There are no symbols in the score yet.</source>
         <translation>乐谱中还没有符号。</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="427"/>
+        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="457"/>
         <source>The performance notes have all symbols already.</source>
         <translation>演奏说明已包含所有符号。</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="431"/>
+        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="461"/>
         <source>Performance notes</source>
         <translation>演奏说明</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="458"/>
+        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="482"/>
         <source>Nothing is drawn there.</source>
         <translation>所选内容没有可绘制的图形。</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/internal/symbollibraryservice.cpp" line="193"/>
+        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="488"/>
+        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="136"/>
+        <source>The symbol is too large.</source>
+        <translation>符号过大。</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbollibraryservice.cpp" line="129"/>
+        <source>The file of My symbols was damaged. It is kept as %1.</source>
+        <translation>“我的符号”文件已损坏，已另存为 %1。</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbollibraryservice.cpp" line="145"/>
         <source>The library of symbols can not be read.</source>
         <translation>无法读取符号库。</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/internal/symbollibraryservice.cpp" line="281"/>
+        <location filename="../../src/symbols/internal/symbollibraryservice.cpp" line="149"/>
+        <source>My symbols were saved by a later version of the app, which is needed to open them.</source>
+        <translation>“我的符号”由更高版本的应用保存，需使用该版本打开。</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbollibraryservice.cpp" line="313"/>
         <source>There are no symbols in this file that can be read.</source>
         <translation>此文件中没有可读取的符号。</translation>
     </message>
@@ -62476,128 +62493,155 @@ The score will be saved as:
         <translation>新图形</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="183"/>
+        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="161"/>
+        <source>Save the changes to “%1”?</source>
+        <translation>保存对“%1”的更改？</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="180"/>
+        <source>Changes this score and My symbols</source>
+        <translation>更改将应用于本乐谱和“我的符号”</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="180"/>
+        <source>Changes this score only</source>
+        <translation>更改仅应用于本乐谱</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="182"/>
+        <source>Changes My symbols only</source>
+        <translation>更改仅应用于“我的符号”</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="225"/>
         <source>Outline</source>
         <translation>路径</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="213"/>
+        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="255"/>
         <source>Quarter</source>
         <translation>四分音符</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="213"/>
+        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="255"/>
         <source>Half</source>
         <translation>二分音符</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="214"/>
+        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="256"/>
         <source>Whole</source>
         <translation>全音符</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="214"/>
+        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="256"/>
         <source>Breve</source>
         <translation>二全音符</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="277"/>
+        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="319"/>
         <source>Plain</source>
         <translation>普通</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="359"/>
+        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="401"/>
         <source>SVG files</source>
         <translation>SVG 文件</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="369"/>
+        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="411"/>
         <source>There is nothing in this file that can be drawn.</source>
         <translation>此文件中没有可绘制的内容。</translation>
     </message>
     <message numerus="yes">
-        <location filename="../../src/symbols/view/symbolentrymodel.cpp" line="221"/>
+        <location filename="../../src/symbols/view/symbolentrymodel.cpp" line="239"/>
         <source>%n measure(s)</source>
         <translation>
             <numerusform>%n 小节</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../../src/symbols/view/symbolentrymodel.cpp" line="224"/>
+        <location filename="../../src/symbols/view/symbolentrymodel.cpp" line="242"/>
         <source>To the end of the selection</source>
         <translation>至所选内容末尾</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/view/symbolentrymodel.cpp" line="231"/>
-        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="128"/>
+        <location filename="../../src/symbols/view/symbolentrymodel.cpp" line="249"/>
+        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="133"/>
         <source>Music font</source>
         <translation>音乐字体</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/view/symbolentrymodel.cpp" line="233"/>
-        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="134"/>
-        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="396"/>
+        <location filename="../../src/symbols/view/symbolentrymodel.cpp" line="251"/>
+        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="139"/>
+        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="439"/>
         <source>My symbols</source>
         <translation>我的符号</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/view/symbolentrymodel.cpp" line="234"/>
-        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="132"/>
+        <location filename="../../src/symbols/view/symbolentrymodel.cpp" line="252"/>
+        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="137"/>
         <source>In this score</source>
         <translation>本乐谱</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/view/symbolentrymodel.cpp" line="270"/>
+        <location filename="../../src/symbols/view/symbolentrymodel.cpp" line="288"/>
         <source>There is no symbol of this name.</source>
         <translation>没有这个名称的符号。</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="133"/>
+        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="138"/>
         <source>Recent</source>
         <translation>最近使用</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="304"/>
+        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="341"/>
         <source>Edit…</source>
         <translation>编辑…</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="304"/>
+        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="341"/>
         <source>Edit a copy…</source>
         <translation>编辑副本…</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="308"/>
+        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="345"/>
         <source>Save to My symbols</source>
         <translation>保存到“我的符号”</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="310"/>
+        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="347"/>
         <source>Export…</source>
         <translation>导出…</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="312"/>
+        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="349"/>
         <source>Use for all notes of this drum</source>
         <translation>用于该打击乐器的所有音符</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="346"/>
+        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="380"/>
         <source>Delete “%1” from My symbols?</source>
         <translation>要从“我的符号”中删除“%1”吗？</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="348"/>
+        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="386"/>
         <source>Scores that use it keep it.</source>
         <translation>已使用该符号的乐谱不受影响。</translation>
     </message>
+    <message numerus="yes">
+        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="388"/>
+        <source>%n of My symbols use(s) this line and will get a plain one.</source>
+        <translation>
+            <numerusform>“我的符号”中有 %n 个符号使用此线条，将改用普通线条。</numerusform>
+        </translation>
+    </message>
     <message>
-        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="383"/>
+        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="426"/>
         <source>Import symbols</source>
         <translation>导入符号</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="403"/>
+        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="446"/>
         <source>Export symbols</source>
         <translation>导出符号</translation>
     </message>

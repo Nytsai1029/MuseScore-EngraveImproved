@@ -52,9 +52,8 @@ public:
     //! Adds what the score uses to its performance notes, which are before the music
     virtual muse::Ret addPerformanceNotes() = 0;
 
-    //! What is selected, as one new symbol in the library of the user
-    virtual bool canSaveSelection() const = 0;
-    virtual muse::RetVal<SymbolDefinitionPtr> saveSelection() = 0;
+    //! What is selected, as one new symbol
+    virtual muse::RetVal<SymbolDefinitionPtr> symbolOfSelection() const = 0;
 
     //! Changes the definition in the current score, and so everything there that refers to it.
     //! Does nothing if the score does not have it
