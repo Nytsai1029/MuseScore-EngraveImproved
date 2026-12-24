@@ -36,6 +36,7 @@
 #include "dom/segment.h"
 #include "dom/slur.h"
 #include "dom/textline.h"
+#include "dom/timesig.h"
 #include "dom/volta.h"
 #include "infrastructure/mscwriter.h"
 #include "rw/mscsaver.h"
@@ -49,7 +50,7 @@ static const String SCORE(u"symbols_data/twoParts.mscx"); // eight measures of f
 
 using Strings = std::vector<String>;
 
-//! The lines over measures that are split or joined
+//! The lines over measures that are written anew: split, joined, or with another time signature
 class Engraving_SplitJoinLinesTests : public ::testing::Test
 {
 protected:
@@ -69,6 +70,26 @@ protected:
     {
         m_score.reset(ScoreRW::readScore(file));
         ASSERT_TRUE(m_score);
+    }
+
+    //! Four measures of four quarters, with a tablature
+    void openLinkedStaves()
+    {
+        open(u"layoutconsistency_data/arpeggioWithLinkedTab.mscx");
+        change([&]() {
+            for (int i = 0; i < 3; ++i) {
+                static_cast<Score*>(m_score.get())->insertMeasure(ElementType::MEASURE, nullptr);
+            }
+        });
+        for (int beat = 4; beat < 16; ++beat) {
+            change([&]() {
+                NoteVal note(64);
+                note.string = 0;
+                note.fret = 0;
+                Measure* measure = m_score->tick2measure(Fraction(beat, 4));
+                m_score->setNoteRest(measure->undoGetSegment(SegmentType::ChordRest, Fraction(beat, 4)), 0, note, Fraction(1, 4));
+            });
+        }
     }
 
     void change(const std::function<void()>& func)
@@ -187,22 +208,7 @@ TEST_F(Engraving_SplitJoinLinesTests, linesKeepTheirBeats)
 
 TEST_F(Engraving_SplitJoinLinesTests, linkedStavesHaveOneLineEach)
 {
-    open(u"layoutconsistency_data/arpeggioWithLinkedTab.mscx"); // one measure, with a tablature
-    change([&]() {
-        for (int i = 0; i < 3; ++i) {
-            static_cast<Score*>(m_score.get())->insertMeasure(ElementType::MEASURE, nullptr);
-        }
-    });
-    for (int beat = 4; beat < 16; ++beat) {
-        change([&]() {
-            NoteVal note(64);
-            note.string = 0;
-            note.fret = 0;
-            Measure* measure = m_score->tick2measure(Fraction(beat, 4));
-            m_score->setNoteRest(measure->undoGetSegment(SegmentType::ChordRest, Fraction(beat, 4)), 0, note, Fraction(1, 4));
-        });
-    }
-
+    openLinkedStaves();
     for (const auto& [from, to] : std::vector<std::pair<int, int> > { { 5, 7 }, { 4, 12 }, { 5, 14 }, { 1, 14 } }) {
         add(Factory::createHairpin(m_score->dummy()->segment()), from, to);
         const Strings expected = linesOf(m_score.get());
@@ -213,6 +219,45 @@ TEST_F(Engraving_SplitJoinLinesTests, linkedStavesHaveOneLineEach)
             undo();
         }
         undo();
+    }
+}
+
+TEST_F(Engraving_SplitJoinLinesTests, newTimeSignatureKeepsTheLines)
+{
+    for (const bool hasLinkedStaves : { false, true }) {
+        if (hasLinkedStaves) {
+            openLinkedStaves();
+        }
+        const Score* part = TestUtils::createPart(m_score.get());
+        ASSERT_TRUE(part);
+        for (const auto& [from, to] : std::vector<std::pair<int, int> > { { 0, 13 }, { 1, 2 }, { 5, 7 }, { 4, 12 }, { 5, 14 } }) {
+            for (const bool isSlur : { false, true }) {
+                if (isSlur && (from == 0 || from == 1)) {
+                    continue;
+                }
+                add(isSlur ? static_cast<Spanner*>(Factory::createSlur(m_score->dummy()))
+                    : static_cast<Spanner*>(Factory::createHairpin(m_score->dummy()->segment())), from, to);
+                const Strings expected = linesOf(m_score.get());
+                const Strings expectedInPart = linesOf(part);
+                ASSERT_EQ(expected.size(), hasLinkedStaves ? 2u : 1u);
+                auto expectLines = [&](const char* when) {
+                    EXPECT_EQ(linesOf(m_score.get()), expected) << when << " " << from << "-" << to;
+                    EXPECT_EQ(linesOf(part), expectedInPart) << when << " part " << from << "-" << to;
+                };
+                change([&]() {
+                    TimeSig* timeSig = Factory::createTimeSig(m_score->dummy()->segment());
+                    timeSig->setSig(Fraction(3, 4), TimeSigType::NORMAL);
+                    m_score->cmdAddTimeSig(m_score->firstMeasure(), 0, timeSig, false);
+                });
+                expectLines("changed");
+                undo();
+                expectLines("undo");
+                redo();
+                expectLines("redo");
+                undo();
+                undo(); // the line
+            }
+        }
     }
 }
 
