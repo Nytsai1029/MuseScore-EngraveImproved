@@ -107,6 +107,7 @@ QList<mu::engraving::EngravingItem*> ElementRepositoryService::findElementsByTyp
     case mu::engraving::ElementType::OTTAVA:
     case mu::engraving::ElementType::TEXTLINE:
     case mu::engraving::ElementType::NOTELINE:
+    case mu::engraving::ElementType::MUSIC_SHAPE:
     case mu::engraving::ElementType::SLUR:
     case mu::engraving::ElementType::HAMMER_ON_PULL_OFF:
     case mu::engraving::ElementType::TIE:
@@ -332,6 +333,7 @@ QList<mu::engraving::EngravingItem*> ElementRepositoryService::findLines(mu::eng
         { mu::engraving::ElementType::OTTAVA, mu::engraving::ElementType::OTTAVA_SEGMENT },
         { mu::engraving::ElementType::TEXTLINE, mu::engraving::ElementType::TEXTLINE_SEGMENT },
         { mu::engraving::ElementType::NOTELINE, mu::engraving::ElementType::NOTELINE_SEGMENT },
+        { mu::engraving::ElementType::MUSIC_SHAPE, mu::engraving::ElementType::MUSIC_SHAPE_SEGMENT },
         { mu::engraving::ElementType::SLUR, mu::engraving::ElementType::SLUR_SEGMENT },
         { mu::engraving::ElementType::HAMMER_ON_PULL_OFF, mu::engraving::ElementType::HAMMER_ON_PULL_OFF_SEGMENT },
         { mu::engraving::ElementType::TIE, mu::engraving::ElementType::TIE_SEGMENT },

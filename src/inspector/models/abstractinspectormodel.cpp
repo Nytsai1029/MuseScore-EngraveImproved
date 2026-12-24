@@ -23,6 +23,7 @@
 #include "dom/barline.h"
 #include "engraving/dom/dynamic.h"
 #include "engraving/dom/property.h"
+#include "engraving/symbols/symbollibrary.h"
 
 #include "shortcuts/shortcutstypes.h"
 
@@ -35,6 +36,9 @@
 using namespace mu::inspector;
 using namespace mu::notation;
 using namespace mu::engraving;
+
+//! Of a symbol or a line that is drawn after a definition of the user, so the settings of an ordinary one do nothing
+static constexpr int USER_SYMBOL_SUBTYPE = -2;
 
 static const QMap<mu::engraving::ElementType, InspectorModelType> NOTATION_ELEMENT_MODEL_TYPES = {
     { mu::engraving::ElementType::NOTE, InspectorModelType::TYPE_NOTE },
@@ -127,6 +131,8 @@ static const QMap<mu::engraving::ElementType, InspectorModelType> NOTATION_ELEME
     { mu::engraving::ElementType::STRING_TUNINGS, InspectorModelType::TYPE_STRING_TUNINGS },
     { mu::engraving::ElementType::SYMBOL, InspectorModelType::TYPE_SYMBOL },
     { mu::engraving::ElementType::PARENTHESIS, InspectorModelType::TYPE_PARENTHESIS },
+    { mu::engraving::ElementType::MUSIC_SHAPE, InspectorModelType::TYPE_USER_SYMBOL },
+    { mu::engraving::ElementType::MUSIC_SHAPE_SEGMENT, InspectorModelType::TYPE_USER_SYMBOL },
 };
 
 static const QMap<mu::engraving::HairpinType, InspectorModelType> HAIRPIN_ELEMENT_MODEL_TYPES = {
@@ -235,6 +241,14 @@ ElementKey AbstractInspectorModel::makeKey(const EngravingItem* item)
         const auto tempoText = static_cast<const TempoText*>(item);
         return ElementKey{ ElementType::TEMPO_TEXT, static_cast<int>(tempoText->tempoTextType()) };
     }
+    case ElementType::SYMBOL:
+    case ElementType::TEXTLINE:
+    case ElementType::TEXTLINE_SEGMENT:
+    case ElementType::NOTELINE:
+    case ElementType::NOTELINE_SEGMENT: {
+        const EngravingItem* owner = item->isSpannerSegment() ? toSpannerSegment(item)->spanner() : item;
+        return ElementKey{ item->type(), owner && !symbolDefinitionIdOf(owner).empty() ? USER_SYMBOL_SUBTYPE : item->subtype() };
+    }
     default:
         return ElementKey{ item->type(), item->subtype() };
     }
@@ -242,6 +256,10 @@ ElementKey AbstractInspectorModel::makeKey(const EngravingItem* item)
 
 InspectorModelType AbstractInspectorModel::modelTypeByElementKey(const ElementKey& elementKey)
 {
+    if (elementKey.subtype == USER_SYMBOL_SUBTYPE) {
+        return InspectorModelType::TYPE_USER_SYMBOL;
+    }
+
     if (elementKey.type == mu::engraving::ElementType::HAIRPIN || elementKey.type == mu::engraving::ElementType::HAIRPIN_SEGMENT) {
         return HAIRPIN_ELEMENT_MODEL_TYPES.value(static_cast<mu::engraving::HairpinType>(elementKey.subtype),
                                                  InspectorModelType::TYPE_UNDEFINED);

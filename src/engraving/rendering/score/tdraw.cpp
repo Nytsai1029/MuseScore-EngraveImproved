@@ -2321,6 +2321,13 @@ void TDraw::draw(const Note* item, Painter* painter)
             item->drawSymbol(ldata->cachedSymNull.value(), painter);
             painter->restore();
         }
+        if (const SymbolDefinitionPtr definition = item->headDefinition()) {
+            if (!item->isHiddenInCluster()) {
+                SymbolDrawing::drawHead(item->definedHead(*definition), item->clusterHeight(), SymbolDrawing::params(item),
+                                        painter, painter->pen().color());
+            }
+            return;
+        }
         item->drawSymbol(ldata->cachedNoteheadSym.value(), painter);
     }
 }

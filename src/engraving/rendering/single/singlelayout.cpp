@@ -69,6 +69,7 @@
 #include "dom/marker.h"
 #include "dom/measurenumber.h"
 #include "dom/measurerepeat.h"
+#include "dom/musicshape.h"
 #include "dom/note.h"
 #include "dom/noteline.h"
 #include "dom/ornament.h"
@@ -191,6 +192,8 @@ void SingleLayout::layoutItem(EngravingItem* item)
         break;
     case ElementType::NOTEHEAD:     layout(toNoteHead(item), ctx);
         break;
+    case ElementType::MUSIC_SHAPE:  layout(toMusicShape(item), ctx);
+        break;
     case ElementType::NOTELINE:     layout(toNoteLine(item), ctx);
         break;
     case ElementType::OTTAVA:       layout(toOttava(item), ctx);
@@ -270,6 +273,8 @@ void SingleLayout::layoutLineSegment(LineSegment* item, const Context& ctx)
     case ElementType::HAIRPIN_SEGMENT:   layout(toHairpinSegment(item), ctx);
         break;
     case ElementType::LET_RING_SEGMENT:  layout(toLetRingSegment(item), ctx);
+        break;
+    case ElementType::MUSIC_SHAPE_SEGMENT: layout(toMusicShapeSegment(item), ctx);
         break;
     case ElementType::OTTAVA_SEGMENT:    layout(toOttavaSegment(item), ctx);
         break;
@@ -1392,6 +1397,23 @@ void SingleLayout::layout(NoteHead* item, const Context& ctx)
     layout(static_cast<Symbol*>(item), ctx);
 }
 
+void SingleLayout::layout(MusicShape* item, const Context& ctx)
+{
+    layoutLine(item, ctx);
+}
+
+void SingleLayout::layout(MusicShapeSegment* item, const Context&)
+{
+    const MusicShape* shape = item->musicShape();
+    const double spatium = item->spatium();
+    const double continuation = shape->isBox() && shape->hasContinuation() ? item->pos2().x() * 0.4 : 0.0;
+    const RectF area(0.0, 0.0, item->pos2().x() - continuation, 4.0 * spatium);
+    item->mutGeometry() = SymbolDrawing::sampleShape(shape->shapeStyle(), area, continuation, spatium);
+    item->mutldata()->setShape(SymbolDrawing::shapeShape(*shape->definition(), item->geometry(), *shape->continuationLine(),
+                                                         SymbolDrawing::params(item), item));
+    item->setOffset(PointF());
+}
+
 void SingleLayout::layout(NoteLine*, const Context&)
 {
     NOT_IMPLEMENTED;
@@ -1666,7 +1688,16 @@ void SingleLayout::layout(TextLine* item, const Context& ctx)
 
 void SingleLayout::layout(TextLineSegment* item, const Context& ctx)
 {
-    layoutTextLineBaseSegment(item, ctx);
+    if (const SymbolDefinitionPtr definition = item->textLineBase()->definition()) {
+        SymbolLineGeometry line;
+        line.end = PointF(item->pos2().x(), 0.0);
+        line.isBelow = definition->placement == PlacementV::BELOW;
+        item->setDefinedLine(line);
+        item->mutldata()->setShape(SymbolDrawing::lineShape(*definition, line, SymbolDrawing::params(item),
+                                                            item->textLineBase()->lineProfile(), item));
+    } else {
+        layoutTextLineBaseSegment(item, ctx);
+    }
     item->setOffset(PointF());
 }
 

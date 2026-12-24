@@ -87,12 +87,20 @@ public:
                             const Params& params, const EngravingItem* item = nullptr);
     static void drawShape(const SymbolDefinition& definition, const SymbolShapeGeometry& geometry, const SymbolDefinition& continuation,
                           const Params& params, muse::draw::Painter* painter, const Color& color);
+    //! For a picture of the shape without any music. A contour starts at the upper left corner of the area
+    static SymbolShapeGeometry sampleShape(const SymbolShapeStyle& style, const RectF& area, double continuationLength, double spatium);
 
     //! The outline of a contour in short straight pieces: through all of its points, smoothly or not
     static std::vector<PointF> contourCurve(const std::vector<PointF>& points, bool isClosed, bool isCurved);
     //! The pieces of a line, and of the area within one, that are between two values of x
     static std::vector<std::vector<PointF> > cutToRange(const std::vector<PointF>& line, double from, double to);
     static std::vector<PointF> cutAreaToRange(const std::vector<PointF>& outline, double from, double to);
+
+    //! A notehead lies with its left edge at x = 0, and with its middle at y = 0
+    static RectF headBBox(const SymbolHead& head, const Params& params);
+    //! \p height: how far the lowest note of a cluster is below the one that shows it. What is drawn below the
+    //! middle of the head goes down there, so its ends keep their form
+    static void drawHead(const SymbolHead& head, double height, const Params& params, muse::draw::Painter* painter, const Color& color);
 
     //! A symbol of the score, with its own size and rotation. A placeholder if its definition is missing
     static Shape symbolShape(const Symbol* symbol);

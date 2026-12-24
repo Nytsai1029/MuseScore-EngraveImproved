@@ -32,6 +32,8 @@
 
 #include "translation.h"
 #include "types/typesconv.h"
+#include "symbols/symboldrawing.h"
+#include "symbols/symbollibrary.h"
 #include "iengravingfont.h"
 
 #include "rendering/score/horizontalspacing.h"
@@ -618,6 +620,7 @@ Note::Note(const Note& n, bool link)
     m_userVelocity      = n.m_userVelocity;
     m_headScheme        = n.m_headScheme;
     m_headGroup         = n.m_headGroup;
+    m_headDefinitionId  = n.m_headDefinitionId;
     m_headType          = n.m_headType;
     m_userMirror        = n.m_userMirror;
     m_isSmall          = n.m_isSmall;
@@ -992,14 +995,98 @@ SymId Note::noteHead() const
 }
 
 //---------------------------------------------------------
+//   Noteheads of the user
+//---------------------------------------------------------
+
+SymbolDefinitionPtr Note::headDefinition() const
+{
+    const SymbolLibrary* library = score()->masterScore()->symbolLibrary();
+    if (library->isEmpty()) {
+        return nullptr;
+    }
+
+    const Chord* ch = chord();
+    const Staff* st = ch ? ch->staff() : nullptr;
+    const StaffType* type = st ? st->staffTypeForElement(ch) : nullptr;
+    if (type && type->isTabStaff()) {
+        return nullptr;
+    }
+
+    String id = m_headDefinitionId;
+    if (id.empty() && type && type->isDrumStaff()) {
+        const Drumset* drumset = st->part()->instrument(ch->tick())->drumset();
+        // Unless the note has been given another notehead than its drum
+        if (drumset && drumset->isValid(m_pitch) && drumset->noteHead(m_pitch) == m_headGroup) {
+            id = drumset->headDefinitionId(m_pitch);
+        }
+    }
+    if (id.empty()) {
+        return nullptr;
+    }
+    const SymbolDefinitionPtr definition = library->definition(id);
+    return definition && definition->kind == SymbolKind::Notehead && !definition->head(NoteHeadType::HEAD_QUARTER).layers.empty()
+           ? definition : nullptr;
+}
+
+const SymbolHead& Note::definedHead(const SymbolDefinition& definition) const
+{
+    const NoteHeadType type = m_headType != NoteHeadType::HEAD_AUTO || !chord() ? m_headType : chord()->durationType().headType();
+    return definition.head(type);
+}
+
+bool Note::isInCluster() const
+{
+    const SymbolDefinitionPtr definition = headDefinition();
+    if (!definition || !definition->isCluster || !chord()) {
+        return false;
+    }
+    const std::vector<Note*>& notes = chord()->notes();
+    return std::any_of(notes.cbegin(), notes.cend(), [&](const Note* note) {
+        return note != this && note->headDefinition() == definition;
+    });
+}
+
+bool Note::isHiddenInCluster() const
+{
+    return isInCluster() && muse::RealIsNull(clusterHeight());
+}
+
+double Note::clusterHeight() const
+{
+    const SymbolDefinitionPtr definition = headDefinition();
+    if (!definition || !definition->isCluster || !chord()) {
+        return 0.0;
+    }
+    int lowest = m_line;
+    for (const Note* note : chord()->notes()) {
+        if (note == this || note->headDefinition() != definition) {
+            continue;
+        }
+        if (note->line() < m_line || (note->line() == m_line && note->pitch() > m_pitch)) {
+            return 0.0; // that one shows it
+        }
+        lowest = std::max(lowest, note->line());
+    }
+    const StaffType* type = staffType();
+    return (lowest - m_line) * 0.5 * (type ? type->lineDistance().val() : 1.0) * spatium();
+}
+
+RectF Note::headBBox() const
+{
+    if (const SymbolDefinitionPtr definition = headDefinition()) {
+        return SymbolDrawing::headBBox(definedHead(*definition), SymbolDrawing::params(this));
+    }
+    return score()->engravingFont()->bbox(noteHead(), magS());
+}
+
+//---------------------------------------------------------
 //   headWidth
 //
 //    returns the x of the symbol bbox. It is different from headWidth() because zero point could be different from leftmost bbox position.
 //---------------------------------------------------------
 double Note::bboxRightPos() const
 {
-    const auto& bbox = score()->engravingFont()->bbox(noteHead(), magS());
-    return bbox.right();
+    return headBBox().right();
 }
 
 //---------------------------------------------------------
@@ -1049,6 +1136,9 @@ double Note::outsideTieAttachX(bool up) const
         return x() + xo;
     }
     */
+    if (headDefinition()) {
+        return x() + headBBox().center().x();
+    }
     // try for average of cutouts
     if (up) {
         double xNE = symSmuflAnchor(noteHead(), SmuflAnchorId::cutOutNE).x();
@@ -1082,6 +1172,7 @@ void Note::updateHeadGroup(const NoteHeadGroup headGroup)
         group = NoteHeadGroup::HEAD_NORMAL;
     }
 
+    undoChangeProperty(Pid::SYMBOL_DEFINITION, String()); // an ordinary one takes its place
     if (group == m_headGroup) {
         return;
     }
@@ -1109,7 +1200,7 @@ void Note::updateHeadGroup(const NoteHeadGroup headGroup)
 
 double Note::headWidth() const
 {
-    return symWidth(noteHead());
+    return headBBox().width();
 }
 
 //---------------------------------------------------------
@@ -1119,8 +1210,7 @@ double Note::headWidth() const
 //---------------------------------------------------------
 double Note::bboxXShift() const
 {
-    const auto& bbox = score()->engravingFont()->bbox(noteHead(), magS());
-    return bbox.bottomLeft().x();
+    return headBBox().left();
 }
 
 //---------------------------------------------------------
@@ -1130,7 +1220,7 @@ double Note::bboxXShift() const
 //---------------------------------------------------------
 double Note::noteheadCenterX() const
 {
-    return score()->engravingFont()->width(noteHead(), magS()) / 2 + bboxXShift();
+    return headBBox().center().x();
 }
 
 //---------------------------------------------------------
@@ -1159,7 +1249,7 @@ double Note::tabHeadWidth(const StaffType* tab) const
 
 double Note::headHeight() const
 {
-    return symHeight(noteHead());
+    return headBBox().height();
 }
 
 //---------------------------------------------------------
@@ -1180,6 +1270,9 @@ double Note::tabHeadHeight(const StaffType* tab) const
 
 PointF Note::stemDownNW() const
 {
+    if (const SymbolDefinitionPtr definition = headDefinition()) {
+        return definedHead(*definition).stemDown * spatium();
+    }
     return symSmuflAnchor(noteHead(), SmuflAnchorId::stemDownNW);
 }
 
@@ -1189,6 +1282,9 @@ PointF Note::stemDownNW() const
 
 PointF Note::stemUpSE() const
 {
+    if (const SymbolDefinitionPtr definition = headDefinition()) {
+        return definedHead(*definition).stemUp * spatium();
+    }
     return symSmuflAnchor(noteHead(), SmuflAnchorId::stemUpSE);
 }
 
@@ -1797,6 +1893,7 @@ EngravingItem* Note::drop(EditData& data)
         }
         delete s;
 
+        undoChangeProperty(Pid::SYMBOL_DEFINITION, String()); // an ordinary one takes its place
         if (group != m_headGroup) {
             if (links()) {
                 for (EngravingObject* se : *links()) {
@@ -3228,6 +3325,8 @@ PropertyValue Note::getProperty(Pid propertyId) const
         return int(headScheme());
     case Pid::HEAD_GROUP:
         return int(headGroup());
+    case Pid::SYMBOL_DEFINITION:
+        return m_headDefinitionId;
     case Pid::USER_VELOCITY:
         return userVelocity();
     case Pid::TUNING:
@@ -3304,6 +3403,9 @@ bool Note::setProperty(Pid propertyId, const PropertyValue& v)
         break;
     case Pid::HEAD_SCHEME:
         setHeadScheme(v.value<NoteHeadScheme>());
+        break;
+    case Pid::SYMBOL_DEFINITION:
+        m_headDefinitionId = v.value<String>();
         break;
     case Pid::HEAD_GROUP:
         setHeadGroup(v.value<NoteHeadGroup>());
@@ -3421,6 +3523,8 @@ PropertyValue Note::propertyDefault(Pid propertyId) const
         return NoteHeadScheme::HEAD_AUTO;
     case Pid::HEAD_GROUP:
         return NoteHeadGroup::HEAD_NORMAL;
+    case Pid::SYMBOL_DEFINITION:
+        return String();
     case Pid::USER_VELOCITY:
         return 0;
     case Pid::TUNING:

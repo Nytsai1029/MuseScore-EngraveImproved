@@ -3491,6 +3491,7 @@ bool TRead::readProperties(Note* n, XmlReader& e, ReadContext& ctx)
         int tcp = e.readInt();
         n->setTpc1(tcp);
         n->setTpc2(tcp);
+    } else if (readSymbolDefinition(n, e)) {
     } else if (tag == "track") {          // for performance
         n->setTrack(e.readInt());
     } else if (tag == "Accidental") {

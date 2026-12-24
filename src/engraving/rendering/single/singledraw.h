@@ -101,6 +101,7 @@ class MeasureRepeat;
 
 class Note;
 class NoteHead;
+class MusicShapeSegment;
 class NoteLineSegment;
 
 class Ornament;
@@ -229,6 +230,7 @@ private:
 
     static void draw(const Note* item, muse::draw::Painter* painter);
     static void draw(const NoteHead* item, muse::draw::Painter* painter);
+    static void draw(const MusicShapeSegment* item, muse::draw::Painter* painter);
     static void draw(const NoteLineSegment* item, muse::draw::Painter* painter);
 
     static void draw(const Ornament* item, muse::draw::Painter* painter);

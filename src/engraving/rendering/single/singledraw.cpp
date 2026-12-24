@@ -84,6 +84,7 @@
 #include "dom/measurenumber.h"
 #include "dom/measurerepeat.h"
 
+#include "dom/musicshape.h"
 #include "dom/note.h"
 #include "dom/noteline.h"
 
@@ -259,6 +260,8 @@ void SingleDraw::drawItem(const EngravingItem* item, Painter* painter)
     case ElementType::NOTE:                 draw(item_cast<const Note*>(item), painter);
         break;
     case ElementType::NOTEHEAD:             draw(item_cast<const NoteHead*>(item), painter);
+        break;
+    case ElementType::MUSIC_SHAPE_SEGMENT:  draw(item_cast<const MusicShapeSegment*>(item), painter);
         break;
     case ElementType::NOTELINE_SEGMENT:     draw(item_cast<const NoteLineSegment*>(item), painter);
         break;
@@ -573,6 +576,14 @@ void SingleDraw::draw(const Note* item, Painter* painter)
 void SingleDraw::draw(const NoteHead* item, Painter* painter)
 {
     draw(static_cast<const Symbol*>(item), painter);
+}
+
+void SingleDraw::draw(const MusicShapeSegment* item, Painter* painter)
+{
+    TRACE_DRAW_ITEM;
+    const MusicShape* shape = item->musicShape();
+    SymbolDrawing::drawShape(*shape->definition(), item->geometry(), *shape->continuationLine(), SymbolDrawing::params(item), painter,
+                             item->curColor(shape->visible(), shape->lineColor()));
 }
 
 void SingleDraw::draw(const NoteLineSegment*, Painter*)
@@ -2304,6 +2315,12 @@ void SingleDraw::draw(const Text* item, Painter* painter)
 void SingleDraw::draw(const TextLineSegment* item, Painter* painter)
 {
     TRACE_DRAW_ITEM;
+    const TextLineBase* line = item->textLineBase();
+    if (const SymbolDefinitionPtr definition = line->definition()) {
+        SymbolDrawing::drawLine(*definition, item->definedLine(), SymbolDrawing::params(item), painter,
+                                item->curColor(line->visible(), line->lineColor()), line->lineProfile());
+        return;
+    }
     drawTextLineBaseSegment(item, painter);
 }
 

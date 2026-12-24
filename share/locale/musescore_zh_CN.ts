@@ -28750,9 +28750,34 @@ pickup measure</source>
         <translation>速度变化</translation>
     </message>
     <message>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/symbols/UserSymbolSettings.qml" line="53"/>
+        <source>Edit symbol…</source>
+        <translation>编辑符号…</translation>
+    </message>
+    <message>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/symbols/UserSymbolSettings.qml" line="111"/>
+        <source>Attached to</source>
+        <translation>附着于</translation>
+    </message>
+    <message>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/symbols/UserSymbolSettings.qml" line="120"/>
+        <source>Beats</source>
+        <translation>节拍</translation>
+    </message>
+    <message>
         <location filename="../../src/inspector/models/general/playback/internal_models/noteplaybackmodel.cpp" line="32"/>
         <source>Notes</source>
         <translation>音符</translation>
+    </message>
+    <message>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/symbols/UserSymbolSettings.qml" line="128"/>
+        <source>Height follows the notes</source>
+        <translation>高度随音符变化</translation>
+    </message>
+    <message>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/symbols/UserSymbolSettings.qml" line="139"/>
+        <source>Arrow length (measures)</source>
+        <translation>箭头长度（小节）</translation>
     </message>
     <message>
         <location filename="../../src/inspector/models/measures/measuressettingsmodel.cpp" line="37"/>
@@ -40723,6 +40748,21 @@ The score will be saved as:
         <location filename="../../src/notation/internal/notationnotespacing.cpp" line="452"/>
         <source>Reset note spacing</source>
         <translation>重置音符间距</translation>
+    </message>
+    <message>
+        <location filename="../../src/inspector/models/notation/symbols/usersymbolsettingsmodel.cpp" line="160"/>
+        <source>Attach line</source>
+        <translation>更改线条附着方式</translation>
+    </message>
+    <message>
+        <location filename="../../src/inspector/models/notation/symbols/usersymbolsettingsmodel.cpp" line="185"/>
+        <source>Change how long a box goes on</source>
+        <translation>更改方框延续长度</translation>
+    </message>
+    <message>
+        <location filename="../../src/inspector/models/notation/symbols/usersymbolsettingsmodel.cpp" line="214"/>
+        <source>Reset shape</source>
+        <translation>重置形状</translation>
     </message>
 </context>
 <context>

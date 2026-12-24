@@ -47,6 +47,7 @@ private:
     void pinDirections();
     void convertSymbols();
     void convertLines();
+    void convertNoteheads();
     void addImageOf(const EngravingItem* item, EngravingItem* parent);
     void stripStyle();
     void stripItems();

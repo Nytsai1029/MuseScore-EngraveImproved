@@ -146,7 +146,8 @@ public:
         TYPE_SYMBOL,
         TYPE_NOTELINE,
         TYPE_PLAY_COUNT_TEXT,
-        TYPE_PARENTHESIS
+        TYPE_PARENTHESIS,
+        TYPE_USER_SYMBOL
     };
     Q_ENUM(InspectorModelType)
 

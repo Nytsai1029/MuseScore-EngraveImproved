@@ -4752,6 +4752,11 @@ void TLayout::layoutNote(const Note* item, Note::LayoutData* ldata)
             ldata->cachedSymNull.set_value(SymId::noSym);
         }
         noteBBox = item->symBbox(nh);
+        if (item->headDefinition()) {
+            ldata->cachedSymNull.set_value(SymId::noSym);
+            noteBBox = item->headBBox();
+            noteBBox.setBottom(noteBBox.bottom() + item->clusterHeight());
+        }
     }
 
     ldata->setBbox(noteBBox);

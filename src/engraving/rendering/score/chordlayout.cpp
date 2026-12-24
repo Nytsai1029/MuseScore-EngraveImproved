@@ -2705,6 +2705,9 @@ double ChordLayout::layoutChords2(std::vector<Note*>& notes, bool up, LayoutCont
 
         bool conflict = (std::abs(prevLine - line) < 2) && (prevStaffIdx == staffIdx) && note->visible() && prevVisible
                         && (sameTrack || Chord::combineVoice(chord, prevChord));
+        if (conflict && sameTrack && note->isInCluster()) {
+            conflict = false; // they are drawn as one
+        }
 
         // this note is on opposite side of stem as previous note
         // if there is a conflict

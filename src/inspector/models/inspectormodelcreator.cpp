@@ -80,6 +80,7 @@
 #include "notation/expressions/expressionsettingsmodel.h"
 #include "notation/stringtunings/stringtuningssettingsmodel.h"
 #include "notation/symbols/symbolsettingsmodel.h"
+#include "notation/symbols/usersymbolsettingsmodel.h"
 #include "notation/playcounttext/playcounttextsettingsmodel.h"
 
 using namespace mu::inspector;
@@ -224,6 +225,8 @@ AbstractInspectorModel* InspectorModelCreator::newInspectorModel(InspectorModelT
         return new SymbolSettingsModel(parent, repository);
     case InspectorModelType::TYPE_PARENTHESIS:
         return new ParenthesisSettingsModel(parent, repository);
+    case InspectorModelType::TYPE_USER_SYMBOL:
+        return new UserSymbolSettingsModel(parent, repository);
     case InspectorModelType::TYPE_BREATH:
     case InspectorModelType::TYPE_ARPEGGIO:
     case InspectorModelType::TYPE_UNDEFINED:

@@ -1990,7 +1990,7 @@ void TWrite::write(const Instrument* item, XmlWriter& xml, WriteContext&, const 
     }
     if (item->useDrumset()) {
         xml.tag("useDrumset", item->useDrumset());
-        item->drumset()->save(xml);
+        item->drumset()->save(xml, !(part && part->score()->officialCompat()));
     }
     for (size_t i = 0; i < item->cleffTypeCount(); ++i) {
         ClefTypeList ct = item->clefType(i);
@@ -2369,6 +2369,8 @@ void TWrite::write(const Note* item, XmlWriter& xml, WriteContext& ctx)
 {
     xml.startElement(item);
     writeItemProperties(item, xml, ctx);
+
+    writeSymbolDefinition(item, xml, ctx);
 
     if (item->accidental()) {
         write(item->accidental(), xml, ctx);
