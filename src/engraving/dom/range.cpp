@@ -687,6 +687,19 @@ static ChordRest* sameGraceChord(const Chord* grace, ChordRest* written)
     return written;
 }
 
+//! Of the lines that are linked within a score, only this one is copied: the others come with it when it is added again
+static Spanner* uppermostLinked(Spanner* spanner)
+{
+    Spanner* uppermost = spanner;
+    for (EngravingObject* linked : spanner->linkList()) {
+        Spanner* line = toSpanner(linked);
+        if (line->score() == spanner->score() && line->track() < uppermost->track()) {
+            uppermost = line;
+        }
+    }
+    return uppermost;
+}
+
 //---------------------------------------------------------
 //   ScoreRange
 //---------------------------------------------------------
@@ -719,6 +732,9 @@ void ScoreRange::read(Segment* first, Segment* last, bool readSpanners)
             Spanner* s = i.second;
             if (s->systemFlag() && s->track() != 0) {
                 // Only process the top system object
+                continue;
+            }
+            if (uppermostLinked(s) != s) {
                 continue;
             }
 
@@ -922,14 +938,10 @@ RangeSpanners::RangeSpanners(ScoreRange& range, Score* score, const Fraction& st
 
         const bool isBeginningHere = spanner->tick() >= start && spanner->tick() < end;
         const bool isInside = isBeginningHere && (spanner->tick2() <= end || spanner->isMusicShape());
-        Spanner* uppermost = spanner;
         for (EngravingObject* linked : spanner->linkList()) {
             handled.insert(linked);
-            Spanner* line = toSpanner(linked);
-            if (line->score() == score && line->track() < uppermost->track()) {
-                uppermost = line;
-            }
             if (!isInside) {
+                Spanner* line = toSpanner(linked);
                 // A line between chords ends at the last one, any other line before its end
                 const bool isEndingHere = line->anchor() == Spanner::Anchor::CHORD ? line->tick2() < end : line->tick2() <= end;
                 m_lines.push_back({ line, line->tick(), line->ticks(), line->startElement(), line->endElement(),
@@ -937,12 +949,12 @@ RangeSpanners::RangeSpanners(ScoreRange& range, Score* score, const Fraction& st
             }
         }
         if (isInside) {
-            inside.push_back(uppermost);
+            inside.push_back(uppermostLinked(spanner));
         }
     }
 
     for (Spanner* spanner : inside) {
-        range.readSpanner(spanner); // the linked ones come with it when it is added again
+        range.readSpanner(spanner);
         score->undoRemoveElement(spanner);
     }
     for (const Line& line : m_lines) {
