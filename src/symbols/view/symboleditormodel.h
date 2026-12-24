@@ -1,0 +1,144 @@
+/*
+ * SPDX-License-Identifier: GPL-3.0-only
+ * MuseScore-Studio-CLA-applies
+ *
+ * MuseScore Studio
+ * Music Composition & Notation
+ *
+ * Copyright (C) 2026 MuseScore Limited and others
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 3 as
+ * published by the Free Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
+#pragma once
+
+#include <memory>
+
+#include <QObject>
+#include <QVariant>
+
+#include "async/asyncable.h"
+#include "context/iglobalcontext.h"
+#include "engraving/types/symid.h"
+#include "iinteractive.h"
+#include "io/ifilesystem.h"
+#include "modularity/ioc.h"
+
+#include "../internal/editor/symbolcanvascontroller.h"
+#include "../internal/editor/symboleditordocument.h"
+#include "../isymbolinserter.h"
+#include "../isymbollibraryservice.h"
+
+namespace mu::symbols {
+//! The symbol editor: opens a definition, and saves it to the library of the user and into the current score
+class SymbolEditorModel : public QObject, public muse::Injectable, public muse::async::Asyncable
+{
+    Q_OBJECT
+
+    //! See SymbolProperties
+    Q_PROPERTY(QVariantMap values READ values NOTIFY changed)
+    Q_PROPERTY(QVariant definition READ definition NOTIFY changed)
+    //! The upper ones first: { "index", "title", "definition", "isSelected" }
+    Q_PROPERTY(QVariantList layers READ layers NOTIFY changed)
+
+    //! The drawings of the definition: { "title", "value" }, empty if there is only one
+    Q_PROPERTY(QVariantList parts READ parts NOTIFY changed)
+    Q_PROPERTY(int part READ part WRITE setPart NOTIFY changed)
+    Q_PROPERTY(int tool READ tool WRITE setTool NOTIFY toolChanged)
+
+    Q_PROPERTY(bool hasLayers READ hasLayers NOTIFY changed)
+    Q_PROPERTY(bool hasPoints READ hasPoints NOTIFY changed)
+    Q_PROPERTY(int selectedCount READ selectedCount NOTIFY changed)
+    Q_PROPERTY(bool canUndo READ canUndo NOTIFY changed)
+    Q_PROPERTY(bool canRedo READ canRedo NOTIFY changed)
+    Q_PROPERTY(bool canSave READ canSave NOTIFY changed)
+
+    //! The lines a symbol can refer to: { "text", "value" }
+    Q_PROPERTY(QVariantList lines READ lines NOTIFY linesChanged)
+    Q_PROPERTY(QString error READ error NOTIFY errorChanged)
+
+    muse::Inject<ISymbolLibraryService> library = { this };
+    muse::Inject<ISymbolInserter> inserter = { this };
+    muse::Inject<context::IGlobalContext> globalContext = { this };
+    muse::Inject<muse::IInteractive> interactive = { this };
+    muse::Inject<muse::io::IFileSystem> fileSystem = { this };
+
+public:
+    explicit SymbolEditorModel(QObject* parent = nullptr);
+
+    //! \p id: what to edit, empty for a new definition of this \p kind. \p isFromScore: the one the current score has,
+    //! which can be another one than that in the library
+    Q_INVOKABLE void load(const QString& id, bool isFromScore, int kind);
+    //! Whether it is saved
+    Q_INVOKABLE bool save();
+
+    Q_INVOKABLE void setValue(const QString& name, const QVariant& value);
+
+    Q_INVOKABLE void selectLayer(int index, bool isAdded);
+    //! \p from, \p to: rows of the list
+    Q_INVOKABLE void moveLayerRow(int from, int to);
+    Q_INVOKABLE void addGlyph(const QString& glyph);
+    Q_INVOKABLE void importSvg();
+
+    Q_INVOKABLE void undo();
+    Q_INVOKABLE void redo();
+    Q_INVOKABLE void removeSelected();
+    Q_INVOKABLE void duplicateSelected();
+    Q_INVOKABLE void copy();
+    Q_INVOKABLE void cut();
+    Q_INVOKABLE void paste();
+    Q_INVOKABLE void selectAll();
+
+    QVariantMap values() const;
+    QVariant definition() const;
+    QVariantList layers() const;
+    QVariantList parts() const;
+    int part() const;
+    void setPart(int part);
+    int tool() const;
+    void setTool(int tool);
+    bool hasLayers() const;
+    bool hasPoints() const;
+    int selectedCount() const;
+    bool canUndo() const;
+    bool canRedo() const;
+    bool canSave() const;
+    QVariantList lines() const;
+    QString error() const;
+
+    // For the canvas
+    SymbolEditorDocument* document();
+    SymbolCanvasController* canvas();
+    const mu::engraving::MStyle& style() const;
+    muse::async::Notification canvasChanged() const;
+
+signals:
+    void changed();
+    void toolChanged();
+    void linesChanged();
+    void errorChanged();
+    void textRequested();
+
+private:
+    void setError(const QString& error);
+    muse::RectF boxOf(const SymbolLayer& layer) const;
+    mu::engraving::String newName(SymbolKind kind) const;
+    void attachStems(mu::engraving::SymId id);
+    static QString layerTitle(const SymbolLayer& layer);
+
+    SymbolEditorDocument m_document;
+    std::unique_ptr<SymbolCanvasController> m_canvas;
+    bool m_isScoreOnly = false;
+    QString m_error;
+    muse::async::Notification m_canvasChanged;
+};
+}

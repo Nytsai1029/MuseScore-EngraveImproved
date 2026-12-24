@@ -99,6 +99,8 @@ option(MUE_BUILD_PLAYBACK_TESTS "Build playback tests" ON)
 option(MUE_BUILD_PRINT_MODULE "Build print module" ON)
 option(MUE_BUILD_PROJECT_MODULE "Build project module" ON)
 option(MUE_BUILD_PROJECT_TESTS "Build project tests" ON)
+option(MUE_BUILD_SYMBOLS_MODULE "Build symbols module" ON)
+option(MUE_BUILD_SYMBOLS_TESTS "Build symbols tests" ON)
 option(MUE_BUILD_CONVERTER_TESTS "Build converter tests" ON)
 
 # === Setup ===

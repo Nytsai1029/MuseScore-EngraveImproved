@@ -1,0 +1,17 @@
+<RCC>
+    <qresource prefix="/symbols">
+        <file alias="starter.msym">data/starter.msym</file>
+        <file alias="preview.mscx">data/preview.mscx</file>
+    </qresource>
+    <qresource prefix="/">
+        <file>qml/MuseScore/Symbols/SymbolEditorDialog.qml</file>
+        <file>qml/MuseScore/Symbols/SymbolLibrary.qml</file>
+        <file>qml/MuseScore/Symbols/internal/GlyphPicker.qml</file>
+        <file>qml/MuseScore/Symbols/internal/SymbolLayersList.qml</file>
+        <file>qml/MuseScore/Symbols/internal/SymbolSettings.qml</file>
+        <file>qml/MuseScore/Symbols/internal/SymbolTile.qml</file>
+        <file>qml/MuseScore/Symbols/internal/SymbolToolIcon.qml</file>
+        <file>qml/MuseScore/Symbols/internal/SymbolToolStrip.qml</file>
+        <file>qml/MuseScore/Symbols/qmldir</file>
+    </qresource>
+</RCC>

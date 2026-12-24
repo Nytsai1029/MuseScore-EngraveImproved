@@ -31,6 +31,7 @@ import MuseScore.Palette 1.0
 import MuseScore.Inspector 1.0
 import MuseScore.InstrumentsScene 1.0
 import MuseScore.Playback 1.0
+import MuseScore.Symbols 1.0
 
 //! NOTE: full-bleed Liquid Glass score studio page.
 //! Strictly separates Z0 (z0Backdrop: neutral canvas + full-bleed NotationView with safe viewport insets)
@@ -368,13 +369,74 @@ Item {
                 onWheel: function(wheel) { wheel.accepted = true }
             }
 
-            PaletteLibrary {
+            Item {
+                id: libraryPane
+
+                property string shown: "palettes"
+
                 anchors.fill: parent
 
                 visible: !root.isEngrave
 
-                navigationSection: root.keynavLeftPanelSec
-                navigationOrderStart: 1
+                NavigationPanel {
+                    id: librarySwitchPanel
+                    name: "LibrarySwitch"
+                    section: root.keynavLeftPanelSec
+                    order: 1
+                    enabled: libraryPane.visible
+                    direction: NavigationPanel.Horizontal
+                }
+
+                AtSegmented {
+                    id: librarySwitch
+
+                    anchors.top: parent.top
+                    anchors.topMargin: 10
+                    anchors.horizontalCenter: parent.horizontalCenter
+
+                    pill: true
+                    segmentWidth: (leftPane.width - 20 - 2 * trackPadding - segmentSpacing) / 2
+                    segmentHeight: 24
+
+                    model: [
+                        { title: qsTrc("palette", "Palettes"), value: "palettes" },
+                        { title: qsTrc("symbols", "Symbols"), value: "symbols" }
+                    ]
+                    currentValue: libraryPane.shown
+
+                    navigationPanel: librarySwitchPanel
+                    navigationNamePrefix: "Library"
+
+                    onActivated: function(value) {
+                        libraryPane.shown = value
+                    }
+                }
+
+                PaletteLibrary {
+                    anchors.top: librarySwitch.bottom
+                    anchors.bottom: parent.bottom
+                    width: parent.width
+
+                    visible: libraryPane.shown === "palettes"
+
+                    navigationSection: root.keynavLeftPanelSec
+                    navigationOrderStart: 2
+
+                    onSearchRequested: {
+                        libraryPane.shown = "palettes"
+                    }
+                }
+
+                SymbolLibrary {
+                    anchors.top: librarySwitch.bottom
+                    anchors.bottom: parent.bottom
+                    width: parent.width
+
+                    visible: libraryPane.shown === "symbols"
+
+                    navigationSection: root.keynavLeftPanelSec
+                    navigationOrderStart: 6
+                }
             }
 
             Loader {

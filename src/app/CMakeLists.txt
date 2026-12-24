@@ -152,6 +152,7 @@ add_to_link_if_enabled(${MUE_BUILD_APPSHELL_MODULE} appshell)
 add_to_link_if_enabled(${MUE_BUILD_CONVERTER_MODULE} converter)
 add_to_link_if_enabled(${MUE_BUILD_FONTDESIGN_MODULE} fontdesign)
 add_to_link_if_enabled(${MUE_BUILD_PRINT_MODULE} print)
+add_to_link_if_enabled(${MUE_BUILD_SYMBOLS_MODULE} symbols)
 
 if (MUE_BUILD_IMPEXP_BB_MODULE)
     list(APPEND LINK_LIB iex_bb)

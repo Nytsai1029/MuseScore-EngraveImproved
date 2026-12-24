@@ -54,6 +54,8 @@ Item {
         return root.currentRow >= 0 && Boolean(root.paletteModel) ? paletteTree.paletteName(root.currentRow) : ""
     }
 
+    signal searchRequested()
+
     function applyCurrentPaletteElement() {
         paletteTree.applyCurrentElement()
     }
@@ -131,6 +133,7 @@ Item {
         id: paletteRootModel
 
         onPaletteSearchRequested: {
+            root.searchRequested()
             searchField.forceActiveFocus()
         }
 

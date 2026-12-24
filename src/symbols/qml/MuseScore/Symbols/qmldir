@@ -1,0 +1,3 @@
+module MuseScore.Symbols
+SymbolEditorDialog 1.0 SymbolEditorDialog.qml
+SymbolLibrary 1.0 SymbolLibrary.qml

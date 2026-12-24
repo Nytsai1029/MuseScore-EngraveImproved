@@ -29,6 +29,7 @@
 #cmakedefine MUE_BUILD_PLAYBACK_MODULE 1
 #cmakedefine MUE_BUILD_PRINT_MODULE 1
 #cmakedefine MUE_BUILD_PROJECT_MODULE 1
+#cmakedefine MUE_BUILD_SYMBOLS_MODULE 1
 
 /* ============================================== */
 /* Import Export Modules                          */

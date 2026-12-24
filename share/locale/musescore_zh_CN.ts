@@ -40779,6 +40779,17 @@ The score will be saved as:
         <source>Reset shape</source>
         <translation>重置形状</translation>
     </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="103"/>
+        <source>Add symbol</source>
+        <translation>添加符号</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="254"/>
+        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="279"/>
+        <source>Change symbol</source>
+        <translation>更改符号</translation>
+    </message>
 </context>
 <context>
     <name>update</name>
@@ -61820,6 +61831,1591 @@ The score will be saved as:
         <location filename="../../src/notation/view/pagesettingsmodel.cpp" line="408"/>
         <source>Concert</source>
         <translation>音乐会</translation>
+    </message>
+</context>
+<context>
+    <name>symbols</name>
+    <message>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="403"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/SymbolLibrary.qml" line="66"/>
+        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="127"/>
+        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="368"/>
+        <source>Symbols</source>
+        <translation>符号</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/GlyphPicker.qml" line="95"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolToolStrip.qml" line="110"/>
+        <source>Glyph of the music font</source>
+        <translation>音乐字体字形</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/GlyphPicker.qml" line="135"/>
+        <source>Common</source>
+        <translation>常用</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/GlyphPicker.qml" line="136"/>
+        <source>All</source>
+        <translation>全部</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolLayersList.qml" line="38"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolLayersList.qml" line="46"/>
+        <source>Layers</source>
+        <translation>图层</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolLayersList.qml" line="62"/>
+        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="306"/>
+        <source>Duplicate</source>
+        <translation>创建副本</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolLayersList.qml" line="83"/>
+        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="312"/>
+        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="345"/>
+        <source>Delete</source>
+        <translation>删除</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="44"/>
+        <source>Settings</source>
+        <translation>设置</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="61"/>
+        <source>Solid</source>
+        <translation>实线</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="62"/>
+        <source>Dashed</source>
+        <translation>虚线</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="63"/>
+        <source>Dotted</source>
+        <translation>点线</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="66"/>
+        <source>None</source>
+        <translation>无</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="67"/>
+        <source>Arrow</source>
+        <translation>箭头</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="68"/>
+        <source>Open arrow</source>
+        <translation>开口箭头</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="69"/>
+        <source>Hook</source>
+        <translation>钩</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="70"/>
+        <source>Drawing</source>
+        <translation>自绘图形</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="246"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolToolStrip.qml" line="119"/>
+        <source>Text</source>
+        <translation>文字</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="265"/>
+        <source>Selection</source>
+        <translation>所选图层</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="285"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="450"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="466"/>
+        <source>Size</source>
+        <translation>大小</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="297"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="402"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="504"/>
+        <source>Style</source>
+        <translation>样式</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="306"/>
+        <source>Bold</source>
+        <translation>粗体</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="307"/>
+        <source>Italic</source>
+        <translation>斜体</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="328"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="410"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="511"/>
+        <source>Line width</source>
+        <translation>线宽</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="338"/>
+        <source>Filled</source>
+        <translation>填充</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="344"/>
+        <source>Horizontal position</source>
+        <translation>水平位置</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="351"/>
+        <source>Vertical position</source>
+        <translation>垂直位置</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="359"/>
+        <source>Scale</source>
+        <translation>缩放</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="370"/>
+        <source>Rotation</source>
+        <translation>旋转</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="384"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/SymbolEditorDialog.qml" line="112"/>
+        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="217"/>
+        <source>Line</source>
+        <translation>线条</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="388"/>
+        <source>Drawn as</source>
+        <translation>线型</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="392"/>
+        <source>Single line</source>
+        <translation>单线</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="393"/>
+        <source>Double line</source>
+        <translation>双线</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="394"/>
+        <source>Repeated glyph</source>
+        <translation>重复字形</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="395"/>
+        <source>Changing thickness</source>
+        <translation>粗细渐变</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="396"/>
+        <source>Nothing</source>
+        <translation>无</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="420"/>
+        <source>Gap</source>
+        <translation>间隙</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="428"/>
+        <source>Glyph</source>
+        <translation>字形</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="432"/>
+        <source>Wavy</source>
+        <translation>波浪</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="433"/>
+        <source>Zigzag</source>
+        <translation>锯齿</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="434"/>
+        <source>Wide vibrato</source>
+        <translation>宽颤音</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="435"/>
+        <source>Square wave</source>
+        <translation>方波</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="436"/>
+        <source>Circles</source>
+        <translation>圆圈</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="437"/>
+        <source>Irregular</source>
+        <translation>不规则</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="442"/>
+        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="219"/>
+        <source>Start</source>
+        <translation>起点</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="458"/>
+        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="222"/>
+        <source>End</source>
+        <translation>终点</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="477"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/SymbolEditorDialog.qml" line="112"/>
+        <source>Notehead</source>
+        <translation>符头</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="481"/>
+        <source>One head for the whole chord</source>
+        <translation>整个和弦共用一个符头</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="490"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/SymbolEditorDialog.qml" line="113"/>
+        <source>Shape</source>
+        <translation>图形</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="494"/>
+        <source>Type</source>
+        <translation>类型</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="498"/>
+        <source>Box</source>
+        <translation>方框</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="499"/>
+        <source>Contour</source>
+        <translation>轮廓</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="520"/>
+        <source>Corner radius</source>
+        <translation>圆角半径</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="528"/>
+        <source>Distance to the notes</source>
+        <translation>与音符的距离</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="536"/>
+        <source>Closed</source>
+        <translation>闭合</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="543"/>
+        <source>Curved</source>
+        <translation>平滑曲线</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="550"/>
+        <source>Fill</source>
+        <translation>填充</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="565"/>
+        <source>Continuation</source>
+        <translation>延续线</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="575"/>
+        <source>In the score</source>
+        <translation>在乐谱中</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="580"/>
+        <source>Attached to</source>
+        <translation>依附于</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="584"/>
+        <source>Beat</source>
+        <translation>拍点</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="585"/>
+        <source>Note</source>
+        <translation>音符</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="591"/>
+        <source>Side of the staff</source>
+        <translation>谱表位置</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="595"/>
+        <source>Above</source>
+        <translation>上方</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="596"/>
+        <source>Below</source>
+        <translation>下方</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="602"/>
+        <source>Alignment</source>
+        <translation>对齐</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="606"/>
+        <source>Left</source>
+        <translation>左</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="607"/>
+        <source>Center</source>
+        <translation>居中</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="608"/>
+        <source>Right</source>
+        <translation>右</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="614"/>
+        <source>Distance</source>
+        <translation>距离</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="622"/>
+        <source>Avoid collisions</source>
+        <translation>避免碰撞</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="629"/>
+        <source>Duration line</source>
+        <translation>持续线</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="637"/>
+        <source>Transition line</source>
+        <translation>过渡线</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="647"/>
+        <source>Library</source>
+        <translation>符号库</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="650"/>
+        <source>Entry words</source>
+        <translation>输入词</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="656"/>
+        <source>Description</source>
+        <translation>说明</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolToolStrip.qml" line="40"/>
+        <source>Tools</source>
+        <translation>工具</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolToolStrip.qml" line="87"/>
+        <source>Select</source>
+        <translation>选择</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolToolStrip.qml" line="88"/>
+        <source>Edit nodes</source>
+        <translation>编辑节点</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolToolStrip.qml" line="120"/>
+        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="183"/>
+        <source>Straight line</source>
+        <translation>直线</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolToolStrip.qml" line="121"/>
+        <source>Rectangle</source>
+        <translation>矩形</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolToolStrip.qml" line="122"/>
+        <source>Ellipse</source>
+        <translation>椭圆</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolToolStrip.qml" line="123"/>
+        <source>Pen</source>
+        <translation>钢笔</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolToolStrip.qml" line="124"/>
+        <source>Freehand</source>
+        <translation>手绘</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolToolStrip.qml" line="140"/>
+        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="360"/>
+        <source>Import SVG</source>
+        <translation>导入 SVG</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolToolStrip.qml" line="154"/>
+        <source>Undo</source>
+        <translation>撤销</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolToolStrip.qml" line="167"/>
+        <source>Redo</source>
+        <translation>重做</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/SymbolEditorDialog.qml" line="41"/>
+        <source>Symbol editor</source>
+        <translation>符号编辑器</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/SymbolEditorDialog.qml" line="112"/>
+        <source>Symbol</source>
+        <translation>符号</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/SymbolEditorDialog.qml" line="127"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/SymbolEditorDialog.qml" line="132"/>
+        <source>Name</source>
+        <translation>名称</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/SymbolEditorDialog.qml" line="249"/>
+        <source>Zoom out</source>
+        <translation>缩小</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/SymbolEditorDialog.qml" line="260"/>
+        <source>Show all</source>
+        <translation>显示全部</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/SymbolEditorDialog.qml" line="271"/>
+        <source>Zoom in</source>
+        <translation>放大</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/SymbolLibrary.qml" line="85"/>
+        <source>Search symbols</source>
+        <translation>搜索符号</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/SymbolLibrary.qml" line="109"/>
+        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="74"/>
+        <source>New symbol</source>
+        <translation>新符号</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/SymbolLibrary.qml" line="117"/>
+        <source>New symbol…</source>
+        <translation>新建符号…</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/SymbolLibrary.qml" line="118"/>
+        <source>New line…</source>
+        <translation>新建线条…</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/SymbolLibrary.qml" line="119"/>
+        <source>New notehead…</source>
+        <translation>新建符头…</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/SymbolLibrary.qml" line="120"/>
+        <source>New box or contour…</source>
+        <translation>新建方框或轮廓…</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/SymbolLibrary.qml" line="122"/>
+        <source>Import symbols…</source>
+        <translation>导入符号…</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/SymbolLibrary.qml" line="123"/>
+        <source>Export My symbols…</source>
+        <translation>导出“我的符号”…</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="47"/>
+        <source>Select a note or a rest first.</source>
+        <translation>请先选中音符或休止符。</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="92"/>
+        <source>Lines, noteheads and boxes can not be put into the score yet.</source>
+        <translation>线条、符头与方框暂时还不能放入乐谱。</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbollibraryservice.cpp" line="193"/>
+        <source>The library of symbols can not be read.</source>
+        <translation>无法读取符号库。</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbollibraryservice.cpp" line="281"/>
+        <source>There are no symbols in this file that can be read.</source>
+        <translation>此文件中没有可读取的符号。</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="74"/>
+        <source>New line</source>
+        <translation>新线条</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="75"/>
+        <source>New notehead</source>
+        <translation>新符头</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="75"/>
+        <source>New shape</source>
+        <translation>新图形</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="183"/>
+        <source>Outline</source>
+        <translation>路径</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="213"/>
+        <source>Quarter</source>
+        <translation>四分音符</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="213"/>
+        <source>Half</source>
+        <translation>二分音符</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="214"/>
+        <source>Whole</source>
+        <translation>全音符</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="214"/>
+        <source>Breve</source>
+        <translation>二全音符</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="277"/>
+        <source>Plain</source>
+        <translation>普通</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="359"/>
+        <source>SVG files</source>
+        <translation>SVG 文件</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="369"/>
+        <source>There is nothing in this file that can be drawn.</source>
+        <translation>此文件中没有可绘制的内容。</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="128"/>
+        <source>Music font</source>
+        <translation>音乐字体</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="132"/>
+        <source>In this score</source>
+        <translation>本乐谱</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="133"/>
+        <source>Recent</source>
+        <translation>最近使用</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="134"/>
+        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="386"/>
+        <source>My symbols</source>
+        <translation>我的符号</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="304"/>
+        <source>Edit…</source>
+        <translation>编辑…</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="304"/>
+        <source>Edit a copy…</source>
+        <translation>编辑副本…</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="308"/>
+        <source>Save to My symbols</source>
+        <translation>保存到“我的符号”</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="310"/>
+        <source>Export…</source>
+        <translation>导出…</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="341"/>
+        <source>Delete “%1” from My symbols?</source>
+        <translation>要从“我的符号”中删除“%1”吗？</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="343"/>
+        <source>Scores that use it keep it.</source>
+        <translation>已使用该符号的乐谱不受影响。</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="373"/>
+        <source>Import symbols</source>
+        <translation>导入符号</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="393"/>
+        <source>Export symbols</source>
+        <translation>导出符号</translation>
+    </message>
+</context>
+<context>
+    <name>symbols/categories</name>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="207"/>
+        <source>General</source>
+        <translation>通用</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="208"/>
+        <source>Strings</source>
+        <translation>弦乐</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="209"/>
+        <source>Woodwinds</source>
+        <translation>木管</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="210"/>
+        <source>Brass</source>
+        <translation>铜管</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="211"/>
+        <source>Voice</source>
+        <translation>人声</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="212"/>
+        <source>Keyboard and harp</source>
+        <translation>键盘与竖琴</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="213"/>
+        <source>Percussion techniques</source>
+        <translation>打击乐奏法</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="214"/>
+        <source>Beaters</source>
+        <translation>槌棒</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="215"/>
+        <source>Percussion instruments</source>
+        <translation>打击乐器</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="216"/>
+        <source>Electronics</source>
+        <translation>电子</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="217"/>
+        <source>Noteheads</source>
+        <translation>符头</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="218"/>
+        <source>Lines</source>
+        <translation>线条</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="219"/>
+        <source>Boxes and shapes</source>
+        <translation>方框与图形</translation>
+    </message>
+</context>
+<context>
+    <name>symbols/names</name>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="34"/>
+        <source>Ordinario</source>
+        <translation>常规奏法</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="35"/>
+        <source>Senza vibrato</source>
+        <translation>不揉弦（无颤音）</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="36"/>
+        <source>Molto vibrato</source>
+        <translation>大幅揉弦（大颤音）</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="37"/>
+        <source>Simile</source>
+        <translation>同前</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="38"/>
+        <source>Ad libitum</source>
+        <translation>自由地</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="39"/>
+        <source>As fast as possible</source>
+        <translation>尽可能快</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="40"/>
+        <source>Niente</source>
+        <translation>渐弱至无声</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="41"/>
+        <source>Sul ponticello</source>
+        <translation>靠近琴码</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="42"/>
+        <source>Molto sul ponticello</source>
+        <translation>极靠近琴码</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="43"/>
+        <source>Sul tasto</source>
+        <translation>靠近指板</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="44"/>
+        <source>Molto sul tasto</source>
+        <translation>极靠近指板</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="45"/>
+        <source>Col legno battuto</source>
+        <translation>弓杆击奏</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="46"/>
+        <source>Col legno tratto</source>
+        <translation>弓杆拉奏</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="47"/>
+        <source>Flautando</source>
+        <translation>笛音奏法</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="48"/>
+        <source>Pizzicato</source>
+        <translation>拨弦</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="49"/>
+        <source>Arco</source>
+        <translation>弓奏</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="50"/>
+        <source>Bartók pizzicato</source>
+        <translation>巴托克拨弦</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="51"/>
+        <source>Left-hand pizzicato</source>
+        <translation>左手拨弦</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="52"/>
+        <source>Buzz pizzicato</source>
+        <translation>蜂鸣拨弦</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="53"/>
+        <source>Fingernail pizzicato</source>
+        <translation>指甲拨弦</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="54"/>
+        <source>Down bow</source>
+        <translation>下弓</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="55"/>
+        <source>Up bow</source>
+        <translation>上弓</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="56"/>
+        <source>Overpressure, down bow</source>
+        <translation>过压下弓</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="57"/>
+        <source>Overpressure, up bow</source>
+        <translation>过压上弓</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="58"/>
+        <source>Bow on the bridge</source>
+        <translation>在琴码上拉奏</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="59"/>
+        <source>Bow behind the bridge</source>
+        <translation>琴码后拉奏</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="60"/>
+        <source>Bow on the tailpiece</source>
+        <translation>在系弦板上拉奏</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="61"/>
+        <source>Circular bowing</source>
+        <translation>画圈运弓</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="62"/>
+        <source>Jeté</source>
+        <translation>抛弓</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="63"/>
+        <source>Harmonic</source>
+        <translation>泛音</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="64"/>
+        <source>Half harmonic</source>
+        <translation>半泛音</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="65"/>
+        <source>Mute on</source>
+        <translation>加弱音器</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="66"/>
+        <source>Mute off</source>
+        <translation>取下弱音器</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="67"/>
+        <source>Flutter-tongue</source>
+        <translation>花舌</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="68"/>
+        <source>Air sound</source>
+        <translation>气声</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="69"/>
+        <source>Half air, half tone</source>
+        <translation>半气声</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="70"/>
+        <source>Key click</source>
+        <translation>键击声</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="71"/>
+        <source>Slap tongue</source>
+        <translation>击舌</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="72"/>
+        <source>Tongue ram</source>
+        <translation>舌冲音</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="73"/>
+        <source>Jet whistle</source>
+        <translation>喷射哨音</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="74"/>
+        <source>Whistle tones</source>
+        <translation>哨音</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="75"/>
+        <source>Bisbigliando</source>
+        <translation>音色颤音</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="76"/>
+        <source>Multiphonic</source>
+        <translation>复合音</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="77"/>
+        <source>Teeth on reed</source>
+        <translation>牙咬哨片</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="78"/>
+        <source>Circular breathing</source>
+        <translation>循环换气</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="79"/>
+        <source>Open hole</source>
+        <translation>开孔</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="80"/>
+        <source>Half-closed hole</source>
+        <translation>半孔</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="81"/>
+        <source>Closed hole</source>
+        <translation>闭孔</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="82"/>
+        <source>Tight embouchure</source>
+        <translation>收紧口型</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="83"/>
+        <source>Relaxed embouchure</source>
+        <translation>放松口型</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="84"/>
+        <source>Stopped</source>
+        <translation>阻塞音</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="85"/>
+        <source>Half-stopped</source>
+        <translation>半阻塞音</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="86"/>
+        <source>Open</source>
+        <translation>开放音</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="87"/>
+        <source>Harmon mute</source>
+        <translation>哈蒙弱音器</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="88"/>
+        <source>Half-valve</source>
+        <translation>半按活塞</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="89"/>
+        <source>Sing and play</source>
+        <translation>边唱边奏</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="90"/>
+        <source>Growl</source>
+        <translation>咆哮音</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="91"/>
+        <source>Mouthpiece pop</source>
+        <translation>拍击号嘴</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="92"/>
+        <source>Fall</source>
+        <translation>下滑音</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="93"/>
+        <source>Doit</source>
+        <translation>上甩音</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="94"/>
+        <source>Scoop</source>
+        <translation>上滑入音</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="95"/>
+        <source>Spoken</source>
+        <translation>念白</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="96"/>
+        <source>Whispered</source>
+        <translation>耳语</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="97"/>
+        <source>Shouted</source>
+        <translation>喊叫</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="98"/>
+        <source>Bocca chiusa</source>
+        <translation>闭口哼鸣</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="99"/>
+        <source>Inhale</source>
+        <translation>吸气</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="100"/>
+        <source>Exhale</source>
+        <translation>呼气</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="101"/>
+        <source>Falsetto</source>
+        <translation>假声</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="102"/>
+        <source>Vocal fry</source>
+        <translation>气泡音</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="103"/>
+        <source>Whistling</source>
+        <translation>吹口哨</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="104"/>
+        <source>Sprechgesang</source>
+        <translation>说唱</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="105"/>
+        <source>Half sung</source>
+        <translation>半唱</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="106"/>
+        <source>Tongue click</source>
+        <translation>弹舌</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="107"/>
+        <source>Finger click</source>
+        <translation>打响指</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="108"/>
+        <source>Nasal voice</source>
+        <translation>鼻音</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="109"/>
+        <source>Mouth closed</source>
+        <translation>闭口</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="110"/>
+        <source>Mouth slightly open</source>
+        <translation>微张口</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="111"/>
+        <source>Mouth open</source>
+        <translation>张口</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="112"/>
+        <source>Mouth wide open</source>
+        <translation>大张口</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="113"/>
+        <source>Inside the piano</source>
+        <translation>琴内演奏</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="114"/>
+        <source>Pluck inside the piano</source>
+        <translation>琴内拨弦</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="115"/>
+        <source>Près de la table</source>
+        <translation>靠近共鸣板</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="116"/>
+        <source>Thunder effect</source>
+        <translation>雷鸣效果</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="117"/>
+        <source>Damp all</source>
+        <translation>全部止音</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="118"/>
+        <source>Damp</source>
+        <translation>止音</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="119"/>
+        <source>Let ring</source>
+        <translation>任其振动</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="120"/>
+        <source>Dead stroke</source>
+        <translation>闷击</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="121"/>
+        <source>Rim shot</source>
+        <translation>鼓边连击</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="122"/>
+        <source>Stick shot</source>
+        <translation>鼓槌互击</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="123"/>
+        <source>On the rim</source>
+        <translation>击鼓边</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="124"/>
+        <source>Center</source>
+        <translation>鼓心</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="125"/>
+        <source>Near the edge</source>
+        <translation>近边缘</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="126"/>
+        <source>Bell of the cymbal</source>
+        <translation>镲帽</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="127"/>
+        <source>Choke the cymbal</source>
+        <translation>捂镲</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="128"/>
+        <source>Half-open</source>
+        <translation>半开镲</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="129"/>
+        <source>Scrape from center to edge</source>
+        <translation>由中心向边缘刮奏</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="130"/>
+        <source>Scrape around the rim</source>
+        <translation>沿边缘刮奏</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="131"/>
+        <source>Vibraphone, motor off</source>
+        <translation>颤音琴关马达</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="132"/>
+        <source>Soft yarn mallet</source>
+        <translation>软线槌</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="133"/>
+        <source>Medium yarn mallet</source>
+        <translation>中硬线槌</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="134"/>
+        <source>Hard yarn mallet</source>
+        <translation>硬线槌</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="135"/>
+        <source>Soft xylophone mallet</source>
+        <translation>软木琴槌</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="136"/>
+        <source>Hard xylophone mallet</source>
+        <translation>硬木琴槌</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="137"/>
+        <source>Glockenspiel mallet</source>
+        <translation>钢片琴槌</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="138"/>
+        <source>Soft timpani mallet</source>
+        <translation>软定音鼓槌</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="139"/>
+        <source>Hard timpani mallet</source>
+        <translation>硬定音鼓槌</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="140"/>
+        <source>Bass drum mallet</source>
+        <translation>大鼓槌</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="141"/>
+        <source>Drumsticks</source>
+        <translation>鼓棒</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="142"/>
+        <source>Wire brushes</source>
+        <translation>钢丝刷</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="143"/>
+        <source>Triangle beater</source>
+        <translation>三角铁棒</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="144"/>
+        <source>Hammer</source>
+        <translation>锤子</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="145"/>
+        <source>Superball mallet</source>
+        <translation>弹力球槌</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="146"/>
+        <source>Knitting needle</source>
+        <translation>织针</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="147"/>
+        <source>Coin</source>
+        <translation>硬币</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="148"/>
+        <source>Bow</source>
+        <translation>琴弓</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="149"/>
+        <source>With the hand</source>
+        <translation>用手掌</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="150"/>
+        <source>With the finger</source>
+        <translation>用手指</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="151"/>
+        <source>With the fingernails</source>
+        <translation>用指甲</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="152"/>
+        <source>With the fist</source>
+        <translation>用拳头</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="153"/>
+        <source>Snare drum</source>
+        <translation>小军鼓</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="154"/>
+        <source>Bass drum</source>
+        <translation>大鼓</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="155"/>
+        <source>Timpani</source>
+        <translation>定音鼓</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="156"/>
+        <source>Tom-tom</source>
+        <translation>嗵嗵鼓</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="157"/>
+        <source>Bongos</source>
+        <translation>邦戈鼓</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="158"/>
+        <source>Triangle</source>
+        <translation>三角铁</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="159"/>
+        <source>Suspended cymbal</source>
+        <translation>吊镲</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="160"/>
+        <source>Hi-hat</source>
+        <translation>踩镲</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="161"/>
+        <source>Tam-tam</source>
+        <translation>大锣</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="162"/>
+        <source>Wood block</source>
+        <translation>木盒</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="163"/>
+        <source>Temple blocks</source>
+        <translation>木鱼</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="164"/>
+        <source>Vibraphone</source>
+        <translation>颤音琴</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="165"/>
+        <source>Marimba</source>
+        <translation>马林巴</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="166"/>
+        <source>Crotales</source>
+        <translation>古钹</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="167"/>
+        <source>Glass wind chimes</source>
+        <translation>玻璃风铃</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="168"/>
+        <source>Microphone</source>
+        <translation>话筒</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="169"/>
+        <source>Loudspeaker</source>
+        <translation>扬声器</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="170"/>
+        <source>Play</source>
+        <translation>播放</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="171"/>
+        <source>Stop</source>
+        <translation>停止</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="172"/>
+        <source>Pause</source>
+        <translation>暂停</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="173"/>
+        <source>Loop</source>
+        <translation>循环播放</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="174"/>
+        <source>Tape</source>
+        <translation>磁带</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="175"/>
+        <source>Cross notehead</source>
+        <translation>叉形符头</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="176"/>
+        <source>Diamond notehead</source>
+        <translation>菱形符头</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="177"/>
+        <source>Triangle notehead, up</source>
+        <translation>上三角符头</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="178"/>
+        <source>Triangle notehead, down</source>
+        <translation>下三角符头</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="179"/>
+        <source>Circled cross notehead</source>
+        <translation>圆圈叉形符头</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="180"/>
+        <source>Plus notehead</source>
+        <translation>十字符头</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="181"/>
+        <source>Square notehead</source>
+        <translation>方形符头</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="182"/>
+        <source>Slash notehead</source>
+        <translation>斜线符头</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="183"/>
+        <source>Cluster</source>
+        <translation>音簇</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="184"/>
+        <source>Duration line</source>
+        <translation>持续线</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="185"/>
+        <source>Arrow line</source>
+        <translation>箭头线</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="186"/>
+        <source>Dashed line</source>
+        <translation>虚线</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="187"/>
+        <source>Dashed arrow line</source>
+        <translation>虚线箭头</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="188"/>
+        <source>Dotted line</source>
+        <translation>点线</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="189"/>
+        <source>Double line</source>
+        <translation>双线</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="190"/>
+        <source>Thick line</source>
+        <translation>粗线</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="191"/>
+        <source>Wavy line</source>
+        <translation>波浪线</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="192"/>
+        <source>Zigzag line</source>
+        <translation>锯齿线</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="193"/>
+        <source>Wide vibrato line</source>
+        <translation>宽颤音线</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="194"/>
+        <source>Bow pressure, increasing</source>
+        <translation>弓压渐增</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="195"/>
+        <source>Bow pressure, decreasing</source>
+        <translation>弓压渐减</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="196"/>
+        <source>Bow pressure, increasing and decreasing</source>
+        <translation>弓压先增后减</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="197"/>
+        <source>Box</source>
+        <translation>方框</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="198"/>
+        <source>Rounded box</source>
+        <translation>圆角框</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="199"/>
+        <source>Dashed box</source>
+        <translation>虚线框</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="200"/>
+        <source>Shaded box</source>
+        <translation>底色框</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="201"/>
+        <source>Contour</source>
+        <translation>轮廓线</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="202"/>
+        <source>Angular contour</source>
+        <translation>折线轮廓</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="203"/>
+        <source>Cloud</source>
+        <translation>云状图形</translation>
     </message>
 </context>
 </TS>
