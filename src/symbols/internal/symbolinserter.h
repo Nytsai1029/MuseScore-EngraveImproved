@@ -56,8 +56,7 @@ public:
 
     muse::Ret addPerformanceNotes() override;
 
-    bool canSaveSelection() const override;
-    muse::RetVal<SymbolDefinitionPtr> saveSelection() override;
+    muse::RetVal<SymbolDefinitionPtr> symbolOfSelection() const override;
 
     void changeDefinition(const SymbolDefinitionPtr& definition) override;
 
@@ -88,6 +87,8 @@ private:
     mu::engraving::Score* score() const;
     static mu::engraving::EngravingItem* selectedItem(const mu::engraving::Score* score);
 
+    //! A text that is being typed is finished first, or it would take the change into its own
+    void endTextEditing() const;
     void beginChange(const muse::TranslatableString& name) const;
     void endChange(const std::vector<mu::engraving::EngravingItem*>& toSelect) const;
 };

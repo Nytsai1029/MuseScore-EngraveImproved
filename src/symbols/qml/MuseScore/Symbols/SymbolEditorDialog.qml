@@ -54,11 +54,28 @@ StyledDialogView {
 
     readonly property int kind: editorModel.values["kind"] ?? 0
 
+    //! NOTE: whatever closes the window, a drawing is not lost without a question
+    property bool isClosingAllowed: false
+
+    onAboutToClose: function(closeEvent) {
+        //! NOTE: what is being typed counts too
+        canvas.forceActiveFocus()
+        if (!root.isClosingAllowed && editorModel.hasChanges()) {
+            closeEvent.accepted = false
+            Qt.callLater(editorModel.askToSave)
+        }
+    }
+
+    function closeNow() {
+        root.isClosingAllowed = true
+        root.hide()
+    }
+
     function save() {
         //! NOTE: what is being typed counts too
         canvas.forceActiveFocus()
         if (editorModel.save()) {
-            root.hide()
+            root.closeNow()
         }
     }
 
@@ -78,6 +95,20 @@ StyledDialogView {
         id: editorModel
 
         onTextRequested: Qt.callLater(settings.editText)
+        onCloseRequested: root.closeNow()
+    }
+
+    //! NOTE: also while the settings have the focus. A text field takes the keys for itself
+    Shortcut {
+        sequences: [StandardKey.Undo]
+        enabled: editorModel.canUndo
+        onActivated: editorModel.undo()
+    }
+
+    Shortcut {
+        sequences: [StandardKey.Redo]
+        enabled: editorModel.canRedo
+        onActivated: editorModel.redo()
     }
 
     AtDialogFrame {
@@ -196,6 +227,30 @@ StyledDialogView {
                 inkColor: AtStyle.dark ? "#F2F3F7" : "#14161A"
                 accentColor: AtStyle.dark ? AtStyle.ink : AtStyle.accent
                 guideColor: AtStyle.guide
+
+                NavigationControl {
+                    id: canvasNavigation
+                    name: "SymbolCanvas"
+                    panel: NavigationPanel {
+                        name: "SymbolCanvas"
+                        section: root.navigationSection
+                        order: 4
+                        direction: NavigationPanel.Both
+                    }
+                    accessible.role: MUAccessible.Group
+                    accessible.name: qsTrc("symbols", "Drawing")
+                    //! NOTE: the canvas has keys of its own
+                    onActiveChanged: {
+                        if (canvasNavigation.active) {
+                            canvas.forceActiveFocus()
+                        }
+                    }
+                }
+            }
+
+            NavigationFocusBorder {
+                navigationCtrl: canvasNavigation
+                drawOutsideParent: false
             }
 
             SymbolToolStrip {
@@ -291,7 +346,7 @@ StyledDialogView {
                 height: Math.min(420, canvasArea.height - y - frame.footerClearance)
 
                 navigationSection: root.navigationSection
-                navigationOrder: 4
+                navigationOrder: 5
 
                 onChosen: function(glyph) {
                     glyphPicker.visible = false
@@ -330,17 +385,17 @@ StyledDialogView {
 
                 editor: editorModel
                 navigationPanel.section: root.navigationSection
-                navigationPanel.order: 6
+                navigationPanel.order: 7
             }
         }
 
         footerData: AtDialogButtons {
             anchors.fill: parent
 
-            description: editorModel.error
+            description: editorModel.error || editorModel.scope
 
             navigationPanel.section: root.navigationSection
-            navigationPanel.order: 7
+            navigationPanel.order: 8
 
             buttons: [
                 { "id": "cancel", "title": qsTrc("global", "Cancel") },

@@ -249,6 +249,14 @@ void SymbolEditorDocument::moveLayer(size_t from, size_t to)
     });
 }
 
+void SymbolEditorDocument::moveSelectedLayer(int by)
+{
+    if (m_state.selection.size() == 1) {
+        const size_t layer = *m_state.selection.begin();
+        moveLayer(layer, layer + by); // below the first: too large, so nothing happens
+    }
+}
+
 //---------------------------------------------------------
 //   Clipboard
 //---------------------------------------------------------

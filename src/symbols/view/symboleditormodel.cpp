@@ -89,17 +89,21 @@ String SymbolEditorModel::newName(SymbolKind kind) const
 
 void SymbolEditorModel::load(const QString& id, bool isFromScore, int kind)
 {
-    SymbolDefinitionPtr opened = library()->definition(id);
-    if (isFromScore) {
-        const notation::INotationPtr notation = globalContext()->currentNotation();
-        const Score* score = notation ? notation->elements()->msScore() : nullptr;
-        if (const SymbolDefinitionPtr own = score ? score->masterScore()->symbolLibrary()->definition(id) : nullptr) {
-            // The library follows only if it has the same symbol
-            const SymbolDefinitionPtr inLibrary = SymbolSource::Own == library()->source(id) ? opened : nullptr;
-            m_isScoreOnly = !inLibrary || !SymbolDefinitionRW::isSameLook(*inLibrary, *own);
-            opened = own;
-        }
-    }
+    const notation::INotationPtr notation = globalContext()->currentNotation();
+    const Score* score = notation ? notation->elements()->msScore() : nullptr;
+    const SymbolDefinitionPtr inScore = score && !id.isEmpty() ? score->masterScore()->symbolLibrary()->definition(id) : nullptr;
+    const SymbolDefinitionPtr inLibrary = library()->source(id) == SymbolSource::Own ? library()->definition(id) : nullptr;
+    const SymbolDefinitionPtr draft = id.isEmpty() ? library()->takeDraft() : nullptr;
+    const SymbolDefinitionPtr opened = draft ? draft : isFromScore && inScore ? inScore : library()->definition(id);
+
+    auto isLikeOpened = [&opened](const SymbolDefinitionPtr& definition) {
+        return definition && opened && SymbolDefinitionRW::isSameLook(*definition, *opened);
+    };
+    m_isDraft = draft != nullptr;
+    m_isNew = m_isDraft || !opened;
+    m_isInLibrary = m_isNew || !isFromScore || isLikeOpened(inLibrary);
+    m_isInScore = isLikeOpened(inScore);
+    emit scopeChanged();
 
     SymbolDefinition definition = opened ? *opened : SymbolDefinition();
     if (!opened) {
@@ -128,16 +132,54 @@ bool SymbolEditorModel::save()
 
     SymbolDefinition definition = m_document.definition();
     definition.name = definition.name.trimmed();
+    if (!SymbolDefinitionRW::isWithinLimits(definition)) {
+        setError(muse::qtrc("symbols", "The symbol is too large."));
+        return false;
+    }
     const auto saved = std::make_shared<const SymbolDefinition>(definition);
-    if (!m_isScoreOnly) {
+    if (m_isInLibrary) {
         const Ret ret = library()->save(saved);
         if (!ret) {
             setError(QString::fromStdString(ret.text()));
             return false;
         }
     }
-    inserter()->changeDefinition(saved);
+    if (m_isInScore) {
+        inserter()->changeDefinition(saved);
+    }
     return true;
+}
+
+bool SymbolEditorModel::hasChanges() const
+{
+    return m_isDraft || m_document.isChanged() || m_canvas->hasUnfinishedPath();
+}
+
+void SymbolEditorModel::askToSave()
+{
+    using Button = IInteractive::Button;
+    const std::string question = muse::qtrc("symbols", "Save the changes to “%1”?")
+                                 .arg(SymbolNames::displayName(m_document.definition())).toStdString();
+    auto promise = interactive()->question(question, std::string(), { interactive()->buttonData(Button::Cancel),
+                                                                      interactive()->buttonData(Button::DontSave),
+                                                                      interactive()->buttonData(Button::Save) },
+                                           static_cast<int>(Button::Save));
+    promise.onResolve(this, [this](const IInteractive::Result& result) {
+        if (result.isButton(Button::DontSave) || (result.isButton(Button::Save) && save())) {
+            emit closeRequested();
+        }
+    });
+}
+
+QString SymbolEditorModel::scope() const
+{
+    if (m_isNew) {
+        return QString();
+    }
+    if (m_isInScore) {
+        return m_isInLibrary ? muse::qtrc("symbols", "Changes this score and My symbols") : muse::qtrc("symbols", "Changes this score only");
+    }
+    return muse::qtrc("symbols", "Changes My symbols only");
 }
 
 void SymbolEditorModel::setError(const QString& error)
@@ -386,6 +428,11 @@ void SymbolEditorModel::redo()
 void SymbolEditorModel::removeSelected()
 {
     m_canvas->removeSelected();
+}
+
+void SymbolEditorModel::moveSelectedLayer(int by)
+{
+    m_document.moveSelectedLayer(by);
 }
 
 void SymbolEditorModel::duplicateSelected()

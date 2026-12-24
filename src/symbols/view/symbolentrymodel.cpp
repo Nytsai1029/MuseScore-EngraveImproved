@@ -42,7 +42,8 @@ SymbolEntryModel::SymbolEntryModel(QObject* parent)
 
 void SymbolEntryModel::load()
 {
-    dispatcher()->reg(this, "symbol-entry", [this]() { m_isOpen ? close() : open(); });
+    dispatcher()->reg(this, "symbol-entry", [this]() { m_isOpen ? close() : open(false); });
+    dispatcher()->reg(this, "symbol-retype", [this]() { open(true); });
     library()->changed().onNotify(this, [this]() { m_isFinderValid = false; });
     globalContext()->currentNotationChanged().onNotify(this, [this]() {
         m_isFinderValid = false;
@@ -59,7 +60,7 @@ bool SymbolEntryModel::isOpen() const
     return m_isOpen;
 }
 
-void SymbolEntryModel::open()
+void SymbolEntryModel::open(bool isRetyped)
 {
     if (!globalContext()->currentNotation()) {
         return;
@@ -67,12 +68,15 @@ void SymbolEntryModel::open()
     m_isFinderValid = false; // the score has other symbols than last time
     updateFinder();
 
-    const std::optional<SymbolEntry> selected = inserter()->selected();
+    const std::optional<SymbolEntry> selected = isRetyped ? inserter()->selected() : std::nullopt;
     m_isReplacing = selected.has_value();
     setError(QString());
     m_text = selected ? m_finder.textOf(*selected) : QString();
     emit textChanged();
     updateEntries();
+    if (selected) {
+        putFirst(*selected);
+    }
 
     m_isOpen = true;
     emit selectionRectChanged();
@@ -120,7 +124,7 @@ void SymbolEntryModel::updateFinder()
     if (m_isFinderValid) {
         return;
     }
-    m_finder.setDefinitions({ library()->own(), library()->builtIn(), library()->inScore() });
+    m_finder.setDefinitions({ library()->inScore(), library()->own(), library()->builtIn() }); // as changed in the score
     if (!m_finder.hasGlyphs()) {
         m_finder.setGlyphs(GlyphSymbols::glyphsOf({ engravingFonts()->fallbackFont() }));
     }
@@ -152,6 +156,20 @@ void SymbolEntryModel::updateEntries()
     emit countChanged();
     // Nothing was typed: Return must not add anything
     m_currentRow = m_entries.empty() || m_text.trimmed().isEmpty() ? -1 : 0;
+    emit currentRowChanged();
+}
+
+//! Return alone changes nothing, whatever else is called alike
+void SymbolEntryModel::putFirst(const SymbolEntry& entry)
+{
+    beginResetModel();
+    m_entries.erase(std::remove_if(m_entries.begin(), m_entries.end(), [&entry](const SymbolEntry& other) {
+        return other.steps == entry.steps;
+    }), m_entries.end());
+    m_entries.insert(m_entries.begin(), entry);
+    endResetModel();
+    emit countChanged();
+    m_currentRow = 0;
     emit currentRowChanged();
 }
 

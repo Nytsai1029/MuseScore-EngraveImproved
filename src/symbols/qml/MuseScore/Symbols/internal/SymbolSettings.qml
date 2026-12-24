@@ -51,6 +51,16 @@ StyledFlickable {
         }
     }
 
+    //! NOTE: for the keyboard: a control that gets the focus is shown
+    function showRow(row, isFocused) {
+        if (!isFocused) {
+            return
+        }
+        var top = row.mapToItem(root.contentItem, 0, 0).y - 8
+        var bottom = top + row.height + 16
+        root.contentY = Math.max(0, Math.min(top, Math.max(root.contentY, bottom - (root.height - root.bottomMargin))))
+    }
+
     contentWidth: width
     contentHeight: column.height + 24
     clip: true
@@ -138,6 +148,7 @@ StyledFlickable {
             navigation.panel: root.navigationPanel
             navigation.row: numberRow.order
             navigation.accessible.name: numberRow.title
+            navigation.onHighlightChanged: root.showRow(numberRow, navigation.highlight)
 
             onValueEdited: function(newValue) {
                 root.editor.setValue(numberRow.name, newValue)
@@ -162,6 +173,7 @@ StyledFlickable {
             navigation.panel: root.navigationPanel
             navigation.row: choiceRow.order
             navigation.accessible.name: choiceRow.title + " " + currentText
+            navigation.onHighlightChanged: root.showRow(choiceRow, navigation.highlight)
 
             onActivated: function(index, value) {
                 root.editor.setValue(choiceRow.name, value)
@@ -210,6 +222,7 @@ StyledFlickable {
 
         navigation.panel: root.navigationPanel
         navigation.row: flagRow.order
+        navigation.onHighlightChanged: root.showRow(flagRow, navigation.highlight)
 
         onToggled: root.editor.setValue(flagRow.name, !flagRow.checked)
     }
@@ -244,6 +257,7 @@ StyledFlickable {
             navigation.panel: root.navigationPanel
             navigation.row: textRowItem.order
             navigation.accessible.name: Boolean(textRowItem.title) ? textRowItem.title : qsTrc("symbols", "Text")
+            navigation.onHighlightChanged: root.showRow(textRowItem, navigation.highlight)
 
             onTextEditingFinished: function(newTextValue) {
                 root.editor.setValue(textRowItem.name, newTextValue)
@@ -545,19 +559,15 @@ StyledFlickable {
                 order: 56
             }
 
-            SettingRow {
+            NumberRow {
                 visible: root.values["shape.type"] === 0 || Boolean(root.values["shape.closed"])
                 title: qsTrc("symbols", "Fill")
-
-                StyledSlider {
-                    anchors.fill: parent
-                    from: 0
-                    to: 1
-                    stepSize: 0.01
-                    value: root.values["shape.fill"] ?? 0
-
-                    onMoved: root.editor.setValue("shape.fill", value)
-                }
+                name: "shape.fill"
+                order: 57
+                step: 0.05
+                decimals: 2
+                maximum: 1
+                unit: ""
             }
 
             ChoiceRow {

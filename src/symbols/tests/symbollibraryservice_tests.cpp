@@ -129,7 +129,9 @@ TEST_F(Symbols_LibraryServiceTests, damagedFileIsKept)
 
     const auto service = open();
     EXPECT_TRUE(service->own().empty());
+    EXPECT_TRUE(service->problem().contains("library-damaged.msym"));
     EXPECT_TRUE(service->save(symbol(u"a", u"One")));
+    EXPECT_TRUE(service->problem().isEmpty());
 
     EXPECT_EQ(read("library-damaged.msym"), damaged);
     EXPECT_EQ(open()->own().size(), size_t(1));
@@ -145,8 +147,11 @@ TEST_F(Symbols_LibraryServiceTests, libraryOfALaterVersionIsKept)
 {
     const QByteArray later = "<SymbolLibrary version=\"99\"><SymbolDefinitions/></SymbolLibrary>";
     write("library.msym", later);
-    open()->save(symbol(u"a", u"One"));
-    EXPECT_EQ(read("library-damaged.msym"), later);
+    const auto service = open();
+    EXPECT_FALSE(service->problem().isEmpty()); // the user is told
+    EXPECT_FALSE(service->save(symbol(u"a", u"One")));
+    EXPECT_EQ(read("library.msym"), later); // and it stays where the later version finds it
+    EXPECT_FALSE(QFile::exists(path("library-damaged.msym")));
 }
 
 TEST_F(Symbols_LibraryServiceTests, partlyDamagedFileIsKeptToo)
@@ -164,6 +169,20 @@ TEST_F(Symbols_LibraryServiceTests, partlyDamagedFileIsKeptToo)
 
     service->save(symbol(u"c", u"C"));
     EXPECT_EQ(open()->own().size(), size_t(2));
+}
+
+TEST_F(Symbols_LibraryServiceTests, draftIsInNoLibrary)
+{
+    const auto service = open();
+    service->save(symbol(u"a", u"One"));
+    EXPECT_FALSE(service->takeDraft());
+    service->setDraft(*service->own().front());
+    EXPECT_EQ(service->own().size(), size_t(1));
+    const SymbolDefinitionPtr draft = service->takeDraft();
+    ASSERT_TRUE(draft);
+    EXPECT_NE(draft->id, String(u"a"));
+    EXPECT_EQ(draft->name, String(u"One 2"));
+    EXPECT_FALSE(service->takeDraft()); // only once
 }
 
 TEST_F(Symbols_LibraryServiceTests, copyHasItsOwnIdAndName)

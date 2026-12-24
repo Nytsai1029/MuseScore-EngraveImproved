@@ -1562,7 +1562,7 @@ void NotationViewInputController::keyPressEvent(QKeyEvent* event)
         dispatcher()->dispatch("edit-text");
         event->accept();
     } else if (isSymbolEditingEvent(event)) {
-        dispatcher()->dispatch("symbol-entry");
+        dispatcher()->dispatch("symbol-retype");
         event->accept();
     } else if (event->key() == Qt::Key_Escape && m_mouseDownInfo.dragAction == MouseDownInfo::PasteRangeOnRelease) {
         // Cancel "Alt+click to paste range"

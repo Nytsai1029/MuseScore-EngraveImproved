@@ -101,7 +101,9 @@ private:
 
     static constexpr size_t MAX_ROWS = 60;
 
-    void open();
+    //! \p isRetyped: with what is selected, to change it
+    void open(bool isRetyped);
+    void putFirst(const SymbolEntry& entry);
     void updateFinder();
     void updateEntries();
     void setError(const QString& error);

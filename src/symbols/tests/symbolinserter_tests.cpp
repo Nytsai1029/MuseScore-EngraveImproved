@@ -30,9 +30,11 @@
 #include "engraving/dom/note.h"
 #include "engraving/dom/segment.h"
 #include "engraving/dom/spanner.h"
+#include "engraving/dom/stem.h"
 #include "engraving/dom/symbol.h"
 #include "engraving/dom/undo.h"
 #include "engraving/symbols/symbolcapture.h"
+#include "engraving/symbols/symboldefinitionrw.h"
 #include "engraving/symbols/symboldrawing.h"
 #include "engraving/symbols/symbollibrary.h"
 #include "engraving/tests/utils/scorerw.h"
@@ -274,6 +276,120 @@ TEST_F(Symbols_InserterTests, everyKindGoesIntoTheScore)
     EXPECT_TRUE(add({ { builtIn(u"builtin.head.cluster") } }).empty()); // nothing new to select
     EXPECT_TRUE(m_chords.at(0)->upNote()->headDefinition());
     EXPECT_FALSE(m_chords.at(4)->upNote()->headDefinition());
+}
+
+TEST_F(Symbols_InserterTests, somethingElseOverASelectedLine)
+{
+    // What was just added is selected, and the next one goes to the same place
+    const SymbolDefinitionPtr line = builtIn(u"builtin.line.arrow");
+    const String id = m_score->symbolLibrary()->merge({ line }).at(line->id);
+    m_score->select(m_score->firstMeasure(), SelectType::RANGE, 0);
+    SymbolInsertion::Place place = SymbolInsertion::placeOfSelection(m_score.get()).value();
+    m_score->startCmd(muse::TranslatableString::untranslatable("test"));
+    EngravingItem* added = SymbolInserter::addEntry(m_score.get(), place, { { m_score->symbolLibrary()->definition(id) } }).front();
+    m_score->endCmd();
+
+    m_score->select(toSpanner(added)->frontSegment());
+    place = SymbolInsertion::placeOfSelection(m_score.get()).value();
+    EXPECT_EQ(place.beats.size(), size_t(3));
+    EXPECT_EQ(place.end, Fraction(1, 1));
+    ASSERT_EQ(SymbolInserter::targets(m_score.get(), Anchor::Beat).size(), size_t(1));
+    EXPECT_EQ(SymbolInserter::targets(m_score.get(), Anchor::Beat).front(), m_chords.at(0));
+}
+
+TEST_F(Symbols_InserterTests, retypingTheSameKeepsItsShape)
+{
+    const SymbolDefinitions all = SymbolLibraryService::loadBuiltIn();
+    auto inScore = [&](const char16_t* id) {
+        return m_score->symbolLibrary()->definition(m_score->symbolLibrary()->merge({ SymbolLibraryService::find(all, id) }).at(id));
+    };
+    m_score->select(m_score->firstMeasure(), SelectType::RANGE, 0);
+    const SymbolInsertion::Place place = SymbolInsertion::placeOfSelection(m_score.get()).value();
+    m_score->startCmd(muse::TranslatableString::untranslatable("test"));
+    EngravingItem* contour = SymbolInserter::addEntry(m_score.get(), place, { { inScore(u"builtin.shape.contour") } }).front();
+    contour->undoChangeProperty(Pid::SHAPE_POINTS, String(u"0 0 1 5 4 0"));
+    SymbolInserter::changeItem(contour, { { inScore(u"builtin.shape.contour") } });
+    EXPECT_FALSE(contour->getProperty(Pid::SHAPE_POINTS).value<String>().empty());
+    SymbolInserter::changeItem(contour, { { inScore(u"builtin.shape.cloud") } });
+    EXPECT_TRUE(contour->getProperty(Pid::SHAPE_POINTS).value<String>().empty()); // another one has its own shape
+    m_score->endCmd();
+}
+
+TEST_F(Symbols_InserterTests, retypingTheSameKeepsTheEndOfTheLine)
+{
+    const auto boxDefinition = builtIn(u"builtin.shape.box");
+    const SymbolDefinitionPtr definition
+        = m_score->symbolLibrary()->definition(m_score->symbolLibrary()->merge({ boxDefinition }).at(boxDefinition->id));
+    m_score->select(m_chords.at(0), SelectType::SINGLE);
+    const SymbolInsertion::Place place = SymbolInsertion::placeOfSelection(m_score.get()).value();
+    m_score->startCmd(muse::TranslatableString::untranslatable("test"));
+    MusicShape* box = toMusicShape(SymbolInserter::addEntry(m_score.get(), place, { { definition }, 1 }).front());
+    box->undoChangeProperty(Pid::SPANNER_TICKS, Fraction(2, 4)); // dragged to a beat within the measure
+    ASSERT_EQ(box->continuationMeasures(), 1);
+
+    SymbolEntry entry;
+    entry.steps = { definition };
+    entry.measures = 1;
+    SymbolInserter::changeItem(box, entry);
+    EXPECT_EQ(box->ticks(), Fraction(2, 4));
+    entry.measures = 2;
+    SymbolInserter::changeItem(box, entry);
+    EXPECT_EQ(box->tick2(), m_score->lastMeasure()->endTick());
+    entry.measures = 0;
+    SymbolInserter::changeItem(box, entry);
+    EXPECT_FALSE(box->hasContinuation());
+    m_score->endCmd();
+}
+
+TEST_F(Symbols_InserterTests, whatIsNotPrintedIsNotInTheSymbol)
+{
+    Note* note = m_chords.at(0)->upNote();
+    Stem* stem = m_chords.at(0)->stem();
+    ASSERT_TRUE(stem);
+    const SymbolLayers both = SymbolCapture::layersOf({ note, stem });
+    stem->setVisible(false);
+    EXPECT_TRUE(SymbolCapture::layersOf({ stem }).empty());
+    const SymbolLayers head = SymbolCapture::layersOf({ note, stem });
+    const SymbolDrawing::Params params = SymbolDrawing::params(m_score->style(), m_score->style().spatium());
+    EXPECT_LT(SymbolDrawing::shape(head, params).bbox().height(), 0.5 * SymbolDrawing::shape(both, params).bbox().height());
+}
+
+TEST_F(Symbols_InserterTests, selectionFarDownThePageIsReadAgainAsItWas)
+{
+    m_score->style().set(Sid::pageOddTopMargin, 9.0); // inches
+    m_score->doLayout();
+    Note* note = m_chords.at(1)->upNote();
+    ASSERT_GT(note->pagePos().y(), 100.0 * m_score->style().spatium());
+
+    SymbolDefinition symbol;
+    symbol.id = u"symbol";
+    symbol.name = u"Symbol";
+    symbol.layers = SymbolCapture::layersOf({ note, m_chords.at(1)->stem() });
+    EXPECT_TRUE(SymbolDefinitionRW::isWithinLimits(symbol));
+    symbol.layers.front().path.translate(2000.0, 0.0);
+    EXPECT_FALSE(SymbolDefinitionRW::isWithinLimits(symbol));
+
+    // What is only written in another way is no reason to refuse it
+    symbol.layers = { SymbolLayer() };
+    symbol.layers.front().type = SymbolLayer::Type::Text;
+    symbol.description = u" ";
+    EXPECT_TRUE(SymbolDefinitionRW::isWithinLimits(symbol));
+}
+
+TEST_F(Symbols_InserterTests, turnedSymbolIsCapturedAsItStands)
+{
+    SymbolDefinition definition;
+    definition.id = u"turned";
+    definition.name = u"Turned";
+    definition.layers = { SymbolLayer() };
+    definition.layers.front().glyph = u"stringsUpBow";
+    definition.layers.front().angle = 90.0;
+    m_score->symbolLibrary()->setDefinition(std::make_shared<const SymbolDefinition>(definition));
+    m_score->startCmd(muse::TranslatableString::untranslatable("test"));
+    EngravingItem* symbol = SymbolInserter::addSymbols(m_score.get(), definition.id, { m_chords.at(1) }).front();
+    symbol->undoChangeProperty(Pid::SYMBOL_ANGLE, 300.0);
+    m_score->endCmd();
+    EXPECT_NEAR(SymbolCapture::layersOf({ symbol }).front().angle, 30.0, 0.001);
 }
 
 TEST_F(Symbols_InserterTests, selectionBecomesASymbol)

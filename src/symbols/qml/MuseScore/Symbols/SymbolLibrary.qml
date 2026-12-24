@@ -161,6 +161,35 @@ Item {
 
         model: libraryModel
 
+        function showRow(row) {
+            symbolsView.positionViewAtIndex(row, ListView.Contain)
+        }
+
+        //! NOTE: a click changes the groups at the top; what is under the mouse stays there
+        property string firstKey: ""
+        property real firstOffset: 0
+
+        Connections {
+            target: libraryModel
+
+            function onModelAboutToBeReset() {
+                var row = symbolsView.indexAt(1, symbolsView.contentY + 1)
+                var item = row >= 0 ? symbolsView.itemAtIndex(row) : null
+                symbolsView.firstKey = item && symbolsView.contentY > 0 ? libraryModel.rowKey(row) : ""
+                symbolsView.firstOffset = item ? symbolsView.contentY - item.y : 0
+            }
+
+            function onRowsChanged() {
+                var row = symbolsView.firstKey ? libraryModel.rowOf(symbolsView.firstKey) : -1
+                if (row >= 0) {
+                    symbolsView.forceLayout()
+                    symbolsView.positionViewAtIndex(row, ListView.Beginning)
+                    symbolsView.contentY += symbolsView.firstOffset
+                    symbolsView.returnToBounds()
+                }
+            }
+        }
+
         delegate: Item {
             id: row
 
@@ -187,6 +216,11 @@ Item {
                 navigation.column: 0
                 navigation.enabled: titleButton.visible
                 navigation.accessible.name: model.title
+                navigation.onHighlightChanged: {
+                    if (navigation.highlight) {
+                        symbolsView.showRow(row.rowIndex)
+                    }
+                }
 
                 backgroundItem: Rectangle {
                     radius: AtStyle.controlRadius
@@ -245,6 +279,11 @@ Item {
                         navigation.panel: symbolsPanel
                         navigation.row: row.rowIndex
                         navigation.column: model.index
+                        navigation.onHighlightChanged: {
+                            if (navigation.highlight) {
+                                symbolsView.showRow(row.rowIndex)
+                            }
+                        }
 
                         onClicked: function(mouse) {
                             if (mouse && mouse.button === Qt.RightButton) {

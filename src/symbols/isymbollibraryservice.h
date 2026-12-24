@@ -55,6 +55,13 @@ public:
 
     //! Adds the definition to the library of the user, or puts it in the place of the one with the same id
     virtual muse::Ret save(const SymbolDefinitionPtr& definition) = 0;
+    //! What is wrong with the file of the library, for the user. Empty: nothing
+    virtual QString problem() const = 0;
+
+    //! The next one that the editor opens: it is in no library yet. With an id and a name of its own
+    virtual void setDraft(const SymbolDefinition& definition) = 0;
+    virtual SymbolDefinitionPtr takeDraft() = 0;
+
     //! A copy in the library of the user, with an id and a name of its own
     virtual muse::RetVal<SymbolDefinitionPtr> duplicate(const SymbolDefinitionPtr& definition) = 0;
     virtual muse::Ret remove(const mu::engraving::String& id) = 0;

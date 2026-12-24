@@ -287,7 +287,8 @@ MenuItemList NotationContextMenuModel::makeElementItems()
 
     if (uiConfiguration()->currentSkin() == "atelier") {
         // The editor of symbols belongs to this skin
-        const EngravingItem* owner = element && element->isSpannerSegment() ? toSpannerSegment(element)->spanner() : element;
+        const EngravingItem* single = interaction()->selection()->element();
+        const EngravingItem* owner = single && single->isSpannerSegment() ? toSpannerSegment(single)->spanner() : single;
         const bool isSymbol = owner && !owner->isNote() && symbolDefinitionOf(owner);
         items << makeSeparator()
               << makeMenuItem(isSymbol ? "symbol-edit" : "symbol-save-selection");

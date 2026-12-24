@@ -126,6 +126,7 @@ Ret SymbolLibraryService::putAside(const io::path_t& path, bool isMoved) const
             continue;
         }
         LOGW() << "the library of symbols is damaged, it is kept as " << aside;
+        m_problem = muse::qtrc("symbols", "The file of My symbols was damaged. It is kept as %1.").arg(aside.toQString());
         return isMoved ? fileSystem()->move(path, aside) : fileSystem()->copy(path, aside);
     }
     return make_ret(Ret::Code::UnknownError);
@@ -133,14 +134,22 @@ Ret SymbolLibraryService::putAside(const io::path_t& path, bool isMoved) const
 
 std::optional<SymbolDefinitions> SymbolLibraryService::readOwn() const
 {
+    m_problem = QString();
     const io::path_t path = libraryPath();
     if (!fileSystem()->exists(path)) {
         return SymbolDefinitions();
     }
 
     ByteArray data;
-    const Ret ret = fileSystem()->readFile(path, data);
-    const std::optional<SymbolDefinitions> definitions = ret ? SymbolDefinitionRW::fromData(data) : std::nullopt;
+    if (!fileSystem()->readFile(path, data)) {
+        m_problem = muse::qtrc("symbols", "The library of symbols can not be read.");
+        return std::nullopt;
+    }
+    if (SymbolDefinitionRW::isOfLaterVersion(data)) {
+        m_problem = muse::qtrc("symbols", "My symbols were saved by a later version of the app, which is needed to open them.");
+        return std::nullopt;
+    }
+    const std::optional<SymbolDefinitions> definitions = SymbolDefinitionRW::fromData(data);
     if (!definitions) {
         return putAside(path, true) ? std::make_optional(SymbolDefinitions()) : std::nullopt;
     }
@@ -190,7 +199,7 @@ Ret SymbolLibraryService::change(const std::function<void(SymbolDefinitions&)>& 
 
     std::optional<SymbolDefinitions> definitions = readOwn();
     if (!definitions) {
-        return make_ret(Ret::Code::UnknownError, muse::trc("symbols", "The library of symbols can not be read."));
+        return make_ret(Ret::Code::UnknownError, m_problem.toStdString());
     }
 
     func(*definitions);
@@ -242,13 +251,36 @@ Ret SymbolLibraryService::save(const SymbolDefinitionPtr& definition)
     });
 }
 
-RetVal<SymbolDefinitionPtr> SymbolLibraryService::duplicate(const SymbolDefinitionPtr& definition)
+QString SymbolLibraryService::problem() const
 {
-    SymbolDefinition copy = *definition;
+    return m_problem;
+}
+
+SymbolDefinition SymbolLibraryService::copyOf(const SymbolDefinition& definition)
+{
+    SymbolDefinition copy = definition;
     copy.id = SymbolDefinition::newId();
     copy.copyOf = String();
-    copy.name = SymbolNames::displayName(*definition);
-    copy.words.clear(); // they stay with the original, or typing them would find both
+    copy.name = SymbolNames::displayName(definition);
+    copy.words.clear();
+    return copy;
+}
+
+void SymbolLibraryService::setDraft(const SymbolDefinition& definition)
+{
+    SymbolDefinition draft = copyOf(definition);
+    draft.name = uniqueName(m_own, draft.name);
+    m_draft = std::make_shared<const SymbolDefinition>(draft);
+}
+
+SymbolDefinitionPtr SymbolLibraryService::takeDraft()
+{
+    return std::exchange(m_draft, nullptr);
+}
+
+RetVal<SymbolDefinitionPtr> SymbolLibraryService::duplicate(const SymbolDefinitionPtr& definition)
+{
+    SymbolDefinition copy = copyOf(*definition);
 
     SymbolDefinitionPtr result;
     const Ret ret = change([&copy, &result](SymbolDefinitions& definitions) {
@@ -391,9 +423,12 @@ SymbolDefinitions SymbolLibraryService::inScore() const
 
 SymbolDefinitions SymbolLibraryService::recent() const
 {
+    const MasterScore* score = currentMasterScore(globalContext().get());
     SymbolDefinitions definitions;
     for (const String& id : m_recent) {
-        if (const SymbolDefinitionPtr definition = this->definition(id)) {
+        // As it is in the score, if it was changed there
+        const SymbolDefinitionPtr inScore = score ? score->symbolLibrary()->definition(id) : nullptr;
+        if (const SymbolDefinitionPtr definition = inScore ? inScore : this->definition(id)) {
             definitions.push_back(definition);
         }
     }

@@ -636,7 +636,13 @@ TEST_F(Symbols_EditorTests, layersChangeTheirOrder)
     EXPECT_EQ(m_document.layers().at(2).glyph, String(u"noteheadBlack"));
     EXPECT_EQ(m_document.selection(), SymbolEditorDocument::Selection({ 2 }));
     m_document.moveLayer(2, 9); // there is no such place
+    m_document.moveSelectedLayer(1);
     EXPECT_EQ(m_document.layers().at(2).glyph, String(u"noteheadBlack"));
+    for (const size_t place : { 1, 0, 0 }) {
+        m_document.moveSelectedLayer(-1);
+        EXPECT_EQ(m_document.layers().at(place).glyph, String(u"noteheadBlack"));
+        EXPECT_EQ(m_document.selection(), SymbolEditorDocument::Selection({ place }));
+    }
 }
 
 TEST_F(Symbols_EditorTests, undoWhileTheButtonIsHeld)
@@ -648,6 +654,16 @@ TEST_F(Symbols_EditorTests, undoWhileTheButtonIsHeld)
     m_canvas.release({ PointF(3.0, 3.0) });
     EXPECT_FALSE(m_canvas.isPenDrawing());
     EXPECT_FALSE(m_document.canUndo());
+
+    // Closing asks only if there is something to lose
+    m_canvas.press({ PointF(1.0, 1.0) });
+    m_canvas.release({ PointF(1.0, 1.0) });
+    EXPECT_FALSE(m_canvas.hasUnfinishedPath());
+    m_canvas.press({ PointF(3.0, 3.0) });
+    m_canvas.release({ PointF(3.0, 3.0) });
+    EXPECT_TRUE(m_canvas.hasUnfinishedPath());
+    m_canvas.cancel();
+    EXPECT_FALSE(m_canvas.hasUnfinishedPath());
 
     // A drag is taken back as a whole
     draw(Tool::Rectangle, PointF(0.0, 0.0), PointF(4.0, 2.0));
@@ -757,6 +773,29 @@ TEST_F(Symbols_EditorTests, svgOfManyPartsHasFewLayers)
     const SymbolLayers layers = SvgImport::layers(ByteArray((svg + "</svg>").c_str()));
     EXPECT_FALSE(layers.empty());
     EXPECT_LE(layers.size(), SvgImport::MAX_LAYERS);
+}
+
+TEST_F(Symbols_EditorTests, svgIsNoLargerThanAFileCanHold)
+{
+    // Many parts with many points each
+    auto drawing = [](int parts, int points) {
+        std::string svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000'>";
+        for (int i = 0; i < parts; ++i) {
+            svg += "<path d='M0 " + std::to_string(i);
+            for (int j = 1; j < points; ++j) {
+                svg += " L" + std::to_string(j % 1000) + " " + std::to_string((i + j * 7) % 1000);
+            }
+            svg += "'/>";
+        }
+        return ByteArray((svg + "</svg>").c_str());
+    };
+    auto definition = std::make_shared<SymbolDefinition>();
+    definition->id = u"large";
+    definition->layers = SvgImport::layers(drawing(200, 400));
+    ASSERT_GE(definition->layers.size(), size_t(2));
+    const auto reopened = SymbolDefinitionRW::fromData(SymbolDefinitionRW::toData({ definition }));
+    ASSERT_TRUE(reopened && reopened->size() == 1);
+    EXPECT_EQ(reopened->front()->layers.size(), definition->layers.size());
 }
 
 TEST_F(Symbols_EditorTests, otherFilesAreNoSvg)

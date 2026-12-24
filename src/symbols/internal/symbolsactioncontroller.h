@@ -28,6 +28,7 @@
 #include "modularity/ioc.h"
 
 #include "../isymbolinserter.h"
+#include "../isymbollibraryservice.h"
 
 namespace mu::symbols {
 class SymbolsActionController : public muse::actions::Actionable, public muse::Injectable, public muse::async::Asyncable
@@ -35,6 +36,7 @@ class SymbolsActionController : public muse::actions::Actionable, public muse::I
     muse::Inject<muse::actions::IActionsDispatcher> dispatcher = { this };
     muse::Inject<muse::IInteractive> interactive = { this };
     muse::Inject<ISymbolInserter> inserter = { this };
+    muse::Inject<ISymbolLibraryService> library = { this };
 
 public:
     explicit SymbolsActionController(const muse::modularity::ContextPtr& iocCtx);
