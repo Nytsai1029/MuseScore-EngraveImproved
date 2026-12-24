@@ -69,6 +69,7 @@
 #include "measure.h"
 #include "mscore.h"
 #include "mscoreview.h"
+#include "musicshape.h"
 #include "note.h"
 #include "ottava.h"
 #include "page.h"
@@ -2640,6 +2641,9 @@ void Score::insertStaff(Staff* staff, staff_idx_t ridx)
 
     for (auto i = staff->score()->spanner().cbegin(); i != staff->score()->spanner().cend(); ++i) {
         Spanner* s = i->second;
+        if (s->isMusicShape() && s->staffIdx() < idx && s->track2() != muse::nidx && track2staff(s->track2()) >= idx) {
+            s->setTrack2(s->track2() + VOICES); // it is over the new one too
+        }
         if (!moveDownWhenAddingStaves(s, idx)) {
             continue;
         }
@@ -2731,6 +2735,9 @@ void Score::removeStaff(Staff* staff)
     staff_idx_t idx = staff->idx();
     for (auto i = staff->score()->spanner().cbegin(); i != staff->score()->spanner().cend(); ++i) {
         Spanner* s = i->second;
+        if (s->isMusicShape() && s->staffIdx() < idx && s->track2() != muse::nidx && track2staff(s->track2()) > idx) {
+            s->setTrack2(s->track2() - VOICES);
+        }
         if (s->staffIdx() > idx) {
             track_idx_t t =  s->track() >= VOICES ? s->track() - VOICES : 0;
             s->setTrack(t);
@@ -3051,7 +3058,11 @@ void Score::sortStaves(std::vector<staff_idx_t>& dst)
         voice_idx_t voice    = sp->voice();
         staff_idx_t staffIdx = sp->staffIdx();
         staff_idx_t idx = muse::indexOf(dst, staffIdx);
-        if (idx != muse::nidx && !sp->isTopSystemObject()) {
+        if (idx != muse::nidx && sp->isMusicShape() && toMusicShape(sp)->isOverSeveralStaves()) {
+            const staff_idx_t idx2 = muse::indexOf(dst, toMusicShape(sp)->staffIdx2());
+            sp->setTrack(staff2track(std::min(idx, idx2)));
+            sp->setTrack2(staff2track(idx2 == muse::nidx ? idx : std::max(idx, idx2)));
+        } else if (idx != muse::nidx && !sp->isTopSystemObject()) {
             sp->setTrack(idx * VOICES + voice);
             if (sp->track2() != muse::nidx) {
                 sp->setTrack2(idx * VOICES + (sp->track2() % VOICES));        // at least keep the voice...

@@ -22,7 +22,9 @@
 #include <gtest/gtest.h>
 
 #include <algorithm>
+#include <array>
 #include <cmath>
+#include <functional>
 #include <memory>
 
 #include "draw/utils/pathrecorder.h"
@@ -30,6 +32,7 @@
 
 #include "dom/chord.h"
 #include "dom/dynamic.h"
+#include "dom/excerpt.h"
 #include "dom/factory.h"
 #include "dom/masterscore.h"
 #include "dom/measure.h"
@@ -578,6 +581,262 @@ TEST_F(Engraving_MusicShapeTests, partsAndCopiesHaveThem)
     EXPECT_EQ(pasted[0]->tick2(), Fraction(23, 4));
     EXPECT_EQ(pasted[0]->boxTicks(), Fraction(1, 4));
     EXPECT_FALSE(pasted[0]->definition()->id.empty());
+}
+
+TEST_F(Engraving_MusicShapeTests, boxOverStavesIsInEachPart)
+{
+    // One box before the parts are made, and one after that
+    const auto stavesOf = [](const MusicShape* shape) { return std::make_pair(shape->staffIdx(), shape->staffIdx2()); };
+    using Staves = std::pair<staff_idx_t, staff_idx_t>;
+    addShape(SymbolShapeStyle(), 0, 4, 0, VOICES);
+    TestUtils::createParts(m_score.get(), 2);
+    addShape(SymbolShapeStyle(), 8, 12, 0, VOICES);
+
+    ASSERT_EQ(m_score->excerpts().size(), 2u);
+    for (const Excerpt* excerpt : m_score->excerpts()) {
+        const std::vector<MusicShape*> shapes = shapesOf(excerpt->excerptScore());
+        ASSERT_EQ(shapes.size(), 2u) << excerpt->name().toStdString();
+        for (const MusicShape* shape : shapes) {
+            EXPECT_EQ(stavesOf(shape), Staves(0, 0)); // over the staff the part has
+            EXPECT_EQ(shape->track2(), 0u);
+        }
+    }
+    for (const MusicShape* shape : shapesOf(m_score.get())) {
+        EXPECT_EQ(stavesOf(shape), Staves(0, 1));
+    }
+
+    m_score->undoRedo(true, nullptr);
+    for (const Excerpt* excerpt : m_score->excerpts()) {
+        EXPECT_EQ(shapesOf(excerpt->excerptScore()).size(), 1u);
+    }
+}
+
+TEST_F(Engraving_MusicShapeTests, boxFollowsItsStaves)
+{
+    const MusicShape* shape = addShape(SymbolShapeStyle(), 0, 4, 0, VOICES);
+    auto expectStaves = [&](staff_idx_t first, staff_idx_t last) {
+        EXPECT_EQ(shape->staffIdx(), first);
+        EXPECT_EQ(shape->track2(), staff2track(last));
+    };
+    auto insertStaff = [&](size_t part, staff_idx_t index) {
+        change([&]() {
+            Staff* staff = Factory::createStaff(m_score->parts().at(part));
+            m_score->undoInsertStaff(staff, index);
+        });
+    };
+
+    insertStaff(0, 1); // between the two
+    expectStaves(0, 2);
+    insertStaff(1, 1); // below
+    expectStaves(0, 2);
+    insertStaff(0, 0); // above
+    expectStaves(1, 3);
+    change([&]() { m_score->undo(new SortStaves(m_score.get(), { 3, 1, 0, 2, 4 })); });
+    expectStaves(0, 1);
+    m_score->undoRedo(true, nullptr);
+    expectStaves(1, 3);
+    m_score->undoRedo(true, nullptr);
+    m_score->undoRedo(true, nullptr);
+    m_score->undoRedo(true, nullptr);
+    expectStaves(0, 1);
+
+    for (const staff_idx_t removed : { 0, 1 }) {
+        change([&]() { m_score->undoRemoveStaff(m_score->staff(removed)); });
+        ASSERT_EQ(shapesOf(m_score.get()).size(), 1u);
+        expectStaves(0, 0); // over the one that is left
+        m_score->undoRedo(true, nullptr);
+        expectStaves(0, 1);
+    }
+}
+
+TEST_F(Engraving_MusicShapeTests, frameStaysWithItsMusic)
+{
+    // Beats 4 to 11 in the frame, and a line up to beat 16
+    MusicShape* shape = addShape(SymbolShapeStyle(), 4, 16, 8);
+    auto expectBeats = [&](int start, int boxEnd, int end) {
+        EXPECT_EQ(shape->tick(), Fraction(start, 4));
+        EXPECT_EQ(shape->boxEnd(), Fraction(boxEnd, 4));
+        EXPECT_EQ(shape->tick2(), Fraction(end, 4));
+    };
+    auto insertBefore = [&](int measure) {
+        change([&]() { static_cast<Score*>(m_score.get())->insertMeasure(ElementType::MEASURE, m_score->tick2measure(Fraction(measure, 1))); });
+    };
+    auto removeMeasure = [&](int number) {
+        Measure* measure = m_score->tick2measure(Fraction(number, 1));
+        change([&]() { m_score->deleteMeasures(measure, measure); });
+    };
+    struct Case {
+        std::function<void()> edit;
+        std::array<int, 3> beats;
+    };
+    const std::vector<Case> cases {
+        { [&]() { insertBefore(1); }, { 8, 16, 20 } },  // before all of it
+        { [&]() { insertBefore(2); }, { 4, 16, 20 } },  // within the frame
+        { [&]() { insertBefore(3); }, { 4, 12, 20 } },  // where the line begins
+        { [&]() { removeMeasure(0); }, { 0, 8, 12 } },
+        { [&]() { removeMeasure(1); }, { 4, 8, 12 } },  // the first half of the frame
+        { [&]() { removeMeasure(2); }, { 4, 8, 12 } },  // the second half
+        { [&]() { removeMeasure(3); }, { 4, 12, 12 } }, // all of the line
+    };
+    for (const Case& test : cases) {
+        test.edit();
+        expectBeats(test.beats[0], test.beats[1], test.beats[2]);
+        m_score->undoRedo(true, nullptr);
+        expectBeats(4, 12, 16);
+    }
+
+    // Nothing is left to repeat
+    change([&]() { m_score->deleteMeasures(m_score->tick2measure(Fraction(1, 1)), m_score->tick2measure(Fraction(2, 1))); });
+    EXPECT_TRUE(shapesOf(m_score.get()).empty());
+    m_score->undoRedo(true, nullptr);
+    ASSERT_EQ(shapesOf(m_score.get()).size(), 1u);
+}
+
+TEST_F(Engraving_MusicShapeTests, contourPointsStayWithTheirMusic)
+{
+    MusicShape* shape = addShape(contourStyle({ PointF(0.0, 0.0), PointF(1.0, 0.0) }), 4, 12);
+    change([&]() { shape->undoChangeProperty(Pid::SHAPE_POINTS, String(u"0 0 1 2 6 4 8 0")); });
+    auto quarters = [&]() {
+        std::vector<double> x;
+        for (const PointF& point : shape->contourPoints()) {
+            x.push_back(point.x() + shape->tick().toDouble() * 4.0);
+        }
+        return x;
+    };
+    ASSERT_EQ(quarters(), std::vector<double>({ 4.0, 5.0, 10.0, 12.0 }));
+    change([&]() { static_cast<Score*>(m_score.get())->insertMeasure(ElementType::MEASURE, m_score->tick2measure(Fraction(2, 1))); });
+    EXPECT_EQ(quarters(), std::vector<double>({ 4.0, 5.0, 14.0, 16.0 }));
+    m_score->undoRedo(true, nullptr);
+    change([&]() { static_cast<Score*>(m_score.get())->insertMeasure(ElementType::MEASURE, m_score->firstMeasure()); });
+    EXPECT_EQ(quarters(), std::vector<double>({ 8.0, 9.0, 14.0, 16.0 }));
+    m_score->undoRedo(true, nullptr);
+    change([&]() { m_score->deleteMeasures(m_score->tick2measure(Fraction(1, 1)), m_score->tick2measure(Fraction(1, 1))); });
+    EXPECT_EQ(quarters(), std::vector<double>({ 4.0, 4.0, 6.0, 8.0 }));
+    m_score->undoRedo(true, nullptr);
+    EXPECT_EQ(quarters(), std::vector<double>({ 4.0, 5.0, 10.0, 12.0 }));
+}
+
+TEST_F(Engraving_MusicShapeTests, deletedNotesLeaveTheBox)
+{
+    // The measures under the line are emptied: the line is what fills them
+    MusicShape* shape = addShape(SymbolShapeStyle(), 0, 12, 4);
+    m_score->select(segmentAt(4)->element(0), SelectType::SINGLE);
+    m_score->select(segmentAt(11)->element(0), SelectType::RANGE);
+    change([&]() { m_score->cmdDeleteSelection(); });
+    ASSERT_EQ(shapesOf(m_score.get()).size(), 1u);
+    EXPECT_EQ(shape->tick2(), Fraction(12, 4));
+    EXPECT_EQ(shape->boxEnd(), Fraction(4, 4));
+}
+
+TEST_F(Engraving_MusicShapeTests, keysMoveOnlyOneEdge)
+{
+    MusicShape* shape = addShape(SymbolShapeStyle(), 4, 16, 4);
+    EditData ed;
+    ed.curGrip = Grip::START;
+    ed.key = Key_Right;
+    ed.modifiers = ShiftModifier;
+    change([&]() { EXPECT_TRUE(static_cast<EngravingItem*>(shape->frontSegment())->edit(ed)); });
+    EXPECT_GT(shape->tick(), Fraction(4, 4));
+    EXPECT_EQ(shape->boxEnd(), Fraction(8, 4));
+    EXPECT_EQ(shape->tick2(), Fraction(16, 4));
+}
+
+TEST_F(Engraving_MusicShapeTests, measuresOfTheBoxAreNoMultimeasureRest)
+{
+    m_score->select(segmentAt(4)->element(0), SelectType::SINGLE);
+    m_score->select(segmentAt(27)->element(VOICES), SelectType::RANGE);
+    change([&]() { m_score->cmdDeleteSelection(); }); // measures 2 to 7 are empty
+    auto countRests = [&]() {
+        change([&]() { m_score->undoChangeStyleVal(Sid::createMultiMeasureRests, true); });
+        int count = 0;
+        for (const Measure* measure = m_score->firstMeasureMM(); measure; measure = measure->nextMeasureMM()) {
+            count += measure->isMMRest() ? measure->mmRestCount() : 0;
+        }
+        m_score->undoRedo(true, nullptr);
+        return count;
+    };
+    ASSERT_EQ(countRests(), 6);
+    addShape(SymbolShapeStyle(), 0, 16, 4);
+    EXPECT_EQ(countRests(), 3); // only what comes after the line
+}
+
+TEST_F(Engraving_MusicShapeTests, boxIsAroundTheStavesThatAreShown)
+{
+    const MusicShape* shape = addShape(SymbolShapeStyle(), 0, 4, 0, VOICES);
+    auto expectAround = [&](staff_idx_t staff) {
+        const RectF box = boxOf(shape);
+        const SysStaff* sysStaff = m_score->systems().front()->staff(staff);
+        const double y = m_score->systems().front()->pagePos().y() + sysStaff->y();
+        EXPECT_LT(box.top(), y) << staff;
+        EXPECT_GT(box.bottom(), y + 4.0 * m_spatium) << staff;
+        EXPECT_LT(box.height(), 14.0 * m_spatium) << staff; // of one staff
+        EXPECT_TRUE(box.contains(boundsOf(chordAt(1, staff2track(staff))).center())) << staff;
+    };
+    for (const size_t hidden : { 0, 1 }) {
+        m_score->parts().at(hidden)->setShow(false);
+        m_score->setLayoutAll();
+        m_score->doLayout();
+        ASSERT_EQ(shape->spannerSegments().size(), 1u);
+        expectAround(1 - hidden);
+        m_score->parts().at(hidden)->setShow(true);
+    }
+    m_score->setLayoutAll();
+    m_score->doLayout();
+    EXPECT_TRUE(boxOf(shape).contains(boundsOf(chordAt(1, 0)).center()));
+    EXPECT_TRUE(boxOf(shape).contains(boundsOf(chordAt(1, VOICES)).center()));
+}
+
+TEST_F(Engraving_MusicShapeTests, boxesInOneAnother)
+{
+    // Around the high notes at the end of the first measure and the beginning of the second one
+    const MusicShape* outer = addShape(SymbolShapeStyle(), 0, 8);
+    const MusicShape* inner = addShape(SymbolShapeStyle(), 1, 6);
+    EXPECT_TRUE(boxOf(outer).contains(boxOf(inner)));
+    // In whatever order they come
+    const MusicShape* same = addShape(SymbolShapeStyle(), 1, 3);
+    EXPECT_TRUE(boxOf(inner).contains(boxOf(same)));
+    EXPECT_TRUE(boxOf(outer).contains(boxOf(inner)));
+}
+
+TEST_F(Engraving_MusicShapeTests, continuousView)
+{
+    const MusicShape* two = addShape(SymbolShapeStyle(), 0, 4, 0, VOICES);
+    const MusicShape* one = addShape(SymbolShapeStyle(), 5, 11);
+    m_score->setLayoutMode(LayoutMode::LINE);
+    m_score->doLayout();
+    ASSERT_EQ(two->spannerSegments().size(), 1u);
+    EXPECT_TRUE(boxOf(two).contains(boundsOf(chordAt(1, VOICES)).center())); // over both staves
+
+    // A change far away, for which only the measures around it are laid out
+    const RectF boxTwo = boxOf(two);
+    const RectF boxOne = boxOf(one);
+    ASSERT_LT(boxOne.top(), boundsOf(chordAt(5)).top());
+    Note* far = toChord(segmentAt(28)->element(0))->upNote();
+    change([&]() { far->undoChangeProperty(Pid::PITCH, far->pitch() + 1); });
+    for (const auto& [shape, before] : { std::pair { two, boxTwo }, std::pair { one, boxOne } }) {
+        EXPECT_NEAR(boxOf(shape).top(), before.top(), 0.01 * m_spatium);
+        EXPECT_NEAR(boxOf(shape).bottom(), before.bottom(), 0.01 * m_spatium);
+        EXPECT_NEAR(boxOf(shape).left(), before.left(), 0.01 * m_spatium);
+    }
+
+    // And one at its end: all of the box is laid out again
+    Note* near = toChord(segmentAt(9)->element(0))->upNote();
+    change([&]() { near->undoChangeProperty(Pid::PITCH, near->pitch() + 1); });
+    EXPECT_NEAR(boxOf(one).top(), boxOne.top(), 0.01 * m_spatium);
+}
+
+TEST_F(Engraving_MusicShapeTests, singleBoxIsCopiedWithItsStaves)
+{
+    MusicShape* shape = addShape(SymbolShapeStyle(), 0, 4, 0, VOICES);
+    m_score->select(shape->frontSegment());
+    ByteArray data = m_score->selection().mimeData();
+    m_score->select(static_cast<EngravingItem*>(toChord(segmentAt(8)->element(0))->upNote()));
+    change([&]() { m_score->cmdPasteSymbol(data, nullptr); });
+    ASSERT_EQ(shapesOf(m_score.get()).size(), 2u);
+    for (const MusicShape* copy : shapesOf(m_score.get())) {
+        EXPECT_EQ(copy->staffIdx2(), 1u);
+        EXPECT_EQ(copy->ticks(), Fraction(1, 1));
+    }
 }
 
 TEST_F(Engraving_MusicShapeTests, addAndRemoveRestoreTheLayout)

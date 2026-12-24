@@ -172,6 +172,8 @@ public:
 
     void reset() override;
 
+    String accessibleInfo() const override;
+
 protected:
     friend class TextLineBaseSegment;
 

@@ -13631,23 +13631,23 @@ Fret %1 on strings %2</translation>
         <translation type="unfinished">Continue with inserting measure repeat?</translation>
     </message>
     <message>
-        <location filename="../../src/engraving/dom/edit.cpp" line="268"/>
+        <location filename="../../src/engraving/dom/edit.cpp" line="269"/>
         <source>Cannot create tuplet with ratio %1 for duration %2</source>
         <translation type="unfinished">Cannot create tuplet with ratio %1 for duration %2</translation>
     </message>
     <message>
-        <location filename="../../src/engraving/dom/edit.cpp" line="8025"/>
-        <location filename="../../src/engraving/dom/edit.cpp" line="8173"/>
+        <location filename="../../src/engraving/dom/edit.cpp" line="8063"/>
+        <location filename="../../src/engraving/dom/edit.cpp" line="8211"/>
         <source>Remove stale partial tie</source>
         <translation type="unfinished">Remove stale partial tie</translation>
     </message>
     <message>
-        <location filename="../../src/engraving/dom/edit.cpp" line="8083"/>
+        <location filename="../../src/engraving/dom/edit.cpp" line="8121"/>
         <source>Reset incoming partial slur</source>
         <translation type="unfinished">Reset incoming partial slur</translation>
     </message>
     <message>
-        <location filename="../../src/engraving/dom/edit.cpp" line="8093"/>
+        <location filename="../../src/engraving/dom/edit.cpp" line="8131"/>
         <source>Reset outgoing partial slur</source>
         <translation type="unfinished">Reset outgoing partial slur</translation>
     </message>
@@ -13930,37 +13930,37 @@ Fret %1 on strings %2</translation>
         <translation type="unfinished">Annotations:</translation>
     </message>
     <message>
-        <location filename="../../src/engraving/dom/spanner.cpp" line="1656"/>
+        <location filename="../../src/engraving/dom/spanner.cpp" line="1659"/>
         <location filename="../../src/notation/internal/notationaccessibility.cpp" line="159"/>
         <source>Start measure: %1</source>
         <translation type="unfinished">Start measure: %1</translation>
     </message>
     <message>
-        <location filename="../../src/engraving/dom/spanner.cpp" line="1659"/>
+        <location filename="../../src/engraving/dom/spanner.cpp" line="1662"/>
         <location filename="../../src/notation/internal/notationaccessibility.cpp" line="161"/>
         <source>Start displayed measure: %1</source>
         <translation type="unfinished">Start displayed measure: %1</translation>
     </message>
     <message>
-        <location filename="../../src/engraving/dom/spanner.cpp" line="1662"/>
+        <location filename="../../src/engraving/dom/spanner.cpp" line="1665"/>
         <location filename="../../src/notation/internal/notationaccessibility.cpp" line="163"/>
         <source>Start beat: %1</source>
         <translation type="unfinished">Start beat: %1</translation>
     </message>
     <message>
-        <location filename="../../src/engraving/dom/spanner.cpp" line="1669"/>
+        <location filename="../../src/engraving/dom/spanner.cpp" line="1672"/>
         <location filename="../../src/notation/internal/notationaccessibility.cpp" line="166"/>
         <source>End measure: %1</source>
         <translation type="unfinished">End measure: %1</translation>
     </message>
     <message>
-        <location filename="../../src/engraving/dom/spanner.cpp" line="1672"/>
+        <location filename="../../src/engraving/dom/spanner.cpp" line="1675"/>
         <location filename="../../src/notation/internal/notationaccessibility.cpp" line="168"/>
         <source>End displayed measure: %1</source>
         <translation type="unfinished">End displayed measure: %1</translation>
     </message>
     <message>
-        <location filename="../../src/engraving/dom/spanner.cpp" line="1675"/>
+        <location filename="../../src/engraving/dom/spanner.cpp" line="1678"/>
         <location filename="../../src/notation/internal/notationaccessibility.cpp" line="170"/>
         <source>End beat: %1</source>
         <translation type="unfinished">End beat: %1</translation>
@@ -17492,6 +17492,21 @@ Fret %1 on strings %2</translation>
         <location filename="../../src/playback/view/internal/soundflag/soundflagsettingsmodel.cpp" line="374"/>
         <source>Staff text</source>
         <translation type="unfinished">Staff text</translation>
+    </message>
+    <message>
+        <location filename="../../src/engraving/dom/musicshape.cpp" line="519"/>
+        <source>Box</source>
+        <translation type="unfinished">Box</translation>
+    </message>
+    <message>
+        <location filename="../../src/engraving/dom/musicshape.cpp" line="519"/>
+        <source>Contour</source>
+        <translation type="unfinished">Contour</translation>
+    </message>
+    <message>
+        <location filename="../../src/engraving/dom/textlinebase.cpp" line="375"/>
+        <source>Line</source>
+        <translation type="unfinished">Line</translation>
     </message>
 </context>
 <context>
@@ -30050,7 +30065,6 @@ pickup measure</translation>
     <message>
         <location filename="../../src/inspector/models/notation/symbols/symbolsettingsmodel.cpp" line="63"/>
         <location filename="../../src/inspector/models/notation/symbols/usersymbolsettingsmodel.cpp" line="43"/>
-        <location filename="../../src/inspector/models/notation/symbols/usersymbolsettingsmodel.cpp" line="96"/>
         <source>Symbol</source>
         <translation type="unfinished">Symbol</translation>
     </message>
@@ -59852,8 +59866,8 @@ The score will be saved as:
     <name>undoableAction</name>
     <message>
         <location filename="../../src/braille/internal/notationbraille.cpp" line="712"/>
-        <location filename="../../src/engraving/dom/edit.cpp" line="2011"/>
-        <location filename="../../src/engraving/dom/edit.cpp" line="2146"/>
+        <location filename="../../src/engraving/dom/edit.cpp" line="2012"/>
+        <location filename="../../src/engraving/dom/edit.cpp" line="2147"/>
         <source>Add tie</source>
         <translation type="unfinished">Add tie</translation>
     </message>
@@ -59890,12 +59904,12 @@ The score will be saved as:
         <translation type="unfinished">Reset all positions</translation>
     </message>
     <message>
-        <location filename="../../src/engraving/dom/edit.cpp" line="2147"/>
+        <location filename="../../src/engraving/dom/edit.cpp" line="2148"/>
         <source>Remove tie</source>
         <translation type="unfinished">Remove tie</translation>
     </message>
     <message>
-        <location filename="../../src/engraving/dom/edit.cpp" line="2233"/>
+        <location filename="../../src/engraving/dom/edit.cpp" line="2234"/>
         <source>Toggle laissez vibrer</source>
         <translation type="unfinished">Toggle laissez vibrer</translation>
     </message>
@@ -61014,17 +61028,17 @@ The score will be saved as:
         <translation type="unfinished">Reset note spacing</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/models/notation/symbols/usersymbolsettingsmodel.cpp" line="160"/>
+        <location filename="../../src/inspector/models/notation/symbols/usersymbolsettingsmodel.cpp" line="159"/>
         <source>Attach line</source>
         <translation type="unfinished">Attach line</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/models/notation/symbols/usersymbolsettingsmodel.cpp" line="185"/>
+        <location filename="../../src/inspector/models/notation/symbols/usersymbolsettingsmodel.cpp" line="184"/>
         <source>Change how long a box goes on</source>
         <translation type="unfinished">Change how long a box goes on</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/models/notation/symbols/usersymbolsettingsmodel.cpp" line="214"/>
+        <location filename="../../src/inspector/models/notation/symbols/usersymbolsettingsmodel.cpp" line="213"/>
         <source>Reset shape</source>
         <translation type="unfinished">Reset shape</translation>
     </message>

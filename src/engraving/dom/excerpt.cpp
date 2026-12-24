@@ -42,6 +42,7 @@
 #include "lyrics.h"
 #include "masterscore.h"
 #include "measure.h"
+#include "musicshape.h"
 #include "note.h"
 #include "ornament.h"
 #include "page.h"
@@ -1234,6 +1235,11 @@ void Excerpt::cloneStaves(Score* sourceScore, Score* dstScore, const std::vector
             dstTrack  = 0;
             dstTrack2 = 0;
             cloneSpanner(s, dstScore, dstTrack, dstTrack2);
+        } else if (s->isMusicShape() && toMusicShape(s)->isOverSeveralStaves()) {
+            const auto [track, track2] = toMusicShape(s)->tracksInScore(dstScore);
+            if (track != muse::nidx) {
+                cloneSpanner(s, dstScore, track, track2);
+            }
         } else {
             if (muse::value(trackList, s->track(), muse::nidx) == muse::nidx
                 || muse::value(trackList, s->track2(), muse::nidx) == muse::nidx) {
@@ -1706,6 +1712,8 @@ void Excerpt::cloneStaff2(Staff* srcStaff, Staff* dstStaff, const Fraction& star
                 }
                 if (muse::contains(map, s->track2())) {
                     dstTrack2 = map.at(s->track2());
+                } else if (s->isMusicShape()) {
+                    dstTrack2 = dstTrack; // it goes on over other staves
                 }
             }
         }

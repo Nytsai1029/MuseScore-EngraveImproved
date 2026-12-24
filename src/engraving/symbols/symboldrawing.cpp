@@ -85,13 +85,60 @@ SymbolDrawing::Params SymbolDrawing::params(const EngravingItem* item)
     return params;
 }
 
+static SymbolLineGeometry sampleLine(double spatium)
+{
+    SymbolLineGeometry line;
+    line.end = PointF(5.0 * spatium, 0.0);
+    return line;
+}
+
+static RectF sampleArea(double spatium)
+{
+    return RectF(0.0, 0.0, 5.0 * spatium, 3.0 * spatium);
+}
+
+Shape SymbolDrawing::definitionShape(const SymbolDefinition& definition, const Params& params, const EngravingItem* item)
+{
+    switch (definition.kind) {
+    case SymbolKind::Symbol:
+        return shape(definition.layers, params, item);
+    case SymbolKind::Line:
+        return lineShape(definition, sampleLine(params.spatium), params, {}, item);
+    case SymbolKind::Notehead:
+        return shape(definition.head(NoteHeadType::HEAD_QUARTER).layers, params, item);
+    case SymbolKind::Shape:
+        return shapeShape(definition, sampleGeometry(definition.shape, sampleArea(params.spatium), 0.0, params.spatium), definition, params,
+                          item);
+    }
+    return Shape();
+}
+
+void SymbolDrawing::drawDefinition(const SymbolDefinition& definition, const Params& params, Painter* painter, const Color& color)
+{
+    switch (definition.kind) {
+    case SymbolKind::Symbol:
+        draw(definition.layers, params, painter, color);
+        break;
+    case SymbolKind::Line:
+        drawLine(definition, sampleLine(params.spatium), params, painter, color);
+        break;
+    case SymbolKind::Notehead:
+        draw(definition.head(NoteHeadType::HEAD_QUARTER).layers, params, painter, color);
+        break;
+    case SymbolKind::Shape:
+        drawShape(definition, sampleGeometry(definition.shape, sampleArea(params.spatium), 0.0, params.spatium), definition, params, painter,
+                  color);
+        break;
+    }
+}
+
 Shape SymbolDrawing::symbolShape(const Symbol* symbol)
 {
     const SymbolDefinitionPtr definition = symbol->definition();
-    if (!definition || definition->layers.empty()) {
+    const Shape upright = definition ? definitionShape(*definition, params(symbol), symbol) : Shape();
+    if (upright.empty()) {
         return Shape(placeholder(symbol->spatium()), symbol);
     }
-    const Shape upright = shape(definition->layers, params(symbol), symbol);
     if (RealIsNull(symbol->symAngle())) {
         return upright;
     }
@@ -106,7 +153,7 @@ Shape SymbolDrawing::symbolShape(const Symbol* symbol)
 void SymbolDrawing::drawSymbol(const Symbol* symbol, Painter* painter)
 {
     const SymbolDefinitionPtr definition = symbol->definition();
-    if (!definition || definition->layers.empty()) {
+    if (!definition || definitionShape(*definition, params(symbol)).empty()) {
         if (!symbol->score()->printing()) {
             drawPlaceholder(symbol->spatium(), painter, symbol->configuration()->invisibleColor());
         }
@@ -117,7 +164,7 @@ void SymbolDrawing::drawSymbol(const Symbol* symbol, Painter* painter)
         painter->save();
         painter->rotate(symbol->symAngle());
     }
-    draw(definition->layers, params(symbol), painter, symbol->curColor());
+    drawDefinition(*definition, params(symbol), painter, symbol->curColor());
     if (isTurned) {
         painter->restore();
     }
@@ -729,8 +776,8 @@ void SymbolDrawing::drawShape(const SymbolDefinition& definition, const SymbolSh
     }
 }
 
-SymbolShapeGeometry SymbolDrawing::sampleShape(const SymbolShapeStyle& style, const RectF& area, double continuationLength,
-                                               double spatium)
+SymbolShapeGeometry SymbolDrawing::sampleGeometry(const SymbolShapeStyle& style, const RectF& area, double continuationLength,
+                                                  double spatium)
 {
     SymbolShapeGeometry geometry;
     if (style.type == SymbolShapeStyle::Type::Box) {

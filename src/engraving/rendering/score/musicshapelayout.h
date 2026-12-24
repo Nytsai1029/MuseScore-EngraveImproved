@@ -21,6 +21,10 @@
  */
 #pragma once
 
+#include <utility>
+
+#include "types/types.h"
+
 namespace mu::engraving {
 class MusicShape;
 class MusicShapeSegment;
@@ -42,6 +46,9 @@ public:
 
     //! What the edges of boxes need between two segments that follow each other
     static double edgeSpace(const Segment* segment, const Segment* nextSegment);
+
+    //! The first and the last of its staves that this system shows. The same one twice, nidx: none
+    static std::pair<staff_idx_t, staff_idx_t> visibleStaves(const MusicShape* shape, const System* system);
 
 private:
     static void layoutBox(MusicShapeSegment* segment);

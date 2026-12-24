@@ -44,6 +44,7 @@
 #include "symbols/symbollibrary.h"
 
 #include "utils/scorerw.h"
+#include "utils/testutils.h"
 
 using namespace muse;
 using namespace mu::engraving;
@@ -287,6 +288,7 @@ TEST_F(Engraving_SymbolInsertionTests, lineLastsAsLongAsTheSelection)
     EXPECT_EQ(added->staffIdx(), 1u);
     EXPECT_EQ(added->placement(), PlacementV::BELOW);
     EXPECT_EQ(added->propertyFlags(Pid::PLACEMENT), PropertyFlags::STYLED); // goes where its definition says
+    EXPECT_EQ(added->accessibleInfo(), String(u"Line: line"));
 }
 
 TEST_F(Engraving_SymbolInsertionTests, lineCanChangeWhatItIsAttachedTo)
@@ -468,4 +470,25 @@ TEST_F(Engraving_SymbolInsertionTests, noteheadOfADrum)
     EXPECT_EQ(noteAt(0)->headDefinition(), head);
     undo();
     EXPECT_FALSE(noteAt(0)->headDefinition());
+}
+
+TEST_F(Engraving_SymbolInsertionTests, noteheadOfADrumIsInThePartsToo)
+{
+    const SymbolDefinitionPtr head = define(u"head", SymbolKind::Notehead);
+    Instrument* instrument = m_score->parts().front()->instrument();
+    instrument->setUseDrumset(true);
+    Drumset drums;
+    drums.setDrum(noteAt(0)->pitch(), DrumInstrument(u"Drum", NoteHeadGroup::HEAD_NORMAL, 4, DirectionV::UP));
+    instrument->setDrumset(&drums);
+    m_score->staff(0)->setStaffType(Fraction(0, 1), *StaffType::getDefaultPreset(StaffGroup::PERCUSSION));
+    m_score->doLayout();
+    const Score* part = TestUtils::createPart(m_score.get());
+
+    const SymbolInsertion::Place place = select(0, 0);
+    change([&]() { SymbolInsertion::setDrumNoteheads(m_score.get(), place, head); });
+    const Note* inPart = toChord(part->tick2segment(Fraction(0, 1), false, SegmentType::ChordRest)->element(0))->upNote();
+    EXPECT_EQ(noteAt(0)->headDefinition(), head);
+    EXPECT_EQ(inPart->headDefinition(), head);
+    undo();
+    EXPECT_FALSE(inPart->headDefinition());
 }

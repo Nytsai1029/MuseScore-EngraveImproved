@@ -32,6 +32,7 @@
 #include "dom/drumset.h"
 #include "dom/factory.h"
 #include "dom/instrument.h"
+#include "dom/ledgerline.h"
 #include "dom/masterscore.h"
 #include "dom/measure.h"
 #include "dom/mscore.h"
@@ -286,6 +287,56 @@ TEST_F(Engraving_CustomNoteheadTests, clusterIsOneHead)
     EXPECT_NEAR(notes[2]->clusterHeight(), notes[1]->pagePos().y() - notes[2]->pagePos().y(), 1e-6);
 }
 
+TEST_F(Engraving_CustomNoteheadTests, stemOfAGraceNote)
+{
+    change([&]() { m_score->setGraceNote(noteAt(2)->chord(), 60, NoteType::APPOGGIATURA, Constants::DIVISION); });
+    Note* grace = noteAt(2)->chord()->graceNotes().at(0)->upNote();
+    setHead(grace, wideHead());
+    const RectF head = boxOf(grace);
+    const RectF stem = boxOf(grace->chord()->stem());
+    EXPECT_LT(head.width(), 2.5 * m_spatium); // it is small
+    if (grace->chord()->up()) {
+        EXPECT_NEAR(stem.right(), head.right(), 0.05 * m_spatium);
+    } else {
+        EXPECT_NEAR(stem.left(), head.left(), 0.05 * m_spatium);
+    }
+}
+
+TEST_F(Engraving_CustomNoteheadTests, noteBesideAClusterStandsClear)
+{
+    // An ordinary note a second below the two of the cluster, and one a second above them
+    m_score->symbolLibrary()->setDefinition(std::make_shared<const SymbolDefinition>(wideHead(true)));
+    for (const std::vector<int>& pitches : { std::vector<int> { 74, 77, 72 }, std::vector<int> { 74, 77, 79 } }) {
+        Chord* chord = noteAt(0)->chord();
+        change([&]() {
+            NoteVal value(pitches[0]);
+            m_score->undoChangePitch(chord->upNote(), value.pitch, 16, 16);
+        });
+        addNote(chord->upNote(), pitches[1]);
+        addNote(chord->upNote(), pitches[2]);
+        ASSERT_EQ(chord->notes().size(), 3u);
+        const Note* ordinary = nullptr;
+        const Note* cluster = nullptr;
+        change([&]() {
+            for (Note* note : chord->notes()) {
+                if (note->pitch() == pitches[2]) {
+                    ordinary = note;
+                } else {
+                    note->undoChangeProperty(Pid::SYMBOL_DEFINITION, String(u"cluster"));
+                    cluster = note->pitch() == pitches[1] ? note : cluster;
+                }
+            }
+        });
+        ASSERT_TRUE(ordinary && cluster);
+        const RectF one = boxOf(ordinary);
+        const RectF other = boxOf(cluster);
+        EXPECT_TRUE(one.right() <= other.left() + 0.2 * m_spatium || one.left() >= other.right() - 0.2 * m_spatium) << pitches[2];
+        for (int i = 0; i < 4; ++i) {
+            m_score->undoRedo(true, nullptr);
+        }
+    }
+}
+
 TEST_F(Engraving_CustomNoteheadTests, singleNoteWithAClusterHeadIsShown)
 {
     Note* note = noteAt(6);
@@ -392,4 +443,46 @@ TEST_F(Engraving_CustomNoteheadTests, officialGetsImages)
     EXPECT_FALSE(chord->upNote()->visible());
     EXPECT_TRUE(chord->stem()->visible());
     EXPECT_NEAR(boxOf(chord->stem()).x(), stem.x(), tolerance);
+}
+
+TEST_F(Engraving_CustomNoteheadTests, officialKeepsTheLedgerLines)
+{
+    // An ordinary note within three of the user's, all of them above the staff
+    Note* within = noteAt(4); // E6
+    addNote(within, 84);
+    addNote(within, 96);
+    setHead(within, glyphHead(u"x", u"noteheadXBlack"));
+    Chord* chord = within->chord();
+    change([&]() { chord->upNote()->undoChangeProperty(Pid::SYMBOL_DEFINITION, String(u"x")); });
+    ASSERT_EQ(chord->notes().size(), 3u);
+    ASSERT_FALSE(chord->downNote()->headDefinition());
+    std::vector<RectF> lines;
+    for (const LedgerLine* line : chord->ledgerLines()) {
+        lines.push_back(boxOf(line));
+    }
+    ASSERT_GE(lines.size(), 4u);
+    const double ordinary = chord->downNote()->pagePos().y();
+
+    OfficialLayoutBaker::bake(m_score.get());
+    int images = 0;
+    std::vector<int> shown(lines.size(), 0);
+    for (const Note* note : toChord(m_score->tick2segment(Fraction(1, 1), false, SegmentType::ChordRest)->element(0))->notes()) {
+        for (const EngravingItem* item : note->el()) {
+            if (!item->isImage()) {
+                continue;
+            }
+            ++images;
+            for (size_t i = 0; i < lines.size(); ++i) {
+                if (boxOf(item).adjusted(-0.5, -0.5, 0.5, 0.5).contains(lines[i])) {
+                    ++shown[i];
+                }
+            }
+        }
+    }
+    EXPECT_EQ(images, 2);
+    for (size_t i = 0; i < lines.size(); ++i) {
+        // The ones up to the ordinary note are drawn by official
+        const bool isDrawnThere = lines[i].center().y() > ordinary - 0.25 * m_spatium;
+        EXPECT_EQ(shown[i], isDrawnThere ? 0 : 1) << i << ": " << lines[i].center().y() / m_spatium;
+    }
 }

@@ -88,7 +88,7 @@ public:
     static void drawShape(const SymbolDefinition& definition, const SymbolShapeGeometry& geometry, const SymbolDefinition& continuation,
                           const Params& params, muse::draw::Painter* painter, const Color& color);
     //! For a picture of the shape without any music. A contour starts at the upper left corner of the area
-    static SymbolShapeGeometry sampleShape(const SymbolShapeStyle& style, const RectF& area, double continuationLength, double spatium);
+    static SymbolShapeGeometry sampleGeometry(const SymbolShapeStyle& style, const RectF& area, double continuationLength, double spatium);
 
     //! The outline of a contour in short straight pieces: through all of its points, smoothly or not
     static std::vector<PointF> contourCurve(const std::vector<PointF>& points, bool isClosed, bool isCurved);
@@ -101,6 +101,10 @@ public:
     //! \p height: how far the lowest note of a cluster is below the one that shows it. What is drawn below the
     //! middle of the head goes down there, so its ends keep their form
     static void drawHead(const SymbolHead& head, double height, const Params& params, muse::draw::Painter* painter, const Color& color);
+
+    //! A definition of any kind by itself: a piece of a line, a small shape, the head of a quarter note
+    static Shape definitionShape(const SymbolDefinition& definition, const Params& params, const EngravingItem* item = nullptr);
+    static void drawDefinition(const SymbolDefinition& definition, const Params& params, muse::draw::Painter* painter, const Color& color);
 
     //! A symbol of the score, with its own size and rotation. A placeholder if its definition is missing
     static Shape symbolShape(const Symbol* symbol);

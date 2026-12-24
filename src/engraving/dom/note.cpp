@@ -1271,7 +1271,7 @@ double Note::tabHeadHeight(const StaffType* tab) const
 PointF Note::stemDownNW() const
 {
     if (const SymbolDefinitionPtr definition = headDefinition()) {
-        return definedHead(*definition).stemDown * spatium();
+        return definedHead(*definition).stemDown * SymbolDrawing::params(this).spatium;
     }
     return symSmuflAnchor(noteHead(), SmuflAnchorId::stemDownNW);
 }
@@ -1283,7 +1283,7 @@ PointF Note::stemDownNW() const
 PointF Note::stemUpSE() const
 {
     if (const SymbolDefinitionPtr definition = headDefinition()) {
-        return definedHead(*definition).stemUp * spatium();
+        return definedHead(*definition).stemUp * SymbolDrawing::params(this).spatium;
     }
     return symSmuflAnchor(noteHead(), SmuflAnchorId::stemUpSE);
 }

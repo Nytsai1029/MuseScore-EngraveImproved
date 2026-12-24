@@ -48,7 +48,7 @@ private:
     void convertSymbols();
     void convertLines();
     void convertNoteheads();
-    void addImageOf(const EngravingItem* item, EngravingItem* parent);
+    void addImageOf(const EngravingItem* item, EngravingItem* parent, const std::vector<const EngravingItem*>& alsoShown = {});
     void stripStyle();
     void stripItems();
     void stripItem(EngravingItem* item);

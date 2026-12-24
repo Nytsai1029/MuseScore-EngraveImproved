@@ -586,6 +586,14 @@ static bool validMMRestMeasure(const LayoutContext& ctx, const Measure* m)
         return false;
     }
 
+    // What a box or a contour goes over is played, although there are only rests
+    for (const auto& interval : ctx.dom().spannerMap().findOverlapping(m->tick().ticks(), m->endTick().ticks())) {
+        const Spanner* s = interval.value;
+        if (s->isMusicShape() && s->visible() && s->tick() < m->endTick() && s->tick2() > m->tick()) {
+            return false;
+        }
+    }
+
     size_t nstaves = ctx.dom().nstaves();
     for (staff_idx_t staffIdx = 0; staffIdx < nstaves; ++staffIdx) {
         if (m->isMeasureRepeatGroup(staffIdx)) {
@@ -667,7 +675,6 @@ static bool breakMultiMeasureRest(const LayoutContext& ctx, Measure* m)
         ElementType::VOLTA,
         ElementType::GRADUAL_TEMPO_CHANGE,
         ElementType::TEXTLINE,
-        ElementType::MUSIC_SHAPE,
     };
     // Break for spanners/textLines in this measure
     auto sl = ctx.dom().spannerMap().findOverlapping(m->tick().ticks(), m->endTick().ticks());

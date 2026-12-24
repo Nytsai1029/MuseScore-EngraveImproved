@@ -32,7 +32,10 @@
 #include "measure.h"
 #include "score.h"
 #include "segment.h"
+#include "staff.h"
 #include "system.h"
+
+#include "translation.h"
 
 using namespace mu;
 using namespace mu::engraving;
@@ -244,7 +247,16 @@ void MusicShapeSegment::endEditDrag(EditData& ed)
 bool MusicShapeSegment::edit(EditData& ed)
 {
     // The keys that move the ends of a line to other beats do so for the ends of a box
-    return musicShape()->isBox() && ed.curGrip <= Grip::END ? LineSegment::edit(ed) : false;
+    if (!musicShape()->isBox() || ed.curGrip > Grip::END) {
+        return false;
+    }
+    const Fraction boxEnd = musicShape()->boxEnd();
+    const bool hasContinuation = musicShape()->hasContinuation();
+    const bool isEdited = LineSegment::edit(ed);
+    if (hasContinuation && musicShape()->boxEnd() != boxEnd && musicShape()->tick() < boxEnd) {
+        musicShape()->undoChangeProperty(Pid::BOX_TICKS, boxEnd - musicShape()->tick()); // only the start has moved
+    }
+    return isEdited;
 }
 
 //---------------------------------------------------------
@@ -343,6 +355,38 @@ int MusicShape::continuationMeasures() const
     return measures;
 }
 
+bool MusicShape::undoFollowInsertedTime(const Fraction& at, const Fraction& len)
+{
+    const bool isInserted = len > Fraction(0, 1);
+    auto moved = [&](double quarter) {
+        const double from = at.toDouble() * QUARTERS_PER_WHOLE;
+        const double length = len.toDouble() * QUARTERS_PER_WHOLE;
+        return isInserted ? (quarter > from ? quarter + length : quarter)
+               : quarter <= from ? quarter : std::max(quarter + length, from);
+    };
+    const bool isStartMoved = isInserted ? at <= tick() : at < tick();
+    const double start = tick().toDouble() * QUARTERS_PER_WHOLE;
+    const double newStart = isStartMoved && isInserted ? start + len.toDouble() * QUARTERS_PER_WHOLE : moved(start);
+
+    if (hasContinuation()) {
+        const Fraction end = boxEnd();
+        const Fraction newEnd = isInserted ? (end > at ? end + len : end) : end <= at ? end : std::max(end + len, at);
+        const Fraction newTick = isInserted ? (isStartMoved ? tick() + len : tick()) : tick() <= at ? tick() : std::max(tick() + len, at);
+        if (newEnd <= newTick) {
+            return false;
+        }
+        undoChangeProperty(Pid::BOX_TICKS, newEnd - newTick);
+    }
+    if (!m_points.empty()) {
+        std::vector<PointF> points = m_points;
+        for (PointF& point : points) {
+            point.setX(moved(start + point.x()) - newStart);
+        }
+        undoChangeProperty(Pid::SHAPE_POINTS, SymbolPath::pointsToString(points));
+    }
+    return true;
+}
+
 void MusicShape::undoSetContinuationMeasures(int measures)
 {
     const Fraction frameEnd = boxEnd();
@@ -355,6 +399,21 @@ staff_idx_t MusicShape::staffIdx2() const
 {
     const staff_idx_t last = track2() == muse::nidx ? staffIdx() : track2staff(track2());
     return std::clamp(last, staffIdx(), score()->nstaves() > 0 ? std::max(staffIdx(), score()->nstaves() - 1) : staffIdx());
+}
+
+std::pair<track_idx_t, track_idx_t> MusicShape::tracksInScore(const Score* other) const
+{
+    std::pair<track_idx_t, track_idx_t> tracks { muse::nidx, muse::nidx };
+    for (staff_idx_t i = staffIdx(); i <= staffIdx2(); ++i) {
+        const Staff* linked = score()->staff(i)->findLinkedInScore(other);
+        if (!linked) {
+            continue;
+        }
+        const track_idx_t track = staff2track(linked->idx());
+        tracks.first = std::min(tracks.first, track);
+        tracks.second = tracks.second == muse::nidx ? track : std::max(tracks.second, track);
+    }
+    return tracks;
 }
 
 std::vector<PointF> MusicShape::contourPoints() const
@@ -453,6 +512,13 @@ PropertyValue MusicShape::propertyDefault(Pid pid) const
     default:
         return SLine::propertyDefault(pid);
     }
+}
+
+String MusicShape::accessibleInfo() const
+{
+    const String type = isBox() ? muse::mtrc("engraving", "Box") : muse::mtrc("engraving", "Contour");
+    const String& name = definition()->name;
+    return name.empty() ? type : String(u"%1: %2").arg(type, name);
 }
 
 muse::TranslatableString MusicShape::subtypeUserName() const

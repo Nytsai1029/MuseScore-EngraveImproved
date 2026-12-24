@@ -2673,6 +2673,7 @@ double ChordLayout::layoutChords2(std::vector<Note*>& notes, bool up, LayoutCont
     int prevLine = 1000;            // line of previous notehead
                                     // hack: start high so first note won't show as conflict
     bool prevVisible = false;       // was last note visible?
+    SymbolDefinitionPtr prevHead;   // the notehead of the user, if the last note had one
     bool mirror = false;            // should current notehead be mirrored?
                                     // value is retained and may be used on next iteration
                                     // to track mirror status of previous note
@@ -2705,7 +2706,7 @@ double ChordLayout::layoutChords2(std::vector<Note*>& notes, bool up, LayoutCont
 
         bool conflict = (std::abs(prevLine - line) < 2) && (prevStaffIdx == staffIdx) && note->visible() && prevVisible
                         && (sameTrack || Chord::combineVoice(chord, prevChord));
-        if (conflict && sameTrack && note->isInCluster()) {
+        if (conflict && sameTrack && note->isInCluster() && prevHead == note->headDefinition()) {
             conflict = false; // they are drawn as one
         }
 
@@ -2759,6 +2760,7 @@ double ChordLayout::layoutChords2(std::vector<Note*>& notes, bool up, LayoutCont
         // prepare for next iteration
         prevChord = chord;
         prevVisible = note->visible();
+        prevHead = note->headDefinition();
         prevStaffIdx = staffIdx;
         prevTrackIdx = trackIdx;
         prevLine = line;

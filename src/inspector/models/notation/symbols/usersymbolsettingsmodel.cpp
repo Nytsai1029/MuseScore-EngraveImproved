@@ -93,7 +93,6 @@ void UserSymbolSettingsModel::loadProperties()
     if (!isOneDefinition) {
         m_definition = nullptr;
     }
-    setTitle(m_definition && !m_definition->name.empty() ? m_definition->name.toQString() : muse::qtrc("inspector", "Symbol"));
 
     const QList<EngravingItem*> symbols = elementsOf(ElementType::SYMBOL);
     const QList<EngravingItem*> beatLines = elementsOf(ElementType::TEXTLINE);

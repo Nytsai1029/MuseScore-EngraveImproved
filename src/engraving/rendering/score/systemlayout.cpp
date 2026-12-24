@@ -65,6 +65,7 @@
 #include "dom/tuplet.h"
 #include "dom/volta.h"
 
+#include "musicshapelayout.h"
 #include "techniquelayout.h"
 #include "tlayout.h"
 #include "alignmentlayout.h"
@@ -1296,7 +1297,11 @@ void SystemLayout::layoutSystemElements(System* system, LayoutContext& ctx)
 
     layoutDynamicExpressionAndHairpins(elementsToLayout, ctx);
 
-    // Around the notes and what belongs to them; everything that follows stays outside
+    // Around the notes and what belongs to them; everything that follows stays outside.
+    // The short ones first, so that a long one reaches around those it holds
+    std::stable_sort(elementsToLayout.musicShapes.begin(), elementsToLayout.musicShapes.end(), [](const Spanner* a, const Spanner* b) {
+        return a->ticks() < b->ticks();
+    });
     for (Spanner* shape : elementsToLayout.musicShapes) {
         TLayout::layoutSystem(shape, system, ctx);
     }
@@ -1566,7 +1571,10 @@ void SystemLayout::collectSpannersToLayout(ElementsToLayout& elements, const Lay
     }
 
     for (Spanner* spanner : allSpanners) {
-        if (!spanner->systemFlag() && !system->staff(spanner->staffIdx())->show()) {
+        const bool isShown = spanner->isMusicShape()
+                             ? MusicShapeLayout::visibleStaves(toMusicShape(spanner), system).first != muse::nidx
+                             : system->staff(spanner->staffIdx())->show();
+        if (!spanner->systemFlag() && !isShown) {
             continue;
         }
         if (spanner->tick() >= etick || spanner->tick2() < stick) {
