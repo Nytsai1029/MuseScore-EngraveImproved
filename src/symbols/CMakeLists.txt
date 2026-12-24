@@ -50,6 +50,8 @@ set(MODULE_SRC
     ${CMAKE_CURRENT_LIST_DIR}/internal/symbolpreviewscore.h
     ${CMAKE_CURRENT_LIST_DIR}/internal/symbolsearch.cpp
     ${CMAKE_CURRENT_LIST_DIR}/internal/symbolsearch.h
+    ${CMAKE_CURRENT_LIST_DIR}/internal/symbolsactioncontroller.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/internal/symbolsactioncontroller.h
     ${CMAKE_CURRENT_LIST_DIR}/internal/symbolsuiactions.cpp
     ${CMAKE_CURRENT_LIST_DIR}/internal/symbolsuiactions.h
     ${CMAKE_CURRENT_LIST_DIR}/view/glyphpickermodel.cpp

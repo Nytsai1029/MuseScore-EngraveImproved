@@ -32,8 +32,6 @@ namespace mu::symbols {
 class SymbolNames
 {
 public:
-    static constexpr char16_t BUILT_IN_PREFIX[] = u"builtin.";
-
     static bool isBuiltIn(const mu::engraving::String& id);
 
     static QString displayName(const SymbolDefinition& definition);

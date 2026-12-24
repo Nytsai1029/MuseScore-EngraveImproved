@@ -56,6 +56,7 @@ public:
 
     SymbolDefinitionPtr definition(const mu::engraving::String& id) const override;
     SymbolSource source(const mu::engraving::String& id) const override;
+    SymbolDefinitions linesOf(const SymbolDefinitions& definitions) const override;
 
     muse::Ret save(const SymbolDefinitionPtr& definition) override;
     muse::RetVal<SymbolDefinitionPtr> duplicate(const SymbolDefinitionPtr& definition) override;

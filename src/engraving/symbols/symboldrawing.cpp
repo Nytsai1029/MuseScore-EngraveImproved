@@ -776,6 +776,19 @@ void SymbolDrawing::drawShape(const SymbolDefinition& definition, const SymbolSh
     }
 }
 
+const SymbolDefinitionPtr& SymbolDrawing::plainContinuation()
+{
+    static const SymbolDefinitionPtr plainArrow = []() {
+        auto definition = std::make_shared<SymbolDefinition>();
+        definition->kind = SymbolKind::Line;
+        definition->body.width = 0.35; // it runs along the middle staff line, and has to stand out from it
+        definition->endCap.type = SymbolLineCap::Type::Arrow;
+        definition->endCap.size = 1.75;
+        return definition;
+    }();
+    return plainArrow;
+}
+
 SymbolShapeGeometry SymbolDrawing::sampleGeometry(const SymbolShapeStyle& style, const RectF& area, double continuationLength,
                                                   double spatium)
 {

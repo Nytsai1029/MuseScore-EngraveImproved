@@ -500,7 +500,7 @@ void SymbolCanvas::paintContent(QPainter* painter) const
         } else if (definition.kind == SymbolKind::Line) {
             SymbolPainter::drawLine(definition, PointF(), PointF(SHAPE_LENGTH * SPATIUM20, 0.0), params, &p, color);
         } else if (definition.shape.type == SymbolShapeStyle::Type::Contour) {
-            SymbolPainter::drawContour(definition.shape, PointF(), SHAPE_LENGTH * SPATIUM20, params, &p, color);
+            SymbolPainter::drawShape(definition, RectF(0.0, 0.0, SHAPE_LENGTH * SPATIUM20, 0.0), 0.0, params, &p, color);
         } else {
             // Around notes, at the distance it keeps from them
             const RectF notes(CANVAS_BOX.topLeft() * SPATIUM20, CANVAS_BOX.size() * SPATIUM20);
@@ -515,15 +515,7 @@ void SymbolCanvas::paintContent(QPainter* painter) const
                 SymbolPainter::drawHead(head, notes.topLeft() + pos * SPATIUM20, 3.5, params, &p, noteColor);
             }
             const RectF box = notes.adjusted(-padding, -padding, padding, padding);
-            SymbolPainter::drawBox(definition.shape, box, params, &p, color);
-            if (!definition.shape.continuationLine.empty()) {
-                SymbolDefinition arrow;
-                arrow.kind = SymbolKind::Line;
-                arrow.body.dash = definition.shape.dash;
-                arrow.endCap.type = SymbolLineCap::Type::Arrow;
-                const double y = box.center().y();
-                SymbolPainter::drawLine(arrow, PointF(box.right(), y), PointF(SHAPE_LENGTH * SPATIUM20, y), params, &p, color);
-            }
+            SymbolPainter::drawShape(definition, box, SHAPE_LENGTH * SPATIUM20 - box.right(), params, &p, color);
         }
     }
     painter->restore();

@@ -372,7 +372,7 @@ void TextLineBase::setLineProfile(const std::vector<PointF>& profile)
 String TextLineBase::accessibleInfo() const
 {
     const SymbolDefinitionPtr shown = definition();
-    return shown ? String(u"%1: %2").arg(muse::mtrc("engraving", "Line"), shown->name) : SLine::accessibleInfo();
+    return shown ? String(u"%1: %2").arg(muse::mtrc("engraving", "Line"), shown->displayName().translated()) : SLine::accessibleInfo();
 }
 
 PropertyValue TextLineBase::styleValue(Pid pid, Sid sid) const

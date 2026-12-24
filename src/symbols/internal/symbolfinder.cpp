@@ -163,3 +163,17 @@ QString SymbolFinder::textOf(const SymbolDefinition& definition) const
     }
     return words.back();
 }
+
+QString SymbolFinder::textOf(const SymbolEntry& entry) const
+{
+    QStringList steps;
+    for (const SymbolDefinitionPtr& step : entry.steps) {
+        steps << textOf(*step);
+    }
+    if (entry.measures > 0) {
+        steps << QString::number(entry.measures);
+    } else if (entry.isOpenEnd) {
+        steps << QString();
+    }
+    return steps.join(" -> ").trimmed();
+}

@@ -139,6 +139,12 @@ void UserSymbolSettingsModel::loadProperties()
     emit stateChanged();
 }
 
+void UserSymbolSettingsModel::onNotationChanged(const PropertyIdSet&, const StyleIdSet&)
+{
+    // Another definition, or an edge that was dragged, changes several of them
+    loadProperties();
+}
+
 void UserSymbolSettingsModel::resetProperties()
 {
     for (PropertyItem* item : { m_placement, m_size, m_angle, m_isAutoHeight }) {

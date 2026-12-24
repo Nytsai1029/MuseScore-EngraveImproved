@@ -559,7 +559,7 @@ String Symbol::accessibleInfo() const
 muse::TranslatableString Symbol::subtypeUserName() const
 {
     if (const SymbolDefinitionPtr shown = definition()) {
-        return muse::TranslatableString::untranslatable(shown->name);
+        return shown->displayName();
     }
     return SymNames::userNameForSymId(m_sym);
 }

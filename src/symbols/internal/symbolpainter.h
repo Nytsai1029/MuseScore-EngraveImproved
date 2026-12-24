@@ -45,21 +45,12 @@ public:
     //! The parts, in the units of params.spatium
     static void drawLine(const SymbolDefinition& line, const muse::PointF& from, const muse::PointF& to, const Params& params,
                          muse::draw::Painter* painter, const muse::draw::Color& color);
-    static void drawBox(const mu::engraving::SymbolShapeStyle& shape, const muse::RectF& rect, const Params& params,
-                        muse::draw::Painter* painter, const muse::draw::Color& color);
-    //! \p origin: where the shape begins, on the top line of the staff
-    static void drawContour(const mu::engraving::SymbolShapeStyle& shape, const muse::PointF& origin, double length,
-                            const Params& params, muse::draw::Painter* painter, const muse::draw::Color& color);
-    //! \p stemLength: 0 for none, negative: the stem goes down
+    //! A box around the area, or a contour that begins at its upper left corner. \p continuationLength: 0 for none
+    static void drawShape(const SymbolDefinition& shape, const muse::RectF& area, double continuationLength, const Params& params,
+                          muse::draw::Painter* painter, const muse::draw::Color& color);
+    //! With its stem up
     static void drawHead(const mu::engraving::SymbolHead& head, const muse::PointF& pos, double stemLength,
                          const Params& params, muse::draw::Painter* painter, const muse::draw::Color& color);
-
-    //! The head of a cluster whose lowest note is so far below the highest one, in spatium: what is drawn below the
-    //! middle goes down there, so both ends keep their form
-    static mu::engraving::SymbolHead stretched(const mu::engraving::SymbolHead& head, double height);
-
-    //! The outline through the points of a contour, which are x: 0 to 1, y: in spatium
-    static muse::draw::PainterPath contourPath(const mu::engraving::SymbolShapeStyle& shape, double length, double spatium);
 
     //! A picture of the definition, whatever its kind is, as large as it can be in the rectangle
     static void drawIn(const SymbolDefinition& definition, const mu::engraving::MStyle& style, QPainter* painter,

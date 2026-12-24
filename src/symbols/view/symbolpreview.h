@@ -28,6 +28,7 @@
 #include "uicomponents/view/quickpaintedview.h"
 
 #include "../internal/symbolpreviewscore.h"
+#include "../isymbollibraryservice.h"
 
 namespace mu::symbols {
 //! The definition in two measures of music
@@ -38,6 +39,7 @@ class SymbolPreview : public muse::uicomponents::QuickPaintedView, public muse::
     Q_PROPERTY(QVariant definition READ definition WRITE setDefinition NOTIFY definitionChanged)
 
     muse::Inject<context::IGlobalContext> globalContext = { this };
+    muse::Inject<ISymbolLibraryService> library = { this };
 
 public:
     explicit SymbolPreview(QQuickItem* parent = nullptr);

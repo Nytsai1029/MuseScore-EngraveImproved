@@ -54,6 +54,8 @@ public:
     void requestElements() override;
     void loadProperties() override;
     void resetProperties() override;
+    void onNotationChanged(const engraving::PropertyIdSet& changedPropertyIdSet,
+                           const engraving::StyleIdSet& changedStyleIdSet) override;
 
     PropertyItem* placement() const { return m_placement; }
     PropertyItem* size() const { return m_size; }

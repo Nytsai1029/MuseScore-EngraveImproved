@@ -308,6 +308,9 @@ QVariantList SymbolLibraryModel::menuItems(const QVariantMap& item) const
         items << entry("save", muse::qtrc("symbols", "Save to My symbols"));
     }
     items << entry("export", muse::qtrc("symbols", "Export…"));
+    if (definition->kind == SymbolKind::Notehead && inserter()->isDrumSelected()) {
+        items << entry("", "") << entry("drum", muse::qtrc("symbols", "Use for all notes of this drum"));
+    }
     if (source == SymbolSource::Own && !isInScoreGroup) {
         items << entry("", "") << entry("delete", muse::qtrc("symbols", "Delete"));
     }
@@ -335,6 +338,8 @@ void SymbolLibraryModel::handleMenuItem(const QString& menuId, const QVariantMap
         // One that comes with the app gets an id of its own, the others keep theirs and so stay the same symbol
         const bool isShared = library()->source(definition->id) == SymbolSource::Score;
         showResult(isShared ? library()->save(definition) : library()->duplicate(definition).ret);
+    } else if (menuId == "drum") {
+        showResult(inserter()->setDrumNotehead(definition));
     } else if (menuId == "export") {
         exportSymbols({ definition }, SymbolNames::displayName(*definition));
     } else if (menuId == "delete") {
@@ -356,6 +361,11 @@ void SymbolLibraryModel::openEditor(const QString& id, bool isFromScore, int kin
     uri.addParam("isFromScore", Val(isFromScore));
     uri.addParam("newKind", Val(kind));
     interactive()->open(uri);
+}
+
+void SymbolLibraryModel::addPerformanceNotes()
+{
+    showResult(inserter()->addPerformanceNotes());
 }
 
 void SymbolLibraryModel::create(int kind)

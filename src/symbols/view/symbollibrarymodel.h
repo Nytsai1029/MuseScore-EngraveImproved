@@ -80,6 +80,7 @@ public:
 
     //! The kinds in the order of SymbolKind
     Q_INVOKABLE void create(int kind);
+    Q_INVOKABLE void addPerformanceNotes();
     Q_INVOKABLE void importFile();
     Q_INVOKABLE void exportOwn();
     Q_INVOKABLE bool hasOwn() const;

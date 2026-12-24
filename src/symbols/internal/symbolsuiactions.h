@@ -28,7 +28,7 @@
 #include "ui/iuiconfiguration.h"
 
 namespace mu::symbols {
-//! The entry box belongs to the Atelier skin, so its action is only available there
+//! The entry box and the editor belong to the Atelier skin, so the actions are only available there
 class SymbolsUiActions : public muse::ui::IUiActionsModule, public muse::Injectable, public muse::async::Asyncable
 {
     muse::Inject<context::IGlobalContext> globalContext = { this };

@@ -25,17 +25,16 @@
 #include <vector>
 
 #include "context/iglobalcontext.h"
+#include "engraving/symbols/symbolinsertion.h"
 #include "modularity/ioc.h"
 
 #include "../isymbolinserter.h"
 #include "../isymbollibraryservice.h"
 
 namespace mu::engraving {
-class ChordRest;
 class EngravingItem;
 class MasterScore;
 class Score;
-class Symbol;
 }
 
 namespace mu::symbols {
@@ -49,8 +48,16 @@ public:
 
     muse::Ret insert(const SymbolEntry& entry) override;
 
-    SymbolDefinitionPtr selected() const override;
-    muse::Ret replaceSelected(const SymbolDefinitionPtr& definition) override;
+    std::optional<SymbolEntry> selected() const override;
+    muse::Ret replaceSelected(const SymbolEntry& entry) override;
+
+    bool isDrumSelected() const override;
+    muse::Ret setDrumNotehead(const SymbolDefinitionPtr& head) override;
+
+    muse::Ret addPerformanceNotes() override;
+
+    bool canSaveSelection() const override;
+    muse::RetVal<SymbolDefinitionPtr> saveSelection() override;
 
     void changeDefinition(const SymbolDefinitionPtr& definition) override;
 
@@ -62,17 +69,26 @@ public:
     static std::vector<mu::engraving::EngravingItem*> addSymbols(mu::engraving::Score* score, const mu::engraving::String& id,
                                                                  const std::vector<mu::engraving::EngravingItem*>& targets);
 
+    //! Adds everything else to the score: lines, boxes, noteheads, and symbols that turn into one another or last.
+    //! The definitions are those of the score. Returns what was added
+    static std::vector<mu::engraving::EngravingItem*> addEntry(mu::engraving::Score* score, const mu::engraving::SymbolInsertion::Place& place,
+                                                               const SymbolEntry& entry);
+
+    //! Whether the item can become this one, instead of giving way to it
+    static bool canChangeItem(const mu::engraving::EngravingItem* item, const SymbolEntry& entry);
+    static void changeItem(mu::engraving::EngravingItem* item, const SymbolEntry& entry);
+
 private:
     muse::Ret insertSymbol(mu::engraving::Score* score, const SymbolDefinitionPtr& definition);
-    muse::Ret insertOther(mu::engraving::Score* score, const SymbolEntry& entry);
+    muse::Ret insertOther(mu::engraving::Score* score, const SymbolEntry& entry, mu::engraving::EngravingItem* replaced = nullptr);
 
-    SymbolDefinitions linesOf(const SymbolDefinition& definition) const;
-
-    //! Brings the definitions and the lines they refer to into the score. Returns their ids there
-    std::map<mu::engraving::String, mu::engraving::String> bringIntoScore(mu::engraving::Score* score,
-                                                                          const SymbolDefinitions& definitions) const;
+    //! Brings the definitions and the lines they refer to into the score, and returns them as they are there
+    SymbolDefinitions bringIntoScore(mu::engraving::Score* score, const SymbolDefinitions& definitions) const;
 
     mu::engraving::Score* score() const;
-    static mu::engraving::Symbol* selectedSymbol(const mu::engraving::Score* score);
+    static mu::engraving::EngravingItem* selectedItem(const mu::engraving::Score* score);
+
+    void beginChange(const muse::TranslatableString& name) const;
+    void endChange(const std::vector<mu::engraving::EngravingItem*>& toSelect) const;
 };
 }

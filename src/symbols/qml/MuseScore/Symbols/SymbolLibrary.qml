@@ -119,6 +119,8 @@ Item {
                     { id: "2", title: qsTrc("symbols", "New notehead…") },
                     { id: "3", title: qsTrc("symbols", "New box or contour…") },
                     { id: "", title: "" },
+                    { id: "performanceNotes", title: qsTrc("symbols", "Add performance notes") },
+                    { id: "", title: "" },
                     { id: "import", title: qsTrc("symbols", "Import symbols…") },
                     { id: "export", title: qsTrc("symbols", "Export My symbols…"), enabled: libraryModel.hasOwn() }
                 ])
@@ -129,6 +131,7 @@ Item {
 
                 onHandleMenuItem: function(itemId) {
                     switch (itemId) {
+                    case "performanceNotes": Qt.callLater(libraryModel.addPerformanceNotes); break
                     case "import": Qt.callLater(libraryModel.importFile); break
                     case "export": Qt.callLater(libraryModel.exportOwn); break
                     default: Qt.callLater(libraryModel.create, parseInt(itemId))

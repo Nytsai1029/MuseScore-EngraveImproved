@@ -183,6 +183,10 @@ TEST_F(Engraving_SymbolLegendTests, legendIsOnAPageOfItsOwn)
         }
     }
 
+    // One below the other, close together
+    const double height = 12.0 * m_score->style().spatium() + 2.0 * 14.0 * DPMM;
+    EXPECT_LT(boundsOf(m_score->firstMeasure()->prev()).bottom() - boundsOf(m_score->firstMeasure()->prev()->prev()->prev()).top(), height);
+
     // One more goes to the end, before the new page
     change([&]() { SymbolInsertion::addSymbols(m_score.get(), m_place, { later }); });
     EXPECT_EQ(update(), 1u);

@@ -27,19 +27,20 @@
 
 #include "engraving/compat/scoreaccess.h"
 #include "engraving/dom/chord.h"
-#include "engraving/dom/factory.h"
 #include "engraving/dom/masterscore.h"
 #include "engraving/dom/measure.h"
 #include "engraving/dom/mscore.h"
 #include "engraving/dom/note.h"
 #include "engraving/dom/page.h"
 #include "engraving/dom/segment.h"
-#include "engraving/dom/symbol.h"
+#include "engraving/dom/spanner.h"
 #include "engraving/dom/system.h"
+#include "engraving/dom/undo.h"
 #include "engraving/iengravingfontsprovider.h"
 #include "engraving/infrastructure/localfileinfoprovider.h"
 #include "engraving/infrastructure/mscreader.h"
 #include "engraving/rw/mscloader.h"
+#include "engraving/symbols/symbolinsertion.h"
 #include "engraving/symbols/symbollibrary.h"
 #include "io/buffer.h"
 #include "io/file.h"
@@ -54,7 +55,6 @@ using namespace mu::engraving::rendering;
 using namespace muse;
 using namespace muse::draw;
 
-static const io::path_t MUSIC_FILE(":/symbols/preview.mscx");
 static constexpr double PAGE_SIZE_INCH = 80.0; // room enough that nothing is broken into lines
 static constexpr double MARGIN = 0.75; // spatium
 
@@ -65,12 +65,16 @@ SymbolPreviewScore::SymbolPreviewScore(const modularity::ContextPtr& iocCtx)
 
 SymbolPreviewScore::~SymbolPreviewScore() = default;
 
-void SymbolPreviewScore::load()
+//---------------------------------------------------------
+//   The music
+//---------------------------------------------------------
+
+std::unique_ptr<MasterScore> SymbolPreviewScore::load(const String& name) const
 {
     ByteArray music;
-    if (!io::File::readFile(MUSIC_FILE, music)) {
-        LOGE() << "the music of the preview is missing";
-        return;
+    if (!io::File::readFile(io::path_t(u":/symbols/" + name + u".mscx"), music)) {
+        LOGE() << "the music of the preview is missing: " << name;
+        return nullptr;
     }
     ByteArray container = ByteArray::fromQByteArray("<files><file name=\"score.mscx\"><![CDATA[" + music.toQByteArray() + "]]></file></files>");
     io::Buffer buffer(&container);
@@ -81,7 +85,7 @@ void SymbolPreviewScore::load()
     params.mode = MscIoMode::XmlFile;
     MscReader reader(params);
     if (!reader.open()) {
-        return;
+        return nullptr;
     }
 
     std::unique_ptr<MasterScore> score(compat::ScoreAccess::createMasterScoreWithBaseStyle(iocContext()));
@@ -90,14 +94,14 @@ void SymbolPreviewScore::load()
     const Ret ret = MscLoader().loadMscz(score.get(), reader, audioSettings, false);
     if (!ret) {
         LOGE() << "failed to load the music of the preview: " << ret.toString();
-        return;
+        return nullptr;
     }
-    m_score = std::move(score);
+    return score;
 }
 
-void SymbolPreviewScore::applyStyle(const MStyle& style)
+void SymbolPreviewScore::applyStyle(MasterScore* score, const MStyle& style) const
 {
-    MStyle own = m_score->style();
+    MStyle own = score->style();
     for (Sid id : { Sid::musicalSymbolFont, Sid::musicalTextFont, Sid::staffTextFontFace }) {
         own.set(id, style.value(id));
     }
@@ -107,187 +111,133 @@ void SymbolPreviewScore::applyStyle(const MStyle& style)
     own.set(Sid::showHeader, false);
     own.set(Sid::showFooter, false);
     own.set(Sid::showMeasureNumber, false);
+    own.set(Sid::genClef, false); // more room for the notes
     own.set(Sid::enableIndentationOnFirstSystem, false);
     own.set(Sid::firstSystemInstNameVisibility, static_cast<int>(InstrumentLabelVisibility::HIDE));
     own.set(Sid::lastSystemFillLimit, 1.0);
 
-    m_score->setEngravingFont(m_score->engravingFonts()->fontByName(own.styleSt(Sid::musicalSymbolFont).toStdString()));
-    m_score->setStyle(own);
-    m_score->styleChanged();
-    m_score->createPaddingTable();
+    score->setEngravingFont(score->engravingFonts()->fontByName(own.styleSt(Sid::musicalSymbolFont).toStdString()));
+    score->setStyle(own);
+    score->styleChanged();
+    score->createPaddingTable();
 }
 
-std::vector<Note*> SymbolPreviewScore::notes() const
+MasterScore* SymbolPreviewScore::scoreFor(const SymbolDefinition& definition, const MStyle& style)
+{
+    const String name = definition.kind != SymbolKind::Notehead ? u"preview"
+                        : definition.isCluster ? u"preview-clusters" : u"preview-heads";
+    std::unique_ptr<MasterScore>& score = m_scores[name];
+    if (!score) {
+        score = load(name);
+        if (score) {
+            applyStyle(score.get(), style);
+            score->setLayoutAll();
+            score->doLayout();
+        }
+    }
+    return score.get();
+}
+
+static std::vector<Note*> notesOf(const Score* score)
 {
     std::vector<Note*> notes;
-    for (Segment* segment = m_score->firstSegment(SegmentType::ChordRest); segment; segment = segment->next1(SegmentType::ChordRest)) {
+    for (Segment* segment = score->firstSegment(SegmentType::ChordRest); segment; segment = segment->next1(SegmentType::ChordRest)) {
         if (EngravingItem* item = segment->element(0); item && item->isChord()) {
-            notes.push_back(toChord(item)->upNote());
+            notes.insert(notes.end(), toChord(item)->notes().begin(), toChord(item)->notes().end());
         }
     }
     return notes;
 }
 
-void SymbolPreviewScore::setDefinition(const SymbolDefinition& definition, const MStyle& style)
+//---------------------------------------------------------
+//   The definition in it
+//---------------------------------------------------------
+
+void SymbolPreviewScore::setDefinition(const SymbolDefinition& definition, const MStyle& style, const SymbolDefinitions& lines)
 {
+    m_items.clear();
+    if (m_score && m_score->undoStack()->canUndo()) {
+        m_score->undoRedo(true, nullptr); // the last one
+    }
+    m_score = scoreFor(definition, style);
     if (!m_score) {
-        load();
-        if (!m_score) {
-            return;
-        }
-        applyStyle(style);
-    }
-    m_definition = definition;
-
-    for (Symbol* symbol : m_symbols) {
-        symbol->parentItem()->remove(symbol);
-        delete symbol;
-    }
-    m_symbols.clear();
-
-    if (definition.kind == SymbolKind::Symbol && !definition.layers.empty()) {
-        SymbolDefinition shown = definition;
-        shown.id = u"preview";
-        m_score->symbolLibrary()->setDefinition(std::make_shared<const SymbolDefinition>(shown));
-        // At a note in the staff and at a high one, which it has to keep clear of
-        const std::vector<Note*> notes = this->notes();
-        for (size_t i : { size_t(0), size_t(4) }) {
-            Note* note = notes.at(i);
-            EngravingItem* parent = definition.anchor == SymbolDefinition::Anchor::Note
-                                    ? static_cast<EngravingItem*>(note) : note->chord()->segment();
-            Symbol* symbol = Factory::createSymbol(parent);
-            symbol->setParent(parent);
-            symbol->setTrack(0);
-            symbol->setDefinitionId(shown.id);
-            parent->add(symbol);
-            m_symbols.push_back(symbol);
-        }
-    }
-
-    m_score->setLayoutAll();
-    m_score->doLayout();
-}
-
-//---------------------------------------------------------
-//   What the score does not draw
-//---------------------------------------------------------
-
-RectF SymbolPreviewScore::overlayBox() const
-{
-    const double spatium = m_score->style().spatium();
-    const std::vector<Note*> notes = this->notes();
-    const PointF first = notes.front()->pagePos();
-    const PointF last = notes.back()->pagePos();
-    const double staffTop = notes.front()->chord()->measure()->system()->staffYpage(0);
-
-    if (m_definition.kind == SymbolKind::Line) {
-        const double y = staffTop - (std::max(m_definition.distance, 0.5) + 1.5) * spatium;
-        return RectF(first.x(), y - spatium, last.x() - first.x(), 2.0 * spatium);
-    }
-    if (m_definition.kind != SymbolKind::Shape) {
-        return RectF();
-    }
-    if (m_definition.shape.type == SymbolShapeStyle::Type::Contour) {
-        const PainterPath path = SymbolPainter::contourPath(m_definition.shape, last.x() - first.x(), spatium);
-        return path.boundingRect().translated(PointF(first.x(), staffTop));
-    }
-
-    RectF box;
-    for (size_t i = 0; i < 3; ++i) {
-        const Chord* chord = notes.at(i)->chord();
-        box.unite(chord->ldata()->bbox().translated(chord->pagePos()));
-    }
-    const double padding = m_definition.shape.padding * spatium;
-    return box.adjusted(-padding, -padding, padding, padding);
-}
-
-void SymbolPreviewScore::paintOverlay(Painter* painter) const
-{
-    if (m_definition.kind != SymbolKind::Line && m_definition.kind != SymbolKind::Shape) {
         return;
     }
-    const SymbolDrawing::Params params = SymbolDrawing::params(m_score->style(), m_score->style().spatium());
-    const RectF box = overlayBox();
 
-    if (m_definition.kind == SymbolKind::Line) {
-        const double y = box.center().y();
-        SymbolPainter::drawLine(m_definition, PointF(box.left(), y), PointF(box.right(), y), params, painter, Color::BLACK);
-    } else if (m_definition.shape.type == SymbolShapeStyle::Type::Contour) {
-        const Note* first = notes().front();
-        const PointF origin(first->pagePos().x(), first->chord()->measure()->system()->staffYpage(0));
-        SymbolPainter::drawContour(m_definition.shape, origin, notes().back()->pagePos().x() - origin.x(), params, painter, Color::BLACK);
-    } else {
-        SymbolPainter::drawBox(m_definition.shape, box, params, painter, Color::BLACK);
-        if (!m_definition.shape.continuationLine.empty()) {
-            SymbolDefinition arrow;
-            arrow.kind = SymbolKind::Line;
-            arrow.body.dash = m_definition.shape.dash;
-            arrow.endCap.type = SymbolLineCap::Type::Arrow;
-            const double y = box.center().y();
-            SymbolPainter::drawLine(arrow, PointF(box.right(), y), PointF(notes().back()->pagePos().x(), y), params, painter, Color::BLACK);
-        }
+    SymbolDefinition shown = definition;
+    shown.id = u"preview";
+    for (const SymbolDefinitionPtr& line : lines) {
+        m_score->symbolLibrary()->setDefinition(line);
     }
+    m_score->symbolLibrary()->setDefinition(std::make_shared<const SymbolDefinition>(shown));
+
+    m_score->startCmd(TranslatableString::untranslatable("Preview"));
+    insert(m_score->symbolLibrary()->definition(shown.id));
+    m_score->endCmd();
 }
 
-void SymbolPreviewScore::paintHeads(QPainter* painter, const QRectF& rect, double maxPixelsPerSpatium) const
+void SymbolPreviewScore::insert(const SymbolDefinitionPtr& definition)
 {
-    static constexpr double WIDTH = 17.0;
-    static constexpr double HEIGHT = 9.0;
-    static constexpr double STEM = 3.5;
-
-    struct Place {
-        NoteHeadType type;
-        double x;
-        double y; // from the middle line
-        double stem;
-    };
-    static const std::vector<Place> PLACES {
-        { NoteHeadType::HEAD_BREVIS, 1.0, 0.0, 0.0 }, { NoteHeadType::HEAD_WHOLE, 4.5, 0.5, 0.0 },
-        { NoteHeadType::HEAD_HALF, 8.0, 1.0, STEM }, { NoteHeadType::HEAD_HALF, 10.5, -1.0, -STEM },
-        { NoteHeadType::HEAD_QUARTER, 13.0, 1.5, STEM }, { NoteHeadType::HEAD_QUARTER, 15.0, -0.5, -STEM },
+    // | . . _ | . . _ |: the first note lies in the staff, the fifth one is high
+    const std::vector<Note*> notes = notesOf(m_score);
+    auto place = [&](size_t first, size_t last) {
+        SymbolInsertion::Place result;
+        for (size_t i = first; i <= last && i < notes.size(); ++i) {
+            result.beats.push_back(notes[i]->tick());
+            result.notes.push_back(notes[i]);
+        }
+        result.end = notes.at(last)->chord()->endTick();
+        return result;
     };
 
-    const double pixels = std::min({ maxPixelsPerSpatium, rect.width() / WIDTH, rect.height() / HEIGHT });
-    const SymbolPainter::DeviceScope scope(painter);
-    painter->save();
-    painter->translate(rect.center());
-    painter->scale(pixels / SPATIUM20, pixels / SPATIUM20);
-    {
-        Painter p(painter, "symbolpreview");
-        const SymbolDrawing::Params params = SymbolDrawing::params(m_score->style(), SPATIUM20);
-        p.translate(PointF(-WIDTH * 0.5, 0.0) * SPATIUM20);
-        p.setPen(Pen(Color::BLACK, 0.11 * SPATIUM20));
-        for (int line = -2; line <= 2; ++line) {
-            p.drawLine(LineF(0.0, line * SPATIUM20, WIDTH * SPATIUM20, line * SPATIUM20));
+    switch (definition->kind) {
+    case SymbolKind::Symbol: {
+        const bool isTechnique = !definition->durationLine.empty() || !definition->transitionLine.empty();
+        if (isTechnique && definition->anchor == SymbolDefinition::Anchor::Beat) {
+            // How it turns into another one, and how it lasts
+            m_items = SymbolInsertion::addSymbols(m_score, place(0, 5), { definition, definition }, true);
+            break;
         }
-
-        for (const Place& place : PLACES) {
-            const SymbolHead& head = m_definition.head(place.type);
-            const PointF pos = PointF(place.x, place.y) * SPATIUM20;
-            if (head.layers.empty()) {
-                continue;
-            }
-            static constexpr double CLUSTER = 2.0; // from the highest to the lowest note, in spatium
-            const double height = m_definition.isCluster ? CLUSTER : 0.0;
-            const PointF highest = pos - PointF(0.0, height * 0.5 * SPATIUM20);
-            SymbolPainter::drawHead(SymbolPainter::stretched(head, height), highest, place.stem, params, &p, Color::BLACK);
+        for (const size_t i : { size_t(0), size_t(4) }) {
+            const std::vector<EngravingItem*> added = SymbolInsertion::addSymbols(m_score, place(i, i), { definition });
+            m_items.insert(m_items.end(), added.begin(), added.end());
         }
+    } break;
+    case SymbolKind::Line:
+        m_items = { SymbolInsertion::addLine(m_score, place(0, 5), definition) };
+        break;
+    case SymbolKind::Notehead: {
+        const SymbolInsertion::Place all = place(0, notes.size() - 1);
+        SymbolInsertion::setNoteheads(m_score, all, definition);
+        m_items.assign(all.notes.begin(), all.notes.end());
+    } break;
+    case SymbolKind::Shape: {
+        if (definition->shape.type == SymbolShapeStyle::Type::Contour) {
+            m_items = { SymbolInsertion::addShape(m_score, place(0, 5), definition) };
+            break;
+        }
+        // An empty measure behind it, for its line
+        const SymbolInsertion::Place inBox = place(0, 2);
+        m_score->select(m_score->firstMeasure()->nextMeasure(), SelectType::RANGE, 0);
+        m_score->cmdDeleteSelection();
+        m_items = { SymbolInsertion::addShape(m_score, inBox, definition, 1) };
+        m_score->deselectAll();
+    } break;
     }
-    painter->restore();
 }
 
 //---------------------------------------------------------
 //   Painting
 //---------------------------------------------------------
 
+static RectF boundsOf(const EngravingItem* item)
+{
+    return item->ldata()->bbox().translated(item->pagePos());
+}
+
 void SymbolPreviewScore::paint(QPainter* painter, const QRectF& rect, double maxPixelsPerSpatium) const
 {
     if (!m_score || m_score->pages().empty() || rect.isEmpty()) {
-        return;
-    }
-    painter->setRenderHint(QPainter::Antialiasing);
-    if (m_definition.kind == SymbolKind::Notehead) {
-        paintHeads(painter, rect, maxPixelsPerSpatium);
         return;
     }
 
@@ -297,16 +247,17 @@ void SymbolPreviewScore::paint(QPainter* painter, const QRectF& rect, double max
     const Measure* last = m_score->lastMeasure();
     const double left = m_score->firstMeasure()->pagePos().x();
     RectF music(left, system->staffYpage(0), last->pagePos().x() + last->ldata()->bbox().width() - left, 4.0 * spatium);
-    for (const Note* note : notes()) {
-        const Chord* chord = note->chord();
-        music.unite(chord->ldata()->bbox().translated(chord->pagePos()));
+    for (const Note* note : notesOf(m_score)) {
+        music.unite(boundsOf(note->chord()));
     }
-    for (const Symbol* symbol : m_symbols) {
-        music.unite(symbol->ldata()->bbox().translated(symbol->pagePos()));
-    }
-    const RectF overlay = overlayBox();
-    if (!overlay.isEmpty()) {
-        music.unite(overlay);
+    for (const EngravingItem* item : m_items) {
+        if (item->isSpanner()) {
+            for (const SpannerSegment* segment : toSpanner(item)->spannerSegments()) {
+                music.unite(boundsOf(segment));
+            }
+        } else {
+            music.unite(boundsOf(item));
+        }
     }
     const double margin = MARGIN * spatium;
     music.adjust(-margin, -margin, margin, margin);
@@ -314,17 +265,20 @@ void SymbolPreviewScore::paint(QPainter* painter, const QRectF& rect, double max
     const double scale = std::min({ maxPixelsPerSpatium / spatium, rect.width() / music.width(), rect.height() / music.height() });
     const SymbolPainter::DeviceScope scope(painter);
     painter->save();
+    painter->setRenderHint(QPainter::Antialiasing);
     painter->translate(rect.center());
     painter->scale(scale, scale);
     painter->translate(-music.center().toQPointF());
     {
         Painter p(painter, "symbolpreview");
+        const bool wasPrinting = m_score->printing();
+        m_score->setPrinting(true); // nothing that is hidden
         for (const EngravingItem* item : const_cast<Page*>(page)->elements()) {
-            if (!item->isPage()) {
+            if (!item->isPage() && (item->visible() || item->isSpannerSegment())) {
                 scoreRenderer()->paintItem(p, item);
             }
         }
-        paintOverlay(&p);
+        m_score->setPrinting(wasPrinting);
     }
     painter->restore();
 }

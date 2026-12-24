@@ -29,6 +29,8 @@
 
 #include "engraving/dom/gradualtempochange.h"
 #include "engraving/dom/fret.h"
+#include "engraving/dom/spanner.h"
+#include "engraving/symbols/symbollibrary.h"
 
 using namespace mu::notation;
 using namespace muse;
@@ -281,6 +283,14 @@ MenuItemList NotationContextMenuModel::makeElementItems()
     if (element && element->isEditable()) {
         items << makeSeparator();
         items << makeMenuItem("edit-element");
+    }
+
+    if (uiConfiguration()->currentSkin() == "atelier") {
+        // The editor of symbols belongs to this skin
+        const EngravingItem* owner = element && element->isSpannerSegment() ? toSpannerSegment(element)->spanner() : element;
+        const bool isSymbol = owner && !owner->isNote() && symbolDefinitionOf(owner);
+        items << makeSeparator()
+              << makeMenuItem(isSymbol ? "symbol-edit" : "symbol-save-selection");
     }
 
     items << makeSeparator()

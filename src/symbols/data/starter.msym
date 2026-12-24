@@ -1618,7 +1618,7 @@
       <word>frame</word>
       <word>方框</word>
       <word>框</word>
-      <Shape type="box" continuation="builtin.line.arrow"/>
+      <Shape type="box"/>
     </Definition>
     <Definition id="builtin.shape.roundedBox" kind="shape">
       <name>Rounded box</name>
@@ -1626,14 +1626,14 @@
       <word>round box</word>
       <word>rounded box</word>
       <word>圆角框</word>
-      <Shape type="box" radius="0.8" continuation="builtin.line.arrow"/>
+      <Shape type="box" radius="0.8"/>
     </Definition>
     <Definition id="builtin.shape.dashedBox" kind="shape">
       <name>Dashed box</name>
       <category>Boxes and shapes</category>
       <word>dashed box</word>
       <word>虚线框</word>
-      <Shape type="box" dash="dashed" continuation="builtin.line.dashedArrow"/>
+      <Shape type="box" dash="dashed"/>
     </Definition>
     <Definition id="builtin.shape.shadedBox" kind="shape">
       <name>Shaded box</name>

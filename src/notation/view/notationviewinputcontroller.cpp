@@ -37,7 +37,8 @@
 
 #include "engraving/dom/drumset.h"
 #include "engraving/dom/shadownote.h"
-#include "engraving/dom/symbol.h"
+#include "engraving/dom/spanner.h"
+#include "engraving/symbols/symbollibrary.h"
 
 #include "defer.h"
 
@@ -1519,7 +1520,10 @@ bool NotationViewInputController::isSymbolEditingEvent(const QKeyEvent* event) c
         return false;
     }
     const EngravingItem* item = viewInteraction()->selection()->element();
-    return item && item->isSymbol() && !toSymbol(item)->definitionId().empty();
+    if (item && item->isSpannerSegment()) {
+        item = toSpannerSegment(item)->spanner();
+    }
+    return item && !item->isNote() && symbolDefinitionOf(item);
 }
 
 bool NotationViewInputController::shortcutOverrideEvent(QKeyEvent* event)

@@ -2,6 +2,8 @@
     <qresource prefix="/symbols">
         <file alias="starter.msym">data/starter.msym</file>
         <file alias="preview.mscx">data/preview.mscx</file>
+        <file alias="preview-clusters.mscx">data/preview-clusters.mscx</file>
+        <file alias="preview-heads.mscx">data/preview-heads.mscx</file>
     </qresource>
     <qresource prefix="/">
         <file>qml/MuseScore/Symbols/SymbolEditorDialog.qml</file>
