@@ -35,7 +35,6 @@
 #include "undo.h"
 
 #include "iengravingfont.h"
-#include "officialexport/forkfeatureconverter.h"
 #include "symbols/symbollibrary.h"
 
 #include "arpeggio.h"
@@ -3304,9 +3303,9 @@ void ChangeSymbolDefinition::flip(EditData*)
     }
 
     for (Score* score : m_score->scoreList()) {
-        ForkFeatureConverter::forEachItem(score, [this, &before](EngravingItem* item) {
+        forEachItem(score, [this](EngravingItem* item) {
             if (symbolDefinitionIdOf(item) == m_id) {
-                symbolDefinitionChanged(item, before, m_definition);
+                item->styleChanged(); // what the user has not set on the item itself follows
             }
         });
         score->setLayoutAll();

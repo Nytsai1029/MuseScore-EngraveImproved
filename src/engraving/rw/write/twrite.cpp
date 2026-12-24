@@ -2466,6 +2466,8 @@ void TWrite::write(const NoteLine* item, XmlWriter& xml, WriteContext& ctx)
     if (!item->score()->officialCompat()) {
         writeProperty(item, xml, Pid::NOTELINE_PLACEMENT);
     }
+    writeSymbolDefinition(item, xml, ctx);
+    writeProperty(item, xml, Pid::LINE_PROFILE);
     writeProperties(static_cast<const TextLineBase*>(item), xml, ctx);
     xml.endElement();
 }
@@ -3102,7 +3104,7 @@ void TWrite::write(const StringTunings* item, XmlWriter& xml, WriteContext& ctx)
 void TWrite::write(const Symbol* item, XmlWriter& xml, WriteContext& ctx)
 {
     xml.startElement(item);
-    xml.tag("name", SymNames::nameForSymId(item->sym()));
+    xml.tag("name", SymNames::nameForSymId(item->fallbackSym()));
     writeSymbolDefinition(item, xml, ctx);
     if (item->scoreFont()) {
         xml.tag("font", item->scoreFont()->name());
@@ -3111,6 +3113,7 @@ void TWrite::write(const Symbol* item, XmlWriter& xml, WriteContext& ctx)
     const bool editableBrackets = !item->score()->officialCompat();
     const bool hasDefinition = editableBrackets && !item->definitionId().empty();
     if (hasDefinition) {
+        writeProperty(item, xml, Pid::PLACEMENT);
         writeProperty(item, xml, Pid::MIN_DISTANCE);
     }
     if (item->scoreFont() || hasDefinition || (editableBrackets && item->isEditableBracketSymbol())) {
@@ -3261,6 +3264,8 @@ void TWrite::write(const TextLine* item, XmlWriter& xml, WriteContext& ctx)
     } else {
         xml.startElement(item);
     }
+    writeSymbolDefinition(item, xml, ctx);
+    writeProperty(item, xml, Pid::LINE_PROFILE);
     // other styled properties are included in TextLineBase pids list
     writeProperty(item, xml, Pid::PLACEMENT);
     writeProperty(item, xml, Pid::OFFSET);

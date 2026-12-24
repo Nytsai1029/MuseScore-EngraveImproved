@@ -30,6 +30,7 @@
 #include "page.h"
 #include "score.h"
 #include "segment.h"
+#include "symbol.h"
 #include "system.h"
 
 #include "log.h"
@@ -38,6 +39,12 @@ using namespace mu;
 using namespace mu::engraving;
 
 namespace mu::engraving {
+//! Whether it is a symbol of the user, which goes by the rules of texts beside the staff
+static bool isDefined(const EngravingItem* item)
+{
+    return item->isSymbol() && !toSymbol(item)->definitionId().empty();
+}
+
 //---------------------------------------------------------
 //   BSymbol
 //---------------------------------------------------------
@@ -148,6 +155,14 @@ RectF BSymbol::drag(EditData& ed)
         r.unite(e->canvasBoundingRect());
     }
 
+    if (isDefined(this)) {
+        r.unite(EngravingItem::drag(ed)); // it is placed automatically, which has to know that it was moved
+        for (const EngravingItem* e : m_leafs) {
+            r.unite(e->canvasBoundingRect());
+        }
+        return r;
+    }
+
     double x = ed.delta.x();
     double y = ed.delta.y();
 
@@ -193,6 +208,9 @@ PointF BSymbol::pagePos() const
         if (system) {
             p.ry() += system->staff(staffIdx())->y() + system->y();
         }
+        if (isDefined(this)) {
+            p.ry() += staffOffsetY();
+        }
         p.rx() = pageX();
         return p;
     } else {
@@ -214,6 +232,9 @@ PointF BSymbol::canvasPos() const
         if (system) {
             staff_idx_t si = staffIdx();
             p.ry() += system->staff(si)->y() + system->y();
+            if (isDefined(this)) {
+                p.ry() += staffOffsetY();
+            }
             Page* page = system->page();
             if (page) {
                 p.ry() += page->y();

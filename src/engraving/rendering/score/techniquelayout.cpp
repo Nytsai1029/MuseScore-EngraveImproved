@@ -1,0 +1,162 @@
+/*
+ * SPDX-License-Identifier: GPL-3.0-only
+ * MuseScore-Studio-CLA-applies
+ *
+ * MuseScore Studio
+ * Music Composition & Notation
+ *
+ * Copyright (C) 2026 MuseScore Limited and others
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 3 as
+ * published by the Free Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
+#include "techniquelayout.h"
+
+#include <algorithm>
+
+#include "dom/staff.h"
+#include "dom/symbol.h"
+#include "dom/system.h"
+#include "dom/textline.h"
+#include "symbols/symboldrawing.h"
+
+#include "alignmentlayout.h"
+#include "autoplace.h"
+#include "tlayout.h"
+
+using namespace mu::engraving;
+using namespace mu::engraving::rendering::score;
+
+static constexpr double GAP = 0.5; // spatium, between a symbol and the line beside it
+
+double TechniqueLayout::opticalCenterY(const Symbol* symbol)
+{
+    const SymbolDefinitionPtr definition = symbol->definition();
+    return definition ? SymbolDrawing::opticalCenterY(definition->layers, SymbolDrawing::params(symbol)) : 0.0;
+}
+
+double TechniqueLayout::distanceFromStaff(const EngravingItem* item, const SymbolDefinitionPtr& definition)
+{
+    // From the edge of the staff line, like automatic placement
+    const double halfLine = item->style().styleS(Sid::staffLineWidth).val() * 0.5;
+    return ((definition ? definition->distance : 0.0) + halfLine) * item->spatium();
+}
+
+static double leftOf(const Symbol* symbol)
+{
+    return symbol->systemPos().x() + symbol->ldata()->bbox().left();
+}
+
+static double rightOf(const Symbol* symbol)
+{
+    return symbol->systemPos().x() + symbol->ldata()->bbox().right();
+}
+
+//! The symbol at an end of the line, unless it has a line on that side already
+static Symbol* symbolAt(const std::vector<Symbol*>& symbols, const TextLineSegment* segment, const Fraction& tick, bool isStart)
+{
+    for (Symbol* symbol : symbols) {
+        const bool isFree = isStart ? !symbol->ldata()->itemSnappedAfter() : !symbol->ldata()->itemSnappedBefore();
+        if (isFree && symbol->tick() == tick && symbol->staffIdx() == segment->staffIdx() && symbol->definition()
+            && symbol->placement() == segment->textLine()->placement() && symbol->visible() == segment->visible()) {
+            return symbol;
+        }
+    }
+    return nullptr;
+}
+
+//! Takes from the line what the symbols at its ends take up
+static void fitBetweenSymbols(TextLineSegment* segment, const std::vector<Symbol*>& symbols)
+{
+    const TextLine* line = segment->textLine();
+    const double gap = GAP * segment->spatium();
+    Symbol* before = segment->isSingleBeginType() ? symbolAt(symbols, segment, line->tick(), true) : nullptr;
+    Symbol* after = segment->isSingleEndType() ? symbolAt(symbols, segment, line->tick2(), false) : nullptr;
+
+    double left = segment->ldata()->pos().x();
+    double right = left + segment->ipos2().x();
+    if (before) {
+        left = std::max(left, rightOf(before) + gap);
+    }
+    if (after) {
+        right = leftOf(after) - gap;
+    }
+    segment->setPos2(PointF(right - left, segment->ipos2().y()));
+    segment->mutldata()->setPosX(left);
+    TLayout::layoutDefinedLineSegment(segment);
+
+    if (right <= left) {
+        return; // no room for a line: the symbols go their own ways
+    }
+    if (before) {
+        segment->mutldata()->connectItemSnappedBefore(before);
+    }
+    if (after) {
+        segment->mutldata()->connectItemSnappedAfter(after);
+    }
+}
+
+//! Beside the staff, at the distance the definition asks for
+static void placeAtStaff(TextLineSegment* segment)
+{
+    const RectF box = segment->ldata()->bbox();
+    const double distance = TechniqueLayout::distanceFromStaff(segment, segment->textLine()->definition());
+    const double staffHeight = segment->staff() ? segment->staff()->staffHeight(segment->tick()) : 0.0;
+    segment->mutldata()->setPosY(segment->textLine()->placeAbove() ? -distance - box.bottom() : staffHeight + distance - box.top());
+}
+
+void TechniqueLayout::layout(System* system, const std::vector<Symbol*>& symbols, const std::vector<Spanner*>& lines, LayoutContext& ctx)
+{
+    std::vector<EngravingItem*> toAlign;
+
+    for (Symbol* symbol : symbols) {
+        symbol->mutldata()->disconnectSnappedItems();
+        TLayout::layoutItem(symbol, ctx);
+    }
+
+    std::vector<TextLineSegment*> segments;
+    for (Spanner* line : lines) {
+        TextLineSegment* segment = toTextLineSegment(TLayout::layoutSystem(line, system, ctx));
+        segment->mutldata()->disconnectSnappedItems();
+        segments.push_back(segment);
+    }
+    for (TextLineSegment* segment : segments) {
+        fitBetweenSymbols(segment, symbols);
+        placeAtStaff(segment);
+    }
+
+    for (Symbol* symbol : symbols) {
+        const SymbolDefinitionPtr definition = symbol->definition();
+        if (!definition || !definition->avoidsCollisions) {
+            Autoplace::setOffsetChanged(symbol, symbol->mutldata(), false);
+            continue;
+        }
+        Autoplace::autoplaceSegmentElement(symbol, symbol->mutldata());
+        if (symbol->autoplace()) {
+            toAlign.push_back(symbol);
+        }
+    }
+    for (TextLineSegment* segment : segments) {
+        if (!segment->textLine()->definition()->avoidsCollisions) {
+            Autoplace::setOffsetChanged(segment, segment->mutldata(), false);
+            continue;
+        }
+        Autoplace::autoplaceSpannerSegment(segment, segment->mutldata(), segment->spatium());
+        const staff_idx_t staffIdx = segment->effectiveStaffIdx();
+        if (segment->autoplace() && segment->addToSkyline() && staffIdx != muse::nidx) {
+            system->staff(staffIdx)->skyline().add(segment->shape().translate(segment->pos()));
+            toAlign.push_back(segment);
+        }
+    }
+
+    AlignmentLayout::alignItemsWithTheirSnappingChain(toAlign, system);
+}

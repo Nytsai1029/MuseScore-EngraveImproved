@@ -21048,6 +21048,11 @@ Fret %1 on strings %2</source>
         <translation>符号定义</translation>
     </message>
     <message>
+        <location filename="../../src/engraving/dom/property.cpp" line="523"/>
+        <source>line thickness</source>
+        <translation>线条粗细</translation>
+    </message>
+    <message>
         <location filename="../../src/engraving/dom/property.cpp" line="92"/>
         <source>rigid leading space</source>
         <translation>整体前导间距</translation>

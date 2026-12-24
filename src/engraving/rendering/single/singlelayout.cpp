@@ -1598,8 +1598,8 @@ void SingleLayout::layout(StringTunings* item, const Context& ctx)
 void SingleLayout::layout(Symbol* item, const Context&)
 {
     RectF bbox = item->symBbox(item->sym());
-    if (const SymbolDefinitionPtr definition = item->definition()) {
-        bbox = SymbolDrawing::shape(definition->layers, SymbolDrawing::params(item)).bbox();
+    if (!item->definitionId().empty()) {
+        bbox = SymbolDrawing::symbolShape(item).bbox();
     } else if (item->isKeyboardHandBracketSymbol()) {
         bbox = item->keyboardHandBracketBBox();
     } else if (item->isTimeSigBracketSymbol()) {

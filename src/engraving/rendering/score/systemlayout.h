@@ -162,6 +162,7 @@ private:
         std::vector<Spanner*> voltas;
         std::vector<Spanner*> tempoChangeLines;
         std::vector<Spanner*> partialLyricsLines;
+        std::vector<Spanner*> definedLines; // the ones that are drawn as a line of the user
         std::vector<Spanner*> allOtherSpanners;
 
         ElementsToLayout(System* s)

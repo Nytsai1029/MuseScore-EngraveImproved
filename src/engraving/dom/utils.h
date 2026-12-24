@@ -22,6 +22,8 @@
 
 #pragma once
 
+#include <functional>
+
 #include "../types/types.h"
 
 #include "interval.h"
@@ -134,4 +136,7 @@ extern bool segmentsAreInDifferentRepeatSegments(const Segment* firstSeg, const 
 extern bool isValidBarLineForRepeatSection(const Segment* firstSeg, const Segment* secondSeg);
 
 extern bool isElementInFretBox(const EngravingItem* item);
+
+//! Every item of the score, spanners and what multimeasure rests hide included
+extern void forEachItem(Score* score, const std::function<void(EngravingItem*)>& func);
 } // namespace mu::engraving

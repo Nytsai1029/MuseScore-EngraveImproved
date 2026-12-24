@@ -19,9 +19,12 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
+#include <set>
 #include <string>
 
 #include "tread.h"
+
+#include "global/containers.h"
 
 #include "../../types/typesconv.h"
 #include "../../types/symnames.h"
@@ -135,6 +138,7 @@
 #include "../../dom/tremolotwochord.h"
 #include "../../dom/trill.h"
 #include "../../dom/tuplet.h"
+#include "../../dom/utils.h"
 #include "../../dom/vibrato.h"
 #include "../../dom/volta.h"
 #include "../../dom/whammybar.h"
@@ -604,7 +608,27 @@ bool TRead::readSymbolDefinition(EngravingItem* item, XmlReader& xml)
         return true;
     }
     if (tag == SymbolDefinitionRW::LIST_TAG) {
-        const std::map<String, String> ids = item->score()->masterScore()->symbolLibrary()->merge(SymbolDefinitionRW::read(xml));
+        MasterScore* masterScore = item->score()->masterScore();
+        SymbolLibrary* library = masterScore->symbolLibrary();
+        const std::vector<SymbolDefinitionPtr> definitions = SymbolDefinitionRW::read(xml);
+        std::set<String> missing;
+        for (const SymbolDefinitionPtr& definition : definitions) {
+            if (!library->definition(definition->id)) {
+                missing.insert(definition->id);
+            }
+        }
+        const std::map<String, String> ids = library->merge(definitions);
+        if (!missing.empty()) {
+            // There may be items whose definition had been lost: now they have it again
+            for (Score* score : masterScore->scoreList()) {
+                forEachItem(score, [&missing, score](EngravingItem* other) {
+                    if (muse::contains(missing, symbolDefinitionIdOf(other))) {
+                        other->styleChanged();
+                        score->setLayoutAll();
+                    }
+                });
+            }
+        }
         const auto it = ids.find(symbolDefinitionIdOf(item));
         if (it != ids.cend()) {
             // Set anew: the definition was not known when the id was read
@@ -2554,9 +2578,7 @@ void TRead::read(Symbol* sym, XmlReader& e, ReadContext& ctx)
     }
 
     sym->setPos(PointF());
-    if (sym->definitionId().empty()) {
-        sym->setSym(symId, scoreFont);
-    }
+    sym->setSym(symId, scoreFont);
 }
 
 void TRead::read(SoundFlag* item, XmlReader& xml, ReadContext&)
@@ -4677,6 +4699,11 @@ bool TRead::readProperties(TextBase* t, XmlReader& e, ReadContext& ctx)
 bool TRead::readProperties(TextLineBase* b, XmlReader& e, ReadContext& ctx)
 {
     const AsciiStringView tag(e.name());
+    if (b->canHaveDefinition()) {
+        if (readSymbolDefinition(b, e) || TRead::readProperty(b, tag, e, ctx, Pid::LINE_PROFILE)) {
+            return true;
+        }
+    }
     for (Pid i : TextLineBase::textLineBasePropertyIds()) {
         if (TRead::readProperty(b, tag, e, ctx, i)) {
             b->setPropertyFlags(i, PropertyFlags::UNSTYLED);

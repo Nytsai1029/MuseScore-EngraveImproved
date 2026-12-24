@@ -1682,6 +1682,11 @@ void TDraw::drawTextBase(const TextBase* item, Painter* painter)
 void TDraw::drawTextLineBaseSegment(const TextLineBaseSegment* item, Painter* painter)
 {
     const TextLineBase* tl = item->textLineBase();
+    if (const SymbolDefinitionPtr definition = tl->definition()) {
+        SymbolDrawing::drawLine(*definition, item->definedLine(), SymbolDrawing::params(item), painter,
+                                item->curColor(tl->visible(), tl->lineColor()), tl->lineProfile());
+        return;
+    }
 
     if (!item->text()->empty()) {
         painter->translate(item->text()->pos());
@@ -2890,12 +2895,7 @@ void TDraw::draw(const Symbol* item, Painter* painter)
     TRACE_DRAW_ITEM;
 
     if (!item->definitionId().empty()) {
-        const SymbolDefinitionPtr definition = item->definition();
-        if (definition && !definition->layers.empty()) {
-            SymbolDrawing::draw(definition->layers, SymbolDrawing::params(item), painter, item->curColor());
-        } else if (!item->score()->printing()) {
-            SymbolDrawing::drawPlaceholder(item->spatium(), painter, item->configuration()->invisibleColor());
-        }
+        SymbolDrawing::drawSymbol(item, painter);
         return;
     }
 

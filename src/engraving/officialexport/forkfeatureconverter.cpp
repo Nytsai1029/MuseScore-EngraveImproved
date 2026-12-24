@@ -29,6 +29,7 @@
 #include <unordered_set>
 
 #include "draw/painter.h"
+#include "draw/types/transform.h"
 #include "draw/utils/pathrecorder.h"
 
 #include "dom/accidental.h"
@@ -52,9 +53,11 @@
 #include "dom/system.h"
 #include "dom/systemlock.h"
 #include "dom/textbase.h"
+#include "dom/textlinebase.h"
 #include "dom/tie.h"
 #include "dom/tremolotwochord.h"
 #include "dom/tuplet.h"
+#include "dom/utils.h"
 #include "rendering/score/tdraw.h"
 #include "style/defaultstyle.h"
 #include "symbols/symboldrawing.h"
@@ -82,6 +85,7 @@ void ForkFeatureConverter::convert()
     splitSlurs();
     pinDirections();
     convertSymbols();
+    convertLines();
     stripStyle();
     stripItems();
 }
@@ -172,13 +176,30 @@ void ForkFeatureConverter::convertSymbols()
         }
     });
 
+    // What is attached to a symbol that goes away is attached to what that was attached to
+    auto removeSymbol = [this](Symbol* symbol) {
+        EngravingItem* parent = symbol->parentItem();
+        const std::vector<EngravingItem*> leafs = symbol->leafs();
+        for (EngravingItem* leaf : leafs) {
+            const ItemGeometry* geometry = m_target.find(leaf);
+            ItemGeometry moved = geometry ? *geometry : LayoutSnapshot::geometryOf(leaf);
+            symbol->remove(leaf);
+            parent->add(leaf);
+            moved.parent = parent;
+            m_target.set(leaf, moved);
+        }
+        parent->remove(symbol);
+        symbol->unlink();
+        delete symbol;
+    };
+
+    // The attached ones first, as they come after what they are attached to
+    std::reverse(symbols.begin(), symbols.end());
     for (Symbol* symbol : symbols) {
         const SymbolDefinitionPtr definition = symbol->definition();
         if (!definition || definition->layers.empty()) {
             m_report.addDropped(DroppedFeature::MissingSymbols);
-            symbol->parentItem()->remove(symbol);
-            symbol->unlink();
-            delete symbol;
+            removeSymbol(symbol);
             continue;
         }
 
@@ -186,118 +207,124 @@ void ForkFeatureConverter::convertSymbols()
         const bool isGlyph = definition->layers.size() == 1 && layer.type == SymbolLayer::Type::Glyph && muse::RealIsNull(layer.angle);
         if (!isGlyph) {
             m_report.addDropped(DroppedFeature::SymbolsAsImages);
-            replaceByImage(symbol);
+            addImageOf(symbol, symbol->parentItem());
+            removeSymbol(symbol);
             continue;
         }
 
         ItemGeometry geometry = LayoutSnapshot::geometryOf(symbol);
-        geometry.pagePos += layer.pos * SymbolDrawing::params(symbol).spatium;
+        geometry.pagePos += muse::draw::Transform().rotate(symbol->symAngle()).map(layer.pos * SymbolDrawing::params(symbol).spatium);
         const double size = layer.scale * symbol->symbolsSize();
-        // Official saves a size only for a symbol with a font of its own
+        // Official saves a size and a rotation only for a symbol with a font of its own
         const std::string font = layer.font.empty() ? m_score->engravingFont()->name() : layer.font.toStdString();
-        const bool needsFont = !layer.font.empty() || !muse::RealIsEqual(size, 1.0);
+        const bool needsFont = !layer.font.empty() || !muse::RealIsEqual(size, 1.0) || !muse::RealIsNull(symbol->symAngle());
 
         symbol->setDefinitionId(String());
         symbol->setSym(SymNames::symIdByName(layer.glyph), needsFont ? m_score->engravingFonts()->fontByName(font) : nullptr);
         symbol->setProperty(Pid::SYMBOLS_SIZE, size);
-        symbol->resetProperty(Pid::MIN_DISTANCE);
+        symbol->setMinDistance(Spatium());
         m_target.set(symbol, geometry);
     }
 }
 
-//! Puts a picture of the item in its place, for what official has no form for at all
-void ForkFeatureConverter::replaceByImage(EngravingItem* item)
+//! A line of the user that official can draw stays a line, any other one becomes an image in each system
+void ForkFeatureConverter::convertLines()
+{
+    std::vector<TextLineBase*> lines;
+    forEachItem(m_score, [&lines](EngravingItem* item) {
+        if (item->isTextLineBase() && toTextLineBase(item)->definition()) {
+            lines.push_back(toTextLineBase(item));
+        }
+    });
+
+    auto isPlain = [](const SymbolLineCap& cap) {
+        return cap.type == SymbolLineCap::Type::None || cap.type == SymbolLineCap::Type::Hook;
+    };
+
+    for (TextLineBase* line : lines) {
+        const SymbolDefinitionPtr definition = line->definition();
+        if (definition->body.type == SymbolLineBody::Type::Single && isPlain(definition->startCap) && isPlain(definition->endCap)) {
+            const PlacementV placement = line->placement();
+            line->setProperty(Pid::SYMBOL_DEFINITION, String());
+
+            auto set = [line](Pid pid, const PropertyValue& value) {
+                line->setProperty(pid, value);
+                line->setPropertyFlags(pid, PropertyFlags::UNSTYLED);
+            };
+            set(Pid::PLACEMENT, placement);
+            set(Pid::LINE_WIDTH, Spatium(definition->body.width));
+            set(Pid::LINE_STYLE, definition->body.dash);
+            set(Pid::BEGIN_HOOK_TYPE, definition->startCap.type == SymbolLineCap::Type::Hook ? HookType::HOOK_90 : HookType::NONE);
+            set(Pid::BEGIN_HOOK_HEIGHT, Spatium(definition->startCap.size));
+            set(Pid::END_HOOK_TYPE, definition->endCap.type == SymbolLineCap::Type::Hook ? HookType::HOOK_90 : HookType::NONE);
+            set(Pid::END_HOOK_HEIGHT, Spatium(definition->endCap.size));
+            continue;
+        }
+
+        m_report.addDropped(DroppedFeature::SymbolsAsImages);
+        for (const SpannerSegment* segment : line->spannerSegments()) {
+            const Measure* firstMeasure = segment->system() ? segment->system()->firstMeasure() : nullptr;
+            if (!firstMeasure) {
+                continue;
+            }
+            const Fraction tick = std::max(line->tick(), firstMeasure->tick());
+            if (Segment* parent = m_score->tick2leftSegment(tick, false, SegmentType::ChordRest)) {
+                addImageOf(segment, parent);
+            }
+        }
+        m_target.removeSpanner(line);
+        for (SpannerSegment* segment : line->spannerSegments()) {
+            if (segment->system()) {
+                segment->system()->remove(segment);
+            }
+        }
+        if (line->anchor() == Spanner::Anchor::NOTE) {
+            line->startElement()->remove(line);
+        } else {
+            m_score->removeSpanner(line);
+        }
+        line->unlink();
+        delete line;
+    }
+}
+
+//! A picture of the item where it stands, for what official has no form for at all
+void ForkFeatureConverter::addImageOf(const EngravingItem* item, EngravingItem* parent)
 {
     const double pixelRatio = MScore::pixelRatio;
+    const bool wasPrinting = m_score->printing();
     MScore::pixelRatio = 1.0;
+    m_score->setPrinting(true); // in its own color, whatever is selected and however the screen shows it
     const muse::draw::PathRecorder::Items drawing = muse::draw::PathRecorder::record([item](muse::draw::Painter* painter) {
         rendering::score::TDraw::drawItem(item, painter);
     }, DPI);
     MScore::pixelRatio = pixelRatio;
+    m_score->setPrinting(wasPrinting);
 
-    EngravingItem* parent = item->parentItem();
     const RectF box = muse::draw::PathRecorder::boundingRect(drawing);
-    if (!box.isEmpty()) {
-        const muse::ByteArray svg = muse::draw::PathRecorder::toSvg(drawing, box);
-        Image* image = Factory::createImage(parent);
-        image->setTrack(item->track());
-        image->loadFromData("symbol.svg", svg);
-        image->setSizeIsSpatium(true);
-        image->setSize(box.size() / image->spatium());
-        image->setVisible(item->visible());
-        image->setZ(item->z());
-        parent->add(image);
-
-        ItemGeometry geometry = LayoutSnapshot::geometryOf(image);
-        geometry.pagePos = item->pagePos() + box.topLeft();
-        m_target.set(image, geometry);
+    if (box.isEmpty()) {
+        return;
     }
 
-    parent->remove(item);
-    item->unlink();
-    delete item;
-}
+    Image* image = Factory::createImage(parent);
+    image->setTrack(item->track());
+    image->loadFromData("symbol.svg", muse::draw::PathRecorder::toSvg(drawing, box));
+    image->setSizeIsSpatium(true);
+    image->setSize(box.size() / image->spatium());
+    image->setVisible(item->visible());
+    parent->add(image);
 
-void ForkFeatureConverter::forEachItem(Score* score, const std::function<void(EngravingItem*)>& func)
-{
-    std::unordered_set<const EngravingItem*> seen;
-
-    std::function<void(EngravingItem*)> visit = [&](EngravingItem* item) {
-        if (!item || !seen.insert(item).second) {
-            return;
-        }
-        func(item);
-
-        if (item->isSpanner()) {
-            for (SpannerSegment* segment : toSpanner(item)->spannerSegments()) {
-                visit(segment);
-            }
-        }
-        if (item->isNote()) {
-            visit(toNote(item)->tieFor());
-            visit(toNote(item)->tieBack());
-        }
-        for (EngravingObject* child : item->scanChildren()) {
-            if (child && child->isEngravingItem()) {
-                visit(toEngravingItem(child));
-            }
-        }
-    };
-
-    auto visitMeasure = [&](Measure* measure) {
-        for (EngravingItem* item : measure->el()) {
-            visit(item);
-        }
-        for (Segment& segment : measure->segments()) {
-            for (EngravingItem* item : segment.elist()) {
-                visit(item);
-            }
-            for (EngravingItem* item : segment.annotations()) {
-                visit(item);
-            }
-        }
-    };
-
-    for (MeasureBase* measureBase = score->first(); measureBase; measureBase = measureBase->next()) {
-        if (!measureBase->isMeasure()) {
-            for (EngravingItem* item : measureBase->el()) {
-                visit(item);
-            }
-            continue;
-        }
-        Measure* measure = toMeasure(measureBase);
-        visitMeasure(measure);
-        if (measure->mmRest()) {
-            visitMeasure(measure->mmRest());
+    // Unlike a symbol, an image does not keep its measure out of a multimeasure rest, which would hide it
+    if (Measure* measure = parent->findMeasure()) {
+        measure->setBreakMultiMeasureRest(true);
+        if (Measure* next = measure->nextMeasure()) {
+            next->setBreakMultiMeasureRest(true);
         }
     }
 
-    for (const auto& [tick, spanner] : score->spanner()) {
-        visit(spanner);
-    }
-    for (Spanner* spanner : score->unmanagedSpanners()) {
-        visit(spanner);
-    }
+    ItemGeometry geometry = LayoutSnapshot::geometryOf(image);
+    geometry.pagePos = item->pagePos() + box.topLeft();
+    m_target.set(image, geometry);
 }
 
 //---------------------------------------------------------

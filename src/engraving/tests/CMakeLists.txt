@@ -90,6 +90,7 @@ set(MODULE_TEST_SRC
     ${CMAKE_CURRENT_LIST_DIR}/slur_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/spacing_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/symboldefinition_tests.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/techniqueline_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/spanners_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/split_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/splitstaff_tests.cpp

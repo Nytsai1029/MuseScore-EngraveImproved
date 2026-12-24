@@ -406,6 +406,7 @@ TEST_F(Engraving_OfficialExportTests, symbolsOfTheUserBecomeSymbolsAndImages)
     const double spatium = score->style().spatium();
     std::vector<RectF> wanted = boxesOf(score.get(), ElementType::SYMBOL);
     ASSERT_EQ(wanted.size(), size_t(4));
+    const RectF missingBox = missing->ldata()->bbox().translated(missing->pagePos());
 
     const OfficialExportReport report = OfficialLayoutBaker::bake(score.get());
     EXPECT_EQ(report.dropped.at(DroppedFeature::SymbolsAsImages), 2);
@@ -425,6 +426,11 @@ TEST_F(Engraving_OfficialExportTests, symbolsOfTheUserBecomeSymbolsAndImages)
     ASSERT_EQ(images.size(), size_t(2));
     found.insert(found.end(), images.begin(), images.end());
 
+    // The placeholder of the missing one does not count
+    wanted.erase(std::remove_if(wanted.begin(), wanted.end(), [&](const RectF& box) {
+        return box == missingBox;
+    }), wanted.end());
+    ASSERT_EQ(wanted.size(), found.size());
     for (const RectF& box : found) {
         // Where the fork had one of them
         const bool isThere = std::any_of(wanted.cbegin(), wanted.cend(), [&](const RectF& other) {
@@ -435,4 +441,73 @@ TEST_F(Engraving_OfficialExportTests, symbolsOfTheUserBecomeSymbolsAndImages)
         EXPECT_TRUE(isThere) << box.x() / spatium << " " << box.y() / spatium << " " << box.width() / spatium
                              << " " << box.height() / spatium;
     }
+}
+
+//! What is attached to a symbol that becomes an image, or that is left out, is still there
+TEST_F(Engraving_OfficialExportTests, attachedSymbolsAreKept)
+{
+    struct Read302Off {
+        const bool was = MScore::useRead302InTestMode;
+        Read302Off() { MScore::useRead302InTestMode = false; }
+        ~Read302Off() { MScore::useRead302InTestMode = was; }
+    } read302Off;
+
+    std::unique_ptr<MasterScore> score(ScoreRW::readScore(u"symbols_data/twoParts.mscx"));
+    ASSERT_TRUE(score);
+    SymbolDefinition drawing;
+    drawing.id = u"drawing";
+    drawing.layers = { glyphLayer(u"stringsUpBow", PointF()), glyphLayer(u"stringsDownBow", PointF(2.0, 0.0)) };
+    addSymbol(score.get(), drawing, 1);
+    Symbol* outer = toSymbol(score->tick2segment(Fraction(1, 4), false, SegmentType::ChordRest)->annotations().front());
+    for (const String& id : { String(u"drawing"), String(u"missing"), String() }) {
+        Symbol* inner = Factory::createSymbol(outer);
+        inner->setSym(SymId::stringsHarmonic);
+        inner->setDefinitionId(id);
+        inner->setTrack(0);
+        inner->setOffset(PointF(10.0, 20.0));
+        outer->add(inner);
+    }
+    score->setLayoutAll();
+    score->doLayout();
+    std::vector<RectF> wanted = boxesOf(score.get(), ElementType::SYMBOL);
+    ASSERT_EQ(wanted.size(), size_t(4));
+
+    const OfficialExportReport report = OfficialLayoutBaker::bake(score.get());
+    EXPECT_EQ(report.dropped.at(DroppedFeature::SymbolsAsImages), 2);
+    EXPECT_EQ(report.dropped.at(DroppedFeature::MissingSymbols), 1);
+    EXPECT_EQ(report.unpinnedItems, 0);
+    EXPECT_EQ(boxesOf(score.get(), ElementType::IMAGE).size(), size_t(2));
+    EXPECT_EQ(boxesOf(score.get(), ElementType::SYMBOL).size(), size_t(1));
+}
+
+//! A symbol on an empty measure keeps it out of a multimeasure rest, an image does not
+TEST_F(Engraving_OfficialExportTests, imagesOnEmptyMeasuresAreNotHidden)
+{
+    struct Read302Off {
+        const bool was = MScore::useRead302InTestMode;
+        Read302Off() { MScore::useRead302InTestMode = false; }
+        ~Read302Off() { MScore::useRead302InTestMode = was; }
+    } read302Off;
+
+    std::unique_ptr<MasterScore> score(ScoreRW::readScore(u"symbols_data/twoParts.mscx"));
+    ASSERT_TRUE(score);
+    score->startCmd(muse::TranslatableString::untranslatable("Official export tests"));
+    for (int i = 0; i < 6; ++i) {
+        score->insertMeasure(score->firstMeasure());
+    }
+    score->endCmd();
+    score->style().set(Sid::createMultiMeasureRests, true);
+
+    SymbolDefinition drawing;
+    drawing.id = u"drawing";
+    drawing.layers = { glyphLayer(u"stringsUpBow", PointF()), glyphLayer(u"stringsDownBow", PointF(2.0, 0.0)) };
+    addSymbol(score.get(), drawing, 12); // the fourth of the six empty measures
+    score->setLayoutAll();
+    score->doLayout();
+    ASSERT_EQ(boxesOf(score.get(), ElementType::SYMBOL).size(), size_t(1));
+
+    OfficialLayoutBaker::bake(score.get());
+    std::unique_ptr<MasterScore> reopened(saveAndReopen(score.get(), u"officialExport-mmrest.mscz"));
+    ASSERT_TRUE(reopened);
+    EXPECT_EQ(boxesOf(reopened.get(), ElementType::IMAGE).size(), size_t(1));
 }

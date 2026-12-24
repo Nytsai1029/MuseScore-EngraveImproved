@@ -1,0 +1,553 @@
+/*
+ * SPDX-License-Identifier: GPL-3.0-only
+ * MuseScore-Studio-CLA-applies
+ *
+ * MuseScore Studio
+ * Music Composition & Notation
+ *
+ * Copyright (C) 2026 MuseScore Limited and others
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 3 as
+ * published by the Free Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
+#include <gtest/gtest.h>
+
+#include <cmath>
+#include <memory>
+
+#include "global/io/buffer.h"
+
+#include "dom/chord.h"
+#include "dom/factory.h"
+#include "dom/image.h"
+#include "dom/masterscore.h"
+#include "dom/measure.h"
+#include "dom/mscore.h"
+#include "dom/note.h"
+#include "dom/noteline.h"
+#include "dom/segment.h"
+#include "dom/symbol.h"
+#include "dom/system.h"
+#include "dom/textline.h"
+#include "dom/undo.h"
+#include "infrastructure/mscwriter.h"
+#include "officialexport/layoutsnapshot.h"
+#include "officialexport/officiallayoutbaker.h"
+#include "rw/mscsaver.h"
+#include "rw/rwregister.h"
+#include "rw/xmlreader.h"
+#include "symbols/symbollibrary.h"
+#include "symbols/symbolpath.h"
+
+#include "utils/scorerw.h"
+#include "utils/testutils.h"
+
+using namespace muse;
+using namespace mu::engraving;
+
+static const String SCORE(u"symbols_data/twoParts.mscx"); // four measures of four quarters in each of two systems
+
+class Engraving_TechniqueLineTests : public ::testing::Test
+{
+protected:
+    void SetUp() override
+    {
+        m_useRead302 = MScore::useRead302InTestMode;
+        MScore::useRead302InTestMode = false;
+        m_score.reset(ScoreRW::readScore(SCORE));
+        ASSERT_TRUE(m_score);
+        m_spatium = m_score->style().spatium();
+    }
+
+    void TearDown() override
+    {
+        MScore::useRead302InTestMode = m_useRead302;
+    }
+
+    Symbol* addSymbol(const SymbolDefinition& definition, int beat)
+    {
+        m_score->symbolLibrary()->merge({ std::make_shared<const SymbolDefinition>(definition) });
+        Segment* segment = m_score->tick2segment(Fraction(beat, 4), false, SegmentType::ChordRest);
+        Symbol* symbol = Factory::createSymbol(segment);
+        symbol->setDefinitionId(definition.id);
+        symbol->setTrack(0);
+        symbol->setParent(segment);
+        change([&]() { m_score->undoAddElement(symbol); });
+        return symbol;
+    }
+
+    TextLine* addLine(const SymbolDefinition& definition, int from, int to)
+    {
+        m_score->symbolLibrary()->merge({ std::make_shared<const SymbolDefinition>(definition) });
+        TextLine* line = Factory::createTextLine(m_score->dummy());
+        line->setProperty(Pid::SYMBOL_DEFINITION, definition.id);
+        line->setTrack(0);
+        line->setTrack2(0);
+        line->setTick(Fraction(from, 4));
+        line->setTick2(Fraction(to, 4));
+        change([&]() { m_score->undoAddElement(line); });
+        return line;
+    }
+
+    template<typename Func>
+    void change(Func func)
+    {
+        m_score->startCmd(TranslatableString::untranslatable("Technique line tests"));
+        func();
+        m_score->endCmd();
+    }
+
+    const Note* noteAt(int beat) const
+    {
+        return toChord(m_score->tick2segment(Fraction(beat, 4), false, SegmentType::ChordRest)->element(0))->upNote();
+    }
+
+    std::unique_ptr<MasterScore> m_score;
+    double m_spatium = 0.0;
+
+private:
+    bool m_useRead302 = false;
+};
+
+//---------------------------------------------------------
+//   Helpers
+//---------------------------------------------------------
+
+static SymbolDefinition textSymbol(const String& text)
+{
+    SymbolDefinition definition;
+    definition.id = text;
+    definition.name = text;
+    SymbolLayer layer;
+    layer.type = SymbolLayer::Type::Text;
+    layer.text = text;
+    definition.layers = { layer };
+    return definition;
+}
+
+static SymbolDefinition lineDefinition(SymbolLineBody::Type body = SymbolLineBody::Type::Single,
+                                       SymbolLineCap::Type endCap = SymbolLineCap::Type::Arrow)
+{
+    SymbolDefinition definition;
+    definition.id = u"line";
+    definition.name = u"Line";
+    definition.kind = SymbolKind::Line;
+    definition.body.type = body;
+    definition.endCap.type = endCap;
+    return definition;
+}
+
+static RectF boxOf(const EngravingItem* item)
+{
+    return item->ldata()->bbox().translated(item->pagePos());
+}
+
+static const TextLineBaseSegment* segmentOf(const SLine* line, size_t index = 0)
+{
+    return static_cast<const TextLineBaseSegment*>(line->spannerSegments().at(index));
+}
+
+static std::string xmlOf(Score* score)
+{
+    io::Buffer buffer;
+    buffer.open(io::IODevice::WriteOnly);
+    rw::RWRegister::writer(score->iocContext())->writeScore(score, &buffer);
+    const ByteArray data = buffer.data();
+    return std::string(data.constChar(), data.size());
+}
+
+static std::unique_ptr<MasterScore> saveAndReopen(MasterScore* score, const String& fileName)
+{
+    MscWriter::Params params;
+    params.filePath = fileName;
+    params.mode = MscIoMode::Zip;
+    MscWriter writer(params);
+    EXPECT_TRUE(writer.open());
+    EXPECT_TRUE(MscSaver(score->iocContext()).writeMscz(score, writer, false));
+    writer.close();
+    return std::unique_ptr<MasterScore>(ScoreRW::readScore(fileName, true));
+}
+
+static TextLine* firstLine(Score* score)
+{
+    for (const auto& pair : score->spanner()) {
+        if (pair.second->isTextLine()) {
+            return toTextLine(pair.second);
+        }
+    }
+    return nullptr;
+}
+
+//---------------------------------------------------------
+//   The thickness of a band
+//---------------------------------------------------------
+
+TEST_F(Engraving_TechniqueLineTests, thicknessFollowsTheProfile)
+{
+    const std::vector<PointF> wedge { PointF(0.0, 0.0), PointF(1.0, 2.0) };
+    EXPECT_DOUBLE_EQ(SymbolLineBody::thicknessAt(wedge, 0.25), 0.5);
+    EXPECT_DOUBLE_EQ(SymbolLineBody::thicknessAt(wedge, 7.0), 2.0);
+    EXPECT_DOUBLE_EQ(SymbolLineBody::thicknessAt({}, 0.5), 0.0);
+
+    // Through every point, and never beyond the two around it
+    const std::vector<PointF> curve { PointF(0.0, 0.2), PointF(0.3, 2.0), PointF(0.35, 2.0), PointF(0.7, 0.1), PointF(1.0, 1.0) };
+    for (size_t i = 0; i < curve.size(); ++i) {
+        EXPECT_NEAR(SymbolLineBody::thicknessAt(curve, curve[i].x()), curve[i].y(), 1e-9);
+    }
+    for (size_t i = 0; i + 1 < curve.size(); ++i) {
+        for (int step = 1; step < 20; ++step) {
+            const double x = curve[i].x() + (curve[i + 1].x() - curve[i].x()) * step / 20.0;
+            const double y = SymbolLineBody::thicknessAt(curve, x);
+            EXPECT_GE(y, std::min(curve[i].y(), curve[i + 1].y()) - 1e-9);
+            EXPECT_LE(y, std::max(curve[i].y(), curve[i + 1].y()) + 1e-9);
+        }
+    }
+}
+
+//---------------------------------------------------------
+//   Layout
+//---------------------------------------------------------
+
+TEST_F(Engraving_TechniqueLineTests, lineRunsFromSymbolToSymbol)
+{
+    const Symbol* pont = addSymbol(textSymbol(u"pont."), 0);
+    const Symbol* tasto = addSymbol(textSymbol(u"tasto"), 5);
+    const Symbol* ord = addSymbol(textSymbol(u"ord."), 10);
+    const TextLine* first = addLine(lineDefinition(), 0, 5);
+    const TextLine* second = addLine(lineDefinition(), 5, 10);
+
+    const double gap = 0.5 * m_spatium;
+    const double tolerance = 0.01 * m_spatium;
+    EXPECT_NEAR(boxOf(segmentOf(first)).left(), boxOf(pont).right() + gap, tolerance);
+    EXPECT_NEAR(boxOf(segmentOf(first)).right(), boxOf(tasto).left() - gap, tolerance);
+    EXPECT_NEAR(boxOf(segmentOf(second)).left(), boxOf(tasto).right() + gap, tolerance);
+    EXPECT_NEAR(boxOf(segmentOf(second)).right(), boxOf(ord).left() - gap, tolerance);
+
+    // At one height, whatever is below each of them
+    EXPECT_NEAR(pont->pagePos().y(), tasto->pagePos().y(), tolerance);
+    EXPECT_NEAR(tasto->pagePos().y(), ord->pagePos().y(), tolerance);
+    EXPECT_NEAR(segmentOf(first)->pagePos().y(), segmentOf(second)->pagePos().y(), tolerance);
+    // And the line at the middle of the small letters
+    EXPECT_LT(segmentOf(first)->pagePos().y(), pont->pagePos().y());
+    EXPECT_GT(segmentOf(first)->pagePos().y(), boxOf(pont).top());
+}
+
+//! Without the lines each symbol goes where there is room: the test above would pass for nothing
+TEST_F(Engraving_TechniqueLineTests, symbolsAloneDoNotLineUp)
+{
+    const Symbol* pont = addSymbol(textSymbol(u"pont."), 0);
+    const Symbol* high = addSymbol(textSymbol(u"tasto"), 4); // over ledger lines
+    EXPECT_GT(std::abs(pont->pagePos().y() - high->pagePos().y()), m_spatium);
+}
+
+TEST_F(Engraving_TechniqueLineTests, chainKeepsClearOfTheNotes)
+{
+    addSymbol(textSymbol(u"pont."), 0);
+    const TextLine* line = addLine(lineDefinition(), 0, 7);
+    addSymbol(textSymbol(u"tasto"), 7);
+    for (int beat = 1; beat < 7; ++beat) {
+        EXPECT_FALSE(boxOf(segmentOf(line)).intersects(boxOf(noteAt(beat)))) << beat;
+    }
+}
+
+TEST_F(Engraving_TechniqueLineTests, noRoomForALineLeavesNone)
+{
+    const Symbol* a = addSymbol(textSymbol(u"molto sul ponticello"), 0);
+    const Symbol* b = addSymbol(textSymbol(u"molto sul tasto"), 1);
+    const TextLine* line = addLine(lineDefinition(), 0, 1);
+    EXPECT_NEAR(segmentOf(line)->definedLine().length(), 0.0, 1e-9);
+    EXPECT_FALSE(boxOf(a).intersects(boxOf(b)));
+}
+
+TEST_F(Engraving_TechniqueLineTests, hooksPointToTheStaff)
+{
+    for (const PlacementV placement : { PlacementV::ABOVE, PlacementV::BELOW }) {
+        SymbolDefinition definition = lineDefinition(SymbolLineBody::Type::Single, SymbolLineCap::Type::Hook);
+        definition.id = placement == PlacementV::ABOVE ? u"above" : u"below";
+        definition.endCap.size = 1.5;
+        definition.placement = placement;
+        const TextLine* line = addLine(definition, 0, 3);
+        EXPECT_EQ(line->placement(), placement);
+        const RectF box = segmentOf(line)->ldata()->bbox();
+        EXPECT_NEAR(placement == PlacementV::ABOVE ? box.bottom() : -box.top(), 1.5 * m_spatium, 0.1 * m_spatium);
+    }
+}
+
+TEST_F(Engraving_TechniqueLineTests, linePartsAcrossSystemsAreOneWhole)
+{
+    SymbolDefinition definition = lineDefinition(SymbolLineBody::Type::Profile);
+    definition.startCap.type = SymbolLineCap::Type::Hook;
+    definition.body.profile = { PointF(0.0, 0.0), PointF(1.0, 2.0) };
+    // From the middle of the first system to the middle of the second one: two of four measures in each
+    const TextLine* line = addLine(definition, 8, 24);
+    ASSERT_EQ(line->spannerSegments().size(), size_t(2));
+
+    const SymbolLineGeometry& first = segmentOf(line, 0)->definedLine();
+    const SymbolLineGeometry& second = segmentOf(line, 1)->definedLine();
+    EXPECT_TRUE(first.hasStartCap && !first.hasEndCap);
+    EXPECT_TRUE(!second.hasStartCap && second.hasEndCap);
+    EXPECT_NEAR(first.from, 0.0, 1e-9);
+    EXPECT_NEAR(first.to, 0.5, 1e-9);
+    EXPECT_NEAR(second.from, 0.5, 1e-9);
+    EXPECT_NEAR(second.to, 1.0, 1e-9);
+
+    // Three systems, once there is a break in between
+    change([&]() {
+        m_score->tick2measure(Fraction(4, 1))->undoSetBreak(true, LayoutBreakType::LINE);
+    });
+    ASSERT_EQ(line->spannerSegments().size(), size_t(3));
+    const SymbolLineGeometry& middle = segmentOf(line, 1)->definedLine();
+    EXPECT_FALSE(middle.hasStartCap || middle.hasEndCap);
+    EXPECT_NEAR(middle.from, 0.5, 1e-9);
+    EXPECT_NEAR(middle.to, 0.75, 1e-9);
+}
+
+TEST_F(Engraving_TechniqueLineTests, endsStayAtTheirBeats)
+{
+    const TextLine* line = addLine(lineDefinition(), 2, 13);
+    const Symbol* end = addSymbol(textSymbol(u"x"), 13);
+    auto expectAtBeats = [&]() {
+        const Note* note = toChord(line->startSegment()->element(0))->upNote();
+        EXPECT_NEAR(boxOf(segmentOf(line)).left(), note->pagePos().x(), 0.2 * m_spatium);
+        const size_t last = line->spannerSegments().size() - 1; // the music may take a second system
+        EXPECT_NEAR(boxOf(segmentOf(line, last)).right(), boxOf(end).left() - 0.5 * m_spatium, 0.01 * m_spatium);
+    };
+    expectAtBeats();
+    change([&]() { m_score->firstMeasure()->undoChangeProperty(Pid::USER_STRETCH, 2.5); });
+    expectAtBeats();
+    change([&]() { m_score->insertMeasure(m_score->firstMeasure()); });
+    EXPECT_EQ(line->tick(), Fraction(6, 4));
+    expectAtBeats();
+}
+
+//---------------------------------------------------------
+//   Changes
+//---------------------------------------------------------
+
+TEST_F(Engraving_TechniqueLineTests, changedDefinitionAndUndo)
+{
+    const TextLine* line = addLine(lineDefinition(), 0, 6);
+    const RectF before = boxOf(segmentOf(line));
+
+    SymbolDefinition changed = lineDefinition(SymbolLineBody::Type::Double);
+    changed.body.gap = 3.0;
+    changed.placement = PlacementV::BELOW;
+    change([&]() {
+        m_score->undo(new ChangeSymbolDefinition(m_score.get(), u"line", std::make_shared<const SymbolDefinition>(changed)));
+    });
+    EXPECT_EQ(line->placement(), PlacementV::BELOW);
+    EXPECT_GT(boxOf(segmentOf(line)).height(), 3.0 * m_spatium);
+
+    m_score->undoRedo(true, nullptr);
+    EXPECT_EQ(line->placement(), PlacementV::ABOVE);
+    const RectF after = boxOf(segmentOf(line));
+    EXPECT_NEAR(after.y(), before.y(), 1e-6);
+    EXPECT_NEAR(after.height(), before.height(), 1e-6);
+}
+
+TEST_F(Engraving_TechniqueLineTests, thicknessCanBeDragged)
+{
+    SymbolDefinition definition = lineDefinition(SymbolLineBody::Type::Profile, SymbolLineCap::Type::None);
+    definition.body.profile = { PointF(0.0, 0.5), PointF(0.5, 1.0), PointF(1.0, 0.5) };
+    TextLine* line = addLine(definition, 0, 6);
+    TextLineBaseSegment* segment = static_cast<TextLineBaseSegment*>(line->frontSegment());
+    ASSERT_EQ(segment->gripsCount(), 6);
+    const std::vector<PointF> grips = segment->gripsPositions();
+    ASSERT_EQ(grips.size(), size_t(6));
+    EXPECT_NEAR(grips[4].y(), segment->pagePos().y() - 0.5 * m_spatium, 0.01 * m_spatium);
+
+    EditData data;
+    data.curGrip = Grip(4); // the point in the middle
+    m_score->startCmd(TranslatableString::untranslatable("Technique line tests"));
+    segment->startEdit(data);
+    toEngravingItem(segment)->startEditDrag(data);
+    data.evtDelta = PointF(0.0, -m_spatium);
+    toEngravingItem(segment)->editDrag(data);
+    toEngravingItem(segment)->endEditDrag(data);
+    m_score->endCmd();
+
+    EXPECT_NEAR(line->lineProfile()[1].y(), 3.0, 0.001);
+    EXPECT_NEAR(line->lineProfile()[0].y(), 0.5, 0.001);
+    // The definition is still what it was, and so are the other lines
+    EXPECT_NEAR(line->definition()->body.profile[1].y(), 1.0, 1e-9);
+
+    m_score->undoRedo(true, nullptr);
+    EXPECT_NEAR(line->lineProfile()[1].y(), 1.0, 0.001);
+}
+
+//---------------------------------------------------------
+//   Files
+//---------------------------------------------------------
+
+TEST_F(Engraving_TechniqueLineTests, linesSurviveSaving)
+{
+    TextLine* line = addLine(lineDefinition(SymbolLineBody::Type::Profile), 1, 20);
+    change([&]() {
+        line->undoChangeProperty(Pid::LINE_PROFILE, String(u"0 1 0.5 2.5 1 0"), PropertyFlags::NOSTYLE);
+        line->undoChangeProperty(Pid::PLACEMENT, PlacementV::BELOW, PropertyFlags::UNSTYLED);
+    });
+
+    const std::unique_ptr<MasterScore> reopened = saveAndReopen(m_score.get(), u"technique-lines.mscz");
+    ASSERT_TRUE(reopened);
+    const TextLine* found = firstLine(reopened.get());
+    ASSERT_TRUE(found && found->definition());
+    EXPECT_EQ(found->definitionId(), String(u"line"));
+    EXPECT_EQ(found->placement(), PlacementV::BELOW);
+    ASSERT_EQ(found->lineProfile().size(), size_t(3));
+    EXPECT_NEAR(found->lineProfile()[1].y(), 2.5, 1e-9);
+    ASSERT_EQ(found->spannerSegments().size(), line->spannerSegments().size());
+    for (size_t i = 0; i < line->spannerSegments().size(); ++i) {
+        EXPECT_NEAR(boxOf(segmentOf(found, i)).x(), boxOf(segmentOf(line, i)).x(), 0.01);
+        EXPECT_NEAR(boxOf(segmentOf(found, i)).y(), boxOf(segmentOf(line, i)).y(), 0.01);
+        EXPECT_NEAR(boxOf(segmentOf(found, i)).width(), boxOf(segmentOf(line, i)).width(), 0.01);
+    }
+
+    const std::string once = xmlOf(reopened.get());
+    const std::unique_ptr<MasterScore> again = saveAndReopen(reopened.get(), u"technique-lines-again.mscz");
+    EXPECT_EQ(xmlOf(again.get()), once);
+}
+
+TEST_F(Engraving_TechniqueLineTests, partsHaveTheLinesToo)
+{
+    addSymbol(textSymbol(u"pont."), 0);
+    addSymbol(textSymbol(u"tasto"), 6);
+    TextLine* line = addLine(lineDefinition(), 0, 6);
+    Score* part = TestUtils::createPart(m_score.get());
+    ASSERT_TRUE(part);
+    part->doLayout();
+    TextLine* inPart = firstLine(part);
+    ASSERT_TRUE(inPart && inPart->definition());
+    EXPECT_GT(segmentOf(inPart)->definedLine().length(), 0.0);
+
+    change([&]() { line->undoChangeProperty(Pid::LINE_PROFILE, String(u"0 1 1 2"), PropertyFlags::NOSTYLE); });
+    EXPECT_EQ(inPart->lineProfile().size(), size_t(2));
+}
+
+//! A selection of single items: symbols and lines, without the notes
+TEST_F(Engraving_TechniqueLineTests, chainCanBeCopied)
+{
+    Symbol* pont = addSymbol(textSymbol(u"pont."), 0);
+    Symbol* tasto = addSymbol(textSymbol(u"tasto"), 5);
+    TextLine* line = addLine(lineDefinition(), 0, 5);
+    m_score->deselectAll();
+    for (EngravingItem* item : std::vector<EngravingItem*> { pont, line->frontSegment(), tasto }) {
+        m_score->select(item, SelectType::ADD);
+    }
+    ASSERT_EQ(m_score->selection().mimeType(), String::fromAscii(mimeSymbolListFormat));
+    const ByteArray data = m_score->selection().mimeData();
+
+    const std::unique_ptr<MasterScore> other(ScoreRW::readScore(SCORE));
+    XmlReader reader(data);
+    ChordRest* target = toChordRest(other->tick2segment(Fraction(17, 4), false, SegmentType::ChordRest)->element(0));
+    other->startCmd(TranslatableString::untranslatable("Technique line tests"));
+    rw::RWRegister::reader()->pasteSymbols(reader, target);
+    other->endCmd();
+
+    std::vector<Fraction> ticks;
+    for (Segment* segment = other->firstSegment(SegmentType::ChordRest); segment; segment = segment->next1(SegmentType::ChordRest)) {
+        for (const EngravingItem* item : segment->annotations()) {
+            if (item->isSymbol() && toSymbol(item)->definition()) {
+                ticks.push_back(item->tick());
+            }
+        }
+    }
+    EXPECT_EQ(ticks, (std::vector<Fraction> { Fraction(17, 4), Fraction(22, 4) }));
+    const TextLine* pasted = firstLine(other.get());
+    ASSERT_TRUE(pasted && pasted->definition());
+    EXPECT_EQ(pasted->tick(), Fraction(17, 4));
+    EXPECT_EQ(pasted->tick2(), Fraction(22, 4));
+}
+
+//! Any line whose definition is not there is drawn as an ordinary one
+TEST_F(Engraving_TechniqueLineTests, lineWithoutDefinitionIsAnOrdinaryOne)
+{
+    TextLine* line = addLine(lineDefinition(), 0, 6);
+    change([&]() { m_score->undo(new ChangeSymbolDefinition(m_score.get(), u"line", nullptr)); });
+    EXPECT_FALSE(line->definition());
+    EXPECT_EQ(line->definitionId(), String(u"line"));
+    EXPECT_EQ(segmentOf(line)->npoints(), 2);
+}
+
+TEST_F(Engraving_TechniqueLineTests, noteAnchoredLineFollowsItsNotes)
+{
+    m_score->symbolLibrary()->merge({ std::make_shared<const SymbolDefinition>(lineDefinition()) });
+    Note* from = const_cast<Note*>(noteAt(0));
+    Note* to = const_cast<Note*>(noteAt(3));
+    NoteLine* line = Factory::createNoteLine(from);
+    line->setAnchor(Spanner::Anchor::NOTE);
+    line->setProperty(Pid::SYMBOL_DEFINITION, String(u"line"));
+    line->setStartElement(from);
+    line->setEndElement(to);
+    line->setTick(from->tick());
+    line->setTick2(to->tick());
+    line->setTrack(0);
+    line->setTrack2(0);
+    line->setParent(from);
+    change([&]() { m_score->undoAddElement(line); });
+
+    ASSERT_EQ(line->spannerSegments().size(), size_t(1));
+    const SymbolLineGeometry& geometry = segmentOf(line)->definedLine();
+    EXPECT_LT(geometry.end.y(), -m_spatium); // up to the higher note
+    EXPECT_GT(geometry.end.x(), m_spatium);
+    EXPECT_GT(boxOf(segmentOf(line)).height(), m_spatium);
+}
+
+//---------------------------------------------------------
+//   Export for official MuseScore Studio
+//---------------------------------------------------------
+
+TEST_F(Engraving_TechniqueLineTests, officialGetsLinesOrImages)
+{
+    SymbolDefinition plain = lineDefinition(SymbolLineBody::Type::Single, SymbolLineCap::Type::Hook);
+    plain.id = u"plain";
+    plain.placement = PlacementV::BELOW;
+    plain.body.dash = LineType::DASHED;
+    addLine(plain, 0, 6);
+    const TextLine* arrow = addLine(lineDefinition(), 9, 22);
+    std::vector<RectF> wanted;
+    for (const SpannerSegment* segment : arrow->spannerSegments()) {
+        wanted.push_back(boxOf(segment));
+    }
+    ASSERT_EQ(wanted.size(), size_t(2));
+
+    const OfficialExportReport report = OfficialLayoutBaker::bake(m_score.get());
+    EXPECT_EQ(report.dropped.at(DroppedFeature::SymbolsAsImages), 1);
+    EXPECT_EQ(report.unpinnedItems, 0);
+    const std::string xml = xmlOf(m_score.get());
+    for (const char* tag : { "<definition>", "SymbolDefinitions", "lineProfile" }) {
+        EXPECT_EQ(xml.find(tag), std::string::npos) << tag;
+    }
+
+    const std::unique_ptr<MasterScore> reopened = saveAndReopen(m_score.get(), u"technique-lines-official.mscz");
+    ASSERT_TRUE(reopened);
+    reopened->setOfficialCompat(true);
+    reopened->setLayoutAll();
+    reopened->doLayout();
+    const TextLine* line = firstLine(reopened.get());
+    ASSERT_TRUE(line);
+    EXPECT_EQ(line->lineStyle(), LineType::DASHED);
+    EXPECT_EQ(line->endHookType(), HookType::HOOK_90);
+    EXPECT_EQ(line->placement(), PlacementV::BELOW);
+
+    std::vector<RectF> images;
+    for (const EngravingItem* item : LayoutSnapshot::laidOutItems(reopened.get())) {
+        if (item->isImage()) {
+            images.push_back(boxOf(item));
+        }
+    }
+    ASSERT_EQ(images.size(), wanted.size());
+    for (size_t i = 0; i < images.size(); ++i) {
+        EXPECT_NEAR(images[i].x(), wanted[i].x(), 0.05 * m_spatium);
+        EXPECT_NEAR(images[i].y(), wanted[i].y(), 0.05 * m_spatium);
+        EXPECT_NEAR(images[i].right(), wanted[i].right(), 0.05 * m_spatium);
+    }
+}

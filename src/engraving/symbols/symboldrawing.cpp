@@ -21,6 +21,9 @@
  */
 #include "symboldrawing.h"
 
+#include <algorithm>
+#include <cmath>
+
 #include "draw/fontmetrics.h"
 #include "draw/types/transform.h"
 
@@ -82,6 +85,44 @@ SymbolDrawing::Params SymbolDrawing::params(const EngravingItem* item)
     return params;
 }
 
+Shape SymbolDrawing::symbolShape(const Symbol* symbol)
+{
+    const SymbolDefinitionPtr definition = symbol->definition();
+    if (!definition || definition->layers.empty()) {
+        return Shape(placeholder(symbol->spatium()), symbol);
+    }
+    const Shape upright = shape(definition->layers, params(symbol), symbol);
+    if (RealIsNull(symbol->symAngle())) {
+        return upright;
+    }
+    const Transform turn = Transform().rotate(symbol->symAngle());
+    Shape turned(Shape::Type::Composite);
+    for (const ShapeElement& element : upright.elements()) {
+        turned.add(turn.map(element), symbol);
+    }
+    return turned;
+}
+
+void SymbolDrawing::drawSymbol(const Symbol* symbol, Painter* painter)
+{
+    const SymbolDefinitionPtr definition = symbol->definition();
+    if (!definition || definition->layers.empty()) {
+        if (!symbol->score()->printing()) {
+            drawPlaceholder(symbol->spatium(), painter, symbol->configuration()->invisibleColor());
+        }
+        return;
+    }
+    const bool isTurned = !RealIsNull(symbol->symAngle());
+    if (isTurned) {
+        painter->save();
+        painter->rotate(symbol->symAngle());
+    }
+    draw(definition->layers, params(symbol), painter, symbol->curColor());
+    if (isTurned) {
+        painter->restore();
+    }
+}
+
 RectF SymbolDrawing::placeholder(double spatium)
 {
     return RectF(-spatium, -2.0 * spatium, 2.0 * spatium, 2.0 * spatium);
@@ -140,6 +181,16 @@ Shape SymbolDrawing::shape(const SymbolLayers& layers, const Params& params, con
     return shape;
 }
 
+double SymbolDrawing::opticalCenterY(const SymbolLayers& layers, const Params& params)
+{
+    for (const SymbolLayer& layer : layers) {
+        if (layer.type == SymbolLayer::Type::Text && RealIsNull(layer.angle)) {
+            return layer.pos.y() * params.spatium - FontMetrics(textFont(layer, params)).xHeight() * 0.5;
+        }
+    }
+    return shape(layers, params).bbox().center().y();
+}
+
 void SymbolDrawing::drawContent(const SymbolLayer& layer, const Params& params, Painter* painter, const Color& color)
 {
     switch (layer.type) {
@@ -192,4 +243,268 @@ void SymbolDrawing::draw(const SymbolLayers& layers, const Params& params, Paint
             painter->translate(-pos);
         }
     }
+}
+
+//---------------------------------------------------------
+//   Lines
+//---------------------------------------------------------
+
+static constexpr double CAP_GAP = 0.3; // spatium, between a symbol at the end of a line and the line
+static constexpr double ARROW_HALF_WIDTH = 0.4; // of the length of its head
+
+double SymbolLineGeometry::length() const
+{
+    return std::hypot(end.x() - start.x(), end.y() - start.y());
+}
+
+double SymbolDrawing::capLength(const SymbolLineCap& cap, const SymbolLineBody& body, const Params& params)
+{
+    switch (cap.type) {
+    case SymbolLineCap::Type::Arrow:
+        return std::abs(cap.size) * params.spatium * 0.9; // the line goes a little into the head
+    case SymbolLineCap::Type::Layers:
+        return shape(cap.layers, params).bbox().width() + CAP_GAP * params.spatium;
+    case SymbolLineCap::Type::OpenArrow:
+        // Two lines end where they meet the sides of the head
+        return body.type == SymbolLineBody::Type::Double ? body.gap * 0.5 / ARROW_HALF_WIDTH * params.spatium : 0.0;
+    case SymbolLineCap::Type::None:
+    case SymbolLineCap::Type::Hook:
+        break;
+    }
+    return 0.0;
+}
+
+//! On a line that runs along the x axis
+void SymbolDrawing::drawCap(const SymbolLineCap& cap, bool isStart, bool isBelow, double x, double lineWidth, const Params& params,
+                            Painter* painter, const Color& color)
+{
+    const double size = cap.size * params.spatium;
+    const double back = isStart ? std::abs(size) : -std::abs(size);
+    const double halfWidth = std::abs(size) * ARROW_HALF_WIDTH;
+
+    switch (cap.type) {
+    case SymbolLineCap::Type::None:
+        break;
+    case SymbolLineCap::Type::Arrow: {
+        PainterPath path;
+        path.moveTo(x, 0.0);
+        path.lineTo(x + back, -halfWidth);
+        path.lineTo(x + back, halfWidth);
+        path.closeSubpath();
+        painter->setNoPen();
+        painter->setBrush(Brush(color));
+        painter->drawPath(path);
+    } break;
+    case SymbolLineCap::Type::OpenArrow: {
+        const PointF points[] { PointF(x + back, -halfWidth), PointF(x, 0.0), PointF(x + back, halfWidth) };
+        painter->setPen(Pen(color, lineWidth, PenStyle::SolidLine, PenCapStyle::RoundCap, PenJoinStyle::MiterJoin));
+        painter->setBrush(BrushStyle::NoBrush);
+        painter->drawPolyline(points, 3);
+    } break;
+    case SymbolLineCap::Type::Hook: {
+        const double inside = isStart ? lineWidth * 0.5 : -lineWidth * 0.5;
+        const double overlap = size > 0.0 ? -lineWidth * 0.5 : lineWidth * 0.5;
+        const double sign = isBelow ? -1.0 : 1.0;
+        painter->setPen(Pen(color, lineWidth, PenStyle::SolidLine, PenCapStyle::FlatCap));
+        painter->drawLine(PointF(x + inside, overlap * sign), PointF(x + inside, size * sign));
+    } break;
+    case SymbolLineCap::Type::Layers: {
+        const RectF box = shape(cap.layers, params).bbox();
+        const double offset = isStart ? x - box.left() : x - box.right();
+        painter->translate(offset, 0.0);
+        draw(cap.layers, params, painter, color);
+        painter->translate(-offset, 0.0);
+    } break;
+    }
+    painter->setBrush(BrushStyle::NoBrush);
+}
+
+//! The dashes of a line, made to end with a whole one: (from, to) along the line
+static std::vector<std::pair<double, double> > dashes(LineType type, double length, double width)
+{
+    if (type == LineType::SOLID) {
+        return { { 0.0, length } };
+    }
+    const double dash = (type == LineType::DASHED ? 5.0 : 1.0) * width;
+    const double gap = (type == LineType::DASHED ? 5.0 : 1.5) * width;
+    if (length <= dash) {
+        return { { 0.0, length } };
+    }
+    const int count = std::clamp(int(std::lround((length + gap) / (dash + gap))), 2, 5000);
+    const double step = (length - dash) / (count - 1);
+    std::vector<std::pair<double, double> > result;
+    for (int i = 0; i < count; ++i) {
+        result.emplace_back(i * step, i * step + dash);
+    }
+    return result;
+}
+
+void SymbolDrawing::drawBody(const SymbolLineBody& body, const std::vector<PointF>& profile, const SymbolLineGeometry& line,
+                             double x1, double x2, const Params& params, Painter* painter, const Color& color)
+{
+    const double length = x2 - x1;
+    if (length <= 0.0) {
+        return;
+    }
+    const double spatium = params.spatium;
+    const double width = body.width * spatium;
+
+    switch (body.type) {
+    case SymbolLineBody::Type::None:
+        break;
+    case SymbolLineBody::Type::Single:
+    case SymbolLineBody::Type::Double: {
+        const bool isDouble = body.type == SymbolLineBody::Type::Double;
+        const double offset = isDouble ? body.gap * spatium * 0.5 : 0.0;
+        const bool isDotted = body.dash == LineType::DOTTED;
+        painter->setNoPen();
+        painter->setBrush(Brush(color));
+        for (const double y : isDouble ? std::vector<double> { -offset, offset } : std::vector<double> { 0.0 }) {
+            for (const auto& [from, to] : dashes(body.dash, length, width)) {
+                const RectF piece(x1 + from, y - width * 0.5, to - from, width);
+                if (isDotted) {
+                    painter->drawEllipse(piece);
+                } else {
+                    painter->drawRect(piece);
+                }
+            }
+        }
+        painter->setBrush(BrushStyle::NoBrush);
+    } break;
+    case SymbolLineBody::Type::Glyphs: {
+        const SymId id = SymNames::symIdByName(body.glyph);
+        const double mag = spatium / SPATIUM20;
+        const double advance = params.font && id != SymId::noSym ? params.font->advance(id, mag) : 0.0;
+        if (advance <= 0.0) {
+            break;
+        }
+        const int count = std::clamp(int(std::floor(length / advance + 1e-6)), 1, 5000);
+        const RectF box = params.font->bbox(id, mag);
+        double x = x1 + std::max(0.0, length - count * advance) * 0.5;
+        painter->setPen(color);
+        for (int i = 0; i < count; ++i, x += advance) {
+            params.font->draw(id, painter, mag, PointF(x, -box.center().y()));
+        }
+    } break;
+    case SymbolLineBody::Type::Profile: {
+        const int steps = profile.size() > 2 ? std::clamp(int(std::ceil(length / (0.25 * spatium))), 2, 2000) : 1;
+        std::vector<PointF> upper;
+        std::vector<PointF> lower;
+        for (int i = 0; i <= steps; ++i) {
+            const double t = double(i) / steps;
+            const double half = SymbolLineBody::thicknessAt(profile, line.from + (line.to - line.from) * t) * spatium * 0.5;
+            upper.emplace_back(x1 + length * t, -half);
+            lower.emplace_back(x1 + length * t, half);
+        }
+        upper.insert(upper.end(), lower.rbegin(), lower.rend());
+        painter->setNoPen();
+        painter->setBrush(Brush(color));
+        painter->drawPolygon(upper.data(), upper.size(), FillRule::WindingFill);
+        painter->setBrush(BrushStyle::NoBrush);
+    } break;
+    }
+}
+
+void SymbolDrawing::drawLine(const SymbolDefinition& definition, const SymbolLineGeometry& line, const Params& params,
+                             Painter* painter, const Color& color, const std::vector<PointF>& profile)
+{
+    const double length = line.length();
+    if (length <= 0.0) {
+        return;
+    }
+
+    painter->save();
+    painter->translate(line.start);
+    painter->rotate(std::atan2(line.end.y() - line.start.y(), line.end.x() - line.start.x()) * 180.0 / M_PI);
+
+    const double lineWidth = definition.body.width * params.spatium;
+    const double x1 = line.hasStartCap ? capLength(definition.startCap, definition.body, params) : 0.0;
+    const double x2 = length - (line.hasEndCap ? capLength(definition.endCap, definition.body, params) : 0.0);
+    drawBody(definition.body, profile.empty() ? definition.body.profile : profile, line, x1, x2, params, painter, color);
+    if (line.hasStartCap) {
+        drawCap(definition.startCap, true, line.isBelow, 0.0, lineWidth, params, painter, color);
+    }
+    if (line.hasEndCap) {
+        drawCap(definition.endCap, false, line.isBelow, length, lineWidth, params, painter, color);
+    }
+    painter->restore();
+}
+
+Shape SymbolDrawing::lineShape(const SymbolDefinition& definition, const SymbolLineGeometry& line, const Params& params,
+                               const std::vector<PointF>& profile, const EngravingItem* item)
+{
+    Shape result(Shape::Type::Composite);
+    const double length = line.length();
+    if (length <= 0.0) {
+        return result;
+    }
+
+    const double spatium = params.spatium;
+    const SymbolLineBody& body = definition.body;
+    const std::vector<PointF>& thickness = profile.empty() ? body.profile : profile;
+
+    auto halfHeightAt = [&](double t) {
+        switch (body.type) {
+        case SymbolLineBody::Type::None:
+            return 0.0;
+        case SymbolLineBody::Type::Single:
+            return body.width * spatium * 0.5;
+        case SymbolLineBody::Type::Double:
+            return (body.width + body.gap) * spatium * 0.5;
+        case SymbolLineBody::Type::Glyphs: {
+            const SymId id = SymNames::symIdByName(body.glyph);
+            return params.font && id != SymId::noSym ? params.font->bbox(id, spatium / SPATIUM20).height() * 0.5 : 0.0;
+        }
+        case SymbolLineBody::Type::Profile:
+            return SymbolLineBody::thicknessAt(thickness, line.from + (line.to - line.from) * t) * spatium * 0.5;
+        }
+        return 0.0;
+    };
+
+    // Short pieces, so that the shape follows a slope and a changing thickness
+    const bool isLevel = RealIsNull(line.end.y() - line.start.y());
+    const bool isEven = body.type != SymbolLineBody::Type::Profile;
+    const int pieces = isLevel && isEven ? 1 : std::clamp(int(std::ceil(length / spatium)), 1, 200);
+    const PointF step = (line.end - line.start) / double(pieces);
+    for (int i = 0; i < pieces; ++i) {
+        const PointF from = line.start + step * double(i);
+        const double half = std::max({ halfHeightAt(double(i) / pieces), halfHeightAt((i + 0.5) / pieces), halfHeightAt((i + 1.0) / pieces) });
+        result.add(RectF(from, from + step).normalized().adjusted(0.0, -half, 0.0, half), item);
+    }
+
+    const Transform turn = Transform().translate(line.start.x(), line.start.y())
+                           .rotate(std::atan2(line.end.y() - line.start.y(), line.end.x() - line.start.x()) * 180.0 / M_PI);
+    auto addCap = [&](const SymbolLineCap& cap, bool isStart) {
+        const double x = isStart ? 0.0 : length;
+        const double size = cap.size * spatium;
+        RectF box;
+        switch (cap.type) {
+        case SymbolLineCap::Type::None:
+            return;
+        case SymbolLineCap::Type::Arrow:
+        case SymbolLineCap::Type::OpenArrow:
+            box = RectF(isStart ? x : x - std::abs(size), -std::abs(size) * ARROW_HALF_WIDTH, std::abs(size),
+                        2.0 * std::abs(size) * ARROW_HALF_WIDTH);
+            break;
+        case SymbolLineCap::Type::Hook: {
+            const double width = body.width * spatium;
+            const double y = line.isBelow ? -size : size;
+            box = RectF(isStart ? x : x - width, std::min(0.0, y), width, std::abs(y));
+        } break;
+        case SymbolLineCap::Type::Layers:
+            for (const ShapeElement& element : shape(cap.layers, params).elements()) {
+                const RectF all = shape(cap.layers, params).bbox();
+                result.add(turn.map(element.translated(isStart ? x - all.left() : x - all.right(), 0.0)), item);
+            }
+            return;
+        }
+        result.add(turn.map(box), item);
+    };
+    if (line.hasStartCap) {
+        addCap(definition.startCap, true);
+    }
+    if (line.hasEndCap) {
+        addCap(definition.endCap, false);
+    }
+    return result;
 }

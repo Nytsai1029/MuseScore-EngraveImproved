@@ -33,6 +33,20 @@ namespace mu::engraving {
 class EngravingItem;
 class IEngravingFont;
 class MStyle;
+class Symbol;
+
+//! Where a line of the user runs: a part of it in one system, or all of it
+struct SymbolLineGeometry {
+    PointF start;
+    PointF end;
+    double from = 0.0; // which part of the whole line this is
+    double to = 1.0;
+    bool hasStartCap = true;
+    bool hasEndCap = true;
+    bool isBelow = false; // hooks point to the staff
+
+    double length() const;
+};
 
 //! Draws the layers of a symbol, and tells what space they take. For the score as well as for
 //! previews, where there is no item of the score
@@ -51,17 +65,35 @@ public:
     static RectF layerBBox(const SymbolLayer& layer, const Params& params);
     static Shape shape(const SymbolLayers& layers, const Params& params, const EngravingItem* item = nullptr);
     static void draw(const SymbolLayers& layers, const Params& params, muse::draw::Painter* painter, const Color& color);
+    //! A symbol of the score, with its own size and rotation. A placeholder if its definition is missing
+    static Shape symbolShape(const Symbol* symbol);
+    static void drawSymbol(const Symbol* symbol, muse::draw::Painter* painter);
 
-    //! Stands for a symbol whose definition is missing: on the screen only
-    static RectF placeholder(double spatium);
-    static void drawPlaceholder(double spatium, muse::draw::Painter* painter, const Color& color);
+    //! What a line beside the symbol should be level with: the middle of small letters, or of the drawing
+    static double opticalCenterY(const SymbolLayers& layers, const Params& params);
+
+    //! The profile is the one of the definition unless there is another one
+    static Shape lineShape(const SymbolDefinition& definition, const SymbolLineGeometry& line, const Params& params,
+                           const std::vector<PointF>& profile = {}, const EngravingItem* item = nullptr);
+    static void drawLine(const SymbolDefinition& definition, const SymbolLineGeometry& line, const Params& params,
+                         muse::draw::Painter* painter, const Color& color, const std::vector<PointF>& profile = {});
 
     //! A path of a layer in the units of the canvas
     static muse::draw::PainterPath scaledPath(const muse::draw::PainterPath& path, double scale);
 
 private:
+    //! Stands for a symbol whose definition is missing: on the screen only
+    static RectF placeholder(double spatium);
+    static void drawPlaceholder(double spatium, muse::draw::Painter* painter, const Color& color);
+
     //! The box without the position and the rotation of the layer
     static RectF contentBBox(const SymbolLayer& layer, const Params& params);
+    //! How much of the line the cap takes from its body, and draws itself
+    static double capLength(const SymbolLineCap& cap, const SymbolLineBody& body, const Params& params);
+    static void drawCap(const SymbolLineCap& cap, bool isStart, bool isBelow, double x, double lineWidth, const Params& params,
+                        muse::draw::Painter* painter, const Color& color);
+    static void drawBody(const SymbolLineBody& body, const std::vector<PointF>& profile, const SymbolLineGeometry& line, double x1,
+                         double x2, const Params& params, muse::draw::Painter* painter, const Color& color);
     static void drawContent(const SymbolLayer& layer, const Params& params, muse::draw::Painter* painter,
                             const Color& color);
 };
