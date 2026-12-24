@@ -120,6 +120,10 @@ public:
     //! Where the frame ends
     Fraction boxEnd() const;
     bool hasContinuation() const { return boxEnd() < tick2(); }
+    //! For how many measures it goes on after the frame. What is left of the one in which the frame ends is the first
+    int continuationMeasures() const;
+    void undoSetContinuationMeasures(int measures);
+    static Fraction endOfContinuation(const Score* score, const Fraction& boxEnd, int measures);
 
     Spatium top() const { return m_top; }
     Spatium bottom() const { return m_bottom; }

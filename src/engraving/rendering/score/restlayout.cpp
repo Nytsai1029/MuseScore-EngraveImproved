@@ -231,7 +231,7 @@ void RestLayout::resolveRestVSChord(std::vector<Rest*>& rests, std::vector<Chord
                             : chordShape.verticalClearance(restShape);
             } else {
                 Note* limitNote = restAbove ? chord->upNote() : chord->downNote();
-                RectF noteShape = limitNote->symBbox(limitNote->noteHead()).translated(limitNote->pos());
+                RectF noteShape = limitNote->headBBox().translated(limitNote->pos());
                 clearance = restAbove ? noteShape.top() - restShape.bottom() : restShape.top() - noteShape.bottom();
                 minRestToChordClearance = 0.0;
             }

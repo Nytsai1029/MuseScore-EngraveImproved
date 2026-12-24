@@ -36,15 +36,18 @@
 #include "dom/barline.h"
 #include "dom/beam.h"
 #include "dom/chord.h"
+#include "dom/drumset.h"
 #include "dom/factory.h"
 #include "dom/hairpin.h"
 #include "dom/image.h"
+#include "dom/instrument.h"
 #include "dom/keysig.h"
 #include "dom/layoutbreak.h"
 #include "dom/measure.h"
 #include "dom/musicshape.h"
 #include "dom/note.h"
 #include "dom/page.h"
+#include "dom/part.h"
 #include "dom/score.h"
 #include "dom/segment.h"
 #include "dom/slur.h"
@@ -87,6 +90,7 @@ void ForkFeatureConverter::convert()
     pinDirections();
     convertSymbols();
     convertLines();
+    convertNoteheads();
     stripStyle();
     stripItems();
 }
@@ -293,6 +297,37 @@ void ForkFeatureConverter::convertLines()
         }
         line->unlink();
         delete line;
+    }
+}
+
+//! A picture of the user's notehead, attached to the note, whose own notehead is hidden
+void ForkFeatureConverter::convertNoteheads()
+{
+    std::vector<Note*> notes;
+    forEachItem(m_score, [&notes](EngravingItem* item) {
+        if (item->isNote() && toNote(item)->headDefinition()) {
+            notes.push_back(toNote(item));
+        }
+    });
+    // All of the pictures first: the notes of a cluster are drawn as one
+    for (Note* note : notes) {
+        addImageOf(note, note);
+        m_report.addDropped(DroppedFeature::SymbolsAsImages);
+    }
+    for (Note* note : notes) {
+        // The dots, the accidental and what is attached to the note are shown as before
+        note->EngravingItem::setVisible(false);
+        note->setProperty(Pid::SYMBOL_DEFINITION, String());
+    }
+
+    // A note that has its notehead from its drum has none of its own to take away
+    for (Part* part : m_score->parts()) {
+        for (const auto& pair : part->instruments()) {
+            Drumset* drumset = pair.second->useDrumset() ? pair.second->drumset() : nullptr;
+            for (int pitch = 0; drumset && pitch < DRUM_INSTRUMENTS; ++pitch) {
+                drumset->drum(pitch).headDefinitionId = String();
+            }
+        }
     }
 }
 

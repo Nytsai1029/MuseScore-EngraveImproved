@@ -23,8 +23,11 @@
 
 #include <algorithm>
 
+#include "../dom/drumset.h"
 #include "../dom/engravingitem.h"
+#include "../dom/instrument.h"
 #include "../dom/masterscore.h"
+#include "../dom/part.h"
 #include "../dom/utils.h"
 
 #include "symboldefinitionrw.h"
@@ -148,6 +151,16 @@ std::set<String> SymbolLibrary::usedIds(Score* score)
             ids.insert(id);
         }
     });
+    for (const Part* part : score->parts()) {
+        for (const auto& pair : part->instruments()) {
+            const Drumset* drumset = pair.second->useDrumset() ? pair.second->drumset() : nullptr;
+            for (int pitch = 0; drumset && pitch < DRUM_INSTRUMENTS; ++pitch) {
+                if (drumset->isValid(pitch) && !drumset->headDefinitionId(pitch).empty()) {
+                    ids.insert(drumset->headDefinitionId(pitch));
+                }
+            }
+        }
+    }
     return ids;
 }
 
@@ -158,6 +171,7 @@ String mu::engraving::symbolDefinitionIdOf(const EngravingItem* item)
     case ElementType::TEXTLINE:
     case ElementType::NOTELINE:
     case ElementType::MUSIC_SHAPE:
+    case ElementType::NOTE:
         return item->getProperty(Pid::SYMBOL_DEFINITION).value<String>();
     default:
         return String();

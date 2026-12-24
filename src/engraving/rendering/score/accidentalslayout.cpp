@@ -280,7 +280,8 @@ void AccidentalsLayout::createChordsShape(AccidentalsLayoutContext& ctx)
             if (noteSym == SymId::noSym) {
                 noteSym = note->noteHead();
             }
-            ctx.chordsShape.add(note->symShapeWithCutouts(noteSym).translate(note->pos() + chordPos));
+            const Shape head = note->headDefinition() ? Shape(note->headBBox(), note) : note->symShapeWithCutouts(noteSym);
+            ctx.chordsShape.add(head.translated(note->pos() + chordPos));
         }
         const Stem* stem = chord->stem();
         if (stem && stem->addToSkyline()) {

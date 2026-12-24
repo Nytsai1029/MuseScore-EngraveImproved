@@ -57,6 +57,8 @@ struct DrumInstrument {
     std::array<SymId, int(NoteHeadType::HEAD_TYPES)> noteheads
         = { SymId::noteheadWhole, SymId::noteheadHalf, SymId::noteheadBlack, SymId::noteheadDoubleWhole };
 
+    String headDefinitionId;    ///< a notehead of the user, which is shown instead
+
     int line = 0;               ///< place notehead onto this line
     DirectionV stemDirection = DirectionV::AUTO;
 
@@ -79,6 +81,7 @@ struct DrumInstrument {
         return name == other.name
                && notehead == other.notehead
                && noteheads == other.noteheads
+               && headDefinitionId == other.headDefinitionId
                && line == other.line
                && stemDirection == other.stemDirection
                && voice == other.voice
@@ -103,6 +106,7 @@ public:
     bool isValid(int pitch) const;
     NoteHeadGroup noteHead(int pitch) const { return m_drums[pitch].notehead; }
     SymId noteHeads(int pitch, NoteHeadType t) const { return m_drums[pitch].noteheads[int(t)]; }
+    const String& headDefinitionId(int pitch) const { return m_drums[pitch].headDefinitionId; }
     int line(int pitch) const { return m_drums[pitch].line; }
     int voice(int pitch) const { return m_drums[pitch].voice; }
     DirectionV stemDirection(int pitch) const { return m_drums[pitch].stemDirection; }
@@ -122,7 +126,8 @@ public:
     // instead return the "first valid pitch" (i.e. the lowest used midi note)
     int defaultPitchForLine(int line) const;
 
-    void save(XmlWriter&) const;
+    //! Not for official MuseScore Studio: \p withDefinitions
+    void save(XmlWriter&, bool withDefinitions = true) const;
     void loadDrum(XmlReader&);
     bool readDrumProperties(XmlReader&, int);
     void clear();

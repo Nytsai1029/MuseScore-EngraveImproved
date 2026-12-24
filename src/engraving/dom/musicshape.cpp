@@ -309,7 +309,9 @@ SymbolDefinitionPtr MusicShape::continuationLine() const
     static const SymbolDefinitionPtr plainArrow = []() {
         auto definition = std::make_shared<SymbolDefinition>();
         definition->kind = SymbolKind::Line;
+        definition->body.width = 0.35; // it runs along the middle staff line, and has to stand out from it
         definition->endCap.type = SymbolLineCap::Type::Arrow;
+        definition->endCap.size = 1.75;
         return definition;
     }();
     return plainArrow;
@@ -319,6 +321,34 @@ Fraction MusicShape::boxEnd() const
 {
     const Fraction end = tick() + m_boxTicks;
     return m_boxTicks > Fraction(0, 1) && end < tick2() ? end : tick2();
+}
+
+Fraction MusicShape::endOfContinuation(const Score* score, const Fraction& boxEnd, int measures)
+{
+    Fraction end = boxEnd;
+    const Measure* measure = score->tick2measure(boxEnd);
+    for (int i = 0; measure && i < measures; ++i, measure = measure->nextMeasure()) {
+        end = measure->endTick();
+    }
+    return end;
+}
+
+int MusicShape::continuationMeasures() const
+{
+    int measures = 0;
+    for (const Measure* measure = score()->tick2measure(boxEnd()); measure && measure->tick() < tick2() && hasContinuation();
+         measure = measure->nextMeasure()) {
+        ++measures;
+    }
+    return measures;
+}
+
+void MusicShape::undoSetContinuationMeasures(int measures)
+{
+    const Fraction frameEnd = boxEnd();
+    const Fraction end = endOfContinuation(score(), frameEnd, measures);
+    undoChangeProperty(Pid::BOX_TICKS, end > frameEnd ? frameEnd - tick() : Fraction(0, 1));
+    undoChangeProperty(Pid::SPANNER_TICKS, end - tick());
 }
 
 staff_idx_t MusicShape::staffIdx2() const

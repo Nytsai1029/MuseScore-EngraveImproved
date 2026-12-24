@@ -31,13 +31,18 @@
 #include "engraving/dom/factory.h"
 #include "engraving/dom/masterscore.h"
 #include "engraving/dom/measure.h"
+#include "engraving/dom/musicshape.h"
 #include "engraving/dom/mscore.h"
 #include "engraving/dom/note.h"
 #include "engraving/dom/ottava.h"
 #include "engraving/dom/parenthesis.h"
 #include "engraving/dom/segment.h"
 #include "engraving/dom/slur.h"
+#include "engraving/dom/symbol.h"
+#include "engraving/dom/textline.h"
 #include "engraving/dom/undo.h"
+#include "engraving/symbols/symbolinsertion.h"
+#include "engraving/symbols/symbollibrary.h"
 
 #include "notation/internal/notation.h"
 #include "notation/view/engravingoptions/engravingpreviewrenderer.h"
@@ -47,6 +52,7 @@
 #include "models/notation/lines/ottavasettingsmodel.h"
 #include "models/notation/lines/slurandtiesettingsmodel.h"
 #include "models/notation/parentheses/parenthesissettingsmodel.h"
+#include "models/notation/symbols/usersymbolsettingsmodel.h"
 
 #include "mocks/globalcontextmock.h"
 #include "mocks/interactivemock.h"
@@ -436,4 +442,147 @@ TEST_F(Inspector_ModelsTests, SlurSettingsModelAsksBeforeSwitchingToFlatMiddleWi
     EXPECT_EQ(slur->curveMode(), Slur::CurveMode::FlatMiddle);
     EXPECT_FALSE(slur->multiBezierEnabled());
     EXPECT_TRUE(score->undoStack()->canUndo());
+}
+
+class Inspector_UserSymbolTests : public Inspector_ModelsTests
+{
+protected:
+    void SetUp() override
+    {
+        Inspector_ModelsTests::SetUp();
+        ASSERT_TRUE(m_renderer.setMusic(QStringLiteral("c''4 d''4 e''4 f''4 | c''4 d''4 e''4 f''4 | c''4 d''4 e''4 f''4")));
+        m_score = const_cast<MasterScore*>(m_renderer.score());
+        m_score->doLayout();
+        m_notation = bindScore(m_score);
+        m_place.beats = { Fraction(0, 4), Fraction(3, 4) };
+        m_place.end = Fraction(4, 4);
+        m_model = std::make_unique<UserSymbolSettingsModel>(nullptr, &m_repository);
+        m_model->init();
+    }
+
+    SymbolDefinitionPtr define(const String& id, SymbolKind kind)
+    {
+        SymbolDefinition definition;
+        definition.id = id;
+        definition.name = id;
+        definition.kind = kind;
+        SymbolLayer layer;
+        layer.glyph = u"stringsDownBow";
+        definition.layers = { layer };
+        m_score->symbolLibrary()->setDefinition(std::make_shared<const SymbolDefinition>(definition));
+        return m_score->symbolLibrary()->definition(id);
+    }
+
+    template<typename Func>
+    auto change(Func func)
+    {
+        m_score->startCmd(TranslatableString::untranslatable("User symbol tests"));
+        auto result = func();
+        m_score->endCmd();
+        return result;
+    }
+
+    void select(const QList<EngravingItem*>& items) { m_repository.updateElementList(items, SelState::LIST); }
+
+    static InspectorModelType modelTypeOf(const EngravingItem* item)
+    {
+        return AbstractInspectorModel::modelTypeByElementKey(AbstractInspectorModel::makeKey(item));
+    }
+
+    EngravingPreviewRenderer m_renderer { nullptr };
+    MasterScore* m_score = nullptr;
+    std::shared_ptr<Notation> m_notation;
+    ElementRepositoryService m_repository { nullptr };
+    SymbolInsertion::Place m_place;
+    std::unique_ptr<UserSymbolSettingsModel> m_model;
+};
+
+TEST_F(Inspector_UserSymbolTests, SettingsOfASymbol)
+{
+    const SymbolDefinitionPtr bow = define(u"bow", SymbolKind::Symbol);
+    EngravingItem* symbol = change([&]() { return SymbolInsertion::addSymbols(m_score, m_place, { bow }).front(); });
+    Symbol* ordinary = Factory::createSymbol(symbol->parentItem());
+    EXPECT_EQ(modelTypeOf(symbol), InspectorModelType::TYPE_USER_SYMBOL);
+    EXPECT_EQ(modelTypeOf(ordinary), InspectorModelType::TYPE_SYMBOL);
+    delete ordinary;
+
+    select({ symbol });
+    EXPECT_EQ(m_model->title(), QString("bow"));
+    EXPECT_TRUE(m_model->canEditSymbol());
+    EXPECT_TRUE(m_model->placement()->isVisible());
+    EXPECT_FALSE(m_model->placement()->isModified());
+    EXPECT_FALSE(m_model->lineAnchor()->isVisible());
+    EXPECT_FALSE(m_model->continuation()->isVisible());
+
+    m_model->placement()->setValue(int(PlacementV::BELOW));
+    EXPECT_TRUE(symbol->placeBelow());
+    EXPECT_TRUE(m_model->placement()->isModified());
+    m_model->placement()->resetToDefault();
+    EXPECT_TRUE(symbol->placeAbove()); // where the definition says
+    EXPECT_FALSE(m_model->placement()->isModified());
+
+    m_model->size()->setValue(150);
+    EXPECT_DOUBLE_EQ(toSymbol(symbol)->symbolsSize(), 1.5);
+
+    EXPECT_CALL(*m_interactive, open(_)).WillOnce([](const UriQuery& uri) {
+        EXPECT_EQ(uri.param("symbolId").toString(), "bow");
+        return async::make_promise<Val>([](auto resolve, auto) { return resolve(Val()); });
+    });
+    m_model->interactive.set(m_interactive);
+    m_model->editSymbol();
+}
+
+TEST_F(Inspector_UserSymbolTests, SettingsOfALine)
+{
+    const SymbolDefinitionPtr definition = define(u"line", SymbolKind::Line);
+    EngravingItem* line = change([&]() { return SymbolInsertion::addLine(m_score, m_place, definition); });
+    EngravingItem* segment = toTextLine(line)->frontSegment();
+    EXPECT_EQ(modelTypeOf(segment), InspectorModelType::TYPE_USER_SYMBOL);
+
+    select({ segment });
+    ASSERT_FALSE(m_model->isEmpty());
+    EXPECT_TRUE(m_model->lineAnchor()->isVisible());
+    EXPECT_FALSE(m_model->size()->isVisible());
+    EXPECT_FALSE(m_model->hasOwnForm());
+
+    change([&]() { return line->undoChangeProperty(Pid::LINE_PROFILE, String(u"0,0 1,1")), 0; });
+    m_model->onNotationChanged({ Pid::LINE_PROFILE }, {});
+    EXPECT_TRUE(m_model->hasOwnForm());
+    m_model->resetForm();
+    EXPECT_FALSE(m_model->hasOwnForm());
+
+    m_model->lineAnchor()->setValue(int(Spanner::Anchor::NOTE));
+    EXPECT_TRUE(m_score->spanner().empty());
+    EngravingItem* selected = m_score->selection().element();
+    ASSERT_TRUE(selected && selected->isNoteLineSegment()); // the new one is selected in place of the old one
+    EXPECT_EQ(modelTypeOf(selected), InspectorModelType::TYPE_USER_SYMBOL);
+
+    select({ selected });
+    EXPECT_FALSE(m_model->placement()->isVisible()); // it goes from note to note
+    m_model->lineAnchor()->setValue(int(Spanner::Anchor::SEGMENT));
+    EXPECT_EQ(m_score->spanner().size(), 1u);
+}
+
+TEST_F(Inspector_UserSymbolTests, SettingsOfABox)
+{
+    const SymbolDefinitionPtr definition = define(u"box", SymbolKind::Shape);
+    MusicShape* box = change([&]() { return SymbolInsertion::addShape(m_score, m_place, definition); });
+    EXPECT_EQ(modelTypeOf(box->frontSegment()), InspectorModelType::TYPE_USER_SYMBOL);
+
+    select({ box->frontSegment() });
+    EXPECT_FALSE(m_model->placement()->isVisible());
+    EXPECT_TRUE(m_model->isAutoHeight()->isVisible());
+    EXPECT_TRUE(m_model->isAutoHeight()->value().toBool());
+    EXPECT_EQ(m_model->continuation()->value().toInt(), 0);
+    EXPECT_FALSE(m_model->continuation()->isModified());
+
+    m_model->continuation()->setValue(2);
+    EXPECT_EQ(box->tick2(), Fraction(3, 1));
+    EXPECT_EQ(m_model->continuation()->value().toInt(), 2);
+    EXPECT_TRUE(m_model->continuation()->isModified());
+    m_model->continuation()->resetToDefault();
+    EXPECT_EQ(box->tick2(), Fraction(1, 1));
+
+    m_model->isAutoHeight()->setValue(false);
+    EXPECT_FALSE(box->isAutoHeight());
 }

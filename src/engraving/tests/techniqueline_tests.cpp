@@ -24,6 +24,7 @@
 #include <cmath>
 #include <memory>
 
+#include "draw/utils/pathrecorder.h"
 #include "global/io/buffer.h"
 
 #include "dom/chord.h"
@@ -42,6 +43,8 @@
 #include "infrastructure/mscwriter.h"
 #include "officialexport/layoutsnapshot.h"
 #include "officialexport/officiallayoutbaker.h"
+#include "rendering/single/singledraw.h"
+#include "rendering/single/singlelayout.h"
 #include "rw/mscsaver.h"
 #include "rw/rwregister.h"
 #include "rw/xmlreader.h"
@@ -52,6 +55,7 @@
 #include "utils/testutils.h"
 
 using namespace muse;
+using namespace muse::draw;
 using namespace mu::engraving;
 
 static const String SCORE(u"symbols_data/twoParts.mscx"); // four measures of four quarters in each of two systems
@@ -504,6 +508,19 @@ TEST_F(Engraving_TechniqueLineTests, noteAnchoredLineFollowsItsNotes)
 //---------------------------------------------------------
 //   Export for official MuseScore Studio
 //---------------------------------------------------------
+
+TEST_F(Engraving_TechniqueLineTests, paletteShowsTheLine)
+{
+    using namespace mu::engraving::rendering::single;
+    const std::unique_ptr<TextLine> line(addLine(lineDefinition(SymbolLineBody::Type::Double), 0, 4)->clone());
+    line->eraseSpannerSegments();
+    SingleLayout::layoutItem(line.get()); // no music around it
+
+    const EngravingItem* segment = line->frontSegment();
+    EXPECT_GT(line->ldata()->bbox().width(), 5.0 * m_spatium);
+    const PathRecorder::Items drawn = PathRecorder::record([segment](Painter* painter) { SingleDraw::drawItem(segment, painter); }, DPI);
+    EXPECT_EQ(drawn.size(), 3u); // two lines and the head of the arrow
+}
 
 TEST_F(Engraving_TechniqueLineTests, officialGetsLinesOrImages)
 {

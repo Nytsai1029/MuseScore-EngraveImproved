@@ -2646,6 +2646,9 @@ double SlurTieLayout::noteOpticalCenterForTie(const Note* note, bool up)
                         + 0.5 * (noteWidth - singleSlashWidth);
         return up ? note->ldata()->bbox().right() - center : note->ldata()->bbox().left() + center;
     }
+    if (note->headDefinition()) {
+        return note->headBBox().center().x();
+    }
     SymId symId = note->ldata()->cachedNoteheadSym.value();
     PointF cutOutLeft = note->symSmuflAnchor(symId, up ? SmuflAnchorId::cutOutNW : SmuflAnchorId::cutOutSW);
     PointF cutOutRight = note->symSmuflAnchor(symId, up ? SmuflAnchorId::cutOutNE : SmuflAnchorId::cutOutSE);

@@ -86,6 +86,8 @@ class MeasureNumber;
 class MeasureRepeat;
 
 class NoteHead;
+class MusicShape;
+class MusicShapeSegment;
 class NoteLine;
 
 class Ornament;
@@ -203,6 +205,8 @@ public:
     static void layout(Lyrics* item, const Context& ctx);
 
     static void layout(NoteHead* item, const Context& ctx);
+    static void layout(MusicShape* item, const Context& ctx);
+    static void layout(MusicShapeSegment* item, const Context& ctx);
     static void layout(NoteLine* item, const Context& ctx);
 
     static void layout(Marker* item, const Context& ctx);

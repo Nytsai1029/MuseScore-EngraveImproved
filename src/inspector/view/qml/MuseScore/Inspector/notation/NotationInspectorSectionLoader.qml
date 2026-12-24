@@ -152,6 +152,7 @@ Loader {
             case Inspector.TYPE_SYMBOL: return symbolComp
             case Inspector.TYPE_PLAY_COUNT_TEXT: return playCountTextComp
             case Inspector.TYPE_PARENTHESIS: return parenthesisComp
+            case Inspector.TYPE_USER_SYMBOL: return userSymbolComp
             }
 
             return null
@@ -393,6 +394,11 @@ Loader {
     Component {
         id: symbolComp
         SymbolSettings {}
+    }
+
+    Component {
+        id: userSymbolComp
+        UserSymbolSettings {}
     }
 
     Component {

@@ -24,6 +24,8 @@
 
 #include "containers.h"
 
+#include "../symbols/symboldefinition.h"
+
 #include "engravingitem.h"
 #include "noteevent.h"
 #include "noteval.h"
@@ -441,6 +443,20 @@ public:
     SymId noteHead() const;
     bool isNoteName() const;
 
+    //! The notehead of the user it has: its id in the library of the score, or empty
+    const String& headDefinitionId() const { return m_headDefinitionId; }
+    //! What is drawn in place of the glyph of noteHead(): its own one, or the one of its drum.
+    //! Nothing for an ordinary notehead, and in tablature
+    SymbolDefinitionPtr headDefinition() const;
+    const SymbolHead& definedHead(const SymbolDefinition& definition) const;
+    //! One notehead stands for all the notes of the chord that have the same definition. The highest one shows it
+    bool isInCluster() const;
+    bool isHiddenInCluster() const;
+    //! From the highest to the lowest note of the cluster. 0 if it is not the highest one, or in none
+    double clusterHeight() const;
+    //! Whatever it is drawn by, relative to the note
+    RectF headBBox() const;
+
     void updateFrettingForTiesAndBends();
     bool shouldHideFret() const;
     bool shouldForceShowFret() const;
@@ -512,6 +528,7 @@ private:
 
     NoteHeadScheme m_headScheme = NoteHeadScheme::HEAD_AUTO;
     NoteHeadGroup m_headGroup = NoteHeadGroup::HEAD_NORMAL;
+    String m_headDefinitionId;
     NoteHeadType m_headType = NoteHeadType::HEAD_AUTO;
 
     VeloType m_veloType = VeloType::USER_VAL;

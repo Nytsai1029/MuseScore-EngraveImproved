@@ -25,6 +25,7 @@
 #include <cmath>
 #include <memory>
 
+#include "draw/utils/pathrecorder.h"
 #include "global/io/buffer.h"
 
 #include "dom/chord.h"
@@ -46,6 +47,8 @@
 #include "officialexport/layoutsnapshot.h"
 #include "officialexport/officiallayoutbaker.h"
 #include "rendering/score/horizontalspacing.h"
+#include "rendering/single/singledraw.h"
+#include "rendering/single/singlelayout.h"
 #include "rw/mscsaver.h"
 #include "rw/rwregister.h"
 #include "rw/xmlreader.h"
@@ -55,6 +58,7 @@
 #include "utils/testutils.h"
 
 using namespace muse;
+using namespace muse::draw;
 using namespace mu::engraving;
 
 static const String SCORE(u"symbols_data/twoParts.mscx"); // four measures of four quarters in each of two systems
@@ -313,6 +317,22 @@ TEST_F(Engraving_MusicShapeTests, continuationTellsHowLongToRepeat)
     // It ends before the first note after it
     const MusicShapeSegment* last = toMusicShapeSegment(shape->spannerSegments()[1]);
     EXPECT_LT(last->pagePos().x() + second.continuation.end.x(), boundsOf(chordAt(24)).left());
+}
+
+TEST_F(Engraving_MusicShapeTests, continuationCanBeCountedInMeasures)
+{
+    MusicShape* shape = addShape(SymbolShapeStyle(), 1, 3); // within the first measure
+    EXPECT_EQ(shape->continuationMeasures(), 0);
+    for (const auto& [measures, end] : std::vector<std::pair<int, int> > { { 1, 4 }, { 3, 12 }, { 2, 8 }, { 0, 3 }, { 8, 32 } }) {
+        change([&, count = measures]() { shape->undoSetContinuationMeasures(count); });
+        EXPECT_EQ(shape->tick2(), Fraction(end, 4));
+        EXPECT_EQ(shape->boxEnd(), Fraction(3, 4)); // the frame stays
+        EXPECT_EQ(shape->hasContinuation(), measures > 0);
+        EXPECT_EQ(shape->continuationMeasures(), measures);
+    }
+    m_score->undoRedo(true, nullptr);
+    EXPECT_EQ(shape->continuationMeasures(), 0);
+    EXPECT_EQ(shape->tick2(), Fraction(3, 4));
 }
 
 TEST_F(Engraving_MusicShapeTests, boxOverTwoStavesReachesDown)
@@ -578,6 +598,31 @@ TEST_F(Engraving_MusicShapeTests, addAndRemoveRestoreTheLayout)
     const std::vector<double> after = positions();
     for (size_t i = 0; i < before.size(); ++i) {
         EXPECT_NEAR(after[i], before[i], 1e-6);
+    }
+}
+
+TEST_F(Engraving_MusicShapeTests, paletteShowsThem)
+{
+    using namespace mu::engraving::rendering::single;
+    SymbolShapeStyle filled = contourStyle({ PointF(0.0, 1.0), PointF(0.5, 3.0), PointF(1.0, 1.0) });
+    filled.fillOpacity = 0.5;
+    struct Case {
+        SymbolShapeStyle style;
+        double height;
+        size_t parts;
+    };
+    for (const Case& test : { Case { SymbolShapeStyle(), 4.0, 1 }, Case { filled, 2.0, 2 } }) {
+        const std::unique_ptr<MusicShape> shape(addShape(test.style, 0, 4)->clone());
+        shape->eraseSpannerSegments();
+        SingleLayout::layoutItem(shape.get()); // no music around it
+
+        ASSERT_EQ(shape->spannerSegments().size(), 1u);
+        const EngravingItem* segment = shape->frontSegment();
+        EXPECT_NEAR(shape->ldata()->bbox().height(), (test.height + test.style.strokeWidth) * m_spatium, 0.02 * m_spatium);
+        EXPECT_GT(shape->ldata()->bbox().width(), 5.0 * m_spatium);
+        const PathRecorder::Items drawn = PathRecorder::record([segment](Painter* painter) { SingleDraw::drawItem(segment, painter); }, DPI);
+        EXPECT_EQ(drawn.size(), test.parts);
+        EXPECT_NEAR(PathRecorder::boundingRect(drawn).height(), shape->ldata()->bbox().height(), 0.1 * m_spatium);
     }
 }
 

@@ -95,7 +95,7 @@ int Drumset::defaultPitchForLine(int val) const
 //   save
 //---------------------------------------------------------
 
-void Drumset::save(XmlWriter& xml) const
+void Drumset::save(XmlWriter& xml, bool withDefinitions) const
 {
     xml.tag("percussionPanelColumns", m_percussionPanelColumns);
     for (int i = 0; i < DRUM_INSTRUMENTS; ++i) {
@@ -113,6 +113,9 @@ void Drumset::save(XmlWriter& xml) const
                 xml.tag(TConv::toXml(NoteHeadType(j)), SymNames::nameForSymId(noteHeads(i, NoteHeadType(j))));
             }
             xml.endElement();
+        }
+        if (withDefinitions && !headDefinitionId(i).empty()) {
+            xml.tag("headDefinition", headDefinitionId(i));
         }
         xml.tag("line", line(i));
         xml.tag("voice", voice(i));
@@ -164,6 +167,8 @@ bool Drumset::readDrumProperties(XmlReader& e, int pitch)
 
             m_drums[pitch].noteheads[noteType] = SymNames::symIdByName(e.readAsciiText());
         }
+    } else if (tag == "headDefinition") {
+        m_drums[pitch].headDefinitionId = e.readText();
     } else if (tag == "line") {
         m_drums[pitch].line = e.readInt();
     } else if (tag == "voice") {

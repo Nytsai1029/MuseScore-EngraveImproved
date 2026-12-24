@@ -729,6 +729,29 @@ void SymbolDrawing::drawShape(const SymbolDefinition& definition, const SymbolSh
     }
 }
 
+SymbolShapeGeometry SymbolDrawing::sampleShape(const SymbolShapeStyle& style, const RectF& area, double continuationLength,
+                                               double spatium)
+{
+    SymbolShapeGeometry geometry;
+    if (style.type == SymbolShapeStyle::Type::Box) {
+        geometry.box = area;
+        geometry.hasBox = true;
+        geometry.hasContinuation = continuationLength > 0.0;
+        geometry.continuation.start = PointF(area.right(), area.center().y());
+        geometry.continuation.end = geometry.continuation.start + PointF(continuationLength, 0.0);
+        return geometry;
+    }
+
+    for (const PointF& point : style.points) {
+        geometry.points.push_back(area.topLeft() + PointF(point.x() * area.width(), point.y() * spatium));
+    }
+    geometry.strokes = { contourCurve(geometry.points, style.closed, style.curved) };
+    if (style.fillOpacity > 0.0) {
+        geometry.fill = geometry.strokes.front();
+    }
+    return geometry;
+}
+
 Shape SymbolDrawing::shapeShape(const SymbolDefinition& definition, const SymbolShapeGeometry& geometry,
                                 const SymbolDefinition& continuation, const Params& params, const EngravingItem* item)
 {
@@ -756,4 +779,50 @@ Shape SymbolDrawing::shapeShape(const SymbolDefinition& definition, const Symbol
         shape.add(lineShape(continuation, geometry.continuation, params, {}, item));
     }
     return shape;
+}
+
+//---------------------------------------------------------
+//   Noteheads
+//---------------------------------------------------------
+
+RectF SymbolDrawing::headBBox(const SymbolHead& head, const Params& params)
+{
+    return shape(head.layers, params).bbox();
+}
+
+void SymbolDrawing::drawHead(const SymbolHead& head, double height, const Params& params, Painter* painter, const Color& color)
+{
+    if (RealIsNull(height)) {
+        draw(head.layers, params, painter, color);
+        return;
+    }
+
+    const double stretch = height / params.spatium;
+    SymbolLayers layers = head.layers;
+    for (SymbolLayer& layer : layers) {
+        if (layer.type != SymbolLayer::Type::Path || !RealIsNull(layer.angle)) {
+            // It can not be stretched: with the upper or the lower end, or in the middle
+            const double y = layer.pos.y();
+            layer.pos.setY(y < -0.01 ? y : y > 0.01 ? y + stretch : stretch * 0.5);
+            continue;
+        }
+        PainterPath stretched;
+        auto place = [&](const PainterPath::Element& element) {
+            const bool isLower = layer.pos.y() + element.y * layer.scale > 0.0;
+            return PointF(element.x, element.y + (isLower ? stretch / layer.scale : 0.0));
+        };
+        for (size_t i = 0; i < layer.path.elementCount(); ++i) {
+            const PainterPath::Element element = layer.path.elementAt(i);
+            if (element.isMoveTo()) {
+                stretched.moveTo(place(element));
+            } else if (element.isLineTo()) {
+                stretched.lineTo(place(element));
+            } else if (element.isCurveTo() && i + 2 < layer.path.elementCount()) {
+                stretched.cubicTo(place(element), place(layer.path.elementAt(i + 1)), place(layer.path.elementAt(i + 2)));
+                i += 2;
+            }
+        }
+        layer.path = stretched;
+    }
+    draw(layers, params, painter, color);
 }
