@@ -125,16 +125,14 @@ public:
     //! The frame and the points of a contour stay with their music. False if nothing is left of the frame
     bool undoFollowInsertedTime(const Fraction& tick, const Fraction& len);
     //! Splitting and joining measures takes time away and adds it again. The shapes that began before are as they were
-    //! then, and those that begin there are added anew by the ScoreRange
+    //! then, see RangeSpanners
     struct Beats {
         MusicShape* shape = nullptr;
-        Fraction ticks;
         Fraction boxTicks;
         std::vector<PointF> points;
     };
     static std::vector<Beats> beatsOver(const Score* score, const Fraction& tick);
     static void undoRestoreBeats(const std::vector<Beats>& beats);
-    static void undoRemoveFrom(Score* score, const Fraction& start, const Fraction& end);
     void undoSetContinuationMeasures(int measures);
     static Fraction endOfContinuation(const Score* score, const Fraction& boxEnd, int measures);
 

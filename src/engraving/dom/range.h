@@ -31,6 +31,8 @@
 #include "../types/fraction.h"
 #include "../types/types.h"
 
+#include "musicshape.h"
+
 namespace mu::engraving {
 class EngravingItem;
 class Measure;
@@ -97,7 +99,8 @@ class ScoreRange
 public:
     ScoreRange() {}
     ~ScoreRange();
-    void read(Segment* first, Segment* last, bool readSpanner = true);
+    void read(Segment* first, Segment* last, bool readSpanners = true);
+    void readSpanner(const Spanner*);
     bool write(Score*, const Fraction&) const;
     Fraction ticks() const;
     Segment* first() const { return m_first; }
@@ -117,6 +120,36 @@ private:
     std::vector<Tie*> m_startTies;
     Segment* m_first = nullptr;
     Segment* m_last = nullptr;
+};
+
+//---------------------------------------------------------
+//   RangeSpanners
+//---------------------------------------------------------
+
+//! The lines at measures that are split or joined, in the score and its parts. Those within these measures are written
+//! anew with them. Those that reach out of them stay, and are as long as before
+class RangeSpanners
+{
+public:
+    //! Before anything is changed. The lines within are added to the range
+    RangeSpanners(ScoreRange& range, Score* score, const Fraction& start, const Fraction& end);
+
+    //! After ScoreRange::write
+    void undoRestore();
+
+private:
+    struct Line {
+        Spanner* spanner = nullptr; // of the score or of a part
+        Fraction tick;
+        Fraction ticks;
+        EngravingItem* startElement = nullptr;
+        EngravingItem* endElement = nullptr;
+        bool isBeginningHere = false; // so what it begins at is written anew
+        bool isEndingHere = false;
+    };
+
+    std::vector<Line> m_lines;
+    std::vector<MusicShape::Beats> m_shapes;
 };
 } // namespace mu::engraving
 #endif

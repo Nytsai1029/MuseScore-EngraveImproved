@@ -23,10 +23,8 @@
 #include "factory.h"
 #include "masterscore.h"
 #include "measure.h"
-#include "musicshape.h"
 #include "range.h"
 #include "score.h"
-#include "spanner.h"
 #include "stafftypechange.h"
 #include "timesig.h"
 #include "undo.h"
@@ -84,39 +82,11 @@ void MasterScore::joinMeasure(const Fraction& tick1, const Fraction& tick2)
     deselectAll();
 
     ScoreRange range;
-    range.read(m1->first(), m2->last());
+    range.read(m1->first(), m2->last(), false);
 
     Fraction startTick = m1->tick();
     Fraction endTick = m2->endTick();
-    MusicShape::undoRemoveFrom(this, startTick, endTick);
-
-    auto spanners = spannerMap().findContained(startTick.ticks(), endTick.ticks());
-    for (auto i : spanners) {
-        doUndoRemoveElement(i.value);
-    }
-
-    std::map<Spanner*, Fraction> spannersEndingInRange;
-    std::multimap<int, Spanner*> spannerMap = spanner();
-    for (std::pair<int, Spanner*> i : spannerMap) {
-        Spanner* s = i.second;
-        if (s->tick() >= startTick && s->tick() < endTick) {
-            s->setStartElement(0);
-        }
-        if (s->tick2() >= startTick && s->tick2() < endTick) {
-            s->setEndElement(0);
-        }
-        // Maintain length of spanners starting outside and ending within join range
-        if (s->tick() < startTick && s->tick2() < endTick && !s->isMusicShape()) {
-            spannersEndingInRange.emplace(s, s->tick2());
-        }
-        // Remove spanners starting within join range and ending outside
-        // These will be replaced on range.write
-        if (s->tick() > startTick && s->tick() < endTick && s->tick2() > endTick) {
-            doUndoRemoveElement(s);
-        }
-    }
-
-    const std::vector<MusicShape::Beats> beatsOfShapes = MusicShape::beatsOver(this, startTick);
+    RangeSpanners spanners(range, this, startTick, endTick);
 
     MeasureBase* next = m2->next();
     Measure* deleteStart = tick2measure(startTick);
@@ -128,13 +98,6 @@ void MasterScore::joinMeasure(const Fraction& tick1, const Fraction& tick2)
     options.moveStaffTypeChanges = false;
     options.ignoreBarLines = true;
     Measure* joinedMeasure = toMeasure(insertMeasure(next, options));
-
-    for (auto spannerToFixup : spannersEndingInRange) {
-        Spanner* sp = spannerToFixup.first;
-        Fraction spEndTick = spannerToFixup.second;
-
-        sp->setTick2(spEndTick);
-    }
 
     for (size_t staffIdx = 0; staffIdx < nstaves(); ++staffIdx) {
         Staff* staff = staves().at(staffIdx);
@@ -171,9 +134,9 @@ void MasterScore::joinMeasure(const Fraction& tick1, const Fraction& tick2)
     }
     Measure* inserted = (next ? next->prevMeasure() : lastMeasure());
     inserted->adjustToLen(newLen, /* appendRests... */ false);
-    MusicShape::undoRestoreBeats(beatsOfShapes);
 
     range.write(this, m1->tick());
+    spanners.undoRestore();
 
     // if there are some Time Signatures in joined measures, move last one to the next measure (if there is not one already)
     Segment* ts = inserted->last()->prev(SegmentType::TimeSig);

@@ -22,6 +22,10 @@
 
 #include "range.h"
 
+#include <set>
+
+#include "global/containers.h"
+
 #include "barline.h"
 #include "chord.h"
 #include "excerpt.h"
@@ -40,6 +44,7 @@
 #include "tremolosinglechord.h"
 #include "tremolotwochord.h"
 #include "tuplet.h"
+#include "undo.h"
 #include "utils.h"
 
 #include "log.h"
@@ -667,6 +672,21 @@ bool TrackList::write(Score* score, const Fraction& tick) const
     return true;
 }
 
+static bool isGraceChord(const EngravingItem* item)
+{
+    return item && item->isChord() && toChord(item)->isGrace();
+}
+
+//! The grace note at \p written that takes the place of \p grace, or the chord itself if it has none there
+static ChordRest* sameGraceChord(const Chord* grace, ChordRest* written)
+{
+    const size_t index = grace->graceIndex();
+    if (written && written->isChord() && index < toChord(written)->graceNotes().size()) {
+        return toChord(written)->graceNotes().at(index);
+    }
+    return written;
+}
+
 //---------------------------------------------------------
 //   ScoreRange
 //---------------------------------------------------------
@@ -680,7 +700,7 @@ ScoreRange::~ScoreRange()
 //   read
 //---------------------------------------------------------
 
-void ScoreRange::read(Segment* first, Segment* last, bool readSpanner)
+void ScoreRange::read(Segment* first, Segment* last, bool readSpanners)
 {
     m_first        = first;
     m_last         = last;
@@ -692,7 +712,7 @@ void ScoreRange::read(Segment* first, Segment* last, bool readSpanner)
 
     m_spanner.clear();
 
-    if (readSpanner) {
+    if (readSpanners) {
         Fraction stick = first->tick();
         Fraction etick = last->tick();
         for (auto i : first->score()->spanner()) {
@@ -703,12 +723,7 @@ void ScoreRange::read(Segment* first, Segment* last, bool readSpanner)
             }
 
             if (s->tick() >= stick && s->tick() < etick && s->track() >= startTrack && s->track() < endTrack) {
-                Spanner* ns = toSpanner(s->clone());
-                ns->resetExplicitParent();
-                ns->setStartElement(0);
-                ns->setEndElement(0);
-                ns->setTick(ns->tick() - stick);
-                m_spanner.push_back(ns);
+                readSpanner(s);
             }
         }
     }
@@ -741,6 +756,21 @@ void ScoreRange::read(Segment* first, Segment* last, bool readSpanner)
     }
 }
 
+void ScoreRange::readSpanner(const Spanner* spanner)
+{
+    Spanner* copy = toSpanner(spanner->clone());
+    copy->resetExplicitParent();
+    // write() needs to know which grace note it was
+    if (!isGraceChord(copy->startElement())) {
+        copy->setStartElement(0);
+    }
+    if (!isGraceChord(copy->endElement())) {
+        copy->setEndElement(0);
+    }
+    copy->setTick(copy->tick() - m_first->tick());
+    m_spanner.push_back(copy);
+}
+
 //---------------------------------------------------------
 //   write
 //---------------------------------------------------------
@@ -771,20 +801,11 @@ bool ScoreRange::write(Score* score, const Fraction& tick) const
     }
     for (Spanner* s : m_spanner) {
         s->setTick(s->tick() + tick);
-        if (s->isSlur()) {
-            Slur* slur = toSlur(s);
-            if (slur->startCR() && slur->startCR()->isGrace()) {
-                Chord* sc = slur->startChord();
-                size_t idx = sc->graceIndex();
-                Chord* dc = toChord(score->findCR(s->tick(), s->track()));
-                s->setStartElement(dc->graceNotes()[idx]);
-            }
-            if (slur->endCR() && slur->endCR()->isGrace()) {
-                Chord* sc = slur->endChord();
-                size_t idx = sc->graceIndex();
-                Chord* dc = toChord(score->findCR(s->tick2(), s->track2()));
-                s->setEndElement(dc->graceNotes()[idx]);
-            }
+        if (isGraceChord(s->startElement())) {
+            s->setStartElement(sameGraceChord(toChord(s->startElement()), s->findStartCR()));
+        }
+        if (isGraceChord(s->endElement())) {
+            s->setEndElement(sameGraceChord(toChord(s->endElement()), s->findEndCR()));
         }
         if (s->anchor() == Spanner::Anchor::MEASURE) {
             Fraction startTick = s->tick();
@@ -795,8 +816,9 @@ bool ScoreRange::write(Score* score, const Fraction& tick) const
             Fraction endMeasureTick = endMeasure->tick();
             if (startMeasureTick != startTick) {
                 s->setTick(startMeasureTick);
+                s->setTick2(endTick);
             }
-            if (endMeasureTick != endTick) {
+            if (endMeasureTick != endTick && endMeasure->endTick() != endTick) { // the latter at the end of the score
                 s->setTick2(endMeasureTick != startMeasureTick ? endMeasureTick : endMeasure->endTick());
             }
         }
@@ -880,6 +902,89 @@ bool ScoreRange::truncate(const Fraction& f)
 Fraction ScoreRange::ticks() const
 {
     return m_tracks.empty() ? Fraction() : m_tracks.front()->ticks();
+}
+
+//---------------------------------------------------------
+//   RangeSpanners
+//---------------------------------------------------------
+
+RangeSpanners::RangeSpanners(ScoreRange& range, Score* score, const Fraction& start, const Fraction& end)
+{
+    std::set<EngravingObject*> handled;
+    std::vector<Spanner*> inside;
+    for (const auto& pair : score->spanner()) {
+        Spanner* spanner = pair.second;
+        // A volta that begins right after these measures would grow into them
+        const bool isAfter = spanner->isVolta() ? spanner->tick() > end : spanner->tick() >= end;
+        if (isAfter || spanner->tick2() < start || muse::contains(handled, static_cast<EngravingObject*>(spanner))) {
+            continue;
+        }
+
+        const bool isBeginningHere = spanner->tick() >= start && spanner->tick() < end;
+        const bool isInside = isBeginningHere && (spanner->tick2() <= end || spanner->isMusicShape());
+        Spanner* uppermost = spanner;
+        for (EngravingObject* linked : spanner->linkList()) {
+            handled.insert(linked);
+            Spanner* line = toSpanner(linked);
+            if (line->score() == score && line->track() < uppermost->track()) {
+                uppermost = line;
+            }
+            if (!isInside) {
+                // A line between chords ends at the last one, any other line before its end
+                const bool isEndingHere = line->anchor() == Spanner::Anchor::CHORD ? line->tick2() < end : line->tick2() <= end;
+                m_lines.push_back({ line, line->tick(), line->ticks(), line->startElement(), line->endElement(),
+                                    isBeginningHere, isEndingHere });
+            }
+        }
+        if (isInside) {
+            inside.push_back(uppermost);
+        }
+    }
+
+    for (Spanner* spanner : inside) {
+        range.readSpanner(spanner); // the linked ones come with it when it is added again
+        score->undoRemoveElement(spanner);
+    }
+    for (const Line& line : m_lines) {
+        line.spanner->score()->undo(new ChangeStartEndSpanner(line.spanner, line.isBeginningHere ? nullptr : line.startElement,
+                                                              line.isEndingHere ? nullptr : line.endElement));
+    }
+    m_shapes = MusicShape::beatsOver(score, start);
+}
+
+void RangeSpanners::undoRestore()
+{
+    for (const Line& line : m_lines) {
+        Fraction tick = line.tick;
+        Fraction tick2 = line.tick + line.ticks;
+        if (line.spanner->anchor() == Spanner::Anchor::MEASURE) {
+            // Whole measures, of which some can be a joined one now
+            const Measure* first = line.spanner->score()->tick2measure(tick);
+            const Measure* last = line.spanner->score()->tick2measure(tick2 - Fraction::eps());
+            if (first && last) {
+                tick = first->tick();
+                tick2 = last->endTick();
+            }
+        }
+        if (line.spanner->tick() != tick) {
+            line.spanner->undoChangeProperty(Pid::SPANNER_TICK, tick);
+        }
+        if (line.spanner->tick2() != tick2) {
+            line.spanner->undoChangeProperty(Pid::SPANNER_TICKS, tick2 - tick);
+        }
+    }
+
+    auto written = [](EngravingItem* before, ChordRest* now) {
+        return isGraceChord(before) ? sameGraceChord(toChord(before), now) : now;
+    };
+    for (const Line& line : m_lines) {
+        if (line.spanner->anchor() == Spanner::Anchor::CHORD) {
+            EngravingItem* startElement = line.isBeginningHere ? written(line.startElement, line.spanner->findStartCR()) : line.startElement;
+            EngravingItem* endElement = line.isEndingHere ? written(line.endElement, line.spanner->findEndCR()) : line.endElement;
+            line.spanner->score()->undo(new ChangeStartEndSpanner(line.spanner, startElement, endElement));
+        }
+    }
+    MusicShape::undoRestoreBeats(m_shapes);
 }
 
 //---------------------------------------------------------

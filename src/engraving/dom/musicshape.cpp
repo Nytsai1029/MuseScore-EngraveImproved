@@ -389,7 +389,7 @@ std::vector<MusicShape::Beats> MusicShape::beatsOver(const Score* score, const F
     for (const auto& pair : score->spanner()) {
         if (pair.second->isMusicShape() && pair.second->tick() < tick && pair.second->tick2() > tick) {
             MusicShape* shape = toMusicShape(pair.second);
-            beats.push_back({ shape, shape->ticks(), shape->m_boxTicks, shape->m_points });
+            beats.push_back({ shape, shape->m_boxTicks, shape->m_points });
         }
     }
     return beats;
@@ -398,28 +398,12 @@ std::vector<MusicShape::Beats> MusicShape::beatsOver(const Score* score, const F
 void MusicShape::undoRestoreBeats(const std::vector<Beats>& beats)
 {
     for (const Beats& before : beats) {
-        if (before.shape->ticks() != before.ticks) {
-            before.shape->undoChangeProperty(Pid::SPANNER_TICKS, before.ticks);
-        }
         if (before.shape->m_boxTicks != before.boxTicks) {
             before.shape->undoChangeProperty(Pid::BOX_TICKS, before.boxTicks);
         }
         if (before.shape->m_points != before.points) {
             before.shape->undoChangeProperty(Pid::SHAPE_POINTS, SymbolPath::pointsToString(before.points));
         }
-    }
-}
-
-void MusicShape::undoRemoveFrom(Score* score, const Fraction& start, const Fraction& end)
-{
-    std::vector<Spanner*> shapes;
-    for (const auto& pair : score->spanner()) {
-        if (pair.second->isMusicShape() && pair.second->tick() >= start && pair.second->tick() < end) {
-            shapes.push_back(pair.second);
-        }
-    }
-    for (Spanner* shape : shapes) {
-        score->undoRemoveElement(shape);
     }
 }
 
