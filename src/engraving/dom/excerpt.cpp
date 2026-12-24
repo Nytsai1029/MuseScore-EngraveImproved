@@ -1667,6 +1667,14 @@ void Excerpt::cloneStaff2(Staff* srcStaff, Staff* dstStaff, const Fraction& star
             }
         }
         for (Segment* seg : emptySegments) {
+            if (seg->isKept()) {
+                // Without the segment of a clef or key signature at the start, layout makes another one,
+                // and undo brings this one back beside it
+                if (!seg->isHeaderClefType() && !(seg->isKeySigType() && seg->rtick().isZero())) {
+                    score->undoRemoveElement(seg);
+                }
+                continue;
+            }
             nm->remove(seg);
             delete seg;
         }

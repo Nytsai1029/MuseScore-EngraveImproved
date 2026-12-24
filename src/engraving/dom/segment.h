@@ -270,6 +270,9 @@ public:
     //! segment took the distances to the segments beside it down to nothing. Such scores keep their layout
     bool ignoresCollisions() const { return m_ignoresCollisions; }
     void setIgnoresCollisions(bool v) { m_ignoresCollisions = v; }
+    //! A command or the input refers to it, so it must not simply be deleted when nothing is at it any more
+    bool isKept() const { return m_isKept; }
+    void keep() { m_isKept = true; }
 
     //! Whether there is a note or rest that is seen, and the nearest segment of the measure of which this is true
     bool isColumn() const;
@@ -416,6 +419,7 @@ private:
     Spatium m_rigidLeadingSpace;
     Spatium m_columnOffset;
     bool m_ignoresCollisions = false;
+    bool m_isKept = false;
     double m_stretch = 1.0;
     double m_widthOffset = 0.0; // part of the segment width that will not be stretched during system justification
 

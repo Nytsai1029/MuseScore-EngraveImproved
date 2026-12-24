@@ -899,6 +899,26 @@ void CloneVoice::redo(EditData*)
     }
 }
 
+//! Places between beats are removed when nothing is at them, but not those that a command refers to
+static void keepPlace(EngravingObject* object)
+{
+    for (EngravingObject* place : { object, object ? object->explicitParent() : nullptr }) {
+        if (place && place->isSegment()) {
+            toSegment(place)->keep();
+        }
+    }
+}
+
+//! Before the element is taken out of the score: a line goes on referring to where it began and ended
+static void keepPlacesOf(EngravingItem* element)
+{
+    keepPlace(element);
+    if (element->isSpanner()) {
+        keepPlace(toSpanner(element)->startElement());
+        keepPlace(toSpanner(element)->endElement());
+    }
+}
+
 //---------------------------------------------------------
 //   AddElement
 //---------------------------------------------------------
@@ -907,6 +927,7 @@ AddElement::AddElement(EngravingItem* e)
 {
     DO_ASSERT_X(!e->generated(), String(u"Generated item %1 passed to AddElement").arg(String::fromAscii(e->typeName())));
     element = e;
+    keepPlace(element);
 }
 
 //---------------------------------------------------------
@@ -977,6 +998,7 @@ void AddElement::endUndoRedo(bool isUndo) const
 void AddElement::undo(EditData*)
 {
     Score* score = element->score();
+    keepPlacesOf(element);
 
     if (!element->isTuplet()) {
         score->removeElement(element);
@@ -1085,6 +1107,7 @@ RemoveElement::RemoveElement(EngravingItem* e)
 {
     DO_ASSERT_X(!e->generated(), String(u"Generated item %1 passed to RemoveElement").arg(String::fromAscii(e->typeName())));
     element = e;
+    keepPlacesOf(element);
 
     Score* score = element->score();
     if (element->isChordRest()) {
@@ -1168,6 +1191,7 @@ void RemoveElement::undo(EditData*)
 void RemoveElement::redo(EditData*)
 {
     Score* score = element->score();
+    keepPlacesOf(element);
 
     if (!element->isTuplet()) {
         score->removeElement(element);
@@ -2909,6 +2933,12 @@ void ChangeClefType::flip(EditData*)
 //   ChangeProperty::flip
 //---------------------------------------------------------
 
+ChangeProperty::ChangeProperty(EngravingObject* e, Pid i, const PropertyValue& v, PropertyFlags ps)
+    : element(e), id(i), property(v), flags(ps)
+{
+    keepPlace(element);
+}
+
 void ChangeProperty::flip(EditData*)
 {
     LOG_UNDO() << element->typeName() << int(id) << "(" << propertyName(id) << ")" << element->getProperty(id) << "->" << property;
@@ -3000,6 +3030,13 @@ void RemoveBracket::undo(EditData*)
 //   ChangeSpannerElements
 //---------------------------------------------------------
 
+ChangeSpannerElements::ChangeSpannerElements(Spanner* s, EngravingItem* se, EngravingItem* ee)
+    : spanner(s), startElement(se), endElement(ee)
+{
+    keepPlace(startElement);
+    keepPlace(endElement);
+}
+
 void ChangeSpannerElements::flip(EditData*)
 {
     EngravingItem* oldStartElement   = spanner->startElement();
@@ -3043,12 +3080,20 @@ void ChangeSpannerElements::flip(EditData*)
     }
     startElement = oldStartElement;
     endElement   = oldEndElement;
+    keepPlace(startElement);
+    keepPlace(endElement);
     spanner->triggerLayout();
 }
 
 //---------------------------------------------------------
 //   ChangeParent
 //---------------------------------------------------------
+
+ChangeParent::ChangeParent(EngravingItem* e, EngravingItem* p, staff_idx_t si)
+    : element(e), parent(p), staffIdx(si)
+{
+    keepPlace(parent);
+}
 
 void ChangeParent::flip(EditData*)
 {
@@ -3060,6 +3105,7 @@ void ChangeParent::flip(EditData*)
     parent->add(element);
     staffIdx = si;
     parent = p;
+    keepPlace(parent);
 
     element->triggerLayout();
 }
@@ -3211,6 +3257,13 @@ Unlink::Unlink(EngravingObject* _e)
 //   ChangeStartEndSpanner::flip
 //---------------------------------------------------------
 
+ChangeStartEndSpanner::ChangeStartEndSpanner(Spanner* sp, EngravingItem* s, EngravingItem* e)
+    : spanner(sp), start(s), end(e)
+{
+    keepPlace(start);
+    keepPlace(end);
+}
+
 void ChangeStartEndSpanner::flip(EditData*)
 {
     EngravingItem* s = spanner->startElement();
@@ -3219,6 +3272,8 @@ void ChangeStartEndSpanner::flip(EditData*)
     spanner->setEndElement(end);
     start = s;
     end   = e;
+    keepPlace(start);
+    keepPlace(end);
 }
 
 //---------------------------------------------------------

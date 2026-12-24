@@ -353,6 +353,7 @@ void InputState::moveInputPos(EngravingItem* e)
         }
         m_lastSegment = m_segment;
         m_segment = s;
+        s->keep();
     }
 }
 
@@ -368,6 +369,9 @@ void InputState::setSegment(Segment* s)
     }
     m_segment = s;
     m_lastSegment = s;
+    if (s) {
+        s->keep();
+    }
 }
 
 //---------------------------------------------------------
