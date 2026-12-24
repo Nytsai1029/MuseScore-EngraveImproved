@@ -54,7 +54,7 @@ static SymbolDefinitionPtr plainTransition()
 {
     static const SymbolDefinitionPtr line = []() {
         auto definition = std::make_shared<SymbolDefinition>();
-        definition->id = u"plain.transition";
+        definition->id = SymbolInsertion::PLAIN_TRANSITION;
         definition->name = muse::TranslatableString("symbols/names", "Transition line").str;
         definition->kind = SymbolKind::Line;
         definition->body.width = 0.13;
@@ -70,7 +70,7 @@ static SymbolDefinitionPtr plainDuration()
 {
     static const SymbolDefinitionPtr line = []() {
         auto definition = std::make_shared<SymbolDefinition>();
-        definition->id = u"plain.duration";
+        definition->id = SymbolInsertion::PLAIN_DURATION;
         definition->name = muse::TranslatableString("symbols/names", "Duration line").str;
         definition->kind = SymbolKind::Line;
         definition->body.width = 0.13;
@@ -81,9 +81,9 @@ static SymbolDefinitionPtr plainDuration()
     return line;
 }
 
-bool SymbolInsertion::isPlainLine(const String& id)
+SymbolDefinitionPtr SymbolInsertion::plainLine(const String& id)
 {
-    return id == plainTransition()->id || id == plainDuration()->id;
+    return id == plainTransition()->id ? plainTransition() : id == plainDuration()->id ? plainDuration() : nullptr;
 }
 
 std::vector<ChordRest*> SymbolInsertion::chordRestsOf(const Spanner* spanner)
@@ -211,7 +211,7 @@ EngravingItem* SymbolInsertion::addTextLine(Score* score, const Place& place, co
 }
 
 std::vector<EngravingItem*> SymbolInsertion::addSymbols(Score* score, const Place& place, const std::vector<SymbolDefinitionPtr>& symbols,
-                                                        bool lasts)
+                                                        bool lasts, const std::vector<SymbolDefinitionPtr>& plainLines)
 {
     if (symbols.empty() || place.beats.empty()) {
         return {};
@@ -252,9 +252,15 @@ std::vector<EngravingItem*> SymbolInsertion::addSymbols(Score* score, const Plac
         }
     };
     SymbolLibrary* library = score->masterScore()->symbolLibrary();
-    auto lineOf = [library](const String& id, const SymbolDefinitionPtr& plain) {
+    auto lineOf = [&](const String& id, const String& plainId) {
         const SymbolDefinitionPtr line = id.empty() ? nullptr : library->definition(id);
-        return line && line->kind == SymbolKind::Line ? line : library->definition(library->merge({ plain }).at(plain->id));
+        if (line && line->kind == SymbolKind::Line) {
+            return line;
+        }
+        const auto own = std::find_if(plainLines.cbegin(), plainLines.cend(), [&plainId](const SymbolDefinitionPtr& other) {
+            return other->id == plainId && other->kind == SymbolKind::Line;
+        });
+        return library->definition(library->merge({ own != plainLines.cend() ? *own : plainLine(plainId) }).at(plainId));
     };
 
     for (size_t i = 0; i < symbols.size(); ++i) {
@@ -264,9 +270,9 @@ std::vector<EngravingItem*> SymbolInsertion::addSymbols(Score* score, const Plac
             continue; // what sits on a notehead has no line beside it
         }
         if (i + 1 < symbols.size()) {
-            add(addTextLine(score, place, ticks[i], ticks[i + 1], lineOf(symbol->transitionLine, plainTransition()), symbol.get()));
+            add(addTextLine(score, place, ticks[i], ticks[i + 1], lineOf(symbol->transitionLine, PLAIN_TRANSITION), symbol.get()));
         } else if (lasts) {
-            add(addTextLine(score, place, ticks[i], end, lineOf(symbol->durationLine, plainDuration()), symbol.get()));
+            add(addTextLine(score, place, ticks[i], end, lineOf(symbol->durationLine, PLAIN_DURATION), symbol.get()));
         }
     }
     return added;

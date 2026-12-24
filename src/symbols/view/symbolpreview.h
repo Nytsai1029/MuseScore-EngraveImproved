@@ -23,6 +23,7 @@
 
 #include <QVariant>
 
+#include "async/asyncable.h"
 #include "context/iglobalcontext.h"
 #include "modularity/ioc.h"
 #include "uicomponents/view/quickpaintedview.h"
@@ -32,7 +33,7 @@
 
 namespace mu::symbols {
 //! The definition in two measures of music
-class SymbolPreview : public muse::uicomponents::QuickPaintedView, public muse::Injectable
+class SymbolPreview : public muse::uicomponents::QuickPaintedView, public muse::Injectable, public muse::async::Asyncable
 {
     Q_OBJECT
 
@@ -53,6 +54,8 @@ signals:
     void definitionChanged();
 
 private:
+    void show();
+
     SymbolDefinitionPtr m_definition;
     std::unique_ptr<SymbolPreviewScore> m_score; // made when it is needed: it takes a moment to load
 };

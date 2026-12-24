@@ -42,6 +42,12 @@ public:
 
     virtual const SymbolDefinitions& builtIn() const = 0;
     virtual const SymbolDefinitions& own() const = 0;
+    //! The user can change a built-in one: the library of the user has one with the same id then
+    virtual bool isChangedBuiltIn(const mu::engraving::String& id) const = 0;
+    //! The built-in ones as the user has changed them
+    virtual SymbolDefinitions builtInAsChanged() const = 0;
+    //! The lines of techniques without lines of their own, as the user has changed them (see SymbolInsertion)
+    virtual SymbolDefinitions plainLines() const = 0;
     //! What the items of the current score refer to, by name
     virtual SymbolDefinitions inScore() const = 0;
     //! The last one used first

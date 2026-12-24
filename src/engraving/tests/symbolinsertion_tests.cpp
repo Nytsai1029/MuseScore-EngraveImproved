@@ -42,6 +42,7 @@
 #include "dom/textline.h"
 #include "dom/undo.h"
 #include "symbols/symbolinsertion.h"
+#include "symbols/symbollegend.h"
 #include "symbols/symbollibrary.h"
 
 #include "utils/scorerw.h"
@@ -245,6 +246,35 @@ TEST_F(Engraving_SymbolInsertionTests, chainAtTheEndOfTheScore)
     change([&]() { SymbolInsertion::addSymbols(m_score.get(), place, { a, a, a }, true); });
     EXPECT_EQ(symbols(), Strings({ u"31 a", u"31 a", u"31 a" })); // no beats left: nothing is lost, and no line
     EXPECT_EQ(spanners(), Strings({ u"31-32 plain.duration" }));
+}
+
+TEST_F(Engraving_SymbolInsertionTests, ownPlainLinesAreUsedAndOldOnesStay)
+{
+    const SymbolDefinitionPtr technique = define(u"a", SymbolKind::Symbol);
+    SymbolDefinition own = *SymbolInsertion::plainLine(SymbolInsertion::PLAIN_DURATION);
+    own.body.width = 0.5;
+    const std::vector<SymbolDefinitionPtr> plainLines { std::make_shared<const SymbolDefinition>(own) };
+    auto widths = [this]() {
+        std::vector<double> found;
+        for (const auto& pair : m_score->spanner()) {
+            found.push_back(symbolDefinitionOf(pair.second)->body.width);
+        }
+        return found;
+    };
+
+    change([&]() { SymbolInsertion::addSymbols(m_score.get(), select(0, 3), { technique }, true); });
+    const std::vector<double> before = widths();
+    ASSERT_EQ(before.size(), size_t(1));
+    EXPECT_NE(before.front(), 0.5);
+    for (int i = 0; i < 2; ++i) { // the second time it is there already
+        const SymbolInsertion::Place place = select(8 + 4 * i, 11 + 4 * i);
+        change([&]() { SymbolInsertion::addSymbols(m_score.get(), place, { technique }, true, plainLines); });
+    }
+    EXPECT_EQ(widths(), std::vector<double>({ before.front(), 0.5, 0.5 }));
+    EXPECT_EQ(SymbolLibrary::usedIds(m_score.get()).size(), size_t(3)); // the technique and two lines
+
+    // Neither of them needs an explanation
+    EXPECT_EQ(SymbolLegend::missing(m_score.get()).size(), size_t(1));
 }
 
 TEST_F(Engraving_SymbolInsertionTests, plainLinesHaveTranslatedNames)

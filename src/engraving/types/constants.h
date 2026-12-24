@@ -127,6 +127,7 @@ struct Constants
 
 //    4  - <shapeLeft>, <shapeRight>, <shapeEnd> and <shapeLineY> of a <MusicShape>: how far the edges of a box and the line
 //         behind it are moved from where they would be
+//       - <Body>, <StartCap> and <EndCap> of a <Definition> of a box: the line behind it
 
     constexpr static int DIVISION = 480;
     constexpr static BeatsPerSecond DEFAULT_TEMPO = 2.0; //default tempo is equal 120 bpm

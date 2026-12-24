@@ -52,6 +52,7 @@ static constexpr double NUDGE = 0.1;
 static constexpr double GREAT_NUDGE = 1.0;
 static constexpr double SHAPE_LENGTH = SymbolCanvasController::LINE_LENGTH;
 static const RectF CANVAS_BOX(1.0, -0.5, 6.0, 5.0);
+static constexpr double BOX_LINE_END = 14.0; // long enough to see how it is drawn
 
 SymbolCanvas::SymbolCanvas(QQuickItem* parent)
     : QuickPaintedView(parent)
@@ -130,10 +131,14 @@ RectF SymbolCanvas::stage() const
         if (definition.kind == SymbolKind::Line) {
             stage = RectF(-1.0, -4.0, SHAPE_LENGTH + 2.0, 8.0);
         } else if (definition.kind == SymbolKind::Shape) {
-            stage = RectF(-1.0, -3.0, SHAPE_LENGTH + 2.0, 10.0);
+            const bool isBox = definition.shape.type == SymbolShapeStyle::Type::Box;
+            stage = RectF(-1.0, -3.0, (isBox ? BOX_LINE_END : SHAPE_LENGTH) + 2.0, 10.0);
         } else if (definition.anchor == SymbolDefinition::Anchor::Note) {
             stage = RectF(-4.0, -4.0, 8.0, 8.0);
         }
+        break;
+    case Part::BoxLine:
+        stage = RectF(-1.0, -4.0, SHAPE_LENGTH + 2.0, 8.0);
         break;
     case Part::StartCap:
     case Part::EndCap:
@@ -499,7 +504,7 @@ void SymbolCanvas::paintContent(QPainter* painter) const
         const Color color = Color::fromQColor(m_inkColor);
         if (document->hasLayers()) {
             SymbolDrawing::draw(document->layers(), params, &p, color);
-        } else if (definition.kind == SymbolKind::Line) {
+        } else if (definition.kind == SymbolKind::Line || document->part() == Part::BoxLine) {
             SymbolPainter::drawLine(definition, PointF(), PointF(SHAPE_LENGTH * SPATIUM20, 0.0), params, &p, color);
         } else if (definition.shape.type == SymbolShapeStyle::Type::Contour) {
             SymbolPainter::drawShape(definition, RectF(0.0, 0.0, SHAPE_LENGTH * SPATIUM20, 0.0), 0.0, params, &p, color);
@@ -517,7 +522,7 @@ void SymbolCanvas::paintContent(QPainter* painter) const
                 SymbolPainter::drawHead(head, notes.topLeft() + pos * SPATIUM20, 3.5, params, &p, noteColor);
             }
             const RectF box = notes.adjusted(-padding, -padding, padding, padding);
-            SymbolPainter::drawShape(definition, box, SHAPE_LENGTH * SPATIUM20 - box.right(), params, &p, color);
+            SymbolPainter::drawShape(definition, box, BOX_LINE_END * SPATIUM20 - box.right(), params, &p, color);
         }
     }
     painter->restore();

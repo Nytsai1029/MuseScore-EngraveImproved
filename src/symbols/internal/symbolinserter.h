@@ -71,7 +71,7 @@ public:
     //! Adds everything else to the score: lines, boxes, noteheads, and symbols that turn into one another or last.
     //! The definitions are those of the score. Returns what was added
     static std::vector<mu::engraving::EngravingItem*> addEntry(mu::engraving::Score* score, const mu::engraving::SymbolInsertion::Place& place,
-                                                               const SymbolEntry& entry);
+                                                               const SymbolEntry& entry, const SymbolDefinitions& plainLines = {});
 
     //! Whether the item can become this one, instead of giving way to it
     static bool canChangeItem(const mu::engraving::EngravingItem* item, const SymbolEntry& entry);

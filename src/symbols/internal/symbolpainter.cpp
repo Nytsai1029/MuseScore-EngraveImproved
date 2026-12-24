@@ -68,7 +68,8 @@ void SymbolPainter::drawShape(const SymbolDefinition& shape, const RectF& area, 
                               Painter* painter, const Color& color)
 {
     const SymbolShapeGeometry geometry = SymbolDrawing::sampleGeometry(shape.shape, area, continuationLength, params.spatium);
-    SymbolDrawing::drawShape(shape, geometry, *SymbolDrawing::plainContinuation(), params, painter, color);
+    const SymbolDefinition& continuation = shape.shape.hasOwnLine ? shape : *SymbolDrawing::plainContinuation();
+    SymbolDrawing::drawShape(shape, geometry, continuation, params, painter, color);
 }
 
 void SymbolPainter::drawHead(const SymbolHead& head, const PointF& pos, double stemLength, const Params& params, Painter* painter,

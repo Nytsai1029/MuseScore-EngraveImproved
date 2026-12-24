@@ -61986,6 +61986,11 @@ The score will be saved as:
         <translation>自绘图形</translation>
     </message>
     <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="176"/>
+        <source>Edit line…</source>
+        <translation>编辑线条…</translation>
+    </message>
+    <message>
         <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="259"/>
         <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolToolStrip.qml" line="119"/>
         <source>Text</source>
@@ -62058,6 +62063,11 @@ The score will be saved as:
         <location filename="../../src/symbols/view/symboleditormodel.cpp" line="259"/>
         <source>Line</source>
         <translation>线条</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="491"/>
+        <source>Preset</source>
+        <translation>预设</translation>
     </message>
     <message>
         <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="402"/>
@@ -62282,6 +62292,11 @@ The score will be saved as:
         <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="657"/>
         <source>Library</source>
         <translation>符号库</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="692"/>
+        <source>Use as default</source>
+        <translation>用作默认样式</translation>
     </message>
     <message>
         <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="660"/>
@@ -62528,6 +62543,16 @@ The score will be saved as:
         <translation>更改仅应用于本乐谱</translation>
     </message>
     <message>
+        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="218"/>
+        <source>Changes this score and what is added from now on</source>
+        <translation>更改应用于本乐谱及今后添加的符号</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="219"/>
+        <source>Changes what is added from now on</source>
+        <translation>更改应用于今后添加的符号</translation>
+    </message>
+    <message>
         <location filename="../../src/symbols/view/symboleditormodel.cpp" line="182"/>
         <source>Changes My symbols only</source>
         <translation>更改仅应用于“我的符号”</translation>
@@ -62561,6 +62586,11 @@ The score will be saved as:
         <location filename="../../src/symbols/view/symboleditormodel.cpp" line="319"/>
         <source>Plain</source>
         <translation>普通</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="404"/>
+        <source>Own style</source>
+        <translation>自定样式</translation>
     </message>
     <message>
         <location filename="../../src/symbols/view/symboleditormodel.cpp" line="401"/>
@@ -62637,6 +62667,11 @@ The score will be saved as:
         <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="349"/>
         <source>Use for all notes of this drum</source>
         <translation>用于该打击乐器的所有音符</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="361"/>
+        <source>Reset to original</source>
+        <translation>恢复原始样式</translation>
     </message>
     <message>
         <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="380"/>

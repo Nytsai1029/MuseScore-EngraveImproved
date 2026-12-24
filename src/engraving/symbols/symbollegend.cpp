@@ -77,7 +77,7 @@ std::vector<SymbolDefinitionPtr> SymbolLegend::missing(Score* score)
     std::vector<SymbolDefinitionPtr> definitions;
     for (const String& id : ids) {
         const SymbolDefinitionPtr definition = score->masterScore()->symbolLibrary()->definition(id);
-        if (definition && !SymbolInsertion::isPlainLine(id)) {
+        if (definition && !SymbolInsertion::isPlainLine(id) && !SymbolInsertion::isPlainLine(definition->copyOf)) {
             definitions.push_back(definition);
         }
     }

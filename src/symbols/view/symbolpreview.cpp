@@ -44,13 +44,22 @@ void SymbolPreview::setDefinition(const QVariant& definition)
         return;
     }
     m_definition = value;
-    if (m_definition) {
-        if (!m_score) {
-            m_score = std::make_unique<SymbolPreviewScore>(iocContext());
-        }
-        m_score->setDefinition(*m_definition, currentScoreStyle(globalContext().get()), library()->linesOf({ m_definition }));
+    if (!m_score) {
+        m_score = std::make_unique<SymbolPreviewScore>(iocContext());
+        library()->changed().onNotify(this, [this]() { show(); }); // a line of it can be another one now
     }
+    show();
     emit definitionChanged();
+}
+
+void SymbolPreview::show()
+{
+    if (m_definition) {
+        SymbolDefinitions lines = library()->linesOf({ m_definition });
+        const SymbolDefinitions plain = library()->plainLines();
+        lines.insert(lines.end(), plain.cbegin(), plain.cend());
+        m_score->setDefinition(*m_definition, currentScoreStyle(globalContext().get()), lines);
+    }
     update();
 }
 

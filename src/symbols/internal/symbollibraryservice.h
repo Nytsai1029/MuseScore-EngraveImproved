@@ -51,6 +51,9 @@ public:
 
     const SymbolDefinitions& builtIn() const override;
     const SymbolDefinitions& own() const override;
+    bool isChangedBuiltIn(const mu::engraving::String& id) const override;
+    SymbolDefinitions builtInAsChanged() const override;
+    SymbolDefinitions plainLines() const override;
     SymbolDefinitions inScore() const override;
     SymbolDefinitions recent() const override;
 

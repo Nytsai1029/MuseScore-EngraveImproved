@@ -49,8 +49,12 @@ public:
         std::vector<Note*> notes;
     };
 
-    //! What is used for a technique without a line of its own
-    static bool isPlainLine(const String& id);
+    //! What is used for a technique without a line of its own when it turns into another one, and when it lasts
+    static constexpr char16_t PLAIN_TRANSITION[] = u"plain.transition";
+    static constexpr char16_t PLAIN_DURATION[] = u"plain.duration";
+    //! Nothing if it is not one of them
+    static SymbolDefinitionPtr plainLine(const String& id);
+    static bool isPlainLine(const String& id) { return plainLine(id) != nullptr; }
 
     //! The note or rest that an item belongs to, or that is at its beat. Nothing if there is none
     static ChordRest* chordRestOf(EngravingItem* item);
@@ -61,9 +65,10 @@ public:
     static std::optional<Place> placeOfSelection(const Score* score);
 
     //! One symbol, or several which turn into one another, spread over the place. \p lasts: a line follows the last
-    //! one to the end of the place. A technique without a line of its own gets a plain one
+    //! one to the end of the place. A technique without a line of its own gets a plain one. \p plainLines: those that
+    //! the user has instead of the ones above, with the same ids
     static std::vector<EngravingItem*> addSymbols(Score* score, const Place& place, const std::vector<SymbolDefinitionPtr>& symbols,
-                                                  bool lasts = false);
+                                                  bool lasts = false, const std::vector<SymbolDefinitionPtr>& plainLines = {});
 
     //! A line from the beginning of the place to its end
     static EngravingItem* addLine(Score* score, const Place& place, const SymbolDefinitionPtr& line);

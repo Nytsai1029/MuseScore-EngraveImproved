@@ -49,7 +49,7 @@ public:
     explicit SymbolPreviewScore(const muse::modularity::ContextPtr& iocCtx);
     ~SymbolPreviewScore();
 
-    //! \p style: the fonts are taken from it. \p lines: those that the definition refers to
+    //! \p style: the fonts are taken from it. \p lines: those that the definition refers to, and the plain ones
     void setDefinition(const SymbolDefinition& definition, const mu::engraving::MStyle& style, const SymbolDefinitions& lines = {});
 
     //! In black, as large as it can be in the rectangle
@@ -63,7 +63,7 @@ private:
     mu::engraving::MasterScore* scoreFor(const SymbolDefinition& definition, const mu::engraving::MStyle& style);
     std::unique_ptr<mu::engraving::MasterScore> load(const muse::String& name) const;
     void applyStyle(mu::engraving::MasterScore* score, const mu::engraving::MStyle& style) const;
-    void insert(const SymbolDefinitionPtr& definition);
+    void insert(const SymbolDefinitionPtr& definition, const SymbolDefinitions& lines);
 
     std::map<muse::String, std::unique_ptr<mu::engraving::MasterScore> > m_scores;
     mu::engraving::MasterScore* m_score = nullptr; // the one that is shown

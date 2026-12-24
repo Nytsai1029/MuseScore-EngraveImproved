@@ -136,10 +136,14 @@ void SymbolLibraryModel::updateGroups()
         recent.resize(std::min(recent.size(), size_t(MAX_RECENT_SHOWN)));
         add(SCORE_GROUP, muse::qtrc("symbols", "In this score"), library()->inScore());
         add(RECENT_GROUP, muse::qtrc("symbols", "Recent"), recent);
-        add(OWN_GROUP, muse::qtrc("symbols", "My symbols"), library()->own());
+        SymbolDefinitions own = library()->own();
+        own.erase(std::remove_if(own.begin(), own.end(), [this](const SymbolDefinitionPtr& definition) {
+            return library()->isChangedBuiltIn(definition->id); // it is shown where it was
+        }), own.end());
+        add(OWN_GROUP, muse::qtrc("symbols", "My symbols"), own);
 
         std::map<String, SymbolDefinitions> categories;
-        for (const SymbolDefinitionPtr& definition : library()->builtIn()) {
+        for (const SymbolDefinitionPtr& definition : library()->builtInAsChanged()) {
             categories[definition->category].push_back(definition);
         }
         for (const QString& category : SymbolNames::categories()) {
@@ -335,10 +339,15 @@ QVariantList SymbolLibraryModel::menuItems(const QVariantMap& item) const
 
     const SymbolSource source = library()->source(definition->id);
     const bool isInScoreGroup = item["group"].toString() == SCORE_GROUP;
-    const bool isEditable = isInScoreGroup || source == SymbolSource::Own || source == SymbolSource::Score;
+    const bool isChangedBuiltIn = library()->isChangedBuiltIn(definition->id);
 
     QVariantList items;
-    items << (isEditable ? entry("edit", muse::qtrc("symbols", "Edit…")) : entry("editCopy", muse::qtrc("symbols", "Edit a copy…")));
+    if (source != SymbolSource::Glyph || isInScoreGroup) {
+        items << entry("edit", muse::qtrc("symbols", "Edit…"));
+    }
+    if (!isInScoreGroup && (source == SymbolSource::Glyph || source == SymbolSource::BuiltIn || isChangedBuiltIn)) {
+        items << entry("editCopy", muse::qtrc("symbols", "Edit a copy…"));
+    }
     if (source == SymbolSource::Own) {
         items << entry("duplicate", muse::qtrc("symbols", "Duplicate"));
     } else {
@@ -349,7 +358,8 @@ QVariantList SymbolLibraryModel::menuItems(const QVariantMap& item) const
         items << entry("", "") << entry("drum", muse::qtrc("symbols", "Use for all notes of this drum"));
     }
     if (source == SymbolSource::Own && !isInScoreGroup) {
-        items << entry("", "") << entry("delete", muse::qtrc("symbols", "Delete"));
+        items << entry("", "") << (isChangedBuiltIn ? entry("reset", muse::qtrc("symbols", "Reset to original"))
+                                   : entry("delete", muse::qtrc("symbols", "Delete")));
     }
     return items;
 }
@@ -376,6 +386,8 @@ void SymbolLibraryModel::handleMenuItem(const QString& menuId, const QVariantMap
         showResult(inserter()->setDrumNotehead(definition));
     } else if (menuId == "export") {
         exportSymbols({ definition }, SymbolNames::displayName(*definition));
+    } else if (menuId == "reset") {
+        showResult(library()->remove(definition->id));
     } else if (menuId == "delete") {
         const std::string question = muse::qtrc("symbols", "Delete “%1” from My symbols?").arg(definition->name.toQString()).toStdString();
         const SymbolDefinitions& own = library()->own();

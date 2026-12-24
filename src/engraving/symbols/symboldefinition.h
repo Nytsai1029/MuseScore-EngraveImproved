@@ -130,7 +130,9 @@ struct SymbolShapeStyle {
     double padding = 0.75; // between a box and what it encloses
     double fillOpacity = 0.0; // 0: not filled
 
-    //! What follows a box to tell how long it goes on: the id of a line, empty for a plain arrow
+    //! What follows a box to tell how long it goes on is drawn with the body and the caps of the definition itself.
+    //! Otherwise it is a plain arrow, or the line with this id: so it was in version 3 of the format
+    bool hasOwnLine = false;
     String continuationLine;
 
     //! The contour a new shape starts with. x: from 0 to 1 over its length, y: in spatium from the top line of the staff

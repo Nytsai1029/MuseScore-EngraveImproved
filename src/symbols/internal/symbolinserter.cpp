@@ -168,7 +168,7 @@ Ret SymbolInserter::insertOther(Score* score, const SymbolEntry& entry, Engravin
     beginChange(TranslatableString("undoableAction", "Add symbol"));
     SymbolEntry inScore = entry;
     inScore.steps = bringIntoScore(score, entry.steps);
-    const std::vector<EngravingItem*> added = addEntry(score, *place, inScore);
+    const std::vector<EngravingItem*> added = addEntry(score, *place, inScore, library()->plainLines());
     if (replaced) {
         score->undoRemoveElement(replaced);
     }
@@ -176,7 +176,8 @@ Ret SymbolInserter::insertOther(Score* score, const SymbolEntry& entry, Engravin
     return make_ok();
 }
 
-std::vector<EngravingItem*> SymbolInserter::addEntry(Score* score, const SymbolInsertion::Place& place, const SymbolEntry& entry)
+std::vector<EngravingItem*> SymbolInserter::addEntry(Score* score, const SymbolInsertion::Place& place, const SymbolEntry& entry,
+                                                     const SymbolDefinitions& plainLines)
 {
     const SymbolDefinitionPtr& first = entry.steps.front();
     const bool isLasting = entry.isOpenEnd || entry.measures > 0;
@@ -188,7 +189,7 @@ std::vector<EngravingItem*> SymbolInserter::addEntry(Score* score, const SymbolI
 
     switch (first->kind) {
     case SymbolKind::Symbol:
-        return SymbolInsertion::addSymbols(score, lasting, entry.steps, isLasting);
+        return SymbolInsertion::addSymbols(score, lasting, entry.steps, isLasting, plainLines);
     case SymbolKind::Line:
         if (EngravingItem* line = SymbolInsertion::addLine(score, lasting, first)) {
             return { line };

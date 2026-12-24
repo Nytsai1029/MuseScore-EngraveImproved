@@ -939,8 +939,8 @@ SymbolHead* SymbolCanvasController::headOf(SymbolDefinition& definition) const
 bool SymbolCanvasController::isProfile() const
 {
     const SymbolDefinition& definition = m_document->definition();
-    return definition.kind == SymbolKind::Line && m_document->part() == EditedPart::Main
-           && definition.body.type == SymbolLineBody::Type::Profile;
+    const bool isLine = definition.kind == SymbolKind::Line ? m_document->part() == EditedPart::Main : m_document->part() == EditedPart::BoxLine;
+    return isLine && definition.body.type == SymbolLineBody::Type::Profile;
 }
 
 bool SymbolCanvasController::hasPoints() const
