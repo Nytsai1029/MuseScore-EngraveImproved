@@ -86,6 +86,35 @@ TEST_F(Symbols_EntryParserTests, textIsTakenApart)
     }
 }
 
+TEST_F(Symbols_EntryParserTests, bracketsAndDurations)
+{
+    struct Case {
+        const char* typed;
+        const char* bracket;
+        const char* others; // what else was typed
+    };
+    static const std::vector<Case> CASES {
+        { "2''", "2″", "" }, { "2\"", "2″", "" }, { "2”", "2″", "" }, { "2’’", "2″", "" }, { " 2 '' ", "", "2" }, { "2″", "2″", "" }, { "3'", "3′", "" },
+        { "1'30''", "1′30″", "" }, { "1' 30''", "1′ 30″", "" }, { "ca. 5''", "ca. 5″", "" }, { "c. 5''", "c. 5″", "" }, { "ca 5''", "ca 5″", "" },
+        { "~5''", "~5″", "" }, { "约5''", "约5″", "" }, { "約 5”", "約 5″", "" }, { "5-10''", "5-10″", "" }, { "5''–10''", "5″–10″", "" },
+        { "2.5''", "2.5″", "" }, { "2''→", "2″", " …" }, { "2'' -> 3", "2″", "=3" }, { "2''→3小节", "2″", "=3" },
+        { "[free]", "free", "" }, { "[2'']", "2″", "" }, { "[ca. 1' ]", "ca. 1′", "" }, { "[自由", "自由", "" }, { "【自由】", "自由", "" },
+        { "［3''］", "3″", "" }, { "[a -> b]", "a -> b", "" }, { "[free] -> 2", "free", "=2" }, { "[free] ->", "free", " …" },
+        { "dashed [accel.]", "accel.", "dashed" }, { "dashed [accel.] -> 2", "accel.", "dashed=2" }, { "dashed[ad lib]", "ad lib", "dashed" },
+        // No duration, and nothing in the brackets
+        { "2", "", "2" }, { "box 2", "", "box 2" }, { "l'air", "", "lair" }, { "rim 2''x", "", "rim 2x" }, { "[]", "", "" }, { "[", "", "" },
+        { "pont [ ]", "", "pont" }, { "cc 5''", "", "cc 5\"" },
+    };
+    for (const Case& test : CASES) {
+        const SymbolEntryText entry = SymbolEntryParser::parse(QString::fromUtf8(test.typed));
+        EXPECT_EQ(entry.bracket.toStdString(), test.bracket) << "typed: " << test.typed;
+        if (!entry.bracket.isEmpty()) {
+            EXPECT_EQ(written(entry).toStdString(), test.others) << "typed: " << test.typed;
+            EXPECT_EQ(entry.steps.size(), size_t(1));
+        }
+    }
+}
+
 TEST_F(Symbols_EntryParserTests, noteheadKeepsWhatWasTyped)
 {
     const SymbolEntryText entry = SymbolEntryParser::parse("head voice");

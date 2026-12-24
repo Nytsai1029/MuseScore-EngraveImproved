@@ -1503,6 +1503,22 @@
       <Body type="single"/>
       <EndCap type="hook"/>
     </Definition>
+    <Definition id="builtin.line.timeBracket" kind="line">
+      <name>Time bracket</name>
+      <category>Lines</category>
+      <word>time bracket</word>
+      <word>duration bracket</word>
+      <word>bracket</word>
+      <word>seconds</word>
+      <word>时长括号</word>
+      <word>括号</word>
+      <word>秒</word>
+      <Body type="single" width="0.11">
+        <Text y="0.866" size="12">2″</Text>
+      </Body>
+      <StartCap type="hook" size="1.2"/>
+      <EndCap type="hook" size="1.2"/>
+    </Definition>
     <Definition id="builtin.line.arrow" kind="line">
       <name>Arrow line</name>
       <category>Lines</category>

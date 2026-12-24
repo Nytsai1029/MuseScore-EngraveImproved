@@ -191,7 +191,7 @@ std::vector<EngravingItem*> SymbolInserter::addEntry(Score* score, const SymbolI
     case SymbolKind::Symbol:
         return SymbolInsertion::addSymbols(score, lasting, entry.steps, isLasting, plainLines);
     case SymbolKind::Line:
-        if (EngravingItem* line = SymbolInsertion::addLine(score, lasting, first)) {
+        if (EngravingItem* line = SymbolInsertion::addLine(score, lasting, first, entry.text)) {
             return { line };
         }
         break;
@@ -319,6 +319,7 @@ std::optional<SymbolEntry> SymbolInserter::selected() const
     SymbolEntry entry;
     entry.steps = { symbolDefinitionOf(item) };
     entry.measures = item->isMusicShape() && toMusicShape(item)->isBox() ? toMusicShape(item)->continuationMeasures() : 0;
+    entry.text = item->isTextLineBase() ? static_cast<const TextLineBase*>(item)->middleText() : String();
     return entry;
 }
 
@@ -354,6 +355,9 @@ void SymbolInserter::changeItem(EngravingItem* item, const SymbolEntry& entry)
     } else if (item->isTextLineBase()) {
         if (isOther) {
             item->undoResetProperty(Pid::LINE_PROFILE);
+        }
+        if (isOther || !entry.text.empty()) {
+            item->undoChangeProperty(Pid::BEGIN_TEXT, entry.text);
         }
         if (item->isTextLine() && entry.measures > 0) {
             const Fraction end = MusicShape::endOfContinuation(item->score(), item->tick(), entry.measures);

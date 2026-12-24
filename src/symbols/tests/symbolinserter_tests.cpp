@@ -297,6 +297,37 @@ TEST_F(Symbols_InserterTests, somethingElseOverASelectedLine)
     EXPECT_EQ(SymbolInserter::targets(m_score.get(), Anchor::Beat).front(), m_chords.at(0));
 }
 
+TEST_F(Symbols_InserterTests, bracketGetsTheTextThatWasTyped)
+{
+    auto inScore = [&](const char16_t* id) {
+        return m_score->symbolLibrary()->definition(m_score->symbolLibrary()->merge({ builtIn(id) }).at(id));
+    };
+    m_score->select(m_score->firstMeasure(), SelectType::RANGE, 0);
+    const SymbolInsertion::Place place = SymbolInsertion::placeOfSelection(m_score.get()).value();
+    const SymbolDefinitionPtr bracket = inScore(u"builtin.line.timeBracket");
+    ASSERT_EQ(bracket->body.middleText(), String(u"2\u2033"));
+    auto change = [&](auto func) {
+        m_score->startCmd(muse::TranslatableString::untranslatable("test"));
+        func();
+        m_score->endCmd();
+    };
+
+    TextLineBase* line = nullptr;
+    change([&]() { line = toTextLineBase(SymbolInserter::addEntry(m_score.get(), place, { { bracket }, false, 0, u"5\u2033" }).front()); });
+    EXPECT_EQ(line->middleText(), String(u"5\u2033"));
+    EXPECT_EQ(line->tick2(), Fraction(1, 1));
+    change([&]() { SymbolInserter::changeItem(line, { { bracket }, false, 0, u"8\u2033" }); });
+    EXPECT_EQ(line->middleText(), String(u"8\u2033"));
+    change([&]() { SymbolInserter::changeItem(line, { { bracket }, false, 0, u"2\u2033" }); });
+    EXPECT_EQ(line->beginText(), String(u"2\u2033")); // it stays so if the definition gets another one
+    change([&]() { SymbolInserter::changeItem(line, { { inScore(u"builtin.line.dashed") }, false, 0, u"accel." }); });
+    EXPECT_EQ(line->middleText(), String(u"accel."));
+    change([&]() { SymbolInserter::changeItem(line, { { inScore(u"builtin.line.wavy") } }); });
+    EXPECT_TRUE(line->middleText().empty());
+    m_score->undoRedo(true, nullptr);
+    EXPECT_EQ(line->middleText(), String(u"accel."));
+}
+
 TEST_F(Symbols_InserterTests, retypingTheSameKeepsItsShape)
 {
     const SymbolDefinitions all = SymbolLibraryService::loadBuiltIn();

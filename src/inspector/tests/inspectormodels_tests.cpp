@@ -562,6 +562,39 @@ TEST_F(Inspector_UserSymbolTests, SettingsOfALine)
     EXPECT_EQ(m_score->spanner().size(), 1u);
 }
 
+TEST_F(Inspector_UserSymbolTests, TextOfALine)
+{
+    SymbolDefinition definition = *define(u"bracket", SymbolKind::Line);
+    SymbolLayer layer;
+    layer.type = SymbolLayer::Type::Text;
+    layer.text = u"2\u2033";
+    definition.body.middle = { layer };
+    m_score->symbolLibrary()->setDefinition(std::make_shared<const SymbolDefinition>(definition));
+    const SymbolDefinitionPtr bracket = m_score->symbolLibrary()->definition(u"bracket");
+    TextLine* first = toTextLine(change([&]() { return SymbolInsertion::addLine(m_score, m_place, bracket); }));
+    TextLine* second = toTextLine(change([&]() { return SymbolInsertion::addLine(m_score, m_place, bracket); }));
+
+    select({ first->frontSegment() });
+    ASSERT_TRUE(m_model->lineText()->isVisible());
+    EXPECT_EQ(m_model->lineText()->value().toString(), QString::fromUtf8("2″"));
+    EXPECT_FALSE(m_model->lineText()->isModified());
+    m_model->lineText()->setValue("5''");
+    EXPECT_EQ(first->middleText(), String(u"5\u2033"));
+    EXPECT_EQ(m_model->lineText()->value().toString(), QString::fromUtf8("5″"));
+    EXPECT_TRUE(m_model->lineText()->isModified());
+
+    select({ first->frontSegment(), second->frontSegment() });
+    EXPECT_TRUE(m_model->lineText()->isUndefined()); // not the same
+    m_model->lineText()->setValue("free");
+    EXPECT_EQ(second->middleText(), String(u"free"));
+    m_model->lineText()->resetToDefault();
+    EXPECT_EQ(first->middleText(), String(u"2\u2033"));
+    EXPECT_TRUE(second->beginText().empty());
+
+    select({ change([&]() { return SymbolInsertion::addSymbols(m_score, m_place, { define(u"bow", SymbolKind::Symbol) }).front(); }) });
+    EXPECT_FALSE(m_model->lineText()->isVisible());
+}
+
 TEST_F(Inspector_UserSymbolTests, SettingsOfABox)
 {
     const SymbolDefinitionPtr definition = define(u"box", SymbolKind::Shape);

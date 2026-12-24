@@ -273,7 +273,9 @@ void ForkFeatureConverter::convertLines()
 
     for (TextLineBase* line : lines) {
         const SymbolDefinitionPtr definition = line->definition();
-        if (definition->body.type == SymbolLineBody::Type::Single && isPlain(definition->startCap) && isPlain(definition->endCap)) {
+        const bool isWholeLine = definition->body.middle.empty() && line->beginText().empty();
+        if (isWholeLine && definition->body.type == SymbolLineBody::Type::Single && isPlain(definition->startCap)
+            && isPlain(definition->endCap)) {
             const PlacementV placement = line->placement();
             line->setProperty(Pid::SYMBOL_DEFINITION, String());
 

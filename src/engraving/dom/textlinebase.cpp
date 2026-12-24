@@ -354,6 +354,12 @@ SymbolDefinitionPtr TextLineBase::definition() const
     return definition && definition->kind == SymbolKind::Line ? definition : nullptr;
 }
 
+String TextLineBase::middleText() const
+{
+    const SymbolDefinitionPtr shown = definition();
+    return shown && beginText().empty() ? shown->body.middleText() : beginText();
+}
+
 std::vector<PointF> TextLineBase::lineProfile() const
 {
     if (!m_lineProfile.empty()) {
@@ -372,7 +378,12 @@ void TextLineBase::setLineProfile(const std::vector<PointF>& profile)
 String TextLineBase::accessibleInfo() const
 {
     const SymbolDefinitionPtr shown = definition();
-    return shown ? String(u"%1: %2").arg(muse::mtrc("engraving", "Line"), shown->displayName().translated()) : SLine::accessibleInfo();
+    if (!shown) {
+        return SLine::accessibleInfo();
+    }
+    const String name = String(u"%1: %2").arg(muse::mtrc("engraving", "Line"), shown->displayName().translated());
+    const String text = middleText();
+    return text.empty() ? name : name + u", " + text;
 }
 
 PropertyValue TextLineBase::styleValue(Pid pid, Sid sid) const

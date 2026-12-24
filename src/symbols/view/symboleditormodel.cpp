@@ -356,6 +356,9 @@ QVariantList SymbolEditorModel::parts() const
         if (definition.startCap.type == SymbolLineCap::Type::Layers) {
             parts << part(muse::qtrc("symbols", "Start"), EditedPart::StartCap);
         }
+        if (!definition.body.middle.empty()) {
+            parts << part(muse::qtrc("symbols", "Middle"), EditedPart::Middle);
+        }
         if (definition.endCap.type == SymbolLineCap::Type::Layers) {
             parts << part(muse::qtrc("symbols", "End"), EditedPart::EndCap);
         }

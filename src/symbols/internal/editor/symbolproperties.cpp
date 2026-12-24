@@ -26,6 +26,10 @@
 
 #include <QRegularExpression>
 
+#include "engraving/dom/mscore.h"
+#include "engraving/style/defaultstyle.h"
+#include "engraving/symbols/symboldrawing.h"
+
 #include "layergeometry.h"
 
 using namespace mu::symbols;
@@ -126,6 +130,12 @@ static const std::map<QString, Property>& properties()
         { "line.width", NUMBER(body.width, 0.01, 10.0) },
         { "line.gap", NUMBER(body.gap, 0.0, 10.0) },
         { "line.glyph", TEXT(body.glyph) },
+        { "line.text", {
+              [](const SymbolDefinition& d) { return QVariant(d.body.middleText().toQString()); },
+              [](SymbolDefinition& d, const QVariant& v) {
+            const SymbolDrawing::Params params = SymbolDrawing::params(DefaultStyle::defaultStyle(), SPATIUM20);
+            d.body.setMiddleText(SymbolDrawing::middleText(SymbolLineBody::withPrimes(v.toString()), params));
+        } } },
         { "startCap.type", CHOICE(startCap.type, SymbolLineCap::Type::Layers) },
         { "startCap.size", NUMBER(startCap.size, -10.0, 10.0) },
         { "endCap.type", CHOICE(endCap.type, SymbolLineCap::Type::Layers) },

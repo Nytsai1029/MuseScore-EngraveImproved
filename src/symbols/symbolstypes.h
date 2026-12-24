@@ -51,6 +51,7 @@ struct SymbolEntry {
     SymbolDefinitions steps;    // "pont -> tasto -> ord": the three of them, one after the other
     bool isOpenEnd = false;     // "pont ->": the last one lasts to the end of the selection
     int measures = 0;           // "box -> 3": it goes on for so many measures. 0: not said
+    mu::engraving::String text; // "2''", "[2″]": what a line has in its middle, instead of the text of its definition
 
     //! One symbol at one place, without any line
     bool isSingle() const { return steps.size() == 1 && !isOpenEnd && measures == 0; }

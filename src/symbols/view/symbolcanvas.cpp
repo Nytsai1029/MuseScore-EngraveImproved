@@ -141,6 +141,7 @@ RectF SymbolCanvas::stage() const
         stage = RectF(-1.0, -4.0, SHAPE_LENGTH + 2.0, 8.0);
         break;
     case Part::StartCap:
+    case Part::Middle:
     case Part::EndCap:
         stage = RectF(-4.0, -3.0, 8.0, 6.0);
         break;
@@ -380,6 +381,7 @@ std::vector<double> SymbolCanvas::staffLines() const
     double top = -HEIGHT * 0.5;
     switch (m_model->document()->part()) {
     case Part::StartCap:
+    case Part::Middle:
     case Part::EndCap:
         return {};
     case Part::Main:
@@ -471,6 +473,16 @@ void SymbolCanvas::paintSurroundings(QPainter* painter) const
             body.body = definition.body;
             const double length = (part == Part::StartCap ? 8.0 : -8.0) * SPATIUM20;
             SymbolPainter::drawLine(body, PointF(std::min(0.0, length), 0.0), PointF(std::max(0.0, length), 0.0), params, &p, color);
+        } else if (part == Part::Middle) {
+            // With room for what is drawn, which stays where it is on the canvas
+            SymbolDefinition body;
+            body.kind = SymbolKind::Line;
+            body.body = definition.body;
+            body.body.middle.clear();
+            const RectF box = SymbolDrawing::shape(definition.body.middle, params).bbox();
+            const double gap = SymbolDrawing::MIDDLE_GAP * SPATIUM20;
+            SymbolPainter::drawLine(body, PointF(box.left() - gap - 4.0 * SPATIUM20, 0.0), PointF(box.left() - gap, 0.0), params, &p, color);
+            SymbolPainter::drawLine(body, PointF(box.right() + gap, 0.0), PointF(box.right() + gap + 4.0 * SPATIUM20, 0.0), params, &p, color);
         } else if (part >= Part::HeadWhole && !definition.isCluster) {
             const SymbolHead& head = definition.heads.at(static_cast<size_t>(part) - static_cast<size_t>(Part::HeadWhole));
             static constexpr double STEM = 3.5;

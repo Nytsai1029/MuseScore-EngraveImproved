@@ -602,6 +602,27 @@ StyledFlickable {
                 minimum: -10
                 maximum: 10
             }
+
+            SettingRow {
+                id: middleRow
+
+                title: qsTrc("symbols", "Text")
+
+                TextInputField {
+                    anchors.fill: parent
+                    currentText: root.values["line.text"] ?? ""
+
+                    navigation.name: "line.text"
+                    navigation.panel: root.navigationPanel
+                    navigation.row: 39
+                    navigation.accessible.name: middleRow.title
+                    navigation.onHighlightChanged: root.showRow(middleRow, navigation.highlight)
+
+                    onTextEditingFinished: function(newTextValue) {
+                        root.editor.setValue("line.text", newTextValue)
+                    }
+                }
+            }
         }
 
         // ---------- in the score ----------

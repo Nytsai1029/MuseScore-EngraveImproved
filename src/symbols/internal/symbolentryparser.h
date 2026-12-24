@@ -34,7 +34,8 @@ struct SymbolEntryText {
         QString head;           // and this is which one
     };
 
-    std::vector<Step> steps;
+    std::vector<Step> steps;    // the text of a step is empty for a bracket without a name: "[free]"
+    QString bracket;            // what is in the brackets, as it was typed but for its primes
     bool isOpenEnd = false;     // ends with an arrow
     int measures = 0;           // "-> 3", 0: not said
 
@@ -48,6 +49,9 @@ struct SymbolEntryText {
 //!     pont ->                 one that lasts
 //!     box -> 3                and for how many measures
 //!     head x                  a notehead
+//!     2''                     a bracket over so many seconds, also 1'30", ca. 5'', 5-10''
+//!     [free]                  a bracket with any text
+//!     dashed [accel.]         a line with a text in its middle
 //!
 //! An arrow is "->", "→" or what a Chinese keyboard gives for it; wide characters are as good as narrow ones
 class SymbolEntryParser

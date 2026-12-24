@@ -278,9 +278,13 @@ std::vector<EngravingItem*> SymbolInsertion::addSymbols(Score* score, const Plac
     return added;
 }
 
-EngravingItem* SymbolInsertion::addLine(Score* score, const Place& place, const SymbolDefinitionPtr& line)
+EngravingItem* SymbolInsertion::addLine(Score* score, const Place& place, const SymbolDefinitionPtr& definition, const String& text)
 {
-    return place.beats.empty() ? nullptr : addTextLine(score, place, place.beats.front(), place.end, line, nullptr);
+    EngravingItem* line = place.beats.empty() ? nullptr : addTextLine(score, place, place.beats.front(), place.end, definition, nullptr);
+    if (line && !text.empty()) {
+        line->undoChangeProperty(Pid::BEGIN_TEXT, text); // also if it is the one of the definition, which can change
+    }
+    return line;
 }
 
 MusicShape* SymbolInsertion::addShape(Score* score, const Place& place, const SymbolDefinitionPtr& definition, int measures, bool hideRests)
@@ -418,6 +422,7 @@ TextLineBase* SymbolInsertion::attachLine(TextLineBase* line, SymbolDefinition::
     };
     copy(Pid::SYMBOL_DEFINITION);
     copy(Pid::LINE_PROFILE);
+    copy(Pid::BEGIN_TEXT);
     copy(Pid::COLOR);
     copy(Pid::VISIBLE);
     for (const Pid pid : TextLineBase::textLineBasePropertyIds()) {

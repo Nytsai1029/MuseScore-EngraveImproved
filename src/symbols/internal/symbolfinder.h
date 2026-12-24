@@ -56,7 +56,9 @@ public:
 
 private:
     SymbolDefinitions candidates(const SymbolEntryText::Step& step, bool isInChain) const;
+    std::vector<SymbolEntry> brackets(const SymbolEntryText& typed) const;
 
+    SymbolDefinitions m_brackets; // the lines with a text in their middle, the plain one first
     SymbolSearch m_curated;
     SymbolSearch m_glyphs;
 };

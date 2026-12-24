@@ -43,6 +43,7 @@ public:
         Main,       // the symbol, the body of a line, or a shape
         StartCap,
         EndCap,
+        Middle,     // what is in the middle of a line
         BoxLine,    // the line behind a box, by itself
         HeadWhole,  // in the order of SymbolDefinition::heads
         HeadHalf,

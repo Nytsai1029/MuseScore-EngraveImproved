@@ -166,6 +166,10 @@ public:
     SymbolDefinitionPtr definition() const;
     bool canHaveDefinition() const { return isTextLine() || isNoteLine(); }
 
+    //! What is in the middle of a line that has a definition: its own text (Pid::BEGIN_TEXT, there without any
+    //! formatting), or the one of the definition
+    String middleText() const;
+
     //! Its own thickness profile, or the one of its definition
     std::vector<PointF> lineProfile() const;
     void setLineProfile(const std::vector<PointF>& profile);

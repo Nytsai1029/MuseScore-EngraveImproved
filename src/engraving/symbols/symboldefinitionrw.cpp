@@ -38,7 +38,7 @@ using namespace muse::draw;
 using namespace mu::engraving;
 
 static constexpr const char* FILE_TAG = "SymbolLibrary";
-static constexpr int FILE_VERSION = 2; // 2: a box has a line of its own
+static constexpr int FILE_VERSION = 2; // 2: a box has a line of its own, and a line can have a text in its middle
 
 static constexpr size_t MAX_LAYERS = 500;
 static constexpr double MAX_POSITION = 100.0; // spatium
@@ -356,7 +356,13 @@ static void writeLine(XmlWriter& xml, const SymbolDefinition& definition)
     attributes.add("gap", body.gap, def.gap);
     attributes.add("glyph", body.glyph);
     attributes.add("profile", body.profile);
-    xml.tag("Body", attributes.attributes());
+    if (body.middle.empty()) {
+        xml.tag("Body", attributes.attributes());
+    } else {
+        xml.startElement("Body", attributes.attributes());
+        writeLayers(xml, body.middle);
+        xml.endElement();
+    }
 
     writeCap(xml, "StartCap", definition.startCap);
     writeCap(xml, "EndCap", definition.endCap);
@@ -371,7 +377,7 @@ static void readBody(XmlReader& xml, SymbolLineBody& body)
     body.glyph = xml.attribute("glyph");
     body.profile = readPoints(xml, "profile");
     SymbolLineBody::normalizeProfile(body.profile);
-    xml.skipCurrentElement();
+    readLayers(xml, body.middle);
 }
 
 static void writeHeads(XmlWriter& xml, const SymbolDefinition& definition)
@@ -643,6 +649,7 @@ bool SymbolDefinitionRW::isWithinLimits(const SymbolDefinition& definition)
         return layers.size() <= MAX_LAYERS && std::all_of(layers.cbegin(), layers.cend(), isUsable);
     };
     return areUsable(definition.layers) && areUsable(definition.startCap.layers) && areUsable(definition.endCap.layers)
+           && areUsable(definition.body.middle)
            && std::all_of(definition.heads.cbegin(), definition.heads.cend(), [&](const auto& head) {
         return areUsable(head.layers);
     });

@@ -17534,7 +17534,7 @@ Fret %1 on strings %2</translation>
         <translation type="unfinished">Contour</translation>
     </message>
     <message>
-        <location filename="../../src/engraving/dom/textlinebase.cpp" line="375"/>
+        <location filename="../../src/engraving/dom/textlinebase.cpp" line="384"/>
         <source>Line</source>
         <translation type="unfinished">Line</translation>
     </message>
@@ -28439,6 +28439,7 @@ pickup measure</translation>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/lines/GradualTempoChangeSettings.qml" line="69"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/lines/HairpinLineSettings.qml" line="69"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/lines/LineSettings.qml" line="61"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/symbols/UserSymbolSettings.qml" line="112"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/parts/PartsSettings.qml" line="92"/>
         <location filename="../../src/inspector/models/text/textsettingsmodel.cpp" line="44"/>
         <source>Text</source>
@@ -28622,7 +28623,7 @@ pickup measure</translation>
     </message>
     <message>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/lines/SlurAndTieSettings.qml" line="157"/>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/symbols/UserSymbolSettings.qml" line="156"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/symbols/UserSymbolSettings.qml" line="168"/>
         <source>Reset shape</source>
         <translation type="unfinished">Reset shape</translation>
     </message>
@@ -29699,28 +29700,28 @@ pickup measure</translation>
         <translation type="unfinished">Edit symbol…</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/symbols/UserSymbolSettings.qml" line="111"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/symbols/UserSymbolSettings.qml" line="123"/>
         <source>Attached to</source>
         <translation type="unfinished">Attached to</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/symbols/UserSymbolSettings.qml" line="120"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/symbols/UserSymbolSettings.qml" line="132"/>
         <source>Beats</source>
         <translation type="unfinished">Beats</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/symbols/UserSymbolSettings.qml" line="121"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/symbols/UserSymbolSettings.qml" line="133"/>
         <location filename="../../src/inspector/models/general/playback/internal_models/noteplaybackmodel.cpp" line="32"/>
         <source>Notes</source>
         <translation type="unfinished">Notes</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/symbols/UserSymbolSettings.qml" line="128"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/symbols/UserSymbolSettings.qml" line="140"/>
         <source>Height follows the notes</source>
         <translation type="unfinished">Height follows the notes</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/symbols/UserSymbolSettings.qml" line="139"/>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/symbols/UserSymbolSettings.qml" line="151"/>
         <source>Arrow length (measures)</source>
         <translation type="unfinished">Arrow length (measures)</translation>
     </message>
@@ -59625,6 +59626,7 @@ The score will be saved as:
     </message>
     <message>
         <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="283"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="609"/>
         <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolToolStrip.qml" line="119"/>
         <source>Text</source>
         <translation type="unfinished">Text</translation>
@@ -59781,7 +59783,7 @@ The score will be saved as:
     </message>
     <message>
         <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="591"/>
-        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="360"/>
+        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="363"/>
         <source>End</source>
         <translation type="unfinished">End</translation>
     </message>
@@ -59849,97 +59851,97 @@ The score will be saved as:
         <translation type="unfinished">Continuation</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="610"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="631"/>
         <source>In the score</source>
         <translation type="unfinished">In the score</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="615"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="636"/>
         <source>Attached to</source>
         <translation type="unfinished">Attached to</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="619"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="640"/>
         <source>Beat</source>
         <translation type="unfinished">Beat</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="620"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="641"/>
         <source>Note</source>
         <translation type="unfinished">Note</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="626"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="647"/>
         <source>Side of the staff</source>
         <translation type="unfinished">Side of the staff</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="630"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="651"/>
         <source>Above</source>
         <translation type="unfinished">Above</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="631"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="652"/>
         <source>Below</source>
         <translation type="unfinished">Below</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="637"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="658"/>
         <source>Alignment</source>
         <translation type="unfinished">Alignment</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="641"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="662"/>
         <source>Left</source>
         <translation type="unfinished">Left</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="642"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="663"/>
         <source>Center</source>
         <translation type="unfinished">Center</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="643"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="664"/>
         <source>Right</source>
         <translation type="unfinished">Right</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="649"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="670"/>
         <source>Distance</source>
         <translation type="unfinished">Distance</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="657"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="678"/>
         <source>Avoid collisions</source>
         <translation type="unfinished">Avoid collisions</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="664"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="685"/>
         <source>Duration line</source>
         <translation type="unfinished">Duration line</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="673"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="694"/>
         <source>Transition line</source>
         <translation type="unfinished">Transition line</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="684"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="705"/>
         <source>Library</source>
         <translation type="unfinished">Library</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="692"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="713"/>
         <source>Use as default</source>
         <translation type="unfinished">Use as default</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="704"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="725"/>
         <source>Entry words</source>
         <translation type="unfinished">Entry words</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="710"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="731"/>
         <source>Description</source>
         <translation type="unfinished">Description</translation>
     </message>
@@ -59986,7 +59988,7 @@ The score will be saved as:
     </message>
     <message>
         <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolToolStrip.qml" line="140"/>
-        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="547"/>
+        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="550"/>
         <source>Import SVG</source>
         <translation type="unfinished">Import SVG</translation>
     </message>
@@ -60045,7 +60047,7 @@ The score will be saved as:
     </message>
     <message>
         <location filename="../../src/symbols/qml/MuseScore/Symbols/SymbolLibrary.qml" line="109"/>
-        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="480"/>
+        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="484"/>
         <location filename="../../src/symbols/view/symboleditormodel.cpp" line="75"/>
         <source>New symbol</source>
         <translation type="unfinished">New symbol</translation>
@@ -60097,32 +60099,32 @@ The score will be saved as:
     </message>
     <message>
         <location filename="../../src/symbols/internal/symbolinserter.cpp" line="165"/>
-        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="428"/>
+        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="432"/>
         <source>Select a note first.</source>
         <translation type="unfinished">Select a note first.</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="450"/>
+        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="454"/>
         <source>There are no symbols in the score yet.</source>
         <translation type="unfinished">There are no symbols in the score yet.</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="458"/>
+        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="462"/>
         <source>The performance notes have all symbols already.</source>
         <translation type="unfinished">The performance notes have all symbols already.</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="462"/>
+        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="466"/>
         <source>Performance notes</source>
         <translation type="unfinished">Performance notes</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="483"/>
+        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="487"/>
         <source>Nothing is drawn there.</source>
         <translation type="unfinished">Nothing is drawn there.</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="489"/>
+        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="493"/>
         <location filename="../../src/symbols/view/symboleditormodel.cpp" line="155"/>
         <source>The symbol is too large.</source>
         <translation type="unfinished">The symbol is too large.</translation>
@@ -60218,27 +60220,32 @@ The score will be saved as:
         <translation type="unfinished">Breve</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="415"/>
+        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="360"/>
+        <source>Middle</source>
+        <translation type="unfinished">Middle</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="418"/>
         <source>Plain</source>
         <translation type="unfinished">Plain</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="472"/>
+        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="475"/>
         <source>Own style</source>
         <translation type="unfinished">Own style</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="546"/>
+        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="549"/>
         <source>SVG files</source>
         <translation type="unfinished">SVG files</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="556"/>
+        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="559"/>
         <source>There is nothing in this file that can be drawn.</source>
         <translation type="unfinished">There is nothing in this file that can be drawn.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../../src/symbols/view/symbolentrymodel.cpp" line="239"/>
+        <location filename="../../src/symbols/view/symbolentrymodel.cpp" line="248"/>
         <source>%n measure(s)</source>
         <translation type="unfinished">
             <numerusform>%n measure(s)</numerusform>
@@ -60246,31 +60253,31 @@ The score will be saved as:
         </translation>
     </message>
     <message>
-        <location filename="../../src/symbols/view/symbolentrymodel.cpp" line="242"/>
+        <location filename="../../src/symbols/view/symbolentrymodel.cpp" line="251"/>
         <source>To the end of the selection</source>
         <translation type="unfinished">To the end of the selection</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/view/symbolentrymodel.cpp" line="249"/>
+        <location filename="../../src/symbols/view/symbolentrymodel.cpp" line="258"/>
         <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="133"/>
         <source>Music font</source>
         <translation type="unfinished">Music font</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/view/symbolentrymodel.cpp" line="251"/>
+        <location filename="../../src/symbols/view/symbolentrymodel.cpp" line="260"/>
         <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="143"/>
         <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="451"/>
         <source>My symbols</source>
         <translation type="unfinished">My symbols</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/view/symbolentrymodel.cpp" line="252"/>
+        <location filename="../../src/symbols/view/symbolentrymodel.cpp" line="261"/>
         <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="137"/>
         <source>In this score</source>
         <translation type="unfinished">In this score</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/view/symbolentrymodel.cpp" line="288"/>
+        <location filename="../../src/symbols/view/symbolentrymodel.cpp" line="297"/>
         <source>There is no symbol of this name.</source>
         <translation type="unfinished">There is no symbol of this name.</translation>
     </message>
@@ -60341,67 +60348,67 @@ The score will be saved as:
 <context>
     <name>symbols/categories</name>
     <message>
-        <location filename="../../src/symbols/internal/symbolnames.cpp" line="207"/>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="208"/>
         <source>General</source>
         <translation type="unfinished">General</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/internal/symbolnames.cpp" line="208"/>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="209"/>
         <source>Strings</source>
         <translation type="unfinished">Strings</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/internal/symbolnames.cpp" line="209"/>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="210"/>
         <source>Woodwinds</source>
         <translation type="unfinished">Woodwinds</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/internal/symbolnames.cpp" line="210"/>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="211"/>
         <source>Brass</source>
         <translation type="unfinished">Brass</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/internal/symbolnames.cpp" line="211"/>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="212"/>
         <source>Voice</source>
         <translation type="unfinished">Voice</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/internal/symbolnames.cpp" line="212"/>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="213"/>
         <source>Keyboard and harp</source>
         <translation type="unfinished">Keyboard and harp</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/internal/symbolnames.cpp" line="213"/>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="214"/>
         <source>Percussion techniques</source>
         <translation type="unfinished">Percussion techniques</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/internal/symbolnames.cpp" line="214"/>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="215"/>
         <source>Beaters</source>
         <translation type="unfinished">Beaters</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/internal/symbolnames.cpp" line="215"/>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="216"/>
         <source>Percussion instruments</source>
         <translation type="unfinished">Percussion instruments</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/internal/symbolnames.cpp" line="216"/>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="217"/>
         <source>Electronics</source>
         <translation type="unfinished">Electronics</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/internal/symbolnames.cpp" line="217"/>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="218"/>
         <source>Noteheads</source>
         <translation type="unfinished">Noteheads</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/internal/symbolnames.cpp" line="218"/>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="219"/>
         <source>Lines</source>
         <translation type="unfinished">Lines</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/internal/symbolnames.cpp" line="219"/>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="220"/>
         <source>Boxes and shapes</source>
         <translation type="unfinished">Boxes and shapes</translation>
     </message>
@@ -61216,51 +61223,56 @@ The score will be saved as:
     </message>
     <message>
         <location filename="../../src/symbols/internal/symbolnames.cpp" line="194"/>
+        <source>Time bracket</source>
+        <translation type="unfinished">Time bracket</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="195"/>
         <source>Bow pressure, increasing</source>
         <translation type="unfinished">Bow pressure, increasing</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/internal/symbolnames.cpp" line="195"/>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="196"/>
         <source>Bow pressure, decreasing</source>
         <translation type="unfinished">Bow pressure, decreasing</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/internal/symbolnames.cpp" line="196"/>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="197"/>
         <source>Bow pressure, increasing and decreasing</source>
         <translation type="unfinished">Bow pressure, increasing and decreasing</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/internal/symbolnames.cpp" line="197"/>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="198"/>
         <source>Box</source>
         <translation type="unfinished">Box</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/internal/symbolnames.cpp" line="198"/>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="199"/>
         <source>Rounded box</source>
         <translation type="unfinished">Rounded box</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/internal/symbolnames.cpp" line="199"/>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="200"/>
         <source>Dashed box</source>
         <translation type="unfinished">Dashed box</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/internal/symbolnames.cpp" line="200"/>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="201"/>
         <source>Shaded box</source>
         <translation type="unfinished">Shaded box</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/internal/symbolnames.cpp" line="201"/>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="202"/>
         <source>Contour</source>
         <translation type="unfinished">Contour</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/internal/symbolnames.cpp" line="202"/>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="203"/>
         <source>Angular contour</source>
         <translation type="unfinished">Angular contour</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/internal/symbolnames.cpp" line="203"/>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="204"/>
         <source>Cloud</source>
         <translation type="unfinished">Cloud</translation>
     </message>
@@ -62823,17 +62835,22 @@ The score will be saved as:
         <translation type="unfinished">Reset note spacing</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/models/notation/symbols/usersymbolsettingsmodel.cpp" line="165"/>
+        <location filename="../../src/inspector/models/notation/symbols/usersymbolsettingsmodel.cpp" line="185"/>
+        <source>Change text of line</source>
+        <translation type="unfinished">Change text of line</translation>
+    </message>
+    <message>
+        <location filename="../../src/inspector/models/notation/symbols/usersymbolsettingsmodel.cpp" line="197"/>
         <source>Attach line</source>
         <translation type="unfinished">Attach line</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/models/notation/symbols/usersymbolsettingsmodel.cpp" line="190"/>
+        <location filename="../../src/inspector/models/notation/symbols/usersymbolsettingsmodel.cpp" line="222"/>
         <source>Change how long a box goes on</source>
         <translation type="unfinished">Change how long a box goes on</translation>
     </message>
     <message>
-        <location filename="../../src/inspector/models/notation/symbols/usersymbolsettingsmodel.cpp" line="219"/>
+        <location filename="../../src/inspector/models/notation/symbols/usersymbolsettingsmodel.cpp" line="251"/>
         <source>Reset shape</source>
         <translation type="unfinished">Reset shape</translation>
     </message>
@@ -62844,18 +62861,18 @@ The score will be saved as:
         <translation type="unfinished">Add symbol</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="374"/>
-        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="397"/>
+        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="378"/>
+        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="401"/>
         <source>Change symbol</source>
         <translation type="unfinished">Change symbol</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="430"/>
+        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="434"/>
         <source>Change notehead</source>
         <translation type="unfinished">Change notehead</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="461"/>
+        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="465"/>
         <source>Add performance notes</source>
         <translation type="unfinished">Add performance notes</translation>
     </message>

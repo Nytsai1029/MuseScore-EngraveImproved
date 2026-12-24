@@ -44,6 +44,7 @@ struct SymbolLineGeometry {
     bool hasStartCap = true;
     bool hasEndCap = true;
     bool isBelow = false; // hooks point to the staff
+    String text; // in its middle, instead of the one that the definition has there
 
     double length() const;
 };
@@ -114,6 +115,11 @@ public:
     static Shape symbolShape(const Symbol* symbol);
     static void drawSymbol(const Symbol* symbol, muse::draw::Painter* painter);
 
+    static constexpr double MIDDLE_GAP = 0.4; // spatium, between a line and what is in its middle
+
+    //! A text for the middle of a line, level with it
+    static SymbolLayer middleText(const String& text, const Params& params);
+
     //! What a line beside the symbol should be level with: the middle of small letters, or of the drawing
     static double opticalCenterY(const SymbolLayers& layers, const Params& params);
 
@@ -127,6 +133,13 @@ public:
     static muse::draw::PainterPath scaledPath(const muse::draw::PainterPath& path, double scale);
 
 private:
+    //! What is in the middle of a line, where it is drawn, and the parts of the body beside it
+    struct Middle {
+        SymbolLayers layers;
+        std::vector<std::pair<double, double> > pieces;
+    };
+    static Middle middleOf(const SymbolLineBody& body, const SymbolLineGeometry& line, double x1, double x2, const Params& params);
+
     //! Stands for a symbol whose definition is missing: on the screen only
     static RectF placeholder(double spatium);
     static void drawPlaceholder(double spatium, muse::draw::Painter* painter, const Color& color);
