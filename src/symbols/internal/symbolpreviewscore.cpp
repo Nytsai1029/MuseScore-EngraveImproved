@@ -30,6 +30,7 @@
 #include "engraving/dom/masterscore.h"
 #include "engraving/dom/measure.h"
 #include "engraving/dom/mscore.h"
+#include "engraving/dom/musicshape.h"
 #include "engraving/dom/note.h"
 #include "engraving/dom/page.h"
 #include "engraving/dom/segment.h"
