@@ -318,6 +318,29 @@ static size_t nextVisibleSpannedStaff(const BarLine* bl)
 }
 
 //---------------------------------------------------------
+//   sectionAbove
+//    The section of a spanning barline that ends where this one starts
+//---------------------------------------------------------
+
+const BarLine* BarLine::sectionAbove() const
+{
+    if (isSpanConnector()) {
+        return spanParent();
+    }
+
+    if (!segment()) {
+        return nullptr;
+    }
+
+    const staff_idx_t staffIdxAbove = prevVisibleSpannedStaff(this);
+    if (staffIdxAbove == staffIdx()) {
+        return nullptr;
+    }
+
+    return toBarLine(segment()->element(staff2track(staffIdxAbove)))->spanConnector();
+}
+
+//---------------------------------------------------------
 //   calcY
 //---------------------------------------------------------
 

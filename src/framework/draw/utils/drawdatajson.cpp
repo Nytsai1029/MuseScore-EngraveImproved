@@ -63,6 +63,7 @@ static JsonObject toObj(const Pen& pen)
     obj["color"] = pen.color().toString();
     obj["width"] = pen.widthF();
     obj["dashPattern"] = toArr(pen.dashPattern());
+    obj["dashOffset"] = pen.dashOffset();
     return obj;
 }
 
@@ -77,6 +78,7 @@ static void fromObj(const JsonObject& obj, Pen& pen)
     std::vector<double> dp;
     fromArr(obj.value("dashPattern").toArray(), dp);
     pen.setDashPattern(dp);
+    pen.setDashOffset(obj.value("dashOffset").toDouble());
 }
 
 static JsonObject toObj(const Brush& brush)

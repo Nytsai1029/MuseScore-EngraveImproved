@@ -685,6 +685,22 @@ static void drawTips(const BarLine* item, const BarLine::LayoutData* data, Paint
     }
 }
 
+//! The sections of a spanning barline are drawn one by one: where the pattern of a dashed or dotted one has to start
+//! to carry on from the sections above it, in units of the line width
+static double dashOffset(const BarLine* item)
+{
+    double offset = 0.0;
+    for (const BarLine* above = item->sectionAbove(); above; above = item->sectionAbove()) {
+        if (above->barLineType() != item->barLineType() || above->visible() != item->visible() || above->ldata()->isSkipDraw()) {
+            break;
+        }
+        const double height = (item->pagePos().y() + item->ldata()->y1) - (above->pagePos().y() + above->ldata()->y1);
+        offset += height / (above->style().styleMM(Sid::barWidth) * above->mag());
+        item = above;
+    }
+    return offset;
+}
+
 void TDraw::draw(const BarLine* item, Painter* painter)
 {
     TRACE_DRAW_ITEM;
@@ -710,14 +726,18 @@ void TDraw::draw(const BarLine* item, Painter* painter)
 
     case BarLineType::BROKEN: {
         double lw = item->style().styleMM(Sid::barWidth) * item->mag();
-        painter->setPen(Pen(item->curColor(), lw, PenStyle::DashLine, PenCapStyle::FlatCap));
+        Pen pen(item->curColor(), lw, PenStyle::DashLine, PenCapStyle::FlatCap);
+        pen.setDashOffset(dashOffset(item));
+        painter->setPen(pen);
         painter->drawLine(LineF(lw * .5, data->y1, lw * .5, data->y2));
     }
     break;
 
     case BarLineType::DOTTED: {
         double lw = item->style().styleMM(Sid::barWidth) * item->mag();
-        painter->setPen(Pen(item->curColor(), lw, PenStyle::DotLine, PenCapStyle::FlatCap));
+        Pen pen(item->curColor(), lw, PenStyle::DotLine, PenCapStyle::FlatCap);
+        pen.setDashOffset(dashOffset(item));
+        painter->setPen(pen);
         painter->drawLine(LineF(lw * .5, data->y1, lw * .5, data->y2));
     }
     break;

@@ -54,7 +54,8 @@ public:
                && m_style == o.m_style
                && m_capStyle == o.m_capStyle
                && m_joinStyle == o.m_joinStyle
-               && RealIsEqual(m_dashPattern, o.m_dashPattern);
+               && RealIsEqual(m_dashPattern, o.m_dashPattern)
+               && RealIsEqual(m_dashOffset, o.m_dashOffset);
     }
 
     inline bool operator!=(const Pen& o) const { return !this->operator==(o); }
@@ -71,6 +72,7 @@ public:
         }
         m_style = style;
         m_dashPattern.clear();
+        m_dashOffset = 0.0;
     }
 
     std::vector<double> dashPattern() const
@@ -111,6 +113,17 @@ public:
         if ((m_dashPattern.size() % 2) == 1) {
             m_dashPattern.push_back(1);
         }
+    }
+
+    //! How far into the dash pattern the line starts, in units of the pen width like the pattern
+    double dashOffset() const
+    {
+        return m_dashOffset;
+    }
+
+    void setDashOffset(double offset)
+    {
+        m_dashOffset = offset;
     }
 
     double widthF() const
@@ -160,6 +173,7 @@ public:
                static_cast<Qt::PenCapStyle>(pen.m_capStyle),
                static_cast<Qt::PenJoinStyle>(pen.m_joinStyle));
         p.setDashPattern(QVector<double>(pen.m_dashPattern.cbegin(), pen.m_dashPattern.cend()));
+        p.setDashOffset(pen.m_dashOffset);
         return p;
     }
 
@@ -171,6 +185,7 @@ public:
 
         QVector<double> dp = pen.dashPattern();
         p.m_dashPattern = std::vector<double>(dp.cbegin(), dp.cend());
+        p.m_dashOffset = pen.dashOffset();
         return p;
     }
 
@@ -184,6 +199,7 @@ private:
     PenCapStyle m_capStyle = PenCapStyle::SquareCap;
     PenJoinStyle m_joinStyle = PenJoinStyle::BevelJoin;
     mutable std::vector<double> m_dashPattern;
+    double m_dashOffset = 0.0;
 };
 } // namespace muse::draw
 

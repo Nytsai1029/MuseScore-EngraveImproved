@@ -120,6 +120,7 @@ public:
     void setSpanConnector(bool val) { m_spanConnector = val; }
     BarLine* spanConnector() const;
     BarLine* spanParent() const;
+    const BarLine* sectionAbove() const;
     bool actuallySpansToNextStaff() const;
     void ensureSpanConnector();
     double spanEndY() const;

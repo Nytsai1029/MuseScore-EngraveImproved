@@ -22,6 +22,12 @@
 
 #include <gtest/gtest.h>
 
+#include <algorithm>
+#include <utility>
+#include <vector>
+
+#include "draw/utils/pathrecorder.h"
+
 #include "dom/barline.h"
 #include "dom/bracket.h"
 #include "dom/editdata.h"
@@ -34,6 +40,7 @@
 #include "dom/system.h"
 #include "dom/timesig.h"
 #include "dom/undo.h"
+#include "rendering/score/tdraw.h"
 
 #include "utils/scorerw.h"
 #include "utils/scorecomp.h"
@@ -489,6 +496,101 @@ TEST_F(Engraving_BarlineTests, spanningBarlineTypesAreIndependent)
     EXPECT_EQ(staff0->barLineType(), BarLineType::HEAVY);
     EXPECT_EQ(connector->barLineType(), BarLineType::BROKEN);
     EXPECT_EQ(staff1->barLineType(), BarLineType::NORMAL);
+
+    delete score;
+}
+
+//---------------------------------------------------------
+//   dashesOf
+//   Top and bottom of each dash or dot drawn for the sections, those that touch as one
+//---------------------------------------------------------
+
+static std::vector<std::pair<double, double> > dashesOf(const std::vector<const BarLine*>& sections)
+{
+    std::vector<std::pair<double, double> > dashes;
+    for (const BarLine* section : sections) {
+        const muse::draw::PathRecorder::Items items = muse::draw::PathRecorder::record([section](muse::draw::Painter* painter) {
+            painter->translate(section->pagePos());
+            rendering::score::TDraw::drawItem(section, painter);
+        }, DPI);
+        for (const muse::draw::PathRecorder::Item& item : items) {
+            for (size_t i = 0; i < item.path.elementCount(); ++i) {
+                const muse::draw::PainterPath::Element element = item.path.elementAt(i);
+                if (element.isMoveTo()) {
+                    dashes.push_back({ element.y, element.y });
+                }
+                dashes.back().first = std::min(dashes.back().first, element.y);
+                dashes.back().second = std::max(dashes.back().second, element.y);
+            }
+        }
+    }
+
+    std::sort(dashes.begin(), dashes.end());
+    std::vector<std::pair<double, double> > joined;
+    for (const std::pair<double, double>& dash : dashes) {
+        if (!joined.empty() && dash.first < joined.back().second + 0.01) {
+            joined.back().second = std::max(joined.back().second, dash.second);
+        } else {
+            joined.push_back(dash);
+        }
+    }
+    return joined;
+}
+
+//---------------------------------------------------------
+//   dashesCarryOnAcrossSections
+//   The sections of a dashed or dotted barline look like one line:
+//   the pattern does not start anew where one section meets the next.
+//---------------------------------------------------------
+TEST_F(Engraving_BarlineTests, dashesCarryOnAcrossSections)
+{
+    MasterScore* score = ScoreRW::readScore(BARLINE_DATA_DIR + u"barline01.mscx");
+    ASSERT_TRUE(score);
+    score->doLayout();
+
+    Measure* measure = score->firstMeasure();
+    ASSERT_TRUE(measure);
+
+    std::vector<BarLine*> sections;
+    for (staff_idx_t staffIdx = 0; staffIdx < 3; ++staffIdx) {
+        BarLine* barLine = endBarLineAt(measure, staffIdx);
+        ASSERT_TRUE(barLine);
+        sections.push_back(barLine);
+        if (staffIdx < 2) {
+            ASSERT_TRUE(barLine->spanConnector());
+            sections.push_back(barLine->spanConnector());
+        }
+    }
+
+    auto setType = [&](const std::vector<BarLine*>& barLines, BarLineType type) {
+        score->startCmd(TranslatableString::untranslatable("Engraving barline tests"));
+        for (BarLine* barLine : barLines) {
+            barLine->undoChangeProperty(Pid::BARLINE_TYPE, PropertyValue::fromValue(type));
+        }
+        score->endCmd();
+    };
+
+    const double lineWidth = score->style().styleMM(Sid::barWidth);
+    const double gap = 2.0 * lineWidth;
+
+    for (const auto& [type, dash] : { std::pair(BarLineType::BROKEN, 4.0 * lineWidth), std::pair(BarLineType::DOTTED, lineWidth) }) {
+        setType(sections, type);
+
+        const std::vector<std::pair<double, double> > dashes = dashesOf({ sections.begin(), sections.end() });
+        ASSERT_GT(dashes.size(), size_t(10));
+        EXPECT_NEAR(dashes.front().first, sections.front()->pagePos().y() + sections.front()->ldata()->y1, 0.01);
+        for (size_t i = 0; i + 1 < dashes.size(); ++i) { // the last one ends with the line
+            EXPECT_NEAR(dashes.at(i).second - dashes.at(i).first, dash, 0.01) << "dash " << i;
+            EXPECT_NEAR(dashes.at(i + 1).first - dashes.at(i).second, gap, 0.01) << "gap " << i;
+        }
+
+        // Below a section of another type the pattern starts with a whole dash
+        setType({ sections.at(1) }, BarLineType::NORMAL);
+        const std::vector<std::pair<double, double> > below = dashesOf({ sections.at(2) });
+        ASSERT_FALSE(below.empty());
+        EXPECT_NEAR(below.front().first, sections.at(2)->pagePos().y() + sections.at(2)->ldata()->y1, 0.01);
+        EXPECT_NEAR(below.front().second - below.front().first, dash, 0.01);
+    }
 
     delete score;
 }
