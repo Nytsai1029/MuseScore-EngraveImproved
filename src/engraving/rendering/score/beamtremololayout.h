@@ -60,6 +60,7 @@ public:
     static double chordBeamAnchorY(const BeamBase::LayoutData* ldata, const ChordRest* chord);
     static PointF chordBeamAnchor(const BeamBase::LayoutData* ldata, const ChordRest* chord, ChordBeamAnchorType anchorType);
     static int getMaxSlope(const BeamBase::LayoutData* ldata);
+    static double proportionInTime(const ChordRest* first, const ChordRest* last, const ChordRest* chordRest);
     static void extendStem(const BeamBase::LayoutData* ldata, Chord* chord, double addition);
     static int minStemLength(const ChordRest* cr, const BeamBase::LayoutData* ldata);
     static int strokeCount(const BeamBase::LayoutData* ldata, const ChordRest* cr);

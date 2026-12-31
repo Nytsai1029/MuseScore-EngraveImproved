@@ -3125,6 +3125,11 @@ void SlurTieLayout::adjustX(TieSegment* tieSegment, SlurTiePos& sPos, Grip start
 
     if (isOuterTieOfChord) {
         Tie* otherTie = start ? note->tieBack() : note->tieFor();
+        if (otherTie) {
+            // It may not have been laid out yet
+            calculateDirection(otherTie);
+            calculateIsInside(otherTie);
+        }
         bool avoidOtherTie = otherTie && otherTie->up() == tie->up() && !otherTie->isInside();
         if (avoidOtherTie) {
             resultingX += tie->style().styleS(Sid::tieAdjacentTieInset).val() * spatium * (start ? 1 : -1);

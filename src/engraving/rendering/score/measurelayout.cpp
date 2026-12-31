@@ -932,6 +932,33 @@ void MeasureLayout::checkStaffMoveValidity(Measure* measure, const LayoutContext
     }
 }
 
+void MeasureLayout::layoutChordsAndRests(Measure* measure, LayoutContext& ctx)
+{
+    for (staff_idx_t staffIdx = 0; staffIdx < ctx.dom().nstaves(); ++staffIdx) {
+        const Staff* staff = ctx.dom().staff(staffIdx);
+        if (!staff->show()) {
+            continue;
+        }
+
+        for (Segment& segment : measure->segments()) {
+            if (segment.isChordRestType()) {
+                ChordLayout::layoutChords1(ctx, &segment, staffIdx);
+                RestLayout::resolveVerticalRestConflicts(ctx, &segment, staffIdx);
+                for (voice_idx_t voice = 0; voice < VOICES; ++voice) {
+                    ChordRest* cr = segment.cr(staffIdx * VOICES + voice);
+                    if (cr) {
+                        for (Lyrics* l : cr->lyrics()) {
+                            if (l) {
+                                TLayout::layoutLyrics(l, ctx);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
 void MeasureLayout::layoutMeasure(MeasureBase* currentMB, LayoutContext& ctx)
 {
     IF_ASSERT_FAILED(currentMB == ctx.state().curMeasure()) {
@@ -970,6 +997,15 @@ void MeasureLayout::layoutMeasure(MeasureBase* currentMB, LayoutContext& ctx)
         //      s.createShapes();
         ctx.mutState().setTick(ctx.state().tick() + measure->ticks());
         return;
+    }
+
+    // The beams below take the notes to be where the last layout put them, if there was one. A layout that depends on
+    // that is not the same once the score is opened again, so start without positions as a score just opened does:
+    // SystemLayout::collectSystem lays the beams out again when the measure has been spaced.
+    if (!ctx.conf().isLinearMode() && !measure->score()->officialCompat()) {
+        for (Segment& segment : measure->segments()) {
+            segment.mutldata()->setPosX(0.0);
+        }
     }
 
     // Check if requested cross-staff is possible
@@ -1040,29 +1076,7 @@ void MeasureLayout::layoutMeasure(MeasureBase* currentMB, LayoutContext& ctx)
         }
     }
 
-    for (staff_idx_t staffIdx = 0; staffIdx < ctx.dom().nstaves(); ++staffIdx) {
-        const Staff* staff = ctx.dom().staff(staffIdx);
-        if (!staff->show()) {
-            continue;
-        }
-
-        for (Segment& segment : measure->segments()) {
-            if (segment.isChordRestType()) {
-                ChordLayout::layoutChords1(ctx, &segment, staffIdx);
-                RestLayout::resolveVerticalRestConflicts(ctx, &segment, staffIdx);
-                for (voice_idx_t voice = 0; voice < VOICES; ++voice) {
-                    ChordRest* cr = segment.cr(staffIdx * VOICES + voice);
-                    if (cr) {
-                        for (Lyrics* l : cr->lyrics()) {
-                            if (l) {
-                                TLayout::layoutLyrics(l, ctx);
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
+    layoutChordsAndRests(measure, ctx);
 
     for (Segment& segment : measure->segments()) {
         if (segment.isBreathType()) {
@@ -1808,6 +1822,7 @@ void MeasureLayout::setClefSegVisibility(Measure* m, bool isLastMeasureInSystem,
             clef->clear();
             clefSeg->createShape(staffIdx);
         } else {
+            clef->setSmall(true); // as in layoutMeasure(), which may not have got to the next measure yet
             TLayout::layoutClef(clef, clef->mutldata(), ctx.conf());
             clefSeg->createShape(staffIdx);
             visibleClef = true;

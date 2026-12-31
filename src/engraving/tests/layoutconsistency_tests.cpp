@@ -23,6 +23,8 @@
 #include <gtest/gtest.h>
 
 #include <filesystem>
+#include <string>
+#include <utility>
 #include <vector>
 
 #include "dom/arpeggio.h"
@@ -61,6 +63,8 @@
 #include "compat/engravingcompat.h"
 #include "compat/mscxcompat.h"
 #include "engravingproject.h"
+#include "infrastructure/mscwriter.h"
+#include "rw/mscsaver.h"
 
 #include "utils/scorerw.h"
 
@@ -844,6 +848,133 @@ TEST_F(Engraving_LayoutConsistencyTests, openedLayoutMatchesRelayoutForStaffDist
 
         delete score;
     }
+}
+
+//---------------------------------------------------------
+//   reopenedBars...
+//   A score that is saved and opened again has to have the bars it had: as wide as they were, in the same systems.
+//   So layout must not depend on what an earlier layout left behind, which a score just opened does not have.
+//---------------------------------------------------------
+
+namespace {
+struct Bar {
+    size_t system = 0;
+    double width = 0.0; // in staff spaces
+};
+
+std::vector<Bar> barsOf(const Score* score)
+{
+    std::vector<Bar> bars;
+    for (size_t i = 0; i < score->systems().size(); ++i) {
+        for (const MeasureBase* mb : score->systems().at(i)->measures()) {
+            if (mb->isMeasure()) {
+                bars.push_back({ i, mb->width() / score->style().spatium() });
+            }
+        }
+    }
+    return bars;
+}
+
+void expectSameBars(const std::vector<Bar>& actual, const std::vector<Bar>& expected, const std::string& when)
+{
+    ASSERT_EQ(actual.size(), expected.size()) << when;
+    for (size_t i = 0; i < actual.size(); ++i) {
+        EXPECT_EQ(actual[i].system, expected[i].system) << "system of bar " << i + 1 << ' ' << when;
+        EXPECT_NEAR(actual[i].width, expected[i].width, 1e-3) << "width of bar " << i + 1 << ' ' << when;
+    }
+}
+
+//! Unlike saveAndReload(), with the style, which is a file of its own in the .mscz
+MasterScore* saveAndReopen(MasterScore* score)
+{
+    const String path = String::fromStdString(std::filesystem::absolute("reopenedBars.mscz").string());
+    MscWriter::Params params;
+    params.filePath = path;
+    params.mode = MscIoMode::Zip;
+    MscWriter writer(params);
+    EXPECT_TRUE(writer.open());
+    EXPECT_TRUE(MscSaver(score->iocContext()).writeMscz(score, writer, /*createThumbnail*/ false));
+    writer.close();
+    return ScoreRW::readScore(path, true);
+}
+
+//! Opens the score, lays it out again, edits every bar, saves it and opens it again: the bars stay as they are
+void expectReopenedBarsMatch(const String& name, const std::vector<std::pair<Sid, PropertyValue> >& style = {})
+{
+    MasterScore* source = ScoreRW::readScore(name);
+    ASSERT_TRUE(source);
+    for (const auto& [sid, value] : style) {
+        source->style().set(sid, value);
+    }
+    MasterScore* score = saveAndReopen(source);
+    delete source;
+    ASSERT_TRUE(score);
+    const std::vector<Bar> opened = barsOf(score);
+
+    score->doLayout();
+    expectSameBars(barsOf(score), opened, "after a full layout");
+
+    for (Measure* m = score->firstMeasure(); m; m = m->nextMeasure()) {
+        EngravingItem* item = m->first(SegmentType::ChordRest)->element(0);
+        ASSERT_TRUE(item);
+        score->startCmd(TranslatableString::untranslatable("Reopened bars test"));
+        item->triggerLayout();
+        score->endCmd();
+        expectSameBars(barsOf(score), opened, "after an edit at " + m->tick().toString().toStdString());
+    }
+
+    MasterScore* reopened = saveAndReopen(score);
+    ASSERT_TRUE(reopened);
+    expectSameBars(barsOf(reopened), opened, "saved and opened again");
+
+    delete reopened;
+    delete score;
+}
+}
+
+//! The slope of a beam and the length of its stems follow from where the notes are, which is not known before spacing
+TEST_F(Engraving_LayoutConsistencyTests, reopenedBarsMatchWithAutomaticBeams)
+{
+    expectReopenedBarsMatch(LAYOUTCONSISTENCY_DATA_DIR + u"automaticBeams.mscx");
+}
+
+//! Under a beam whose height was set by hand, stems take their direction from where the beam passes the notes. First
+//! system: a beam across the barline. Second: notes on both sides of a beam. Third: a steep beam across the barline.
+TEST_F(Engraving_LayoutConsistencyTests, reopenedBarsMatchWithAdjustedBeams)
+{
+    expectReopenedBarsMatch(LAYOUTCONSISTENCY_DATA_DIR + u"adjustedBeams.mscx");
+}
+
+//! The same below the first staff, where a note is at another height as soon as its measure is in a system
+TEST_F(Engraving_LayoutConsistencyTests, reopenedBarsMatchWithAdjustedBeamsOnLowerStaff)
+{
+    expectReopenedBarsMatch(LAYOUTCONSISTENCY_DATA_DIR + u"adjustedBeamsOnLowerStaff.mscx");
+}
+
+//! A clef after the barline is laid out for the end of the bar before, while it was not known yet to be a small one
+TEST_F(Engraving_LayoutConsistencyTests, reopenedBarsMatchWithClefAfterBarline)
+{
+    expectReopenedBarsMatch(LAYOUTCONSISTENCY_DATA_DIR + u"clefAfterBarline.mscx");
+}
+
+//! The room for a tie depends on the direction of the tie next to it, and its own on the chord it ends at: neither was
+//! laid out yet when the tie goes on into the next system
+TEST_F(Engraving_LayoutConsistencyTests, reopenedBarsMatchWithTiesOverLineBreaks)
+{
+    expectReopenedBarsMatch(LAYOUTCONSISTENCY_DATA_DIR + u"tiesOverLineBreaks.mscx",
+                            { { Sid::minHangingTieLength, Spatium(3.0) } });
+}
+
+//! Whether a note with an articulation can be kerned under the next beam: the beam has no place on the page yet
+TEST_F(Engraving_LayoutConsistencyTests, reopenedBarsMatchWithArticulationsNextToBeams)
+{
+    expectReopenedBarsMatch(LAYOUTCONSISTENCY_DATA_DIR + u"articulationsNextToBeams.mscx");
+}
+
+//! Laying out one system changed the time signatures of the systems after it
+TEST_F(Engraving_LayoutConsistencyTests, reopenedBarsMatchWithTimeSignaturesAboveStaves)
+{
+    expectReopenedBarsMatch(u"../../../vtest/scores/bigTimeSig-1.mscz");
 }
 
 //---------------------------------------------------------

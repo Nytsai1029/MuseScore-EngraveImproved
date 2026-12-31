@@ -1782,6 +1782,16 @@ bool ChordLayout::isChordPosBelowBeam(const Chord* item, Beam* beam)
         return beam->cross() ? item->isBelowCrossBeam(beam) : beam->up();
     }
 
+    if (!beam->cross()) {
+        // The anchors are on the page as it was when the beam was last laid out, and this measure may have no
+        // system yet: compare the heights from the top of the staff
+        const System* system = item->measure()->system();
+        noteY -= system ? system->staffYpage(item->vStaffIdx()) : 0.0;
+        const BeamFragment* fragment = beam->beamFragments().front();
+        startAnchor.setY(beam->y() + fragment->py1[beam->directionIdx()]);
+        endAnchor.setY(beam->y() + fragment->py2[beam->directionIdx()]);
+    }
+
     if (item == beam->elements().front()) {
         return noteY > startAnchor.y();
     }
@@ -1793,8 +1803,10 @@ bool ChordLayout::isChordPosBelowBeam(const Chord* item, Beam* beam)
     PointF noteAnchor = BeamLayout::chordBeamAnchor(beam, item, ChordBeamAnchorType::Middle);
     double noteX = noteAnchor.x();
 
-    double proportionAlongX
-        = muse::RealIsEqual(startAnchor.x(), endAnchor.x()) ? 0.0 : (noteX - startAnchor.x()) / (endAnchor.x() - startAnchor.x());
+    // A note between the first and the last is outside the anchors when these are older than its position
+    double proportionAlongX = startAnchor.x() < noteX && noteX < endAnchor.x()
+                              ? (noteX - startAnchor.x()) / (endAnchor.x() - startAnchor.x())
+                              : BeamTremoloLayout::proportionInTime(beam->elements().front(), beam->elements().back(), item);
     double desiredY = proportionAlongX * (endAnchor.y() - startAnchor.y()) + startAnchor.y();
     return noteY > desiredY;
 }
@@ -3478,6 +3490,35 @@ void ChordLayout::updateLineAttachPoints(Chord* chord, bool isFirstInMeasure, La
     }
 
     SlurTieLayout::layoutLaissezVibChord(chord, ctx);
+}
+
+//! The direction of a tie, and with it the room it takes, can follow from its end chord. When updateLineAttachPoints()
+//! runs for a measure, the next one is not laid out yet; run this when it is.
+void ChordLayout::updateTiesIntoNextMeasure(Measure* measure)
+{
+    for (Segment& segment : measure->segments()) {
+        if (!segment.isChordRestType()) {
+            continue;
+        }
+        for (EngravingItem* item : segment.elist()) {
+            if (!item || !item->isChord() || !item->staff()->show()) {
+                continue;
+            }
+            for (Note* note : toChord(item)->notes()) {
+                Tie* tie = note->tieFor();
+                Note* endNote = tie && !tie->isPartialTie() ? tie->endNote() : nullptr;
+                if (!endNote || endNote->findMeasure() == measure) {
+                    continue;
+                }
+                auto isOfTie = [tie](const LineAttachPoint& point) { return point.line() == tie; };
+                muse::remove_if(note->lineAttachPoints(), [&](const LineAttachPoint& p) { return isOfTie(p) && p.start(); });
+                if (endNote->findMeasure()->system() == measure->system()) {
+                    muse::remove_if(endNote->lineAttachPoints(), [&](const LineAttachPoint& p) { return isOfTie(p) && !p.start(); });
+                }
+                SlurTieLayout::layoutTieFor(tie, measure->system());
+            }
+        }
+    }
 }
 
 void ChordLayout::layoutChordBaseFingering(Chord* chord, System* system, LayoutContext&)

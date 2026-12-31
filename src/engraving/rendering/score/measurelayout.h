@@ -52,6 +52,7 @@ public:
 
     static void getNextMeasure(LayoutContext& ctx);
     static void computePreSpacingItems(Measure* m, LayoutContext& ctx);
+    static void layoutChordsAndRests(Measure* measure, LayoutContext& ctx);
 
     static void layoutStaffLines(Measure* m, LayoutContext& ctx);
     static void layoutPlayCountText(Measure* m, LayoutContext& ctx);

@@ -113,6 +113,7 @@ public:
     static void appendIncomingGraceNotesBeforeBarline(Measure* measure, Measure* nextMeasure);
     static void clearLineAttachPoints(Measure* measure);
     static void updateLineAttachPoints(Chord* chord, bool isFirstInMeasure, LayoutContext& ctx);
+    static void updateTiesIntoNextMeasure(Measure* measure);
 
     static void layoutChordBaseFingering(Chord* chord, System* system, LayoutContext& ctx);
 

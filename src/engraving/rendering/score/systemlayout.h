@@ -184,6 +184,7 @@ private:
     static void layoutGuitarBends(Chord* chord, LayoutContext& ctx);
     static void updateCrossBeams(System* system, LayoutContext& ctx);
     static bool measureHasCrossStuffOrModifiedBeams(const Measure* measure);
+    static void layoutBeamsAtNotePositions(System* system, LayoutContext& ctx);
     static void restoreOldSystemLayout(System* system, LayoutContext& ctx);
     static void layoutTuplets(const std::vector<ChordRest*>& chordRests, LayoutContext& ctx);
 

@@ -2620,6 +2620,21 @@ KerningType HorizontalSpacing::doComputeKerningType(const EngravingItem* item1, 
     }
 }
 
+//! Whether the item is above the note. A beam has no system yet when its notes are spaced, so its page position does
+//! not tell: its shape does, from the top of its staff.
+static bool isAboveNote(const EngravingItem* item, const Note* note)
+{
+    if (!item->isBeam() || item->score()->officialCompat()) {
+        return item->canvasPos().y() < note->canvasPos().y();
+    }
+
+    const Chord* chord = note->chord();
+    if (item->staffIdx() != chord->vStaffIdx()) {
+        return item->staffIdx() < chord->vStaffIdx();
+    }
+    return item->shape().bbox().center().y() < chord->pos().y() + note->pos().y();
+}
+
 KerningType HorizontalSpacing::computeNoteKerningType(const Note* note, const EngravingItem* item2)
 {
     if (item2->isClef()) {
@@ -2648,7 +2663,7 @@ KerningType HorizontalSpacing::computeNoteKerningType(const Note* note, const En
         return KerningType::KERNING;
     }
 
-    bool kerningAbove = item2->canvasPos().y() < note->canvasPos().y();
+    bool kerningAbove = isAboveNote(item2, note);
     if (kerningAbove && !c->allowKerningAbove()) {
         return KerningType::NON_KERNING;
     }

@@ -165,7 +165,11 @@ EngravingItem* Clef::drop(EditData& data)
 
 void Clef::setSmall(bool val)
 {
+    if (m_isSmall == val) {
+        return;
+    }
     m_isSmall = val;
+    mutldata()->reset(); // laid out at the other size
 }
 
 //---------------------------------------------------------

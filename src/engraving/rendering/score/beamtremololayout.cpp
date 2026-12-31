@@ -682,18 +682,28 @@ void BeamTremoloLayout::offsetBeamWithAnchorShortening(const BeamBase::LayoutDat
     }
 }
 
+//! How far a note is from the first to the last note of a beam, from 0 to 1, by their ticks: in place of their
+//! horizontal positions, which mean nothing while a measure the beam goes on into is not spaced yet
+double BeamTremoloLayout::proportionInTime(const ChordRest* first, const ChordRest* last, const ChordRest* chordRest)
+{
+    const Fraction length = last->tick() - first->tick();
+    return length.isZero() ? 0.0 : ((chordRest->tick() - first->tick()) / length).toDouble();
+}
+
 void BeamTremoloLayout::extendStem(const BeamBase::LayoutData* ldata, Chord* chord, double addition)
 {
     LayoutContext ctx(chord->score());
 
     PointF anchor = chordBeamAnchor(ldata, chord, ChordBeamAnchorType::Middle);
-    double desiredY;
+    double proportionAlongX = 0.0;
     if (ldata->endAnchor.x() > ldata->startAnchor.x()) {
-        double proportionAlongX = (anchor.x() - ldata->startAnchor.x()) / (ldata->endAnchor.x() - ldata->startAnchor.x());
-        desiredY = proportionAlongX * (ldata->endAnchor.y() - ldata->startAnchor.y()) + ldata->startAnchor.y();
-    } else {
-        desiredY = std::max(ldata->endAnchor.y(), ldata->startAnchor.y());
+        proportionAlongX = (anchor.x() - ldata->startAnchor.x()) / (ldata->endAnchor.x() - ldata->startAnchor.x());
+    } else if (ldata->beam) {
+        proportionAlongX = proportionInTime(ldata->beam->elements().front(), ldata->beam->elements().back(), chord);
+    } else if (ldata->trem) {
+        proportionAlongX = proportionInTime(ldata->trem->chord1(), ldata->trem->chord2(), chord);
     }
+    double desiredY = proportionAlongX * (ldata->endAnchor.y() - ldata->startAnchor.y()) + ldata->startAnchor.y();
 
     if (chord->up()) {
         chord->setBeamExtension(anchor.y() - desiredY + addition);

@@ -159,6 +159,7 @@ System* SystemLayout::collectSystem(LayoutContext& ctx)
             }
 
             if (measureHasCrossStuffOrModifiedBeams(m)) {
+                m->mutldata()->setPosX(0.0); // not spaced yet: its place in an earlier layout must not count
                 updateCrossBeams(system, ctx);
             }
 
@@ -380,6 +381,17 @@ System* SystemLayout::collectSystem(LayoutContext& ctx)
     if (ctx.state().prevMeasure() && ctx.state().prevMeasure()->isMeasure()) {
         Measure* pm = toMeasure(ctx.mutState().prevMeasure());
         BeamLayout::breakCrossMeasureBeams(pm, ctx);
+    }
+
+    if (systemLock) {
+        HorizontalSpacing::computeSpacingForFullSystem(system); // not spaced measure by measure
+    }
+    layoutBeamsAtNotePositions(system, ctx);
+
+    for (MeasureBase* mb : system->measures()) {
+        if (mb->isMeasure()) {
+            ChordLayout::updateTiesIntoNextMeasure(toMeasure(mb));
+        }
     }
 
     // Hide empty staves
@@ -806,6 +818,9 @@ void SystemLayout::updateBigTimeSigIfNeeded(System* system, LayoutContext& ctx)
     bool centerOnBarline = ctx.conf().styleB(Sid::timeSigCenterOnBarline);
 
     for (Measure* measure = system->firstMeasure(); measure; measure = measure->nextMeasure()) {
+        if (measure->system() != system && !system->score()->officialCompat()) {
+            break; // the systems after this one have not been laid out yet
+        }
         for (Segment& seg : measure->segments()) {
             if (!seg.isType(SegmentType::TimeSigType)) {
                 continue;
@@ -2035,6 +2050,78 @@ void SystemLayout::layoutTies(Chord* ch, System* system, const Fraction& stick, 
     if (!ch->staffType()->isTabStaff()) {
         SlurTieLayout::resolveVerticalTieCollisions(stackedForwardTies);
         SlurTieLayout::resolveVerticalTieCollisions(stackedBackwardTies);
+    }
+}
+
+//! Lays out the beams that start in the measure. Returns whether that has changed the stems under them.
+static bool layoutBeamsOfMeasure(Measure* measure, LayoutContext& ctx)
+{
+    struct StemState {
+        const Chord* chord = nullptr;
+        bool up = false;
+        double length = 0.0;
+    };
+    auto stemLength = [](const Chord* chord) { return chord->stem() ? chord->stem()->length() : 0.0; };
+
+    std::vector<StemState> stems;
+    bool changed = false;
+    for (const Segment& segment : measure->segments()) {
+        if (!segment.isChordRestType()) {
+            continue;
+        }
+        for (EngravingItem* item : segment.elist()) {
+            ChordRest* first = item && item->isChordRest() && item->staff()->show() ? toChordRest(item) : nullptr;
+            if (!first || !BeamLayout::isStartOfNonCrossBeam(first)) {
+                continue;
+            }
+            stems.clear();
+            for (const ChordRest* chordRest : first->beam()->elements()) {
+                if (chordRest->isChord()) {
+                    stems.push_back({ toChord(chordRest), toChord(chordRest)->up(), stemLength(toChord(chordRest)) });
+                } else {
+                    changed = true; // a rest moves out of the way of the beam
+                }
+            }
+            BeamLayout::layoutNonCrossBeams(first, ctx);
+            changed = changed || std::any_of(stems.begin(), stems.end(), [&](const StemState& state) {
+                return state.chord->up() != state.up || !muse::RealIsEqual(stemLength(state.chord), state.length);
+            });
+        }
+    }
+    return changed;
+}
+
+//! The slope of a beam and the length of the stems under it depend on where the notes are, which is not known yet when
+//! MeasureLayout::layoutMeasure() lays them out for the spacing. Once the measures are spaced, this lays them out again,
+//! for the final spacing.
+void SystemLayout::layoutBeamsAtNotePositions(System* system, LayoutContext& ctx)
+{
+    if (system->score()->officialCompat()) {
+        return;
+    }
+
+    std::vector<Measure*> changedMeasures;
+    bool hasCrossStuffOrModifiedBeams = false;
+    for (MeasureBase* mb : system->measures()) {
+        if (!mb->isMeasure()) {
+            continue;
+        }
+        Measure* measure = toMeasure(mb);
+        if (layoutBeamsOfMeasure(measure, ctx)) {
+            changedMeasures.push_back(measure);
+        }
+        hasCrossStuffOrModifiedBeams = hasCrossStuffOrModifiedBeams || measureHasCrossStuffOrModifiedBeams(measure);
+    }
+
+    for (Measure* measure : changedMeasures) {
+        MeasureLayout::layoutChordsAndRests(measure, ctx);
+        MeasureLayout::computePreSpacingItems(measure, ctx);
+    }
+    if (hasCrossStuffOrModifiedBeams) {
+        updateCrossBeams(system, ctx);
+    }
+    for (Measure* measure : changedMeasures) {
+        MeasureLayout::updateGraceNotes(measure, ctx);
     }
 }
 
