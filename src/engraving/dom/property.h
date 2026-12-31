@@ -543,6 +543,9 @@ enum class Pid {
     SHAPE_AUTO_HEIGHT, // a box is as high as what it encloses. Off: SHAPE_TOP and SHAPE_BOTTOM are from the top line
     BOX_TICKS, // how long the frame of a box is, if a continuation line follows. Zero: as long as the whole
 
+    MIDDLE_TEXTS, // the texts between the two ends of a line, see LineMiddleText
+    LINE_AT_TEXT_MIDDLE, // a line beside its texts is as high as a hyphen there, and not on their baseline
+
     END
 };
 

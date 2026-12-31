@@ -36,6 +36,7 @@ public:
 private:
     static void addNewGuitarItems(Palette& guitarPalette, engraving::Score* paletteScore);
     static void addNewLineItems(Palette& linesPalette);
+    static void addLinesWithTexts(Palette& palette, engraving::ElementType type, void (* insert)(Palette&, size_t));
     static void addNewFretboardDiagramItems(Palette& fretboardDiagramPalette, engraving::Score* paletteScore);
     static void addNewRepeatItems(Palette& repeatPalette, engraving::Score* paletteScore);
     static void addNewLayoutItems(Palette& layoutPalette);

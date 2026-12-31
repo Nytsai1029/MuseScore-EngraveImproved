@@ -43,11 +43,13 @@
 #include "engraving/dom/capo.h"
 #include "engraving/dom/marker.h"
 #include "engraving/dom/tapping.h"
+#include "engraving/dom/textlinebase.h"
 #include "engraving/types/symid.h"
 #include "engraving/types/typesconv.h"
 
 #include "palette.h"
 #include "palettecell.h"
+#include "palettecreator.h"
 
 using namespace mu::palette;
 using namespace mu::engraving;
@@ -203,6 +205,21 @@ void PaletteCompat::addNewItemsIfNeeded(Palette& palette, Score* paletteScore)
         return;
     }
 
+    if (palette.type() == Palette::Type::Text) {
+        addLinesWithTexts(palette, ElementType::TEXTLINE, PaletteCreator::insertTextLineWithTexts);
+        return;
+    }
+
+    if (palette.type() == Palette::Type::Dynamic) {
+        addLinesWithTexts(palette, ElementType::HAIRPIN, PaletteCreator::insertDynamicLinesWithTexts);
+        return;
+    }
+
+    if (palette.type() == Palette::Type::Tempo) {
+        addLinesWithTexts(palette, ElementType::GRADUAL_TEMPO_CHANGE, PaletteCreator::insertTempoLineWithTexts);
+        return;
+    }
+
     if (palette.type() == Palette::Type::FretboardDiagram) {
         addNewFretboardDiagramItems(palette, paletteScore);
         return;
@@ -325,6 +342,24 @@ void PaletteCompat::addNewLineItems(Palette& linesPalette)
         int defaultPosition = std::min(20, linesPalette.cellsCount());
         linesPalette.insertActionIcon(defaultPosition, ActionIconType::NOTE_ANCHORED_LINE, "add-noteline", 2);
     }
+}
+
+void PaletteCompat::addLinesWithTexts(Palette& palette, ElementType type, void (* insert)(Palette&, size_t))
+{
+    size_t position = palette.cellsCount();
+    size_t idx = 0;
+    for (const PaletteCellPtr& cell : palette.cells()) {
+        ++idx;
+        const ElementPtr element = cell->element;
+        if (!element || element->type() != type) {
+            continue;
+        }
+        if (toTextLineBase(element.get())->hasMiddleTexts()) {
+            return;
+        }
+        position = idx; // after the last one of that type
+    }
+    insert(palette, position);
 }
 
 void PaletteCompat::addNewFretboardDiagramItems(Palette& fretboardDiagramPalette, engraving::Score* paletteScore)

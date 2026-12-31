@@ -538,6 +538,8 @@ LineSegment* LineSegment::rebaseAnchor(Grip grip, Segment* newSeg)
     System* lineSegSys = system();
     PointF oldPos = line()->linePos(grip, &lineSegSys);
 
+    const Fraction oldStart = l->tick();
+    const Fraction oldEnd = l->tick2();
     if (l->tick() != startTick) {
         l->undoChangeProperty(Pid::SPANNER_TICK, startTick);
         anchorChanged = true;
@@ -547,6 +549,9 @@ LineSegment* LineSegment::rebaseAnchor(Grip grip, Segment* newSeg)
     if (ticksLength != l->ticks()) {
         l->undoChangeProperty(Pid::SPANNER_TICKS, ticksLength);
         anchorChanged = true;
+    }
+    if (l->tick() != oldStart && l->tick2() == oldEnd) {
+        l->undoKeepBeats(oldStart);
     }
 
     const Segment* newTickSeg = left ? l->startSegment() : l->endSegment();
@@ -854,6 +859,7 @@ double LineSegment::absoluteFromSpatium(const Spatium& sp) const
 void LineSegment::undoMoveStartEndAndSnappedItems(bool moveStart, bool moveEnd, Segment* s1, Segment* s2)
 {
     SLine* thisLine = line();
+    const PropertyValue middleTexts = thisLine->isTextLineBase() ? thisLine->getProperty(Pid::MIDDLE_TEXTS) : PropertyValue();
     if (moveStart) {
         Fraction tickDiff = s1->tick() - thisLine->tick();
         if (EngravingItem* itemSnappedBefore = ldata()->itemSnappedBefore()) {
@@ -879,6 +885,9 @@ void LineSegment::undoMoveStartEndAndSnappedItems(bool moveStart, bool moveEnd, 
         } else {
             thisLine->undoMoveEnd(tickDiff);
         }
+    }
+    if (moveStart && moveEnd && middleTexts.isValid() && thisLine->getProperty(Pid::MIDDLE_TEXTS) != middleTexts) {
+        thisLine->undoChangeProperty(Pid::MIDDLE_TEXTS, middleTexts); // they move with the whole of it
     }
 }
 
@@ -1074,6 +1083,8 @@ PropertyValue SLine::propertyDefault(Pid pid) const
 
 void SLine::undoMoveStart(Fraction tickDiff)
 {
+    const Fraction oldStart = tick();
+    const Fraction oldEnd = tick2();
     Fraction newTick = tick() + tickDiff;
     if (newTick >= Fraction(0, 1)) {
         undoChangeProperty(Pid::SPANNER_TICK, newTick);
@@ -1084,6 +1095,9 @@ void SLine::undoMoveStart(Fraction tickDiff)
     }
     if (newDuration > Fraction(0, 1)) {
         undoChangeProperty(Pid::SPANNER_TICKS, newDuration);
+    }
+    if (tick() != oldStart && tick2() == oldEnd) {
+        undoKeepBeats(oldStart);
     }
 }
 

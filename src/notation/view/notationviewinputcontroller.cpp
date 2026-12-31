@@ -753,6 +753,7 @@ void NotationViewInputController::mousePressEvent(QMouseEvent* event)
         INotationInteraction::HitElementContext context;
         context.element = viewInteraction()->hitElement(logicPos, hitWidth());
         context.staff = viewInteraction()->hitStaff(logicPos);
+        context.pos = logicPos;
         viewInteraction()->setHitElementContext(context);
 
         hitElement = context.element;

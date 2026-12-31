@@ -33,8 +33,14 @@
 #include "../symbols/symbolpath.h"
 
 #include "factory.h"
+#include "hairpin.h"
+#include "linemiddletextdrag.h"
 #include "masterscore.h"
+#include "measure.h"
+#include "mscoreview.h"
+#include "musicshapedrag.h"
 #include "score.h"
+#include "segment.h"
 #include "system.h"
 #include "text.h"
 
@@ -67,6 +73,10 @@ TextLineBaseSegment::TextLineBaseSegment(const TextLineBaseSegment& seg)
     m_endText = seg.m_endText->clone();
     m_text->setParent(this);
     m_endText->setParent(this);
+    for (const MiddleText& middle : seg.m_middleTexts) {
+        m_middleTexts.push_back({ middle.index, middle.text->clone() });
+        m_middleTexts.back().text->setParent(this);
+    }
     // set the right _text
     renderer()->layoutTextLineBaseSegment(this);
 }
@@ -75,6 +85,9 @@ TextLineBaseSegment::~TextLineBaseSegment()
 {
     delete m_text;
     delete m_endText;
+    for (const MiddleText& middle : m_middleTexts) {
+        delete middle.text;
+    }
 }
 
 //---------------------------------------------------------
@@ -86,6 +99,58 @@ void TextLineBaseSegment::setSelected(bool f)
     SpannerSegment::setSelected(f);
     m_text->setSelected(f);
     m_endText->setSelected(f);
+    for (const MiddleText& middle : m_middleTexts) {
+        middle.text->setSelected(f);
+    }
+}
+
+//---------------------------------------------------------
+//   Texts between the ends
+//---------------------------------------------------------
+
+void TextLineBaseSegment::setMiddleTexts(const std::vector<size_t>& indices)
+{
+    while (m_middleTexts.size() > indices.size()) {
+        delete m_middleTexts.back().text;
+        m_middleTexts.pop_back();
+    }
+    while (m_middleTexts.size() < indices.size()) {
+        Text* text = Factory::createText(this, TextStyleType::DEFAULT, false);
+        text->setParent(this);
+        text->setFlag(ElementFlag::MOVABLE, false);
+        text->setSelected(selected());
+        m_middleTexts.push_back({ 0, text });
+    }
+    for (size_t i = 0; i < indices.size(); ++i) {
+        m_middleTexts[i].index = indices[i];
+    }
+}
+
+const TextLineBaseSegment::MiddleText* TextLineBaseSegment::middleTextOf(Grip grip) const
+{
+    const int i = static_cast<int>(grip) - LineSegment::gripsCount();
+    return i >= 0 && i < int(m_middleTexts.size()) ? &m_middleTexts[i] : nullptr;
+}
+
+Grip TextLineBaseSegment::gripOfMiddleTextAt(const PointF& canvasPos) const
+{
+    const PointF pos = canvasPos - this->canvasPos();
+    for (const MiddleText& middle : m_middleTexts) {
+        if (middle.text->ldata()->bbox().translated(middle.text->pos()).contains(pos)) {
+            return gripOfMiddleText(middle.index);
+        }
+    }
+    return Grip::NO_GRIP;
+}
+
+Grip TextLineBaseSegment::gripOfMiddleText(size_t index) const
+{
+    for (size_t i = 0; i < m_middleTexts.size(); ++i) {
+        if (m_middleTexts[i].index == index) {
+            return Grip(LineSegment::gripsCount() + int(i));
+        }
+    }
+    return Grip::NO_GRIP;
 }
 
 RectF TextLineBaseSegment::boundingBoxOfLine(const PointF& p1, const PointF& p2, double lw2, bool isDottedLine)
@@ -131,7 +196,7 @@ size_t TextLineBaseSegment::profilePointOf(Grip grip) const
 
 int TextLineBaseSegment::gripsCount() const
 {
-    return LineSegment::gripsCount() + int(profilePointsHere().size());
+    return LineSegment::gripsCount() + int(profilePointsHere().size() + m_middleTexts.size());
 }
 
 std::vector<PointF> TextLineBaseSegment::gripsPositions(const EditData& ed) const
@@ -145,16 +210,38 @@ std::vector<PointF> TextLineBaseSegment::gripsPositions(const EditData& ed) cons
         const PointF onLine = m_definedLine.start + (m_definedLine.end - m_definedLine.start) * part;
         grips.push_back(pagePos() + onLine - PointF(0.0, profile[i].y() * spatium() * 0.5));
     }
+    for (const MiddleText& middle : m_middleTexts) {
+        grips.push_back(pagePos() + PointF(middle.text->pos().x() + middle.text->ldata()->bbox().left(), middle.text->pos().y()));
+    }
+    if (!m_middleTexts.empty()) {
+        // The one for the whole of it is on the longest piece of the line, so that it is on none of the texts
+        double longest = 0.0;
+        for (const PolygonF& piece : m_linePieces) {
+            const RectF box = piece.boundingRect();
+            if (box.width() > longest) {
+                longest = box.width();
+                grips[int(Grip::MIDDLE)] = pagePos() + box.center();
+            }
+        }
+    }
     return grips;
 }
 
 std::vector<LineF> TextLineBaseSegment::gripAnchorLines(Grip grip) const
 {
+    if (const MiddleText* middle = middleTextOf(grip)) {
+        return LineMiddleTextDrag::anchorLines(this, middle->index);
+    }
     return profilePointOf(grip) == muse::nidx ? LineSegment::gripAnchorLines(grip) : std::vector<LineF>();
 }
 
 void TextLineBaseSegment::startEditDrag(EditData& ed)
 {
+    if (const MiddleText* middle = middleTextOf(ed.curGrip)) {
+        textLineBase()->m_middleTextDrag = std::make_shared<LineMiddleTextDrag>(this, middle->index);
+        return;
+    }
+    textLineBase()->m_middleTextDrag = nullptr;
     LineSegment::startEditDrag(ed);
     if (ElementEditDataPtr eed = ed.getData(this)) {
         if (profilePointOf(ed.curGrip) != muse::nidx) {
@@ -165,6 +252,18 @@ void TextLineBaseSegment::startEditDrag(EditData& ed)
 
 void TextLineBaseSegment::editDrag(EditData& ed)
 {
+    if (const std::shared_ptr<LineMiddleTextDrag> drag = textLineBase()->m_middleTextDrag) {
+        drag->moveBy(ed.evtDelta);
+        // In another system, the text and its grip belong to another segment
+        TextLineBaseSegment* dragged = drag->segment();
+        if (dragged != this || dragged->gripOfMiddleText(drag->index()) != ed.curGrip) {
+            score()->select(dragged);
+            if (ed.view()) {
+                ed.view()->changeEditGrip(dragged, dragged->gripOfMiddleText(drag->index()));
+            }
+        }
+        return;
+    }
     const size_t index = profilePointOf(ed.curGrip);
     if (index == muse::nidx) {
         LineSegment::editDrag(ed);
@@ -190,6 +289,10 @@ void TextLineBaseSegment::editDrag(EditData& ed)
 
 void TextLineBaseSegment::endEditDrag(EditData& ed)
 {
+    if (const std::shared_ptr<LineMiddleTextDrag> drag = std::move(textLineBase()->m_middleTextDrag)) {
+        drag->finish();
+        return;
+    }
     const ElementEditDataPtr eed = ed.getData(this);
     if (eed) {
         for (const PropertyData& data : eed->propertyData) {
@@ -204,6 +307,42 @@ void TextLineBaseSegment::endEditDrag(EditData& ed)
         muse::remove_if(eed->propertyData, [](const PropertyData& data) { return data.id == Pid::LINE_PROFILE; });
     }
     LineSegment::endEditDrag(ed);
+}
+
+//! The keys that move the ends of a line to other beats do so for the texts between them
+bool TextLineBaseSegment::edit(EditData& ed)
+{
+    const MiddleText* middle = middleTextOf(ed.curGrip);
+    if (!middle) {
+        return LineSegment::edit(ed);
+    }
+    if (!isEditAllowed(ed) || (ed.key != Key_Left && ed.key != Key_Right)) {
+        return false;
+    }
+    TextLineBase* line = textLineBase();
+    const size_t index = middle->index;
+    const std::vector<Fraction> ticks = line->middleTextTicks();
+    const Fraction beat = ed.key == Key_Left ? MusicShapeDrag::previousBeat(score(), ticks[index])
+                          : MusicShapeDrag::nextBeat(score(), ticks[index]);
+    const Fraction first = index > 0 ? ticks[index - 1] : line->tick();
+    const Fraction last = index + 1 < ticks.size() ? ticks[index + 1] : line->tick2();
+    if (beat <= first || beat >= last) {
+        return true;
+    }
+
+    LineMiddleTexts texts = line->placedMiddleTexts();
+    texts[index].position = (beat - line->tick()).reduced();
+    line->undoChangeProperty(Pid::MIDDLE_TEXTS, texts);
+    renderer()->layoutItem(line);
+    for (SpannerSegment* segment : line->spannerSegments()) {
+        TextLineBaseSegment* other = static_cast<TextLineBaseSegment*>(segment);
+        const Grip grip = other->gripOfMiddleText(index);
+        if (grip != Grip::NO_GRIP && (other != this || grip != ed.curGrip) && ed.view()) {
+            ed.view()->changeEditGrip(other, grip);
+            break;
+        }
+    }
+    return true;
 }
 
 //! A line of the user has its place from its definition, not from the style of text lines
@@ -232,6 +371,10 @@ bool TextLineBaseSegment::setProperty(Pid id, const PropertyValue& v)
         if (m_endText) {
             m_endText->setColor(color);
         }
+
+        for (const MiddleText& middle : m_middleTexts) {
+            middle.text->setColor(color);
+        }
     }
 
     return LineSegment::setProperty(id, v);
@@ -248,9 +391,12 @@ void TextLineBaseSegment::spatiumChanged(double ov, double nv)
     textLineBase()->spatiumChanged(ov, nv);
     m_text->spatiumChanged(ov, nv);
     m_endText->spatiumChanged(ov, nv);
+    for (const MiddleText& middle : m_middleTexts) {
+        middle.text->spatiumChanged(ov, nv);
+    }
 }
 
-static constexpr std::array<Pid, 28> TextLineBasePropertyId = { {
+static constexpr std::array<Pid, 29> TextLineBasePropertyId = { {
     Pid::LINE_VISIBLE,
     Pid::BEGIN_HOOK_TYPE,
     Pid::BEGIN_HOOK_HEIGHT,
@@ -279,9 +425,10 @@ static constexpr std::array<Pid, 28> TextLineBasePropertyId = { {
     Pid::END_FONT_STYLE,
     Pid::END_TEXT_OFFSET,
     Pid::MASK_BARLINES,
+    Pid::LINE_AT_TEXT_MIDDLE,
 } };
 
-const std::array<Pid, 28>&TextLineBase::textLineBasePropertyIds()
+const std::array<Pid, 29>&TextLineBase::textLineBasePropertyIds()
 {
     return TextLineBasePropertyId;
 }
@@ -317,6 +464,9 @@ EngravingItem* TextLineBaseSegment::propertyDelegate(Pid pid)
         if (pid == id) {
             return spanner();
         }
+    }
+    if (pid == Pid::MIDDLE_TEXTS) {
+        return spanner();
     }
     return LineSegment::propertyDelegate(pid);
 }
@@ -375,6 +525,146 @@ void TextLineBase::setLineProfile(const std::vector<PointF>& profile)
     SymbolLineBody::normalizeProfile(m_lineProfile);
 }
 
+//---------------------------------------------------------
+//   Texts between the ends
+//---------------------------------------------------------
+
+bool TextLineBase::canHaveMiddleTexts() const
+{
+    return isGradualTempoChange() || (isHairpin() && toHairpin(this)->isLineType()) || (isTextLine() && m_definitionId.empty());
+}
+
+std::vector<Fraction> TextLineBase::middleTextTicks() const
+{
+    const size_t count = m_middleTexts.size();
+    std::vector<Fraction> ticks(count);
+    const Fraction last = tick2() - Fraction::eps();
+    Fraction previous = tick();
+    size_t i = 0;
+    while (i < count) {
+        // The texts up to the next one that has a place of its own share the time until there
+        size_t next = i;
+        while (next < count && !m_middleTexts[next].position) {
+            ++next;
+        }
+        const Fraction end = next < count ? tick() + *m_middleTexts[next].position : tick2();
+        const Fraction until = std::clamp(end, previous, std::max(previous, tick2()));
+        const Fraction share = (until - previous) / int(next - i + 1);
+        for (size_t k = i; k < next; ++k) {
+            ticks[k] = nearestBeat(previous + share * int(k - i + 1), previous, until);
+        }
+        if (next < count) {
+            ticks[next] = until;
+            previous = until;
+            ++next;
+        }
+        i = next;
+    }
+    for (size_t k = 0; k < count; ++k) {
+        ticks[k] = std::max(std::min(ticks[k], last), k > 0 ? ticks[k - 1] : tick());
+    }
+    return ticks;
+}
+
+LineMiddleTexts TextLineBase::placedMiddleTexts() const
+{
+    LineMiddleTexts texts = m_middleTexts;
+    const std::vector<Fraction> ticks = middleTextTicks();
+    for (size_t i = 0; i < texts.size(); ++i) {
+        texts[i].position = (ticks[i] - tick()).reduced();
+    }
+    return texts;
+}
+
+size_t TextLineBase::undoAddMiddleText(const String& text, const std::optional<Fraction>& tick)
+{
+    LineMiddleTexts texts = tick ? placedMiddleTexts() : m_middleTexts;
+    LineMiddleText added;
+    added.text = text;
+    size_t index = texts.size();
+    if (tick) {
+        added.position = (*tick - this->tick()).reduced();
+        const std::vector<Fraction> ticks = middleTextTicks();
+        index = std::upper_bound(ticks.cbegin(), ticks.cend(), *tick) - ticks.cbegin();
+    }
+    texts.insert(texts.begin() + index, added);
+    undoChangeProperty(Pid::MIDDLE_TEXTS, texts);
+    return index;
+}
+
+void TextLineBase::undoRemoveMiddleText(size_t index)
+{
+    LineMiddleTexts texts = m_middleTexts;
+    IF_ASSERT_FAILED(index < texts.size()) {
+        return;
+    }
+    texts.erase(texts.begin() + index);
+    undoChangeProperty(Pid::MIDDLE_TEXTS, texts);
+}
+
+//! Of the beats between two others. The time itself if there is none
+Fraction TextLineBase::nearestBeat(const Fraction& tick, const Fraction& after, const Fraction& before) const
+{
+    const Segment* left = before > after && !score()->isPaletteScore() ? score()->tick2leftSegment(tick) : nullptr;
+    const Segment* right = left ? left->next1(SegmentType::ChordRest) : nullptr;
+    auto isBetween = [&](const Segment* segment) { return segment && segment->tick() > after && segment->tick() < before; };
+    if (isBetween(left) && isBetween(right)) {
+        return tick - left->tick() <= right->tick() - tick ? left->tick() : right->tick();
+    }
+    return isBetween(left) ? left->tick() : isBetween(right) ? right->tick() : tick;
+}
+
+void TextLineBase::undoMoveMiddleTexts(const std::function<Fraction(const Fraction&)>& moved)
+{
+    LineMiddleTexts texts = m_middleTexts;
+    for (LineMiddleText& text : texts) {
+        if (text.position) {
+            text.position = moved(*text.position);
+        }
+    }
+    if (texts != m_middleTexts) {
+        undoChangeProperty(Pid::MIDDLE_TEXTS, texts);
+    }
+}
+
+void TextLineBase::undoKeepBeats(const Fraction& oldStart)
+{
+    // It can be before the start then: it is back if the start is
+    undoMoveMiddleTexts([&](const Fraction& position) { return (position + oldStart - tick()).reduced(); });
+}
+
+void TextLineBase::undoScaleMiddleTexts(const Fraction& scale)
+{
+    undoMoveMiddleTexts([&](const Fraction& position) { return (position * scale).reduced(); });
+}
+
+void TextLineBase::undoFollowInsertedTime(const Fraction& at, const Fraction& len)
+{
+    const bool isInserted = len > Fraction(0, 1);
+    if ((isInserted ? at : at - len) <= tick() || at >= tick2()) {
+        return; // it moves as a whole, or not at all
+    }
+    auto moved = [&](const Fraction& time) {
+        return isInserted ? (time >= at ? time + len : time) : time <= at ? time : std::max(time + len, at);
+    };
+    const Fraction newStart = isInserted ? tick() : moved(tick());
+    undoMoveMiddleTexts([&](const Fraction& position) { return (moved(tick() + position) - newStart).reduced(); });
+}
+
+PointF TextLineBase::linePos(Grip grip, System** system) const
+{
+    PointF pos = SLine::linePos(grip, system);
+    if (grip == Grip::END && hasMiddleTexts() && !endText().empty() && anchor() == Anchor::SEGMENT) {
+        // The text at the end stands on its beat, like the ones before it, and not before the barline there
+        const Segment* beat = endSegment();
+        if (beat && beat->tick() == tick2() && (beat->isChordRestType() || beat->isTimeTickType())
+            && beat->measure()->system() == *system) {
+            pos.setX(beat->x() + beat->measure()->x());
+        }
+    }
+    return pos;
+}
+
 String TextLineBase::accessibleInfo() const
 {
     const SymbolDefinitionPtr shown = definition();
@@ -406,6 +696,8 @@ PropertyValue TextLineBase::getProperty(Pid id) const
         return canHaveDefinition() ? PropertyValue(m_definitionId) : PropertyValue();
     case Pid::LINE_PROFILE:
         return canHaveDefinition() ? PropertyValue(SymbolPath::pointsToString(m_lineProfile)) : PropertyValue();
+    case Pid::MIDDLE_TEXTS:
+        return m_middleTexts;
     case Pid::BEGIN_TEXT:
         return beginText();
     case Pid::BEGIN_TEXT_ALIGN:
@@ -464,6 +756,8 @@ PropertyValue TextLineBase::getProperty(Pid id) const
         return textSizeSpatiumDependent();
     case Pid::MASK_BARLINES:
         return maskBarlines();
+    case Pid::LINE_AT_TEXT_MIDDLE:
+        return lineAtTextMiddle();
     default:
         return SLine::getProperty(id);
     }
@@ -485,6 +779,9 @@ bool TextLineBase::setProperty(Pid id, const PropertyValue& v)
         break;
     case Pid::LINE_PROFILE:
         setLineProfile(SymbolPath::pointsFromString(v.value<String>()).value_or(std::vector<PointF>()));
+        break;
+    case Pid::MIDDLE_TEXTS:
+        setMiddleTexts(v.value<LineMiddleTexts>());
         break;
     case Pid::BEGIN_TEXT_PLACE:
         _beginTextPlace = v.value<TextPlace>();
@@ -576,6 +873,9 @@ bool TextLineBase::setProperty(Pid id, const PropertyValue& v)
     case Pid::MASK_BARLINES:
         setMaskBarlines(v.toBool());
         break;
+    case Pid::LINE_AT_TEXT_MIDDLE:
+        setLineAtTextMiddle(v.toBool());
+        break;
     default:
         return SLine::setProperty(id, v);
     }
@@ -589,10 +889,13 @@ mu::engraving::PropertyValue TextLineBase::propertyDefault(Pid propertyId) const
     case Pid::GAP_BETWEEN_TEXT_AND_LINE:
         return Spatium(0.5);
     case Pid::MASK_BARLINES:
+    case Pid::LINE_AT_TEXT_MIDDLE:
         return false;
     case Pid::SYMBOL_DEFINITION:
     case Pid::LINE_PROFILE:
         return String();
+    case Pid::MIDDLE_TEXTS:
+        return LineMiddleTexts();
     default:
         return SLine::propertyDefault(propertyId);
     }

@@ -144,6 +144,7 @@ private:
         Fraction ticks;
         EngravingItem* startElement = nullptr;
         EngravingItem* endElement = nullptr;
+        LineMiddleTexts middleTexts;
         bool isBeginningHere = false; // so what it begins at is written anew
         bool isEndingHere = false;
     };

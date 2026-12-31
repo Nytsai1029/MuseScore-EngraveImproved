@@ -163,6 +163,7 @@
 #include "chordlayout.h"
 #include "dynamicslayout.h"
 #include "guitarbendlayout.h"
+#include "linemiddletextlayout.h"
 #include "lyricslayout.h"
 #include "masklayout.h"
 #include "slurtielayout.h"
@@ -6617,6 +6618,9 @@ Shape TLayout::textLineBaseSegmentShape(const TextLineBaseSegment* item)
     if (!item->endText()->empty()) {
         shape.add(item->endText()->ldata()->bbox().translated(item->endText()->pos()), item->endText());
     }
+    for (const TextLineBaseSegment::MiddleText& middle : item->middleTexts()) {
+        shape.add(middle.text->ldata()->bbox().translated(middle.text->pos()), middle.text);
+    }
     double lw2 = 0.5 * item->absoluteFromSpatium(item->lineWidth());
     bool isDottedLine = item->textLineBase()->lineStyle() == LineType::DOTTED;
     if (item->twoLines()) {     // hairpins
@@ -6765,6 +6769,9 @@ void TLayout::layoutTextLineBaseSegment(TextLineBaseSegment* item, LayoutContext
             pp2 -= widthCorrection;
             break;
         case AlignV::BASELINE:
+            if (tl->lineAtTextMiddle()) {
+                widthCorrection.setY(LineMiddleTextLayout::hyphenHeight(text));
+            }
             pp1 -= widthCorrection;
             pp2 -= widthCorrection;
             break;
@@ -6808,16 +6815,35 @@ void TLayout::layoutTextLineBaseSegment(TextLineBaseSegment* item, LayoutContext
         item->endText()->setXmlText(u"");
     }
 
+    LineMiddleTextLayout::updateTexts(item);
+    for (const TextLineBaseSegment::MiddleText& middle : item->middleTexts()) {
+        middle.text->setXmlText(tl->middleTexts()[middle.index].text);
+        middle.text->setFamily(tl->beginFontFamily());
+        middle.text->setSize(tl->beginFontSize());
+        middle.text->setAlign(tl->beginTextAlign());
+        middle.text->setFontStyle(tl->beginFontStyle());
+        middle.text->setPlacement(PlacementV::ABOVE);
+        middle.text->setTrack(item->track());
+        middle.text->setColor(tl->lineColor());
+        middle.text->setMaskBarlines(tl->maskBarlines());
+        layoutText(middle.text, middle.text->mutldata());
+    }
+
     if (!item->textLineBase()->textSizeSpatiumDependent()) {
         item->text()->setSize(item->text()->size() * SPATIUM20 / item->spatium());
         item->endText()->setSize(item->endText()->size() * SPATIUM20 / item->spatium());
+        for (const TextLineBaseSegment::MiddleText& middle : item->middleTexts()) {
+            middle.text->setSize(middle.text->size() * SPATIUM20 / item->spatium());
+        }
     }
+
+    LineMiddleTextLayout::makeRoomForEndText(item);
 
     PointF pp1;
     PointF pp2(item->pos2());
 
     // line with no text or hooks - just use the basic rectangle for line
-    if (item->text()->empty() && item->endText()->empty()
+    if (item->text()->empty() && item->endText()->empty() && item->middleTexts().empty()
         && (!isSingleOrBegin || tl->beginHookType() == HookType::NONE)
         && (!item->isSingleEndType() || tl->endHookType() == HookType::NONE)) {
         item->npointsRef() = 2;
@@ -6917,6 +6943,7 @@ void TLayout::layoutTextLineBaseSegment(TextLineBaseSegment* item, LayoutContext
         item->endText()->mutldata()->moveX(ldata->bbox().right());
         ldata->addBbox(item->endText()->ldata()->bbox().translated(item->endText()->pos()));
     }
+    LineMiddleTextLayout::placeTexts(item, l1, pp2.x() - l2);
 
     if (tl->lineVisible() || !ctx.conf().isPrintingMode()) {
         pp1 = PointF(l1, 0.0);
@@ -6927,6 +6954,8 @@ void TLayout::layoutTextLineBaseSegment(TextLineBaseSegment* item, LayoutContext
             alignBaseLine(item->text(), pp1, pp2);
         } else if (hasEndText && alignEndText) {
             alignBaseLine(item->endText(), pp1, pp2);
+        } else if (!item->middleTexts().empty()) {
+            alignBaseLine(item->middleTexts().front().text, pp1, pp2);
         }
 
         double beginHookWidth = 0.0;
@@ -6996,6 +7025,7 @@ void TLayout::layoutTextLineBaseSegment(TextLineBaseSegment* item, LayoutContext
         }
 
         item->setLineLength(sqrt(PointF::dotProduct(pp22 - pp1, pp22 - pp1)));
+        LineMiddleTextLayout::breakLine(item);
     }
 }
 

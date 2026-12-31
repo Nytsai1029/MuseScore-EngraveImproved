@@ -1717,6 +1717,15 @@ void TWrite::writeProperties(const TextLineBase* item, XmlWriter& xml, WriteCont
         }
     }
 
+    for (const LineMiddleText& middle : item->middleTexts()) {
+        xml.startElement("MiddleText");
+        if (middle.position) {
+            xml.tag("position", middle.position->toString());
+        }
+        xml.tag("text", middle.text);
+        xml.endElement();
+    }
+
     writeProperties(static_cast<const SLine*>(item), xml, ctx);
 }
 

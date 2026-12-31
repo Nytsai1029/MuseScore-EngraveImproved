@@ -46,6 +46,7 @@
 #include "dom/part.h"
 #include "dom/score.h"
 #include "dom/spanner.h"
+#include "dom/textlinebase.h"
 #include "dom/staff.h"
 #include "dom/text.h"
 #include "dom/tie.h"
@@ -729,6 +730,9 @@ bool Read460::pasteStaff(XmlReader& e, Segment* dst, staff_idx_t dstStaff, Fract
                 Fraction tick = (sp->tick() - dstTick) * scale + dstTick;
                 sp->undoChangeProperty(Pid::SPANNER_TICK, tick);
                 sp->undoChangeProperty(Pid::SPANNER_TICKS, sp->ticks() * scale);
+                if (sp->isTextLineBase()) {
+                    toTextLineBase(sp)->undoScaleMiddleTexts(scale);
+                }
             }
         }
     }

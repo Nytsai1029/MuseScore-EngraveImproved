@@ -531,6 +531,9 @@ static constexpr PropertyMetaData propertyList[] = {
     { Pid::SHAPE_AUTO_HEIGHT,       false, "shapeAutoHeight",       P_TYPE::BOOL,               PropertyGroup::POSITION,        QT_TRANSLATE_NOOP("engraving/propertyName", "automatic box height") },
     { Pid::BOX_TICKS,               true,  "boxTicks",              P_TYPE::FRACTION,           PropertyGroup::NONE,            QT_TRANSLATE_NOOP("engraving/propertyName", "box length") },
 
+    { Pid::MIDDLE_TEXTS,            true,  "MiddleText",            P_TYPE::LINE_MIDDLE_TEXTS,  PropertyGroup::APPEARANCE,      QT_TRANSLATE_NOOP("engraving/propertyName", "middle texts") },
+    { Pid::LINE_AT_TEXT_MIDDLE,     false, "lineAtTextMiddle",      P_TYPE::BOOL,               PropertyGroup::APPEARANCE,      QT_TRANSLATE_NOOP("engraving/propertyName", "line at mid-height of text") },
+
     { Pid::END,                     false, "++end++",               P_TYPE::INT,                PropertyGroup::NONE,            "" }
 };
 /* *INDENT-ON* */

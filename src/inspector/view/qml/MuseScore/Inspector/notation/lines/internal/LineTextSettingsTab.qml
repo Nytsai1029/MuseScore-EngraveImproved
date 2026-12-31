@@ -65,6 +65,19 @@ FocusableItem {
             navigationRowStart: beginningTextSection.navigationRowEnd + 1
         }
 
+        SeparatorLine {
+            anchors.margins: -12
+            visible: middleTextsSection.visible
+        }
+
+        MiddleTextsSection {
+            id: middleTextsSection
+            model: root.model
+
+            navigationPanel: root.navigationPanel
+            navigationRowStart: beginningTextOffsetSection.navigationRowEnd + 1
+        }
+
         SeparatorLine { anchors.margins: -12 }
 
         TextSection {
@@ -73,7 +86,7 @@ FocusableItem {
             propertyItem: root.model ? root.model.continuousText : null
 
             navigationPanel: root.navigationPanel
-            navigationRowStart: beginningTextOffsetSection.navigationRowEnd + 1
+            navigationRowStart: middleTextsSection.navigationRowEnd + 1
         }
 
         OffsetSection {
@@ -127,6 +140,17 @@ FocusableItem {
         }
 
         CheckBoxPropertyView {
+            id: lineAtTextMiddleControl
+
+            titleText: qsTrc("inspector", "Line at mid-height of text")
+            propertyItem: root.model ? root.model.lineAtTextMiddle : null
+
+            navigationName: "LineAtTextMiddle"
+            navigationPanel: root.navigationPanel
+            navigationRowStart: gapBetweenTextAndLineControl.navigationRowEnd + 1
+        }
+
+        CheckBoxPropertyView {
             id: maskBarlinesControl
 
             titleText: qsTrc("inspector", "Mask barlines")
@@ -134,7 +158,7 @@ FocusableItem {
 
             navigationName: "Mask barlines"
             navigationPanel: root.navigationPanel
-            navigationRowStart: gapBetweenTextAndLineControl.navigationRowEnd + 1
+            navigationRowStart: lineAtTextMiddleControl.navigationRowEnd + 1
         }
     }
 }

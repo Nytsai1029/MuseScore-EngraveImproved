@@ -65,6 +65,7 @@ public:
     {
         notation::EngravingItem* element = nullptr;
         notation::Staff* staff = nullptr;
+        muse::PointF pos; // on the canvas
 
         bool operator ==(const HitElementContext& other) const
         {
@@ -157,6 +158,7 @@ public:
     virtual void swapChordRest(MoveDirection d) = 0;
     virtual void toggleSnapToPrevious() = 0;
     virtual void toggleSnapToNext() = 0;
+    virtual void addMiddleTextToLine() = 0;
 
     // Text edit
     virtual bool isTextSelected() const = 0;

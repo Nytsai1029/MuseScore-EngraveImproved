@@ -186,8 +186,10 @@ RectF DynamicNearHairpinsDragGroup::drag(EditData& ed)
     if (m_rightHairpin && m_rightHairpin->tick() != tick) {
         const Fraction tick2 = m_rightHairpin->tick2();
         if (tick < tick2) {
+            const Fraction oldStart = m_rightHairpin->tick();
             m_rightHairpin->undoChangeProperty(Pid::SPANNER_TICK, tick);
             m_rightHairpin->undoChangeProperty(Pid::SPANNER_TICKS, tick2 - tick);
+            m_rightHairpin->undoKeepBeats(oldStart);
         }
     }
 

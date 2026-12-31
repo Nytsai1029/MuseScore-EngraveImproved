@@ -278,6 +278,7 @@ PalettePtr PaletteCreator::newDynamicsPalette(bool defaultPalette)
                                ? QPointF(1, 0.25) : QPointF(0, 0);
         sp->appendElement(hairpin, hairpin->subtypeUserName(), mag, offset);
     }
+    insertDynamicLinesWithTexts(*sp, sp->cellsCount());
 
     return sp;
 }
@@ -1361,6 +1362,74 @@ PalettePtr PaletteCreator::newLinesPalette(bool defaultPalette)
     return sp;
 }
 
+//! In italics, with dashes as high as a hyphen beside the texts
+static void setTextsWithDashes(TextLineBase* line, const String& beginText, const String& middleText, const String& endText)
+{
+    line->setBeginText(beginText);
+    line->setMiddleTexts({ { middleText, std::nullopt } });
+    line->setEndText(endText);
+    for (const Pid pid : { Pid::BEGIN_FONT_STYLE, Pid::CONTINUE_FONT_STYLE, Pid::END_FONT_STYLE }) {
+        if (line->getProperty(pid).toInt() != int(FontStyle::Italic)) {
+            line->setProperty(pid, int(FontStyle::Italic));
+            line->setPropertyFlags(pid, PropertyFlags::UNSTYLED);
+        }
+    }
+    line->setLineAtTextMiddle(true);
+}
+
+void PaletteCreator::insertTempoLineWithTexts(Palette& palette, size_t idx)
+{
+    auto line = makeElement<GradualTempoChange>(gpaletteScore);
+    line->setTempoChangeType(GradualTempoChangeType::Accelerando);
+    setTextsWithDashes(line.get(), u"accel.", u"molto", u"veloce");
+    line->setContinueText(u"(accel.)");
+    line->setLen(gpaletteScore->style().spatium() * 17);
+
+    palette.insertElement(idx, line, QT_TRANSLATE_NOOP("palette", "Tempo change with middle text"), 0.75)->yoffset = 0.4;
+}
+
+void PaletteCreator::insertDynamicLinesWithTexts(Palette& palette, size_t idx)
+{
+    // Keep names in sync with PaletteCell::translationContext()
+    static const std::vector<std::pair<HairpinType, const char*> > lines {
+        { HairpinType::CRESC_LINE, QT_TRANSLATE_NOOP("palette", "Crescendo line with middle text") },
+        { HairpinType::DIM_LINE, QT_TRANSLATE_NOOP("palette", "Diminuendo line with middle text") },
+    };
+
+    for (const auto& [type, name] : lines) {
+        auto line = Factory::makeHairpin(gpaletteScore->dummy());
+        line->setHairpinType(type);
+        setTextsWithDashes(line.get(), line->beginText(), u"molto", String());
+        line->setLen(gpaletteScore->style().spatium() * 14);
+        palette.insertElement(idx++, line, name, 0.52, QPointF(0, 0.25));
+    }
+}
+
+void PaletteCreator::insertTextLineWithTexts(Palette& palette, size_t idx)
+{
+    auto line = makeElement<TextLine>(gpaletteScore);
+    setTextsWithDashes(line.get(), u"poco", u"a", u"poco");
+    const MStyle& style = gpaletteScore->style();
+    const std::vector<std::pair<Pid, PropertyValue> > properties {
+        // The texts stand on one line, whatever their letters
+        { Pid::BEGIN_TEXT_ALIGN, Align(AlignH::LEFT, AlignV::BASELINE) },
+        { Pid::CONTINUE_TEXT_ALIGN, Align(AlignH::LEFT, AlignV::BASELINE) },
+        { Pid::END_TEXT_ALIGN, Align(AlignH::LEFT, AlignV::BASELINE) },
+        // The dashes of "cresc." and "dim."
+        { Pid::LINE_STYLE, style.styleV(Sid::hairpinLineLineStyle) },
+        { Pid::DASH_LINE_LEN, style.styleV(Sid::hairpinLineDashLineLen) },
+        { Pid::DASH_GAP_LEN, style.styleV(Sid::hairpinLineDashGapLen) },
+        { Pid::LINE_WIDTH, style.styleV(Sid::hairpinLineWidth) },
+    };
+    for (const auto& [pid, value] : properties) {
+        line->setProperty(pid, value);
+        line->setPropertyFlags(pid, PropertyFlags::UNSTYLED);
+    }
+    line->setLen(style.spatium() * 13);
+
+    palette.insertElement(idx, line, QT_TRANSLATE_NOOP("palette", "Text line with middle text"));
+}
+
 PalettePtr PaletteCreator::newTempoPalette(bool defaultPalette)
 {
     PalettePtr sp = std::make_shared<Palette>(Palette::Type::Tempo);
@@ -1485,6 +1554,7 @@ PalettePtr PaletteCreator::newTempoPalette(bool defaultPalette)
         item->setContinueText(String(u"(%1)").arg(text));
         sp->appendElement(item, pair.second, 1.3)->yoffset = 0.4;
     }
+    insertTempoLineWithTexts(*sp, sp->cellsCount());
 
     const char* aTempoStr = QT_TRANSLATE_NOOP("palette", "a tempo");
     auto aTempoTxt = makeElement<TempoText>(gpaletteScore);
@@ -1551,6 +1621,7 @@ PalettePtr PaletteCreator::newTextPalette(bool defaultPalette)
     systemTextLine->setBeginText(u"System");
     systemTextLine->setEndHookType(HookType::HOOK_90);
     sp->appendElement(systemTextLine, QT_TRANSLATE_NOOP("palette", "System text line"));
+    insertTextLineWithTexts(*sp, sp->cellsCount());
 
     auto expressionText = makeElement<Expression>(gpaletteScore);
     expressionText->setTextStyleType(TextStyleType::EXPRESSION);

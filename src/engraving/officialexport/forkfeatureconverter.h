@@ -44,6 +44,7 @@ private:
     void pinBreaks();
     void pinBeams();
     void splitSlurs();
+    void splitLines();
     void pinDirections();
     void convertSymbols();
     void convertLines();

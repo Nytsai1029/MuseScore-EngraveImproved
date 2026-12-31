@@ -22,9 +22,17 @@
 #ifndef MU_INSPECTOR_TEXTLINESETTINGSMODEL_H
 #define MU_INSPECTOR_TEXTLINESETTINGSMODEL_H
 
+#include <functional>
+
 #include "models/inspectormodelwithvoiceandpositionoptions.h"
 
+#include "engraving/types/linemiddletext.h"
+
 #include "ui/view/iconcodes.h"
+
+namespace mu::engraving {
+class TextLineBase;
+}
 
 namespace mu::inspector {
 class TextLineSettingsModel : public InspectorModelWithVoiceAndPositionOptions
@@ -45,12 +53,15 @@ class TextLineSettingsModel : public InspectorModelWithVoiceAndPositionOptions
     Q_PROPERTY(PropertyItem * startHookHeight READ startHookHeight CONSTANT)
     Q_PROPERTY(PropertyItem * endHookHeight READ endHookHeight CONSTANT)
     Q_PROPERTY(PropertyItem * gapBetweenTextAndLine READ gapBetweenTextAndLine CONSTANT)
+    Q_PROPERTY(PropertyItem * lineAtTextMiddle READ lineAtTextMiddle CONSTANT)
     Q_PROPERTY(PropertyItem * maskBarlines READ maskBarlines CONSTANT)
 
     Q_PROPERTY(PropertyItem * placement READ placement CONSTANT)
 
     Q_PROPERTY(PropertyItem * beginningText READ beginningText CONSTANT)
     Q_PROPERTY(PropertyItem * beginningTextOffset READ beginningTextOffset CONSTANT)
+
+    Q_PROPERTY(PropertyItem * middleTexts READ middleTexts CONSTANT)
 
     Q_PROPERTY(PropertyItem * continuousText READ continuousText CONSTANT)
     Q_PROPERTY(PropertyItem * continuousTextOffset READ continuousTextOffset CONSTANT)
@@ -76,12 +87,15 @@ public:
     PropertyItem* startHookHeight() const;
     PropertyItem* endHookHeight() const;
     PropertyItem* gapBetweenTextAndLine() const;
+    PropertyItem* lineAtTextMiddle() const;
     PropertyItem* maskBarlines() const;
 
     PropertyItem* placement() const;
 
     PropertyItem* beginningText() const;
     PropertyItem* beginningTextOffset() const;
+
+    PropertyItem* middleTexts() const;
 
     PropertyItem* continuousText() const;
     PropertyItem* continuousTextOffset() const;
@@ -91,6 +105,13 @@ public:
 
     Q_INVOKABLE QVariantList possibleStartHookTypes() const;
     Q_INVOKABLE QVariantList possibleEndHookTypes() const;
+
+    Q_INVOKABLE void addMiddleText();
+    //! An empty text removes it
+    Q_INVOKABLE void setMiddleText(int index, const QString& text);
+    Q_INVOKABLE void removeMiddleText(int index);
+    //! It is spread evenly again
+    Q_INVOKABLE void resetMiddleTextPosition(int index);
 
 protected:
     enum TextType {
@@ -128,6 +149,9 @@ protected:
 
 private:
     QVariantList hookTypesToObjList(const QList<HookTypeInfo>& types) const;
+    bool isEveryLine(const std::function<bool(const mu::engraving::TextLineBase*)>& check) const;
+    void changeMiddleTexts(const muse::TranslatableString& actionName,
+                           const std::function<void(mu::engraving::LineMiddleTexts&)>& change);
 
     void loadProperties(const mu::engraving::PropertyIdSet& propertyIdSet);
 
@@ -146,10 +170,13 @@ private:
     PropertyItem* m_startHookHeight = nullptr;
     PropertyItem* m_endHookHeight = nullptr;
     PropertyItem* m_gapBetweenTextAndLine = nullptr;
+    PropertyItem* m_lineAtTextMiddle = nullptr;
     PropertyItem* m_maskBarlines = nullptr;
 
     PropertyItem* m_beginningText = nullptr;
     PointFPropertyItem* m_beginningTextOffset = nullptr;
+
+    PropertyItem* m_middleTexts = nullptr;
 
     PropertyItem* m_continuousText = nullptr;
     PointFPropertyItem* m_continuousTextOffset = nullptr;

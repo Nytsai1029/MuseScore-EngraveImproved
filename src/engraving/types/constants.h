@@ -107,7 +107,7 @@ struct Constants
     //! MuseScore Studio and builds of the fork older than the marker ignore the attribute.
     //! In a file that was read, 0 stands for no marker: an official file, or one of the fork older than it.
     //! Raise it whenever an earlier build of the fork would no longer read correctly what this one writes.
-    static constexpr int FORK_FORMAT_VERSION = 4;
+    static constexpr int FORK_FORMAT_VERSION = 5;
     static constexpr const char* FORK_FORMAT_VERSION_ATTRIBUTE = "engraveImprovedVersion";
 
 // History of the fork's format:
@@ -130,6 +130,9 @@ struct Constants
 //       - <Body>, <StartCap> and <EndCap> of a <Definition> of a box: the line behind it
 //       - <Text> and other layers in a <Body>: what is in the middle of the line. <beginText> of a line with a <definition>
 //         replaces that text
+
+//    5  - <MiddleText> of a line with texts: one that stands between its ends, and where it begins
+//       - <lineAtTextMiddle> of a line with texts: it is as high as a hyphen beside them, and not on their baseline
 
     constexpr static int DIVISION = 480;
     constexpr static BeatsPerSecond DEFAULT_TEMPO = 2.0; //default tempo is equal 120 bpm

@@ -4732,6 +4732,27 @@ bool TRead::readProperties(TextLineBase* b, XmlReader& e, ReadContext& ctx)
             return true;
         }
     }
+    if (tag == "MiddleText") {
+        LineMiddleText middle;
+        while (e.readNextStartElement()) {
+            if (e.name() == "position") {
+                const Fraction position = e.readFraction();
+                if (position.denominator() > 0) {
+                    middle.position = position;
+                }
+            } else if (e.name() == "text") {
+                middle.text = e.readText();
+            } else {
+                e.unknown();
+            }
+        }
+        if (!middle.text.empty()) {
+            LineMiddleTexts texts = b->middleTexts();
+            texts.push_back(middle);
+            b->setMiddleTexts(texts);
+        }
+        return true;
+    }
     for (Pid i : TextLineBase::textLineBasePropertyIds()) {
         if (TRead::readProperty(b, tag, e, ctx, i)) {
             b->setPropertyFlags(i, PropertyFlags::UNSTYLED);

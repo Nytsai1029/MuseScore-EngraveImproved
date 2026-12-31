@@ -30,6 +30,7 @@
 #include "engraving/dom/gradualtempochange.h"
 #include "engraving/dom/fret.h"
 #include "engraving/dom/spanner.h"
+#include "engraving/dom/textlinebase.h"
 #include "engraving/symbols/symbollibrary.h"
 
 using namespace mu::notation;
@@ -75,6 +76,8 @@ MenuItemList NotationContextMenuModel::makeItemsByElementType(ElementType elemen
         return makeHairpinItems();
     case ElementType::GRADUAL_TEMPO_CHANGE_SEGMENT:
         return makeGradualTempoChangeItems();
+    case ElementType::TEXTLINE_SEGMENT:
+        return makeTextLineItems();
     case ElementType::TEXT:
         return makeTextItems();
     default:
@@ -385,6 +388,30 @@ MenuItemList NotationContextMenuModel::makeHairpinItems()
     snapNext->setState(snapNextState);
     items << snapNext;
 
+    items << makeMiddleTextItems();
+
+    return items;
+}
+
+MenuItemList NotationContextMenuModel::makeTextLineItems()
+{
+    MenuItemList items = makeElementItems();
+    items << makeMiddleTextItems();
+
+    return items;
+}
+
+MenuItemList NotationContextMenuModel::makeMiddleTextItems()
+{
+    MenuItemList items;
+
+    const EngravingItem* element = currentElement();
+    if (element && element->isTextLineBaseSegment() && isSingleSelection()
+        && static_cast<const engraving::TextLineBaseSegment*>(element)->textLineBase()->canHaveMiddleTexts()) {
+        items << makeSeparator();
+        items << makeMenuItem("add-middle-text");
+    }
+
     return items;
 }
 
@@ -404,6 +431,8 @@ MenuItemList NotationContextMenuModel::makeGradualTempoChangeItems()
     MenuItem* snapNext = makeMenuItem("toggle-snap-to-next");
     snapNext->setState(snapNextState);
     items << snapNext;
+
+    items << makeMiddleTextItems();
 
     return items;
 }

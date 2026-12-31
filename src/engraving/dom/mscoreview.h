@@ -33,6 +33,7 @@ namespace mu::engraving {
 class EngravingItem;
 class Page;
 class Score;
+enum class Grip : signed char;
 
 class MuseScoreView
 {
@@ -52,6 +53,8 @@ public:
     virtual void removeScore() {}
 
     virtual void changeEditElement(EngravingItem*) {}
+    //! The same, if it is another of its grips that goes on being edited
+    virtual void changeEditGrip(EngravingItem*, Grip) {}
     virtual void setDropRectangle(const RectF&) {}
     virtual void drawBackground(muse::draw::Painter*, const RectF&) const = 0;
     virtual void setDropTarget(EngravingItem*) {}

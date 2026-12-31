@@ -392,6 +392,7 @@ public:
     void pedal(Pedal const* const pd, staff_idx_t staff, const Fraction& tick);
     void playText(PlayTechAnnotation const* const annot, staff_idx_t staff);
     void textLine(TextLineBase const* const tl, staff_idx_t staff, const Fraction& tick);
+    void middleText(const TextLineBase* line, const String& text, staff_idx_t staff, const Fraction& tick);
     void dynamic(Dynamic const* const dyn, staff_idx_t staff);
     void systemText(StaffTextBase const* const text, staff_idx_t staff);
     void tempoText(TempoText const* const text, staff_idx_t staff);
@@ -5829,6 +5830,38 @@ void ExportMusicXml::textLine(TextLineBase const* const tl, staff_idx_t staff, c
 }
 
 //---------------------------------------------------------
+//   middleText
+//    the dashes of a line stop before a text between its ends, and start again after it
+//---------------------------------------------------------
+
+void ExportMusicXml::middleText(const TextLineBase* line, const String& text, staff_idx_t staff, const Fraction& tick)
+{
+    const int dashes = findDashes(line);
+    const int offset = calculateTimeDeltaInDivisions(tick, m_tick, m_div);
+    auto writeDirection = [&](bool isStart) {
+        directionTag(m_xml, m_attr, line);
+        if (isStart) {
+            m_xml.startElement("direction-type");
+            m_xml.tag("words", text);
+            m_xml.endElement();
+        }
+        if (dashes >= 0) {
+            m_xml.startElement("direction-type");
+            m_xml.tag("dashes", { { "type", isStart ? "start" : "stop" }, { "number", dashes + 1 } });
+            m_xml.endElement();
+        }
+        if (offset) {
+            m_xml.tag("offset", offset);
+        }
+        directionETag(m_xml, staff);
+    };
+    if (dashes >= 0) {
+        writeDirection(false);
+    }
+    writeDirection(true);
+}
+
+//---------------------------------------------------------
 //   dynamic
 //---------------------------------------------------------
 
@@ -6858,6 +6891,26 @@ static void spannerStart(ExportMusicXml* exp, track_idx_t strack, track_idx_t et
                 }
             }
         }           // for
+
+        // The texts between the ends of a line, up to the next note or rest
+        const Segment* next = seg->next1(SegmentType::ChordRest);
+        for (const auto& pair : exp->score()->spanner()) {
+            const Spanner* e = pair.second;
+            if (e->tick() > stick || e->tick2() <= stick || !e->isTextLineBase() || e->track() < strack || e->track() >= etrack
+                || !exp->canWrite(e) || track != findTrackForAnnotations(e->track(), seg)) {
+                continue;
+            }
+            const TextLineBase* line = static_cast<const TextLineBase*>(e);
+            if (!line->hasMiddleTexts()) {
+                continue;
+            }
+            const std::vector<Fraction> ticks = line->middleTextTicks();
+            for (size_t i = 0; i < ticks.size(); ++i) {
+                if (ticks[i] >= stick && (!next || ticks[i] < next->tick())) {
+                    exp->middleText(line, line->middleTexts()[i].text, sstaff, ticks[i]);
+                }
+            }
+        }
     }
 }
 

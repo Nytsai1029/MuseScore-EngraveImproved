@@ -80,6 +80,16 @@ void ScoreCallbacks::changeEditElement(mu::engraving::EngravingItem* newElement)
     m_interaction->changeEditElement(newElement);
 }
 
+void ScoreCallbacks::changeEditGrip(mu::engraving::EngravingItem* element, mu::engraving::Grip grip)
+{
+    IF_ASSERT_FAILED(m_interaction) {
+        return;
+    }
+
+    m_interaction->changeEditElement(element);
+    m_interaction->startEditGrip(element, grip);
+}
+
 void ScoreCallbacks::adjustCanvasPosition(const mu::engraving::EngravingItem* el, int staffIndex)
 {
     IF_ASSERT_FAILED(m_interaction) {

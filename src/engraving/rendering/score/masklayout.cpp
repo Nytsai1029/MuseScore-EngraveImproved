@@ -452,6 +452,9 @@ std::vector<TextBase*> MaskLayout::collectAllSystemText(const System* system)
         if (endText && !endText->empty()) {
             allText.push_back(endText);
         }
+        for (const TextLineBaseSegment::MiddleText& middle : textLineBaseSegment->middleTexts()) {
+            allText.push_back(middle.text);
+        }
     }
 
     return allText;

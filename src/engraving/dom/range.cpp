@@ -39,6 +39,7 @@
 #include "segment.h"
 #include "slur.h"
 #include "staff.h"
+#include "textlinebase.h"
 #include "tie.h"
 
 #include "tremolosinglechord.h"
@@ -945,6 +946,7 @@ RangeSpanners::RangeSpanners(ScoreRange& range, Score* score, const Fraction& st
                 // A line between chords ends at the last one, any other line before its end
                 const bool isEndingHere = line->anchor() == Spanner::Anchor::CHORD ? line->tick2() < end : line->tick2() <= end;
                 m_lines.push_back({ line, line->tick(), line->ticks(), line->startElement(), line->endElement(),
+                                    line->isTextLineBase() ? toTextLineBase(line)->middleTexts() : LineMiddleTexts(),
                                     isBeginningHere, isEndingHere });
             }
         }
@@ -983,6 +985,9 @@ void RangeSpanners::undoRestore()
         }
         if (line.spanner->tick2() != tick2) {
             line.spanner->undoChangeProperty(Pid::SPANNER_TICKS, tick2 - tick);
+        }
+        if (line.spanner->isTextLineBase() && toTextLineBase(line.spanner)->middleTexts() != line.middleTexts) {
+            line.spanner->undoChangeProperty(Pid::MIDDLE_TEXTS, line.middleTexts);
         }
     }
 

@@ -23,6 +23,8 @@ set(RENDERING_SCORE_SRC
     ${CMAKE_CURRENT_LIST_DIR}/scorehorizontalviewlayout.h
     ${CMAKE_CURRENT_LIST_DIR}/scoreverticalviewlayout.cpp
     ${CMAKE_CURRENT_LIST_DIR}/scoreverticalviewlayout.h
+    ${CMAKE_CURRENT_LIST_DIR}/linemiddletextlayout.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/linemiddletextlayout.h
     ${CMAKE_CURRENT_LIST_DIR}/lyricslayout.cpp
     ${CMAKE_CURRENT_LIST_DIR}/lyricslayout.h
     ${CMAKE_CURRENT_LIST_DIR}/measurelayout.cpp

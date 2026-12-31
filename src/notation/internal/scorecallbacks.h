@@ -38,6 +38,7 @@ public:
     void setDropTarget(mu::engraving::EngravingItem* dropTarget) override;
     void setDropRectangle(const muse::RectF& rect) override;
     void changeEditElement(mu::engraving::EngravingItem* newElement) override;
+    void changeEditGrip(mu::engraving::EngravingItem* element, mu::engraving::Grip grip) override;
     void adjustCanvasPosition(const mu::engraving::EngravingItem*, int staffIdx = -1) override;
 
     void setSelectionProximity(qreal proximity);

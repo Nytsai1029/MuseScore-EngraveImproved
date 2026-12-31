@@ -31,6 +31,7 @@
 #include "global/types/string.h"
 #include "global/logstream.h"
 
+#include "../types/linemiddletext.h"
 #include "../types/types.h"
 #include "../types/symid.h"
 
@@ -130,6 +131,7 @@ enum class P_TYPE : unsigned char {
 
     // Other
     GROUPS,
+    LINE_MIDDLE_TEXTS,
 };
 
 class PropertyValue
@@ -323,6 +325,9 @@ public:
     // Other
     PropertyValue(const GroupNodes& v)
         : m_type(P_TYPE::GROUPS), m_data(make_data<GroupNodes>(v)) {}
+
+    PropertyValue(const LineMiddleTexts& v)
+        : m_type(P_TYPE::LINE_MIDDLE_TEXTS), m_data(make_data<LineMiddleTexts>(v)) {}
 
     PropertyValue(const OrnamentInterval& v)
         : m_type(P_TYPE::ORNAMENT_INTERVAL), m_data(make_data<OrnamentInterval>(v)) {}

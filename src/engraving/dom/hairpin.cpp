@@ -135,11 +135,14 @@ void HairpinSegment::setPropertyFlags(Pid id, PropertyFlags f)
 
 int HairpinSegment::gripsCount() const
 {
-    return hairpin()->isLineType() ? 3 : 4;
+    return hairpin()->isLineType() ? TextLineBaseSegment::gripsCount() : 4;
 }
 
-std::vector<PointF> HairpinSegment::gripsPositions(const EditData&) const
+std::vector<PointF> HairpinSegment::gripsPositions(const EditData& ed) const
 {
+    if (!middleTexts().empty()) {
+        return TextLineBaseSegment::gripsPositions(ed);
+    }
     double _spatium = spatium();
     double x = pos2().x();
     if (x < _spatium) {             // minimum size of hairpin
@@ -243,6 +246,9 @@ std::unique_ptr<ElementGroup> HairpinSegment::getDragGroup(std::function<bool(co
 void HairpinSegment::startEditDrag(EditData& ed)
 {
     TextLineBaseSegment::startEditDrag(ed);
+    if (hairpin()->isLineType()) {
+        return; // it has no height
+    }
     ElementEditDataPtr eed = ed.getData(this);
 
     eed->pushProperty(Pid::HAIRPIN_HEIGHT);
@@ -255,7 +261,7 @@ void HairpinSegment::startEditDrag(EditData& ed)
 
 void HairpinSegment::editDrag(EditData& ed)
 {
-    if (ed.curGrip == Grip::APERTURE) {
+    if (ed.curGrip == Grip::APERTURE && !hairpin()->isLineType()) {
         double newHeight = hairpin()->hairpinHeight().val() + ed.delta.y() / spatium() / .5;
         if (newHeight < 0.5) {
             newHeight = 0.5;

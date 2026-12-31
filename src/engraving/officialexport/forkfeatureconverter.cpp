@@ -39,6 +39,7 @@
 #include "dom/chord.h"
 #include "dom/drumset.h"
 #include "dom/factory.h"
+#include "dom/gradualtempochange.h"
 #include "dom/hairpin.h"
 #include "dom/image.h"
 #include "dom/instrument.h"
@@ -58,12 +59,14 @@
 #include "dom/symbol.h"
 #include "dom/system.h"
 #include "dom/systemlock.h"
+#include "dom/text.h"
 #include "dom/textbase.h"
 #include "dom/textlinebase.h"
 #include "dom/tie.h"
 #include "dom/tremolotwochord.h"
 #include "dom/tuplet.h"
 #include "dom/utils.h"
+#include "rendering/score/linemiddletextlayout.h"
 #include "rendering/score/tdraw.h"
 #include "style/defaultstyle.h"
 #include "symbols/symboldrawing.h"
@@ -89,6 +92,7 @@ void ForkFeatureConverter::convert()
     pinBreaks();
     pinBeams();
     splitSlurs();
+    splitLines();
     pinDirections();
     convertSymbols();
     convertLines();
@@ -168,6 +172,137 @@ void ForkFeatureConverter::splitSlurs()
                 ItemGeometry geometry = LayoutSnapshot::geometryOf(segment);
                 geometry.curve = curves[segmentIdx][i];
                 m_target.setSpannerSegment(piece, segmentIdx, geometry);
+            }
+        }
+    }
+}
+
+//! Official has no text between the ends of a line. A line that has some becomes several in a row, each of which begins
+//! with one of the texts, and which together look and play as the one line did
+void ForkFeatureConverter::splitLines()
+{
+    struct Place { // on the pages
+        size_t segment = 0;
+        double x = 0.0;
+    };
+    struct Piece {
+        String text;
+        Fraction tick;
+        Place start;
+        double textLeft = 0.0;
+    };
+
+    std::vector<TextLineBase*> lines;
+    for (const auto& pair : m_score->spanner()) {
+        if (pair.second && pair.second->isTextLineBase()
+            && (toTextLineBase(pair.second)->hasMiddleTexts() || toTextLineBase(pair.second)->lineAtTextMiddle())) {
+            lines.push_back(toTextLineBase(pair.second));
+        }
+    }
+
+    for (TextLineBase* line : lines) {
+        // Official has the line on the baseline of its texts: they are moved down from there, and the whole of it up
+        const TextLineBaseSegment* front = static_cast<TextLineBaseSegment*>(line->frontSegment());
+        const Text* frontText = front && !front->text()->empty() ? front->text() : nullptr;
+        double raise = 0.0;
+        if (line->lineAtTextMiddle() && frontText && line->beginTextAlign() == AlignV::BASELINE) {
+            raise = rendering::score::LineMiddleTextLayout::hyphenHeight(frontText) - 0.5 * line->absoluteFromSpatium(line->lineWidth());
+            for (const Pid pid : { Pid::BEGIN_TEXT_OFFSET, Pid::CONTINUE_TEXT_OFFSET, Pid::END_TEXT_OFFSET }) {
+                line->setProperty(pid, line->getProperty(pid).value<PointF>() + PointF(0.0, raise));
+                line->setPropertyFlags(pid, PropertyFlags::UNSTYLED);
+            }
+        }
+        line->setLineAtTextMiddle(false);
+
+        const std::vector<Fraction> ticks = line->middleTextTicks();
+        std::vector<ItemGeometry> geometries;
+        std::vector<Fraction> systemStarts;
+        std::vector<Piece> pieces { { line->beginText(), line->tick(), Place(), 0.0 } };
+        for (SpannerSegment* spannerSegment : line->spannerSegments()) {
+            const TextLineBaseSegment* segment = static_cast<TextLineBaseSegment*>(spannerSegment);
+            const Measure* firstMeasure = segment->system() ? segment->system()->firstMeasure() : nullptr;
+            geometries.push_back(LayoutSnapshot::geometryOf(segment));
+            geometries.back().pagePos.ry() -= raise;
+            systemStarts.push_back(firstMeasure ? firstMeasure->tick() : line->tick());
+            if (geometries.size() == 1) {
+                pieces.front().start.x = segment->pagePos().x();
+            }
+            for (const TextLineBaseSegment::MiddleText& middle : segment->middleTexts()) {
+                // A line begins and ends at a beat there
+                const Segment* left = m_score->tick2leftSegment(ticks[middle.index]);
+                const Fraction beat = left ? left->tick() : ticks[middle.index];
+                const String& text = line->middleTexts()[middle.index].text;
+                if (beat <= pieces.back().tick) {
+                    pieces.back().text += u" " + text;
+                    continue;
+                }
+                const double x = middle.text->pagePos().x();
+                pieces.push_back({ text, beat, { geometries.size() - 1, x }, x + middle.text->ldata()->bbox().left() });
+            }
+        }
+        const double gap = line->absoluteFromSpatium(line->gapBetweenTextAndLine());
+        const double duration = line->ticks().toDouble();
+        const Fraction end = line->tick2();
+        const String endText = line->endText();
+        const HookType endHook = line->endHookType();
+        const double factor = line->isGradualTempoChange() ? toGradualTempoChange(line)->tempoChangeFactor() : 1.0;
+        auto factorAt = [&](const Fraction& tick) { return 1.0 + (factor - 1.0) * (tick - pieces.front().tick).toDouble() / duration; };
+
+        line->setProperty(Pid::MIDDLE_TEXTS, line->propertyDefault(Pid::MIDDLE_TEXTS));
+        m_target.removeSpanner(line);
+        for (size_t i = 0; i < pieces.size(); ++i) {
+            const Piece& piece = pieces[i];
+            const bool isLast = i + 1 == pieces.size();
+            const Fraction pieceEnd = isLast ? end : pieces[i + 1].tick;
+
+            TextLineBase* part = line; // the line itself for the first
+            if (i > 0) {
+                part = toTextLineBase(line->clone());
+                part->eraseSpannerSegments();
+                part->assignNewEID();
+                part->setTick(piece.tick);
+            }
+            part->setTicks(pieceEnd - piece.tick);
+            auto set = [part](Pid pid, const PropertyValue& value) {
+                part->setProperty(pid, value);
+                part->setPropertyFlags(pid, PropertyFlags::UNSTYLED);
+            };
+            if (piece.text != part->beginText()) {
+                set(Pid::BEGIN_TEXT, piece.text);
+            }
+            if (i > 0) {
+                set(Pid::BEGIN_HOOK_TYPE, HookType::NONE);
+            }
+            if (pieces.size() > 1) {
+                set(Pid::END_TEXT, isLast ? endText : String());
+                set(Pid::END_HOOK_TYPE, isLast ? endHook : HookType::NONE);
+            }
+            if (!isLast && (part->isGradualTempoChange() || part->isHairpin())) {
+                part->setProperty(Pid::SNAP_AFTER, false); // it ends where it is told to
+            }
+            if (part->isGradualTempoChange()) {
+                part->setProperty(Pid::TEMPO_CHANGE_FACTOR, factorAt(pieceEnd) / factorAt(piece.tick));
+            }
+            if (i > 0) {
+                m_score->addElement(part);
+            }
+
+            size_t lastSegment = isLast ? geometries.size() - 1 : pieces[i + 1].start.segment;
+            const bool endsWithSystem = !isLast && lastSegment > piece.start.segment && pieceEnd <= systemStarts[lastSegment];
+            if (endsWithSystem) {
+                --lastSegment;
+            }
+            for (size_t k = piece.start.segment; k <= lastSegment; ++k) {
+                ItemGeometry geometry = geometries[k];
+                double right = geometry.pagePos.x() + geometry.pos2.x();
+                if (k == piece.start.segment) {
+                    geometry.pagePos.setX(piece.start.x);
+                }
+                if (k == lastSegment && !isLast && !endsWithSystem) {
+                    right = pieces[i + 1].textLeft - gap;
+                }
+                geometry.pos2.setX(right - geometry.pagePos.x());
+                m_target.setSpannerSegment(part, k - piece.start.segment, geometry);
             }
         }
     }

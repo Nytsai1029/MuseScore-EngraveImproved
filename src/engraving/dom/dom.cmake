@@ -178,6 +178,8 @@ set(DOM_SRC
     ${CMAKE_CURRENT_LIST_DIR}/letring.h
     ${CMAKE_CURRENT_LIST_DIR}/line.cpp
     ${CMAKE_CURRENT_LIST_DIR}/line.h
+    ${CMAKE_CURRENT_LIST_DIR}/linemiddletextdrag.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/linemiddletextdrag.h
     ${CMAKE_CURRENT_LIST_DIR}/linkedobjects.cpp
     ${CMAKE_CURRENT_LIST_DIR}/linkedobjects.h
     ${CMAKE_CURRENT_LIST_DIR}/location.cpp

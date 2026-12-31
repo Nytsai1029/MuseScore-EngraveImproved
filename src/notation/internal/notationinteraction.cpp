@@ -71,6 +71,7 @@
 #include "engraving/dom/keysig.h"
 #include "engraving/dom/lasso.h"
 #include "engraving/dom/layoutbreak.h"
+#include "engraving/dom/linemiddletextdrag.h"
 #include "engraving/dom/linkedobjects.h"
 #include "engraving/dom/lyrics.h"
 #include "engraving/dom/masterscore.h"
@@ -4198,6 +4199,38 @@ void NotationInteraction::toggleSnapToPrevious()
     apply();
 }
 
+//! At the beat nearest to the click that opened the menu, or spread evenly if there was none on the line
+void NotationInteraction::addMiddleTextToLine()
+{
+    EngravingItem* element = selection()->element();
+    if (!element || !element->isTextLineBaseSegment()) {
+        return;
+    }
+    TextLineBaseSegment* segment = static_cast<TextLineBaseSegment*>(element);
+    TextLineBase* line = segment->textLineBase();
+    if (!line->canHaveMiddleTexts()) {
+        return;
+    }
+
+    std::optional<Fraction> tick;
+    if (hitElementContext().element == element) {
+        tick = mu::engraving::LineMiddleTextDrag::beatAt(segment, hitElementContext().pos);
+    }
+    startEdit(TranslatableString("undoableAction", "Add middle text"));
+    const size_t index = line->undoAddMiddleText(u"molto", tick);
+    apply();
+
+    // It can be moved with the arrow keys now
+    for (SpannerSegment* spannerSegment : line->spannerSegments()) {
+        TextLineBaseSegment* textSegment = static_cast<TextLineBaseSegment*>(spannerSegment);
+        const Grip grip = textSegment->gripOfMiddleText(index);
+        if (grip != Grip::NO_GRIP) {
+            select({ textSegment }, SelectType::SINGLE);
+            startEditGrip(textSegment, grip);
+        }
+    }
+}
+
 void NotationInteraction::toggleSnapToNext()
 {
     bool newSnapValue = false;
@@ -4893,18 +4926,35 @@ static int findGrip(const std::vector<muse::RectF>& grips, const muse::PointF& c
     return -1;
 }
 
+static Grip gripOfTextAt(const EngravingItem* element, const muse::PointF& canvasPos)
+{
+    return element->isTextLineBaseSegment()
+           ? static_cast<const TextLineBaseSegment*>(element)->gripOfMiddleTextAt(canvasPos) : Grip::NO_GRIP;
+}
+
+//! A text between the ends of a line is held anywhere, not only at its grip
+Grip NotationInteraction::hitGrip(const PointF& pos) const
+{
+    const EngravingItem* element = selection()->element();
+    if (!element) {
+        return Grip::NO_GRIP;
+    }
+    const int grip = findGrip(m_editData.grip, pos);
+    return grip != -1 ? Grip(grip) : gripOfTextAt(element, pos);
+}
+
 bool NotationInteraction::isHitGrip(const PointF& pos) const
 {
-    return selection()->element() && findGrip(m_editData.grip, pos) != -1;
+    return hitGrip(pos) != Grip::NO_GRIP;
 }
 
 void NotationInteraction::startEditGrip(const PointF& pos)
 {
-    int grip = findGrip(m_editData.grip, pos);
-    if (grip == -1) {
+    const Grip grip = hitGrip(pos);
+    if (grip == Grip::NO_GRIP) {
         return;
     }
-    startEditGrip(selection()->element(), mu::engraving::Grip(grip));
+    startEditGrip(selection()->element(), grip);
 }
 
 void NotationInteraction::startEditGrip(EngravingItem* element, mu::engraving::Grip grip)
@@ -5001,7 +5051,9 @@ void NotationInteraction::startEditElement(EngravingItem* element)
     if (element->isTextBase()) {
         startEditText(element);
     } else if (element->hasGrips() && !element->isImage()) {
-        startEditGrip(element, element->defaultGrip());
+        const Grip gripOfText = hitElementContext().element == element
+                                ? gripOfTextAt(element, hitElementContext().pos) : Grip::NO_GRIP;
+        startEditGrip(element, gripOfText != Grip::NO_GRIP ? gripOfText : element->defaultGrip());
     } else {
         element->startEdit(m_editData);
         m_editData.element = element;
@@ -5588,6 +5640,16 @@ void NotationInteraction::swapSelection()
     QApplication::clipboard()->setMimeData(mimeData);
 }
 
+//! The one between the ends of a line whose grip is active
+std::optional<size_t> NotationInteraction::editedMiddleText() const
+{
+    if (!isGripEditStarted() || !m_editData.element->isTextLineBaseSegment()) {
+        return std::nullopt;
+    }
+    const auto* middle = static_cast<const TextLineBaseSegment*>(m_editData.element)->middleTextOf(m_editData.curGrip);
+    return middle ? std::optional<size_t>(middle->index) : std::nullopt;
+}
+
 void NotationInteraction::deleteSelection()
 {
     if (selection()->isNone()) {
@@ -5600,6 +5662,7 @@ void NotationInteraction::deleteSelection()
         return;
     }
 
+    EngravingItem* lineOfText = nullptr; // it stays in grip editing when one of its texts is deleted
     if (isTextEditingStarted()) {
         startEdit(TranslatableString("undoableAction", "Delete"));
 
@@ -5609,6 +5672,12 @@ void NotationInteraction::deleteSelection()
             m_editData.modifiers = {};
             textBase->edit(m_editData);
         }
+    } else if (std::optional<size_t> middleText = editedMiddleText()) {
+        lineOfText = m_editData.element;
+        doEndEditElement();
+        resetGripEdit();
+        startEdit(TranslatableString("undoableAction", "Delete middle text"));
+        static_cast<TextLineBaseSegment*>(lineOfText)->textLineBase()->undoRemoveMiddleText(*middleText);
     } else {
         doEndEditElement();
         resetGripEdit();
@@ -5650,6 +5719,10 @@ void NotationInteraction::deleteSelection()
     checkAndShowError();
     apply();
     resetHitElementContext();
+
+    if (lineOfText && selection()->element() == lineOfText) {
+        startEditGrip(lineOfText, lineOfText->defaultGrip());
+    }
 }
 
 void NotationInteraction::flipSelection()

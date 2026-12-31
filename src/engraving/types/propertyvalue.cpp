@@ -187,6 +187,7 @@ QVariant PropertyValue::toQVariant() const
     case P_TYPE::MEASURE_NUMBER_PLACEMENT: return static_cast<int>(value<MeasureNumberPlacement>());
 
     // Other
+    case P_TYPE::LINE_MIDDLE_TEXTS: return lineMiddleTextsToQVariant(value<LineMiddleTexts>());
     case P_TYPE::GROUPS: {
         NOT_SUPPORTED;
     }
@@ -307,6 +308,7 @@ PropertyValue PropertyValue::fromQVariant(const QVariant& v, P_TYPE type)
     case P_TYPE::MEASURE_NUMBER_PLACEMENT: return PropertyValue(MeasureNumberPlacement(v.toInt()));
 
     // Other
+    case P_TYPE::LINE_MIDDLE_TEXTS: return PropertyValue(lineMiddleTextsFromQVariant(v));
     case P_TYPE::GROUPS: {
         NOT_SUPPORTED;
     }

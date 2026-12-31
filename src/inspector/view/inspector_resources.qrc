@@ -42,6 +42,7 @@
         <file>qml/MuseScore/Inspector/notation/lines/internal/OttavaStyleSettings.qml</file>
         <file>qml/MuseScore/Inspector/notation/lines/internal/LineWithHooksCommonStyleSettings.qml</file>
         <file>qml/MuseScore/Inspector/notation/lines/internal/LineTextSettingsTab.qml</file>
+        <file>qml/MuseScore/Inspector/notation/lines/internal/MiddleTextsSection.qml</file>
         <file>qml/MuseScore/Inspector/notation/lines/internal/LineStyleSection.qml</file>
         <file>qml/MuseScore/Inspector/notation/lines/internal/HooksSection.qml</file>
         <file>qml/MuseScore/Inspector/notation/frames/internal/HorizontalGapsSection.qml</file>

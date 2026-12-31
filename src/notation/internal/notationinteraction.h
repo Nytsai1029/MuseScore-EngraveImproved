@@ -166,6 +166,7 @@ public:
     void swapChordRest(MoveDirection d) override;
     void toggleSnapToPrevious() override;
     void toggleSnapToNext() override;
+    void addMiddleTextToLine() override;
 
     // Text edit
     bool isTextSelected() const override;
@@ -479,6 +480,8 @@ private:
     bool needEndElementEditing(const std::vector<EngravingItem*>& newSelectedElements) const;
 
     void resetGripEdit();
+    std::optional<size_t> editedMiddleText() const;
+    mu::engraving::Grip hitGrip(const muse::PointF& pos) const;
     void resetHitElementContext();
 
     template<typename P>

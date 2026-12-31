@@ -23,15 +23,20 @@
 #ifndef MU_ENGRAVING_TEXTLINEBASE_H
 #define MU_ENGRAVING_TEXTLINEBASE_H
 
+#include <functional>
+#include <memory>
+
 #include "../types/types.h"
 
 #include "../symbols/symboldrawing.h"
+#include "../types/linemiddletext.h"
 
 #include "line.h"
 #include "property.h"
 
 namespace mu::engraving {
 class EngravingItem;
+class LineMiddleTextDrag;
 class Text;
 class TextLineBase;
 
@@ -80,6 +85,25 @@ public:
     const SymbolLineGeometry& definedLine() const { return m_definedLine; }
     void setDefinedLine(const SymbolLineGeometry& line) { m_definedLine = line; }
 
+    //! A text between the ends of the line that stands in this segment
+    struct MiddleText {
+        size_t index = 0; // of the texts of the line
+        Text* text = nullptr;
+    };
+    const std::vector<MiddleText>& middleTexts() const { return m_middleTexts; }
+    void setMiddleTexts(const std::vector<size_t>& indices);
+    Grip gripOfMiddleText(size_t index) const;
+    //! Of the text that is at a place on the canvas
+    Grip gripOfMiddleTextAt(const PointF& canvasPos) const;
+    //! The text that a grip belongs to, or nothing
+    const MiddleText* middleTextOf(Grip grip) const;
+
+    //! What is drawn of the line beside those texts, without the hooks that are drawn on their own. All of it has the same
+    //! gap between its dashes (in line widths)
+    const std::vector<PolygonF>& linePieces() const { return m_linePieces; }
+    double pieceDashGap() const { return m_pieceDashGap; }
+    void setLinePieces(const std::vector<PolygonF>& pieces, double dashGap) { m_linePieces = pieces; m_pieceDashGap = dashGap; }
+
     int gripsCount() const override;
     std::vector<PointF> gripsPositions(const EditData& = EditData()) const override;
     std::vector<LineF> gripAnchorLines(Grip) const override;
@@ -88,6 +112,7 @@ protected:
     void startEditDrag(EditData&) override;
     void editDrag(EditData&) override;
     void endEditDrag(EditData&) override;
+    bool edit(EditData&) override;
     PropertyValue styleValue(Pid, Sid) const override;
 
     Text* m_text = nullptr;
@@ -105,6 +130,9 @@ private:
     size_t profilePointOf(Grip grip) const;
 
     SymbolLineGeometry m_definedLine;
+    std::vector<MiddleText> m_middleTexts;
+    std::vector<PolygonF> m_linePieces;
+    double m_pieceDashGap = 0.0;
 };
 
 //---------------------------------------------------------
@@ -147,6 +175,7 @@ class TextLineBase : public SLine
     M_PROPERTY(PointF,     endTextOffset,         setEndTextOffset)
     M_PROPERTY(bool,       textSizeSpatiumDependent, setTextSizeSpatiumDependent)
     M_PROPERTY2(bool,      maskBarlines,          setMaskBarlines,      false)
+    M_PROPERTY2(bool,      lineAtTextMiddle,      setLineAtTextMiddle,  false)
 
 public:
     TextLineBase(const ElementType& type, EngravingItem* parent, ElementFlags = ElementFlag::NOTHING);
@@ -157,7 +186,7 @@ public:
     bool setProperty(Pid propertyId, const PropertyValue&) override;
     PropertyValue propertyDefault(Pid) const override;
 
-    static const std::array<Pid, 28>& textLineBasePropertyIds();
+    static const std::array<Pid, 29>& textLineBasePropertyIds();
 
     //! The line of the user it is drawn as: its id in the library of the score, or empty. Only for lines that
     //! have no meaning of their own (text lines and note-anchored lines)
@@ -174,6 +203,25 @@ public:
     std::vector<PointF> lineProfile() const;
     void setLineProfile(const std::vector<PointF>& profile);
 
+    //! Lines that go from beat to beat, and whose ends can have a text
+    bool canHaveMiddleTexts() const;
+    bool hasMiddleTexts() const { return !m_middleTexts.empty() && canHaveMiddleTexts(); }
+    const LineMiddleTexts& middleTexts() const { return m_middleTexts; }
+    void setMiddleTexts(const LineMiddleTexts& texts) { m_middleTexts = texts; }
+    //! Behind the others if it gets no place. Returns its index
+    size_t undoAddMiddleText(const String& text, const std::optional<Fraction>& tick = std::nullopt);
+    void undoRemoveMiddleText(size_t index);
+    //! The time at which each of them stands. It is in the order of the texts, and between the ends of the line
+    std::vector<Fraction> middleTextTicks() const;
+    //! With the places where they stand now, so that they do not move when one of them does
+    LineMiddleTexts placedMiddleTexts() const;
+    //! They stay with their music if time is inserted or removed
+    void undoFollowInsertedTime(const Fraction& tick, const Fraction& len);
+    void undoKeepBeats(const Fraction& oldStart) override;
+    void undoScaleMiddleTexts(const Fraction& scale);
+
+    PointF linePos(Grip grip, System** system) const override;
+
     void reset() override;
 
     String accessibleInfo() const override;
@@ -184,8 +232,13 @@ protected:
     PropertyValue styleValue(Pid, Sid) const override;
 
 private:
+    Fraction nearestBeat(const Fraction& tick, const Fraction& after, const Fraction& before) const;
+    void undoMoveMiddleTexts(const std::function<Fraction(const Fraction&)>& moved);
+
     String m_definitionId;
     std::vector<PointF> m_lineProfile;
+    LineMiddleTexts m_middleTexts;
+    std::shared_ptr<LineMiddleTextDrag> m_middleTextDrag; // while one is dragged, by whichever of the segments
 };
 
 inline bool isSystemTextLine(const EngravingItem* element)

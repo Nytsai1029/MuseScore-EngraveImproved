@@ -102,6 +102,7 @@
 
 #include "dom/utils.h"
 
+#include "rendering/score/linemiddletextlayout.h"
 #include "rendering/score/tlayout.h"
 #include "rendering/score/tremololayout.h"
 #include "rendering/score/chordlayout.h"
@@ -2090,6 +2091,9 @@ void SingleLayout::layoutTextLineBaseSegment(TextLineBaseSegment* item, const Co
             pp2 -= widthCorrection;
             break;
         case AlignV::BASELINE:
+            if (tl->lineAtTextMiddle()) {
+                widthCorrection.setY(LineMiddleTextLayout::hyphenHeight(text));
+            }
             pp1 -= widthCorrection;
             pp2 -= widthCorrection;
             break;
@@ -2134,16 +2138,30 @@ void SingleLayout::layoutTextLineBaseSegment(TextLineBaseSegment* item, const Co
         item->endText()->setXmlText(u"");
     }
 
+    LineMiddleTextLayout::updateTexts(item);
+    for (const TextLineBaseSegment::MiddleText& middle : item->middleTexts()) {
+        middle.text->setXmlText(tl->middleTexts()[middle.index].text);
+        middle.text->setFamily(tl->beginFontFamily());
+        middle.text->setSize(tl->beginFontSize());
+        middle.text->setAlign(tl->beginTextAlign());
+        middle.text->setFontStyle(tl->beginFontStyle());
+        middle.text->setPlacement(PlacementV::ABOVE);
+        layout(middle.text, ctx);
+    }
+
     if (!item->textLineBase()->textSizeSpatiumDependent()) {
         item->text()->setSize(item->text()->size() * SPATIUM20 / item->spatium());
         item->endText()->setSize(item->endText()->size() * SPATIUM20 / item->spatium());
+        for (const TextLineBaseSegment::MiddleText& middle : item->middleTexts()) {
+            middle.text->setSize(middle.text->size() * SPATIUM20 / item->spatium());
+        }
     }
 
     PointF pp1;
     PointF pp2(item->pos2());
 
     // line with no text or hooks - just use the basic rectangle for line
-    if (item->text()->empty() && item->endText()->empty()
+    if (item->text()->empty() && item->endText()->empty() && item->middleTexts().empty()
         && (!item->isSingleBeginType() || tl->beginHookType() == HookType::NONE)
         && (!item->isSingleEndType() || tl->endHookType() == HookType::NONE)) {
         item->npointsRef() = 2;
@@ -2212,7 +2230,11 @@ void SingleLayout::layoutTextLineBaseSegment(TextLineBaseSegment* item, const Co
     if (!item->endText()->empty()) {
         item->endText()->mutldata()->moveX(ldata->bbox().right());
         ldata->addBbox(item->endText()->ldata()->bbox().translated(item->endText()->pos()));
+        if (!item->middleTexts().empty()) {
+            pp2.rx() -= spatium * tl->gapBetweenTextAndLine().val();
+        }
     }
+    LineMiddleTextLayout::placeTexts(item, l, pp2.x());
 
     if (tl->lineVisible()) {
         // Extends lines to fill the corner between them.
@@ -2252,6 +2274,8 @@ void SingleLayout::layoutTextLineBaseSegment(TextLineBaseSegment* item, const Co
             alignBaseLine(item->text(), pp1, pp2);
         } else if (hasEndText && alignEndText) {
             alignBaseLine(item->endText(), pp1, pp2);
+        } else if (!item->middleTexts().empty()) {
+            alignBaseLine(item->middleTexts().front().text, pp1, pp2);
         }
 
         double beginHookWidth = 0.0;
@@ -2321,5 +2345,6 @@ void SingleLayout::layoutTextLineBaseSegment(TextLineBaseSegment* item, const Co
         }
 
         item->setLineLength(sqrt(PointF::dotProduct(pp22 - pp1, pp22 - pp1)));
+        LineMiddleTextLayout::breakLine(item);
     }
 }

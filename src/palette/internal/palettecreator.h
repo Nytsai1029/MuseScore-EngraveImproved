@@ -66,6 +66,11 @@ public:
 
     static PaletteTreePtr newMasterPaletteTree();
     static PaletteTreePtr newDefaultPaletteTree();
+
+    //! Lines with a text between their ends: "accel. - - - molto - - - veloce", "cresc. - - - molto - - -"
+    static void insertTempoLineWithTexts(Palette& palette, size_t idx);
+    static void insertDynamicLinesWithTexts(Palette& palette, size_t idx);
+    static void insertTextLineWithTexts(Palette& palette, size_t idx);
 };
 }
 

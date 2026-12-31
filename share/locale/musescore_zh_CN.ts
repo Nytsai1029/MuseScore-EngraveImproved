@@ -10694,6 +10694,16 @@ followed by dashes</source>
         <source>Use the next larger nudge step in Engrave mode</source>
         <translation>在排版模式中切换到更大一档微调步长</translation>
     </message>
+    <message>
+        <location filename="../../src/notation/internal/notationuiactions.cpp" line="296"/>
+        <source>Add &amp;middle text here</source>
+        <translation>在此处添加中间文本 (&amp;M)</translation>
+    </message>
+    <message>
+        <location filename="../../src/notation/internal/notationuiactions.cpp" line="297"/>
+        <source>Add middle text to line</source>
+        <translation>为线条添加中间文本</translation>
+    </message>
 </context>
 <context>
     <name>appshell</name>
@@ -21185,6 +21195,16 @@ Fret %1 on strings %2</source>
         <source>ignore collisions</source>
         <translation>忽略碰撞</translation>
     </message>
+    <message>
+        <location filename="../../src/engraving/dom/property.cpp" line="534"/>
+        <source>middle texts</source>
+        <translation>中间文本</translation>
+    </message>
+    <message>
+        <location filename="../../src/engraving/dom/property.cpp" line="535"/>
+        <source>line at mid-height of text</source>
+        <translation>线条位于文本半高处</translation>
+    </message>
 </context>
 <context>
     <name>engraving/scoreorder</name>
@@ -29330,6 +29350,31 @@ pickup measure</source>
         <source>This slur has edited multi-segment curve points. Switching to flat middle will turn off multi-segment curves and clear those points.</source>
         <translation>该圆滑线包含已编辑的多段贝塞尔曲线控制点。切换为平连线将关闭多段贝塞尔曲线并清除这些控制点。</translation>
     </message>
+    <message>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/lines/internal/LineTextSettingsTab.qml" line="145"/>
+        <source>Line at mid-height of text</source>
+        <translation>线条位于文本半高处</translation>
+    </message>
+    <message>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/lines/internal/MiddleTextsSection.qml" line="37"/>
+        <source>Middle texts</source>
+        <translation>中间文本</translation>
+    </message>
+    <message>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/lines/internal/MiddleTextsSection.qml" line="89"/>
+        <source>Reset position</source>
+        <translation>重置位置</translation>
+    </message>
+    <message>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/lines/internal/MiddleTextsSection.qml" line="109"/>
+        <source>Delete middle text</source>
+        <translation>删除中间文本</translation>
+    </message>
+    <message>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/lines/internal/MiddleTextsSection.qml" line="127"/>
+        <source>Add middle text</source>
+        <translation>添加中间文本</translation>
+    </message>
 </context>
 <context>
     <name>inspector </name>
@@ -35077,6 +35122,26 @@ failed: %2</source>
         <location filename="../../src/palette/qml/MuseScore/Palette/AtelierSpecialCharactersDialog.qml" line="118"/>
         <source>Search by name or code</source>
         <translation>按名称或编码搜索</translation>
+    </message>
+    <message>
+        <location filename="../../src/palette/internal/palettecreator.cpp" line="1388"/>
+        <source>Tempo change with middle text</source>
+        <translation>带中间文本的速度变化</translation>
+    </message>
+    <message>
+        <location filename="../../src/palette/internal/palettecreator.cpp" line="1395"/>
+        <source>Crescendo line with middle text</source>
+        <translation>带中间文本的渐强线</translation>
+    </message>
+    <message>
+        <location filename="../../src/palette/internal/palettecreator.cpp" line="1396"/>
+        <source>Diminuendo line with middle text</source>
+        <translation>带中间文本的渐弱线</translation>
+    </message>
+    <message>
+        <location filename="../../src/palette/internal/palettecreator.cpp" line="1430"/>
+        <source>Text line with middle text</source>
+        <translation>带中间文本的文本线</translation>
     </message>
 </context>
 <context>
@@ -40855,6 +40920,28 @@ The score will be saved as:
         <location filename="../../src/symbols/internal/symbolinserter.cpp" line="460"/>
         <source>Add performance notes</source>
         <translation>添加演奏说明</translation>
+    </message>
+    <message>
+        <location filename="../../src/inspector/models/notation/lines/textlinesettingsmodel.cpp" line="292"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="4219"/>
+        <source>Add middle text</source>
+        <translation>添加中间文本</translation>
+    </message>
+    <message>
+        <location filename="../../src/inspector/models/notation/lines/textlinesettingsmodel.cpp" line="303"/>
+        <source>Edit middle text</source>
+        <translation>编辑中间文本</translation>
+    </message>
+    <message>
+        <location filename="../../src/inspector/models/notation/lines/textlinesettingsmodel.cpp" line="312"/>
+        <location filename="../../src/notation/internal/notationinteraction.cpp" line="5679"/>
+        <source>Delete middle text</source>
+        <translation>删除中间文本</translation>
+    </message>
+    <message>
+        <location filename="../../src/inspector/models/notation/lines/textlinesettingsmodel.cpp" line="321"/>
+        <source>Reset middle text position</source>
+        <translation>重置中间文本的位置</translation>
     </message>
 </context>
 <context>

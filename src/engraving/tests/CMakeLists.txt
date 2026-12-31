@@ -94,6 +94,7 @@ set(MODULE_TEST_SRC
     ${CMAKE_CURRENT_LIST_DIR}/symboldefinition_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/symbolinsertion_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/symbollegend_tests.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/linemiddletext_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/techniqueline_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/spanners_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/split_tests.cpp

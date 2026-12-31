@@ -115,7 +115,8 @@ const char* PaletteCell::translationContext() const
     case ElementType::DYNAMIC:
         return "engraving/dynamictype";
     case ElementType::HAIRPIN:
-        if (name == u"Dynamic + hairpin") {
+        if (name == u"Dynamic + hairpin" || name == u"Crescendo line with middle text"
+            || name == u"Diminuendo line with middle text") {
             return "palette";
         }
         return "engraving/hairpintype";

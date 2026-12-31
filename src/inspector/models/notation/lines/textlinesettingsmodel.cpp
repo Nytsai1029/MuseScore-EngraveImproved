@@ -24,6 +24,8 @@
 #include "types/commontypes.h"
 #include "types/linetypes.h"
 
+#include "engraving/dom/textlinebase.h"
+
 #include "ui/view/iconcodes.h"
 
 #include "log.h"
@@ -86,6 +88,7 @@ void TextLineSettingsModel::createProperties()
 
     m_gapBetweenTextAndLine = buildPropertyItem(Pid::GAP_BETWEEN_TEXT_AND_LINE, applyPropertyValueAndUpdateAvailability);
 
+    m_lineAtTextMiddle = buildPropertyItem(Pid::LINE_AT_TEXT_MIDDLE);
     m_maskBarlines = buildPropertyItem(Pid::MASK_BARLINES);
 
     m_thickness = buildPropertyItem(Pid::LINE_WIDTH);
@@ -96,6 +99,8 @@ void TextLineSettingsModel::createProperties()
 
     m_beginningText = buildPropertyItem(Pid::BEGIN_TEXT, applyPropertyValueAndUpdateAvailability);
     m_beginningTextOffset = buildPointFPropertyItem(Pid::BEGIN_TEXT_OFFSET);
+
+    m_middleTexts = buildPropertyItem(Pid::MIDDLE_TEXTS, applyPropertyValueAndUpdateAvailability);
 
     m_continuousText = buildPropertyItem(Pid::CONTINUE_TEXT, applyPropertyValueAndUpdateAvailability);
     m_continuousTextOffset = buildPointFPropertyItem(Pid::CONTINUE_TEXT_OFFSET);
@@ -120,10 +125,12 @@ void TextLineSettingsModel::loadProperties()
         Pid::END_HOOK_HEIGHT,
         Pid::BEGIN_HOOK_HEIGHT,
         Pid::GAP_BETWEEN_TEXT_AND_LINE,
+        Pid::LINE_AT_TEXT_MIDDLE,
         Pid::MASK_BARLINES,
         Pid::PLACEMENT,
         Pid::BEGIN_TEXT,
         Pid::BEGIN_TEXT_OFFSET,
+        Pid::MIDDLE_TEXTS,
         Pid::CONTINUE_TEXT,
         Pid::CONTINUE_TEXT_OFFSET,
         Pid::END_TEXT,
@@ -151,10 +158,12 @@ void TextLineSettingsModel::resetProperties()
         m_startHookHeight,
         m_endHookHeight,
         m_gapBetweenTextAndLine,
+        m_lineAtTextMiddle,
         m_maskBarlines,
         m_placement,
         m_beginningText,
         m_beginningTextOffset,
+        m_middleTexts,
         m_continuousText,
         m_continuousTextOffset,
         m_endText,
@@ -223,6 +232,11 @@ PropertyItem* TextLineSettingsModel::gapBetweenTextAndLine() const
     return m_gapBetweenTextAndLine;
 }
 
+PropertyItem* TextLineSettingsModel::lineAtTextMiddle() const
+{
+    return m_lineAtTextMiddle;
+}
+
 PropertyItem* TextLineSettingsModel::maskBarlines() const
 {
     return m_maskBarlines;
@@ -241,6 +255,74 @@ PropertyItem* TextLineSettingsModel::beginningText() const
 PropertyItem* TextLineSettingsModel::beginningTextOffset() const
 {
     return m_beginningTextOffset;
+}
+
+PropertyItem* TextLineSettingsModel::middleTexts() const
+{
+    return m_middleTexts;
+}
+
+bool TextLineSettingsModel::isEveryLine(const std::function<bool(const TextLineBase*)>& check) const
+{
+    return !m_elementList.empty() && std::all_of(m_elementList.cbegin(), m_elementList.cend(), [&](EngravingItem* item) {
+        return item->isTextLineBase() && check(toTextLineBase(item));
+    });
+}
+
+void TextLineSettingsModel::changeMiddleTexts(const muse::TranslatableString& actionName,
+                                              const std::function<void(LineMiddleTexts&)>& change)
+{
+    beginCommand(actionName);
+    for (EngravingItem* item : m_elementList) {
+        if (!item->isTextLineBase() || !toTextLineBase(item)->canHaveMiddleTexts()) {
+            continue;
+        }
+        LineMiddleTexts texts = toTextLineBase(item)->middleTexts();
+        change(texts);
+        item->undoChangeProperty(Pid::MIDDLE_TEXTS, texts);
+    }
+    updateNotation();
+    endCommand();
+
+    loadProperties({ Pid::MIDDLE_TEXTS });
+}
+
+void TextLineSettingsModel::addMiddleText()
+{
+    changeMiddleTexts(muse::TranslatableString("undoableAction", "Add middle text"), [](LineMiddleTexts& texts) {
+        texts.push_back({ u"molto", std::nullopt });
+    });
+}
+
+void TextLineSettingsModel::setMiddleText(int index, const QString& text)
+{
+    if (text.trimmed().isEmpty()) {
+        removeMiddleText(index);
+        return;
+    }
+    changeMiddleTexts(muse::TranslatableString("undoableAction", "Edit middle text"), [&](LineMiddleTexts& texts) {
+        if (index >= 0 && index < int(texts.size())) {
+            texts[index].text = String::fromQString(text);
+        }
+    });
+}
+
+void TextLineSettingsModel::removeMiddleText(int index)
+{
+    changeMiddleTexts(muse::TranslatableString("undoableAction", "Delete middle text"), [&](LineMiddleTexts& texts) {
+        if (index >= 0 && index < int(texts.size())) {
+            texts.erase(texts.begin() + index);
+        }
+    });
+}
+
+void TextLineSettingsModel::resetMiddleTextPosition(int index)
+{
+    changeMiddleTexts(muse::TranslatableString("undoableAction", "Reset middle text position"), [&](LineMiddleTexts& texts) {
+        if (index >= 0 && index < int(texts.size())) {
+            texts[index].position = std::nullopt;
+        }
+    });
 }
 
 PropertyItem* TextLineSettingsModel::continuousText() const
@@ -315,13 +397,14 @@ void TextLineSettingsModel::onUpdateLinePropertiesAvailability()
     m_dashGapLength->setIsEnabled(isLineAvailable && areDashPropertiesAvailable);
 
     bool hasBeginText = !m_beginningText->value().toString().isEmpty();
+    bool hasMiddleText = !m_middleTexts->value().toList().isEmpty();
     bool hasContinueText = !m_continuousText->value().toString().isEmpty();
     bool hasEndText = !m_endText->value().toString().isEmpty();
 
     m_beginningTextOffset->setIsEnabled(hasBeginText);
     m_continuousTextOffset->setIsEnabled(hasContinueText);
     m_endTextOffset->setIsEnabled(hasEndText);
-    m_gapBetweenTextAndLine->setIsEnabled(isLineAvailable && (hasBeginText || hasContinueText || hasEndText));
+    m_gapBetweenTextAndLine->setIsEnabled(isLineAvailable && (hasBeginText || hasMiddleText || hasContinueText || hasEndText));
 }
 
 void TextLineSettingsModel::setPossibleStartHookTypes(const QList<HookTypeInfo>& types)
@@ -386,6 +469,13 @@ void TextLineSettingsModel::loadProperties(const PropertyIdSet& propertyIdSet)
         loadPropertyItem(m_gapBetweenTextAndLine);
     }
 
+    if (muse::contains(propertyIdSet, Pid::LINE_AT_TEXT_MIDDLE)) {
+        loadPropertyItem(m_lineAtTextMiddle);
+        m_lineAtTextMiddle->setIsVisible(isEveryLine([](const TextLineBase* line) {
+            return line->canHaveMiddleTexts() && line->beginTextAlign() == AlignV::BASELINE;
+        }));
+    }
+
     if (muse::contains(propertyIdSet, Pid::MASK_BARLINES)) {
         loadPropertyItem(m_maskBarlines);
     }
@@ -400,6 +490,11 @@ void TextLineSettingsModel::loadProperties(const PropertyIdSet& propertyIdSet)
 
     if (muse::contains(propertyIdSet, Pid::BEGIN_TEXT_OFFSET)) {
         loadPropertyItem(m_beginningTextOffset);
+    }
+
+    if (muse::contains(propertyIdSet, Pid::MIDDLE_TEXTS)) {
+        loadPropertyItem(m_middleTexts);
+        m_middleTexts->setIsVisible(isEveryLine([](const TextLineBase* line) { return line->canHaveMiddleTexts(); }));
     }
 
     if (muse::contains(propertyIdSet, Pid::CONTINUE_TEXT)) {

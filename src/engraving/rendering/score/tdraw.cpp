@@ -1725,6 +1725,13 @@ void TDraw::drawTextLineBaseSegment(const TextLineBaseSegment* item, Painter* pa
         painter->translate(-item->endText()->pos());
     }
 
+    for (const TextLineBaseSegment::MiddleText& middle : item->middleTexts()) {
+        painter->translate(middle.text->pos());
+        middle.text->setVisible(tl->visible());
+        draw(middle.text, painter);
+        painter->translate(-middle.text->pos());
+    }
+
     if ((item->npoints() == 0)
         || (item->score() && (item->score()->printing() || !item->score()->isShowInvisible()) && !tl->lineVisible())) {
         return;
@@ -1815,6 +1822,17 @@ void TDraw::drawTextLineBaseSegment(const TextLineBaseSegment* item, Painter* pa
     }
 
     // Draw the rest
+    if (!item->middleTexts().empty()) {
+        if (isNonSolid) {
+            pen.setDashPattern({ dash, item->pieceDashGap() });
+        }
+        painter->setPen(pen);
+        for (const PolygonF& piece : item->linePieces()) {
+            painter->drawPolyline(piece);
+        }
+        return;
+    }
+
     if (isNonSolid) {
         pen.setDashPattern(distributedDashPattern(dash, gap, item->lineLength() / lineWidth));
     }

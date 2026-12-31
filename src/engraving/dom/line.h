@@ -141,6 +141,8 @@ public:
 
     void undoMoveStart(Fraction tickDiff);
     void undoMoveEnd(Fraction tickDiff);
+    //! Its start was moved, and not its end: what stands on beats between them stays there
+    virtual void undoKeepBeats(const Fraction& /*oldStart*/) {}
 
     static Note* guessFinalNote(Note* startNote);
 

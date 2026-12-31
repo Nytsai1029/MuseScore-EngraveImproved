@@ -277,6 +277,7 @@ void NotationActionController::init()
     registerAction("move-right", &Interaction::swapChordRest, MoveDirection::Right, &Controller::isNoteInputMode);
     registerAction("toggle-snap-to-previous", &Interaction::toggleSnapToPrevious, &Controller::hasSelection);
     registerAction("toggle-snap-to-next", &Interaction::toggleSnapToNext, &Controller::hasSelection);
+    registerAction("add-middle-text", &Interaction::addMiddleTextToLine, &Controller::hasSelection);
     registerAction("next-segment-element", &Interaction::moveSegmentSelection, MoveDirection::Right, PlayMode::PlayNote);
     registerAction("prev-segment-element", &Interaction::moveSegmentSelection, MoveDirection::Left, PlayMode::PlayNote);
 

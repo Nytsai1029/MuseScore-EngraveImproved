@@ -290,6 +290,12 @@ const UiActionList NotationUiActions::m_actions = {
              TranslatableString("action", "Snap to next"),
              Checkable::Yes
              ),
+    UiAction("add-middle-text",
+             mu::context::UiCtxProjectOpened,
+             mu::context::CTX_NOTATION_OPENED,
+             TranslatableString("action", "Add &middle text here"),
+             TranslatableString("action", "Add middle text to line")
+             ),
     UiAction("pitch-up",
              mu::context::UiCtxProjectOpened,
              mu::context::CTX_NOTATION_NOT_NOTE_INPUT_STAFF_TAB,

@@ -3599,6 +3599,9 @@ void Score::deleteOrShortenOutSpannersFromRange(const Fraction& t1, const Fracti
                 Fraction tickDiff = t2 - spStartTick;
                 sp->undoChangeProperty(Pid::SPANNER_TICK, t2);
                 sp->undoChangeProperty(Pid::SPANNER_TICKS, sp->ticks() - tickDiff);
+                if (sp->isTextLineBase()) {
+                    toTextLineBase(sp)->undoKeepBeats(spStartTick);
+                }
             } else if (moveEnd) {
                 Fraction tickDiff = spEndTick - t1;
                 sp->undoChangeProperty(Pid::SPANNER_TICKS, sp->ticks() - tickDiff);
@@ -7848,6 +7851,9 @@ void Score::undoInsertTime(const Fraction& tick, const Fraction& len)
         if (s->isMusicShape() && !toMusicShape(s)->undoFollowInsertedTime(tick, len)) {
             undoRemoveElement(s);
             continue;
+        }
+        if (s->isTextLineBase()) {
+            toTextLineBase(s)->undoFollowInsertedTime(tick, len);
         }
         if (len > Fraction(0, 1)) {
             if (tick == s->tick() && s->isVolta()) {

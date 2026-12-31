@@ -29,6 +29,7 @@
 
 #include "engraving/dom/chord.h"
 #include "engraving/dom/factory.h"
+#include "engraving/dom/gradualtempochange.h"
 #include "engraving/dom/masterscore.h"
 #include "engraving/dom/measure.h"
 #include "engraving/dom/musicshape.h"
@@ -36,6 +37,7 @@
 #include "engraving/dom/note.h"
 #include "engraving/dom/ottava.h"
 #include "engraving/dom/parenthesis.h"
+#include "engraving/dom/pedal.h"
 #include "engraving/dom/segment.h"
 #include "engraving/dom/slur.h"
 #include "engraving/dom/symbol.h"
@@ -49,7 +51,9 @@
 
 #include "internal/services/elementrepositoryservice.h"
 #include "models/inspectormodelcreator.h"
+#include "models/notation/lines/gradualtempochangesettingsmodel.h"
 #include "models/notation/lines/ottavasettingsmodel.h"
+#include "models/notation/lines/pedalsettingsmodel.h"
 #include "models/notation/lines/slurandtiesettingsmodel.h"
 #include "models/notation/parentheses/parenthesissettingsmodel.h"
 #include "models/notation/symbols/usersymbolsettingsmodel.h"
@@ -442,6 +446,88 @@ TEST_F(Inspector_ModelsTests, SlurSettingsModelAsksBeforeSwitchingToFlatMiddleWi
     EXPECT_EQ(slur->curveMode(), Slur::CurveMode::FlatMiddle);
     EXPECT_FALSE(slur->multiBezierEnabled());
     EXPECT_TRUE(score->undoStack()->canUndo());
+}
+
+TEST_F(Inspector_ModelsTests, MiddleTextsOfLines)
+{
+    EngravingPreviewRenderer renderer(nullptr);
+    ASSERT_TRUE(renderer.setMusic(QStringLiteral("c''4 d''4 e''4 f''4 | c''4 d''4 e''4 f''4 | c''4 d''4 e''4 f''4")));
+    MasterScore* score = const_cast<MasterScore*>(renderer.score());
+    score->doLayout();
+    std::shared_ptr<Notation> notation = bindScore(score);
+    auto addLine = [score](TextLineBase* line, const String& beginText) {
+        line->setTrack(0);
+        line->setTrack2(0);
+        line->setTick(Fraction(0, 1));
+        line->setTick2(Fraction(2, 1));
+        line->setBeginText(beginText);
+        score->startCmd(TranslatableString::untranslatable("Middle text tests"));
+        score->undoAddElement(line);
+        score->endCmd();
+        return line;
+    };
+    TextLineBase* accel = addLine(Factory::createGradualTempoChange(score->dummy()), u"accel.");
+    TextLineBase* rit = addLine(Factory::createGradualTempoChange(score->dummy()), u"rit.");
+    TextLineBase* pedal = addLine(Factory::createPedal(score->dummy()), u"Ped.");
+
+    ElementRepositoryService repository(nullptr);
+    GradualTempoChangeSettingsModel model(nullptr, &repository);
+    model.init();
+    auto select = [&](const QList<EngravingItem*>& items) { repository.updateElementList(items, SelState::LIST); };
+    auto textsInPanel = [&]() {
+        QStringList texts;
+        for (const QVariant& text : model.middleTexts()->value().toList()) {
+            texts << text.toMap()["text"].toString();
+        }
+        return texts;
+    };
+
+    select({ accel->frontSegment() });
+    ASSERT_TRUE(model.middleTexts()->isVisible());
+    EXPECT_TRUE(model.lineAtTextMiddle()->isVisible());
+    EXPECT_TRUE(textsInPanel().isEmpty());
+    model.addMiddleText();
+    model.addMiddleText();
+    EXPECT_EQ(textsInPanel(), QStringList({ "molto", "molto" }));
+    model.setMiddleText(1, "assai");
+    model.setMiddleText(7, "nowhere");
+    EXPECT_EQ(textsInPanel(), QStringList({ "molto", "assai" }));
+    EXPECT_EQ(accel->middleTexts().back().text, String(u"assai"));
+
+    // Where it stands is only told if the user put it there
+    EXPECT_TRUE(model.middleTexts()->value().toList().front().toMap()["position"].toString().isEmpty());
+    score->startCmd(TranslatableString::untranslatable("Middle text tests"));
+    LineMiddleTexts placed = accel->middleTexts();
+    placed.front().position = Fraction(1, 4);
+    accel->undoChangeProperty(Pid::MIDDLE_TEXTS, placed, PropertyFlags::NOSTYLE);
+    score->endCmd();
+    select({});
+    select({ accel->frontSegment() });
+    EXPECT_FALSE(model.middleTexts()->value().toList().front().toMap()["position"].toString().isEmpty());
+    model.resetMiddleTextPosition(0);
+    EXPECT_FALSE(accel->middleTexts().front().position);
+
+    // Several lines at once: each keeps what it has
+    select({ accel->frontSegment(), rit->frontSegment() });
+    EXPECT_TRUE(model.middleTexts()->isUndefined());
+    model.addMiddleText();
+    EXPECT_EQ(accel->middleTexts().size(), 3u);
+    EXPECT_EQ(rit->middleTexts().size(), 1u);
+
+    // Without a text, there is none
+    select({ rit->frontSegment() });
+    model.setMiddleText(0, " ");
+    EXPECT_TRUE(rit->middleTexts().empty());
+    score->undoRedo(true, nullptr);
+    EXPECT_EQ(rit->middleTexts().size(), 1u);
+    model.removeMiddleText(0);
+    EXPECT_TRUE(rit->middleTexts().empty());
+
+    PedalSettingsModel pedalModel(nullptr, &repository);
+    pedalModel.init();
+    select({ pedal->frontSegment() });
+    EXPECT_FALSE(pedalModel.middleTexts()->isVisible());
+    EXPECT_FALSE(pedalModel.lineAtTextMiddle()->isVisible());
 }
 
 class Inspector_UserSymbolTests : public Inspector_ModelsTests

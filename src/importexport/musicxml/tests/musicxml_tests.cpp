@@ -859,6 +859,12 @@ TEST_F(MusicXml_Tests, lines4) {
 TEST_F(MusicXml_Tests, lineDetails) {
     musicXmlIoTest("testLineDetails");
 }
+TEST_F(MusicXml_Tests, lineMiddleTexts) {
+    bool useRead302 = MScore::useRead302InTestMode;
+    MScore::useRead302InTestMode = false;
+    musicXmlMscxExportTestRef("testLineMiddleTexts");
+    MScore::useRead302InTestMode = useRead302;
+}
 TEST_F(MusicXml_Tests, lyricBracket) {
     musicXmlImportTestRef("testLyricBracket");
 }
