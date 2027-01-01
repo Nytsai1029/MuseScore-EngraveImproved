@@ -13,7 +13,7 @@ app built with CMake + Ninja. Most fork work lives in the **engraving** and **no
 
 ## How to approach a task
 
-From the maintainer (`Code_Guide.md`): reason from first principles; don't assume the stated ask is the real
+From the maintainer: reason from first principles; don't assume the stated ask is the real
 goal. If the motivation is unclear, stop and discuss. If the goal is clear but the proposed path isn't the
 shortest, say so and suggest a better one.
 
@@ -112,7 +112,7 @@ UI integration) → `appshell` (assembles the app). `importexport/` and `project
 
 ## Code style
 
-`Code_Guide.md` is the source of truth. Key C++ rules:
+`docs/code-style.md` is the source of truth. Key C++ rules:
 
 - 4 spaces, no tabs; lines < 120 cols; `#pragma once`; minimal, category-grouped includes; forward-declare in
   headers.

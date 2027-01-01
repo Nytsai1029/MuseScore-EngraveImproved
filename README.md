@@ -152,7 +152,7 @@ src/framework/      Shared drawing, UI, audio, diagnostics, and app framework
 share/              Application resources and translations
 fonts/              Bundled music and text fonts
 buildscripts/       CI and platform build scripts
-docs/               Documentation and release notes
+docs/               Code style, release notes, and plugin API documentation
 ```
 
 ## Status

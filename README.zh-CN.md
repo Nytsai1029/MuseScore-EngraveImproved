@@ -152,7 +152,7 @@ src/framework/      共享绘制、UI、音频、诊断和应用框架
 share/              应用资源与多语言译文
 fonts/              内置音乐和文本字体
 buildscripts/       CI 和平台构建脚本
-docs/               文档和发布说明
+docs/               代码风格、发布说明与插件 API 文档
 ```
 
 ## 状态

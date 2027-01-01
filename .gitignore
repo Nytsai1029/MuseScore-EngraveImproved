@@ -108,7 +108,6 @@ compile_commands.json
 /release-artifacts/
 
 # Local agent/workspace instructions
-/Code_Guide.md
 .kiro/
 codex.md
 CLAUDE.md
