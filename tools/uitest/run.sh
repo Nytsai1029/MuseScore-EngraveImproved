@@ -137,7 +137,8 @@ function main() {
         "${MSCORE_BIN}" "${args[@]}" > "${log}" 2>&1 &
     local -r app_pid=$!
 
-    ( sleep "${TIMEOUT}"; kill -9 "${app_pid}" 2> /dev/null && printf 'TIMEOUT after %s s\n' "${TIMEOUT}" >> "${log}" ) &
+    ( sleep "${TIMEOUT}"; kill -9 "${app_pid}" 2> /dev/null && printf 'TIMEOUT after %s s\n' "${TIMEOUT}" >> "${log}" ) \
+        > /dev/null 2>&1 & # its sleep outlives it, and would keep a pipe that reads this script open
     local -r watchdog_pid=$!
 
     wait "${app_pid}" 2> /dev/null

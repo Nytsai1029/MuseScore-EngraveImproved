@@ -8,10 +8,8 @@ description: Operate the installed app with a script, without a screen, and take
 Install the change (`ninja -C build.debug install`), then run a script on a copy of a score:
 
 ```bash
-tools/uitest/run.sh tools/uitest/examples/screenshots.js score.msdz > /tmp/uitest.txt 2>&1; cat /tmp/uitest.txt
+tools/uitest/run.sh tools/uitest/examples/screenshots.js score.msdz
 ```
-
-Redirect the output to a file. A pipe stays open until the timeout is over, even if the app has long ended.
 
 The results are in `tmp/uitest/<script>/`: the PNG files, and `app.log`. Look at the pictures, and read the QML errors
 which the command prints. Use a score in the current format: with an older file the app stops at the migration dialog.
