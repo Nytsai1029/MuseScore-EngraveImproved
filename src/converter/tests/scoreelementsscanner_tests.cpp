@@ -45,11 +45,13 @@ public:
         MScore::useRead302InTestMode = m_use302;
     }
 
-    ScoreElementScanner::ElementInfo makeInfo(const String& name, const String& notes = u"") const
+    ScoreElementScanner::ElementInfo makeInfo(const String& name, const String& notes = u"",
+                                              const String& text = u"") const
     {
         ScoreElementScanner::ElementInfo info;
         info.name = name;
         info.notes = notes;
+        info.text = text;
 
         return info;
     }
@@ -95,7 +97,7 @@ TEST_F(Converter_ScoreElementsTests, ScanElements)
     // [THEN] The map matches the expected one
     ScoreElementScanner::ElementMap expectedMap;
     // 1st measure
-    expectedMap[ElementType::KEYSIG] = { makeInfo(u"C major, A minor") };
+    expectedMap[ElementType::KEYSIG] = { makeInfo(u"C major / A minor") };
     expectedMap[ElementType::TIMESIG] = { makeInfo(u"4/4 time") };
     expectedMap[ElementType::ARPEGGIO] = { makeInfo(u"Up arpeggio", u"C5 E5 G5 B5") };
     expectedMap[ElementType::CHORD] = { makeInfo(u"", u"C5 E5 G5 B5") };
@@ -112,7 +114,7 @@ TEST_F(Converter_ScoreElementsTests, ScanElements)
     expectedMap[ElementType::HAIRPIN] = { makeInfo(u"Crescendo hairpin") };
 
     // 5th measure
-    expectedMap[ElementType::PLAYTECH_ANNOTATION] = { makeInfo(u"Pizzicato") };
+    expectedMap[ElementType::PLAYTECH_ANNOTATION] = { makeInfo(u"", u"", u"pizz.") };
 
     ASSERT_EQ(result.size(), 1);
     const mu::engraving::InstrumentTrackId expectedTrackId { muse::ID(1), u"piano" };
