@@ -382,6 +382,8 @@ System* SystemLayout::collectSystem(LayoutContext& ctx)
     if (ctx.state().prevMeasure() && ctx.state().prevMeasure()->isMeasure()) {
         Measure* pm = toMeasure(ctx.mutState().prevMeasure());
         BeamLayout::breakCrossMeasureBeams(pm, ctx);
+        // Now that the next measure is laid out, the grace notes of it that hang before the barline have their shapes
+        MeasureLayout::updateGraceNotes(pm, ctx);
     }
 
     if (systemLock) {

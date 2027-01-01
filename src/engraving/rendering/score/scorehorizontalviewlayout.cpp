@@ -352,6 +352,11 @@ void ScoreHorizontalViewLayout::collectLinearSystem(LayoutContext& ctx)
                     MeasureLayout::createEndBarLines(m, false, ctx);
                     MeasureLayout::setRepeatCourtesiesAndParens(m, ctx);
                     MeasureLayout::updateGraceNotes(m, ctx);
+                    // Now that this measure is laid out, its grace notes that hang before the barline have their shapes
+                    MeasureBase* previous = ctx.mutState().prevMeasure();
+                    if (previous && previous->isMeasure() && muse::contains(measuresToLayout, toMeasure(previous))) {
+                        MeasureLayout::updateGraceNotes(toMeasure(previous), ctx);
+                    }
                     curSystemWidth = HorizontalSpacing::updateSpacingForLastAddedMeasure(system, firstMeasureInLayout);
                     measuresToLayout.insert(m);
                     if (firstMeasureInLayout) {

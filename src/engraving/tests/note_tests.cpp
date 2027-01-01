@@ -801,6 +801,84 @@ static void addLineBreak(Score* score, Measure* measure)
     score->undoAddElement(lb);
 }
 
+//! The notes of a hanging group are spaced with the measure before, wherever that measure ends
+TEST_F(Engraving_NoteTests, graceBeforeBarlineGroupIsSpacedTheSameEverywhere)
+{
+    MasterScore* score = ScoreRW::readScore(NOTE_DATA_DIR + u"grace-before-barline.mscx");
+    ASSERT_TRUE(score);
+
+    Measure* m1 = score->firstMeasure();
+    Measure* m2 = m1->nextMeasure();
+    ASSERT_TRUE(m2);
+    Chord* principal = chordAtMeasureStart(m2);
+    ASSERT_TRUE(principal);
+    ASSERT_TRUE(score->setGraceNote(principal, 74, NoteType::ACCIACCATURA, Constants::DIVISION / 2));
+    ASSERT_TRUE(score->setGraceNote(principal, 76, NoteType::ACCIACCATURA, Constants::DIVISION / 2));
+    GraceNotesGroup& group = principal->graceNotesBefore();
+    ASSERT_EQ(group.size(), 2u);
+    group.front()->undoChangeProperty(Pid::GRACE_BEFORE_BARLINE, true);
+
+    auto distancesToBarline = [&]() {
+        const Segment* barline = m1->findSegmentR(SegmentType::EndBarLine, m1->ticks());
+        std::vector<double> distances;
+        for (const Chord* grace : group) {
+            distances.push_back(barline->pagePos().x() - grace->pagePos().x());
+        }
+        return distances;
+    };
+    auto expectDistances = [&](const std::vector<double>& expected) {
+        const std::vector<double> actual = distancesToBarline();
+        for (size_t i = 0; i < expected.size(); ++i) {
+            EXPECT_NEAR(actual[i], expected[i], 1e-3);
+        }
+    };
+    //! Lays out only a part of the score
+    auto expectDistancesAfterEdits = [&](const std::vector<double>& expected) {
+        for (Measure* measure : { m1, m2 }) {
+            SCOPED_TRACE(measure == m1 ? "edited before the barline" : "edited after the barline");
+            score->startCmd(TranslatableString::untranslatable("Engraving note tests"));
+            lastChordInMeasure(measure)->notes().front()->undoChangeProperty(Pid::HEAD_GROUP, int(NoteHeadGroup::HEAD_CROSS));
+            score->endCmd();
+            expectDistances(expected);
+            score->undoRedo(true, nullptr);
+            expectDistances(expected);
+        }
+    };
+
+    score->doLayout();
+    ASSERT_EQ(m1->system(), m2->system());
+    const std::vector<double> expected = distancesToBarline();
+    EXPECT_GT(expected[0], expected[1] + group.front()->notes().front()->width());
+
+    {
+        SCOPED_TRACE("continuous view");
+        score->setLayoutMode(LayoutMode::LINE);
+        score->doLayout();
+        expectDistances(expected);
+        expectDistancesAfterEdits(expected);
+        score->setLayoutMode(LayoutMode::PAGE);
+    }
+    {
+        SCOPED_TRACE("locked system");
+        score->makeIntoSystem(m1, m1);
+        score->doLayout();
+        ASSERT_NE(m1->system(), m2->system());
+        expectDistances(expected);
+        expectDistancesAfterEdits(expected);
+        score->undoRemoveAllLocks();
+    }
+    {
+        SCOPED_TRACE("line break");
+        addLineBreak(score, m1);
+        score->doLayout();
+        ASSERT_NE(m1->system(), m2->system());
+        expectDistances(expected);
+        expectDistancesAfterEdits(expected);
+    }
+
+    delete score;
+}
+
 //! The ledger lines belong to the grace note, which is not in the system of its main note
 TEST_F(Engraving_NoteTests, graceBeforeBarlineAcrossSystemHasItsLedgerLines)
 {
@@ -944,10 +1022,8 @@ TEST_F(Engraving_NoteTests, graceBeforeBarlineAcrossSystem)
     }
     score->doLayout();
 
-    Chord* prevMeasureChord = lastChordInMeasure(m1);
-    ASSERT_TRUE(prevMeasureChord);
-    const double distToPrev = leftmost->pagePos().x() - prevMeasureChord->pagePos().x();
-    const double distToPrevStem = leftmost->notes().front()->prevNoteDistance().val();
+    const double leftmostToBarline = barline->pagePos().x() - leftmost->pagePos().x();
+    const double secondToBarline = barline->pagePos().x() - second->pagePos().x();
 
     second->undoChangeProperty(Pid::LEADING_SPACE, Spatium(1.0));
     leftmost->undoChangeProperty(Pid::LEADING_SPACE, Spatium(1.0));
@@ -957,8 +1033,9 @@ TEST_F(Engraving_NoteTests, graceBeforeBarlineAcrossSystem)
     EXPECT_DOUBLE_EQ(barlineSeg->extraLeadingSpace().val(), 0.0);
     EXPECT_DOUBLE_EQ(second->extraLeadingSpace().val(), 1.0);
     EXPECT_DOUBLE_EQ(leftmost->extraLeadingSpace().val(), 1.0);
-    EXPECT_GT(leftmost->pagePos().x() - prevMeasureChord->pagePos().x(), distToPrev);
-    EXPECT_GT(leftmost->notes().front()->prevNoteDistance().val(), distToPrevStem);
+    // The space before the second one moves the leftmost one away from the barline
+    EXPECT_NEAR(barline->pagePos().x() - leftmost->pagePos().x(), leftmostToBarline + second->spatium(), 1e-3);
+    EXPECT_NEAR(barline->pagePos().x() - second->pagePos().x(), secondToBarline, 1e-3);
 
     const String saveName(u"/tmp/musescore-graceBeforeBarline-system-test.mscx");
     ASSERT_TRUE(ScoreRW::saveScore(score, saveName));
@@ -980,9 +1057,12 @@ TEST_F(Engraving_NoteTests, graceBeforeBarlineAcrossSystem)
     EXPECT_DOUBLE_EQ(restoredGnb.front()->extraLeadingSpace().val(), 1.0);
     EXPECT_DOUBLE_EQ(restoredGnb.at(1)->extraLeadingSpace().val(), 1.0);
 
-    Chord* restoredPrev = lastChordInMeasure(restoredM1);
-    ASSERT_TRUE(restoredPrev);
-    EXPECT_GT(restoredGnb.front()->pagePos().x() - restoredPrev->pagePos().x(), distToPrev);
+    const Segment* restoredBarline = restoredM1->findSegmentR(SegmentType::EndBarLine, restoredM1->ticks());
+    ASSERT_TRUE(restoredBarline);
+    // Not exact: the fixture is read with the staff space of an older version
+    const double tolerance = 0.05 * second->spatium();
+    EXPECT_NEAR(restoredBarline->pagePos().x() - restoredGnb.front()->pagePos().x(), leftmostToBarline + second->spatium(), tolerance);
+    EXPECT_NEAR(restoredBarline->pagePos().x() - restoredGnb.at(1)->pagePos().x(), secondToBarline, tolerance);
 
     delete restored;
     delete score;
