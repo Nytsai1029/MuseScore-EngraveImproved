@@ -27,10 +27,11 @@ Icons=1
 Start=MuseScorePortable.exe
 
 [Associations]
-FileTypes=mscz, mscx, mscs
+FileTypes=msdz, mscz, mscx, mscs
 Protocols=musescore
 
 [FileTypeIcons]
+msdz=custom
 mscz=custom
 mscx=custom
 mscs=custom

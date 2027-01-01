@@ -5,6 +5,7 @@
 
     <mime-type type="application/x-musescore">
         <comment>MuseScore File</comment>
+        <glob pattern="*.msdz"/>
         <glob pattern="*.mscz"/>
         <sub-class-of type="application/zip"/>
         <icon name="application-x-musescore@MUSE_APP_INSTALL_SUFFIX@"/>
