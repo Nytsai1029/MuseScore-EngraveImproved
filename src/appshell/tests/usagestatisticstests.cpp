@@ -204,6 +204,39 @@ TEST(UsageStatisticsDataTests, MergesIndependentInstanceDeltasByAddition)
     EXPECT_EQ(data.scoreActiveMilliseconds.value(SCORE_B), 75000);
 }
 
+TEST(UsageStatisticsAccumulatorTests, HasTimeToPersistOnlyAfterUse)
+{
+    UsageStatisticsAccumulator accumulator;
+    accumulator.setCurrentScoreKey(SCORE_A, 0);
+    accumulator.checkpoint(60000);
+    EXPECT_FALSE(accumulator.hasTimeToPersist()); // in the background
+
+    accumulator.setActive(true, 60000);
+    accumulator.checkpoint(61000);
+    EXPECT_TRUE(accumulator.hasTimeToPersist());
+
+    accumulator.setActive(false, 61000);
+    accumulator.clearPersistedDeltas();
+    accumulator.checkpoint(120000);
+    EXPECT_FALSE(accumulator.hasTimeToPersist());
+}
+
+TEST(UsageStatisticsAccumulatorTests, TimeOfNewScoreIsPersistedOnceTheScoreIsSaved)
+{
+    const QString runtimeKey = QStringLiteral("runtime:new-score");
+
+    UsageStatisticsAccumulator accumulator;
+    accumulator.setCurrentScoreKey(runtimeKey, 0);
+    accumulator.setActive(true, 0);
+    accumulator.setActive(false, 60000);
+    accumulator.clearPersistedDeltas();
+    EXPECT_FALSE(accumulator.hasTimeToPersist());
+
+    accumulator.migrateScoreKey(runtimeKey, PATH_A, 60000);
+    EXPECT_TRUE(accumulator.hasTimeToPersist());
+    EXPECT_EQ(accumulator.pendingScoreMilliseconds(PATH_A, 60000), 60000);
+}
+
 TEST(UsageStatisticsDataTests, CopiedFilesDoNotShareTime)
 {
     UsageStatisticsData data;

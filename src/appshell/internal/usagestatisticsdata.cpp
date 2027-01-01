@@ -346,6 +346,21 @@ const QHash<QString, qint64>& UsageStatisticsAccumulator::pendingScoreMillisecon
     return m_pendingScoreMilliseconds;
 }
 
+bool UsageStatisticsAccumulator::hasTimeToPersist() const
+{
+    if (m_pendingTotalMilliseconds > 0) {
+        return true;
+    }
+
+    for (auto it = m_pendingScoreMilliseconds.cbegin(); it != m_pendingScoreMilliseconds.cend(); ++it) {
+        if (it.value() > 0 && isPersistentUsageStatisticsKey(it.key())) {
+            return true;
+        }
+    }
+
+    return false;
+}
+
 void UsageStatisticsAccumulator::clearPersistedDeltas()
 {
     m_pendingTotalMilliseconds = 0;

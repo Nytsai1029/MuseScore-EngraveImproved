@@ -455,6 +455,12 @@ void UsageStatistics::flush()
     const qint64 now = nowMilliseconds();
     m_accumulator.checkpoint(now);
 
+    //! NOTE The timer also fires while the app is in the background: leave the file, and the other instances, alone then
+    const bool hasChanges = m_resetPending || !m_pendingMigrations.empty() || m_accumulator.hasTimeToPersist();
+    if (!hasChanges && m_hasPersistedData) {
+        return;
+    }
+
     muse::mi::WriteResourceLockGuard guard(multiInstancesProvider.get(), USAGE_STATISTICS_RESOURCE_NAME);
 
     UsageStatisticsData data;

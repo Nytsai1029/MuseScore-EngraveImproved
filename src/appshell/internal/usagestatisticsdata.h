@@ -81,6 +81,10 @@ public:
     qint64 pendingScoreMilliseconds(const QString& key, qint64 nowMilliseconds) const;
     const QHash<QString, qint64>& pendingScoreMilliseconds() const;
 
+    //! As of the last checkpoint: time that clearPersistedDeltas() would clear. The time of a score that was
+    //! never saved stays pending, as there is nothing yet to file it under
+    bool hasTimeToPersist() const;
+
     void clearPersistedDeltas();
     void discardScoreKey(const QString& key);
 
