@@ -11,3 +11,4 @@ Message 1.0 Message.qml
 ExportPanel 1.0 ExportPanel.qml
 AtelierScoresPage 1.0 AtelierScoresPage.qml
 AtelierNewScoreDialog 1.0 AtelierNewScoreDialog.qml
+AtelierProjectPropertiesDialog 1.0 AtelierProjectPropertiesDialog.qml

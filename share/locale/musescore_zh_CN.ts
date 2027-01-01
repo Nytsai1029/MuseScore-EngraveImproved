@@ -38641,6 +38641,31 @@ failed: %2</source>
         <source>Project properties</source>
         <translation>项目属性</translation>
     </message>
+    <message>
+        <location filename="../../src/project/qml/MuseScore/Project/AtelierProjectPropertiesDialog.qml" line="117"/>
+        <source>File path</source>
+        <translation>文件路径</translation>
+    </message>
+    <message>
+        <location filename="../../src/project/qml/MuseScore/Project/AtelierProjectPropertiesDialog.qml" line="123"/>
+        <source>Open file location</source>
+        <translation>打开文件所在位置</translation>
+    </message>
+    <message>
+        <location filename="../../src/project/qml/MuseScore/Project/AtelierProjectPropertiesDialog.qml" line="140"/>
+        <source>MuseScore Studio version</source>
+        <translation>MuseScore Studio 版本</translation>
+    </message>
+    <message>
+        <location filename="../../src/project/qml/MuseScore/Project/AtelierProjectPropertiesDialog.qml" line="145"/>
+        <source>Revision</source>
+        <translation>修订号</translation>
+    </message>
+    <message>
+        <location filename="../../src/project/qml/MuseScore/Project/AtelierProjectPropertiesDialog.qml" line="150"/>
+        <source>API level</source>
+        <translation>API 层级</translation>
+    </message>
 </context>
 <context>
     <name>project/save</name>

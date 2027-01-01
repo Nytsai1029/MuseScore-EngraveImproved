@@ -11034,7 +11034,7 @@ followed by dashes</translation>
         <translation type="unfinished">Manage parts…</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="796"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="828"/>
         <location filename="../../src/appshell/qml/Atelier/AtelierToolBar.qml" line="590"/>
         <location filename="../../src/project/qml/MuseScore/Project/AtelierScoresPage.qml" line="468"/>
         <source>Input</source>
@@ -11141,8 +11141,8 @@ followed by dashes</translation>
         <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="45"/>
         <location filename="../../src/appshell/qml/Atelier/AtelierFontDesignPage.qml" line="657"/>
         <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="128"/>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="512"/>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="712"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="516"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="744"/>
         <location filename="../../src/appshell/qml/FontDesignPage/FontDesignPage.qml" line="56"/>
         <location filename="../../src/appshell/qml/NotationPage/NotationPage.qml" line="365"/>
         <location filename="../../src/appshell_web/qml/NotationFrame.qml" line="68"/>
@@ -11166,19 +11166,19 @@ followed by dashes</translation>
         <translation type="unfinished">Library</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="514"/>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="872"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="518"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="904"/>
         <location filename="../../src/appshell/qml/NotationPage/NotationPage.qml" line="396"/>
         <source>Selection filter</source>
         <translation type="unfinished">Selection filter</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="761"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="793"/>
         <source>Notes, dynamics and text are entered in Input.</source>
         <translation type="unfinished">Notes, dynamics and text are entered in Input.</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="762"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="794"/>
         <source>Offsets and ledger lines are in Engrave.</source>
         <translation type="unfinished">Offsets and ledger lines are in Engrave.</translation>
     </message>
@@ -11187,40 +11187,40 @@ followed by dashes</translation>
         <translation type="unfinished">Stem, beam, ledger lines and offsets are in Engrave.</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="796"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="828"/>
         <location filename="../../src/appshell/qml/Atelier/AtelierToolBar.qml" line="591"/>
         <location filename="../../src/project/qml/MuseScore/Project/AtelierScoresPage.qml" line="484"/>
         <source>Engrave</source>
         <translation type="unfinished">Engrave</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierPreviewPage.qml" line="469"/>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="609"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierPreviewPage.qml" line="475"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="613"/>
         <location filename="../../src/appshell/qml/Atelier/AtelierToolBar.qml" line="991"/>
         <location filename="../../src/appshell/qml/NotationPage/NotationPage.qml" line="457"/>
         <source>Mixer</source>
         <translation type="unfinished">Mixer</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="610"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="614"/>
         <location filename="../../src/appshell/qml/NotationPage/NotationPage.qml" line="510"/>
         <source>Piano keyboard</source>
         <translation type="unfinished">Piano keyboard</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="611"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="615"/>
         <location filename="../../src/appshell/qml/NotationPage/NotationPage.qml" line="544"/>
         <source>Timeline</source>
         <translation type="unfinished">Timeline</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="613"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="617"/>
         <location filename="../../src/appshell/qml/NotationPage/NotationPage.qml" line="574"/>
         <source>Drumset tools</source>
         <translation type="unfinished">Drumset tools</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="612"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="616"/>
         <location filename="../../src/appshell/qml/NotationPage/NotationPage.qml" line="600"/>
         <source>Percussion</source>
         <translation type="unfinished">Percussion</translation>
@@ -11508,7 +11508,7 @@ This action cannot be undone.</translation>
     </message>
     <message numerus="yes">
         <location filename="../../src/appshell/qml/Atelier/AtelierPagesPane.qml" line="94"/>
-        <location filename="../../src/appshell/qml/Atelier/AtelierPreviewPage.qml" line="376"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierPreviewPage.qml" line="382"/>
         <source>%n page(s)</source>
         <extracomment>The number of pages of the score
 ----------
@@ -25769,6 +25769,7 @@ Fret %1 on strings %2</translation>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoFooter.qml" line="238"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/SelectMeasuresCountDialog.qml" line="111"/>
         <location filename="../../src/playback/qml/MuseScore/Playback/SoundProfilesDialog.qml" line="289"/>
+        <location filename="../../src/project/qml/MuseScore/Project/AtelierProjectPropertiesDialog.qml" line="391"/>
         <location filename="../../src/framework/global/internal/interactive.cpp" line="56"/>
         <source>OK</source>
         <translation type="unfinished">OK</translation>
@@ -25848,6 +25849,7 @@ Fret %1 on strings %2</translation>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoFooter.qml" line="218"/>
         <location filename="../../src/palette/qml/MuseScore/Palette/internal/CreateCustomPalettePopup.qml" line="86"/>
         <location filename="../../src/project/qml/MuseScore/Project/AtelierNewScoreDialog.qml" line="462"/>
+        <location filename="../../src/project/qml/MuseScore/Project/AtelierProjectPropertiesDialog.qml" line="390"/>
         <location filename="../../src/project/qml/MuseScore/Project/NewScoreDialog.qml" line="146"/>
         <location filename="../../src/symbols/qml/MuseScore/Symbols/SymbolEditorDialog.qml" line="401"/>
         <location filename="../../src/framework/global/internal/interactive.cpp" line="69"/>
@@ -25922,11 +25924,12 @@ Fret %1 on strings %2</translation>
     </message>
     <message>
         <location filename="../../src/framework/uicomponents/qml/Muse/UiComponents/internal/DirectoriesTopPanel.qml" line="89"/>
+        <location filename="../../src/project/qml/MuseScore/Project/AtelierProjectPropertiesDialog.qml" line="344"/>
         <source>Delete</source>
         <translation type="unfinished">Delete</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="816"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="848"/>
         <location filename="../../src/commonscene/qml/MuseScore/Atelier/AtTabs.qml" line="389"/>
         <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/FontLintDialog.qml" line="171"/>
         <location filename="../../src/framework/uicomponents/qml/Muse/UiComponents/PopupPanel.qml" line="290"/>
@@ -30326,8 +30329,8 @@ pickup measure</translation>
         <translation type="unfinished">Choose your instruments by adding them to this list</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="513"/>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="846"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="517"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="878"/>
         <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/AtelierInstrumentPicker.qml" line="87"/>
         <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/InstrumentsView.qml" line="55"/>
         <location filename="../../src/project/qml/MuseScore/Project/AtelierNewScoreDialog.qml" line="174"/>
@@ -30888,8 +30891,8 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
 <context>
     <name>notation</name>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="515"/>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="895"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="519"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="927"/>
         <location filename="../../src/appshell/qml/NotationPage/NotationPage.qml" line="424"/>
         <source>History</source>
         <translation type="unfinished">History</translation>
@@ -31902,12 +31905,12 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Parts view</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/SearchPopup.qml" line="154"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/SearchPopup.qml" line="129"/>
         <source>Close search</source>
         <translation type="unfinished">Close search</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/SearchPopup.qml" line="165"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/SearchPopup.qml" line="140"/>
         <source>Find / Go to:</source>
         <translation type="unfinished">Find / Go to:</translation>
     </message>
@@ -55420,7 +55423,7 @@ failed: %2</translation>
         <translation type="unfinished">Search results</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="402"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="406"/>
         <location filename="../../src/palette/qml/MuseScore/Palette/PaletteLibrary.qml" line="232"/>
         <source>Palettes</source>
         <translation type="unfinished">Palettes</translation>
@@ -57542,7 +57545,8 @@ failed: %2</translation>
         <translation type="unfinished">New score</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/MuseScore/Project/ProjectPropertiesDialog.qml" line="139"/>
+        <location filename="../../src/project/qml/MuseScore/Project/AtelierProjectPropertiesDialog.qml" line="367"/>
+        <location filename="../../src/project/qml/MuseScore/Project/ProjectPropertiesDialog.qml" line="112"/>
         <source>New property</source>
         <translation type="unfinished">New property</translation>
     </message>
@@ -57720,7 +57724,7 @@ failed: %2</translation>
     </message>
     <message>
         <location filename="../../src/notation/internal/notationactioncontroller.cpp" line="2613"/>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="867"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="868"/>
         <source>File “%1” is corrupted</source>
         <translation type="unfinished">File “%1” is corrupted</translation>
     </message>
@@ -57752,12 +57756,12 @@ failed: %2</translation>
         <translation type="unfinished">This score is invalid.</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="459"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="460"/>
         <source>Do you want to save changes to the score “%1” before closing?</source>
         <translation type="unfinished">Do you want to save changes to the score “%1” before closing?</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="462"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="463"/>
         <source>Your changes will be lost if you don’t save them.</source>
         <translation type="unfinished">Your changes will be lost if you don’t save them.</translation>
     </message>
@@ -57774,27 +57778,27 @@ failed: %2</translation>
         <translation type="unfinished">Save as…</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="692"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="693"/>
         <source>Revert to last saved</source>
         <translation type="unfinished">Revert to last saved</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="673"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="674"/>
         <source>This score has become corrupted and contains errors</source>
         <translation type="unfinished">This score has become corrupted and contains errors</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="677"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="678"/>
         <source>You can continue saving it locally, although the file may become unusable. You can try to fix the errors manually, or get help for this issue on MuseScore.org.</source>
         <translation type="unfinished">You can continue saving it locally, although the file may become unusable. You can try to fix the errors manually, or get help for this issue on MuseScore.org.</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="679"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="680"/>
         <source>You can continue saving it locally, although the file may become unusable. To preserve your score, revert to the last saved version, or fix the errors manually. You can also get help for this issue on MuseScore.org.</source>
         <translation type="unfinished">You can continue saving it locally, although the file may become unusable. To preserve your score, revert to the last saved version, or fix the errors manually. You can also get help for this issue on MuseScore.org.</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="687"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="688"/>
         <source>Save anyway</source>
         <translation type="unfinished">Save anyway</translation>
     </message>
@@ -57807,49 +57811,49 @@ failed: %2</translation>
         <translation type="unfinished">This score is corrupted. You can get help for this issue on MuseScore.org.</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="889"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="890"/>
         <source>Get help</source>
         <translation type="unfinished">Get help</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="746"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="747"/>
         <source>Try again</source>
         <translation type="unfinished">Try again</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="761"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="762"/>
         <source>Revert to last saved?</source>
         <translation type="unfinished">Revert to last saved?</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="762"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="763"/>
         <source>Your changes will be lost. This action cannot be undone.</source>
         <translation type="unfinished">Your changes will be lost. This action cannot be undone.</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="831"/>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="853"/>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="872"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="832"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="854"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="873"/>
         <source>Open anyway</source>
         <translation type="unfinished">Open anyway</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="843"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="844"/>
         <source>File “%1” was saved in a newer version</source>
         <translation type="unfinished">File “%1” was saved in a newer version</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="844"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="845"/>
         <source>This file was saved using a newer version of MuseScore Studio. Opening it anyway may cause missing elements, display issues, or problems when saving. Please visit &lt;a href=&quot;%1&quot;&gt;MuseScore.org&lt;/a&gt; to obtain the latest version.</source>
         <translation type="unfinished">This file was saved using a newer version of MuseScore Studio. Opening it anyway may cause missing elements, display issues, or problems when saving. Please visit &lt;a href=&quot;%1&quot;&gt;MuseScore.org&lt;/a&gt; to obtain the latest version.</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="869"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="870"/>
         <source>This file contains errors that could cause MuseScore Engrave Improved to malfunction.</source>
         <translation type="unfinished">This file contains errors that could cause MuseScore Engrave Improved to malfunction.</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="903"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="904"/>
         <source>Cannot read file %1</source>
         <translation type="unfinished">Cannot read file %1</translation>
     </message>
@@ -57862,17 +57866,17 @@ failed: %2</translation>
         <translation type="unfinished">This file contains errors that could cause MuseScore Studio to malfunction.</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="884"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="885"/>
         <source>File “%1” is corrupted and cannot be opened</source>
         <translation type="unfinished">File “%1” is corrupted and cannot be opened</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="886"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="887"/>
         <source>Get help for this issue on MuseScore.org.</source>
         <translation type="unfinished">Get help for this issue on MuseScore.org.</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="908"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="909"/>
         <source>This file does not exist or cannot be accessed at the moment.</source>
         <translation type="unfinished">This file does not exist or cannot be accessed at the moment.</translation>
     </message>
@@ -57881,97 +57885,97 @@ failed: %2</translation>
         <translation type="unfinished">This file could not be opened. Please make sure that MuseScore Studio has permission to read this file.</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="911"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="912"/>
         <source>This file could not be opened. Please make sure that MuseScore Engrave Improved has permission to read this file.</source>
         <translation type="unfinished">This file could not be opened. Please make sure that MuseScore Engrave Improved has permission to read this file.</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="919"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="920"/>
         <source>An error occurred while reading this file.</source>
         <translation type="unfinished">An error occurred while reading this file.</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="971"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="972"/>
         <source>All supported files</source>
         <translation type="unfinished">All supported files</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="972"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="973"/>
         <source>MuseScore files</source>
         <translation type="unfinished">MuseScore files</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="973"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="974"/>
         <source>MusicXML files</source>
         <translation type="unfinished">MusicXML files</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="974"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="975"/>
         <source>MIDI files</source>
         <translation type="unfinished">MIDI files</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="975"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="976"/>
         <source>MuseData files</source>
         <translation type="unfinished">MuseData files</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="976"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="977"/>
         <source>Capella files</source>
         <translation type="unfinished">Capella files</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="977"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="978"/>
         <source>BB files (experimental)</source>
         <translation type="unfinished">BB files (experimental)</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="978"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="979"/>
         <source>Overture / Score Writer files (experimental)</source>
         <translation type="unfinished">Overture / Score Writer files (experimental)</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="979"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="980"/>
         <source>Bagpipe Music Writer files (experimental)</source>
         <translation type="unfinished">Bagpipe Music Writer files (experimental)</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="980"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="981"/>
         <source>Guitar Pro files</source>
         <translation type="unfinished">Guitar Pro files</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="981"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="982"/>
         <source>Power Tab Editor files (experimental)</source>
         <translation type="unfinished">Power Tab Editor files (experimental)</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="982"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="983"/>
         <source>MEI files</source>
         <translation type="unfinished">MEI files</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="983"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="984"/>
         <source>TablEdit files (experimental)</source>
         <translation type="unfinished">TablEdit files (experimental)</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="984"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="985"/>
         <source>Uncompressed MuseScore folders (experimental)</source>
         <translation type="unfinished">Uncompressed MuseScore folders (experimental)</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="985"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="986"/>
         <source>MuseScore developer files</source>
         <translation type="unfinished">MuseScore developer files</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="986"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="987"/>
         <source>MuseScore backup files</source>
         <translation type="unfinished">MuseScore backup files</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="998"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="999"/>
         <source>Open</source>
         <translation type="unfinished">Open</translation>
     </message>
@@ -58960,18 +58964,46 @@ failed: %2</translation>
         <translation type="unfinished">API-Level:</translation>
     </message>
     <message>
+        <location filename="../../src/project/qml/MuseScore/Project/AtelierProjectPropertiesDialog.qml" line="117"/>
+        <source>File path</source>
+        <translation type="unfinished">File path</translation>
+    </message>
+    <message>
+        <location filename="../../src/project/qml/MuseScore/Project/AtelierProjectPropertiesDialog.qml" line="123"/>
+        <source>Open file location</source>
+        <translation type="unfinished">Open file location</translation>
+    </message>
+    <message>
+        <location filename="../../src/project/qml/MuseScore/Project/AtelierProjectPropertiesDialog.qml" line="140"/>
+        <source>MuseScore Studio version</source>
+        <translation type="unfinished">MuseScore Studio version</translation>
+    </message>
+    <message>
+        <location filename="../../src/project/qml/MuseScore/Project/AtelierProjectPropertiesDialog.qml" line="145"/>
+        <source>Revision</source>
+        <translation type="unfinished">Revision</translation>
+    </message>
+    <message>
+        <location filename="../../src/project/qml/MuseScore/Project/AtelierProjectPropertiesDialog.qml" line="150"/>
+        <source>API level</source>
+        <translation type="unfinished">API level</translation>
+    </message>
+    <message>
+        <location filename="../../src/project/qml/MuseScore/Project/AtelierProjectPropertiesDialog.qml" line="256"/>
         <location filename="../../src/project/qml/MuseScore/Project/internal/Properties/PropertyItem.qml" line="73"/>
         <source>Property</source>
         <translation type="unfinished">Property</translation>
     </message>
     <message>
+        <location filename="../../src/project/qml/MuseScore/Project/AtelierProjectPropertiesDialog.qml" line="291"/>
         <location filename="../../src/project/qml/MuseScore/Project/internal/Properties/PropertyItem.qml" line="103"/>
         <location filename="../../src/project/qml/MuseScore/Project/internal/Properties/PropertyItem.qml" line="128"/>
         <source>Value</source>
         <translation type="unfinished">Value</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/MuseScore/Project/ProjectPropertiesDialog.qml" line="37"/>
+        <location filename="../../src/project/qml/MuseScore/Project/AtelierProjectPropertiesDialog.qml" line="34"/>
+        <location filename="../../src/project/qml/MuseScore/Project/ProjectPropertiesDialog.qml" line="34"/>
         <source>Project properties</source>
         <translation type="unfinished">Project properties</translation>
     </message>
@@ -59268,7 +59300,7 @@ The score will be saved as:
         <translation type="unfinished">You can replace the &lt;a href=&quot;%1&quot;&gt;online score&lt;/a&gt;, or save this as a new file to avoid losing changes in the current online version.</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="742"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="743"/>
         <source>Save as…</source>
         <translation type="unfinished">Save as…</translation>
     </message>
@@ -59277,17 +59309,17 @@ The score will be saved as:
         <translation type="unfinished">Log in or create a free account on MuseScore.com to open this score.</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="635"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="636"/>
         <source>Save as .msdz</source>
         <translation type="unfinished">Save as .msdz</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="639"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="640"/>
         <source>Save this score as an MSDZ file?</source>
         <translation type="unfinished">Save this score as an MSDZ file?</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="640"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="641"/>
         <source>This version saves MuseScore files with the .msdz extension. The opened .mscz file will not be overwritten.
 
 Current file:
@@ -59316,27 +59348,27 @@ The score will be saved as:
         <translation type="unfinished">Your changes will be saved to a local file until the connection resumes.</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="657"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="658"/>
         <source>Please add at least one instrument to enable saving.</source>
         <translation type="unfinished">Please add at least one instrument to enable saving.</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="712"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="713"/>
         <source>An unknown error occurred while saving this file.</source>
         <translation type="unfinished">An unknown error occurred while saving this file.</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="720"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="721"/>
         <source>Your score could not be saved</source>
         <translation type="unfinished">Your score could not be saved</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="730"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="731"/>
         <source>An error occurred while saving your score</source>
         <translation type="unfinished">An error occurred while saving your score</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="732"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="733"/>
         <source>To preserve your score, try saving it again. If this message still appears, please save your score as new copy. You can also get help for this issue on %1.&lt;br/&gt;&lt;br/&gt;Error details (please cite when asking for support): %2</source>
         <translation type="unfinished">To preserve your score, try saving it again. If this message still appears, please save your score as new copy. You can also get help for this issue on %1.&lt;br/&gt;&lt;br/&gt;Error details (please cite when asking for support): %2</translation>
     </message>
@@ -59596,7 +59628,7 @@ The score will be saved as:
 <context>
     <name>symbols</name>
     <message>
-        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="403"/>
+        <location filename="../../src/appshell/qml/Atelier/AtelierScorePage.qml" line="407"/>
         <location filename="../../src/symbols/qml/MuseScore/Symbols/SymbolLibrary.qml" line="66"/>
         <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="132"/>
         <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="433"/>

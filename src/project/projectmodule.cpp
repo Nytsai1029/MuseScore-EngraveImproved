@@ -125,6 +125,7 @@ void ProjectModule::resolveImports()
         ir->registerQmlUri(Uri("musescore://project/export"), "MuseScore/Project/ExportDialog.qml");
         ir->registerQmlUri(Uri("musescore://project/migration"), "MuseScore/Project/MigrationDialog.qml");
         ir->registerQmlUri(Uri("musescore://project/properties"), "MuseScore/Project/ProjectPropertiesDialog.qml");
+        ir->registerQmlUri(Uri("musescore://project/atelierproperties"), "MuseScore/Project/AtelierProjectPropertiesDialog.qml");
     }
 
     auto er = ioc()->resolve<muse::extensions::IExtensionsExecPointsRegister>(moduleName());

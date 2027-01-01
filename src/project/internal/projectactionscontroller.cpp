@@ -46,6 +46,7 @@ static const muse::Uri HOME_PAGE_URI("musescore://home");
 static const muse::Uri NEW_SCORE_URI("musescore://project/newscore");
 static const muse::Uri ATELIER_NEW_SCORE_URI("musescore://project/ateliernewscore");
 static const muse::Uri PROJECT_PROPERTIES_URI("musescore://project/properties");
+static const muse::Uri ATELIER_PROJECT_PROPERTIES_URI("musescore://project/atelierproperties");
 
 static constexpr int RETRY_SAVE_BTN_ID = int(IInteractive::Button::CustomButton);
 static constexpr int SAVE_AS_BTN_ID    = RETRY_SAVE_BTN_ID + 1;
@@ -1005,5 +1006,6 @@ bool ProjectActionsController::hasSelection() const
 
 void ProjectActionsController::openProjectProperties()
 {
-    interactive()->open(PROJECT_PROPERTIES_URI);
+    const bool isAtelier = uiConfiguration() && uiConfiguration()->currentSkin() == "atelier";
+    interactive()->open(isAtelier ? ATELIER_PROJECT_PROPERTIES_URI : PROJECT_PROPERTIES_URI);
 }
