@@ -1280,7 +1280,8 @@ PointF Chord::pagePos() const
         if (graceUsesAppendedSystem(appended, parentSeg)) {
             System* system = appended->system();
             p.rx() = appended->pagePos().x() + x() + pc->x();
-            p.ry() += system->staffYpage(vStaffIdx()) + staffOffsetY();
+            p.ry() += system->staffYpage(vStaffIdx());
+            // The staff can be shifted there in another way than where the main note is (staffOffsetY)
             if (Measure* am = appended->measure()) {
                 if (const StaffLines* sl = am->staffLines(vStaffIdx())) {
                     p.ry() += sl->y();

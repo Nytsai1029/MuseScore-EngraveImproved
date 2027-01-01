@@ -47,6 +47,8 @@
 #include "dom/rest.h"
 #include "dom/segment.h"
 #include "dom/staff.h"
+#include "dom/stafflines.h"
+#include "dom/stafftypechange.h"
 #include "dom/system.h"
 #include "dom/tremolosinglechord.h"
 #include "dom/utils.h"
@@ -842,6 +844,48 @@ TEST_F(Engraving_NoteTests, graceBeforeBarlineAcrossSystemHasItsLedgerLines)
             EXPECT_NEAR(actual[i].x(), expected[i].x(), 1e-6);
             EXPECT_NEAR(actual[i].y(), expected[i].y(), 1e-6);
         }
+
+        delete score;
+    }
+}
+
+//! The grace note follows the staff where it stands, whatever the staff does where its main note stands
+TEST_F(Engraving_NoteTests, graceBeforeBarlineAcrossSystemFollowsShiftedStaff)
+{
+    for (bool shiftedFromStart : { true, false }) {
+        SCOPED_TRACE(shiftedFromStart);
+        MasterScore* score = ScoreRW::readScore(NOTE_DATA_DIR + u"grace-before-barline.mscx");
+        ASSERT_TRUE(score);
+
+        Measure* m1 = score->firstMeasure();
+        Measure* m2 = m1->nextMeasure();
+        ASSERT_TRUE(m2);
+        Chord* principal = chordAtMeasureStart(m2);
+        ASSERT_TRUE(principal);
+
+        Note* note = score->setGraceNote(principal, 76, NoteType::ACCIACCATURA, Constants::DIVISION / 2);
+        ASSERT_TRUE(note);
+        note->chord()->undoChangeProperty(Pid::GRACE_BEFORE_BARLINE, true);
+        addLineBreak(score, m1);
+        score->doLayout();
+        ASSERT_NE(m1->system(), m2->system());
+
+        auto heightAboveStaff = [&]() {
+            const double topLine = m1->system()->staffYpage(0) + m1->staffLines(0)->y();
+            return topLine - note->pagePos().y();
+        };
+        const double expected = heightAboveStaff();
+
+        Measure* shiftStart = shiftedFromStart ? m1 : m2;
+        StaffTypeChange* change = Factory::createStaffTypeChange(shiftStart);
+        score->cmdAddStaffTypeChange(shiftStart, 0, change);
+        change->setProperty(Pid::STAFF_YOFFSET, Spatium(2.0));
+        score->doLayout();
+        ASSERT_NEAR(m1->staffLines(0)->y(), shiftedFromStart ? 2.0 * note->spatium() : 0.0, 1e-6);
+        ASSERT_NEAR(m2->staffLines(0)->y(), 2.0 * note->spatium(), 1e-6);
+        ASSERT_NE(m1->system(), m2->system());
+
+        EXPECT_NEAR(heightAboveStaff(), expected, 1e-6);
 
         delete score;
     }
