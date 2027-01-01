@@ -254,6 +254,21 @@ TEST_F(Engraving_TextBaseTests, letterSpacingAppliedToTextFonts)
     EXPECT_DOUBLE_EQ(fragmentList.front().font(staffText).letterSpacing(), 25.0);
 }
 
+TEST_F(Engraving_TextBaseTests, resetTextStyleOverridesResetsLetterSpacing)
+{
+    MasterScore* score = ScoreRW::readScore(u"test.mscx");
+    StaffText* staffText = addStaffText(score);
+    staffText->setProperty(Pid::TEXT_LINE_SPACING, PropertyValue::fromValue(2.0));
+    staffText->setProperty(Pid::TEXT_LETTER_SPACING, PropertyValue::fromValue(25.0));
+
+    score->startCmd(TranslatableString::untranslatable("Text tests"));
+    score->cmdResetTextStyleOverrides();
+    score->endCmd();
+
+    EXPECT_DOUBLE_EQ(staffText->textLineSpacing(), 1.0);
+    EXPECT_DOUBLE_EQ(staffText->textLetterSpacing(), 0.0);
+}
+
 static PointF expectedTextDragOrigin(const TextBase* text)
 {
     const TextBase::LayoutData* data = text->ldata();

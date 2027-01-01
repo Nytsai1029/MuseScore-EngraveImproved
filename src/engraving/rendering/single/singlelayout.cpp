@@ -2109,6 +2109,7 @@ void SingleLayout::layoutTextLineBaseSegment(TextLineBaseSegment* item, const Co
         item->text()->setOffset(tl->beginTextOffset() * item->mag());
         item->text()->setAlign(tl->beginTextAlign());
         item->text()->setFontStyle(tl->beginFontStyle());
+        item->text()->setTextLetterSpacing(tl->textLetterSpacing());
         break;
     case SpannerSegmentType::MIDDLE:
     case SpannerSegmentType::END:
@@ -2118,6 +2119,7 @@ void SingleLayout::layoutTextLineBaseSegment(TextLineBaseSegment* item, const Co
         item->text()->setOffset(tl->continueTextOffset() * item->mag());
         item->text()->setAlign(tl->continueTextAlign());
         item->text()->setFontStyle(tl->continueFontStyle());
+        item->text()->setTextLetterSpacing(tl->textLetterSpacing());
         break;
     }
     item->text()->setPlacement(PlacementV::ABOVE);
@@ -2131,6 +2133,7 @@ void SingleLayout::layoutTextLineBaseSegment(TextLineBaseSegment* item, const Co
         item->endText()->setOffset(tl->endTextOffset());
         item->endText()->setAlign(tl->endTextAlign());
         item->endText()->setFontStyle(tl->endFontStyle());
+        item->endText()->setTextLetterSpacing(tl->textLetterSpacing());
         item->endText()->setPlacement(PlacementV::ABOVE);
         item->endText()->setTrack(item->track());
         layout(item->endText(), ctx);
@@ -2145,6 +2148,7 @@ void SingleLayout::layoutTextLineBaseSegment(TextLineBaseSegment* item, const Co
         middle.text->setSize(tl->beginFontSize());
         middle.text->setAlign(tl->beginTextAlign());
         middle.text->setFontStyle(tl->beginFontStyle());
+        middle.text->setTextLetterSpacing(tl->textLetterSpacing());
         middle.text->setPlacement(PlacementV::ABOVE);
         layout(middle.text, ctx);
     }

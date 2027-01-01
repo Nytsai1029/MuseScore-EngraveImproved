@@ -1399,6 +1399,7 @@ void SingleDraw::draw(const GlissandoSegment* item, Painter* painter)
         f.setItalic(glissando->fontStyle() & FontStyle::Italic);
         f.setUnderline(glissando->fontStyle() & FontStyle::Underline);
         f.setStrike(glissando->fontStyle() & FontStyle::Strike);
+        f.setLetterSpacing(item->style().styleD(Sid::glissandoLetterSpacing));
         FontMetrics fm(f);
         RectF r = fm.boundingRect(glissando->text());
 

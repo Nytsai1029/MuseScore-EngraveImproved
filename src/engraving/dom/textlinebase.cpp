@@ -433,6 +433,22 @@ const std::array<Pid, 29>&TextLineBase::textLineBasePropertyIds()
     return TextLineBasePropertyId;
 }
 
+double TextLineBase::textLetterSpacing() const
+{
+    switch (type()) {
+    case ElementType::HAIRPIN:              return style().styleD(Sid::hairpinLetterSpacing);
+    case ElementType::GRADUAL_TEMPO_CHANGE: return style().styleD(Sid::tempoChangeLetterSpacing);
+    case ElementType::OTTAVA:               return style().styleD(Sid::ottavaLetterSpacing);
+    case ElementType::VOLTA:                return style().styleD(Sid::voltaLetterSpacing);
+    case ElementType::PEDAL:                return style().styleD(Sid::pedalLetterSpacing);
+    case ElementType::LET_RING:             return style().styleD(Sid::letRingLetterSpacing);
+    case ElementType::PALM_MUTE:            return style().styleD(Sid::palmMuteLetterSpacing);
+    case ElementType::NOTELINE:             return style().styleD(Sid::noteLineLetterSpacing);
+    case ElementType::TEXTLINE:             return systemFlag() ? 0.0 : style().styleD(Sid::textLineLetterSpacing);
+    default:                                return 0.0;
+    }
+}
+
 void TextLineBase::reset()
 {
     String beginText = _beginText;

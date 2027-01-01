@@ -39,11 +39,14 @@
 #include "dom/mscore.h"
 #include "dom/mscoreview.h"
 #include "dom/note.h"
+#include "dom/ottava.h"
+#include "dom/pedal.h"
 #include "dom/segment.h"
 #include "dom/system.h"
 #include "dom/tempotext.h"
 #include "dom/text.h"
 #include "dom/textline.h"
+#include "dom/volta.h"
 #include "infrastructure/mscwriter.h"
 #include "officialexport/officiallayoutbaker.h"
 #include "rendering/score/tdraw.h"
@@ -809,4 +812,54 @@ TEST_F(Engraving_LineMiddleTextTests, officialGetsLinesInARow)
         }
     }
     EXPECT_NEAR(product, factor, 1e-3); // as fast in the end
+}
+
+//---------------------------------------------------------
+//   Letter spacing: lines have the one of the text style with their name
+//---------------------------------------------------------
+
+TEST_F(Engraving_LineMiddleTextTests, letterSpacingOfTheTextStyle)
+{
+    Hairpin* hairpin = Factory::createHairpin(m_score->dummy()->segment());
+    hairpin->setHairpinType(HairpinType::CRESC_LINE);
+
+    const std::vector<std::pair<SLine*, Sid> > lines {
+        { addTempoLine(0, 8, { { u"molto", 4 } }), Sid::tempoChangeLetterSpacing },
+        { add(hairpin, 0, 8, { { u"molto", 4 } }), Sid::hairpinLetterSpacing },
+        { add(Factory::createTextLine(m_score->dummy()), 0, 8, { { u"molto", 4 } }), Sid::textLineLetterSpacing },
+        { add(Factory::createOttava(m_score->dummy()), 0, 8, {}), Sid::ottavaLetterSpacing },
+        { add(Factory::createPedal(m_score->dummy()), 0, 8, {}), Sid::pedalLetterSpacing },
+        { add(Factory::createVolta(m_score->dummy()), 0, 8, {}), Sid::voltaLetterSpacing },
+    };
+
+    auto widthsOf = [](const SLine* line) {
+        const TextLineBaseSegment* segment = segmentOf(line);
+        std::vector<double> widths { segment->text()->width(), segment->endText()->width() };
+        for (const TextLineBaseSegment::MiddleText& middle : segment->middleTexts()) {
+            widths.push_back(middle.text->width());
+        }
+        return widths;
+    };
+
+    for (const auto& [line, sid] : lines) {
+        SCOPED_TRACE(line->typeName());
+        // Ottavas and pedals start as a single symbol, with no letters to space
+        change([&, line = line]() {
+            line->undoChangeProperty(Pid::BEGIN_TEXT, String(u"accel."), PropertyFlags::UNSTYLED);
+            line->undoChangeProperty(Pid::END_TEXT, String(u"veloce"), PropertyFlags::UNSTYLED);
+        });
+        const std::vector<double> before = widthsOf(line);
+        change([&, sid = sid]() { m_score->undoChangeStyleVal(sid, 50.0); });
+        const std::vector<double> after = widthsOf(line);
+
+        ASSERT_EQ(after.size(), before.size());
+        for (size_t i = 0; i < after.size(); ++i) {
+            SCOPED_TRACE(i);
+            ASSERT_GT(before[i], 0.0);
+            EXPECT_GT(after[i], before[i] * 1.2);
+        }
+
+        undo();
+        EXPECT_EQ(widthsOf(line), before);
+    }
 }

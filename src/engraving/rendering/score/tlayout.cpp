@@ -6785,6 +6785,7 @@ void TLayout::layoutTextLineBaseSegment(TextLineBaseSegment* item, LayoutContext
         item->text()->setOffset(tl->beginTextOffset() * item->mag());
         item->text()->setAlign(tl->beginTextAlign());
         item->text()->setFontStyle(tl->beginFontStyle());
+        item->text()->setTextLetterSpacing(tl->textLetterSpacing());
     } else {
         item->text()->setXmlText(tl->continueText());
         item->text()->setFamily(tl->continueFontFamily());
@@ -6792,6 +6793,7 @@ void TLayout::layoutTextLineBaseSegment(TextLineBaseSegment* item, LayoutContext
         item->text()->setOffset(tl->continueTextOffset() * item->mag());
         item->text()->setAlign(tl->continueTextAlign());
         item->text()->setFontStyle(tl->continueFontStyle());
+        item->text()->setTextLetterSpacing(tl->textLetterSpacing());
     }
     item->text()->setPlacement(PlacementV::ABOVE);
     item->text()->setTrack(item->track());
@@ -6807,6 +6809,7 @@ void TLayout::layoutTextLineBaseSegment(TextLineBaseSegment* item, LayoutContext
         item->endText()->setOffset(tl->endTextOffset());
         item->endText()->setAlign(tl->endTextAlign());
         item->endText()->setFontStyle(tl->endFontStyle());
+        item->endText()->setTextLetterSpacing(tl->textLetterSpacing());
         item->endText()->setPlacement(PlacementV::ABOVE);
         item->endText()->setTrack(item->track());
         item->endText()->setColor(tl->lineColor());
@@ -6822,6 +6825,7 @@ void TLayout::layoutTextLineBaseSegment(TextLineBaseSegment* item, LayoutContext
         middle.text->setSize(tl->beginFontSize());
         middle.text->setAlign(tl->beginTextAlign());
         middle.text->setFontStyle(tl->beginFontStyle());
+        middle.text->setTextLetterSpacing(tl->textLetterSpacing());
         middle.text->setPlacement(PlacementV::ABOVE);
         middle.text->setTrack(item->track());
         middle.text->setColor(tl->lineColor());

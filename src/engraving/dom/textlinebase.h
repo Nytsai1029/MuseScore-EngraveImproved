@@ -188,6 +188,9 @@ public:
 
     static const std::array<Pid, 29>& textLineBasePropertyIds();
 
+    //! Of all its texts. A line has no value of its own: it is the one of the text style with its name, if there is one
+    double textLetterSpacing() const;
+
     //! The line of the user it is drawn as: its id in the library of the score, or empty. Only for lines that
     //! have no meaning of their own (text lines and note-anchored lines)
     const String& definitionId() const { return m_definitionId; }
