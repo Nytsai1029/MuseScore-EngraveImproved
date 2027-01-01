@@ -76,26 +76,8 @@ RetVal<muse::io::path_t> OpenSaveProjectScenario::askLocalPath(INotationProjectP
         // The native save dialog only asked about overwriting the .mscz name the user typed.
         // Since the save is redirected to the corresponding .msdz file, confirm here before
         // silently overwriting an existing .msdz with the same name.
-        if (msdzPath != selectedPath && fileSystem()->exists(msdzPath)) {
-            IInteractive::ButtonDatas buttons = {
-                interactive()->buttonData(IInteractive::Button::Cancel),
-                IInteractive::ButtonData(IInteractive::Button::Ok, muse::trc("project/save", "Replace"), true)
-            };
-
-            IInteractive::Result result = interactive()->warningSync(
-                muse::trc("project/save", "A file with this name already exists. Do you want to replace it?"),
-                muse::qtrc("project/save",
-                           "MuseScore files are saved with the .msdz extension. "
-                           "Replacing it will overwrite its current contents.\n\n"
-                           "The score will be saved as:\n%1")
-                .arg(msdzPath.toQString())
-                .toStdString(),
-                buttons,
-                int(IInteractive::Button::Cancel));
-
-            if (result.standardButton() != IInteractive::Button::Ok) {
-                return make_ret(Ret::Code::Cancel);
-            }
+        if (fileSystem()->exists(msdzPath) && !askIfUserAgreesToReplaceMsdz(msdzPath)) {
+            return make_ret(Ret::Code::Cancel);
         }
 
         selectedPath = msdzPath;
@@ -112,4 +94,25 @@ RetVal<muse::io::path_t> OpenSaveProjectScenario::askLocalPath(INotationProjectP
     configuration()->setLastSavedProjectsPath(io::dirpath(selectedPath));
 
     return RetVal<muse::io::path_t>::make_ok(selectedPath);
+}
+
+bool OpenSaveProjectScenario::askIfUserAgreesToReplaceMsdz(const muse::io::path_t& msdzPath) const
+{
+    IInteractive::ButtonDatas buttons = {
+        interactive()->buttonData(IInteractive::Button::Cancel),
+        IInteractive::ButtonData(IInteractive::Button::Ok, muse::trc("project/save", "Replace"), true)
+    };
+
+    IInteractive::Result result = interactive()->warningSync(
+        muse::trc("project/save", "A file with this name already exists. Do you want to replace it?"),
+        muse::qtrc("project/save",
+                   "MuseScore files are saved with the .msdz extension. "
+                   "Replacing it will overwrite its current contents.\n\n"
+                   "The score will be saved as:\n%1")
+        .arg(msdzPath.toQString())
+        .toStdString(),
+        buttons,
+        int(IInteractive::Button::Cancel));
+
+    return result.standardButton() == IInteractive::Button::Ok;
 }

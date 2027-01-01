@@ -43,6 +43,8 @@ public:
     muse::RetVal<SaveLocation> askSaveLocation(INotationProjectPtr project, SaveMode mode) const override;
 
     muse::RetVal<muse::io::path_t> askLocalPath(INotationProjectPtr project, SaveMode mode) const override;
+
+    bool askIfUserAgreesToReplaceMsdz(const muse::io::path_t& msdzPath) const override;
 };
 }
 

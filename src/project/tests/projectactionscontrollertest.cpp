@@ -26,6 +26,7 @@
 #include <QPixmap>
 
 #include "engraving/engravingerrors.h"
+#include "project/internal/opensaveprojectscenario.h"
 #include "project/internal/projectactionscontroller.h"
 
 #include "mocks/projectconfigurationmock.h"
@@ -340,4 +341,101 @@ TEST_F(Project_ProjectActionsControllerTests, FileTooNew_DisableVersionCheckingR
 
     Ret ret = m_controller->openProject(ProjectFile(filePath));
     EXPECT_TRUE(ret);
+}
+
+//! Saving an opened .mscz writes the .msdz of the same name beside it
+class Project_SaveOpenedMsczTests : public Project_ProjectActionsControllerTests
+{
+protected:
+    const muse::io::path_t MSCZ_PATH = "/tmp/score.mscz";
+    const muse::io::path_t MSDZ_PATH = "/tmp/score.msdz";
+
+    void SetUp() override
+    {
+        Project_ProjectActionsControllerTests::SetUp();
+
+        //! NOTE The scenario takes its dependencies from the global context, where the global module has its own
+        m_globalInteractive = replaceInGlobalIoc<IInteractive>(m_interactive);
+        m_globalFileSystem = replaceInGlobalIoc<muse::io::IFileSystem>(m_fileSystem);
+        muse::modularity::_ioc(m_iocCtx)->registerExport<IOpenSaveProjectScenario>("utests", new OpenSaveProjectScenario());
+
+        ON_CALL(*m_globalContext, currentProject()).WillByDefault(Return(m_project));
+        ON_CALL(*m_project, path()).WillByDefault(Return(MSCZ_PATH));
+        ON_CALL(*m_project, save(_, _, _)).WillByDefault(Return(muse::make_ok()));
+        ON_CALL(*m_extensionsProvider, performPoint(_)).WillByDefault(Return(muse::make_ok()));
+    }
+
+    void TearDown() override
+    {
+        muse::modularity::_ioc(m_iocCtx)->unregister<IOpenSaveProjectScenario>("utests");
+        replaceInGlobalIoc<muse::io::IFileSystem>(m_globalFileSystem);
+        replaceInGlobalIoc<IInteractive>(m_globalInteractive);
+
+        Project_ProjectActionsControllerTests::TearDown();
+    }
+
+    template<typename I>
+    static std::shared_ptr<I> replaceInGlobalIoc(const std::shared_ptr<I>& replacement)
+    {
+        auto* ioc = muse::modularity::globalIoc();
+        std::shared_ptr<I> previous = ioc->resolve<I>("utests");
+        if (previous) {
+            ioc->unregister<I>("utests");
+        }
+        if (replacement) {
+            ioc->registerExport<I>("utests", replacement);
+        }
+        return previous;
+    }
+
+    void setMsdzExists(bool exists)
+    {
+        ON_CALL(*m_fileSystem, exists(MSDZ_PATH))
+        .WillByDefault(Return(exists ? muse::make_ok() : muse::make_ret(Ret::Code::UnknownError)));
+    }
+
+    void expectOneWarning(const std::string& expectedTitle, IInteractive::Button defaultButton, IInteractive::Button answer)
+    {
+        EXPECT_CALL(*m_interactive, warningSync(_, _, _, _, _, _))
+        .WillOnce([=](const std::string& title, const IInteractive::Text& text, const IInteractive::ButtonDatas&, int defBtn,
+                      const IInteractive::Options&, const std::string&) {
+            EXPECT_EQ(title, expectedTitle);
+            EXPECT_NE(text.text.find("/tmp/score.msdz"), std::string::npos);
+            EXPECT_EQ(defBtn, int(defaultButton));
+            return IInteractive::Result(int(answer));
+        });
+    }
+
+private:
+    std::shared_ptr<IInteractive> m_globalInteractive;
+    std::shared_ptr<muse::io::IFileSystem> m_globalFileSystem;
+};
+
+TEST_F(Project_SaveOpenedMsczTests, ExistingMsdzIsKeptOnCancel)
+{
+    setMsdzExists(true);
+    expectOneWarning("A file with this name already exists. Do you want to replace it?",
+                     IInteractive::Button::Cancel, IInteractive::Button::Cancel);
+    EXPECT_CALL(*m_project, save(_, _, _)).Times(0);
+
+    EXPECT_FALSE(m_controller->saveProjectLocally());
+}
+
+TEST_F(Project_SaveOpenedMsczTests, ExistingMsdzIsReplacedWhenTheUserAgrees)
+{
+    setMsdzExists(true);
+    expectOneWarning("A file with this name already exists. Do you want to replace it?",
+                     IInteractive::Button::Cancel, IInteractive::Button::Ok);
+    EXPECT_CALL(*m_project, save(MSDZ_PATH, SaveMode::Save, true)).WillOnce(Return(muse::make_ok()));
+
+    EXPECT_TRUE(m_controller->saveProjectLocally());
+}
+
+TEST_F(Project_SaveOpenedMsczTests, NewMsdzIsOnlyAnnounced)
+{
+    setMsdzExists(false);
+    expectOneWarning("Save this score as an MSDZ file?", IInteractive::Button::Ok, IInteractive::Button::Ok);
+    EXPECT_CALL(*m_project, save(MSDZ_PATH, SaveMode::Save, true)).WillOnce(Return(muse::make_ok()));
+
+    EXPECT_TRUE(m_controller->saveProjectLocally());
 }

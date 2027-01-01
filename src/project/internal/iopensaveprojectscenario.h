@@ -37,6 +37,9 @@ public:
     virtual muse::RetVal<SaveLocation> askSaveLocation(INotationProjectPtr project, SaveMode mode) const = 0;
 
     virtual muse::RetVal<muse::io::path_t> askLocalPath(INotationProjectPtr project, SaveMode mode) const = 0;
+
+    //! An .mscz is saved as the .msdz of the same name: ask before a file that is already there is overwritten
+    virtual bool askIfUserAgreesToReplaceMsdz(const muse::io::path_t& msdzPath) const = 0;
 };
 }
 

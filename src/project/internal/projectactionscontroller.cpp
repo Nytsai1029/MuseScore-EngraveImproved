@@ -581,7 +581,10 @@ bool ProjectActionsController::saveProjectLocally(const muse::io::path_t& filePa
         && targetFilePath.empty()
         && muse::io::suffix(project->path()) == engraving::MSCZ) {
         targetFilePath = correspondingMsdzPath(project->path());
-        if (!warnBeforeSavingLegacyMsczAsMsdz(project->path(), targetFilePath)) {
+        const bool agreed = fileSystem()->exists(targetFilePath)
+                            ? openSaveProjectScenario()->askIfUserAgreesToReplaceMsdz(targetFilePath)
+                            : warnBeforeSavingLegacyMsczAsMsdz(project->path(), targetFilePath);
+        if (!agreed) {
             return false;
         }
     }
