@@ -1,0 +1,4 @@
+MidiImportTests.humanTempo
+MidiImportTests.percNoGrandStaff
+MidiImportTests.simplifyTripletStaccato
+MidiImportTests.swingClef

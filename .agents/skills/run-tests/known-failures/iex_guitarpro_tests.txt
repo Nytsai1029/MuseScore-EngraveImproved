@@ -1,0 +1,4 @@
+GuitarPro_Tests.gp4TupletSlur
+GuitarPro_Tests.gp5SlurNoteMask
+GuitarPro_Tests.gpTupletSlur
+GuitarPro_Tests.gpxTupletSlur

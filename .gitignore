@@ -110,4 +110,6 @@ compile_commands.json
 # Local agent/workspace instructions
 .kiro/
 codex.md
-CLAUDE.md
+CLAUDE.local.md
+/.claude/settings.local.json
+/.claude/worktrees/
