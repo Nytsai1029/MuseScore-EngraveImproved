@@ -194,6 +194,8 @@ Item {
         }
 
         Loader {
+            id: previewViewLoader
+
             anchors.fill: parent
 
             //! NOTE: there is one view of the score at a time
@@ -213,6 +215,9 @@ Item {
                 //! NOTE: the open parts are chosen in the toolbar
                 tabPanelAllowed: false
 
+                //! NOTE: it would be behind the status pills and the drawer
+                searchPopupAllowed: false
+
                 //! NOTE: the pages move together with the panes, and end at the same place as without the motion
                 insetsGliding: root.layoutGlides && root.panesMove
 
@@ -221,6 +226,7 @@ Item {
                 topViewportInset: AtStyle.toolBarHeight + (strip.visible ? strip.height + AtStyle.chromeGap : AtStyle.chromeGap)
                 bottomViewportInset: drawer.layoutProgress * (drawer.height + AtStyle.chromeGap)
                                      + (statusBar.visible ? AtStyle.statusBarHeight + AtStyle.windowMargin + AtStyle.chromeGap : 0)
+                                     + searchPopupLoader.occupiedHeight
                 deferInsetZoomUpdate: root.isResizingPane
                 glideZoomSteps: !AtStyle.reduceMotion
 
@@ -390,6 +396,9 @@ Item {
         AtGlassSurface {
             id: drawer
 
+            readonly property real bottomOffset: statusBar.visible
+                                                 ? (AtStyle.statusBarHeight + AtStyle.windowMargin + AtStyle.chromeGap)
+                                                 : AtStyle.windowMargin
             readonly property real maxDrawerHeight: Math.max(0, (parent.height - AtStyle.toolBarHeight - AtStyle.windowMargin) * 0.55)
             readonly property real targetHeight: drawerStack.hasOpenPanels
                                                  ? Math.min(drawerStack.contentY + drawerStack.preferredSize + 10, maxDrawerHeight)
@@ -420,10 +429,7 @@ Item {
             width: root.centerWidth
             height: drawerStack.hasOpenPanels ? targetHeight : latchedHeight
             anchors.bottom: parent.bottom
-            anchors.bottomMargin: (statusBar.visible
-                                   ? (AtStyle.statusBarHeight + AtStyle.windowMargin + AtStyle.chromeGap)
-                                   : AtStyle.windowMargin)
-                                  - (AtStyle.reduceMotion ? 0 : (1.0 - previewDrawerSpring.value) * 16)
+            anchors.bottomMargin: bottomOffset - (AtStyle.reduceMotion ? 0 : (1.0 - previewDrawerSpring.value) * 16)
 
             visible: openProgress > 0.001 && height > 0
             enabled: drawerStack.hasOpenPanels
@@ -487,6 +493,34 @@ Item {
 
             pagesModel: pagesModel
             view: pagesModel.view
+        }
+
+        // ----- search popup, above the status pills and the drawer -----
+
+        Loader {
+            id: searchPopupLoader
+
+            readonly property var view: previewViewLoader.item
+            readonly property real occupiedHeight: Boolean(item) && item.visible ? item.height + AtStyle.chromeGap : 0
+
+            x: root.centerLeft
+            y: parent.height - drawer.bottomOffset - drawer.layoutProgress * (drawer.height + AtStyle.chromeGap) - height
+            width: root.centerWidth
+
+            active: Boolean(view)
+
+            sourceComponent: SearchPopup {
+                height: 44
+
+                backdrop: root.glassBackdrop
+
+                navigationPanel.section: Boolean(searchPopupLoader.view) ? searchPopupLoader.view.navigationSection : null
+                navigationOrderStart: Boolean(searchPopupLoader.view) ? searchPopupLoader.view.searchPopupNavigationOrder : 0
+
+                onClosed: {
+                    searchPopupLoader.view.defaultNavigationControl.requestActive()
+                }
+            }
         }
 
         // ----- pane edge resizers -----

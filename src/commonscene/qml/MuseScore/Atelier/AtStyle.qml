@@ -148,33 +148,6 @@ QtObject {
                         : Qt.rgba(245 / 255, 247 / 255, 252 / 255, 0.49)
     }
 
-    // High-opacity popover tints preserved for non-blurred popovers (e.g. SearchPopup)
-    readonly property color popoverTintTop: {
-        if (highContrastEffective) {
-            return dark ? "#111318" : "#FFFFFF"
-        }
-        if (reduceTransparency) {
-            return dark ? "#30333E" : "#FFFFFF"
-        }
-        if (dark) {
-            return Qt.rgba(40 / 255, 43 / 255, 52 / 255, isTinted ? 0.95 : 0.90)
-        }
-        return Qt.rgba(1, 1, 1, isTinted ? 0.95 : 0.90)
-    }
-
-    readonly property color popoverTintBottom: {
-        if (highContrastEffective) {
-            return dark ? "#000000" : "#FFFFFF"
-        }
-        if (reduceTransparency) {
-            return dark ? "#24262E" : "#F6F8FC"
-        }
-        if (dark) {
-            return Qt.rgba(28 / 255, 30 / 255, 37 / 255, isTinted ? 0.96 : 0.92)
-        }
-        return Qt.rgba(246 / 255, 248 / 255, 252 / 255, isTinted ? 0.93 : 0.86)
-    }
-
     // GPU-backed popover glass tints (used by AtGlassSurface tier: "popover" when live backdrop is bound)
     readonly property color popoverGlassTintTop: {
         if (highContrastEffective) {

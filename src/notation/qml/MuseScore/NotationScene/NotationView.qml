@@ -60,6 +60,10 @@ FocusScope {
     //! NOTE: the tabs of the open scores and parts above the view
     property alias tabPanelAllowed: tabPanel.allowed
 
+    //! NOTE: the search popup under the view
+    property alias searchPopupAllowed: searchPopup.allowed
+    readonly property alias searchPopupNavigationOrder: searchPopup.navigationOrderStart
+
     property alias defaultNavigationControl: fakeNavCtrl
 
     readonly property alias navigationSection: navSec

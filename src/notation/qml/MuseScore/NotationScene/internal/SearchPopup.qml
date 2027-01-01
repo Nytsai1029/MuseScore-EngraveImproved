@@ -20,7 +20,6 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 import QtQuick 2.15
-import QtQuick.Window
 
 import MuseScore.NotationScene 1.0
 import MuseScore.Atelier 1.0
@@ -31,6 +30,12 @@ Rectangle {
     id: root
 
     readonly property bool isAtelier: ui.theme.skin === "atelier"
+
+    //! NOTE: false for a view of the score whose page has a search popup of its own
+    property bool allowed: true
+
+    //! NOTE: what is behind the glass in the Atelier skin
+    property var backdrop: null
 
     property int navigationOrderStart: 0
     property int navigationOrderEnd: navigationPanel.order
@@ -73,10 +78,12 @@ Rectangle {
     }
 
     Component.onCompleted: {
-        model.load()
+        if (root.allowed) {
+            model.load()
+        }
     }
 
-    // Floating centered Liquid Glass search pill in Atelier skin
+    //! NOTE: a floating glass capsule in the Atelier skin
     Item {
         id: searchPill
 
@@ -85,51 +92,19 @@ Rectangle {
         width: root.isAtelier ? Math.max(280, Math.min(parent.width - 32, 620)) : parent.width
         height: root.isAtelier ? 44 : parent.height
 
-        StyledRectangularShadow {
-            anchors.fill: pillBackdrop
-            visible: root.isAtelier
-                     && !AtStyle.highContrastEffective
-                     && ui.isEffectsAllowed
-                     && GraphicsInfo.api !== GraphicsInfo.Software
-            radius: pillBackdrop.radius
-            blur: AtStyle.dark ? 22 : 18
-            offset.y: AtStyle.dark ? 6 : 4
-            color: AtStyle.dark
-                   ? Qt.rgba(0, 0, 0, 0.48)
-                   : Qt.rgba(15 / 255, 23 / 255, 42 / 255, 0.14)
-        }
-
-        Rectangle {
-            id: pillBackdrop
-
+        Loader {
             anchors.fill: parent
-            visible: root.isAtelier
-            radius: height / 2
+            active: root.isAtelier
 
-            gradient: Gradient {
-                GradientStop { position: 0.0; color: AtStyle.popoverTintTop }
-                GradientStop { position: 1.0; color: AtStyle.popoverTintBottom }
-            }
+            sourceComponent: AtGlassSurface {
+                tier: "pill"
+                backdrop: root.backdrop
 
-            // Inner 1px specular rim
-            Rectangle {
-                anchors.fill: parent
-                anchors.margins: 1
-                visible: !AtStyle.highContrastEffective
-                radius: Math.max(0, parent.radius - 1)
-                color: "transparent"
-                border.width: 1
-                border.color: AtStyle.specularTop
-                opacity: AtStyle.dark ? 0.85 : 0.90
-            }
-
-            // Outer lock hairline
-            Rectangle {
-                anchors.fill: parent
-                radius: parent.radius
-                color: "transparent"
-                border.width: AtStyle.highContrastEffective ? 1.5 : 1
-                border.color: AtStyle.popoverHairline
+                MouseArea {
+                    anchors.fill: parent
+                    acceptedButtons: Qt.AllButtons
+                    onWheel: function(wheel) { wheel.accepted = true }
+                }
             }
         }
 
@@ -173,6 +148,8 @@ Rectangle {
                 width: root.isAtelier
                        ? Math.max(140, searchPill.width - closeButton.width - titleLabel.implicitWidth - 36)
                        : 500
+
+                background.radius: root.isAtelier ? height / 2 : ui.theme.controlRadius
 
                 navigation.panel: root.navigationPanel
                 navigation.order: 1

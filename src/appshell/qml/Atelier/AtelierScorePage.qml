@@ -220,6 +220,9 @@ Item {
                 //! NOTE: the open parts are chosen in the toolbar
                 tabPanelAllowed: false
 
+                //! NOTE: it would be behind the status pills and the drawer
+                searchPopupAllowed: false
+
                 //! NOTE: the score moves together with the panes, and ends at the same place as without the motion
                 insetsGliding: root.layoutGlides && root.panesMove
 
@@ -233,6 +236,7 @@ Item {
                                      + (statusBar.visible
                                         ? AtStyle.statusBarHeight + AtStyle.windowMargin + AtStyle.chromeGap
                                         : AtStyle.windowMargin)
+                                     + searchPopupLoader.occupiedHeight
                 deferInsetZoomUpdate: leftResizer.dragging || rightResizer.dragging
                 glideZoomSteps: !AtStyle.reduceMotion
 
@@ -631,6 +635,34 @@ Item {
             isEngrave: root.isEngrave
 
             visible: root.isOpen("notationStatusBar")
+        }
+
+        // ----- Search popup, above the status pills and the drawer -----
+
+        Loader {
+            id: searchPopupLoader
+
+            readonly property var view: notationViewLoader.item
+            readonly property real occupiedHeight: Boolean(item) && item.visible ? item.height + AtStyle.chromeGap : 0
+
+            x: z1Chrome.centerSpanX
+            y: parent.height - drawer.bottomOffset - drawer.layoutProgress * (drawer.height + AtStyle.chromeGap) - height
+            width: z1Chrome.centerSpanWidth
+
+            active: Boolean(view)
+
+            sourceComponent: SearchPopup {
+                height: 44
+
+                backdrop: root.glassBackdrop
+
+                navigationPanel.section: Boolean(searchPopupLoader.view) ? searchPopupLoader.view.navigationSection : null
+                navigationOrderStart: Boolean(searchPopupLoader.view) ? searchPopupLoader.view.searchPopupNavigationOrder : 0
+
+                onClosed: {
+                    searchPopupLoader.view.defaultNavigationControl.requestActive()
+                }
+            }
         }
 
         // ----- The box to type a symbol in, at the selection -----
