@@ -225,3 +225,50 @@ TEST_F(Engraving_FitMusicReflowTests, invalidTargetMakesNoChange)
     delete score;
     MScore::useRead302InTestMode = useRead302;
 }
+
+//! Full systems are stretched to the same width, whatever is in them: the music in them has to be compared instead
+TEST_F(Engraving_FitMusicReflowTests, sameSystemCountEvensOutTheMusic)
+{
+    bool useRead302 = MScore::useRead302InTestMode;
+    MScore::useRead302InTestMode = false;
+
+    MasterScore* score = ScoreRW::readScore(FIT_MUSIC_DATA_DIR + u"system_locks-1.mscx");
+    ASSERT_TRUE(score);
+
+    std::vector<Measure*> measures;
+    for (Measure* m = score->firstMeasure(); m && measures.size() < 8; m = m->nextMeasure()) {
+        measures.push_back(m);
+    }
+    ASSERT_EQ(measures.size(), 8u);
+
+    // Eight equal measures: six in one system, two in the next
+    score->startCmd(TranslatableString::untranslatable("Fit music reflow tests"));
+    score->undoRemoveAllLocks();
+    score->makeIntoSystem(measures[0], measures[5]);
+    score->makeIntoSystem(measures[6], measures[7]);
+    score->endCmd();
+    ASSERT_EQ(measures[5]->system(), measures[0]->system());
+    ASSERT_EQ(measures[7]->system(), measures[6]->system());
+    ASSERT_NE(measures[6]->system(), measures[0]->system());
+    EXPECT_GT(measures[7]->width(), 2.0 * measures[5]->width());
+    EXPECT_GT(measures[5]->naturalWidth(), 0.0);
+    EXPECT_NEAR(measures[7]->naturalWidth(), measures[5]->naturalWidth(), 0.01 * measures[5]->naturalWidth());
+
+    selectRange(score, measures.front(), measures.back());
+
+    FitMusicOptions options;
+    options.relativeMode = true;
+    options.relativeDelta = 0;
+    options.smoothing = true;
+
+    score->startCmd(TranslatableString::untranslatable("Fit music reflow tests"));
+    EXPECT_TRUE(score->fitMusicReflow(options));
+    score->endCmd();
+
+    const std::set<std::pair<int, int> > expected { { measures[0]->index(), measures[3]->index() },
+                                                    { measures[4]->index(), measures[7]->index() } };
+    EXPECT_EQ(lockRanges(score), expected);
+
+    delete score;
+    MScore::useRead302InTestMode = useRead302;
+}

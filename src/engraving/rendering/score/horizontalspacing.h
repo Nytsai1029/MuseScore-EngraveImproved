@@ -53,6 +53,7 @@ public:
                                               bool overrideMinMeasureWidth = false, double spacingRatio = 0.0,
                                               bool willBeJustified = true);
     static double updateSpacingForLastAddedMeasure(System* system, bool startOfContinuousLayoutRegion = false);
+    static void recordNaturalWidths(System* system);
     static void squeezeSystemToFit(System* system, double& curSysWidth, double targetSysWidth);
     static void justifySystem(System* system, double curSysWidth, double targetSystemWidth);
     static double computeAdaptiveSpacingRatio(System* system, double targetSystemWidth);

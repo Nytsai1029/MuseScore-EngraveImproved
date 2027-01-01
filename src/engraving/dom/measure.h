@@ -221,6 +221,12 @@ public:
     double userStretch() const;
     void setUserStretch(double v) { m_userStretch = v; }
 
+    //! The width that the music of the measure asks for: before its system is squeezed or stretched to the page
+    //! width, and without what only its place in the system adds (the system header, courtesy signs).
+    //! 0 as long as the measure was not laid out in a page view
+    double naturalWidth() const { return m_naturalWidth; }
+    void setNaturalWidth(double v) { m_naturalWidth = v; }
+
     void computeTicks();
     Fraction anacrusisOffset() const;
     Fraction maxTicks() const;
@@ -396,6 +402,7 @@ private:
     Measure* m_mmRest = nullptr; // multi measure rest which replaces a measure range
 
     double m_userStretch = 0.0;
+    double m_naturalWidth = 0.0;
 
     Fraction m_timesig;
 

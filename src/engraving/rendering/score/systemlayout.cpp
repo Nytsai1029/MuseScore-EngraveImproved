@@ -437,6 +437,7 @@ System* SystemLayout::collectSystem(LayoutContext& ctx)
     }
 
     system->setSpacingExcess(curSysWidth - targetSystemWidth);
+    HorizontalSpacing::recordNaturalWidths(system);
 
     if (curSysWidth > targetSystemWidth) {
         HorizontalSpacing::squeezeSystemToFit(system, curSysWidth, targetSystemWidth);

@@ -489,6 +489,24 @@ double HorizontalSpacing::updateSpacingForLastAddedMeasure(System* system, bool 
     return ctx.xCur;
 }
 
+//! To be called when the system has its spacing, before it is made to fit the page: see Measure::naturalWidth
+void HorizontalSpacing::recordNaturalWidths(System* system)
+{
+    for (MeasureBase* mb : system->measures()) {
+        if (!mb->isMeasure()) {
+            continue;
+        }
+        Measure* measure = toMeasure(mb);
+        double width = measure->width();
+        for (const Segment& segment : measure->segments()) {
+            if (segment.header() || segment.trailer()) {
+                width -= segment.width();
+            }
+        }
+        measure->setNaturalWidth(width);
+    }
+}
+
 void HorizontalSpacing::squeezeSystemToFit(System* system, double& curSysWidth, double targetSysWidth)
 {
     TRACEFUNC;

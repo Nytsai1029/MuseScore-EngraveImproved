@@ -4498,8 +4498,8 @@ void Score::addRemoveSystemLocks(int interval, bool lock)
 //   fitMusicReflow
 //    Distributes the selected region of measures evenly across a number of
 //    systems, balancing each system's width sum ("grey level"), then locks
-//    the resulting systems. Reuses the already-computed measure widths; does
-//    not recompute note-level spacing or change pitches/durations.
+//    the resulting systems. Compares the natural widths of the measures: the
+//    final widths of a full system always add up to the page width.
 //    Returns true if a reflow was applied.
 //---------------------------------------------------------
 
@@ -4519,8 +4519,9 @@ bool Score::fitMusicReflow(const FitMusicOptions& options)
     std::vector<double> widths;
     for (MeasureBase* mb = startMeasure; mb; mb = mmrests ? mb->nextMM() : mb->next()) {
         if (mb->isMeasure()) {
+            const double naturalWidth = toMeasure(mb)->naturalWidth();
             cells.push_back(mb);
-            widths.push_back(mb->width());
+            widths.push_back(naturalWidth > 0.0 ? naturalWidth : mb->width());
         }
         if (mb == endMeasure) {
             break;
