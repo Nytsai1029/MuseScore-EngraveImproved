@@ -397,11 +397,14 @@ protected:
     void expectOneWarning(const std::string& expectedTitle, IInteractive::Button defaultButton, IInteractive::Button answer)
     {
         EXPECT_CALL(*m_interactive, warningSync(_, _, _, _, _, _))
-        .WillOnce([=](const std::string& title, const IInteractive::Text& text, const IInteractive::ButtonDatas&, int defBtn,
+        .WillOnce([=](const std::string& title, const IInteractive::Text& text, const IInteractive::ButtonDatas& buttons, int defBtn,
                       const IInteractive::Options&, const std::string&) {
             EXPECT_EQ(title, expectedTitle);
             EXPECT_NE(text.text.find("/tmp/score.msdz"), std::string::npos);
             EXPECT_EQ(defBtn, int(defaultButton));
+            for (const IInteractive::ButtonData& button : buttons) {
+                EXPECT_EQ(button.accent, button.btn == int(defaultButton)); // the accented one has the focus
+            }
             return IInteractive::Result(int(answer));
         });
     }

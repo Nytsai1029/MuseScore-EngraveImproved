@@ -98,9 +98,13 @@ RetVal<muse::io::path_t> OpenSaveProjectScenario::askLocalPath(INotationProjectP
 
 bool OpenSaveProjectScenario::askIfUserAgreesToReplaceMsdz(const muse::io::path_t& msdzPath) const
 {
+    //! NOTE The accented button has the keyboard focus when the dialog opens
+    IInteractive::ButtonData cancelButton = interactive()->buttonData(IInteractive::Button::Cancel);
+    cancelButton.accent = true;
+
     IInteractive::ButtonDatas buttons = {
-        interactive()->buttonData(IInteractive::Button::Cancel),
-        IInteractive::ButtonData(IInteractive::Button::Ok, muse::trc("project/save", "Replace"), true)
+        cancelButton,
+        IInteractive::ButtonData(IInteractive::Button::Ok, muse::trc("project/save", "Replace"))
     };
 
     IInteractive::Result result = interactive()->warningSync(
