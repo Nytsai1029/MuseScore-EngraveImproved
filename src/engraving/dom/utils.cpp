@@ -1939,6 +1939,21 @@ bool isElementInFretBox(const EngravingItem* item)
     return false;
 }
 
+void forEachChordWithGraceNotesBeforeBarline(const Measure* measure, const std::function<void(Chord*)>& func)
+{
+    const Measure* nextMeasure = measure ? measure->nextMeasure() : nullptr;
+    const Segment* firstCr = nextMeasure ? nextMeasure->first(SegmentType::ChordRest) : nullptr;
+    if (!firstCr || !firstCr->rtick().isZero()) {
+        return;
+    }
+
+    for (EngravingItem* item : firstCr->elist()) {
+        if (item && item->isChord() && toChord(item)->placeGraceNotesBeforeBarline()) {
+            func(toChord(item));
+        }
+    }
+}
+
 void forEachItem(Score* score, const std::function<void(EngravingItem*)>& func)
 {
     std::unordered_set<const EngravingItem*> seen;

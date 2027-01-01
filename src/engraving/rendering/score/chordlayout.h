@@ -110,7 +110,7 @@ public:
     static void repositionGraceNotesAfter(Segment* segment, size_t tracks);
     static void repositionGraceNotesBeforeBarline(Measure* measure);
     static void appendGraceNotes(Chord* chord);
-    static void appendIncomingGraceNotesBeforeBarline(Measure* measure, Measure* nextMeasure);
+    static void appendIncomingGraceNotesBeforeBarline(Measure* measure);
     static void clearLineAttachPoints(Measure* measure);
     static void updateLineAttachPoints(Chord* chord, bool isFirstInMeasure, LayoutContext& ctx);
     static void updateTiesIntoNextMeasure(Measure* measure);

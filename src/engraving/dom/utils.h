@@ -137,6 +137,10 @@ extern bool isValidBarLineForRepeatSection(const Segment* firstSeg, const Segmen
 
 extern bool isElementInFretBox(const EngravingItem* item);
 
+//! The chords at the start of the next measure whose grace notes stand before the end barline of this one
+//! (see Chord::placeGraceNotesBeforeBarline). Those grace notes are laid out with this measure
+extern void forEachChordWithGraceNotesBeforeBarline(const Measure* measure, const std::function<void(Chord*)>& func);
+
 //! Every item of the score, spanners and what multimeasure rests hide included
 extern void forEachItem(Score* score, const std::function<void(EngravingItem*)>& func);
 } // namespace mu::engraving

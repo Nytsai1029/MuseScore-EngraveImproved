@@ -3290,7 +3290,7 @@ void ChordLayout::appendGraceNotes(Chord* chord)
     }
 }
 
-void ChordLayout::appendIncomingGraceNotesBeforeBarline(Measure* measure, Measure* nextMeasure)
+void ChordLayout::appendIncomingGraceNotesBeforeBarline(Measure* measure)
 {
     Segment* barlineSeg = measure->findSegmentR(SegmentType::EndBarLine, measure->ticks());
     if (!barlineSeg) {
@@ -3300,22 +3300,10 @@ void ChordLayout::appendIncomingGraceNotesBeforeBarline(Measure* measure, Measur
         return;
     }
 
-    Segment* firstCr = nextMeasure->first(SegmentType::ChordRest);
-    if (!firstCr || !firstCr->rtick().isZero()) {
-        return;
-    }
-
-    for (EngravingItem* el : firstCr->elist()) {
-        if (!el || !el->isChord()) {
-            continue;
-        }
-        Chord* chord = toChord(el);
-        if (!chord->placeGraceNotesBeforeBarline()) {
-            continue;
-        }
+    forEachChordWithGraceNotesBeforeBarline(measure, [barlineSeg](Chord* chord) {
         GraceNotesGroup& gnb = chord->graceNotesBefore();
         if (gnb.empty()) {
-            continue;
+            return;
         }
         const track_idx_t track = chord->track();
         gnb.setAppendedSegment(barlineSeg);
@@ -3323,10 +3311,10 @@ void ChordLayout::appendIncomingGraceNotesBeforeBarline(Measure* measure, Measur
         if (item && item->isGraceNotesGroup() && item != &gnb) {
             // Slot already taken (e.g. grace-after of the previous measure). Keep appendedSegment
             // so this group can still be laid out against the barline.
-            continue;
+            return;
         }
         barlineSeg->preAppend(&gnb, track);
-    }
+    });
 }
 
 void ChordLayout::repositionGraceNotesBeforeBarline(Measure* measure)
@@ -3344,22 +3332,10 @@ void ChordLayout::repositionGraceNotesBeforeBarline(Measure* measure)
         return;
     }
 
-    Segment* firstCr = nextMeasure->first(SegmentType::ChordRest);
-    if (!firstCr || !firstCr->rtick().isZero()) {
-        return;
-    }
-
-    for (EngravingItem* el : firstCr->elist()) {
-        if (!el || !el->isChord()) {
-            continue;
-        }
-        Chord* chord = toChord(el);
-        if (!chord->placeGraceNotesBeforeBarline()) {
-            continue;
-        }
+    forEachChordWithGraceNotesBeforeBarline(measure, [&](Chord* chord) {
         GraceNotesGroup& gnb = chord->graceNotesBefore();
         if (gnb.appendedSegment() != barlineSeg) {
-            continue;
+            return;
         }
         Segment* parentSeg = chord->segment();
         const bool sameSystem = parentSeg && parentSeg->system() == barlineSys;
@@ -3381,7 +3357,7 @@ void ChordLayout::repositionGraceNotesBeforeBarline(Measure* measure)
                 }
             }
         }
-    }
+    });
 }
 
 /* Grace-notes-after have the special property of belonging to

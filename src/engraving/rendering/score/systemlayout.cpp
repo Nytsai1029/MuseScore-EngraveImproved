@@ -63,6 +63,7 @@
 #include "dom/tremolosinglechord.h"
 #include "dom/tremolotwochord.h"
 #include "dom/tuplet.h"
+#include "dom/utils.h"
 #include "dom/volta.h"
 
 #include "musicshapelayout.h"
@@ -1225,20 +1226,10 @@ void SystemLayout::layoutSystemElements(System* system, LayoutContext& ctx)
         Measure* lastMeasure = elementsToLayout.measures.back();
         Measure* nextMeasure = lastMeasure->nextMeasure();
         if (nextMeasure && nextMeasure->system() != system) {
-            Segment* firstCr = nextMeasure->first(SegmentType::ChordRest);
-            if (firstCr && firstCr->rtick().isZero()) {
-                for (EngravingItem* el : firstCr->elist()) {
-                    if (!el || !el->isChord()) {
-                        continue;
-                    }
-                    Chord* chord = toChord(el);
-                    if (!chord->placeGraceNotesBeforeBarline()) {
-                        continue;
-                    }
-                    GraceNotesGroup& gnb = chord->graceNotesBefore();
-                    TLayout::layoutGraceNotesGroup2(&gnb, gnb.mutldata());
-                }
-            }
+            forEachChordWithGraceNotesBeforeBarline(lastMeasure, [](Chord* chord) {
+                GraceNotesGroup& gnb = chord->graceNotesBefore();
+                TLayout::layoutGraceNotesGroup2(&gnb, gnb.mutldata());
+            });
         }
     }
 
@@ -1676,37 +1667,26 @@ void SystemLayout::createSkylines(const ElementsToLayout& elementsToLayout, Layo
                     if (bl && bl->addToSkyline()) {
                         skyline.add(bl->shape().translated(bl->pos() + p + bl->staffOffset()));
                     }
-                    Measure* nextMeasure = m->nextMeasure();
-                    Segment* firstCr = nextMeasure ? nextMeasure->first(SegmentType::ChordRest) : nullptr;
-                    if (firstCr && firstCr->rtick().isZero()) {
-                        for (EngravingItem* el : firstCr->elist()) {
-                            if (!el || !el->isChord()) {
-                                continue;
-                            }
-                            Chord* chord = toChord(el);
-                            if (chord->staffIdx() != staffIdx && chord->vStaffIdx() != staffIdx) {
-                                continue;
-                            }
-                            if (!chord->placeGraceNotesBeforeBarline()) {
-                                continue;
-                            }
-                            GraceNotesGroup& gnb = chord->graceNotesBefore();
-                            if (gnb.appendedSegment() != &s) {
-                                continue;
-                            }
-                            Segment* parentSeg = chord->segment();
-                            if (!parentSeg || !parentSeg->system() || parentSeg->system() == system) {
-                                continue;
-                            }
-                            skyline.add(gnb.shape().translate(gnb.pos() + p + chord->staffOffset()));
-                            if (!gnb.empty()) {
-                                Beam* beam = gnb.front()->beam();
-                                if (beam && beam->elements().front() == gnb.front()) {
-                                    beam->addSkyline(skyline);
-                                }
+                    forEachChordWithGraceNotesBeforeBarline(m, [&](Chord* chord) {
+                        if (chord->staffIdx() != staffIdx && chord->vStaffIdx() != staffIdx) {
+                            return;
+                        }
+                        GraceNotesGroup& gnb = chord->graceNotesBefore();
+                        if (gnb.appendedSegment() != &s) {
+                            return;
+                        }
+                        Segment* parentSeg = chord->segment();
+                        if (!parentSeg || !parentSeg->system() || parentSeg->system() == system) {
+                            return;
+                        }
+                        skyline.add(gnb.shape().translate(gnb.pos() + p + chord->staffOffset()));
+                        if (!gnb.empty()) {
+                            Beam* beam = gnb.front()->beam();
+                            if (beam && beam->elements().front() == gnb.front()) {
+                                beam->addSkyline(skyline);
                             }
                         }
-                    }
+                    });
                 } else if (s.isType(SegmentType::TimeSigType)) {
                     TimeSig* ts = toTimeSig(s.element(staffIdx * VOICES));
                     if (ts && ts->addToSkyline() && ts->showOnThisStaff()) {

@@ -44,6 +44,7 @@
 #include "dom/tie.h"
 #include "dom/timesig.h"
 #include "dom/tuplet.h"
+#include "dom/utils.h"
 
 using namespace mu::engraving;
 using namespace mu::engraving::rendering::score;
@@ -144,29 +145,16 @@ static double hungGraceLeftmostExtraMM(const Segment* seg)
     if (!seg || !seg->isEndBarLineType()) {
         return 0.0;
     }
-    const Measure* measure = seg->measure();
-    const Measure* nextMeasure = measure ? measure->nextMeasure() : nullptr;
-    const Segment* firstCr = nextMeasure ? nextMeasure->first(SegmentType::ChordRest) : nullptr;
-    if (!firstCr || !firstCr->rtick().isZero()) {
-        return 0.0;
-    }
 
     double extraMM = 0.0;
-    for (const EngravingItem* el : firstCr->elist()) {
-        if (!el || !el->isChord()) {
-            continue;
-        }
-        const Chord* chord = toChord(el);
-        if (!chord->placeGraceNotesBeforeBarline()) {
-            continue;
-        }
+    forEachChordWithGraceNotesBeforeBarline(seg->measure(), [&](const Chord* chord) {
         const GraceNotesGroup& gnb = chord->graceNotesBefore();
         if (gnb.empty() || gnb.appendedSegment() != seg) {
-            continue;
+            return;
         }
         const Chord* leftmost = gnb.front();
         extraMM = std::max(extraMM, double(leftmost->extraLeadingSpace().toMM(leftmost->spatium())));
-    }
+    });
     return extraMM;
 }
 

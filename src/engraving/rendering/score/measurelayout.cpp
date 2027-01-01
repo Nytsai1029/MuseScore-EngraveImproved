@@ -1156,9 +1156,7 @@ void MeasureLayout::updateGraceNotes(Measure* measure, LayoutContext& ctx)
         }
     }
 
-    if (Measure* nextMeasure = measure->nextMeasure()) {
-        ChordLayout::appendIncomingGraceNotesBeforeBarline(measure, nextMeasure);
-    }
+    ChordLayout::appendIncomingGraceNotesBeforeBarline(measure);
 
     // Layout grace note groups
     for (Segment& s : measure->segments()) {
@@ -1173,29 +1171,18 @@ void MeasureLayout::updateGraceNotes(Measure* measure, LayoutContext& ctx)
     }
 
     // Incoming before-barline groups that could not occupy the preAppended slot still need layout.
-    if (Measure* nextMeasure = measure->nextMeasure()) {
-        Segment* barlineSeg = measure->findSegmentR(SegmentType::EndBarLine, measure->ticks());
-        Segment* firstCr = nextMeasure->first(SegmentType::ChordRest);
-        if (barlineSeg && firstCr && firstCr->rtick().isZero()) {
-            for (EngravingItem* el : firstCr->elist()) {
-                if (!el || !el->isChord()) {
-                    continue;
-                }
-                Chord* chord = toChord(el);
-                if (!chord->placeGraceNotesBeforeBarline()) {
-                    continue;
-                }
-                GraceNotesGroup& gnb = chord->graceNotesBefore();
-                if (gnb.empty() || gnb.appendedSegment() != barlineSeg) {
-                    continue;
-                }
-                if (barlineSeg->preAppendedItem(chord->track()) == &gnb) {
-                    continue;
-                }
-                TLayout::layoutGraceNotesGroup(&gnb, ctx);
-                gnb.addToShape();
+    if (Segment* barlineSeg = measure->findSegmentR(SegmentType::EndBarLine, measure->ticks())) {
+        forEachChordWithGraceNotesBeforeBarline(measure, [&](Chord* chord) {
+            GraceNotesGroup& gnb = chord->graceNotesBefore();
+            if (gnb.empty() || gnb.appendedSegment() != barlineSeg) {
+                return;
             }
-        }
+            if (barlineSeg->preAppendedItem(chord->track()) == &gnb) {
+                return;
+            }
+            TLayout::layoutGraceNotesGroup(&gnb, ctx);
+            gnb.addToShape();
+        });
     }
 }
 
