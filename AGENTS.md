@@ -9,7 +9,7 @@ A fork of **MuseScore Studio** ("MuseScore Engrave Improved") focused on finer e
 app built with CMake + Ninja. Most fork work lives in the **engraving** and **notation** modules.
 
 - Fork-edited scores are saved as `.msdz` (upstream uses `.mscz`) to keep fork-specific data distinct.
-- The maintainer writes specs and commit messages in Chinese. Reply in the language the user writes in.
+- The maintainer writes specs in Chinese. Reply in the language the user writes in.
 
 ## How to approach a task
 
@@ -164,9 +164,12 @@ maintainer runs the app in zh_CN, so an untranslated string shows up as English 
 
 ## Commits and PRs
 
-- **Subject format:** `类型：结果`, in Chinese, describing the user-visible outcome. Prefixes in use: `新增`
-  (feature), `修正` / `修复` (fix), `文档` (docs), `构建` (build), `测试` (tests), `i18n`. Examples:
-  `修正：换行后挂起装饰音不再错位`, `新增：样式中可开启提示性变音记号`.
+- **Message format:** English [Conventional Commits](https://www.conventionalcommits.org/), subject and body:
+  `type(scope): outcome`, describing the user-visible outcome. Types: `feat`, `fix`, `refactor`, `perf`, `docs`,
+  `build`, `test`, `i18n`, `chore`. The scope is the module (`engraving`, `notation`, `appshell`, …); leave it out
+  when a change spans several. Examples: `fix(engraving): keep hanging grace notes in place after a line break`,
+  `feat(engraving): add a style option for courtesy accidentals`. Older commits have Chinese subjects
+  (`类型：结果`); do not copy that format and do not rewrite them.
 - One change per commit. Check `git status --short` and `git diff --stat`, then stage only related files.
 - **Commit on `main`.** Work goes directly onto `main`; do not create a branch or open a PR unless explicitly
   asked.
