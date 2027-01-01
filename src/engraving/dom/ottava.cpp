@@ -168,6 +168,33 @@ bool OttavaSegment::isUserModified() const
     return TextLineBaseSegment::isUserModified();
 }
 
+void OttavaSegment::reset()
+{
+    for (int pointIndex = 0; pointIndex < MAX_TURNING_POINTS; ++pointIndex) {
+        undoResetProperty(turningPointOffsetPid(pointIndex));
+    }
+    TextLineBaseSegment::reset();
+}
+
+void OttavaSegment::spatiumChanged(double oldValue, double newValue)
+{
+    TextLineBaseSegment::spatiumChanged(oldValue, newValue);
+    scaleTurningPointOffsets(newValue / oldValue);
+}
+
+void OttavaSegment::localSpatiumChanged(double oldValue, double newValue)
+{
+    TextLineBaseSegment::localSpatiumChanged(oldValue, newValue);
+    scaleTurningPointOffsets(newValue / oldValue);
+}
+
+void OttavaSegment::scaleTurningPointOffsets(double scale)
+{
+    for (PointF& offset : m_turningPointOffsets) {
+        offset *= scale;
+    }
+}
+
 int OttavaSegment::gripsCount() const
 {
     return LineSegment::gripsCount() + turningPointsCount();

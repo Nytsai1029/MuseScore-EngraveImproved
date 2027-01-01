@@ -102,6 +102,10 @@ public:
     bool setProperty(Pid propertyId, const PropertyValue&) override;
     PropertyValue propertyDefault(Pid propertyId) const override;
     bool isUserModified() const override;
+    void reset() override;
+
+    void spatiumChanged(double oldValue, double newValue) override;
+    void localSpatiumChanged(double oldValue, double newValue) override;
 
     int gripsCount() const override;
     std::vector<PointF> gripsPositions(const EditData&) const override;
@@ -129,6 +133,7 @@ private:
     bool mainLineRange(int& startPointIndex, int& endPointIndex) const;
     PointF turningPointBasePosition(int pointIndex) const;
     bool isTurningPointGrip(Grip grip) const;
+    void scaleTurningPointOffsets(double scale);
 
     void rebaseOffsetsOnAnchorChanged(Grip grip, const PointF& oldPos, System* sys) override;
 
