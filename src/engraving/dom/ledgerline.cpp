@@ -25,7 +25,6 @@
 #include "chord.h"
 #include "measure.h"
 #include "score.h"
-#include "system.h"
 #include "undo.h"
 
 #include "log.h"
@@ -56,9 +55,8 @@ LedgerLine::~LedgerLine()
 
 PointF LedgerLine::pagePos() const
 {
-    System* system = chord()->measure()->system();
-    double yp = y() + system->staff(staffIdx())->y() + system->y();
-    return PointF(pageX(), yp);
+    // Both the position of the line and the one of the chord have the offset of the staff
+    return chord()->pagePos() + pos() - staffOffset();
 }
 
 //---------------------------------------------------------

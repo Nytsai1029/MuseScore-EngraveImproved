@@ -34,6 +34,7 @@
 #include "dom/factory.h"
 #include "dom/key.h"
 #include "dom/layoutbreak.h"
+#include "dom/ledgerline.h"
 #include "dom/masterscore.h"
 #include "dom/measure.h"
 #include "dom/mscore.h"
@@ -796,6 +797,54 @@ static void addLineBreak(Score* score, Measure* measure)
     lb->setTrack(0);
     lb->setParent(measure);
     score->undoAddElement(lb);
+}
+
+//! The ledger lines belong to the grace note, which is not in the system of its main note
+TEST_F(Engraving_NoteTests, graceBeforeBarlineAcrossSystemHasItsLedgerLines)
+{
+    for (double staffOffset : { 0.0, 1.0 }) {
+        SCOPED_TRACE(staffOffset);
+        MasterScore* score = ScoreRW::readScore(NOTE_DATA_DIR + u"grace-before-barline.mscx");
+        ASSERT_TRUE(score);
+        score->staff(0)->staffType(Fraction(0, 1))->setYoffset(Spatium(staffOffset));
+
+        Measure* m1 = score->firstMeasure();
+        Measure* m2 = m1->nextMeasure();
+        ASSERT_TRUE(m2);
+        Chord* principal = chordAtMeasureStart(m2);
+        ASSERT_TRUE(principal);
+
+        Note* note = score->setGraceNote(principal, 88, NoteType::ACCIACCATURA, Constants::DIVISION / 2);
+        ASSERT_TRUE(note);
+        Chord* grace = note->chord();
+        grace->undoChangeProperty(Pid::GRACE_BEFORE_BARLINE, true);
+
+        auto distancesToNote = [&]() {
+            std::vector<PointF> distances;
+            for (const LedgerLine* line : grace->ledgerLines()) {
+                distances.push_back(line->pagePos() - note->pagePos());
+            }
+            return distances;
+        };
+
+        score->doLayout();
+        ASSERT_EQ(m1->system(), m2->system());
+        const std::vector<PointF> expected = distancesToNote();
+        ASSERT_EQ(expected.size(), 3u);
+
+        addLineBreak(score, m1);
+        score->doLayout();
+        ASSERT_NE(m1->system(), m2->system());
+        const std::vector<PointF> actual = distancesToNote();
+        ASSERT_EQ(actual.size(), expected.size());
+        for (size_t i = 0; i < actual.size(); ++i) {
+            SCOPED_TRACE(i);
+            EXPECT_NEAR(actual[i].x(), expected[i].x(), 1e-6);
+            EXPECT_NEAR(actual[i].y(), expected[i].y(), 1e-6);
+        }
+
+        delete score;
+    }
 }
 
 TEST_F(Engraving_NoteTests, graceBeforeBarlineAcrossSystem)
