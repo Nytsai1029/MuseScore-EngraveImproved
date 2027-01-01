@@ -90,15 +90,6 @@ jobs:
         fi
         BUILD_NUMBER=$(cat ./build.artifacts/env/build_number.env)
 
-        DO_UPDATE_TS='false'
-        if [[ "$BUILD_MODE" == "testing" || "$BUILD_MODE" == "stable" ]]; then
-          DO_UPDATE_TS='true'
-          if [ -z "${{ secrets.TRANSIFEX_API_TOKEN }}" ]; then
-            echo "::warning::TRANSIFEX_API_TOKEN is empty; updating .ts files disabled"
-            DO_UPDATE_TS='false'
-          fi
-        fi
-
         DO_PLACEHOLDER_TRANSLATIONS='false'
         if [[ "$BUILD_MODE" == "nightly" || "$BUILD_MODE" == "devel" ]]; then
           DO_PLACEHOLDER_TRANSLATIONS='true'
@@ -145,7 +136,6 @@ jobs:
         echo "github.repository: ${{ github.repository }}"
         echo "BUILD_MODE=$BUILD_MODE" | tee -a $GITHUB_ENV
         echo "BUILD_NUMBER=$BUILD_NUMBER" | tee -a $GITHUB_ENV
-        echo "DO_UPDATE_TS=$DO_UPDATE_TS" | tee -a $GITHUB_ENV
         echo "DO_PLACEHOLDER_TRANSLATIONS=$DO_PLACEHOLDER_TRANSLATIONS" | tee -a $GITHUB_ENV
         echo "DO_UPLOAD_SYMBOLS=$DO_UPLOAD_SYMBOLS" | tee -a $GITHUB_ENV
         echo "SENTRY_PROJECT=$SENTRY_PROJECT" | tee -a $GITHUB_ENV
@@ -194,12 +184,6 @@ jobs:
         POSTPROCESS_LAUNCHER: "python3 -X utf8"
       run: |
         bash ./tools/translations/run_lupdate.sh
-    - name: Update .ts files (tx pull)
-      if: env.DO_UPDATE_TS == 'true'
-      uses: cbjeukendrup/cli-action@windows
-      with:
-        token: ${{ secrets.TRANSIFEX_API_TOKEN }}
-        args: "pull -f"
     - name: Build
       shell: cmd
       run: |

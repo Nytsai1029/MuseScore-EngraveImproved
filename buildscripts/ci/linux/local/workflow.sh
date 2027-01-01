@@ -1,8 +1,6 @@
 #!/usr/bin/env bash
 #This is an imitation of a workflow to run it locally for testing and debugging purposes
 
-TRANSIFEX_API_TOKEN="123"
-
 github_run_id=42
 GITHUB_ENV=""
 DO_SETUP='true'
@@ -13,15 +11,6 @@ DO_SETUP='true'
     #   run: |
         bash ./buildscripts/ci/tools/make_build_mode_env.sh -e workflow_dispatch -m testing
         BUILD_MODE=$(cat ./build.artifacts/env/build_mode.env)
-
-        DO_UPDATE_TS='false'
-        if [[ "$BUILD_MODE" == "testing" || "$BUILD_MODE" == "stable" ]]; then 
-            DO_UPDATE_TS='true'
-            if [ -z "${TRANSIFEX_API_TOKEN}" ]; then 
-              echo "warning: not set TRANSIFEX_API_TOKEN, update .ts disabled" 
-              DO_UPDATE_TS='false'
-            fi 
-        fi
 
         DO_PLACEHOLDER_TRANSLATIONS='false'
         if [[ "$BUILD_MODE" == "nightly" || "$BUILD_MODE" == "devel" ]]; then
@@ -38,14 +27,6 @@ fi
 #    - name: Generate _en.ts files
 #      run: |
         bash ./tools/translations/run_lupdate.sh
-
-#    - name: Update .ts files
-#      if: env.DO_UPDATE_TS == 'true'
-if [ $DO_UPDATE_TS == 'true' ]; then
-#      run: |
-        bash ./buildscripts/ci/translation/tx_install.sh -t ${TRANSIFEX_API_TOKEN} -s linux
-        bash ./buildscripts/ci/translation/tx_pull.sh
-fi        
 
     # - name: Generate placeholder.ts files
     #   if: env.DO_PLACEHOLDER_TRANSLATIONS == 'true'

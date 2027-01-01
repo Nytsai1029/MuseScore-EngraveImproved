@@ -51,8 +51,8 @@ run_indented() {
     "$@" > >(sed 's/^/    /') 2> >(sed 's/^/    /' >&2)
 }
 
-# We only need to update one ts file per "resource", that will be sent to Transifex.
-# We get .ts files for other languages from Transifex.
+# Only the English .ts files are updated here. The Chinese translations are edited by hand,
+# and the .ts files for other languages are those of MuseScore Studio.
 
 # musescore
 echo "MuseScore:"

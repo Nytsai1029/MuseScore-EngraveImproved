@@ -64,5 +64,5 @@ ninja -C build.debug translations   # builds the .qm files
 ninja -C build.debug install        # puts them into the app, which reads them at startup
 ```
 
-Commit `musescore_en.ts` and `musescore_zh_CN.ts` together with the code. All other `.ts` files come from Transifex:
-leave them alone.
+Commit `musescore_en.ts` and `musescore_zh_CN.ts` together with the code. All other `.ts` files are those of MuseScore
+Studio: leave them alone.

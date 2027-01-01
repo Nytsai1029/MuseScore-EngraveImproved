@@ -75,7 +75,8 @@ Report warnings of the environment as such, not as failures. If a test target ca
 
 Every user-facing string is translatable, in sync with `share/locale/musescore_en.ts`, and translated into Simplified
 Chinese in `share/locale/musescore_zh_CN.ts`: the maintainer runs the app in zh_CN. Never edit `musescore_en.ts` by
-hand, and never touch the files of other languages, which come from Transifex. `update-translations` has the steps.
+hand, and never touch the files of other languages, which are those of MuseScore Studio. `update-translations` has the
+steps.
 
 ## Gotchas
 
