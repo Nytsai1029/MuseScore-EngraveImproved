@@ -8,7 +8,7 @@
 #            1 - the app crashed or exited during startup
 #            2 - the check itself could not be run
 
-APP_DIR="MuseScore"
+APP_DIR=""
 SYMBOLS_DIR="build.release"
 OUT_DIR="build.startup_check"
 TIMEOUT_SEC=90
@@ -23,6 +23,9 @@ while [[ "$#" -gt 0 ]]; do
     esac
     shift
 done
+
+# The build adds the version and the architecture to the name of the AppDir
+if [ -z "$APP_DIR" ]; then APP_DIR="$(cat "$SYMBOLS_DIR/PREFIX.txt")"; fi
 
 APP_BIN="$(find "$APP_DIR/bin" -maxdepth 1 -type f -name "mscore4portable*" -print -quit 2>/dev/null)"
 if [ -z "$APP_BIN" ]; then
