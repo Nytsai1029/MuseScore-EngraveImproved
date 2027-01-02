@@ -5,15 +5,17 @@
 <h1 align="center">MuseScore Engrave Improved</h1>
 
 <p align="center">
-  An alpha fork of MuseScore Studio 4.6.5 for finer engraving control, cleaner score spacing, an engraving-first Atelier workspace, and predictable PDF/image output.
+  A fork of MuseScore Studio 4.6.5, now in beta, for finer engraving control, cleaner score spacing, an engraving-first Atelier workspace, and predictable PDF/image output.
 </p>
 
 <p align="center">
   <a href="README.zh-CN.md">简体中文</a>
   ·
+  <a href="https://github.com/Nytsai1029/MuseScore-EngraveImproved/releases">Releases</a>
+  ·
   <a href="examples/">Examples</a>
   ·
-  <a href="docs/releases/alpha.md">Alpha Notice</a>
+  <a href="docs/releases/beta.md">Beta Notice</a>
   ·
   <a href="LICENSE.txt">License</a>
 </p>
@@ -22,16 +24,16 @@
   <img alt="C++" src="https://img.shields.io/badge/C%2B%2B-17-00599c">
   <img alt="Qt" src="https://img.shields.io/badge/Qt-6-41cd52">
   <img alt="Platforms" src="https://img.shields.io/badge/platforms-macOS%20%7C%20Windows%20%7C%20Linux-blue">
-  <img alt="Status" src="https://img.shields.io/badge/status-alpha-ea580c">
+  <img alt="Status" src="https://img.shields.io/badge/status-beta-ea580c">
   <img alt="License" src="https://img.shields.io/badge/license-GPL--3.0--only-16a34a">
 </p>
 
 > [!WARNING]
-> **Alpha software:** This is a personal, unstable development build, primarily developed and tested on macOS (Windows and Linux receive less testing). Features, UI, and `.msdz` format details may still change. Always keep backups of important scores and fonts, and review exported PDF/PNG output before publication.
+> **Beta software:** This is a personal project and not yet a stable release. It is primarily developed and tested on macOS (Windows and Linux receive less testing). Features, UI, and `.msdz` format details may still change. Always keep backups of important scores and fonts, and review exported PDF/PNG output before publication.
 
 ## Example Score
 
-The [`examples/`](examples/) directory includes an engraving showcase ([`Träumerei.msdz`](examples/Tr%C3%A4umerei.msdz)) alongside a 360 DPI reference PNG ([`Träumerei.png`](examples/Tr%C3%A4umerei.png)) exported directly from the current alpha build.
+The [`examples/`](examples/) directory includes an engraving showcase ([`Träumerei.msdz`](examples/Tr%C3%A4umerei.msdz)) alongside a 360 DPI reference PNG ([`Träumerei.png`](examples/Tr%C3%A4umerei.png)) exported directly from the app.
 
 <p align="center">
   <a href="examples/">
@@ -56,11 +58,17 @@ The goal is not to turn MuseScore into a completely different notation program. 
 - **Horizontal spacing:** density-adaptive spacing (Japanese engraving style), equal spacing for equal note values, fine-grained accidental and key-signature spacing, ledger-line-aware spacing, and cross-staff beam spacing controls.
 - **Ties, slurs & lines:** three-anchor tie span curves, position-based tie endpoint tuning, rounded tie tips, key/time-signature clearance, free control-point dragging with auto placement off, draggable laissez vibrer lines, and broken/shaped ottava and line editing with anchor-aligned Shift-drag.
 - **Notes, beams, stems & ledger lines:** custom beam positioning and interval-specific slant rules, position-based stem length control, automatic ledger-line shortening and collision avoidance (adjacent noteheads and stems), and hiding individual ledger lines without disturbing layout.
-- **Dynamics, text & clarity:** automatic SMuFL precomposed combined dynamics (`mf`, `pp`, etc.), SMuFL parenthesized accidentals, barline masking for text and lines, slanted hairpins with vertical ends, slanted expression/staff text, text letter spacing (tracking), editable hand symbols, and alignment guides.
+- **Note spacing tool:** drag handles in Engrave mode to adjust the space between notes, with snapping to equal distances.
+- **Dynamics, text & clarity:** automatic SMuFL precomposed combined dynamics (`mf`, `pp`, etc.), SMuFL parenthesized accidentals, barline masking for text and lines, slanted hairpins with vertical ends, slanted expression/staff text, text letter spacing (tracking), editable hand symbols, text in the middle of tempo, dynamic, and text lines, and alignment guides.
+
+### Custom Symbols
+
+- Draw symbols in the symbol editor, keep them in a library, and enter them by click or by name with Shift+P. Noteheads, clusters, boxes, technique lines, and duration brackets can be customized too.
+- Style the ends, dashes, text, and colors of each line, for all its uses or only for the selected one, and list the symbols of a score on a performance notes page.
 
 ### Atelier Interface & Live Engraving Options
 
-- **Atelier workspace (opt-in):** alongside Default and Dorico skins, Atelier splits work into **Input**, **Engrave**, and **Preview** modes with a unified toolbar, resizable panels, liquid-glass styling, and direct part switching.
+- **Atelier workspace:** the interface of new installations, with the Default and Dorico skins still available. Atelier splits work into **Input**, **Engrave**, and **Preview** modes with a unified toolbar, resizable panels, liquid-glass styling, and direct part switching.
 - **Dedicated Engrave mode:** disables note input and pitch/duration edits while offering configurable keyboard nudging steps, ledger guides, system print preview, and layout drift detection.
 - **Live Engraving Options:** searchable style dialog with live rendered score examples, change highlights, default comparison, interactive draggable preview handles, and live previews across all 69 text styles.
 
@@ -71,16 +79,17 @@ The goal is not to turn MuseScore into a completely different notation program. 
 ### Export, Rendering & Offline Cleanup
 
 - **Predictable output & faster canvas:** preserves italic/bold-italic fallback text in PDF, optional PDF text vectorization, PDF creator metadata presets, SVG Illustrator compatibility, and tile-based score rendering acceleration.
-- **Local-first workflow:** removes non-functional upstream online services (MuseScore.com publish, Audio.com, MuseSounds/Learn) so saving and navigation stay local.
+- **Local-first workflow:** removes non-functional upstream online services (MuseScore.com publish, Audio.com, MuseSounds/Learn) so saving and navigation stay local. The app only asks GitHub for newer releases, at startup and when you choose Check for update.
 
 ## How It Compares
 
-| Need | Standard MuseScore Studio | MuseScore Engrave Improved (Alpha) |
+| Need | Standard MuseScore Studio | MuseScore Engrave Improved (Beta) |
 | --- | --- | --- |
 | General notation editing | Full-featured and stable | Keeps the MuseScore Studio 4.6.5 foundation |
 | Fine manual engraving | Available, with limited direct overrides | Adds extensive spacing, tie/slur, beam, stem, ledger-line, and text controls |
 | Style editing | Static style dialog | Searchable Engraving Options with live score previews and draggable handles |
-| Workspace modes | Single-mode score view | Adds optional Atelier (Input / Engrave / Preview) and Dorico skins |
+| Workspace modes | Single-mode score view | Adds Atelier (Input / Engrave / Preview) and Dorico skins |
+| Custom symbols | Limited to existing symbols | Symbol editor and library for your own symbols, lines, boxes, and noteheads |
 | SMuFL music fonts | External font tools required | Built-in SMuFL Font Designer with OTF + GSUB `liga` export |
 | Export matching editor view | Good for common cases | Fixes fallback italic PDF issues, adds PDF text vectorization and precomposed dynamics |
 | File format & compatibility | Standard `.mscz` | Uses `.msdz` with layout fingerprints, plus export to official `.mscz` |
@@ -89,7 +98,7 @@ The goal is not to turn MuseScore into a completely different notation program. 
 
 Scores edited in this fork default to the `.msdz` suffix. This keeps fork-specific engraving data and **layout fingerprints** separate from stock MuseScore Studio projects, and lets the app detect layout differences when a score is reopened.
 
-When you need to hand a score back to stock MuseScore Studio, you can export to official `.mscz` with explicit layout values written out. Because this fork is in **alpha**, always keep backups of important scores before moving them into an `.msdz` workflow.
+When you need to hand a score back to stock MuseScore Studio, you can export to official `.mscz` with explicit layout values written out. Because this fork is in **beta**, always keep backups of important scores before moving them into an `.msdz` workflow.
 
 ## Requirements
 
@@ -145,6 +154,7 @@ ninja -C build.debug engraving_tests
 examples/           Example .msdz scores and reference PNG exports
 src/engraving/      Engraving model, layout, rendering, read/write logic
 src/notation/       Notation UI integration, Atelier modes, Engraving Options
+src/symbols/        Symbol editor and symbol library
 src/fontdesign/     Built-in SMuFL music font editor and OTF/GSUB exporter
 src/importexport/   PDF, PNG, SVG, MusicXML, and other import/export paths
 src/project/        Project open/save/export behavior
@@ -157,7 +167,7 @@ docs/               Code style, release notes, and plugin API documentation
 
 ## Status
 
-This is **alpha** software — a personal development build, not a production release. See [`docs/releases/alpha.md`](docs/releases/alpha.md) for the full alpha notice and disclaimer. Before publishing any score, open it, inspect the layout, export PDF/PNG, and compare the exported output against the editor view.
+This is **beta** software: a personal project, not yet a stable release. See [`docs/releases/beta.md`](docs/releases/beta.md) for the full beta notice and disclaimer. Before publishing any score, open it, inspect the layout, export PDF/PNG, and compare the exported output against the editor view.
 
 ## License
 

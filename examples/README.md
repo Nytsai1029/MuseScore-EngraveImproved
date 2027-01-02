@@ -1,12 +1,12 @@
 # Example Projects
 
-This folder holds example `.msdz` scores prepared with **MuseScore Engrave Improved** alongside reference PNG exports rendered directly by the current alpha build.
+This folder holds example `.msdz` scores prepared with **MuseScore Engrave Improved** alongside reference PNG exports rendered directly by the app.
 
 ## Scores
 
 | Score | Project file | Reference export | Notes |
 | --- | --- | --- | --- |
-| Schumann — *Träumerei* | [Träumerei.msdz](Tr%C3%A4umerei.msdz) | [Träumerei.png](Tr%C3%A4umerei.png) | Single-page piano engraving showcase (360 DPI PNG exported from the current alpha build) |
+| Schumann — *Träumerei* | [Träumerei.msdz](Tr%C3%A4umerei.msdz) | [Träumerei.png](Tr%C3%A4umerei.png) | Single-page piano engraving showcase (360 DPI PNG exported from the app) |
 
 ### *Träumerei*
 
