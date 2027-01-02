@@ -108,7 +108,8 @@ SymbolLineGeometry SymbolDrawing::sampleLine(const SymbolDefinition& definition,
     SymbolLineGeometry line;
     line.end = PointF(5.0 * params.spatium, 0.0);
     const double ends = startOf(definition, line, params).length + endOf(definition, line, params).length;
-    line.end.setX(std::max(line.end.x(), ends + 2.0 * params.spatium));
+    const double middle = shape(definition.body.middle, params).bbox().width() + 2.0 * definition.body.middleGap * params.spatium;
+    line.end.setX(std::max(line.end.x(), ends + 2.0 * params.spatium + (definition.body.middle.empty() ? 0.0 : middle)));
     return line;
 }
 

@@ -392,6 +392,19 @@ TEST_F(Symbols_EditorModelTests, picturesShowSomething)
     }
 }
 
+TEST_F(Symbols_EditorModelTests, smallPictureHasRoomForTheText)
+{
+    open(String(), static_cast<int>(SymbolKind::Line));
+    m_model->setValue("endCap.look", static_cast<int>(SymbolLooks::End::Arrow));
+    const SymbolDrawing::Params params = SymbolDrawing::params(m_model->style(), SPATIUM20);
+    for (const char* text : { "2", "accel.", "as fast as possible" }) {
+        m_model->setValue("line.text", text);
+        const double height = SymbolDrawing::layerBBox(edited()->body.middle.front(), params).height();
+        // In the line, and not above it
+        EXPECT_LT(SymbolDrawing::definitionShape(*edited(), params).bbox().height(), height + 0.8 * SPATIUM20) << text;
+    }
+}
+
 TEST_F(Symbols_EditorModelTests, layersAreFlippedAndAligned)
 {
     open();

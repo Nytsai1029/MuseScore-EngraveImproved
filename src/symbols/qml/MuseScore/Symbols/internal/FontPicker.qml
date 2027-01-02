@@ -41,8 +41,12 @@ Rectangle {
 
     readonly property var found: {
         var words = searchField.searchText.toLowerCase()
+        if (!words) {
+            return [""].concat(root.fonts)
+        }
         var matching = root.fonts.filter(font => font.toLowerCase().includes(words))
-        return Boolean(words) ? matching : [""].concat(matching)
+        var isFirst = font => font.toLowerCase().startsWith(words)
+        return matching.filter(isFirst).concat(matching.filter(font => !isFirst(font)))
     }
 
     function open() {
