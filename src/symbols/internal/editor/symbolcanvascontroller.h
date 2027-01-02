@@ -25,6 +25,9 @@
 #include <optional>
 #include <vector>
 
+#include "engraving/symbols/symboldrawing.h"
+
+#include "lineendhandles.h"
 #include "pathnodes.h"
 #include "symboleditordocument.h"
 
@@ -55,7 +58,10 @@ public:
         Rotate,
         Point,      // of a profile or a contour
         StemUp,
-        StemDown
+        StemDown,
+        EndSize,    // of an end of a line that is no drawing
+        EndWidth,
+        EndNotch
     };
 
     struct Handle {
@@ -72,14 +78,24 @@ public:
     };
 
     using LayerBox = std::function<muse::RectF (const SymbolLayer&)>;
+    using LineParts = mu::engraving::SymbolDrawing::LineParts;
+    using EditedPart = SymbolEditorDocument::Part;
 
     static constexpr double GRID = 0.25;
     //! How long the body of a line and a shape are on the canvas; in the score the music decides
     static constexpr double LINE_LENGTH = 10.0;
     static constexpr size_t MAX_POINTS = 64;
+    //! To be typed over
+    static SymbolLayer newText();
+    //! The notes that a box is shown around, and where the line behind it ends
+    static const muse::RectF BOX_CONTENT;
+    static constexpr double BOX_LINE_END = 14.0;
 
     //! \p layerBox: the space a layer takes on the canvas
     SymbolCanvasController(SymbolEditorDocument* document, const LayerBox& layerBox);
+
+    //! Where the parts of a line of LINE_LENGTH are. Without it there is nothing to click on
+    void setLineParts(const std::function<LineParts(const SymbolDefinition&)>& lineParts) { m_lineParts = lineParts; }
 
     Tool tool() const { return m_tool; }
     //! Finishes what is being drawn
@@ -120,6 +136,13 @@ public:
     //! Whether finishing now adds something to the document
     bool hasUnfinishedPath() const { return m_penNodes.size() > 1; }
 
+    //! The parts of a line are on one canvas. What has layers is where its layers are, and the line goes with it
+    bool isLineShown() const { return m_document->isLinePart(); }
+    muse::PointF lineStart() const;
+    //! What can be clicked for the part
+    muse::RectF partBox(EditedPart part) const;
+    std::optional<EditedPart> hoveredPart() const { return m_hoveredPart; }
+
     //! The points of a thickness profile or of a contour, on the canvas
     std::vector<muse::PointF> points() const;
     std::optional<size_t> selectedPoint() const { return m_point; }
@@ -138,6 +161,7 @@ private:
         Marquee,
         MovePoint,
         MoveStem,
+        MoveEnd,
         MoveNode,
         MoveNodeHandle,
         DrawShape,
@@ -155,6 +179,16 @@ private:
 
     std::optional<size_t> layerAt(const muse::PointF& pos) const;
     std::optional<Handle> handleAt(const muse::PointF& pos) const;
+
+    std::optional<EditedPart> partAt(const muse::PointF& pos) const;
+    //! Whether another part was clicked. It is the one that is edited then, and \p pointer is where it lies on its canvas
+    bool pressPart(Pointer& pointer);
+    //! The end that is edited, if it has a form that can be dragged
+    const mu::engraving::SymbolLineCap* drawnEnd() const;
+    //! From the canvas to where the handles of an end are, and back
+    muse::PointF toEnd(const muse::PointF& pos) const;
+    muse::PointF fromEnd(const muse::PointF& pos) const;
+    void moveEnd(const Pointer& pointer);
 
     void pressSelect(const Pointer& pointer);
     void pressNodes(const Pointer& pointer);
@@ -182,6 +216,8 @@ private:
 
     SymbolEditorDocument* m_document = nullptr;
     LayerBox m_layerBox;
+    std::function<LineParts(const SymbolDefinition&)> m_lineParts;
+    std::optional<EditedPart> m_hoveredPart;
 
     Tool m_tool = Tool::Select;
     double m_pixel = 0.02;

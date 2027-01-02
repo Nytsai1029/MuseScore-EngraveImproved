@@ -499,7 +499,7 @@ TEST_F(Symbols_EditorTests, lineBehindABoxIsDrawnByItsPoints)
     expectPoint(m_document.definition().body.profile.at(1), 0.5, 2.0);
 
     // A part that is not there any more is not shown any more
-    m_document.change([](SymbolDefinition& definition) { definition.body.type = SymbolLineBody::Type::Single; });
+    m_document.change([](SymbolDefinition& definition) { definition.shape.type = SymbolShapeStyle::Type::Contour; });
     EXPECT_EQ(m_document.part(), EditedPart::Main);
     m_canvas.undo();
     EXPECT_EQ(m_document.part(), EditedPart::BoxLine);

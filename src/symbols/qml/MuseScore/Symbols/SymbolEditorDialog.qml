@@ -167,7 +167,10 @@ StyledDialogView {
                 }
             }
 
+            //! NOTE: the one text or arrow of a line needs no list
             SymbolLayersList {
+                id: layersList
+
                 anchors.top: nameField.bottom
                 anchors.topMargin: 16
                 anchors.left: parent.left
@@ -175,7 +178,16 @@ StyledDialogView {
                 anchors.bottom: previewCard.top
                 anchors.bottomMargin: 14
 
-                visible: editorModel.hasLayers
+                visible: editorModel.layers.length > (root.kind === 0 || root.kind === 2 ? 0 : 1)
+                editor: editorModel
+                navigationPanel.section: root.navigationSection
+                navigationPanel.order: 2
+            }
+
+            ReadyLooks {
+                anchors.fill: layersList
+
+                visible: !layersList.visible && editorModel.readyLooks.length > 0
                 editor: editorModel
                 navigationPanel.section: root.navigationSection
                 navigationPanel.order: 2
@@ -266,7 +278,7 @@ StyledDialogView {
                 navigationPanel.section: root.navigationSection
                 navigationPanel.order: 3
 
-                onGlyphRequested: glyphPicker.visible ? glyphPicker.visible = false : glyphPicker.open()
+                onGlyphRequested: glyphPicker.visible ? glyphPicker.visible = false : glyphPicker.openFor("")
             }
 
             AtSegmented {
@@ -331,14 +343,48 @@ StyledDialogView {
                 }
             }
 
+            EmptyCanvas {
+                anchors.horizontalCenter: parent.horizontalCenter
+                anchors.bottom: parent.bottom
+                anchors.bottomMargin: frame.footerClearance + 42
+
+                visible: editorModel.hasLayers && editorModel.layers.length === 0 && editorModel.tool === 0
+                navigationPanel.section: root.navigationSection
+                navigationPanel.order: 4
+
+                onChosen: function(what) {
+                    if (what === "text") {
+                        editorModel.addText()
+                    } else if (what === "glyph") {
+                        glyphPicker.openFor("")
+                    } else if (what === "draw") {
+                        editorModel.tool = 7
+                    } else {
+                        editorModel.importSvg()
+                    }
+                }
+            }
+
             MouseArea {
                 anchors.fill: parent
-                visible: glyphPicker.visible
-                onPressed: glyphPicker.visible = false
+                visible: glyphPicker.visible || fontPicker.visible
+                onPressed: {
+                    glyphPicker.visible = false
+                    fontPicker.visible = false
+                }
             }
 
             GlyphPicker {
                 id: glyphPicker
+
+                //! NOTE: the setting that gets the glyph. Empty: it is put on the canvas
+                property string target: ""
+
+                function openFor(name) {
+                    fontPicker.visible = false
+                    glyphPicker.target = name
+                    glyphPicker.open()
+                }
 
                 anchors.horizontalCenter: parent.horizontalCenter
                 anchors.top: toolStrip.bottom
@@ -350,7 +396,11 @@ StyledDialogView {
 
                 onChosen: function(glyph) {
                     glyphPicker.visible = false
-                    editorModel.addGlyph(glyph)
+                    if (Boolean(glyphPicker.target)) {
+                        editorModel.setValue(glyphPicker.target, glyph)
+                    } else {
+                        editorModel.addGlyph(glyph)
+                    }
                     canvas.forceActiveFocus()
                 }
 
@@ -358,6 +408,29 @@ StyledDialogView {
                     glyphPicker.visible = false
                     canvas.forceActiveFocus()
                 }
+            }
+
+            FontPicker {
+                id: fontPicker
+
+                property string target: ""
+
+                anchors.right: parent.right
+                anchors.rightMargin: 12
+                anchors.top: toolStrip.top
+                height: Math.min(460, canvasArea.height - y - frame.footerClearance)
+
+                fonts: editorModel.textFonts
+                currentFont: editorModel.values[fontPicker.target] ?? ""
+                navigationSection: root.navigationSection
+                navigationOrder: 5
+
+                onChosen: function(font) {
+                    fontPicker.visible = false
+                    editorModel.setValue(fontPicker.target, font)
+                }
+
+                onCloseRequested: fontPicker.visible = false
             }
         }
 
@@ -386,6 +459,14 @@ StyledDialogView {
                 editor: editorModel
                 navigationPanel.section: root.navigationSection
                 navigationPanel.order: 7
+
+                onFontRequested: function(name) {
+                    glyphPicker.visible = false
+                    fontPicker.target = name
+                    fontPicker.open()
+                }
+
+                onGlyphRequested: glyphPicker.openFor("line.glyph")
             }
         }
 

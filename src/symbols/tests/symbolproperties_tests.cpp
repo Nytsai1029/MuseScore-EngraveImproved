@@ -21,6 +21,11 @@
  */
 #include <gtest/gtest.h>
 
+#include "engraving/dom/mscore.h"
+#include "engraving/style/defaultstyle.h"
+#include "engraving/symbols/symboldrawing.h"
+
+#include "symbols/internal/editor/symbollooks.h"
 #include "symbols/internal/editor/symbolproperties.h"
 
 using namespace mu::symbols;
@@ -51,18 +56,29 @@ protected:
     void openFor(const QString& name)
     {
         SymbolDefinition definition = m_document.definition();
-        definition.kind = name.startsWith("line.") || name.contains("Cap.") ? SymbolKind::Line
+        definition.kind = name.startsWith("line.") || name.startsWith("middle.") || name.contains("Cap.") ? SymbolKind::Line
                           : name.startsWith("shape.") ? SymbolKind::Shape
                           : name == "isCluster" ? SymbolKind::Notehead : SymbolKind::Symbol;
         definition.startCap.type = SymbolLineCap::Type::Hook;
         definition.endCap.type = SymbolLineCap::Type::Hook;
+        definition.body.profile = { muse::PointF(0.0, 1.0), muse::PointF(1.0, 2.0) };
         m_document.open(definition);
         if (definition.kind == SymbolKind::Symbol) {
-            m_document.select({ name == "layer.width" || name == "layer.filled" ? size_t(2) : size_t(1) });
+            static const QStringList OF_OUTLINES { "layer.width", "layer.filled", "layer.dash", "layer.roundEnds", "layer.roundCorners" };
+            m_document.select({ OF_OUTLINES.contains(name) ? size_t(2) : size_t(1) });
         }
     }
 
     QVariant value(const char* name) const { return SymbolProperties::read(m_document)[name]; }
+
+    SymbolDrawing::LineParts lineParts() const
+    {
+        SymbolLineGeometry line;
+        line.end = muse::PointF(10.0 * SPATIUM20, 0.0);
+        return SymbolDrawing::lineParts(m_document.definition(), line, SymbolDrawing::params(DefaultStyle::defaultStyle(), SPATIUM20));
+    }
+
+    muse::RectF bodyBox() const { return lineParts().body; }
 
     SymbolEditorDocument m_document;
 };
@@ -82,11 +98,12 @@ TEST_F(Symbols_PropertiesTests, everySettingIsReadWrittenAndUndone)
         switch (before.typeId()) {
         case QMetaType::Bool: other = !before.toBool();
             break;
-        case QMetaType::Int: other = before.toInt() == 0 ? 1 : 0;
+        case QMetaType::Int: other = name == "line.count" ? 4 : before.toInt() == 0 ? 1 : 0;
             break;
-        case QMetaType::Double: other = before.toDouble() == 0.5 ? 0.25 : name == "layer.scale" || name == "layer.fontSize" ? 50.0 : 0.5;
+        case QMetaType::Double: other = before.toDouble() == 0.5 ? 0.25 : name == "layer.scale" || name == "layer.fontSize" || name == "line.glyphScale"
+                                        ? 50.0 : 0.5;
             break;
-        default: other = QString("other");
+        default: other = name.toLower().endsWith("color") ? QString("#80102030") : QString("other");
             break;
         }
         EXPECT_TRUE(SymbolProperties::write(m_document, name, other)) << name.toStdString();
@@ -107,7 +124,9 @@ TEST_F(Symbols_PropertiesTests, valuesOutOfRangeAreBroughtBack)
 {
     openFor("shape.fill");
     SymbolProperties::write(m_document, "shape.fill", 7.0);
-    EXPECT_EQ(value("shape.fill").toDouble(), 1.0);
+    EXPECT_NEAR(value("shape.fill").toDouble(), 7.0, 1e-9);
+    SymbolProperties::write(m_document, "shape.fill", 700.0);
+    EXPECT_EQ(value("shape.fill").toDouble(), 100.0);
     openFor("line.width");
     SymbolProperties::write(m_document, "line.width", -3.0);
     EXPECT_EQ(value("line.width").toDouble(), 0.01);
@@ -146,12 +165,86 @@ TEST_F(Symbols_PropertiesTests, layersStayTogether)
 
 TEST_F(Symbols_PropertiesTests, thereIsSomethingToSeeAfterAChoice)
 {
-    openFor("line.type");
-    SymbolProperties::write(m_document, "line.type", static_cast<int>(SymbolLineBody::Type::Profile));
-    EXPECT_GE(m_document.definition().body.profile.size(), size_t(2));
-    SymbolProperties::write(m_document, "line.type", static_cast<int>(SymbolLineBody::Type::Glyphs));
-    EXPECT_FALSE(m_document.definition().body.glyph.empty());
+    for (int look = 1; look < SymbolLooks::LINE_COUNT; ++look) {
+        openFor("line.look");
+        SymbolProperties::write(m_document, "line.look", look);
+        EXPECT_EQ(value("line.look").toInt(), look);
+        EXPECT_FALSE(bodyBox().isNull()) << look;
+    }
+    for (int look = 1; look < SymbolLooks::END_COUNT; ++look) {
+        for (const char* end : { "startCap.look", "endCap.look" }) {
+            openFor(end);
+            SymbolProperties::write(m_document, end, look);
+            EXPECT_EQ(value(end).toInt(), look);
+            const SymbolDrawing::LineParts parts = lineParts();
+            EXPECT_FALSE((QString(end) == "endCap.look" ? parts.end : parts.start).isNull()) << end << look;
+        }
+    }
     openFor("shape.type");
     SymbolProperties::write(m_document, "shape.type", static_cast<int>(SymbolShapeStyle::Type::Contour));
     EXPECT_GE(m_document.definition().shape.points.size(), size_t(2));
+}
+
+TEST_F(Symbols_PropertiesTests, endsKeepWhatTheyShare)
+{
+    openFor("endCap.look");
+    SymbolProperties::write(m_document, "endCap.look", static_cast<int>(SymbolLooks::End::Arrow));
+    SymbolProperties::write(m_document, "endCap.size", 2.0);
+    EXPECT_NEAR(value("endCap.width").toDouble(), 1.6, 1e-9); // it grows as a whole
+    SymbolProperties::write(m_document, "endCap.width", 1.0);
+    EXPECT_NEAR(value("endCap.size").toDouble(), 2.0, 1e-9);
+    SymbolProperties::write(m_document, "endCap.look", static_cast<int>(SymbolLooks::End::OpenArrow));
+    EXPECT_NEAR(value("endCap.size").toDouble(), 2.0, 1e-9);
+    EXPECT_NEAR(value("endCap.width").toDouble(), 1.0, 1e-9);
+
+    // The text is there again after another look
+    SymbolProperties::write(m_document, "endCap.look", static_cast<int>(SymbolLooks::End::Text));
+    m_document.change([](SymbolDefinition& definition) { definition.endCap.layers.front().text = u"tasto"; });
+    SymbolProperties::write(m_document, "endCap.look", static_cast<int>(SymbolLooks::End::Circle));
+    SymbolProperties::write(m_document, "endCap.look", static_cast<int>(SymbolLooks::End::Text));
+    EXPECT_EQ(m_document.definition().endCap.layers.front().text, String(u"tasto"));
+
+    // A hook goes up or down, and keeps its height
+    SymbolProperties::write(m_document, "endCap.look", static_cast<int>(SymbolLooks::End::Hook));
+    SymbolProperties::write(m_document, "endCap.isUp", true);
+    SymbolProperties::write(m_document, "endCap.size", 1.5);
+    EXPECT_NEAR(m_document.definition().endCap.size, -1.5, 1e-9);
+}
+
+TEST_F(Symbols_PropertiesTests, drawingStartsWithWhatIsThere)
+{
+    openFor("endCap.look");
+    SymbolProperties::write(m_document, "endCap.look", static_cast<int>(SymbolLooks::End::Arrow));
+    SymbolProperties::write(m_document, "endCap.notch", 40.0);
+    const muse::RectF arrow = lineParts().end;
+    SymbolProperties::write(m_document, "endCap.look", static_cast<int>(SymbolLooks::End::Drawing));
+    EXPECT_EQ(m_document.definition().endCap.layers.size(), size_t(1));
+    EXPECT_NEAR(lineParts().end.width(), arrow.width(), 0.01);
+    EXPECT_NEAR(lineParts().end.height(), arrow.height(), 0.01);
+}
+
+TEST_F(Symbols_PropertiesTests, heightScalesTheWholeWave)
+{
+    openFor("line.height");
+    SymbolProperties::write(m_document, "line.height", 4.0);
+    EXPECT_NEAR(m_document.definition().body.profile.at(0).y(), 2.0, 1e-9);
+    EXPECT_NEAR(m_document.definition().body.profile.at(1).y(), 4.0, 1e-9);
+}
+
+TEST_F(Symbols_PropertiesTests, somethingNewIsUsual)
+{
+    for (const QString& name : SymbolProperties::names()) {
+        static const QStringList ALWAYS_OWN { "name", "line.height", "endCap.look", "startCap.look", "layer.type", "layer.text", "layer.x",
+                                              "layer.y", "layer.width" };
+        if (ALWAYS_OWN.contains(name)) {
+            continue;
+        }
+        openFor(name);
+        EXPECT_TRUE(SymbolProperties::isUsual(m_document, name)) << name.toStdString();
+    }
+    openFor("line.dashGap");
+    SymbolProperties::write(m_document, "line.width", 0.4); // the usual gap goes with it
+    EXPECT_TRUE(SymbolProperties::isUsual(m_document, "line.dashGap"));
+    SymbolProperties::write(m_document, "line.dashGap", 0.1);
+    EXPECT_FALSE(SymbolProperties::isUsual(m_document, "line.dashGap"));
 }

@@ -28,6 +28,7 @@
 
 #include "async/asyncable.h"
 #include "context/iglobalcontext.h"
+#include "engraving/iengravingfontsprovider.h"
 #include "engraving/types/symid.h"
 #include "iinteractive.h"
 #include "io/ifilesystem.h"
@@ -66,6 +67,16 @@ class SymbolEditorModel : public QObject, public muse::Injectable, public muse::
     Q_PROPERTY(QVariantList lines READ lines NOTIFY linesChanged)
     //! The same ones for the line behind a box, which takes the look of one of them (the value "boxLine")
     Q_PROPERTY(QVariantList boxLines READ boxLines NOTIFY changed)
+    //! Pictures to choose from: { "title", "value", "definition" }. See SymbolLooks
+    Q_PROPERTY(QVariantList lineLooks READ lineLooks CONSTANT)
+    Q_PROPERTY(QVariantList startLooks READ startLooks CONSTANT)
+    Q_PROPERTY(QVariantList endLooks READ endLooks CONSTANT)
+    //! What there is of the same kind already, to start from: { "name", "id", "definition" }
+    Q_PROPERTY(QVariantList readyLooks READ readyLooks NOTIFY linesChanged)
+    //! Those that can be read, without the ones of music
+    Q_PROPERTY(QStringList textFonts READ textFonts CONSTANT)
+    //! { "text", "value" }
+    Q_PROPERTY(QVariantList musicFonts READ musicFonts CONSTANT)
     Q_PROPERTY(QString error READ error NOTIFY errorChanged)
     //! Where a change arrives. Empty for a new one
     Q_PROPERTY(QString scope READ scope NOTIFY scopeChanged)
@@ -76,6 +87,7 @@ class SymbolEditorModel : public QObject, public muse::Injectable, public muse::
     muse::Inject<ISymbolLibraryService> library = { this };
     muse::Inject<ISymbolInserter> inserter = { this };
     muse::Inject<context::IGlobalContext> globalContext = { this };
+    muse::Inject<mu::engraving::IEngravingFontsProvider> engravingFonts = { this };
     muse::Inject<muse::IInteractive> interactive = { this };
     muse::Inject<muse::io::IFileSystem> fileSystem = { this };
 
@@ -92,6 +104,11 @@ public:
     Q_INVOKABLE void askToSave();
 
     Q_INVOKABLE void setValue(const QString& name, const QVariant& value);
+    //! Whether one of the settings is not as in something new
+    Q_INVOKABLE bool isAnyAdjusted(const QStringList& names) const;
+    Q_INVOKABLE void takeLook(const QString& id);
+    //! The end of a line that is edited
+    Q_INVOKABLE void turnEndIntoDrawing();
     //! Opens the line that the value refers to, or the plain one: "durationLine", "transitionLine"
     Q_INVOKABLE void editLine(const QString& name);
 
@@ -99,7 +116,12 @@ public:
     //! \p from, \p to: rows of the list
     Q_INVOKABLE void moveLayerRow(int from, int to);
     Q_INVOKABLE void addGlyph(const QString& glyph);
+    //! On the point of attachment, to be typed at once
+    Q_INVOKABLE void addText();
     Q_INVOKABLE void importSvg();
+    Q_INVOKABLE void flipSelected(bool isHorizontal);
+    //! \p edge: "left", "center", "right", "top", "middle", "bottom" of what is selected
+    Q_INVOKABLE void alignSelected(const QString& edge);
 
     Q_INVOKABLE void undo();
     Q_INVOKABLE void redo();
@@ -127,6 +149,12 @@ public:
     bool canSave() const;
     QVariantList lines() const;
     QVariantList boxLines() const;
+    QVariantList lineLooks() const;
+    QVariantList startLooks() const;
+    QVariantList endLooks() const;
+    QVariantList readyLooks() const;
+    QStringList textFonts() const;
+    QVariantList musicFonts() const;
     QString error() const;
     QString scope() const;
     bool canBeDefault() const;
@@ -150,6 +178,8 @@ signals:
 
 private:
     void setError(const QString& error);
+    //! A text alone is what is meant when its part is opened
+    void selectOnlyText();
     //! While it is edited, a box always has a line of its own
     static void giveOwnLine(SymbolDefinition& box, const SymbolDefinition& like);
     QString boxLine() const;

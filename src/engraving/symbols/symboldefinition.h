@@ -166,6 +166,7 @@ struct SymbolLineCap {
     };
 
     static constexpr double ARROW_WIDTH = 0.8;
+    static constexpr double LAYERS_GAP = 0.3; // in addition to the gap, between what is drawn and the line
 
     Type type = Type::None;
     double size = 1.0; // along the line. Of a hook or a bar the height (a hook can be negative: upwards)
@@ -173,7 +174,7 @@ struct SymbolLineCap {
     bool isFilled = true;
     double notch = 0.0; // how far the back of an arrow goes in, as a part of its size
     double strokeWidth = 0.0; // of its lines. 0: as the line itself
-    double gap = 0.0; // between the line and its end
+    double gap = 0.0; // between the line and its end. Negative: the line goes into a drawing
     double slant = 0.0; // of a hook: degrees, outwards
     bool isLower = false; // the side of a half arrow
     SymbolLayers layers;

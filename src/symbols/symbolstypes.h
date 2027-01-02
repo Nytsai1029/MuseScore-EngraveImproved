@@ -34,6 +34,8 @@ using mu::engraving::SymbolDefinitionPtr;
 using mu::engraving::SymbolKind;
 using mu::engraving::SymbolLayer;
 using mu::engraving::SymbolLayers;
+using mu::engraving::SymbolLineBody;
+using mu::engraving::SymbolLineCap;
 
 using SymbolDefinitions = std::vector<SymbolDefinitionPtr>;
 

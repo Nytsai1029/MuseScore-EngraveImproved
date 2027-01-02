@@ -24,6 +24,7 @@
 #include <algorithm>
 
 #include <QClipboard>
+#include <QFontDatabase>
 #include <QGuiApplication>
 #include <QMimeData>
 
@@ -37,7 +38,9 @@
 #include "engraving/types/symnames.h"
 #include "translation.h"
 
+#include "../internal/editor/layergeometry.h"
 #include "../internal/editor/svgimport.h"
+#include "../internal/editor/symbollooks.h"
 #include "../internal/editor/symbolproperties.h"
 #include "../internal/symbolnames.h"
 #include "scorestyle.h"
@@ -54,6 +57,18 @@ SymbolEditorModel::SymbolEditorModel(QObject* parent)
     : QObject(parent), Injectable(iocCtxForQmlObject(this))
 {
     m_canvas = std::make_unique<SymbolCanvasController>(&m_document, [this](const SymbolLayer& layer) { return boxOf(layer); });
+    m_canvas->setLineParts([this](const SymbolDefinition& definition) {
+        SymbolLineGeometry line;
+        line.end = PointF(SymbolCanvasController::LINE_LENGTH * SPATIUM20, 0.0);
+        SymbolDrawing::LineParts parts = SymbolDrawing::lineParts(definition, line, SymbolDrawing::params(style(), SPATIUM20));
+        for (RectF* box : { &parts.start, &parts.body, &parts.middle, &parts.end }) {
+            *box = RectF(box->topLeft() / SPATIUM20, box->size() / SPATIUM20);
+        }
+        for (PointF* offset : { &parts.startOffset, &parts.middleOffset, &parts.endOffset }) {
+            *offset /= SPATIUM20;
+        }
+        return parts;
+    });
     m_canvas->textRequested = [this]() { emit textRequested(); };
     m_canvas->changed = [this]() {
         emit toolChanged();
@@ -296,9 +311,25 @@ void SymbolEditorModel::setValue(const QString& name, const QVariant& value)
         return;
     }
     SymbolProperties::write(m_document, name, value);
+    if (name == "line.text" || name == "startCap.look" || name == "endCap.look") {
+        selectOnlyText();
+    }
     if (m_document.definition().kind == SymbolKind::Shape && !m_document.definition().shape.hasOwnLine) { // it was something else
         m_document.joinToLastStep([](SymbolDefinition& definition) { giveOwnLine(definition, *SymbolDrawing::plainContinuation()); });
     }
+}
+
+void SymbolEditorModel::selectOnlyText()
+{
+    const SymbolLayers& layers = m_document.layers();
+    if (m_document.selection().empty() && layers.size() == 1 && layers.front().type == SymbolLayer::Type::Text) {
+        m_document.select({ 0 });
+    }
+}
+
+bool SymbolEditorModel::isAnyAdjusted(const QStringList& names) const
+{
+    return std::any_of(names.cbegin(), names.cend(), [this](const QString& name) { return !SymbolProperties::isUsual(m_document, name); });
 }
 
 QVariant SymbolEditorModel::definition() const
@@ -349,20 +380,14 @@ QVariantList SymbolEditorModel::parts() const
     }
     const bool isBox = definition.kind == SymbolKind::Shape && definition.shape.type == SymbolShapeStyle::Type::Box;
     if (definition.kind == SymbolKind::Line || isBox) {
-        QVariantList parts { part(isBox ? muse::qtrc("symbols", "Box") : muse::qtrc("symbols", "Line"), EditedPart::Main) };
-        if (isBox && definition.body.type == SymbolLineBody::Type::Profile) {
-            parts << part(muse::qtrc("symbols", "Line"), EditedPart::BoxLine);
+        QVariantList parts;
+        if (isBox) {
+            parts << part(muse::qtrc("symbols", "Box"), EditedPart::Main);
         }
-        if (definition.startCap.type == SymbolLineCap::Type::Layers) {
-            parts << part(muse::qtrc("symbols", "Start"), EditedPart::StartCap);
-        }
-        if (!definition.body.middle.empty()) {
-            parts << part(muse::qtrc("symbols", "Middle"), EditedPart::Middle);
-        }
-        if (definition.endCap.type == SymbolLineCap::Type::Layers) {
-            parts << part(muse::qtrc("symbols", "End"), EditedPart::EndCap);
-        }
-        return parts.size() > 1 ? parts : QVariantList();
+        return parts << part(muse::qtrc("symbols", "Start"), EditedPart::StartCap)
+                     << part(muse::qtrc("symbols", "Line"), isBox ? EditedPart::BoxLine : EditedPart::Main)
+                     << part(muse::qtrc("symbols", "Middle"), EditedPart::Middle)
+                     << part(muse::qtrc("symbols", "End"), EditedPart::EndCap);
     }
     return {};
 }
@@ -376,6 +401,10 @@ void SymbolEditorModel::setPart(int part)
 {
     m_canvas->finish();
     m_document.setPart(static_cast<EditedPart>(part));
+    selectOnlyText();
+    if (!hasLayers() && !hasPoints()) {
+        m_canvas->setTool(SymbolCanvasController::Tool::Select);
+    }
 }
 
 int SymbolEditorModel::tool() const
@@ -478,8 +507,166 @@ QVariantList SymbolEditorModel::boxLines() const
 }
 
 //---------------------------------------------------------
+//   Looks
+//---------------------------------------------------------
+
+static QVariantMap lookItem(const QString& title, int value, const SymbolDefinition& picture)
+{
+    return { { "title", title }, { "value", value },
+             { "definition", QVariant::fromValue(std::make_shared<const SymbolDefinition>(picture)) } };
+}
+
+QVariantList SymbolEditorModel::lineLooks() const
+{
+    using Look = SymbolLooks::Line;
+    QVariantList list;
+    auto add = [&list](const QString& title, Look look) { list << lookItem(title, static_cast<int>(look), SymbolLooks::pictureOf(look)); };
+    add(muse::qtrc("symbols", "Solid"), Look::Solid);
+    add(muse::qtrc("symbols", "Dashed"), Look::Dashed);
+    add(muse::qtrc("symbols", "Dotted"), Look::Dotted);
+    add(muse::qtrc("symbols", "Parallel lines"), Look::Parallel);
+    add(muse::qtrc("symbols", "Changing thickness"), Look::Thickness);
+    add(muse::qtrc("symbols", "Wavy"), Look::Wavy);
+    add(muse::qtrc("symbols", "Zigzag"), Look::Zigzag);
+    add(muse::qtrc("symbols", "Square wave"), Look::SquareWave);
+    add(muse::qtrc("symbols", "Repeated glyph"), Look::Glyphs);
+    add(muse::qtrc("symbols", "None"), Look::None);
+    return list;
+}
+
+static QVariantList looksOfEnd(bool isStart)
+{
+    using Look = SymbolLooks::End;
+    QVariantList list;
+    auto add = [&](const QString& title, Look look) {
+        list << lookItem(title, static_cast<int>(look), SymbolLooks::pictureOf(look, isStart));
+    };
+    add(muse::qtrc("symbols", "None"), Look::None);
+    add(muse::qtrc("symbols", "Arrow"), Look::Arrow);
+    add(muse::qtrc("symbols", "Open arrow"), Look::OpenArrow);
+    add(muse::qtrc("symbols", "Half arrow"), Look::HalfArrow);
+    add(muse::qtrc("symbols", "Hook"), Look::Hook);
+    add(muse::qtrc("symbols", "Bar"), Look::Bar);
+    add(muse::qtrc("symbols", "Circle"), Look::Circle);
+    add(muse::qtrc("symbols", "Square"), Look::Square);
+    add(muse::qtrc("symbols", "Diamond"), Look::Diamond);
+    add(muse::qtrc("symbols", "Text"), Look::Text);
+    add(muse::qtrc("symbols", "Drawing"), Look::Drawing);
+    return list;
+}
+
+QVariantList SymbolEditorModel::startLooks() const
+{
+    return looksOfEnd(true);
+}
+
+QVariantList SymbolEditorModel::endLooks() const
+{
+    return looksOfEnd(false);
+}
+
+QVariantList SymbolEditorModel::readyLooks() const
+{
+    QVariantList list;
+    auto add = [&list, this](const SymbolDefinitions& definitions) {
+        for (const SymbolDefinitionPtr& definition : definitions) {
+            if (definition->kind == m_document.definition().kind && definition->id != m_document.definition().id) {
+                list << QVariantMap { { "name", SymbolNames::displayName(*definition) }, { "id", definition->id.toQString() },
+                                      { "definition", QVariant::fromValue(definition) } };
+            }
+        }
+    };
+    SymbolDefinitions own = library()->own();
+    own.erase(std::remove_if(own.begin(), own.end(), [this](const SymbolDefinitionPtr& definition) {
+        return library()->isChangedBuiltIn(definition->id);
+    }), own.end());
+    add(own);
+    add(library()->builtInAsChanged());
+    return list;
+}
+
+void SymbolEditorModel::takeLook(const QString& id)
+{
+    const SymbolDefinitionPtr like = library()->definition(id);
+    if (!like) {
+        return;
+    }
+    m_canvas->finish();
+    const SymbolDefinitionPtr named = like->kind == SymbolKind::Shape && !like->shape.hasOwnLine && !like->shape.continuationLine.empty()
+                                      ? library()->definition(like->shape.continuationLine) : nullptr;
+    m_document.change([&](SymbolDefinition& definition) {
+        SymbolLooks::takeLook(definition, *like);
+        if (definition.kind == SymbolKind::Shape && !like->shape.hasOwnLine) {
+            giveOwnLine(definition, named ? *named : *SymbolDrawing::plainContinuation());
+        }
+    });
+}
+
+void SymbolEditorModel::turnEndIntoDrawing()
+{
+    const bool isStart = m_document.part() == EditedPart::StartCap;
+    if (!isStart && m_document.part() != EditedPart::EndCap) {
+        return;
+    }
+    m_document.change([isStart](SymbolDefinition& definition) {
+        SymbolLooks::turnIntoDrawing(isStart ? definition.startCap : definition.endCap, definition.body, isStart);
+    });
+    m_document.selectAll();
+}
+
+QStringList SymbolEditorModel::textFonts() const
+{
+    QStringList fonts;
+    for (const QString& family : QFontDatabase::families(QFontDatabase::Latin)) {
+        if (!QFontDatabase::isPrivateFamily(family)) {
+            fonts << family;
+        }
+    }
+    return fonts;
+}
+
+QVariantList SymbolEditorModel::musicFonts() const
+{
+    QVariantList list { QVariantMap { { "text", muse::qtrc("symbols", "As in the score") }, { "value", QString() } } };
+    for (const IEngravingFontPtr& font : engravingFonts()->fonts()) {
+        const QString name = QString::fromStdString(font->name());
+        list << QVariantMap { { "text", name }, { "value", name } };
+    }
+    return list;
+}
+
+//---------------------------------------------------------
 //   Layers
 //---------------------------------------------------------
+
+void SymbolEditorModel::flipSelected(bool isHorizontal)
+{
+    const PointF center = m_canvas->selectionBox().center();
+    m_document.changeSelected([&](SymbolLayer& layer) { LayerGeometry::flip(layer, isHorizontal, center); });
+}
+
+void SymbolEditorModel::alignSelected(const QString& edge)
+{
+    const RectF all = m_canvas->selectionBox();
+    m_document.changeSelected([&](SymbolLayer& layer) {
+        const RectF box = boxOf(layer);
+        PointF delta;
+        if (edge == "left") {
+            delta.setX(all.left() - box.left());
+        } else if (edge == "center") {
+            delta.setX(all.center().x() - box.center().x());
+        } else if (edge == "right") {
+            delta.setX(all.right() - box.right());
+        } else if (edge == "top") {
+            delta.setY(all.top() - box.top());
+        } else if (edge == "middle") {
+            delta.setY(all.center().y() - box.center().y());
+        } else if (edge == "bottom") {
+            delta.setY(all.bottom() - box.bottom());
+        }
+        LayerGeometry::translate(layer, delta);
+    });
+}
 
 void SymbolEditorModel::selectLayer(int index, bool isAdded)
 {
@@ -521,6 +708,15 @@ void SymbolEditorModel::addGlyph(const QString& glyph)
     if (isFirstOfHead) {
         attachStems(SymNames::symIdByName(glyph));
     }
+}
+
+void SymbolEditorModel::addText()
+{
+    SymbolLayer layer = SymbolCanvasController::newText();
+    layer.pos = PointF(-boxOf(layer).center().x(), 0.0);
+    m_canvas->setTool(SymbolCanvasController::Tool::Select);
+    m_document.addLayers({ layer });
+    emit textRequested();
 }
 
 //! A notehead of the font knows where its stems belong

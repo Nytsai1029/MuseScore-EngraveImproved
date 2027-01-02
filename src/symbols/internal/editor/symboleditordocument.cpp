@@ -63,9 +63,9 @@ SymbolLayers* SymbolEditorDocument::layersOf(SymbolDefinition& definition, Part 
     case Part::BoxLine:
         return nullptr;
     case Part::StartCap:
-        return &definition.startCap.layers;
+        return definition.startCap.type == SymbolLineCap::Type::Layers ? &definition.startCap.layers : nullptr;
     case Part::EndCap:
-        return &definition.endCap.layers;
+        return definition.endCap.type == SymbolLineCap::Type::Layers ? &definition.endCap.layers : nullptr;
     case Part::Middle:
         return &definition.body.middle;
     case Part::HeadWhole:
@@ -97,9 +97,16 @@ bool SymbolEditorDocument::hasLayers() const
     return layersOf(const_cast<SymbolDefinition&>(m_state.definition), m_state.part) != nullptr;
 }
 
+bool SymbolEditorDocument::isLinePart() const
+{
+    const Part part = m_state.part;
+    return part == Part::StartCap || part == Part::EndCap || part == Part::Middle || part == Part::BoxLine
+           || (part == Part::Main && m_state.definition.kind == SymbolKind::Line);
+}
+
 void SymbolEditorDocument::setPart(Part part)
 {
-    if (m_state.part == part) {
+    if (m_state.part == part || !hasPart(m_state.definition, part)) {
         return;
     }
     endDrag();
@@ -145,13 +152,11 @@ bool SymbolEditorDocument::hasPart(const SymbolDefinition& definition, Part part
     case Part::Main:
         return definition.kind != SymbolKind::Notehead;
     case Part::StartCap:
-        return (isBox || definition.kind == SymbolKind::Line) && definition.startCap.type == SymbolLineCap::Type::Layers;
     case Part::EndCap:
-        return (isBox || definition.kind == SymbolKind::Line) && definition.endCap.type == SymbolLineCap::Type::Layers;
     case Part::Middle:
-        return (isBox || definition.kind == SymbolKind::Line) && !definition.body.middle.empty();
+        return isBox || definition.kind == SymbolKind::Line;
     case Part::BoxLine:
-        return isBox && definition.body.type == SymbolLineBody::Type::Profile;
+        return isBox;
     case Part::HeadWhole:
     case Part::HeadHalf:
     case Part::HeadQuarter:
@@ -185,6 +190,8 @@ void SymbolEditorDocument::change(const Change& change, const std::string& name)
         m_state.part = m_state.definition.kind == SymbolKind::Notehead ? Part::HeadQuarter : Part::Main;
         m_state.selection.clear();
     }
+    // The layers of an end are not there any more if it becomes an arrow
+    m_state.selection.erase(m_state.selection.lower_bound(layers().size()), m_state.selection.end());
 
     if (SymbolDefinitionRW::isSame(before.definition, m_state.definition)) {
         m_state = before; // what a symbol of this kind does not have is not kept either

@@ -42,5 +42,7 @@ public:
     //! Outlines are stretched and keep the width of their lines. Glyphs and text can only be scaled as a whole
     static void scale(SymbolLayer& layer, double factorX, double factorY, const muse::PointF& origin);
     static void rotate(SymbolLayer& layer, double angle, const muse::PointF& origin);
+    //! Left becomes right, or up becomes down
+    static void flip(SymbolLayer& layer, bool isHorizontal, const muse::PointF& origin);
 };
 }

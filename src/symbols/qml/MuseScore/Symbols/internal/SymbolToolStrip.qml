@@ -26,7 +26,8 @@ import Muse.UiComponents 1.0
 import MuseScore.Atelier 1.0
 import MuseScore.Symbols 1.0
 
-//! NOTE: the tools over the canvas. Glyph and SVG are no tools of the mouse: they put something there at once
+//! NOTE: the tools over the canvas: those that there is something for. Glyph and SVG are no tools of the mouse: they put
+//! something there at once
 Rectangle {
     id: root
 
@@ -93,7 +94,7 @@ Rectangle {
                 toolKey: modelData.key
                 toolTipTitle: modelData.title
                 checked: root.editor.tool === modelData.tool
-                enabled: root.editor.hasLayers || (root.editor.hasPoints && modelData.isForPoints)
+                visible: root.editor.hasLayers || (root.editor.hasPoints && modelData.isForPoints)
                 navigation.order: model.index
                 onClicked: root.editor.tool = modelData.tool
             }
@@ -101,6 +102,7 @@ Rectangle {
 
         AtDivider {
             anchors.verticalCenter: parent.verticalCenter
+            visible: root.editor.hasLayers || root.editor.hasPoints
         }
 
         ToolButton {
@@ -109,7 +111,7 @@ Rectangle {
             iconName: "glyph"
             toolTipTitle: qsTrc("symbols", "Glyph of the music font")
             checked: root.glyphPickerOpened
-            enabled: root.editor.hasLayers
+            visible: root.editor.hasLayers
             navigation.order: 10
             onClicked: root.glyphRequested()
         }
@@ -129,7 +131,7 @@ Rectangle {
                 toolKey: modelData.key
                 toolTipTitle: modelData.title
                 checked: root.editor.tool === modelData.tool
-                enabled: root.editor.hasLayers || (root.editor.hasPoints && modelData.isForPoints)
+                visible: root.editor.hasLayers || (root.editor.hasPoints && modelData.isForPoints)
                 navigation.order: 11 + model.index
                 onClicked: root.editor.tool = modelData.tool
             }
@@ -138,13 +140,14 @@ Rectangle {
         ToolButton {
             iconName: "import"
             toolTipTitle: qsTrc("symbols", "Import SVG")
-            enabled: root.editor.hasLayers
+            visible: root.editor.hasLayers
             navigation.order: 20
             onClicked: root.editor.importSvg()
         }
 
         AtDivider {
             anchors.verticalCenter: parent.verticalCenter
+            visible: root.editor.hasLayers || root.editor.hasPoints
         }
 
         AtToolButton {

@@ -29,10 +29,10 @@ namespace mu::engraving {
 class SymbolLineEnds
 {
 public:
-    //! The line comes from the left and ends at (0, 0). \p lineWidth: of the line
-    static SymbolLayers layers(const SymbolLineCap& cap, double lineWidth);
+    //! The line comes from the left and ends at (0, 0)
+    static SymbolLayers layers(const SymbolLineCap& cap, const SymbolLineBody& body);
     //! At the start the line goes to the right. \p isBelow: a hook points to the staff
-    static SymbolLayers layers(const SymbolLineCap& cap, double lineWidth, bool isStart, bool isBelow);
+    static SymbolLayers layers(const SymbolLineCap& cap, const SymbolLineBody& body, bool isStart, bool isBelow);
 
     //! How much of the line it takes from its body
     static double length(const SymbolLineCap& cap, const SymbolLineBody& body);
@@ -44,7 +44,14 @@ public:
     static bool hasWidth(SymbolLineCap::Type type);
     static bool isArrow(SymbolLineCap::Type type);
 
+    //! Of the lines it is drawn with
+    static double strokeWidth(const SymbolLineCap& cap, const SymbolLineBody& body);
+
+    //! How far down a hook is upright, before it slants: as far as there are lines
+    static double uprightHeight(const SymbolLineBody& body);
+
 private:
-    static double strokeWidth(const SymbolLineCap& cap, double lineWidth);
+    //! Of all parallel lines together
+    static double lineHeight(const SymbolLineBody& body);
 };
 }

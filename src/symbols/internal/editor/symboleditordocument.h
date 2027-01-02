@@ -41,10 +41,10 @@ public:
     //! What the canvas shows: a definition can have several drawings
     enum class Part : unsigned char {
         Main,       // the symbol, the body of a line, or a shape
-        StartCap,
+        StartCap,   // the ends and the middle: with layers only if they are a text or a drawing
         EndCap,
-        Middle,     // what is in the middle of a line
-        BoxLine,    // the line behind a box, by itself
+        Middle,
+        BoxLine,    // the body of the line behind a box
         HeadWhole,  // in the order of SymbolDefinition::heads
         HeadHalf,
         HeadQuarter,
@@ -65,8 +65,10 @@ public:
 
     Part part() const { return m_state.part; }
     void setPart(Part part);
-    //! Whether the part is drawn with layers; the body of a line and a shape are not
+    //! Whether the part is drawn with layers; the body of a line, an arrow and a shape are not
     bool hasLayers() const;
+    //! Whether the part belongs to a line, which is shown as a whole then
+    bool isLinePart() const;
     const SymbolLayers& layers() const;
 
     const Selection& selection() const { return m_state.selection; }
@@ -126,7 +128,7 @@ private:
         Selection selection;
     };
 
-    //! A part can go with a change, as the drawing of an end that becomes an arrow
+    //! A part can go with a change, as the line of a box that becomes a contour
     static bool hasPart(const SymbolDefinition& definition, Part part);
     void pushStep(const State& before);
     void changeLayersOf(State& state, const LayerChange& change);

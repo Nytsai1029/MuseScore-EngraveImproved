@@ -75,9 +75,14 @@ bool SymbolLineEnds::hasWidth(Type type)
     return isArrow(type) || type == Type::Circle || type == Type::Square || type == Type::Diamond;
 }
 
-double SymbolLineEnds::strokeWidth(const SymbolLineCap& cap, double lineWidth)
+double SymbolLineEnds::strokeWidth(const SymbolLineCap& cap, const SymbolLineBody& body)
 {
-    return cap.strokeWidth > 0.0 ? cap.strokeWidth : lineWidth;
+    return cap.strokeWidth > 0.0 ? cap.strokeWidth : body.width;
+}
+
+double SymbolLineEnds::lineHeight(const SymbolLineBody& body)
+{
+    return body.type == SymbolLineBody::Type::Double ? body.width + body.gap * (body.lineCount - 1) : body.width;
 }
 
 SymbolLineCap SymbolLineEnds::ofType(Type type)
@@ -99,11 +104,16 @@ SymbolLineCap SymbolLineEnds::ofType(Type type)
     return cap;
 }
 
-SymbolLayers SymbolLineEnds::layers(const SymbolLineCap& cap, double lineWidth)
+double SymbolLineEnds::uprightHeight(const SymbolLineBody& body)
+{
+    return (lineHeight(body) - body.width) * 0.5;
+}
+
+SymbolLayers SymbolLineEnds::layers(const SymbolLineCap& cap, const SymbolLineBody& body)
 {
     const double size = std::abs(cap.size);
     const double half = size * cap.width * 0.5;
-    const double width = strokeWidth(cap, lineWidth);
+    const double width = strokeWidth(cap, body);
     const double inner = -size * (1.0 - cap.notch);
 
     //! The outline lies within the size, whatever its width is. \p tip: how far a pointed corner sticks out of its line
@@ -137,7 +147,7 @@ SymbolLayers SymbolLineEnds::layers(const SymbolLineCap& cap, double lineWidth)
     case Type::HalfArrow: {
         // Its straight side is the outer edge of the line
         const double side = cap.isLower ? -1.0 : 1.0;
-        const double edge = lineWidth * 0.5 * side;
+        const double edge = lineHeight(body) * 0.5 * side;
         return { outline(polygon({ PointF(0.0, edge), PointF(-size, -half * side), PointF(inner, edge) })) };
     }
     case Type::OpenArrow: {
@@ -150,13 +160,15 @@ SymbolLayers SymbolLineEnds::layers(const SymbolLineCap& cap, double lineWidth)
         return { layer };
     }
     case Type::Hook: {
-        const double angle = cap.slant * M_PI / 180.0;
-        const PointF along(std::sin(angle), std::copysign(std::cos(angle), cap.size));
-        const PointF corner(-width * 0.5, 0.0);
-        const double length = size / std::max(std::cos(angle), 0.01);
+        const double side = std::copysign(1.0, cap.size);
+        const double x = -width * 0.5;
+        const double upright = uprightHeight(body);
         PainterPath path;
-        path.moveTo(corner - along * (lineWidth * 0.5)); // closes the corner
-        path.lineTo(corner + along * length);
+        path.moveTo(x, -side * lineHeight(body) * 0.5); // closes the corner
+        path.lineTo(x, side * upright);
+        if (size > upright) {
+            path.lineTo(x + (size - upright) * std::tan(cap.slant * M_PI / 180.0), side * size);
+        }
         return { stroke(path, width) };
     }
     case Type::Bar: {
@@ -193,9 +205,9 @@ SymbolLayers SymbolLineEnds::layers(const SymbolLineCap& cap, double lineWidth)
     return {};
 }
 
-SymbolLayers SymbolLineEnds::layers(const SymbolLineCap& cap, double lineWidth, bool isStart, bool isBelow)
+SymbolLayers SymbolLineEnds::layers(const SymbolLineCap& cap, const SymbolLineBody& body, bool isStart, bool isBelow)
 {
-    SymbolLayers result = layers(cap, lineWidth);
+    SymbolLayers result = layers(cap, body);
     const Transform mirror = Transform().scale(isStart ? -1.0 : 1.0, isBelow && cap.type == Type::Hook ? -1.0 : 1.0);
     for (SymbolLayer& layer : result) {
         layer.path = mirror.map(layer.path);
@@ -207,8 +219,10 @@ double SymbolLineEnds::length(const SymbolLineCap& cap, const SymbolLineBody& bo
 {
     const double size = std::abs(cap.size);
     const double half = size * cap.width * 0.5;
-    const double width = strokeWidth(cap, body.width);
+    const double width = strokeWidth(cap, body);
     const bool isApart = cap.gap > 0.0;
+    // What goes up and down would be seen beside the end
+    const bool isBehind = !isApart && (body.type == SymbolLineBody::Type::Single || body.type == SymbolLineBody::Type::Double);
 
     double length = 0.0;
     switch (cap.type) {
@@ -221,7 +235,7 @@ double SymbolLineEnds::length(const SymbolLineCap& cap, const SymbolLineBody& bo
         break;
     case Type::HalfArrow:
         // Where the line would stick out of the slanted side
-        length = isApart ? size * (1.0 - cap.notch) : size * body.width / std::max(half + body.width * 0.5, 0.01);
+        length = !isBehind ? size * (1.0 - cap.notch) : size * lineHeight(body) / std::max(half + lineHeight(body) * 0.5, 0.01);
         length = std::min(length, size * (1.0 - cap.notch));
         break;
     case Type::OpenArrow:
@@ -236,7 +250,7 @@ double SymbolLineEnds::length(const SymbolLineCap& cap, const SymbolLineBody& bo
     case Type::Circle:
     case Type::Square:
     case Type::Diamond:
-        length = isApart || !cap.isFilled ? size : size * 0.5;
+        length = !isBehind || !cap.isFilled ? size : size * 0.5;
         break;
     }
     return length + cap.gap;

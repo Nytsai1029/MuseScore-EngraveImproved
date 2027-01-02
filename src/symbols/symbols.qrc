@@ -10,11 +10,32 @@
         <file>qml/MuseScore/Symbols/SymbolEntryBox.qml</file>
         <file>qml/MuseScore/Symbols/SymbolLibrary.qml</file>
         <file>qml/MuseScore/Symbols/internal/GlyphPicker.qml</file>
+        <file>qml/MuseScore/Symbols/internal/EmptyCanvas.qml</file>
+        <file>qml/MuseScore/Symbols/internal/FontPicker.qml</file>
+        <file>qml/MuseScore/Symbols/internal/ReadyLooks.qml</file>
         <file>qml/MuseScore/Symbols/internal/SymbolLayersList.qml</file>
         <file>qml/MuseScore/Symbols/internal/SymbolSettings.qml</file>
         <file>qml/MuseScore/Symbols/internal/SymbolTile.qml</file>
         <file>qml/MuseScore/Symbols/internal/SymbolToolIcon.qml</file>
         <file>qml/MuseScore/Symbols/internal/SymbolToolStrip.qml</file>
+        <file>qml/MuseScore/Symbols/internal/settings/ChoiceSetting.qml</file>
+        <file>qml/MuseScore/Symbols/internal/settings/ColorSetting.qml</file>
+        <file>qml/MuseScore/Symbols/internal/settings/FlagSetting.qml</file>
+        <file>qml/MuseScore/Symbols/internal/settings/FontSetting.qml</file>
+        <file>qml/MuseScore/Symbols/internal/settings/LayerSettings.qml</file>
+        <file>qml/MuseScore/Symbols/internal/settings/LineBodySettings.qml</file>
+        <file>qml/MuseScore/Symbols/internal/settings/LineEndSettings.qml</file>
+        <file>qml/MuseScore/Symbols/internal/settings/LineMiddleSettings.qml</file>
+        <file>qml/MuseScore/Symbols/internal/settings/LookSetting.qml</file>
+        <file>qml/MuseScore/Symbols/internal/settings/MoreSettings.qml</file>
+        <file>qml/MuseScore/Symbols/internal/settings/NumberSetting.qml</file>
+        <file>qml/MuseScore/Symbols/internal/settings/SegmentSetting.qml</file>
+        <file>qml/MuseScore/Symbols/internal/settings/SettingRow.qml</file>
+        <file>qml/MuseScore/Symbols/internal/settings/SettingsSection.qml</file>
+        <file>qml/MuseScore/Symbols/internal/settings/ShapeSettings.qml</file>
+        <file>qml/MuseScore/Symbols/internal/settings/TextBasics.qml</file>
+        <file>qml/MuseScore/Symbols/internal/settings/TextExtras.qml</file>
+        <file>qml/MuseScore/Symbols/internal/settings/TextSetting.qml</file>
         <file>qml/MuseScore/Symbols/qmldir</file>
     </qresource>
 </RCC>

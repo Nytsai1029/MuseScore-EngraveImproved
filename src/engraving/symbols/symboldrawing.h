@@ -135,6 +135,19 @@ public:
     static void drawLine(const SymbolDefinition& definition, const SymbolLineGeometry& line, const Params& params,
                          muse::draw::Painter* painter, const Color& color, const std::vector<PointF>& profile = {});
 
+    //! Where the parts of a line are that runs along the x axis. What is not there has no size
+    struct LineParts {
+        RectF start;
+        RectF body;
+        RectF middle;
+        RectF end;
+        // From where the layers are in the definition to where they are on the line
+        PointF startOffset;
+        PointF middleOffset;
+        PointF endOffset;
+    };
+    static LineParts lineParts(const SymbolDefinition& definition, const SymbolLineGeometry& line, const Params& params);
+
     //! A path of a layer in the units of the canvas
     static muse::draw::PainterPath scaledPath(const muse::draw::PainterPath& path, double scale);
 
@@ -160,6 +173,7 @@ private:
     static End startOf(const SymbolDefinition& definition, const SymbolLineGeometry& line, const Params& params);
     static End endOf(const SymbolDefinition& definition, const SymbolLineGeometry& line, const Params& params);
     static End endOf(const SymbolLineCap& cap, const SymbolLineBody& body, bool isStart, bool isBelow, double x, const Params& params);
+    static SymbolLineGeometry sampleLine(const SymbolDefinition& definition, const Params& params);
     //! From the middle of the line
     static double bodyHalfHeight(const SymbolLineBody& body, double thickness, const Params& params);
     static void drawBody(const SymbolLineBody& body, const std::vector<PointF>& profile, const SymbolLineGeometry& line, double x1,

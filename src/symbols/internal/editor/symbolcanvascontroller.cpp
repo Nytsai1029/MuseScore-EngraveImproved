@@ -46,6 +46,8 @@ static constexpr double MIN_FACTOR = 0.02;
 static constexpr double ROTATION_STEP = 15.0;
 static constexpr double DEFAULT_TEXT_SIZE = 10.0;
 
+const RectF SymbolCanvasController::BOX_CONTENT(1.0, -0.5, 6.0, 5.0);
+
 static double distanceBetween(const PointF& a, const PointF& b)
 {
     return std::hypot(a.x() - b.x(), a.y() - b.y());
@@ -54,6 +56,15 @@ static double distanceBetween(const PointF& a, const PointF& b)
 SymbolCanvasController::SymbolCanvasController(SymbolEditorDocument* document, const LayerBox& layerBox)
     : m_document(document), m_layerBox(layerBox)
 {
+}
+
+SymbolLayer SymbolCanvasController::newText()
+{
+    SymbolLayer layer;
+    layer.type = SymbolLayer::Type::Text;
+    layer.text = u"abc";
+    layer.fontSize = DEFAULT_TEXT_SIZE;
+    return layer;
 }
 
 void SymbolCanvasController::notify()
@@ -71,6 +82,7 @@ void SymbolCanvasController::syncWithDocument()
     case Action::Rotate:
     case Action::MovePoint:
     case Action::MoveStem:
+    case Action::MoveEnd:
     case Action::MoveNode:
     case Action::MoveNodeHandle:
         if (!m_document->isDragging()) {
@@ -143,6 +155,14 @@ std::vector<SymbolCanvasController::Handle> SymbolCanvasController::handles() co
     const std::vector<PointF> points = this->points();
     for (size_t i = 0; i < points.size(); ++i) {
         result.push_back({ HandleType::Point, points.at(i), i, m_point == i });
+    }
+
+    if (const SymbolLineCap* end = drawnEnd()) {
+        for (const LineEndHandles::Handle& handle : LineEndHandles::of(*end, m_document->definition().body)) {
+            const HandleType type = handle.type == LineEndHandles::Type::Size ? HandleType::EndSize
+                                    : handle.type == LineEndHandles::Type::Width ? HandleType::EndWidth : HandleType::EndNotch;
+            result.push_back({ type, fromEnd(handle.pos) });
+        }
     }
 
     if (m_tool != Tool::Select || !m_document->hasLayers()) {
@@ -319,19 +339,21 @@ void SymbolCanvasController::press(const Pointer& pointer)
         notify();
         return;
     }
+    // Without layers there is nothing to draw on
+    if (m_tool == Tool::Select || (isLineShown() && !m_document->hasLayers() && !hasPoints())) {
+        pressSelect(pointer);
+        notify();
+        return;
+    }
 
     switch (m_tool) {
     case Tool::Select:
-        pressSelect(pointer);
         break;
     case Tool::Nodes:
         pressNodes(pointer);
         break;
     case Tool::Text: {
-        SymbolLayer layer;
-        layer.type = SymbolLayer::Type::Text;
-        layer.text = u"abc";
-        layer.fontSize = DEFAULT_TEXT_SIZE;
+        SymbolLayer layer = newText();
         layer.pos = snapped(pointer.pos, pointer);
         setTool(Tool::Select);
         m_document->addLayers({ layer });
@@ -365,18 +387,39 @@ void SymbolCanvasController::pressSelect(const Pointer& pointer)
         m_handle = *handle;
         m_startBox = selectionBox();
         m_action = handle->type == HandleType::Rotate ? Action::Rotate
-                   : handle->type == HandleType::StemUp || handle->type == HandleType::StemDown ? Action::MoveStem : Action::Scale;
+                   : handle->type == HandleType::StemUp || handle->type == HandleType::StemDown ? Action::MoveStem
+                   : drawnEnd() ? Action::MoveEnd : Action::Scale;
         m_document->beginDrag();
         return;
     }
 
-    SymbolEditorDocument::Selection selection = m_document->selection();
     const std::optional<size_t> layer = layerAt(pointer.pos);
+    Pointer inPart = pointer;
+    if (!layer && !pointer.isShift && pressPart(inPart)) {
+        m_start = inPart;
+        m_current = inPart;
+        if (!m_document->hasLayers() && !hasPoints()) {
+            return; // nothing of it can be dragged before it is seen
+        }
+        if (hasPoints()) {
+            pressPoints(inPart);
+        } else if (layerAt(inPart.pos)) {
+            pressSelect(inPart);
+        }
+        return;
+    }
+
+    SymbolEditorDocument::Selection selection = m_document->selection();
+    const bool isOnlyText = isLineShown() && m_document->layers().size() == 1
+                            && m_document->layers().front().type == SymbolLayer::Type::Text;
+    if (!layer && isOnlyText) {
+        return; // what its part is about
+    }
     if (!layer) {
         if (!pointer.isShift) {
             m_document->select({});
         }
-        m_action = Action::Marquee;
+        m_action = m_document->hasLayers() ? Action::Marquee : Action::None;
         return;
     }
 
@@ -426,6 +469,9 @@ void SymbolCanvasController::move(const Pointer& pointer)
             SymbolHead* head = headOf(definition);
             (m_handle.type == HandleType::StemUp ? head->stemUp : head->stemDown) = m_handle.pos + pointer.pos - m_start.pos;
         });
+        break;
+    case Action::MoveEnd:
+        moveEnd(pointer);
         break;
     case Action::MoveNode:
     case Action::MoveNodeHandle:
@@ -509,6 +555,7 @@ void SymbolCanvasController::release(const Pointer& pointer)
     case Action::Rotate:
     case Action::MovePoint:
     case Action::MoveStem:
+    case Action::MoveEnd:
     case Action::MoveNode:
     case Action::MoveNodeHandle:
         m_document->endDrag();
@@ -585,6 +632,142 @@ void SymbolCanvasController::hover(const Pointer& pointer)
         m_penHover = snapped(pointer.pos, pointer);
         notify();
     }
+
+    std::optional<EditedPart> part = m_tool == Tool::Select && !handleAt(pointer.pos) && !layerAt(pointer.pos) ? partAt(pointer.pos)
+                                     : std::nullopt;
+    if (part == m_document->part()) {
+        part.reset();
+    }
+    if (part != m_hoveredPart) {
+        m_hoveredPart = part;
+        notify();
+    }
+}
+
+//---------------------------------------------------------
+//   Parts of a line
+//---------------------------------------------------------
+
+PointF SymbolCanvasController::lineStart() const
+{
+    if (!m_lineParts || !isLineShown()) {
+        return PointF();
+    }
+    const LineParts parts = m_lineParts(m_document->definition());
+    switch (m_document->part()) {
+    case EditedPart::StartCap: return m_document->hasLayers() ? -parts.startOffset : PointF();
+    case EditedPart::EndCap: return m_document->hasLayers() ? -parts.endOffset : PointF();
+    case EditedPart::Middle: return -parts.middleOffset;
+    default: break;
+    }
+    return PointF();
+}
+
+RectF SymbolCanvasController::partBox(EditedPart part) const
+{
+    static constexpr double LEAST = 0.4; // of what is thin, or not there
+
+    if (!m_lineParts || !isLineShown()) {
+        return RectF();
+    }
+    const LineParts parts = m_lineParts(m_document->definition());
+    auto atLeast = [](const RectF& box, const PointF& place) {
+        const RectF least(place.x() - LEAST, place.y() - LEAST, 2.0 * LEAST, 2.0 * LEAST);
+        return box.isNull() ? least : RectF(box.left(), std::min(box.top(), box.center().y() - LEAST), box.width(),
+                                            std::max(box.height(), 2.0 * LEAST));
+    };
+
+    RectF box;
+    switch (part) {
+    case EditedPart::StartCap:
+        box = atLeast(parts.start, PointF());
+        break;
+    case EditedPart::EndCap:
+        box = atLeast(parts.end, PointF(LINE_LENGTH, 0.0));
+        break;
+    case EditedPart::Middle:
+        box = m_document->definition().body.middle.empty() ? RectF() : parts.middle;
+        break;
+    case EditedPart::Main:
+    case EditedPart::BoxLine:
+        box = atLeast(parts.body, PointF(LINE_LENGTH * 0.5, 0.0));
+        break;
+    default:
+        break;
+    }
+    return box.isNull() ? box : box.translated(lineStart());
+}
+
+std::optional<SymbolCanvasController::EditedPart> SymbolCanvasController::partAt(const PointF& pos) const
+{
+    const SymbolDefinition& definition = m_document->definition();
+    const bool isBox = definition.kind == SymbolKind::Shape && definition.shape.type == SymbolShapeStyle::Type::Box;
+    if (isBox && m_document->part() == EditedPart::Main) {
+        const double right = BOX_CONTENT.right() + definition.shape.padding + definition.shape.strokeWidth;
+        const bool isOnLine = pos.x() > right && pos.x() < BOX_LINE_END + 1.0 && std::abs(pos.y() - BOX_CONTENT.center().y()) < 1.5;
+        return m_lineParts && isOnLine ? std::make_optional(EditedPart::BoxLine) : std::nullopt;
+    }
+    if (!isLineShown()) {
+        return std::nullopt;
+    }
+    const double reach = near(HIT);
+    for (const EditedPart part : { EditedPart::Middle, EditedPart::StartCap, EditedPart::EndCap,
+                                   isBox ? EditedPart::BoxLine : EditedPart::Main }) {
+        const RectF box = partBox(part);
+        if (!box.isNull() && box.adjusted(-reach, -reach, reach, reach).contains(pos)) {
+            return part;
+        }
+    }
+    return std::nullopt;
+}
+
+bool SymbolCanvasController::pressPart(Pointer& pointer)
+{
+    const std::optional<EditedPart> part = partAt(pointer.pos);
+    if (!part || part == m_document->part()) {
+        return false;
+    }
+    const bool wasLineShown = isLineShown();
+    const PointF onLine = pointer.pos - lineStart();
+    m_hoveredPart.reset();
+    m_point.reset();
+    m_document->setPart(*part);
+    if (wasLineShown) {
+        pointer.pos = onLine + lineStart();
+    }
+    return true;
+}
+
+const SymbolLineCap* SymbolCanvasController::drawnEnd() const
+{
+    const EditedPart part = m_document->part();
+    if ((part != EditedPart::StartCap && part != EditedPart::EndCap) || m_document->hasLayers()) {
+        return nullptr;
+    }
+    const SymbolDefinition& definition = m_document->definition();
+    return part == EditedPart::StartCap ? &definition.startCap : &definition.endCap;
+}
+
+PointF SymbolCanvasController::toEnd(const PointF& pos) const
+{
+    return m_document->part() == EditedPart::StartCap ? PointF(-pos.x(), pos.y()) : pos - PointF(LINE_LENGTH, 0.0);
+}
+
+PointF SymbolCanvasController::fromEnd(const PointF& pos) const
+{
+    return m_document->part() == EditedPart::StartCap ? PointF(-pos.x(), pos.y()) : pos + PointF(LINE_LENGTH, 0.0);
+}
+
+void SymbolCanvasController::moveEnd(const Pointer& pointer)
+{
+    const PointF pos = toEnd(m_handle.pos + pointer.pos - m_start.pos);
+    const LineEndHandles::Type type = m_handle.type == HandleType::EndSize ? LineEndHandles::Type::Size
+                                      : m_handle.type == HandleType::EndWidth ? LineEndHandles::Type::Width : LineEndHandles::Type::Notch;
+    const bool isStart = m_document->part() == EditedPart::StartCap;
+    const bool isFree = pointer.isAlt || !m_isSnapping;
+    m_document->drag([&](SymbolDefinition& definition) {
+        LineEndHandles::drag(isStart ? definition.startCap : definition.endCap, definition.body, type, pos, isFree);
+    });
 }
 
 //---------------------------------------------------------
@@ -940,7 +1123,7 @@ bool SymbolCanvasController::isProfile() const
 {
     const SymbolDefinition& definition = m_document->definition();
     const bool isLine = definition.kind == SymbolKind::Line ? m_document->part() == EditedPart::Main : m_document->part() == EditedPart::BoxLine;
-    return isLine && definition.body.type == SymbolLineBody::Type::Profile;
+    return isLine && definition.body.hasProfile();
 }
 
 bool SymbolCanvasController::hasPoints() const
@@ -997,6 +1180,14 @@ void SymbolCanvasController::pressPoints(const Pointer& pointer)
     const std::optional<Handle> handle = handleAt(pointer.pos);
     if (!handle || handle->type != HandleType::Point) {
         m_point.reset();
+        Pointer inPart = pointer;
+        if (pressPart(inPart)) {
+            m_start = inPart;
+            m_current = inPart;
+            if (m_document->hasLayers() && layerAt(inPart.pos)) {
+                pressSelect(inPart);
+            }
+        }
         return;
     }
     m_point = handle->index;

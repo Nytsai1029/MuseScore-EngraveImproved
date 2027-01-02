@@ -1531,6 +1531,28 @@
       <Body type="single"/>
       <EndCap type="arrow"/>
     </Definition>
+    <Definition id="builtin.line.sweptArrow" kind="line">
+      <name>Swept arrow line</name>
+      <category>Lines</category>
+      <word>swept arrow</word>
+      <word>swept arrow line</word>
+      <word>燕尾箭头</word>
+      <word>燕尾箭头线</word>
+      <Body type="single"/>
+      <EndCap type="arrow" size="1.6" width="0.75" notch="0.35"/>
+    </Definition>
+    <Definition id="builtin.line.accelerandoArrow" kind="line">
+      <name>Accelerando arrow</name>
+      <category>Lines</category>
+      <word>accel arrow</word>
+      <word>accelerando arrow</word>
+      <word>渐快箭头</word>
+      <Body type="single"/>
+      <StartCap type="layers" repeated="1">
+        <Text y="0.55" style="2" size="11">accel.</Text>
+        </StartCap>
+      <EndCap type="openArrow"/>
+    </Definition>
     <Definition id="builtin.line.dashed" kind="line">
       <name>Dashed line</name>
       <category>Lines</category>
@@ -1589,7 +1611,7 @@
       <word>zigzag line</word>
       <word>sawtooth</word>
       <word>锯齿线</word>
-      <Body type="glyphs" glyph="wiggleSawtooth"/>
+      <Body type="wave" wave="pointed" waveLength="0.9" profile="0 0.8 1 0.8"/>
     </Definition>
     <Definition id="builtin.line.wideVibrato" kind="line">
       <name>Wide vibrato line</name>
@@ -1598,6 +1620,15 @@
       <word>wide vibrato line</word>
       <word>宽颤音线</word>
       <Body type="glyphs" glyph="wiggleVibratoWide"/>
+    </Definition>
+    <Definition id="builtin.line.wideningVibrato" kind="line">
+      <name>Widening vibrato line</name>
+      <category>Lines</category>
+      <word>widening vibrato</word>
+      <word>widening vibrato line</word>
+      <word>渐宽颤音</word>
+      <word>渐宽颤音线</word>
+      <Body type="wave" waveLength="0.9" profile="0 0.2 1 1.6"/>
     </Definition>
     <Definition id="builtin.line.pressureIncrease" kind="line">
       <name>Bow pressure, increasing</name>
@@ -1650,6 +1681,13 @@
       <word>dashed box</word>
       <word>虚线框</word>
       <Shape type="box" dash="dashed"/>
+    </Definition>
+    <Definition id="builtin.shape.openBox" kind="shape">
+      <name>Open box</name>
+      <category>Boxes and shapes</category>
+      <word>open box</word>
+      <word>开口框</word>
+      <Shape type="box" right="0"/>
     </Definition>
     <Definition id="builtin.shape.shadedBox" kind="shape">
       <name>Shaded box</name>

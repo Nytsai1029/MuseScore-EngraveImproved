@@ -73,6 +73,8 @@ set(MODULE_SRC
     ${CMAKE_CURRENT_LIST_DIR}/view/symbolview.h
     ${CMAKE_CURRENT_LIST_DIR}/internal/editor/layergeometry.cpp
     ${CMAKE_CURRENT_LIST_DIR}/internal/editor/layergeometry.h
+    ${CMAKE_CURRENT_LIST_DIR}/internal/editor/lineendhandles.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/internal/editor/lineendhandles.h
     ${CMAKE_CURRENT_LIST_DIR}/internal/editor/pathnodes.cpp
     ${CMAKE_CURRENT_LIST_DIR}/internal/editor/pathnodes.h
     ${CMAKE_CURRENT_LIST_DIR}/internal/editor/svgimport.cpp
@@ -81,6 +83,8 @@ set(MODULE_SRC
     ${CMAKE_CURRENT_LIST_DIR}/internal/editor/symbolcanvascontroller.h
     ${CMAKE_CURRENT_LIST_DIR}/internal/editor/symboleditordocument.cpp
     ${CMAKE_CURRENT_LIST_DIR}/internal/editor/symboleditordocument.h
+    ${CMAKE_CURRENT_LIST_DIR}/internal/editor/symbollooks.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/internal/editor/symbollooks.h
     ${CMAKE_CURRENT_LIST_DIR}/internal/editor/symbolproperties.cpp
     ${CMAKE_CURRENT_LIST_DIR}/internal/editor/symbolproperties.h
     )

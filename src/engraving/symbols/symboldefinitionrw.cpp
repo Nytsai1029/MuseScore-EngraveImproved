@@ -414,7 +414,7 @@ static void readCap(XmlReader& xml, SymbolLineCap& cap)
     cap.isFilled = readFlag(xml, "filled", cap.isFilled);
     cap.notch = readNumber(xml, "notch", cap.notch, 0.0, 0.95);
     cap.strokeWidth = readNumber(xml, "stroke", cap.strokeWidth, 0.0, 20.0);
-    cap.gap = readNumber(xml, "gap", cap.gap, 0.0, 20.0);
+    cap.gap = readNumber(xml, "gap", cap.gap, cap.type == SymbolLineCap::Type::Layers ? -20.0 : 0.0, 20.0);
     cap.slant = readNumber(xml, "slant", cap.slant, -80.0, 80.0);
     cap.isLower = readFlag(xml, "lower", cap.isLower);
     cap.isRepeated = readFlag(xml, "repeated", cap.isRepeated);

@@ -102,10 +102,13 @@ Color SymbolDrawing::colorOf(const std::optional<Color>& own, const Params& para
 
 static constexpr double FRAME_RADIUS = 0.4; // spatium
 
-static SymbolLineGeometry sampleLine(double spatium)
+//! Long enough to see something of the line beside its ends
+SymbolLineGeometry SymbolDrawing::sampleLine(const SymbolDefinition& definition, const Params& params)
 {
     SymbolLineGeometry line;
-    line.end = PointF(5.0 * spatium, 0.0);
+    line.end = PointF(5.0 * params.spatium, 0.0);
+    const double ends = startOf(definition, line, params).length + endOf(definition, line, params).length;
+    line.end.setX(std::max(line.end.x(), ends + 2.0 * params.spatium));
     return line;
 }
 
@@ -120,7 +123,7 @@ Shape SymbolDrawing::definitionShape(const SymbolDefinition& definition, const P
     case SymbolKind::Symbol:
         return shape(definition.layers, params, item);
     case SymbolKind::Line:
-        return lineShape(definition, sampleLine(params.spatium), params, {}, item);
+        return lineShape(definition, sampleLine(definition, params), params, {}, item);
     case SymbolKind::Notehead:
         return shape(definition.head(NoteHeadType::HEAD_QUARTER).layers, params, item);
     case SymbolKind::Shape:
@@ -138,7 +141,7 @@ void SymbolDrawing::drawDefinition(const SymbolDefinition& definition, const Par
         draw(definition.layers, params, painter, color);
         break;
     case SymbolKind::Line:
-        drawLine(definition, sampleLine(params.spatium), params, painter, itemColor);
+        drawLine(definition, sampleLine(definition, params), params, painter, itemColor);
         break;
     case SymbolKind::Notehead:
         draw(definition.head(NoteHeadType::HEAD_QUARTER).layers, params, painter, color);
@@ -363,7 +366,6 @@ void SymbolDrawing::draw(const SymbolLayers& layers, const Params& params, Paint
 //   Lines
 //---------------------------------------------------------
 
-static constexpr double CAP_GAP = 0.3; // spatium, between a symbol at the end of a line and the line
 static constexpr double MIDDLE_MIN_PIECE = 0.5; // spatium, of a line on either side of what is in its middle
 
 double SymbolLineGeometry::length() const
@@ -379,10 +381,10 @@ SymbolDrawing::End SymbolDrawing::endOf(const SymbolLineCap& cap, const SymbolLi
     if (cap.type == SymbolLineCap::Type::Layers) {
         end.layers = cap.layers;
         const RectF box = shape(cap.layers, params).bbox();
-        end.length = box.width() + (CAP_GAP + cap.gap) * params.spatium;
+        end.length = std::max(0.0, box.width() + (SymbolLineCap::LAYERS_GAP + cap.gap) * params.spatium);
         offset -= (isStart ? box.left() : box.right()) / params.spatium;
     } else {
-        end.layers = SymbolLineEnds::layers(cap, body.width, isStart, isBelow);
+        end.layers = SymbolLineEnds::layers(cap, body, isStart, isBelow);
         end.length = SymbolLineEnds::length(cap, body) * params.spatium;
     }
     for (SymbolLayer& layer : end.layers) {
@@ -702,6 +704,35 @@ void SymbolDrawing::drawLine(const SymbolDefinition& definition, const SymbolLin
     draw(start.layers, params, painter, color);
     draw(end.layers, params, painter, color);
     painter->restore();
+}
+
+SymbolDrawing::LineParts SymbolDrawing::lineParts(const SymbolDefinition& definition, const SymbolLineGeometry& line, const Params& params)
+{
+    const SymbolLineBody& body = definition.body;
+    const End start = startOf(definition, line, params);
+    const End end = endOf(definition, line, params);
+    const double x1 = start.length;
+    const double x2 = line.length() - end.length;
+    const Middle middle = middleOf(body, line, x1, x2, params);
+
+    double thickness = 0.0;
+    for (const PointF& point : body.profile) {
+        thickness = std::max(thickness, point.y());
+    }
+    const double halfHeight = bodyHalfHeight(body, thickness, params);
+
+    auto offsetOf = [&params](const SymbolLayers& drawn, const SymbolLayers& defined, const PointF& ifEmpty) {
+        return defined.empty() || drawn.empty() ? ifEmpty : (drawn.front().pos - defined.front().pos) * params.spatium;
+    };
+    LineParts parts;
+    parts.start = shape(start.layers, params).bbox();
+    parts.end = shape(end.layers, params).bbox();
+    parts.middle = shape(middle.layers, params).bbox();
+    parts.body = RectF(std::min(x1, x2), -halfHeight, std::max(0.0, x2 - x1), 2.0 * halfHeight);
+    parts.startOffset = offsetOf(start.layers, definition.startCap.layers, PointF());
+    parts.middleOffset = offsetOf(middle.layers, body.middle, PointF((x1 + x2) * 0.5, 0.0));
+    parts.endOffset = offsetOf(end.layers, definition.endCap.layers, PointF(line.length(), 0.0));
+    return parts;
 }
 
 //! The space that an end takes. That of an open arrow is counted without the width of its lines, as it has always been

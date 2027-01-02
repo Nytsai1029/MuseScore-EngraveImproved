@@ -270,6 +270,12 @@ TEST_F(Engraving_SymbolStyleTests, everyStyleSurvivesSaving)
     EXPECT_TRUE(readBox.shape.hasRight);
     EXPECT_FALSE(readBox.shape.hasBottom);
 
+    // A line goes into a drawing, but not into an arrow
+    line.endCap.gap = -0.5;
+    EXPECT_DOUBLE_EQ(savedAndRead(line).endCap.gap, 0.0);
+    line.endCap.type = Cap::Layers;
+    EXPECT_DOUBLE_EQ(savedAndRead(line).endCap.gap, -0.5);
+
     SymbolDefinition path;
     path.id = u"path";
     path.name = u"Path";
@@ -440,7 +446,7 @@ TEST_F(Engraving_SymbolStyleTests, endAsDrawingLooksTheSame)
             end.isFilled = cap != Cap::Circle;
             end.notch = 0.3;
             const RectF before = PathRecorder::boundingRect(drawn(line, geometryOf()));
-            end.layers = SymbolLineEnds::layers(end, line.body.width, isStart, false);
+            end.layers = SymbolLineEnds::layers(end, line.body, isStart, false);
             end.type = Cap::Layers;
             const RectF after = PathRecorder::boundingRect(drawn(line, geometryOf()));
             const double tolerance = cap == Cap::OpenArrow ? 0.15 * SPATIUM20 : 0.01;

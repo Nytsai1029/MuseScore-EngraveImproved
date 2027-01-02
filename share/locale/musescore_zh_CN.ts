@@ -62077,9 +62077,40 @@ The score will be saved as:
         <translation>点线</translation>
     </message>
     <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/TextExtras.qml" line="37"/>
+        <source>Letter spacing</source>
+        <translation>字间距</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/TextExtras.qml" line="49"/>
+        <source>Frame</source>
+        <translation>外框</translation>
+    </message>
+    <message>
         <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="76"/>
         <source>None</source>
         <translation>无</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/TextExtras.qml" line="55"/>
+        <source>Rounded box</source>
+        <translation>圆角方框</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/TextExtras.qml" line="56"/>
+        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="558"/>
+        <source>Circle</source>
+        <translation>圆形</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/TextExtras.qml" line="63"/>
+        <source>Distance to the frame</source>
+        <translation>到外框的距离</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/TextExtras.qml" line="73"/>
+        <source>Frame line width</source>
+        <translation>外框线宽</translation>
     </message>
     <message>
         <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="77"/>
@@ -62114,6 +62145,11 @@ The score will be saved as:
         <translation>文字</translation>
     </message>
     <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/EmptyCanvas.qml" line="47"/>
+        <source>Draw</source>
+        <translation>绘制</translation>
+    </message>
+    <message>
         <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="279"/>
         <source>Selection</source>
         <translation>所选图层</translation>
@@ -62143,6 +62179,11 @@ The score will be saved as:
         <translation>斜体</translation>
     </message>
     <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/TextBasics.qml" line="69"/>
+        <source>Underline</source>
+        <translation>下划线</translation>
+    </message>
+    <message>
         <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="342"/>
         <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="424"/>
         <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="525"/>
@@ -62153,6 +62194,15 @@ The score will be saved as:
         <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="352"/>
         <source>Filled</source>
         <translation>填充</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/LayerSettings.qml" line="98"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/LineBodySettings.qml" line="167"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/ShapeSettings.qml" line="147"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/TextBasics.qml" line="91"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="153"/>
+        <source>Color</source>
+        <translation>颜色</translation>
     </message>
     <message>
         <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="358"/>
@@ -62170,9 +62220,70 @@ The score will be saved as:
         <translation>缩放</translation>
     </message>
     <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/LayerSettings.qml" line="124"/>
+        <source>Align</source>
+        <translation>对齐</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/LayerSettings.qml" line="133"/>
+        <source>Align left</source>
+        <translation>左对齐</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/LayerSettings.qml" line="134"/>
+        <source>Align centers</source>
+        <translation>水平居中对齐</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/LayerSettings.qml" line="135"/>
+        <source>Align right</source>
+        <translation>右对齐</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/LayerSettings.qml" line="136"/>
+        <source>Align top</source>
+        <translation>顶端对齐</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/LayerSettings.qml" line="137"/>
+        <source>Align middles</source>
+        <translation>垂直居中对齐</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/LayerSettings.qml" line="138"/>
+        <source>Align bottom</source>
+        <translation>底端对齐</translation>
+    </message>
+    <message>
         <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="384"/>
         <source>Rotation</source>
         <translation>旋转</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/LayerSettings.qml" line="180"/>
+        <source>Flip</source>
+        <translation>翻转</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/LayerSettings.qml" line="189"/>
+        <source>Flip horizontally</source>
+        <translation>水平翻转</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/LayerSettings.qml" line="190"/>
+        <source>Flip vertically</source>
+        <translation>垂直翻转</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/LayerSettings.qml" line="251"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/LineBodySettings.qml" line="200"/>
+        <source>Round ends</source>
+        <translation>圆头</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/LayerSettings.qml" line="259"/>
+        <source>Round corners</source>
+        <translation>圆角连接</translation>
     </message>
     <message>
         <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="398"/>
@@ -62185,6 +62296,44 @@ The score will be saved as:
         <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="491"/>
         <source>Preset</source>
         <translation>预设</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/LineBodySettings.qml" line="70"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/LineEndSettings.qml" line="69"/>
+        <source>Height</source>
+        <translation>高度</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/LineBodySettings.qml" line="70"/>
+        <source>Greatest thickness</source>
+        <translation>最大粗细</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/LineBodySettings.qml" line="80"/>
+        <source>Length of a wave</source>
+        <translation>波长</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/LineBodySettings.qml" line="90"/>
+        <source>Number of lines</source>
+        <translation>线条数</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/LineBodySettings.qml" line="130"/>
+        <source>Choose…</source>
+        <translation>选择…</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/LineBodySettings.qml" line="182"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/ShapeSettings.qml" line="191"/>
+        <source>Dash length</source>
+        <translation>短划长度</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/LineBodySettings.qml" line="191"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/ShapeSettings.qml" line="200"/>
+        <source>Gap length</source>
+        <translation>间隔长度</translation>
     </message>
     <message>
         <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="402"/>
@@ -62269,6 +62418,62 @@ The score will be saved as:
         <translation>终点</translation>
     </message>
     <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/LineEndSettings.qml" line="79"/>
+        <source>Width</source>
+        <translation>宽度</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/LineEndSettings.qml" line="97"/>
+        <source>Away from the staff</source>
+        <translation>背向谱表</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/LineEndSettings.qml" line="105"/>
+        <source>Side</source>
+        <translation>侧边</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/LineEndSettings.qml" line="109"/>
+        <source>Upper</source>
+        <translation>上侧</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/LineEndSettings.qml" line="110"/>
+        <source>Lower</source>
+        <translation>下侧</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/LineEndSettings.qml" line="173"/>
+        <source>Notch</source>
+        <translation>凹口</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/LineEndSettings.qml" line="196"/>
+        <source>Slant</source>
+        <translation>倾斜</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/LineEndSettings.qml" line="225"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/LineMiddleSettings.qml" line="108"/>
+        <source>Distance to the line</source>
+        <translation>到线条的距离</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/LineEndSettings.qml" line="236"/>
+        <source>Repeat in each system</source>
+        <translation>每个谱行重复</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/LineEndSettings.qml" line="244"/>
+        <source>In parentheses</source>
+        <translation>加括号</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/LineEndSettings.qml" line="254"/>
+        <source>Turn into drawing</source>
+        <translation>转为自绘图形</translation>
+    </message>
+    <message>
         <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="491"/>
         <location filename="../../src/symbols/qml/MuseScore/Symbols/SymbolEditorDialog.qml" line="143"/>
         <source>Notehead</source>
@@ -62301,6 +62506,21 @@ The score will be saved as:
         <translation>轮廓</translation>
     </message>
     <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/ShapeSettings.qml" line="74"/>
+        <source>Sides</source>
+        <translation>边</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/ShapeSettings.qml" line="84"/>
+        <source>Top</source>
+        <translation>上</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/ShapeSettings.qml" line="86"/>
+        <source>Bottom</source>
+        <translation>下</translation>
+    </message>
+    <message>
         <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="534"/>
         <source>Corner radius</source>
         <translation>圆角半径</translation>
@@ -62324,6 +62544,16 @@ The score will be saved as:
         <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="564"/>
         <source>Fill</source>
         <translation>填充</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/ShapeSettings.qml" line="167"/>
+        <source>Fill color</source>
+        <translation>填充颜色</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/ShapeSettings.qml" line="182"/>
+        <source>Vertical distance</source>
+        <translation>上下距离</translation>
     </message>
     <message>
         <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="575"/>
@@ -62356,6 +62586,21 @@ The score will be saved as:
         <translation>谱表位置</translation>
     </message>
     <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/LineMiddleSettings.qml" line="48"/>
+        <source>Text on the line</source>
+        <translation>线条上的文字</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/LineMiddleSettings.qml" line="79"/>
+        <source>Position</source>
+        <translation>位置</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/LineMiddleSettings.qml" line="83"/>
+        <source>In line</source>
+        <translation>线中</translation>
+    </message>
+    <message>
         <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="605"/>
         <source>Above</source>
         <translation>上方</translation>
@@ -62364,6 +62609,11 @@ The score will be saved as:
         <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="606"/>
         <source>Below</source>
         <translation>下方</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/LineMiddleSettings.qml" line="98"/>
+        <source>Place along the line</source>
+        <translation>沿线位置</translation>
     </message>
     <message>
         <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="612"/>
@@ -62715,6 +62965,31 @@ The score will be saved as:
         <translation>自定样式</translation>
     </message>
     <message>
+        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="535"/>
+        <source>Parallel lines</source>
+        <translation>平行线</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="555"/>
+        <source>Half arrow</source>
+        <translation>半箭头</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="557"/>
+        <source>Bar</source>
+        <translation>短竖线</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="559"/>
+        <source>Square</source>
+        <translation>方块</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="560"/>
+        <source>Diamond</source>
+        <translation>菱形</translation>
+    </message>
+    <message>
         <location filename="../../src/symbols/view/symboleditormodel.cpp" line="401"/>
         <source>SVG files</source>
         <translation>SVG 文件</translation>
@@ -62821,6 +63096,34 @@ The score will be saved as:
         <location filename="../../src/symbols/view/symbollibrarymodel.cpp" line="446"/>
         <source>Export symbols</source>
         <translation>导出符号</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/FontPicker.qml" line="97"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/TextBasics.qml" line="39"/>
+        <source>Font</source>
+        <translation>字体</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/FontPicker.qml" line="164"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/FontSetting.qml" line="34"/>
+        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="638"/>
+        <source>As in the score</source>
+        <translation>与乐谱相同</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/ReadyLooks.qml" line="47"/>
+        <source>Start from</source>
+        <translation>从现有样式开始</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/ColorSetting.qml" line="44"/>
+        <source>Color of the music</source>
+        <translation>与音乐同色</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/MoreSettings.qml" line="84"/>
+        <source>More options</source>
+        <translation>更多选项</translation>
     </message>
 </context>
 <context>
@@ -63660,6 +63963,16 @@ The score will be saved as:
     </message>
     <message>
         <location filename="../../src/symbols/internal/symbolnames.cpp" line="186"/>
+        <source>Swept arrow line</source>
+        <translation>燕尾箭头线</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="187"/>
+        <source>Accelerando arrow</source>
+        <translation>渐快箭头</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="186"/>
         <source>Dashed line</source>
         <translation>虚线</translation>
     </message>
@@ -63704,6 +64017,11 @@ The score will be saved as:
         <translation>时长括号</translation>
     </message>
     <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="197"/>
+        <source>Widening vibrato line</source>
+        <translation>渐宽颤音线</translation>
+    </message>
+    <message>
         <location filename="../../src/symbols/internal/symbolnames.cpp" line="194"/>
         <source>Bow pressure, increasing</source>
         <translation>弓压渐增</translation>
@@ -63732,6 +64050,11 @@ The score will be saved as:
         <location filename="../../src/symbols/internal/symbolnames.cpp" line="199"/>
         <source>Dashed box</source>
         <translation>虚线框</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="204"/>
+        <source>Open box</source>
+        <translation>开口框</translation>
     </message>
     <message>
         <location filename="../../src/symbols/internal/symbolnames.cpp" line="200"/>

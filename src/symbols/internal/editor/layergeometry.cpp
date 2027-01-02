@@ -36,7 +36,7 @@ Transform LayerGeometry::transform(const SymbolLayer& layer)
     Transform transform;
     transform.translate(layer.pos.x(), layer.pos.y());
     transform.rotate(layer.angle);
-    transform.scale(layer.scale, layer.scale);
+    transform.scale(layer.isMirrored ? -layer.scale : layer.scale, layer.scale);
     return transform;
 }
 
@@ -52,6 +52,7 @@ void LayerGeometry::setPathOnCanvas(SymbolLayer& layer, const PainterPath& path)
     layer.strokeWidth *= layer.scale; // as wide as it was on the canvas
     layer.scale = 1.0;
     layer.angle = 0.0;
+    layer.isMirrored = false;
 }
 
 void LayerGeometry::translate(SymbolLayer& layer, const PointF& delta)
@@ -87,4 +88,14 @@ void LayerGeometry::rotate(SymbolLayer& layer, double angle, const PointF& origi
 {
     layer.pos = origin + Transform().rotate(angle).map(layer.pos - origin);
     layer.angle = std::remainder(layer.angle + angle, 360.0);
+}
+
+void LayerGeometry::flip(SymbolLayer& layer, bool isHorizontal, const PointF& origin)
+{
+    layer.pos.setX(2.0 * origin.x() - layer.pos.x());
+    layer.angle = -layer.angle;
+    layer.isMirrored = !layer.isMirrored;
+    if (!isHorizontal) {
+        rotate(layer, 180.0, origin);
+    }
 }

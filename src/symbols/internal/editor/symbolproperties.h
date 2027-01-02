@@ -38,6 +38,9 @@ public:
     //! Changes of the same setting that follow each other are one step to undo
     static bool write(SymbolEditorDocument& document, const QString& name, const QVariant& value);
 
+    //! Whether it is as in something new of this kind, so that it need not be looked at
+    static bool isUsual(const SymbolEditorDocument& document, const QString& name);
+
     static QStringList names();
 };
 }

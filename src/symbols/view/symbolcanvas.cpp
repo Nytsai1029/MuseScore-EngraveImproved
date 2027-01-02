@@ -51,8 +51,7 @@ static constexpr double HANDLE_SIZE = 7.0;
 static constexpr double NUDGE = 0.1;
 static constexpr double GREAT_NUDGE = 1.0;
 static constexpr double SHAPE_LENGTH = SymbolCanvasController::LINE_LENGTH;
-static const RectF CANVAS_BOX(1.0, -0.5, 6.0, 5.0);
-static constexpr double BOX_LINE_END = 14.0; // long enough to see how it is drawn
+static constexpr double BOX_LINE_END = SymbolCanvasController::BOX_LINE_END;
 
 SymbolCanvas::SymbolCanvas(QQuickItem* parent)
     : QuickPaintedView(parent)
@@ -83,11 +82,14 @@ void SymbolCanvas::setModel(SymbolEditorModel* model)
     m_model->canvasChanged().onNotify(this, [this]() {
         m_model->canvas()->setStaffLines(staffLines());
         // The view stays where it is while something is drawn, and moves to another drawing
-        if (m_shownPart != m_model->document()->part()) {
+        if (m_isLineShown && m_model->canvas()->isLineShown()) {
+            followLine();
+        } else if (m_shownPart != m_model->document()->part()) {
             fit();
         }
-        setCursor(m_model->canvas()->tool() == Tool::Select || m_model->canvas()->tool() == Tool::Nodes
-                  ? Qt::ArrowCursor : Qt::CrossCursor);
+        const Tool tool = m_model->canvas()->tool();
+        setCursor(m_model->canvas()->hoveredPart() ? Qt::PointingHandCursor
+                  : tool == Tool::Select || tool == Tool::Nodes ? Qt::ArrowCursor : Qt::CrossCursor);
         update();
     });
     m_model->canvas()->setStaffLines(staffLines());
@@ -125,25 +127,24 @@ void SymbolCanvas::setScale(double scale)
 RectF SymbolCanvas::stage() const
 {
     const SymbolDefinition& definition = m_model->document()->definition();
+    const SymbolCanvasController* canvas = m_model->canvas();
+    if (canvas->isLineShown()) {
+        RectF stage = RectF(-1.0, -4.0, SHAPE_LENGTH + 2.0, 8.0).translated(canvas->lineStart());
+        for (const Part part : { Part::StartCap, Part::Middle, Part::EndCap, Part::Main }) {
+            stage.unite(canvas->partBox(part).adjusted(-0.5, -0.5, 0.5, 0.5));
+        }
+        return stage;
+    }
+
     RectF stage(-4.0, -5.0, 8.0, 10.0);
     switch (m_model->document()->part()) {
     case Part::Main:
-        if (definition.kind == SymbolKind::Line) {
-            stage = RectF(-1.0, -4.0, SHAPE_LENGTH + 2.0, 8.0);
-        } else if (definition.kind == SymbolKind::Shape) {
+        if (definition.kind == SymbolKind::Shape) {
             const bool isBox = definition.shape.type == SymbolShapeStyle::Type::Box;
             stage = RectF(-1.0, -3.0, (isBox ? BOX_LINE_END : SHAPE_LENGTH) + 2.0, 10.0);
         } else if (definition.anchor == SymbolDefinition::Anchor::Note) {
             stage = RectF(-4.0, -4.0, 8.0, 8.0);
         }
-        break;
-    case Part::BoxLine:
-        stage = RectF(-1.0, -4.0, SHAPE_LENGTH + 2.0, 8.0);
-        break;
-    case Part::StartCap:
-    case Part::Middle:
-    case Part::EndCap:
-        stage = RectF(-4.0, -3.0, 8.0, 6.0);
         break;
     default:
         stage = RectF(-3.0, -3.5, 7.0, 7.0);
@@ -164,6 +165,8 @@ void SymbolCanvas::fit()
 {
     m_isFitted = true;
     m_shownPart = m_model ? m_model->document()->part() : Part::Main;
+    m_isLineShown = m_model && m_model->canvas()->isLineShown();
+    m_lineStart = m_model ? m_model->canvas()->lineStart() : PointF();
     if (!m_model || width() <= 0.0 || height() <= 0.0) {
         return;
     }
@@ -172,6 +175,17 @@ void SymbolCanvas::fit()
     setScale(std::min({ width() / stage.width(), freeHeight / stage.height(), NORMAL_SCALE * 1.5 }));
     m_origin = QPointF(width() * 0.5, freeHeight * 0.5) - stage.center().toQPointF() * m_scale;
     update();
+}
+
+void SymbolCanvas::followLine()
+{
+    m_shownPart = m_model->document()->part();
+    if (m_model->document()->isDragging()) {
+        return;
+    }
+    const PointF lineStart = m_model->canvas()->lineStart();
+    m_origin += (m_lineStart - lineStart).toQPointF() * m_scale;
+    m_lineStart = lineStart;
 }
 
 void SymbolCanvas::zoom(double factor, const QPointF& center)
@@ -283,6 +297,7 @@ std::function<void()> SymbolCanvas::actionOf(const QKeyEvent* event) const
     SymbolCanvasController* canvas = m_model->canvas();
     const int key = event->key();
     const Qt::KeyboardModifiers modifiers = event->modifiers() & ~Qt::KeypadModifier;
+    const bool canDraw = model->hasLayers() || model->hasPoints();
 
     if (modifiers == Qt::ControlModifier || modifiers == (Qt::ControlModifier | Qt::ShiftModifier)) {
         const bool isShift = modifiers.testFlag(Qt::ShiftModifier);
@@ -314,8 +329,8 @@ std::function<void()> SymbolCanvas::actionOf(const QKeyEvent* event) const
     if (modifiers != Qt::NoModifier) {
         return nullptr;
     }
-    auto tool = [model](Tool tool) {
-        return [model, tool]() { model->setTool(static_cast<int>(tool)); };
+    auto tool = [model, canDraw](Tool tool) -> std::function<void()> {
+        return canDraw ? std::function<void()>([model, tool]() { model->setTool(static_cast<int>(tool)); }) : nullptr;
     };
     switch (key) {
     case Qt::Key_Delete:
@@ -378,24 +393,16 @@ std::vector<double> SymbolCanvas::staffLines() const
     static constexpr double HEIGHT = 4.0;
 
     const SymbolDefinition& definition = m_model->document()->definition();
-    double top = -HEIGHT * 0.5;
-    switch (m_model->document()->part()) {
-    case Part::StartCap:
-    case Part::Middle:
-    case Part::EndCap:
+    if (m_model->canvas()->isLineShown()) {
         return {};
-    case Part::Main:
-        if (definition.kind == SymbolKind::Line) {
-            return {};
-        }
+    }
+    double top = -HEIGHT * 0.5;
+    if (m_model->document()->part() == Part::Main) {
         if (definition.kind == SymbolKind::Shape) {
             top = 0.0;
         } else if (definition.anchor == SymbolDefinition::Anchor::Beat) {
             top = definition.placement == PlacementV::ABOVE ? definition.distance : -definition.distance - HEIGHT;
         }
-        break;
-    default:
-        break;
     }
     return { top, top + 1.0, top + 2.0, top + 3.0, top + HEIGHT };
 }
@@ -408,6 +415,7 @@ void SymbolCanvas::paint(QPainter* painter)
     painter->setRenderHint(QPainter::Antialiasing);
     paintBackground(painter);
     paintSurroundings(painter);
+    paintParts(painter);
     paintContent(painter);
     paintTools(painter);
     paintNodes(painter);
@@ -467,28 +475,6 @@ void SymbolCanvas::paintSurroundings(QPainter* painter) const
             const RectF head = params.font->bbox(SymId::noteheadBlack, 1.0);
             p.setPen(color);
             params.font->draw(SymId::noteheadBlack, &p, 1.0, PointF(-head.center().x(), 0.0));
-        } else if (part == Part::StartCap || part == Part::EndCap) {
-            SymbolDefinition body;
-            body.kind = SymbolKind::Line;
-            body.body = definition.body;
-            const double length = (part == Part::StartCap ? 8.0 : -8.0) * SPATIUM20;
-            SymbolPainter::drawLine(body, PointF(std::min(0.0, length), 0.0), PointF(std::max(0.0, length), 0.0), params, &p, color);
-        } else if (part == Part::Middle) {
-            // With room for what is drawn, which stays where it is on the canvas
-            SymbolDefinition body;
-            body.kind = SymbolKind::Line;
-            body.body = definition.body;
-            body.body.middle.clear();
-            const RectF box = SymbolDrawing::shape(definition.body.middle, params).bbox();
-            const double gap = definition.body.middleGap * SPATIUM20;
-            const double length = 4.0 * SPATIUM20;
-            if (definition.body.middlePlace == SymbolLineBody::MiddlePlace::InLine) {
-                SymbolPainter::drawLine(body, PointF(box.left() - gap - length, 0.0), PointF(box.left() - gap, 0.0), params, &p, color);
-                SymbolPainter::drawLine(body, PointF(box.right() + gap, 0.0), PointF(box.right() + gap + length, 0.0), params, &p, color);
-            } else {
-                const double y = definition.body.middlePlace == SymbolLineBody::MiddlePlace::Above ? box.bottom() + gap : box.top() - gap;
-                SymbolPainter::drawLine(body, PointF(box.left() - length, y), PointF(box.right() + length, y), params, &p, color);
-            }
         } else if (part >= Part::HeadWhole && !definition.isCluster) {
             const SymbolHead& head = definition.heads.at(static_cast<size_t>(part) - static_cast<size_t>(Part::HeadWhole));
             static constexpr double STEM = 3.5;
@@ -499,12 +485,41 @@ void SymbolCanvas::paintSurroundings(QPainter* painter) const
     }
     painter->restore();
 
+    if (m_isLineShown) {
+        return;
+    }
+
     // The point it is attached by
     static constexpr double CROSS = 7.0;
     const QPointF origin = fromCanvas(PointF());
     painter->setPen(QPen(faded(m_guideColor, 0.85), 1.5));
     painter->drawLine(origin - QPointF(CROSS, 0.0), origin + QPointF(CROSS, 0.0));
     painter->drawLine(origin - QPointF(0.0, CROSS), origin + QPointF(0.0, CROSS));
+}
+
+//! The part of a line that is edited, and the one that would be after a click
+void SymbolCanvas::paintParts(QPainter* painter) const
+{
+    static constexpr double MARGIN = 7.0;
+    static constexpr double RADIUS = 6.0;
+
+    const SymbolCanvasController* canvas = m_model->canvas();
+    auto paintPart = [&](Part part, double opacity) {
+        const RectF box = canvas->partBox(part);
+        if (box.isNull()) {
+            return;
+        }
+        painter->setPen(Qt::NoPen);
+        painter->setBrush(faded(m_accentColor, opacity));
+        painter->drawRoundedRect(QRectF(fromCanvas(box.topLeft()), fromCanvas(box.bottomRight())).adjusted(-MARGIN, -MARGIN, MARGIN, MARGIN),
+                                 RADIUS, RADIUS);
+    };
+    if (canvas->isLineShown()) {
+        paintPart(m_model->document()->part(), 0.14);
+    }
+    if (const std::optional<Part> hovered = canvas->hoveredPart()) {
+        paintPart(*hovered, 0.07);
+    }
 }
 
 void SymbolCanvas::paintContent(QPainter* painter) const
@@ -520,15 +535,17 @@ void SymbolCanvas::paintContent(QPainter* painter) const
         Painter p(painter, "symbolcanvas");
         const SymbolDrawing::Params params = SymbolDrawing::params(m_model->style(), SPATIUM20);
         const Color color = Color::fromQColor(m_inkColor);
-        if (document->hasLayers()) {
-            SymbolDrawing::draw(document->layers(), params, &p, color);
-        } else if (definition.kind == SymbolKind::Line || document->part() == Part::BoxLine) {
-            SymbolPainter::drawLine(definition, PointF(), PointF(SHAPE_LENGTH * SPATIUM20, 0.0), params, &p, color);
+        if (m_model->canvas()->isLineShown()) {
+            const PointF start = m_model->canvas()->lineStart() * SPATIUM20;
+            SymbolPainter::drawLine(definition, start, start + PointF(SHAPE_LENGTH * SPATIUM20, 0.0), params, &p, color);
+        } else if (document->hasLayers()) {
+            SymbolDrawing::draw(document->layers(), params, &p, SymbolDrawing::colorOf(definition.color, params, color));
         } else if (definition.shape.type == SymbolShapeStyle::Type::Contour) {
             SymbolPainter::drawShape(definition, RectF(0.0, 0.0, SHAPE_LENGTH * SPATIUM20, 0.0), 0.0, params, &p, color);
         } else {
             // Around notes, at the distance it keeps from them
-            const RectF notes(CANVAS_BOX.topLeft() * SPATIUM20, CANVAS_BOX.size() * SPATIUM20);
+            const RectF& content = SymbolCanvasController::BOX_CONTENT;
+            const RectF notes(content.topLeft() * SPATIUM20, content.size() * SPATIUM20);
             const double padding = definition.shape.padding * SPATIUM20;
             const double verticalPadding = definition.shape.verticalPadding.value_or(definition.shape.padding) * SPATIUM20;
             const Color noteColor = Color::fromQColor(faded(m_inkColor, 0.4));
@@ -595,7 +612,8 @@ void SymbolCanvas::paintTools(QPainter* painter) const
     for (const SymbolCanvasController::Handle& handle : handles) {
         const QPointF pos = fromCanvas(handle.pos);
         const bool isStem = handle.type == HandleType::StemUp || handle.type == HandleType::StemDown;
-        const bool isRound = isStem || handle.type == HandleType::Rotate || handle.type == HandleType::Point;
+        const bool isOfEnd = handle.type == HandleType::EndSize || handle.type == HandleType::EndWidth || handle.type == HandleType::EndNotch;
+        const bool isRound = isStem || isOfEnd || handle.type == HandleType::Rotate || handle.type == HandleType::Point;
         const QColor color = isStem ? m_guideColor : m_accentColor;
         painter->setPen(QPen(color, 1.5));
         painter->setBrush(handle.isSelected ? color : m_backgroundColor);

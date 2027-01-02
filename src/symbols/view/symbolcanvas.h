@@ -87,10 +87,13 @@ private:
     std::vector<double> staffLines() const;
     //! What should be seen at the beginning
     muse::RectF stage() const;
+    //! The line stays where it is while its parts are edited, each of which has its own origin
+    void followLine();
 
     void paintBackground(QPainter* painter) const;
     void paintSurroundings(QPainter* painter) const;
     void paintContent(QPainter* painter) const;
+    void paintParts(QPainter* painter) const;
     void paintTools(QPainter* painter) const;
     void paintNodes(QPainter* painter) const;
 
@@ -105,6 +108,8 @@ private:
     QPointF m_origin;
     bool m_isFitted = true; // until the user moves the view
     Part m_shownPart = Part::Main;
+    bool m_isLineShown = false;
+    muse::PointF m_lineStart;
     bool m_isPanning = false;
     QPointF m_lastPos;
 };
