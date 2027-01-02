@@ -36,6 +36,9 @@ Row {
         accessible.name: qsTrc("symbols", "Tools")
     }
 
+    //! NOTE: how wide it can be
+    property int maximumWidth: 1000
+
     signal chosen(string what)
 
     spacing: 8
@@ -49,7 +52,7 @@ Row {
         ]
 
         delegate: ListItemBlank {
-            width: 92
+            width: Math.min(92, (root.maximumWidth - 3 * root.spacing) / 4)
             height: 64
             radius: 12
             normalColor: AtStyle.dark ? "#2C2F37" : "#F3F4F8"

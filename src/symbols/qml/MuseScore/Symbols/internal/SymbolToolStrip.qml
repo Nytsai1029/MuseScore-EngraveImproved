@@ -35,6 +35,10 @@ Rectangle {
     property bool glyphPickerOpened: false
     property alias glyphButton: glyphTool
 
+    //! NOTE: how wide it can be
+    property int maximumWidth: 1000
+    readonly property int buttonWidth: root.maximumWidth < 460 ? 24 : 32
+
     property NavigationPanel navigationPanel: NavigationPanel {
         name: "SymbolTools"
         direction: NavigationPanel.Horizontal
@@ -58,7 +62,7 @@ Rectangle {
         property string toolKey: ""
 
         anchors.verticalCenter: parent.verticalCenter
-        width: 32
+        width: root.buttonWidth
         height: 30
         checkedStyle: "soft"
         opacity: enabled ? 1.0 : ui.theme.itemOpacityDisabled
@@ -152,6 +156,7 @@ Rectangle {
 
         AtToolButton {
             anchors.verticalCenter: parent.verticalCenter
+            width: root.buttonWidth
             shape: "undo"
             contentColor: AtStyle.text
             toolTipTitle: qsTrc("symbols", "Undo")
@@ -165,6 +170,7 @@ Rectangle {
 
         AtToolButton {
             anchors.verticalCenter: parent.verticalCenter
+            width: root.buttonWidth
             shape: "redo"
             contentColor: AtStyle.text
             toolTipTitle: qsTrc("symbols", "Redo")

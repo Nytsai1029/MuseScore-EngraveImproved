@@ -274,6 +274,7 @@ StyledDialogView {
                 anchors.topMargin: Math.max(12, frame.titleInset)
 
                 editor: editorModel
+                maximumWidth: canvasArea.width - 24
                 glyphPickerOpened: glyphPicker.visible
 
                 navigationPanel.section: root.navigationSection
@@ -349,6 +350,7 @@ StyledDialogView {
                 anchors.bottom: parent.bottom
                 anchors.bottomMargin: frame.footerClearance + 42
 
+                maximumWidth: canvasArea.width - 24
                 visible: editorModel.hasLayers && editorModel.layers.length === 0 && editorModel.tool === 0
                 navigationPanel.section: root.navigationSection
                 navigationPanel.order: 4
