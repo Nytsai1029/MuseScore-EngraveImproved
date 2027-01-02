@@ -49,6 +49,12 @@ static double paddingOf(const MusicShape* shape)
     return (style.padding + style.strokeWidth * 0.5) * shape->spatium();
 }
 
+static double verticalPaddingOf(const MusicShape* shape)
+{
+    const SymbolShapeStyle& style = shape->shapeStyle();
+    return (style.verticalPadding.value_or(style.padding) + style.strokeWidth * 0.5) * shape->spatium();
+}
+
 static bool isShownInSystem(const Segment& segment)
 {
     return segment.isChordRestType() && segment.enabled();
@@ -232,7 +238,7 @@ void MusicShapeLayout::layoutBox(MusicShapeSegment* segment)
     const Fraction systemEnd = system->endTick();
     const Fraction boxEnd = shape->boxEnd();
     const double spatium = segment->spatium();
-    const double padding = paddingOf(shape);
+    const double padding = verticalPaddingOf(shape);
     const auto [firstStaff, lastStaff] = visibleStaves(shape, system);
     if (firstStaff == muse::nidx) {
         return;
@@ -273,6 +279,7 @@ void MusicShapeLayout::layoutBox(MusicShapeSegment* segment)
     if (shape->hasContinuation() && shape->tick2() > systemStart && boxEnd < systemEnd) {
         geometry.hasContinuation = true;
         geometry.continuation.hasStartCap = boxEnd >= systemStart;
+        geometry.continuation.isContinued = !geometry.continuation.hasStartCap;
         geometry.continuation.hasEndCap = shape->tick2() <= systemEnd;
         const double end = fitted.lineEnd + (geometry.continuation.hasEndCap ? shape->lineEnd().val() * spatium : 0.0);
         const double y = system->staff(firstStaff)->bbox().height() * 0.5 + shape->lineY().val() * spatium;

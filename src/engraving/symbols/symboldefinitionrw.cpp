@@ -38,7 +38,7 @@ using namespace muse::draw;
 using namespace mu::engraving;
 
 static constexpr const char* FILE_TAG = "SymbolLibrary";
-static constexpr int FILE_VERSION = 2; // 2: a box has a line of its own, and a line can have a text in its middle
+static constexpr int FILE_VERSION = 3; // 2: a box has a line of its own, and a line can have a text in its middle. 3: free styling
 
 static constexpr size_t MAX_LAYERS = 500;
 static constexpr double MAX_POSITION = 100.0; // spatium
@@ -86,6 +86,26 @@ static const Names<SymbolLineBody::Type> BODIES {
     { SymbolLineBody::Type::Double, "double" },
     { SymbolLineBody::Type::Glyphs, "glyphs" },
     { SymbolLineBody::Type::Profile, "profile" },
+    { SymbolLineBody::Type::Wave, "wave" },
+};
+
+static const Names<SymbolLineBody::WaveForm> WAVE_FORMS {
+    { SymbolLineBody::WaveForm::Round, "round" },
+    { SymbolLineBody::WaveForm::Pointed, "pointed" },
+    { SymbolLineBody::WaveForm::Square, "square" },
+};
+
+static const Names<SymbolLineBody::MiddlePlace> MIDDLE_PLACES {
+    { SymbolLineBody::MiddlePlace::InLine, "inLine" },
+    { SymbolLineBody::MiddlePlace::Above, "above" },
+    { SymbolLineBody::MiddlePlace::Below, "below" },
+};
+
+static const Names<SymbolLayer::Frame> FRAMES {
+    { SymbolLayer::Frame::None, "none" },
+    { SymbolLayer::Frame::Box, "box" },
+    { SymbolLayer::Frame::RoundedBox, "roundedBox" },
+    { SymbolLayer::Frame::Circle, "circle" },
 };
 
 static const Names<SymbolLineCap::Type> CAPS {
@@ -94,6 +114,11 @@ static const Names<SymbolLineCap::Type> CAPS {
     { SymbolLineCap::Type::OpenArrow, "openArrow" },
     { SymbolLineCap::Type::Hook, "hook" },
     { SymbolLineCap::Type::Layers, "layers" },
+    { SymbolLineCap::Type::HalfArrow, "halfArrow" },
+    { SymbolLineCap::Type::Circle, "circle" },
+    { SymbolLineCap::Type::Square, "square" },
+    { SymbolLineCap::Type::Diamond, "diamond" },
+    { SymbolLineCap::Type::Bar, "bar" },
 };
 
 static const Names<NoteHeadType> HEADS {
@@ -164,6 +189,13 @@ public:
         }
     }
 
+    void add(const AsciiStringView& name, const std::optional<Color>& color)
+    {
+        if (color) {
+            m_attributes.push_back({ name, String::fromQString(color->toQColor().name(color->alpha() < 255 ? QColor::HexArgb : QColor::HexRgb)) });
+        }
+    }
+
     void add(const AsciiStringView& name, const std::vector<PointF>& points)
     {
         add(name, SymbolPath::pointsToString(points));
@@ -192,6 +224,15 @@ static double readNumber(const XmlReader& xml, const char* name, double def, dou
 static bool readFlag(const XmlReader& xml, const char* name, bool def)
 {
     return xml.hasAttribute(name) ? xml.attribute(name) == u"1" : def;
+}
+
+static std::optional<Color> readColor(const XmlReader& xml, const char* name)
+{
+    if (!xml.hasAttribute(name)) {
+        return std::nullopt;
+    }
+    const Color color = Color::fromString(xml.attribute(name));
+    return color.isValid() ? std::make_optional(color) : std::nullopt;
 }
 
 static std::vector<PointF> readPoints(const XmlReader& xml, const char* name)
@@ -226,6 +267,8 @@ static void writeLayers(XmlWriter& xml, const SymbolLayers& layers)
         attributes.add("y", layer.pos.y(), 0.0);
         attributes.add("scale", layer.scale, def.scale);
         attributes.add("angle", layer.angle, def.angle);
+        attributes.add("mirrored", layer.isMirrored, def.isMirrored);
+        attributes.add("color", layer.color);
 
         switch (layer.type) {
         case SymbolLayer::Type::Glyph:
@@ -237,11 +280,18 @@ static void writeLayers(XmlWriter& xml, const SymbolLayers& layers)
             attributes.add("font", layer.font);
             attributes.add("size", layer.fontSize, def.fontSize);
             attributes.add("style", static_cast<double>(layer.fontStyle), 0.0);
+            attributes.add("letterSpacing", layer.letterSpacing, def.letterSpacing);
+            attributes.add("frame", nameOf(FRAMES, layer.frame), nameOf(FRAMES, def.frame));
+            attributes.add("framePadding", layer.framePadding, def.framePadding);
+            attributes.add("frameWidth", layer.frameWidth, def.frameWidth);
             xml.tag("Text", attributes.attributes(), layer.text);
             break;
         case SymbolLayer::Type::Path:
             attributes.add("width", layer.strokeWidth, def.strokeWidth);
             attributes.add("filled", layer.filled, def.filled);
+            attributes.add("dash", nameOf(DASHES, layer.dash), nameOf(DASHES, def.dash));
+            attributes.add("roundEnds", layer.hasRoundEnds, def.hasRoundEnds);
+            attributes.add("roundCorners", layer.hasRoundCorners, def.hasRoundCorners);
             xml.tag("Path", attributes.attributes(), SymbolPath::toString(layer.path));
             break;
         }
@@ -266,6 +316,8 @@ static bool readLayer(XmlReader& xml, SymbolLayers& layers)
     layer.pos = PointF(readNumber(xml, "x", 0.0, -MAX_POSITION, MAX_POSITION), readNumber(xml, "y", 0.0, -MAX_POSITION, MAX_POSITION));
     layer.scale = readNumber(xml, "scale", layer.scale, 0.01, 100.0);
     layer.angle = readNumber(xml, "angle", layer.angle, -360.0, 360.0);
+    layer.isMirrored = readFlag(xml, "mirrored", layer.isMirrored);
+    layer.color = readColor(xml, "color");
     layer.font = xml.attribute("font");
 
     bool isUsable = layers.size() < MAX_LAYERS;
@@ -278,12 +330,19 @@ static bool readLayer(XmlReader& xml, SymbolLayers& layers)
     case SymbolLayer::Type::Text:
         layer.fontSize = readNumber(xml, "size", layer.fontSize, 1.0, 500.0);
         layer.fontStyle = static_cast<FontStyle>(readNumber(xml, "style", 0.0, 0.0, 15.0));
+        layer.letterSpacing = readNumber(xml, "letterSpacing", layer.letterSpacing, -90.0, 1000.0);
+        layer.frame = valueOf(FRAMES, xml.attribute("frame"), layer.frame);
+        layer.framePadding = readNumber(xml, "framePadding", layer.framePadding, 0.0, 20.0);
+        layer.frameWidth = readNumber(xml, "frameWidth", layer.frameWidth, 0.01, 20.0);
         layer.text = xml.readText();
         isUsable = isUsable && !layer.text.empty();
         break;
     case SymbolLayer::Type::Path: {
         layer.strokeWidth = readNumber(xml, "width", layer.strokeWidth, 0.0, 20.0);
         layer.filled = readFlag(xml, "filled", layer.filled);
+        layer.dash = valueOf(DASHES, xml.attribute("dash"), layer.dash);
+        layer.hasRoundEnds = readFlag(xml, "roundEnds", layer.hasRoundEnds);
+        layer.hasRoundCorners = readFlag(xml, "roundCorners", layer.hasRoundCorners);
         const std::optional<PainterPath> path = SymbolPath::fromString(xml.readText());
         isUsable = isUsable && path && !path->isEmpty();
         if (isUsable) {
@@ -327,7 +386,17 @@ static void writeCap(XmlWriter& xml, const AsciiStringView& tag, const SymbolLin
     }
     AttributesWriter attributes;
     attributes.add("type", nameOf(CAPS, cap.type));
-    attributes.add("size", cap.size, 1.0);
+    const SymbolLineCap def;
+    attributes.add("size", cap.size, def.size);
+    attributes.add("width", cap.width, def.width);
+    attributes.add("filled", cap.isFilled, def.isFilled);
+    attributes.add("notch", cap.notch, def.notch);
+    attributes.add("stroke", cap.strokeWidth, def.strokeWidth);
+    attributes.add("gap", cap.gap, def.gap);
+    attributes.add("slant", cap.slant, def.slant);
+    attributes.add("lower", cap.isLower, def.isLower);
+    attributes.add("repeated", cap.isRepeated, def.isRepeated);
+    attributes.add("brackets", cap.isRepeatedInBrackets, def.isRepeatedInBrackets);
     if (cap.type != SymbolLineCap::Type::Layers) {
         xml.tag(tag, attributes.attributes());
         return;
@@ -340,7 +409,16 @@ static void writeCap(XmlWriter& xml, const AsciiStringView& tag, const SymbolLin
 static void readCap(XmlReader& xml, SymbolLineCap& cap)
 {
     cap.type = valueOf(CAPS, xml.attribute("type"), SymbolLineCap::Type::None);
-    cap.size = readNumber(xml, "size", 1.0, -20.0, 20.0);
+    cap.size = readNumber(xml, "size", cap.size, -20.0, 20.0);
+    cap.width = readNumber(xml, "width", cap.width, 0.01, 20.0);
+    cap.isFilled = readFlag(xml, "filled", cap.isFilled);
+    cap.notch = readNumber(xml, "notch", cap.notch, 0.0, 0.95);
+    cap.strokeWidth = readNumber(xml, "stroke", cap.strokeWidth, 0.0, 20.0);
+    cap.gap = readNumber(xml, "gap", cap.gap, 0.0, 20.0);
+    cap.slant = readNumber(xml, "slant", cap.slant, -80.0, 80.0);
+    cap.isLower = readFlag(xml, "lower", cap.isLower);
+    cap.isRepeated = readFlag(xml, "repeated", cap.isRepeated);
+    cap.isRepeatedInBrackets = readFlag(xml, "brackets", cap.isRepeatedInBrackets);
     readLayers(xml, cap.layers);
 }
 
@@ -353,9 +431,20 @@ static void writeLine(XmlWriter& xml, const SymbolDefinition& definition)
     attributes.add("type", nameOf(BODIES, body.type));
     attributes.add("dash", nameOf(DASHES, body.dash), nameOf(DASHES, def.dash));
     attributes.add("width", body.width, def.width);
+    attributes.add("dashLength", body.dashLength, def.dashLength);
+    attributes.add("dashGap", body.dashGap, def.dashGap);
+    attributes.add("roundEnds", body.hasRoundEnds, def.hasRoundEnds);
     attributes.add("gap", body.gap, def.gap);
+    attributes.add("lines", static_cast<double>(body.lineCount), def.lineCount);
     attributes.add("glyph", body.glyph);
+    attributes.add("glyphScale", body.glyphScale, def.glyphScale);
+    attributes.add("glyphGap", body.glyphGap, def.glyphGap);
+    attributes.add("wave", nameOf(WAVE_FORMS, body.waveForm), nameOf(WAVE_FORMS, def.waveForm));
+    attributes.add("waveLength", body.waveLength, def.waveLength);
     attributes.add("profile", body.profile);
+    attributes.add("middlePlace", nameOf(MIDDLE_PLACES, body.middlePlace), nameOf(MIDDLE_PLACES, def.middlePlace));
+    attributes.add("middleAt", body.middleAt, def.middleAt);
+    attributes.add("middleGap", body.middleGap, def.middleGap);
     if (body.middle.empty()) {
         xml.tag("Body", attributes.attributes());
     } else {
@@ -373,8 +462,19 @@ static void readBody(XmlReader& xml, SymbolLineBody& body)
     body.type = valueOf(BODIES, xml.attribute("type"), body.type);
     body.dash = valueOf(DASHES, xml.attribute("dash"), body.dash);
     body.width = readNumber(xml, "width", body.width, 0.01, 20.0);
+    body.dashLength = readNumber(xml, "dashLength", body.dashLength, 0.0, 100.0);
+    body.dashGap = readNumber(xml, "dashGap", body.dashGap, 0.0, 100.0);
+    body.hasRoundEnds = readFlag(xml, "roundEnds", body.hasRoundEnds);
     body.gap = readNumber(xml, "gap", body.gap, 0.0, 20.0);
+    body.lineCount = static_cast<int>(readNumber(xml, "lines", body.lineCount, 2, SymbolLineBody::MAX_LINES));
     body.glyph = xml.attribute("glyph");
+    body.glyphScale = readNumber(xml, "glyphScale", body.glyphScale, 0.01, 100.0);
+    body.glyphGap = readNumber(xml, "glyphGap", body.glyphGap, -20.0, 20.0);
+    body.waveForm = valueOf(WAVE_FORMS, xml.attribute("wave"), body.waveForm);
+    body.waveLength = readNumber(xml, "waveLength", body.waveLength, 0.05, 100.0);
+    body.middlePlace = valueOf(MIDDLE_PLACES, xml.attribute("middlePlace"), body.middlePlace);
+    body.middleAt = readNumber(xml, "middleAt", body.middleAt, 0.0, 1.0);
+    body.middleGap = readNumber(xml, "middleGap", body.middleGap, 0.0, 20.0);
     body.profile = readPoints(xml, "profile");
     SymbolLineBody::normalizeProfile(body.profile);
     readLayers(xml, body.middle);
@@ -418,8 +518,18 @@ static void writeShape(XmlWriter& xml, const SymbolShapeStyle& shape)
     attributes.add("width", shape.strokeWidth, def.strokeWidth);
     attributes.add("dash", nameOf(DASHES, shape.dash), nameOf(DASHES, def.dash));
     attributes.add("radius", shape.cornerRadius, def.cornerRadius);
+    attributes.add("dashLength", shape.dashLength, def.dashLength);
+    attributes.add("dashGap", shape.dashGap, def.dashGap);
     attributes.add("padding", shape.padding, def.padding);
+    if (shape.verticalPadding) {
+        attributes.add("verticalPadding", *shape.verticalPadding, -1.0);
+    }
     attributes.add("fill", shape.fillOpacity, def.fillOpacity);
+    attributes.add("fillColor", shape.fillColor);
+    attributes.add("left", shape.hasLeft, def.hasLeft);
+    attributes.add("top", shape.hasTop, def.hasTop);
+    attributes.add("right", shape.hasRight, def.hasRight);
+    attributes.add("bottom", shape.hasBottom, def.hasBottom);
     attributes.add("continuation", shape.continuationLine);
     attributes.add("points", shape.points);
     attributes.add("closed", shape.closed, def.closed);
@@ -433,8 +543,18 @@ static void readShape(XmlReader& xml, SymbolShapeStyle& shape)
     shape.strokeWidth = readNumber(xml, "width", shape.strokeWidth, 0.0, 20.0);
     shape.dash = valueOf(DASHES, xml.attribute("dash"), shape.dash);
     shape.cornerRadius = readNumber(xml, "radius", shape.cornerRadius, 0.0, 20.0);
+    shape.dashLength = readNumber(xml, "dashLength", shape.dashLength, 0.0, 100.0);
+    shape.dashGap = readNumber(xml, "dashGap", shape.dashGap, 0.0, 100.0);
     shape.padding = readNumber(xml, "padding", shape.padding, 0.0, 20.0);
+    if (xml.hasAttribute("verticalPadding")) {
+        shape.verticalPadding = readNumber(xml, "verticalPadding", shape.padding, 0.0, 20.0);
+    }
     shape.fillOpacity = readNumber(xml, "fill", shape.fillOpacity, 0.0, 1.0);
+    shape.fillColor = readColor(xml, "fillColor");
+    shape.hasLeft = readFlag(xml, "left", shape.hasLeft);
+    shape.hasTop = readFlag(xml, "top", shape.hasTop);
+    shape.hasRight = readFlag(xml, "right", shape.hasRight);
+    shape.hasBottom = readFlag(xml, "bottom", shape.hasBottom);
     shape.continuationLine = xml.attribute("continuation");
     shape.points = readPoints(xml, "points");
     shape.closed = readFlag(xml, "closed", shape.closed);
@@ -450,6 +570,7 @@ static void writeDefinition(XmlWriter& xml, const SymbolDefinition& definition)
     attributes.add("id", definition.id);
     attributes.add("copyOf", definition.copyOf);
     attributes.add("kind", nameOf(KINDS, definition.kind));
+    attributes.add("color", definition.color);
     xml.startElement("Definition", attributes.attributes());
 
     writeText(xml, "name", definition.name);
@@ -510,6 +631,7 @@ static SymbolDefinitionPtr readDefinition(XmlReader& xml)
     definition->id = xml.attribute("id");
     definition->copyOf = xml.attribute("copyOf");
     definition->kind = valueOf(KINDS, xml.attribute("kind"), SymbolKind::Symbol);
+    definition->color = readColor(xml, "color");
 
     while (xml.readNextStartElement()) {
         const AsciiStringView tag(xml.name());

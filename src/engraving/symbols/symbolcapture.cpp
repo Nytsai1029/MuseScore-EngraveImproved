@@ -68,7 +68,8 @@ SymbolLayers SymbolCapture::layersOf(const std::vector<EngravingItem*>& items)
         const SymbolDefinitionPtr definition = symbol ? symbol->definition() : nullptr;
         const double scale = SymbolDrawing::params(item).spatium / spatium;
         if (definition && definition->kind == SymbolKind::Symbol) {
-            for (const SymbolLayer& layer : definition->layers) {
+            for (SymbolLayer layer : definition->layers) {
+                layer.color = layer.color ? layer.color : definition->color;
                 addMoved(layers, layer, pos, scale, symbol->symAngle());
             }
             continue;

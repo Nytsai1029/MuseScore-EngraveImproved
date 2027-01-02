@@ -480,9 +480,15 @@ void SymbolCanvas::paintSurroundings(QPainter* painter) const
             body.body = definition.body;
             body.body.middle.clear();
             const RectF box = SymbolDrawing::shape(definition.body.middle, params).bbox();
-            const double gap = SymbolDrawing::MIDDLE_GAP * SPATIUM20;
-            SymbolPainter::drawLine(body, PointF(box.left() - gap - 4.0 * SPATIUM20, 0.0), PointF(box.left() - gap, 0.0), params, &p, color);
-            SymbolPainter::drawLine(body, PointF(box.right() + gap, 0.0), PointF(box.right() + gap + 4.0 * SPATIUM20, 0.0), params, &p, color);
+            const double gap = definition.body.middleGap * SPATIUM20;
+            const double length = 4.0 * SPATIUM20;
+            if (definition.body.middlePlace == SymbolLineBody::MiddlePlace::InLine) {
+                SymbolPainter::drawLine(body, PointF(box.left() - gap - length, 0.0), PointF(box.left() - gap, 0.0), params, &p, color);
+                SymbolPainter::drawLine(body, PointF(box.right() + gap, 0.0), PointF(box.right() + gap + length, 0.0), params, &p, color);
+            } else {
+                const double y = definition.body.middlePlace == SymbolLineBody::MiddlePlace::Above ? box.bottom() + gap : box.top() - gap;
+                SymbolPainter::drawLine(body, PointF(box.left() - length, y), PointF(box.right() + length, y), params, &p, color);
+            }
         } else if (part >= Part::HeadWhole && !definition.isCluster) {
             const SymbolHead& head = definition.heads.at(static_cast<size_t>(part) - static_cast<size_t>(Part::HeadWhole));
             static constexpr double STEM = 3.5;
@@ -524,6 +530,7 @@ void SymbolCanvas::paintContent(QPainter* painter) const
             // Around notes, at the distance it keeps from them
             const RectF notes(CANVAS_BOX.topLeft() * SPATIUM20, CANVAS_BOX.size() * SPATIUM20);
             const double padding = definition.shape.padding * SPATIUM20;
+            const double verticalPadding = definition.shape.verticalPadding.value_or(definition.shape.padding) * SPATIUM20;
             const Color noteColor = Color::fromQColor(faded(m_inkColor, 0.4));
             SymbolHead head;
             SymbolLayer glyph;
@@ -533,7 +540,7 @@ void SymbolCanvas::paintContent(QPainter* painter) const
             for (const PointF& pos : { PointF(0.0, 4.5), PointF(2.4, 3.5), PointF(4.8, 4.0) }) {
                 SymbolPainter::drawHead(head, notes.topLeft() + pos * SPATIUM20, 3.5, params, &p, noteColor);
             }
-            const RectF box = notes.adjusted(-padding, -padding, padding, padding);
+            const RectF box = notes.adjusted(-padding, -verticalPadding, padding, verticalPadding);
             SymbolPainter::drawShape(definition, box, BOX_LINE_END * SPATIUM20 - box.right(), params, &p, color);
         }
     }

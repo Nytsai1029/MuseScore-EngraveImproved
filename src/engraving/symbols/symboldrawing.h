@@ -43,6 +43,7 @@ struct SymbolLineGeometry {
     double to = 1.0;
     bool hasStartCap = true;
     bool hasEndCap = true;
+    bool isContinued = false; // from another system: the start can be repeated
     bool isBelow = false; // hooks point to the staff
     String text; // in its middle, instead of the one that the definition has there
 
@@ -75,10 +76,17 @@ public:
         std::shared_ptr<IEngravingFont> font; // the music font of the score
         String textFont;
         double spatium = 0.0;
+        //! What an item is drawn with that is not selected and has no color of its own. Only then the colors of the
+        //! symbol are shown. Nothing: always
+        std::optional<Color> plainColor;
+        bool isInverted = false;
     };
 
     static Params params(const EngravingItem* item);
     static Params params(const MStyle& style, double spatium);
+
+    //! \p color: what the item is drawn with
+    static Color colorOf(const std::optional<Color>& own, const Params& params, const Color& color);
 
     static RectF layerBBox(const SymbolLayer& layer, const Params& params);
     static Shape shape(const SymbolLayers& layers, const Params& params, const EngravingItem* item = nullptr);
@@ -115,8 +123,6 @@ public:
     static Shape symbolShape(const Symbol* symbol);
     static void drawSymbol(const Symbol* symbol, muse::draw::Painter* painter);
 
-    static constexpr double MIDDLE_GAP = 0.4; // spatium, between a line and what is in its middle
-
     //! A text for the middle of a line, level with it
     static SymbolLayer middleText(const String& text, const Params& params);
 
@@ -146,10 +152,16 @@ private:
 
     //! The box without the position and the rotation of the layer
     static RectF contentBBox(const SymbolLayer& layer, const Params& params);
-    //! How much of the line the cap takes from its body, and draws itself
-    static double capLength(const SymbolLineCap& cap, const SymbolLineBody& body, const Params& params);
-    static void drawCap(const SymbolLineCap& cap, bool isStart, bool isBelow, double x, double lineWidth, const Params& params,
-                        muse::draw::Painter* painter, const Color& color);
+    //! What is at an end of the line, where it is drawn on a line along the x axis
+    struct End {
+        SymbolLayers layers;
+        double length = 0.0; // of the line, which it takes from the body
+    };
+    static End startOf(const SymbolDefinition& definition, const SymbolLineGeometry& line, const Params& params);
+    static End endOf(const SymbolDefinition& definition, const SymbolLineGeometry& line, const Params& params);
+    static End endOf(const SymbolLineCap& cap, const SymbolLineBody& body, bool isStart, bool isBelow, double x, const Params& params);
+    //! From the middle of the line
+    static double bodyHalfHeight(const SymbolLineBody& body, double thickness, const Params& params);
     static void drawBody(const SymbolLineBody& body, const std::vector<PointF>& profile, const SymbolLineGeometry& line, double x1,
                          double x2, const Params& params, muse::draw::Painter* painter, const Color& color);
     static void drawContent(const SymbolLayer& layer, const Params& params, muse::draw::Painter* painter,

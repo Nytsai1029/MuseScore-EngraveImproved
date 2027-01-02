@@ -119,6 +119,8 @@ set(MODULE_SRC
     ${CMAKE_CURRENT_LIST_DIR}/symbols/symboldefinitionrw.h
     ${CMAKE_CURRENT_LIST_DIR}/symbols/symboldrawing.cpp
     ${CMAKE_CURRENT_LIST_DIR}/symbols/symboldrawing.h
+    ${CMAKE_CURRENT_LIST_DIR}/symbols/symbollineends.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/symbols/symbollineends.h
     ${CMAKE_CURRENT_LIST_DIR}/symbols/symbolinsertion.cpp
     ${CMAKE_CURRENT_LIST_DIR}/symbols/symbolinsertion.h
     ${CMAKE_CURRENT_LIST_DIR}/symbols/symbollegend.cpp

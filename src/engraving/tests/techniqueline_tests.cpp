@@ -815,8 +815,8 @@ TEST_F(Engraving_TechniqueLineTests, textStandsInTheMiddleOfTheLine)
     const RectF right = parts.at(3);
     EXPECT_NEAR(text.center().x(), geometry.length() * 0.5, 0.01);
     EXPECT_NEAR(text.center().y(), 0.0, 0.15 * m_spatium); // level with the line
-    EXPECT_NEAR(text.left() - left.right(), SymbolDrawing::MIDDLE_GAP * m_spatium, 0.01);
-    EXPECT_NEAR(right.left() - text.right(), SymbolDrawing::MIDDLE_GAP * m_spatium, 0.01);
+    EXPECT_NEAR(text.left() - left.right(), SymbolLineBody().middleGap * m_spatium, 0.01);
+    EXPECT_NEAR(right.left() - text.right(), SymbolLineBody().middleGap * m_spatium, 0.01);
     EXPECT_NEAR(left.width(), right.width(), 0.01);
     EXPECT_GT(parts.front().bottom(), 0.9 * m_spatium); // the hooks go down on both sides
     EXPECT_NEAR(parts.back().bottom(), parts.front().bottom(), 0.01);

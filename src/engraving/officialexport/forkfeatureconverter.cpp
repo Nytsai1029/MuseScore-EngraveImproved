@@ -308,6 +308,14 @@ void ForkFeatureConverter::splitLines()
     }
 }
 
+//! The color of a definition, for an item that has none of its own
+static void setOwnColor(EngravingItem* item, const std::optional<Color>& color)
+{
+    if (color && item->getProperty(Pid::COLOR).value<Color>() == item->configuration()->defaultColor()) {
+        item->setProperty(Pid::COLOR, *color);
+    }
+}
+
 //! A symbol of the user that is a single glyph becomes an ordinary symbol, any other one an image
 void ForkFeatureConverter::convertSymbols()
 {
@@ -365,7 +373,7 @@ void ForkFeatureConverter::convertSymbols()
 
         const SymbolLayer layer = definition->layers.empty() ? SymbolLayer() : definition->layers.front();
         const bool isGlyph = definition->kind == SymbolKind::Symbol && definition->layers.size() == 1
-                             && layer.type == SymbolLayer::Type::Glyph && muse::RealIsNull(layer.angle);
+                             && layer.type == SymbolLayer::Type::Glyph && muse::RealIsNull(layer.angle) && !layer.isMirrored;
         if (!isGlyph) {
             m_report.addDropped(DroppedFeature::SymbolsAsImages);
             addImageOf(symbol, symbol->parentItem());
@@ -383,6 +391,7 @@ void ForkFeatureConverter::convertSymbols()
         symbol->setDefinitionId(String());
         symbol->setSym(SymNames::symIdByName(layer.glyph), needsFont ? m_score->engravingFonts()->fontByName(font) : nullptr);
         symbol->setProperty(Pid::SYMBOLS_SIZE, size);
+        setOwnColor(symbol, layer.color ? layer.color : definition->color);
         symbol->setMinDistance(Spatium());
         m_target.set(symbol, geometry);
     }
@@ -403,14 +412,19 @@ void ForkFeatureConverter::convertLines()
     });
 
     auto isPlain = [](const SymbolLineCap& cap) {
-        return cap.type == SymbolLineCap::Type::None || cap.type == SymbolLineCap::Type::Hook;
+        return cap.type == SymbolLineCap::Type::None
+               || (cap.type == SymbolLineCap::Type::Hook && !cap.isRepeated && muse::RealIsNull(cap.strokeWidth)
+                   && muse::RealIsNull(cap.gap) && muse::RealIsNull(cap.slant));
+    };
+    auto isPlainBody = [](const SymbolLineBody& body) {
+        const bool hasOwnDots = body.dash == LineType::DOTTED && body.dashGap > 0.0;
+        return body.type == SymbolLineBody::Type::Single && !body.hasRoundEnds && !hasOwnDots;
     };
 
     for (TextLineBase* line : lines) {
         const SymbolDefinitionPtr definition = line->definition();
         const bool isWholeLine = definition->body.middle.empty() && line->beginText().empty();
-        if (isWholeLine && definition->body.type == SymbolLineBody::Type::Single && isPlain(definition->startCap)
-            && isPlain(definition->endCap)) {
+        if (isWholeLine && isPlainBody(definition->body) && isPlain(definition->startCap) && isPlain(definition->endCap)) {
             const PlacementV placement = line->placement();
             line->setProperty(Pid::SYMBOL_DEFINITION, String());
 
@@ -421,6 +435,14 @@ void ForkFeatureConverter::convertLines()
             set(Pid::PLACEMENT, placement);
             set(Pid::LINE_WIDTH, Spatium(definition->body.width));
             set(Pid::LINE_STYLE, definition->body.dash);
+            // Official counts them in widths of the line
+            if (definition->body.dashLength > 0.0) {
+                set(Pid::DASH_LINE_LEN, definition->body.dashLength / definition->body.width);
+            }
+            if (definition->body.dashGap > 0.0) {
+                set(Pid::DASH_GAP_LEN, definition->body.dashGap / definition->body.width);
+            }
+            setOwnColor(line, definition->color);
             set(Pid::BEGIN_HOOK_TYPE, definition->startCap.type == SymbolLineCap::Type::Hook ? HookType::HOOK_90 : HookType::NONE);
             set(Pid::BEGIN_HOOK_HEIGHT, Spatium(definition->startCap.size));
             set(Pid::END_HOOK_TYPE, definition->endCap.type == SymbolLineCap::Type::Hook ? HookType::HOOK_90 : HookType::NONE);

@@ -94,6 +94,7 @@ set(MODULE_TEST_SRC
     ${CMAKE_CURRENT_LIST_DIR}/customnotehead_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/musicshape_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/symboldefinition_tests.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/symbolstyle_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/symbolinsertion_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/symbollegend_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/linemiddletext_tests.cpp

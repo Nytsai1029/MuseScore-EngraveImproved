@@ -2362,8 +2362,9 @@ void TDraw::draw(const Note* item, Painter* painter)
         }
         if (const SymbolDefinitionPtr definition = item->headDefinition()) {
             if (!item->isHiddenInCluster()) {
-                SymbolDrawing::drawHead(item->definedHead(*definition), item->clusterHeight(), SymbolDrawing::params(item),
-                                        painter, painter->pen().color());
+                const SymbolDrawing::Params params = SymbolDrawing::params(item);
+                SymbolDrawing::drawHead(item->definedHead(*definition), item->clusterHeight(), params, painter,
+                                        SymbolDrawing::colorOf(definition->color, params, painter->pen().color()));
             }
             return;
         }

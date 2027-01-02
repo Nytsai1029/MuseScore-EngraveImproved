@@ -6708,6 +6708,7 @@ void TLayout::layoutDefinedLineSegment(TextLineBaseSegment* item)
         geometry.end.setY(0.0);
     }
     geometry.hasStartCap = item->isSingleBeginType();
+    geometry.isContinued = !geometry.hasStartCap;
     geometry.hasEndCap = item->isSingleEndType();
     geometry.isBelow = line->placeBelow() && line->anchor() != Spanner::Anchor::NOTE;
     geometry.text = line->beginText();

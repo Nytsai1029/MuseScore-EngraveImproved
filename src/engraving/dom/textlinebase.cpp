@@ -172,7 +172,7 @@ std::vector<size_t> TextLineBaseSegment::profilePointsHere() const
 {
     std::vector<size_t> points;
     const SymbolDefinitionPtr definition = textLineBase()->definition();
-    if (!definition || definition->body.type != SymbolLineBody::Type::Profile) {
+    if (!definition || !definition->body.hasProfile()) {
         return points;
     }
     const std::vector<PointF> profile = textLineBase()->lineProfile();
