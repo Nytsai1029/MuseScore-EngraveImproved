@@ -103,7 +103,7 @@ String SymbolEditorModel::newName(SymbolKind kind) const
     return unique;
 }
 
-void SymbolEditorModel::load(const QString& id, bool isFromScore, int kind)
+void SymbolEditorModel::load(const QString& id, bool isFromScore, int kind, bool isOnlySelected)
 {
     const Score* score = currentScore(globalContext().get());
     const SymbolDefinitionPtr inScore = score && !id.isEmpty() ? score->masterScore()->symbolLibrary()->definition(id) : nullptr;
@@ -115,6 +115,7 @@ void SymbolEditorModel::load(const QString& id, bool isFromScore, int kind)
         return definition && opened && SymbolDefinitionRW::isSameLook(*definition, *opened);
     };
     m_isFromScore = isFromScore && inScore;
+    m_isOnlySelected = m_isFromScore && isOnlySelected;
     m_isDraft = draft != nullptr;
     m_isNew = m_isDraft || !opened;
     m_isInLibrary = m_isNew || !isFromScore || isLikeOpened(inLibrary);
@@ -171,6 +172,10 @@ bool SymbolEditorModel::save()
         return false;
     }
     const auto saved = std::make_shared<const SymbolDefinition>(definition);
+    if (m_isOnlySelected) {
+        inserter()->changeDefinitionOfSelected(saved);
+        return true;
+    }
     if (m_isInLibrary) {
         const Ret ret = library()->save(defaultOf(saved));
         if (!ret) {
@@ -226,6 +231,9 @@ QString SymbolEditorModel::scope() const
     if (m_isNew) {
         return QString();
     }
+    if (m_isOnlySelected) {
+        return muse::qtrc("symbols", "Changes only what is selected");
+    }
     if (m_isInScore && !m_isInLibrary) {
         return muse::qtrc("symbols", "Changes this score only");
     }
@@ -245,7 +253,7 @@ bool SymbolEditorModel::isBuiltIn() const
 
 bool SymbolEditorModel::canBeDefault() const
 {
-    return m_isFromScore;
+    return m_isFromScore && !m_isOnlySelected;
 }
 
 bool SymbolEditorModel::isDefault() const

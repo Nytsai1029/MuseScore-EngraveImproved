@@ -59,6 +59,10 @@ public:
     muse::RetVal<SymbolDefinitionPtr> symbolOfSelection() const override;
 
     void changeDefinition(const SymbolDefinitionPtr& definition) override;
+    void changeDefinitionOfSelected(const SymbolDefinitionPtr& definition) override;
+
+    //! What is selected and is drawn after this definition
+    static std::vector<mu::engraving::EngravingItem*> selectedWith(const mu::engraving::Score* score, const mu::engraving::String& id);
 
     //! Where a symbol goes for what is selected: notes, or the notes and rests at whose beats it stands (one for each
     //! beat and staff; for a range, only where it begins)

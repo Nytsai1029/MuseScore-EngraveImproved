@@ -95,8 +95,8 @@ public:
     explicit SymbolEditorModel(QObject* parent = nullptr);
 
     //! \p id: what to edit, empty for the draft of the library, or a new definition of this \p kind. \p isFromScore: the one the current score has,
-    //! which can be another one than that in the library
-    Q_INVOKABLE void load(const QString& id, bool isFromScore, int kind);
+    //! which can be another one than that in the library. \p isOnlySelected: what is saved is for the selected items alone
+    Q_INVOKABLE void load(const QString& id, bool isFromScore, int kind, bool isOnlySelected = false);
     //! Whether it is saved
     Q_INVOKABLE bool save();
     Q_INVOKABLE bool hasChanges() const;
@@ -198,6 +198,7 @@ private:
     QString m_shownName;
     // The score and the library can have different versions of one symbol. Only those that looked the same are changed
     bool m_isFromScore = false;
+    bool m_isOnlySelected = false;
     bool m_isInLibrary = true;
     bool m_isInScore = false;
     bool m_isNew = false;

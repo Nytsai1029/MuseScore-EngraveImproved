@@ -28840,6 +28840,16 @@ pickup measure</source>
         <translation>编辑符号…</translation>
     </message>
     <message>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/symbols/UserSymbolSettings.qml" line="66"/>
+        <source>Edit only these…</source>
+        <translation>仅编辑所选的这些…</translation>
+    </message>
+    <message>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/symbols/UserSymbolSettings.qml" line="67"/>
+        <source>Edit only this one…</source>
+        <translation>仅编辑这一个…</translation>
+    </message>
+    <message>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/symbols/UserSymbolSettings.qml" line="111"/>
         <source>Attached to</source>
         <translation>附着于</translation>
@@ -62908,6 +62918,11 @@ The score will be saved as:
         <location filename="../../src/symbols/view/symboleditormodel.cpp" line="180"/>
         <source>Changes this score only</source>
         <translation>更改仅应用于本乐谱</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="235"/>
+        <source>Changes only what is selected</source>
+        <translation>仅更改所选内容</translation>
     </message>
     <message>
         <location filename="../../src/symbols/view/symboleditormodel.cpp" line="218"/>

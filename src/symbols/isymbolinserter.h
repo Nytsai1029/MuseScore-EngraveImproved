@@ -58,5 +58,7 @@ public:
     //! Changes the definition in the current score, and so everything there that refers to it.
     //! Does nothing if the score does not have it
     virtual void changeDefinition(const SymbolDefinitionPtr& definition) = 0;
+    //! Changes only what is selected of that which refers to the definition: it gets a copy of its own
+    virtual void changeDefinitionOfSelected(const SymbolDefinitionPtr& definition) = 0;
 };
 }

@@ -408,6 +408,35 @@ void SymbolInserter::changeDefinition(const SymbolDefinitionPtr& definition)
     endChange({});
 }
 
+std::vector<EngravingItem*> SymbolInserter::selectedWith(const Score* score, const String& id)
+{
+    std::vector<EngravingItem*> items;
+    for (EngravingItem* selected : score->selection().elements()) {
+        EngravingItem* item = selected->isSpannerSegment() ? toSpannerSegment(selected)->spanner() : selected;
+        if (symbolDefinitionIdOf(item) == id && !muse::contains(items, item)) {
+            items.push_back(item);
+        }
+    }
+    return items;
+}
+
+void SymbolInserter::changeDefinitionOfSelected(const SymbolDefinitionPtr& definition)
+{
+    Score* score = this->score();
+    const std::vector<EngravingItem*> items = score ? selectedWith(score, definition->id) : std::vector<EngravingItem*>();
+    if (items.empty()) {
+        return;
+    }
+
+    endTextEditing();
+    beginChange(TranslatableString("undoableAction", "Change symbol"));
+    const String id = bringIntoScore(score, { definition }).front()->id;
+    for (EngravingItem* item : items) {
+        item->undoChangeProperty(Pid::SYMBOL_DEFINITION, id);
+    }
+    endChange({});
+}
+
 //---------------------------------------------------------
 //   Drums
 //---------------------------------------------------------

@@ -260,7 +260,7 @@ void UserSymbolSettingsModel::resetForm()
     loadProperties();
 }
 
-void UserSymbolSettingsModel::editSymbol()
+void UserSymbolSettingsModel::editSymbol(bool isOnlySelected)
 {
     if (!m_definition) {
         return;
@@ -268,5 +268,6 @@ void UserSymbolSettingsModel::editSymbol()
     muse::UriQuery uri("musescore://symbols/editor");
     uri.addParam("symbolId", muse::Val(m_definition->id.toStdString()));
     uri.addParam("isFromScore", muse::Val(true));
+    uri.addParam("isOnlySelected", muse::Val(isOnlySelected));
     interactive()->open(uri);
 }

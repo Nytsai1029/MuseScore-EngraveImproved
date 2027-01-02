@@ -25,6 +25,7 @@
 #include <QPainter>
 
 #include "engraving/dom/chord.h"
+#include "engraving/dom/factory.h"
 #include "engraving/dom/masterscore.h"
 #include "engraving/dom/musicshape.h"
 #include "engraving/dom/note.h"
@@ -32,6 +33,7 @@
 #include "engraving/dom/spanner.h"
 #include "engraving/dom/stem.h"
 #include "engraving/dom/symbol.h"
+#include "engraving/dom/textline.h"
 #include "engraving/dom/undo.h"
 #include "engraving/symbols/symbolcapture.h"
 #include "engraving/symbols/symboldefinitionrw.h"
@@ -449,4 +451,45 @@ TEST_F(Symbols_InserterTests, selectionBecomesASymbol)
     EXPECT_NEAR(second.width(), bounds(note).width(), 0.05 * spatium);
     EXPECT_NEAR(first.united(second).bottom(), 0.0, 0.01 * spatium);
     EXPECT_NEAR(first.united(second).center().x(), 0.0, 0.01 * spatium);
+}
+
+TEST_F(Symbols_InserterTests, onlyWhatIsSelectedGetsADefinitionOfItsOwn)
+{
+    const SymbolDefinitionPtr arrow = builtIn(u"builtin.line.arrow");
+    m_score->masterScore()->symbolLibrary()->merge({ arrow });
+    std::vector<TextLine*> lines;
+    for (const int beat : { 0, 2, 4 }) {
+        TextLine* line = Factory::createTextLine(m_score->dummy());
+        line->setProperty(Pid::SYMBOL_DEFINITION, arrow->id);
+        line->setTrack(0);
+        line->setTrack2(0);
+        line->setTick(Fraction(beat, 4));
+        line->setTick2(Fraction(beat + 1, 4));
+        m_score->startCmd(muse::TranslatableString::untranslatable("test"));
+        m_score->undoAddElement(line);
+        m_score->endCmd();
+        lines.push_back(line);
+    }
+    m_score->select(lines.at(0)->frontSegment());
+    m_score->select(lines.at(2)->frontSegment(), SelectType::ADD);
+    m_score->select(m_chords.at(0)->upNote(), SelectType::ADD);
+    EXPECT_EQ(SymbolInserter::selectedWith(m_score.get(), arrow->id), std::vector<EngravingItem*>({ lines.at(0), lines.at(2) }));
+    EXPECT_TRUE(SymbolInserter::selectedWith(m_score.get(), u"other").empty());
+
+    // A changed definition with the same id comes into the score as another one
+    SymbolDefinition own = *arrow;
+    own.endCap.notch = 0.5;
+    const String id = m_score->masterScore()->symbolLibrary()->merge({ std::make_shared<const SymbolDefinition>(own) }).at(arrow->id);
+    EXPECT_NE(id, arrow->id);
+    m_score->startCmd(muse::TranslatableString::untranslatable("test"));
+    for (EngravingItem* item : SymbolInserter::selectedWith(m_score.get(), arrow->id)) {
+        item->undoChangeProperty(Pid::SYMBOL_DEFINITION, id);
+    }
+    m_score->endCmd();
+    EXPECT_EQ(lines.at(0)->definition()->endCap.notch, 0.5);
+    EXPECT_EQ(lines.at(1)->definition()->endCap.notch, 0.0);
+    EXPECT_EQ(lines.at(2)->definition()->endCap.notch, 0.5);
+    EXPECT_NE(lines.at(0)->definition()->name, lines.at(1)->definition()->name);
+    m_score->undoRedo(true, nullptr);
+    EXPECT_EQ(lines.at(0)->definition()->endCap.notch, 0.0);
 }

@@ -56,7 +56,21 @@ Column {
         navigation.panel: root.navigationPanel
         navigation.row: root.navigationRowStart
 
-        onClicked: root.model.editSymbol()
+        onClicked: root.model.editSymbol(false)
+    }
+
+    FlatButton {
+        width: parent.width
+        visible: editButton.visible
+
+        text: Boolean(root.model) && root.model.selectedCount > 1 ? qsTrc("inspector", "Edit only these…")
+                                                                  : qsTrc("inspector", "Edit only this one…")
+
+        navigation.name: "EditOnlySelected"
+        navigation.panel: root.navigationPanel
+        navigation.row: root.navigationRowStart + 1
+
+        onClicked: root.model.editSymbol(true)
     }
 
     PlacementSection {
@@ -66,7 +80,7 @@ Column {
 
         navigationName: "Placement"
         navigationPanel: root.navigationPanel
-        navigationRowStart: root.navigationRowStart + 1
+        navigationRowStart: root.navigationRowStart + 2
     }
 
     InspectorAdaptiveRow {

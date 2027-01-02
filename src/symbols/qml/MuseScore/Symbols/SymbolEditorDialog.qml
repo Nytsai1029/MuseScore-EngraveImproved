@@ -36,6 +36,7 @@ StyledDialogView {
     //! NOTE: what to edit; empty: a new symbol of this kind (see SymbolEditorModel::load)
     property string symbolId: ""
     property bool isFromScore: false
+    property bool isOnlySelected: false
     property int newKind: 0
 
     title: qsTrc("symbols", "Symbol editor")
@@ -84,7 +85,7 @@ StyledDialogView {
     }
 
     Component.onCompleted: {
-        editorModel.load(root.symbolId, root.isFromScore, root.newKind)
+        editorModel.load(root.symbolId, root.isFromScore, root.newKind, root.isOnlySelected)
         canvas.fit()
         if (!root.symbolId) {
             Qt.callLater(nameField.selectAll)

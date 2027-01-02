@@ -43,6 +43,7 @@ class UserSymbolSettingsModel : public AbstractInspectorModel
 
     //! One definition for all that is selected
     Q_PROPERTY(bool canEditSymbol READ canEditSymbol NOTIFY stateChanged)
+    Q_PROPERTY(int selectedCount READ selectedCount NOTIFY stateChanged)
     //! Its thickness or its contour was changed by hand
     Q_PROPERTY(bool hasOwnForm READ hasOwnForm NOTIFY stateChanged)
 
@@ -68,9 +69,11 @@ public:
     PropertyItem* continuation() const { return m_continuation; }
 
     bool canEditSymbol() const { return m_definition != nullptr; }
+    int selectedCount() const { return static_cast<int>(m_elementList.size()); }
     bool hasOwnForm() const;
 
-    Q_INVOKABLE void editSymbol();
+    //! \p isOnlySelected: the others that are drawn after the same definition stay as they are
+    Q_INVOKABLE void editSymbol(bool isOnlySelected);
     Q_INVOKABLE void resetForm();
 
 signals:

@@ -29728,6 +29728,16 @@ pickup measure</translation>
         <translation type="unfinished">Edit symbol…</translation>
     </message>
     <message>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/symbols/UserSymbolSettings.qml" line="66"/>
+        <source>Edit only these…</source>
+        <translation type="unfinished">Edit only these…</translation>
+    </message>
+    <message>
+        <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/symbols/UserSymbolSettings.qml" line="67"/>
+        <source>Edit only this one…</source>
+        <translation type="unfinished">Edit only this one…</translation>
+    </message>
+    <message>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/notation/symbols/UserSymbolSettings.qml" line="137"/>
         <source>Attached to</source>
         <translation type="unfinished">Attached to</translation>
@@ -60540,6 +60550,11 @@ The score will be saved as:
         <location filename="../../src/symbols/view/symboleditormodel.cpp" line="238"/>
         <source>Changes this score only</source>
         <translation type="unfinished">Changes this score only</translation>
+    </message>
+    <message>
+        <location filename="../../src/symbols/view/symboleditormodel.cpp" line="235"/>
+        <source>Changes only what is selected</source>
+        <translation type="unfinished">Changes only what is selected</translation>
     </message>
     <message>
         <location filename="../../src/symbols/view/symboleditormodel.cpp" line="241"/>

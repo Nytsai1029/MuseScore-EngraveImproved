@@ -614,7 +614,7 @@ TEST_F(Inspector_UserSymbolTests, SettingsOfASymbol)
         return async::make_promise<Val>([](auto resolve, auto) { return resolve(Val()); });
     });
     m_model->interactive.set(m_interactive);
-    m_model->editSymbol();
+    m_model->editSymbol(false);
 }
 
 TEST_F(Inspector_UserSymbolTests, SettingsOfALine)
