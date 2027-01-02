@@ -62,13 +62,22 @@ XVFB_RUN=(xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24")
 # ============================
 # Environment
 # ============================
-# The same as the AppImage's AppRun creates. Its fallback libraries are not needed here:
-# they were copied from this machine, so the system has them.
+# The same as the AppImage's AppRun creates
 export APPDIR="$APP_DIR"
 export APPIMAGE="$APP_DIR/AppRun"
 
 # Use only what is bundled in the AppDir, not the Qt installed for the build
 unset QT_PLUGIN_PATH QML2_IMPORT_PATH QML_IMPORT_PATH LD_LIBRARY_PATH
+
+# Fallback libraries are used only if the system does not have them, e.g. PipeWire, which the build downloads
+FALLBACK_LIBS=""
+for dir in "$APP_DIR/fallback"/*; do
+    if [ -d "$dir" ] && ! "$APP_DIR/bin/findlib" "$(basename "$dir")" >/dev/null 2>&1; then
+        echo "Fallback library: $(basename "$dir")"
+        FALLBACK_LIBS="$FALLBACK_LIBS:$dir"
+    fi
+done
+export LD_LIBRARY_PATH="$FALLBACK_LIBS"
 
 # ============================
 # Run
