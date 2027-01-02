@@ -1693,7 +1693,8 @@ void SlurTieLayout::avoidCollisions(SlurSegment* slurSeg, PointF& pp1, PointF& p
     // Slurs steeper than this are gently compensated
     const double steepLimit = style.styleD(Sid::slurSteepAngleLimit) * M_PI / 180;
     // If the collision is in mid region, move more the endpoint which reduces the slur slant
-    const double slantReductionAngle = style.styleD(Sid::slurSlantReductionAngle) * M_PI / 180;
+    static constexpr double MIN_SLANT_REDUCTION_ANGLE = 0.5; // the slant is divided by it
+    const double slantReductionAngle = std::max(style.styleD(Sid::slurSlantReductionAngle), MIN_SLANT_REDUCTION_ANGLE) * M_PI / 180;
     const double slantReductionLength = style.styleS(Sid::slurSlantReductionMinLength).val();
     const double maxHeightToLengthRatio = style.styleD(Sid::slurMaxHeightToLengthRatio);
 

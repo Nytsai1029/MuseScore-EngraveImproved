@@ -947,6 +947,8 @@ void TextBase::drawTextWorkaround(Painter* p, Font& f, const PointF& pos, const 
 
 Font TextFragment::font(const TextBase* t) const
 {
+    static constexpr double MIN_FONT_SIZE = 0.01; // text can be scaled to 0 %, but no font has the size 0
+
     Font font;
 
     double m = format.fontSize();
@@ -1013,7 +1015,7 @@ Font TextFragment::font(const TextBase* t) const
         // check if all symbols are available
         font.setFamily(family, fontType);
         font.setNoFontMerging(true);
-        assert(m > 0.0);
+        m = std::max(m, MIN_FONT_SIZE);
         font.setPointSizeF(m * t->mag());
         FontMetrics fm(font);
 
@@ -1059,7 +1061,7 @@ Font TextFragment::font(const TextBase* t) const
     }
 
     font.setFamily(family, fontType);
-    assert(m > 0.0);
+    m = std::max(m, MIN_FONT_SIZE);
 
     font.setPointSizeF(m * t->mag());
     font.setLetterSpacing(t->textLetterSpacing());

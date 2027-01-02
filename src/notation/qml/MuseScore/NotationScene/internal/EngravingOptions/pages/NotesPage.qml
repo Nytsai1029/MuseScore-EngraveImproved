@@ -326,7 +326,7 @@ EoPage {
             music: "\\acciaccatura c''8 e''4"
             title: qsTrc("notation/engravingoptions", "Slash: angle")
             hint: qsTrc("notation/engravingoptions", "Larger is steeper.")
-            max: 90
+            max: 80
             step: 1
             decimals: 1
             unit: "°"

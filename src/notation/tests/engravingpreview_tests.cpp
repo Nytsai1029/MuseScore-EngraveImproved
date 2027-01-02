@@ -1283,6 +1283,30 @@ PropertyValue textProbeOf(const MStyle& style, const std::vector<EngravingPrevie
     const QVariant current = styleValueToUi(id, EngravingPreviewRenderer::valueOf(style, overrides, id));
     return styleValueFromUi(id, current.toString() + TEXT_PROBE_SAMPLE);
 }
+
+//! The value of a number option at one end of its range, in engine units; a point changes along the axis of the option
+PropertyValue limitValueOf(StyleId id, const PropertyValue& current, double limit, const QString& axis)
+{
+    switch (MStyle::valueType(id)) {
+    case P_TYPE::INT:
+        return PropertyValue(static_cast<int>(std::lround(limit)));
+    case P_TYPE::REAL:
+        return PropertyValue(limit);
+    case P_TYPE::SPATIUM:
+        return PropertyValue(Spatium(limit));
+    case P_TYPE::POINT: {
+        const muse::PointF point = current.value<muse::PointF>();
+        return PropertyValue(axis == "x" ? muse::PointF(limit, point.y()) : muse::PointF(point.x(), limit));
+    }
+    case P_TYPE::SCALE:
+        return PropertyValue(ScaleF(limit, limit));
+    default:
+        break;
+    }
+
+    ADD_FAILURE() << "No limits for the type of " << MStyle::valueName(id);
+    return current;
+}
 }
 
 /**
@@ -1414,6 +1438,58 @@ TEST_F(Notation_EngravingPreviewTests, previewShowsWhatTheOptionDoes)
     }
 
     EXPECT_GT(checked, 0u);
+}
+
+/**
+ * @TEST_CASE musicIsLaidOutAtTheLimitsOfEveryNumber
+ * @details With a number option at either end of its range, everything in the music of the option has a place
+ */
+TEST_F(Notation_EngravingPreviewTests, musicIsLaidOutAtTheLimitsOfEveryNumber)
+{
+    static constexpr double FAR_AWAY = 1e5; // staff spaces
+    static constexpr double DEFAULT_MAXIMUM = 99.99; // of EoNumber.qml
+
+    const MStyle style = baseStyle();
+    const QString pagesDir = QString::fromUtf8(ENGRAVING_OPTIONS_QML_DIR) + "/pages/";
+
+    size_t checked = 0;
+    for (const char* name : EFFECT_TEST_PAGES) {
+        const SourceBlock page = readPageSource(pagesDir + name + ".qml");
+
+        for (const SourceBlock& section : page.children) {
+            for (const auto& [option, grid] : optionsOf(section)) {
+                const MusicInfo info = musicInfoOf(*option, grid, section, page);
+                if (option->type != "EoNumber" || option->sid().isEmpty() || info.music.isEmpty()) {
+                    continue;
+                }
+
+                const StyleId id = MStyle::styleIdx(muse::String::fromQString(option->sid()));
+                const std::vector<EngravingPreviewRenderer::Override> overrides
+                    = musicStyleOf(*option, grid, section, page);
+                const PropertyValue current = EngravingPreviewRenderer::valueOf(style, overrides, id);
+
+                const double maximum = option->property("max") ? dragMaximumOf(*option) : DEFAULT_MAXIMUM;
+
+                for (double limit : { dragMinimumOf(*option), maximum }) {
+                    std::vector<EngravingPreviewRenderer::Override> atLimit = overrides;
+                    atLimit.push_back({ id, limitValueOf(id, current, limit, axisOf(*option)) });
+                    SCOPED_TRACE(option->sid().toStdString() + " = " + std::to_string(limit));
+
+                    const auto renderer = laidOut(info.music, style, atLimit, info.systemWidth, info.showsPage);
+                    ASSERT_NE(renderer, nullptr);
+                    ++checked;
+
+                    for (const EngravingPreviewRenderer::Item& item : renderer->items()) {
+                        const double farthest = std::max({ std::abs(item.box.left()), std::abs(item.box.right()),
+                                                           std::abs(item.box.top()), std::abs(item.box.bottom()) });
+                        EXPECT_LT(farthest, FAR_AWAY) << "item of type " << int(item.type);
+                    }
+                }
+            }
+        }
+    }
+
+    EXPECT_GT(checked, 800u);
 }
 
 /**

@@ -186,7 +186,8 @@ void GuitarBendLayout::layoutAngularBend(GuitarBendSegment* item, LayoutContext&
     const double vertexHeightMax = style.styleS(Sid::guitarBendMaxVertexHeight).val() * spatium;
 
     PointF relEndPoint = endPos - startPos;
-    double angle = -atan(relEndPoint.y() / relEndPoint.x());
+    // Before the notes are spaced, both ends can be at the same place
+    double angle = relEndPoint.isNull() ? 0.0 : -atan(relEndPoint.y() / relEndPoint.x());
 
     double baseLength = relEndPoint.x();
     double minLength = spatium;

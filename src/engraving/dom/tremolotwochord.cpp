@@ -631,7 +631,7 @@ PainterPath TremoloTwoChord::basePath(double stretch) const
     if (!explicitParent()) {
         // for the palette or for one-note tremolos
         Transform shearTransform;
-        shearTransform.shear(0.0, -(lw / 2.0) / w2);
+        shearTransform.shear(0.0, muse::divide(-(lw / 2.0), w2, 0.0));
         ppath = shearTransform.map(ppath);
     }
 

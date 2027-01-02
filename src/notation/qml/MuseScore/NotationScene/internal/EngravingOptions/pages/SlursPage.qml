@@ -557,6 +557,7 @@ EoPage {
             title: qsTrc("notation/engravingoptions", "Level a slur which meets a note in its middle")
             hint: qsTrc("notation/engravingoptions",
                         "When it slants by more than this. Its lower end moves out further than the other.")
+            min: 0.5
             max: 45
             step: 0.5
             decimals: 1

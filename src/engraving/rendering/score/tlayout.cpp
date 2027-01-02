@@ -1964,17 +1964,15 @@ void TLayout::layoutChordLine(const ChordLine* item, ChordLine::LayoutData* ldat
     double chordEdge
         = item->isToTheLeft() ? chordShape.leftMostEdgeAtHeight(y, yBelow) : chordShape.rightMostEdgeAtHeight(y, yBelow);
 
-    if (!item->isToTheLeft()) {
-        // Always place lines to the right of dots
-        double xMin = chordShape.left();
-        for (ShapeElement& shapeEl : chordShape.elements()) {
-            if (!shapeEl.item() || !shapeEl.item()->isNoteDot()) {
-                continue;
+    // Nothing in the chord may be at this height, so always place lines beside their note, and to the right of dots
+    for (const ShapeElement& shapeEl : chordShape.elements()) {
+        if (item->isToTheLeft()) {
+            if (shapeEl.item() == note) {
+                chordEdge = std::min(chordEdge, shapeEl.left());
             }
-
-            xMin = std::max(xMin, shapeEl.right());
+        } else if (shapeEl.item() == note || shapeEl.item()->isNoteDot()) {
+            chordEdge = std::max(chordEdge, shapeEl.right());
         }
-        chordEdge = std::max(chordEdge, xMin);
     }
 
     x += item->isToTheLeft() ? chordEdge - horOffset : chordEdge + horOffset;
