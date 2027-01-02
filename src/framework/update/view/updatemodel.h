@@ -52,7 +52,6 @@ public:
     QString progressTitle() const;
 
 signals:
-    void started();
     void finished(int errorCode, const QString& installerPath);
 
     void currentProgressChanged();

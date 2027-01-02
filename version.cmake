@@ -34,6 +34,10 @@ set(MUSE_APP_VERSION "${MUSE_APP_VERSION_MAJ_MIN}.${MUSE_APP_VERSION_PATCH}")
 
 set(MUSE_APP_VERSION_LABEL "")
 
+# The version of this fork. The update check compares it with the tags of the GitHub releases, so a release "X" needs
+# the tag "vX". Raise it for every release. Suffixes: alpha, beta, rc, with a number after a point ("0.2.0-beta.2").
+set(MUSE_APP_RELEASE_VERSION "0.1.0-beta")
+
 if (NOT CMAKE_BUILD_NUMBER)
     set(CMAKE_BUILD_NUMBER "0")
 endif()

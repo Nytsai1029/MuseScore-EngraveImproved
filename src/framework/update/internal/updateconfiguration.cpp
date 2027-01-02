@@ -23,109 +23,36 @@
 
 #include "global/configreader.h"
 
-#include "settings.h"
-
-#include "app_config.h"
+#include "muse_framework_config.h"
 
 using namespace muse;
 using namespace muse::update;
-
-static const std::string module_name("update");
-
-static const Settings::Key CHECK_FOR_UPDATE_KEY(module_name, "application/checkForUpdate");
-static const Settings::Key CHECK_FOR_UPDATE_TEST_MODE_KEY(module_name, "application/checkForUpdateTestMode");
-static const Settings::Key ALLOW_UPDATE_ON_PRERELEASE(module_name, "application/allowUpdateOnPreRelease");
-static const Settings::Key SKIPPED_VERSION_KEY(module_name, "application/skippedVersion");
 
 static const std::string PRIVACY_POLICY_URL_PATH("/about/desktop-privacy-policy");
 
 void UpdateConfiguration::init()
 {
     m_config = ConfigReader::read(":/configs/update.cfg");
-
-    settings()->setDefaultValue(CHECK_FOR_UPDATE_KEY, Val(isAppUpdatable()));
-    settings()->valueChanged(CHECK_FOR_UPDATE_KEY).onReceive(this, [this](const Val&) {
-        m_needCheckForUpdateChanged.notify();
-    });
-
-    settings()->setDefaultValue(CHECK_FOR_UPDATE_TEST_MODE_KEY, Val(false));
-
-    bool allowUpdateOnPreRelease = false;
-#ifdef MUSESCORE_ALLOW_UPDATE_ON_PRERELEASE
-    allowUpdateOnPreRelease = true;
-#else
-    allowUpdateOnPreRelease = false;
-#endif
-    settings()->setDefaultValue(ALLOW_UPDATE_ON_PRERELEASE, Val(allowUpdateOnPreRelease));
 }
 
 bool UpdateConfiguration::isAppUpdatable() const
 {
-    return false;
+    return true;
 }
 
-bool UpdateConfiguration::allowUpdateOnPreRelease() const
+Version UpdateConfiguration::currentReleaseVersion() const
 {
-    return settings()->value(ALLOW_UPDATE_ON_PRERELEASE).toBool();
+    return Version(std::string(MUSE_APP_RELEASE_VERSION));
 }
 
-void UpdateConfiguration::setAllowUpdateOnPreRelease(bool allow)
+std::string UpdateConfiguration::releasesUrl() const
 {
-    settings()->setSharedValue(ALLOW_UPDATE_ON_PRERELEASE, Val(allow));
-}
-
-bool UpdateConfiguration::needCheckForUpdate() const
-{
-    return false;
-}
-
-void UpdateConfiguration::setNeedCheckForUpdate(bool /*needCheck*/)
-{
-    settings()->setSharedValue(CHECK_FOR_UPDATE_KEY, Val(false));
-}
-
-async::Notification UpdateConfiguration::needCheckForUpdateChanged() const
-{
-    return m_needCheckForUpdateChanged;
-}
-
-std::string UpdateConfiguration::skippedReleaseVersion() const
-{
-    return settings()->value(SKIPPED_VERSION_KEY).toString();
-}
-
-void UpdateConfiguration::setSkippedReleaseVersion(const std::string& version)
-{
-    settings()->setSharedValue(SKIPPED_VERSION_KEY, Val(version));
-}
-
-bool UpdateConfiguration::checkForUpdateTestMode() const
-{
-    return settings()->value(CHECK_FOR_UPDATE_TEST_MODE_KEY).toBool();
-}
-
-std::string UpdateConfiguration::checkForAppUpdateUrl() const
-{
-    return !allowUpdateOnPreRelease()
-           ? m_config.value("latest").toString()
-           : m_config.value("latest.test").toString();
-}
-
-std::string UpdateConfiguration::previousAppReleasesNotesUrl() const
-{
-    return !allowUpdateOnPreRelease()
-           ? m_config.value("all").toString()
-           : m_config.value("all.test").toString();
+    return m_config.value("releases").toString();
 }
 
 muse::network::RequestHeaders UpdateConfiguration::updateHeaders() const
 {
-    return networkConfiguration()->defaultHeaders();
-}
-
-std::string UpdateConfiguration::museScoreUrl() const
-{
-    return globalConfiguration()->museScoreUrl();
+    return networkConfiguration()->defaultHeaders("update");
 }
 
 std::string UpdateConfiguration::museScorePrivacyPolicyUrl() const
@@ -140,9 +67,4 @@ muse::io::path_t UpdateConfiguration::updateDataPath() const
 #else
     return globalConfiguration()->userAppDataPath() + "/update";
 #endif
-}
-
-muse::io::path_t UpdateConfiguration::updateRequestHistoryJsonPath() const
-{
-    return globalConfiguration()->userAppDataPath() + "/update_request_history.json";
 }

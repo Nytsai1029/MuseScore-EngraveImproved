@@ -28,7 +28,8 @@ import Muse.UiComponents 1.0
 RowLayout {
     id: root
 
-    property string defaultButtonName: installButton.text
+    property bool canInstall: false
+    property string defaultButtonName: updateButton.text
 
     property NavigationPanel navigationPanel: NavigationPanel {
         name: "UpdateBottomPanel"
@@ -37,26 +38,11 @@ RowLayout {
 
     spacing: 12
 
-    signal skipRequested()
-    signal remindLaterRequested()
-    signal installRequested()
+    signal cancelRequested()
+    signal updateRequested()
 
     function focusOnFirst() {
-        installButton.navigation.requestActive()
-    }
-
-    FlatButton {
-        Layout.alignment: Qt.AlignVCenter
-
-        text: qsTrc("update", "Skip this version")
-
-        navigation.name: "SkipButton"
-        navigation.panel: root.navigationPanel
-        navigation.column: 2
-
-        onClicked: {
-            root.skipRequested()
-        }
+        updateButton.navigation.requestActive()
     }
 
     Item {
@@ -67,23 +53,23 @@ RowLayout {
     FlatButton {
         Layout.alignment: Qt.AlignVCenter
 
-        text: qsTrc("update", "Remind me later")
+        text: qsTrc("global", "Cancel")
 
-        navigation.name: "RemindMeLaterButton"
+        navigation.name: "CancelButton"
         navigation.panel: root.navigationPanel
-        navigation.column: 3
+        navigation.column: 2
 
         onClicked: {
-            root.remindLaterRequested()
+            root.cancelRequested()
         }
     }
 
     FlatButton {
-        id: installButton
+        id: updateButton
 
         Layout.alignment: Qt.AlignVCenter
 
-        text: qsTrc("update", "Install update")
+        text: root.canInstall ? qsTrc("update", "Install update") : qsTrc("update", "Open download page")
 
         accentButton: true
 
@@ -98,7 +84,7 @@ RowLayout {
         }
 
         onClicked: {
-            root.installRequested()
+            root.updateRequested()
         }
     }
 }

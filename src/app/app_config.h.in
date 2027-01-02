@@ -53,4 +53,3 @@
 /* ============================================== */
 #cmakedefine MUE_ENABLE_SPLASHSCREEN 1
 #cmakedefine MUE_ENABLE_CONSOLEAPP 1
-#cmakedefine MUSESCORE_ALLOW_UPDATE_ON_PRERELEASE 1

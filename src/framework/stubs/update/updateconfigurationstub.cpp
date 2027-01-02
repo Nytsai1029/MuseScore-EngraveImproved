@@ -28,50 +28,12 @@ bool UpdateConfigurationStub::isAppUpdatable() const
     return false;
 }
 
-bool UpdateConfigurationStub::allowUpdateOnPreRelease() const
+muse::Version UpdateConfigurationStub::currentReleaseVersion() const
 {
-    return false;
+    return Version();
 }
 
-void UpdateConfigurationStub::setAllowUpdateOnPreRelease(bool)
-{
-}
-
-bool UpdateConfigurationStub::needCheckForUpdate() const
-{
-    return false;
-}
-
-void UpdateConfigurationStub::setNeedCheckForUpdate(bool)
-{
-}
-
-muse::async::Notification UpdateConfigurationStub::needCheckForUpdateChanged() const
-{
-    static muse::async::Notification n;
-    return n;
-}
-
-std::string UpdateConfigurationStub::skippedReleaseVersion() const
-{
-    return "";
-}
-
-void UpdateConfigurationStub::setSkippedReleaseVersion(const std::string&)
-{
-}
-
-bool UpdateConfigurationStub::checkForUpdateTestMode() const
-{
-    return false;
-}
-
-std::string UpdateConfigurationStub::checkForAppUpdateUrl() const
-{
-    return "";
-}
-
-std::string UpdateConfigurationStub::previousAppReleasesNotesUrl() const
+std::string UpdateConfigurationStub::releasesUrl() const
 {
     return "";
 }
@@ -81,22 +43,12 @@ muse::network::RequestHeaders UpdateConfigurationStub::updateHeaders() const
     return {};
 }
 
-std::string UpdateConfigurationStub::museScoreUrl() const
-{
-    return "";
-}
-
 std::string UpdateConfigurationStub::museScorePrivacyPolicyUrl() const
 {
     return "";
 }
 
 muse::io::path_t UpdateConfigurationStub::updateDataPath() const
-{
-    return "";
-}
-
-muse::io::path_t UpdateConfigurationStub::updateRequestHistoryJsonPath() const
 {
     return "";
 }

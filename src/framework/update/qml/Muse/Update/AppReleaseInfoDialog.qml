@@ -32,6 +32,8 @@ StyledDialogView {
 
     readonly property bool isAtelier: ui.theme.skin === "atelier"
 
+    property string version: ""
+    property bool canInstall: false
     property alias notes: view.notes
     property alias previousReleasesNotes: view.previousReleasesNotes
 
@@ -83,7 +85,7 @@ StyledDialogView {
             StyledTextLabel {
                 id: releaseTitleLabel
 
-                text: qsTrc("update", "A new version of MuseScore Studio is available!")
+                text: qsTrc("update", "MuseScore Engrave Improved %1 is available").arg(root.version)
                 font: ui.theme.headerBoldFont
             }
 
@@ -123,18 +125,14 @@ StyledDialogView {
             navigationPanel.section: root.navigationSection
             navigationPanel.order: 1
 
-            onRemindLaterRequested: {
-                root.ret = { errcode: 0, value: "remindLater" }
-                root.hide()
+            canInstall: root.canInstall
+
+            onCancelRequested: {
+                root.reject()
             }
 
-            onInstallRequested: {
-                root.ret = { errcode: 0, value: "install" }
-                root.hide()
-            }
-
-            onSkipRequested: {
-                root.ret = { errcode: 0, value: "skip" }
+            onUpdateRequested: {
+                root.ret = { errcode: 0 }
                 root.hide()
             }
         }

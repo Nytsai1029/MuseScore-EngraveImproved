@@ -41023,17 +41023,17 @@ The score will be saved as:
         <translation>您已拥有最新版本的MuseScore Studio。请访问&lt;a href=&quot;%1&quot;&gt;MuseScore.org&lt;/a&gt;了解更多前瞻性内容。</translation>
     </message>
     <message>
-        <location filename="../../src/framework/update/internal/updatescenario.cpp" line="175"/>
+        <location filename="../../src/framework/update/internal/updatescenario.cpp" line="77"/>
         <source>You’re up to date!</source>
         <translation>已是最新版本！</translation>
     </message>
     <message>
-        <location filename="../../src/framework/update/internal/updatescenario.cpp" line="208"/>
+        <location filename="../../src/framework/update/internal/updatescenario.cpp" line="67"/>
         <source>Cannot connect to server</source>
         <translation>无法连接到服务器</translation>
     </message>
     <message>
-        <location filename="../../src/framework/update/internal/updatescenario.cpp" line="209"/>
+        <location filename="../../src/framework/update/internal/updatescenario.cpp" line="104"/>
         <source>Sorry - please try again later</source>
         <translation>抱歉，请稍后再试</translation>
     </message>
@@ -41043,7 +41043,7 @@ The score will be saved as:
         <translation>需要关闭MuseScore Studio才能完成安装。如果您有任何未保存的更改，系统将提示您在MuseScore Studio关闭前保存它们。</translation>
     </message>
     <message>
-        <location filename="../../src/framework/update/internal/updatescenario.cpp" line="229"/>
+        <location filename="../../src/framework/update/internal/updatescenario.cpp" line="125"/>
         <source>Close</source>
         <translation>关闭</translation>
     </message>
@@ -41051,6 +41051,43 @@ The score will be saved as:
         <location filename="../../src/framework/update/view/updatemodel.cpp" line="36"/>
         <source>Updating MuseScore Studio</source>
         <translation>正在更新MuseScore Studio</translation>
+    </message>
+    <message>
+        <location filename="../../src/framework/update/qml/Muse/Update/AppReleaseInfoDialog.qml" line="88"/>
+        <source>MuseScore Engrave Improved %1 is available</source>
+        <translation>MuseScore Engrave Improved %1 现已可用</translation>
+    </message>
+    <message>
+        <location filename="../../src/framework/update/qml/Muse/Update/internal/AppReleaseInfoBottomPanel.qml" line="72"/>
+        <source>Open download page</source>
+        <translation>打开下载页面</translation>
+    </message>
+    <message>
+        <location filename="../../src/framework/update/internal/updatescenario.cpp" line="74"/>
+        <source>MuseScore Engrave Improved %1 is the latest version.</source>
+        <extracomment>%1 will be replaced by the version number of the app.</extracomment>
+        <translation>MuseScore Engrave Improved %1 是目前最新的版本。</translation>
+    </message>
+    <message>
+        <location filename="../../src/framework/update/internal/updatescenario.cpp" line="114"/>
+        <source>Cannot download the update</source>
+        <translation>无法下载更新</translation>
+    </message>
+    <message>
+        <location filename="../../src/framework/update/internal/updatescenario.cpp" line="120"/>
+        <source>MuseScore Engrave Improved needs to close to complete the installation. If you have any unsaved changes, you will be prompted to save them before it closes.</source>
+        <translation>需要关闭 MuseScore Engrave Improved 才能完成安装。如果您有任何未保存的更改，系统将在关闭前提示您保存。</translation>
+    </message>
+    <message>
+        <location filename="../../src/framework/update/view/updatemodel.cpp" line="51"/>
+        <source>Downloading MuseScore Engrave Improved %1</source>
+        <extracomment>%1 will be replaced by the version number of the version that is being downloaded.</extracomment>
+        <translation>正在下载 MuseScore Engrave Improved %1</translation>
+    </message>
+    <message>
+        <location filename="../../src/framework/update/view/updatemodel.cpp" line="53"/>
+        <source>Checking for updates…</source>
+        <translation>正在检查更新…</translation>
     </message>
 </context>
 <context>

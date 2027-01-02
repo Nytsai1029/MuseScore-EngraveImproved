@@ -46,6 +46,9 @@ struct ReleaseInfo {
     std::string version;
     std::string fileName;
     std::string fileUrl;
+    std::string fileSha256;         // hexadecimal; empty if unknown
+
+    std::string pageUrl;            // web page of the release
 
     std::string imageUrl;           // it can be base64 data, like "data:image/png;base64,iVBORw0KGgoA......"
     std::string notes;

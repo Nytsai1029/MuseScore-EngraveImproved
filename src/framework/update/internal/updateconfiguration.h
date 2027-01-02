@@ -23,7 +23,6 @@
 #define MUSE_UPDATE_UPDATECONFIGURATION_H
 
 #include "../iupdateconfiguration.h"
-#include "async/asyncable.h"
 
 #include "modularity/ioc.h"
 #include "iglobalconfiguration.h"
@@ -32,7 +31,7 @@
 #include "global/types/config.h"
 
 namespace muse::update {
-class UpdateConfiguration : public IUpdateConfiguration, public Injectable, public async::Asyncable
+class UpdateConfiguration : public IUpdateConfiguration, public Injectable
 {
     Inject<IGlobalConfiguration> globalConfiguration = { this };
     Inject<network::INetworkConfiguration> networkConfiguration = { this };
@@ -45,32 +44,16 @@ public:
 
     bool isAppUpdatable() const override;
 
-    bool allowUpdateOnPreRelease() const override;
-    void setAllowUpdateOnPreRelease(bool allow) override;
+    Version currentReleaseVersion() const override;
 
-    bool needCheckForUpdate() const override;
-    void setNeedCheckForUpdate(bool needCheck) override;
-    muse::async::Notification needCheckForUpdateChanged() const override;
-
-    std::string skippedReleaseVersion() const override;
-    void setSkippedReleaseVersion(const std::string& version) override;
-
-    bool checkForUpdateTestMode() const override;
-
-    std::string checkForAppUpdateUrl() const override;
-    std::string previousAppReleasesNotesUrl() const override;
-
+    std::string releasesUrl() const override;
     muse::network::RequestHeaders updateHeaders() const override;
 
-    std::string museScoreUrl() const override;
     std::string museScorePrivacyPolicyUrl() const override;
 
     muse::io::path_t updateDataPath() const override;
-    muse::io::path_t updateRequestHistoryJsonPath() const override;
 
 private:
-    muse::async::Notification m_needCheckForUpdateChanged;
-
     Config m_config;
 };
 }

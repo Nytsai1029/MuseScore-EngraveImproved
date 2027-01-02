@@ -28,11 +28,7 @@ namespace muse::update {
 class UpdateScenarioStub : public IUpdateScenario
 {
 public:
-    bool needCheckForUpdate() const override;
-    muse::async::Promise<Ret> checkForUpdate(bool manual) override;
-
-    bool hasUpdate() const override;
-    muse::Ret showUpdate() override;
+    void checkForUpdate() override;
 };
 }
 

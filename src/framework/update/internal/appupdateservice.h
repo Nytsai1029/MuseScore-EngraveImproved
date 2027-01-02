@@ -24,11 +24,7 @@
 
 #include "async/asyncable.h"
 
-#include "global/types/version.h"
-
 #include "modularity/ioc.h"
-#include "global/iapplication.h"
-#include "iinteractive.h"
 #include "network/inetworkmanagercreator.h"
 #include "io/ifilesystem.h"
 #include "global/isysteminfo.h"
@@ -36,21 +32,19 @@
 #include "../iupdateconfiguration.h"
 #include "../iappupdateservice.h"
 
+class QJsonObject;
+
 namespace muse::update {
 class AppUpdateService : public IAppUpdateService, public Injectable, public async::Asyncable
 {
     Inject<network::INetworkManagerCreator> networkManagerCreator = { this };
     Inject<io::IFileSystem> fileSystem = { this };
     Inject<ISystemInfo> systemInfo = { this };
-    Inject<IApplication> application = { this };
-    Inject<IInteractive> interactive = { this };
     Inject<IUpdateConfiguration> configuration = { this };
 
 public:
     AppUpdateService(const modularity::ContextPtr& iocCtx)
         : Injectable(iocCtx) {}
-
-    void init();
 
     RetVal<ReleaseInfo> checkForUpdate() override;
     RetVal<ReleaseInfo> lastCheckResult() const override;
@@ -62,28 +56,16 @@ public:
 private:
     friend class AppUpdateServiceTests;
 
-    struct UpdateRequestHistory {
-        QDate installedWeekBeginning;
-        QDate previousRequestDay;
-        bool isValid() const { return installedWeekBeginning.isValid() && previousRequestDay.isValid(); }
-    };
-
-    RetVal<UpdateRequestHistory> readUpdateRequestHistory(const io::path_t& path) const;
-    Ret writeUpdateRequestHistory(const io::path_t& path, const UpdateRequestHistory& updateRequestHistory);
-
-    RetVal<ReleaseInfo> parseRelease(const QByteArray& json) const;
+    RetVal<ReleaseInfo> findUpdate(const QByteArray& json) const;
+    ReleaseInfo parseRelease(const QJsonObject& release) const;
 
     std::string platformFileSuffix() const;
     ISystemInfo::CpuArchitecture assetArch(const QString& asset) const;
     QJsonObject resolveReleaseAsset(const QJsonObject& release) const;
 
-    PrevReleasesNotesList previousReleasesNotes(const Version& updateVersion) const;
-    PrevReleasesNotesList parsePreviousReleasesNotes(const QByteArray& json) const;
-
     void clear();
 
     RetVal<ReleaseInfo> m_lastCheckResult;
-    io::path_t m_installatorPath;
 
     network::INetworkManagerPtr m_networkManager;
     Progress m_updateProgress;

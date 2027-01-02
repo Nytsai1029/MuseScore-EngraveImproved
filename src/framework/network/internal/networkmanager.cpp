@@ -252,6 +252,11 @@ Ret NetworkManager::waitForReplyFinished(QNetworkReply* reply)
     loop.exec();
     m_reply = nullptr;
 
+    // The loop also ends when the app quits
+    if (!reply->isFinished()) {
+        return make_ret(Err::Abort);
+    }
+
     return errorFromReply(reply);
 }
 

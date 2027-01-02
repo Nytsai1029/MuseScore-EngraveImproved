@@ -22,9 +22,6 @@
 #ifndef MUSE_UPDATE_UPDATESCENARIO_H
 #define MUSE_UPDATE_UPDATESCENARIO_H
 
-#include "async/asyncable.h"
-#include "progress.h"
-
 #include "modularity/ioc.h"
 #include "iinteractive.h"
 #include "actions/iactionsdispatcher.h"
@@ -35,7 +32,7 @@
 #include "../iupdatescenario.h"
 
 namespace muse::update {
-class UpdateScenario : public IUpdateScenario, public Injectable, public async::Asyncable
+class UpdateScenario : public IUpdateScenario, public Injectable
 {
     Inject<IInteractive> interactive = { this };
     Inject<actions::IActionsDispatcher> dispatcher = { this };
@@ -48,31 +45,22 @@ public:
     UpdateScenario(const modularity::ContextPtr& iocCtx)
         : Injectable(iocCtx) {}
 
-    bool needCheckForUpdate() const override;
-    muse::async::Promise<Ret> checkForUpdate(bool manual) override;
-
-    bool hasUpdate() const override;
-    muse::Ret showUpdate() override;
+    void checkForUpdate() override;
 
 private:
-    bool isCheckInProgress() const;
+    friend class UpdateScenarioTests;
 
-    void th_checkForUpdate();
-
-    void processUpdateResult(int errorCode);
+    void doCheckForUpdate();
 
     void showNoUpdateMsg();
     void showReleaseInfo(const ReleaseInfo& info);
 
-    void showServerErrorMsg();
+    void showErrorMsg(const std::string& title);
 
     void downloadRelease();
     void askToCloseAndCompleteInstall(const io::path_t& installerPath);
 
-    bool shouldIgnoreUpdate(const ReleaseInfo& info) const;
-
-    bool m_checkInProgress = false;
-    ProgressPtr m_checkProgressChannel = nullptr;
+    bool m_isInProgress = false;
 };
 }
 

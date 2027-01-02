@@ -29,8 +29,8 @@ Follow these procedures (`.agents/skills/<name>/SKILL.md`) when the task needs t
 - The maintainer writes specs in Chinese. Reply in the language the user writes in.
 - Read nearby code first and keep edits to the requested behavior.
 - Other sessions often work in the same checkout. Never revert, overwrite, or commit changes you did not make.
-- Don't add or restore online features (cloud, publishing, Learn, Muse Hub, update checks). They were removed on
-  purpose.
+- Don't add or restore online features (cloud, publishing, Learn, Muse Hub). They were removed on purpose. The one
+  exception is Help > Check for update, which reads the GitHub releases only when the user asks.
 
 ## Build and run
 

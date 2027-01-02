@@ -26,21 +26,18 @@ import Muse.Ui 1.0
 import Muse.UiComponents 1.0
 import Muse.Update 1.0
 
-import "internal"
-
 StyledDialogView {
     id: root
 
     readonly property bool isAtelier: ui.theme.skin === "atelier"
 
-    property string version: ""
     property string mode: ""
 
     chromeMode: isAtelier ? StyledDialogView.Alert : StyledDialogView.Standard
     chromeClosable: !isAtelier
 
     contentWidth: 400
-    contentHeight: 56
+    contentHeight: content.implicitHeight
 
     margins: 24
 
@@ -58,7 +55,7 @@ StyledDialogView {
     }
 
     onNavigationActivateRequested: {
-        progressBar.navigation.requestActive()
+        cancelButton.navigation.requestActive()
     }
 
     ColumnLayout {
@@ -68,22 +65,41 @@ StyledDialogView {
         spacing: 20
 
         StyledTextLabel {
-            Layout.alignment: Qt.AlignTop
+            Layout.fillWidth: true
 
             text: updateModel.progressTitle
             font: ui.theme.largeBodyBoldFont
+            horizontalAlignment: Text.AlignLeft
         }
 
         ProgressBar {
-            id: progressBar
-
-            Layout.alignment: Qt.AlignVCenter
             Layout.fillWidth: true
             Layout.preferredHeight: 4
+
+            visible: root.mode === "download"
 
             from: 0
             to: updateModel.totalProgress
             value: updateModel.currentProgress
+        }
+
+        FlatButton {
+            id: cancelButton
+
+            Layout.alignment: Qt.AlignRight
+
+            text: qsTrc("global", "Cancel")
+
+            navigation.name: "CancelButton"
+            navigation.panel: NavigationPanel {
+                name: "UpdateProgressPanel"
+                section: root.navigationSection
+                order: 1
+            }
+
+            onClicked: {
+                root.reject()
+            }
         }
     }
 }

@@ -22,6 +22,8 @@
 
 #include "updatemodel.h"
 
+#include <QPointer>
+
 #include "async/async.h"
 #include "io/path.h"
 
@@ -33,7 +35,6 @@ using namespace muse::update;
 UpdateModel::UpdateModel(QObject* parent)
     : QObject(parent), Injectable(muse::iocCtxForQmlObject(this))
 {
-    setProgressTitle(muse::qtrc("update", "Updating MuseScore Studio"));
 }
 
 UpdateModel::~UpdateModel()
@@ -43,31 +44,43 @@ UpdateModel::~UpdateModel()
 
 void UpdateModel::load(const QString& mode)
 {
+    const bool isDownload = mode == "download";
+
+    setProgressTitle(isDownload
+                     //: %1 will be replaced by the version number of the version that is being downloaded.
+                     ? muse::qtrc("update", "Downloading MuseScore Engrave Improved %1")
+                     .arg(QString::fromStdString(service()->lastCheckResult().val.version))
+                     : muse::qtrc("update", "Checking for updates…"));
+
     Progress progress = service()->updateProgress();
-
-    progress.started().onNotify(this, [this]() {
-        emit started();
-    });
-
-    progress.progressChanged().onReceive(this, [this](int64_t current, int64_t total, const std::string& title) {
+    progress.progressChanged().onReceive(this, [this](int64_t current, int64_t total, const std::string&) {
         setCurrentProgress(current);
         setTotalProgress(total);
-        setProgressTitle(QString::fromStdString(title));
     });
 
-    progress.finished().onReceive(this, [](const ProgressResult& res) {
-        const Ret& ret = res.ret;
+    async::Async::call(this, [this, isDownload]() {
+        //! NOTE The service waits in an event loop of its own, and closing the dialog there deletes this model
+        QPointer<UpdateModel> self(this);
+
+        Ret ret;
+        io::path_t installerPath;
+        if (isDownload) {
+            const RetVal<io::path_t> download = service()->downloadRelease();
+            ret = download.ret;
+            installerPath = download.val;
+        } else {
+            ret = service()->checkForUpdate().ret;
+        }
+
+        if (!self) {
+            return;
+        }
 
         if (!ret && !ret.text().empty()) {
             LOGE() << ret.toString();
         }
-    });
 
-    async::Async::call(this, [this, mode]() {
-        if (mode == "download") {
-            RetVal<muse::io::path_t> downloadRetVal = service()->downloadRelease();
-            emit finished(downloadRetVal.ret.code(), downloadRetVal.val.toQString());
-        }
+        emit finished(ret.code(), installerPath.toQString());
     });
 }
 

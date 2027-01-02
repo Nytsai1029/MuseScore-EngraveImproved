@@ -31,7 +31,8 @@ enum class Err {
     UnknownError    = int(muse::Ret::Code::UpdateFirst),
 
     NoUpdate,
-    NetworkError
+    NetworkError,
+    WrongChecksum
 };
 
 inline muse::Ret make_ret(Err e)

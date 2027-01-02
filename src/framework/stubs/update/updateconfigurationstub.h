@@ -30,28 +30,14 @@ class UpdateConfigurationStub : public IUpdateConfiguration
 public:
     bool isAppUpdatable() const override;
 
-    bool allowUpdateOnPreRelease() const override;
-    void setAllowUpdateOnPreRelease(bool allow) override;
+    Version currentReleaseVersion() const override;
 
-    bool needCheckForUpdate() const override;
-    void setNeedCheckForUpdate(bool needCheck) override;
-    muse::async::Notification needCheckForUpdateChanged() const override;
-
-    std::string skippedReleaseVersion() const override;
-    void setSkippedReleaseVersion(const std::string& version) override;
-
-    bool checkForUpdateTestMode() const override;
-
-    std::string checkForAppUpdateUrl() const override;
-    std::string previousAppReleasesNotesUrl() const override;
-
+    std::string releasesUrl() const override;
     muse::network::RequestHeaders updateHeaders() const override;
 
-    std::string museScoreUrl() const override;
     std::string museScorePrivacyPolicyUrl() const override;
 
     io::path_t updateDataPath() const override;
-    io::path_t updateRequestHistoryJsonPath() const override;
 };
 }
 

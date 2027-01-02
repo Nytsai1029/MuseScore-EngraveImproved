@@ -34,9 +34,5 @@ void UpdateActionController::init()
 
 void UpdateActionController::checkForAppUpdate()
 {
-    if (!updateConfiguration()->isAppUpdatable()) {
-        return;
-    }
-
-    updateScenario()->checkForUpdate(/*manual*/ true);
+    updateScenario()->checkForUpdate();
 }

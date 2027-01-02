@@ -63354,29 +63354,36 @@ The score will be saved as:
 <context>
     <name>update</name>
     <message>
-        <location filename="../../src/framework/update/qml/Muse/Update/AppReleaseInfoDialog.qml" line="86"/>
         <source>A new version of MuseScore Studio is available!</source>
         <translation type="unfinished">A new version of MuseScore Studio is available!</translation>
     </message>
     <message>
-        <location filename="../../src/framework/update/qml/Muse/Update/AppReleaseInfoDialog.qml" line="93"/>
+        <location filename="../../src/framework/update/qml/Muse/Update/AppReleaseInfoDialog.qml" line="88"/>
+        <source>MuseScore Engrave Improved %1 is available</source>
+        <translation type="unfinished">MuseScore Engrave Improved %1 is available</translation>
+    </message>
+    <message>
+        <location filename="../../src/framework/update/qml/Muse/Update/AppReleaseInfoDialog.qml" line="95"/>
         <source>Release notes</source>
         <translation type="unfinished">Release notes</translation>
     </message>
     <message>
-        <location filename="../../src/framework/update/qml/Muse/Update/internal/AppReleaseInfoBottomPanel.qml" line="51"/>
         <source>Skip this version</source>
         <translation type="unfinished">Skip this version</translation>
     </message>
     <message>
-        <location filename="../../src/framework/update/qml/Muse/Update/internal/AppReleaseInfoBottomPanel.qml" line="70"/>
         <source>Remind me later</source>
         <translation type="unfinished">Remind me later</translation>
     </message>
     <message>
-        <location filename="../../src/framework/update/qml/Muse/Update/internal/AppReleaseInfoBottomPanel.qml" line="86"/>
+        <location filename="../../src/framework/update/qml/Muse/Update/internal/AppReleaseInfoBottomPanel.qml" line="72"/>
         <source>Install update</source>
         <translation type="unfinished">Install update</translation>
+    </message>
+    <message>
+        <location filename="../../src/framework/update/qml/Muse/Update/internal/AppReleaseInfoBottomPanel.qml" line="72"/>
+        <source>Open download page</source>
+        <translation type="unfinished">Open download page</translation>
     </message>
     <message>
         <location filename="../../src/framework/update/qml/Muse/Update/internal/ReleaseNotesView.qml" line="80"/>
@@ -63384,45 +63391,68 @@ The score will be saved as:
         <translation type="unfinished">Read the %1 release notes</translation>
     </message>
     <message>
-        <location filename="../../src/framework/update/internal/appupdateservice.cpp" line="222"/>
         <source>Downloading MuseScore Studio %1</source>
         <extracomment>Means that the download is currently in progress. %1 will be replaced by the version number of the version that is being downloaded.</extracomment>
         <translation type="unfinished">Downloading MuseScore Studio %1</translation>
     </message>
     <message>
-        <location filename="../../src/framework/update/internal/updatescenario.cpp" line="168"/>
         <source>You already have the latest version of MuseScore Studio. Please visit &lt;a href=&quot;%1&quot;&gt;MuseScore.org&lt;/a&gt; for news on what’s coming next.</source>
         <translation type="unfinished">You already have the latest version of MuseScore Studio. Please visit &lt;a href=&quot;%1&quot;&gt;MuseScore.org&lt;/a&gt; for news on what’s coming next.</translation>
     </message>
     <message>
-        <location filename="../../src/framework/update/internal/updatescenario.cpp" line="175"/>
+        <location filename="../../src/framework/update/internal/updatescenario.cpp" line="77"/>
         <source>You’re up to date!</source>
         <translation type="unfinished">You’re up to date!</translation>
     </message>
     <message>
-        <location filename="../../src/framework/update/internal/updatescenario.cpp" line="208"/>
+        <location filename="../../src/framework/update/internal/updatescenario.cpp" line="67"/>
         <source>Cannot connect to server</source>
         <translation type="unfinished">Cannot connect to server</translation>
     </message>
     <message>
-        <location filename="../../src/framework/update/internal/updatescenario.cpp" line="209"/>
+        <location filename="../../src/framework/update/internal/updatescenario.cpp" line="74"/>
+        <source>MuseScore Engrave Improved %1 is the latest version.</source>
+        <extracomment>%1 will be replaced by the version number of the app.</extracomment>
+        <translation type="unfinished">MuseScore Engrave Improved %1 is the latest version.</translation>
+    </message>
+    <message>
+        <location filename="../../src/framework/update/internal/updatescenario.cpp" line="104"/>
         <source>Sorry - please try again later</source>
         <translation type="unfinished">Sorry - please try again later</translation>
     </message>
     <message>
-        <location filename="../../src/framework/update/internal/updatescenario.cpp" line="224"/>
+        <location filename="../../src/framework/update/internal/updatescenario.cpp" line="114"/>
+        <source>Cannot download the update</source>
+        <translation type="unfinished">Cannot download the update</translation>
+    </message>
+    <message>
+        <location filename="../../src/framework/update/internal/updatescenario.cpp" line="120"/>
+        <source>MuseScore Engrave Improved needs to close to complete the installation. If you have any unsaved changes, you will be prompted to save them before it closes.</source>
+        <translation type="unfinished">MuseScore Engrave Improved needs to close to complete the installation. If you have any unsaved changes, you will be prompted to save them before it closes.</translation>
+    </message>
+    <message>
         <source>MuseScore Studio needs to close to complete the installation. If you have any unsaved changes, you will be prompted to save them before MuseScore Studio closes.</source>
         <translation type="unfinished">MuseScore Studio needs to close to complete the installation. If you have any unsaved changes, you will be prompted to save them before MuseScore Studio closes.</translation>
     </message>
     <message>
-        <location filename="../../src/framework/update/internal/updatescenario.cpp" line="229"/>
+        <location filename="../../src/framework/update/internal/updatescenario.cpp" line="125"/>
         <source>Close</source>
         <translation type="unfinished">Close</translation>
     </message>
     <message>
-        <location filename="../../src/framework/update/view/updatemodel.cpp" line="36"/>
         <source>Updating MuseScore Studio</source>
         <translation type="unfinished">Updating MuseScore Studio</translation>
+    </message>
+    <message>
+        <location filename="../../src/framework/update/view/updatemodel.cpp" line="51"/>
+        <source>Downloading MuseScore Engrave Improved %1</source>
+        <extracomment>%1 will be replaced by the version number of the version that is being downloaded.</extracomment>
+        <translation type="unfinished">Downloading MuseScore Engrave Improved %1</translation>
+    </message>
+    <message>
+        <location filename="../../src/framework/update/view/updatemodel.cpp" line="53"/>
+        <source>Checking for updates…</source>
+        <translation type="unfinished">Checking for updates…</translation>
     </message>
 </context>
 <context>
