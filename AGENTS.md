@@ -30,7 +30,7 @@ Follow these procedures (`.agents/skills/<name>/SKILL.md`) when the task needs t
 - Read nearby code first and keep edits to the requested behavior.
 - Other sessions often work in the same checkout. Never revert, overwrite, or commit changes you did not make.
 - Don't add or restore online features (cloud, publishing, Learn, Muse Hub). They were removed on purpose. The one
-  exception is Help > Check for update, which reads the GitHub releases only when the user asks.
+  exception is the update check (`src/framework/update`), which reads the GitHub releases at startup and on request.
 
 ## Build and run
 

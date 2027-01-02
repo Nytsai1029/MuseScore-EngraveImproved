@@ -46,7 +46,11 @@ public:
 
     Version currentReleaseVersion() const override;
 
+    std::string skippedReleaseVersion() const override;
+    void setSkippedReleaseVersion(const std::string& version) override;
+
     std::string releasesUrl() const override;
+    std::string latestReleasePageUrl() const override;
     muse::network::RequestHeaders updateHeaders() const override;
 
     std::string museScorePrivacyPolicyUrl() const override;

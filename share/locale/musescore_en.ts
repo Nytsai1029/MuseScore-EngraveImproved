@@ -11601,28 +11601,28 @@ The name of the score and the number of its pages, e.g. &quot;Träumerei · 2 pa
         <translation type="unfinished">Version:</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/AboutDialog.qml" line="159"/>
+        <location filename="../../src/appshell/qml/AboutDialog.qml" line="168"/>
         <source>Revision:</source>
         <translation type="unfinished">Revision:</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/AboutDialog.qml" line="183"/>
+        <location filename="../../src/appshell/qml/AboutDialog.qml" line="192"/>
         <source>Visit %1 for new versions and more information.</source>
         <extracomment>%1 will be a link to the MuseScore website</extracomment>
         <translation type="unfinished">Visit %1 for new versions and more information.</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/AboutDialog.qml" line="186"/>
+        <location filename="../../src/appshell/qml/AboutDialog.qml" line="195"/>
         <source>Get &lt;a href=&quot;%1&quot;&gt;help&lt;/a&gt; with the program or &lt;a href=&quot;%2&quot;&gt;contribute&lt;/a&gt; to its development.</source>
         <translation type="unfinished">Get &lt;a href=&quot;%1&quot;&gt;help&lt;/a&gt; with the program or &lt;a href=&quot;%2&quot;&gt;contribute&lt;/a&gt; to its development.</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/AboutDialog.qml" line="200"/>
+        <location filename="../../src/appshell/qml/AboutDialog.qml" line="209"/>
         <source>For privacy information, see our &lt;a href=&quot;%1&quot;&gt;privacy policy&lt;/a&gt;.</source>
         <translation type="unfinished">For privacy information, see our &lt;a href=&quot;%1&quot;&gt;privacy policy&lt;/a&gt;.</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/AboutDialog.qml" line="210"/>
+        <location filename="../../src/appshell/qml/AboutDialog.qml" line="219"/>
         <source>Copyright © 1999-2025 MuseScore Limited.
 Published under the &lt;a href=&quot;%1&quot;&gt;GNU General Public License version 3&lt;/a&gt;.</source>
         <translation type="unfinished">Copyright © 1999-2025 MuseScore Limited.
@@ -11649,7 +11649,7 @@ Published under the &lt;a href=&quot;%1&quot;&gt;GNU General Public License vers
         <translation type="unfinished">A human-readable summary is available:</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/view/aboutmodel.cpp" line="41"/>
+        <location filename="../../src/appshell/view/aboutmodel.cpp" line="48"/>
         <source>Unstable prerelease for %1</source>
         <translation type="unfinished">Unstable prerelease for %1</translation>
     </message>
@@ -11823,47 +11823,47 @@ Published under the &lt;a href=&quot;%1&quot;&gt;GNU General Public License vers
 <context>
     <name>appshell/menu/diagnostics</name>
     <message>
-        <location filename="../../src/appshell/view/appmenumodel.cpp" line="485"/>
+        <location filename="../../src/appshell/view/appmenumodel.cpp" line="493"/>
         <source>&amp;System</source>
         <translation type="unfinished">&amp;System</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/view/appmenumodel.cpp" line="497"/>
+        <location filename="../../src/appshell/view/appmenumodel.cpp" line="505"/>
         <source>&amp;MuseSampler</source>
         <translation type="unfinished">&amp;MuseSampler</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/view/appmenumodel.cpp" line="543"/>
+        <location filename="../../src/appshell/view/appmenumodel.cpp" line="551"/>
         <source>A&amp;ctions</source>
         <translation type="unfinished">A&amp;ctions</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/view/appmenumodel.cpp" line="544"/>
+        <location filename="../../src/appshell/view/appmenumodel.cpp" line="552"/>
         <source>&amp;Accessibility</source>
         <translation type="unfinished">&amp;Accessibility</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/view/appmenumodel.cpp" line="545"/>
+        <location filename="../../src/appshell/view/appmenumodel.cpp" line="553"/>
         <source>&amp;Engraving</source>
         <translation type="unfinished">&amp;Engraving</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/view/appmenumodel.cpp" line="546"/>
+        <location filename="../../src/appshell/view/appmenumodel.cpp" line="554"/>
         <source>E&amp;xtensions</source>
         <translation type="unfinished">E&amp;xtensions</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/view/appmenumodel.cpp" line="547"/>
+        <location filename="../../src/appshell/view/appmenumodel.cpp" line="555"/>
         <source>Auto&amp;bot</source>
         <translation type="unfinished">Auto&amp;bot</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/view/appmenumodel.cpp" line="548"/>
+        <location filename="../../src/appshell/view/appmenumodel.cpp" line="556"/>
         <source>&amp;VST</source>
         <translation type="unfinished">&amp;VST</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/view/appmenumodel.cpp" line="552"/>
+        <location filename="../../src/appshell/view/appmenumodel.cpp" line="560"/>
         <location filename="../../src/appshell_web/view/appmenumodel.cpp" line="291"/>
         <source>&amp;Diagnostics</source>
         <translation type="unfinished">&amp;Diagnostics</translation>
@@ -11919,7 +11919,7 @@ Published under the &lt;a href=&quot;%1&quot;&gt;GNU General Public License vers
 <context>
     <name>appshell/menu/help</name>
     <message>
-        <location filename="../../src/appshell/view/appmenumodel.cpp" line="471"/>
+        <location filename="../../src/appshell/view/appmenumodel.cpp" line="479"/>
         <source>&amp;Help</source>
         <translation type="unfinished">&amp;Help</translation>
     </message>
@@ -13522,7 +13522,7 @@ Published under the &lt;a href=&quot;%1&quot;&gt;GNU General Public License vers
         <location filename="../../src/engraving/dom/chordrest.cpp" line="1103"/>
         <location filename="../../src/engraving/dom/note.cpp" line="3758"/>
         <location filename="../../src/engraving/dom/note.cpp" line="3770"/>
-        <location filename="../../src/engraving/dom/segment.cpp" line="2717"/>
+        <location filename="../../src/engraving/dom/segment.cpp" line="2706"/>
         <source>Start of %1</source>
         <translation type="unfinished">Start of %1</translation>
     </message>
@@ -13532,7 +13532,7 @@ Published under the &lt;a href=&quot;%1&quot;&gt;GNU General Public License vers
         <location filename="../../src/engraving/dom/chordrest.cpp" line="1105"/>
         <location filename="../../src/engraving/dom/note.cpp" line="3762"/>
         <location filename="../../src/engraving/dom/note.cpp" line="3778"/>
-        <location filename="../../src/engraving/dom/segment.cpp" line="2732"/>
+        <location filename="../../src/engraving/dom/segment.cpp" line="2721"/>
         <source>End of %1</source>
         <translation type="unfinished">End of %1</translation>
     </message>
@@ -13661,12 +13661,12 @@ Fret %1 on strings %2</translation>
         <translation type="unfinished">Start and end of %1</translation>
     </message>
     <message>
-        <location filename="../../src/engraving/dom/cmd.cpp" line="3662"/>
+        <location filename="../../src/engraving/dom/cmd.cpp" line="3663"/>
         <source>Current contents of measures will be replaced</source>
         <translation type="unfinished">Current contents of measures will be replaced</translation>
     </message>
     <message>
-        <location filename="../../src/engraving/dom/cmd.cpp" line="3663"/>
+        <location filename="../../src/engraving/dom/cmd.cpp" line="3664"/>
         <source>Continue with inserting measure repeat?</source>
         <translation type="unfinished">Continue with inserting measure repeat?</translation>
     </message>
@@ -13965,7 +13965,7 @@ Fret %1 on strings %2</translation>
         <translation type="unfinished">%1; Duration: %2; %3</translation>
     </message>
     <message>
-        <location filename="../../src/engraving/dom/segment.cpp" line="2691"/>
+        <location filename="../../src/engraving/dom/segment.cpp" line="2680"/>
         <source>Annotations:</source>
         <translation type="unfinished">Annotations:</translation>
     </message>
@@ -17544,7 +17544,7 @@ Fret %1 on strings %2</translation>
         <translation type="unfinished">Contour</translation>
     </message>
     <message>
-        <location filename="../../src/engraving/dom/textlinebase.cpp" line="674"/>
+        <location filename="../../src/engraving/dom/textlinebase.cpp" line="690"/>
         <source>Line</source>
         <translation type="unfinished">Line</translation>
     </message>
@@ -25759,8 +25759,8 @@ Fret %1 on strings %2</translation>
 <context>
     <name>global</name>
     <message>
-        <location filename="../../src/appshell/qml/AboutDialog.qml" line="229"/>
-        <location filename="../../src/appshell/qml/AboutDialog.qml" line="320"/>
+        <location filename="../../src/appshell/qml/AboutDialog.qml" line="238"/>
+        <location filename="../../src/appshell/qml/AboutDialog.qml" line="329"/>
         <location filename="../../src/appshell/qml/Preferences/internal/PreferencesButtonsPanel.qml" line="360"/>
         <location filename="../../src/appshell/qml/Preferences/internal/PreferencesButtonsPanel.qml" line="378"/>
         <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/AtelierInstrumentsDialog.qml" line="145"/>
@@ -25812,7 +25812,7 @@ Fret %1 on strings %2</translation>
         <location filename="../../src/appshell/qml/Preferences/internal/UiFontSection.qml" line="74"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/TextInspectorView.qml" line="151"/>
         <location filename="../../src/inspector/view/qml/MuseScore/Inspector/text/textstylepopup/TextStylePopup.qml" line="131"/>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="330"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/TextBasics.qml" line="53"/>
         <source>pt</source>
         <extracomment>Abbreviation of &quot;points&quot;, used to specify a font size</extracomment>
         <translation type="unfinished">pt</translation>
@@ -25844,6 +25844,7 @@ Fret %1 on strings %2</translation>
         <location filename="../../src/fontdesign/qml/MuseScore/FontDesign/NewFontDialog.qml" line="188"/>
         <location filename="../../src/framework/cloud/qml/Muse/Cloud/RequireAuthorizationDialog.qml" line="75"/>
         <location filename="../../src/framework/ui/qml/Muse/Ui/internal/ProgressDialog.qml" line="137"/>
+        <location filename="../../src/framework/update/qml/Muse/Update/UpdateProgressDialog.qml" line="91"/>
         <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/AtelierInstrumentsDialog.qml" line="144"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/AtelierPageSettingsDialog.qml" line="1080"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/EoFooter.qml" line="218"/>
@@ -25851,7 +25852,7 @@ Fret %1 on strings %2</translation>
         <location filename="../../src/project/qml/MuseScore/Project/AtelierNewScoreDialog.qml" line="462"/>
         <location filename="../../src/project/qml/MuseScore/Project/AtelierProjectPropertiesDialog.qml" line="390"/>
         <location filename="../../src/project/qml/MuseScore/Project/NewScoreDialog.qml" line="146"/>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/SymbolEditorDialog.qml" line="401"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/SymbolEditorDialog.qml" line="485"/>
         <location filename="../../src/framework/global/internal/interactive.cpp" line="69"/>
         <source>Cancel</source>
         <translation type="unfinished">Cancel</translation>
@@ -26343,7 +26344,7 @@ Fret %1 on strings %2</translation>
         <location filename="../../src/palette/qml/MuseScore/Palette/PaletteCellPropertiesDialog.qml" line="105"/>
         <location filename="../../src/palette/qml/MuseScore/Palette/PaletteCellPropertiesDialog.qml" line="121"/>
         <location filename="../../src/palette/qml/MuseScore/Palette/PalettePropertiesDialog.qml" line="137"/>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolSettings.qml" line="135"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/NumberSetting.qml" line="33"/>
         <location filename="../../src/notation/view/widgets/editstyle.cpp" line="2772"/>
         <source>sp</source>
         <extracomment>Abbreviation of &quot;spatium&quot;</extracomment>
@@ -26409,6 +26410,7 @@ Fret %1 on strings %2</translation>
         <location filename="../../src/project/qml/MuseScore/Project/internal/ScoresPage/ScoreGridItem.qml" line="231"/>
         <location filename="../../src/project/qml/MuseScore/Project/ScoresGridView.qml" line="200"/>
         <location filename="../../src/project/qml/MuseScore/Project/ScoresListView.qml" line="268"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/FontPicker.qml" line="184"/>
         <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/GlyphPicker.qml" line="222"/>
         <location filename="../../src/symbols/qml/MuseScore/Symbols/SymbolLibrary.qml" line="320"/>
         <source>No results found</source>
@@ -26544,7 +26546,7 @@ Fret %1 on strings %2</translation>
         </translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/SymbolEditorDialog.qml" line="402"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/SymbolEditorDialog.qml" line="486"/>
         <location filename="../../src/framework/global/internal/interactive.cpp" line="57"/>
         <source>Save</source>
         <translation type="unfinished">Save</translation>
@@ -32049,31 +32051,31 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Zoom menu</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/view/appmenumodel.cpp" line="667"/>
+        <location filename="../../src/appshell/view/appmenumodel.cpp" line="675"/>
         <location filename="../../src/appshell_web/view/appmenumodel.cpp" line="367"/>
         <source>Insert &amp;after selection…</source>
         <translation type="unfinished">Insert &amp;after selection…</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/view/appmenumodel.cpp" line="668"/>
+        <location filename="../../src/appshell/view/appmenumodel.cpp" line="676"/>
         <location filename="../../src/appshell_web/view/appmenumodel.cpp" line="368"/>
         <source>Insert &amp;before selection…</source>
         <translation type="unfinished">Insert &amp;before selection…</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/view/appmenumodel.cpp" line="670"/>
+        <location filename="../../src/appshell/view/appmenumodel.cpp" line="678"/>
         <location filename="../../src/appshell_web/view/appmenumodel.cpp" line="370"/>
         <source>Insert at &amp;start of score…</source>
         <translation type="unfinished">Insert at &amp;start of score…</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/view/appmenumodel.cpp" line="671"/>
+        <location filename="../../src/appshell/view/appmenumodel.cpp" line="679"/>
         <location filename="../../src/appshell_web/view/appmenumodel.cpp" line="371"/>
         <source>Insert at &amp;end of score…</source>
         <translation type="unfinished">Insert at &amp;end of score…</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/view/appmenumodel.cpp" line="685"/>
+        <location filename="../../src/appshell/view/appmenumodel.cpp" line="693"/>
         <location filename="../../src/notation/view/noteinputbarmodel.cpp" line="652"/>
         <source>Insert at end of score</source>
         <translation type="unfinished">Insert at end of score</translation>
@@ -45099,92 +45101,92 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">When it slants by more than this. Its lower end moves out further than the other.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="570"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="571"/>
         <source>Only for slurs longer than</source>
         <translation type="unfinished">Only for slurs longer than</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="571"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="572"/>
         <source>For the value above. Shorter slurs keep their slant.</source>
         <translation type="unfinished">For the value above. Shorter slurs keep their slant.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="580"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="581"/>
         <source>The open end is where a slur breaks off at the end of a system or goes on in the next.</source>
         <translation type="unfinished">The open end is where a slur breaks off at the end of a system or goes on in the next.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="589"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="590"/>
         <source>Open end to the chord beside it</source>
         <translation type="unfinished">Open end to the chord beside it</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="590"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="591"/>
         <source>Vertical gap on the notehead side.</source>
         <translation type="unfinished">Vertical gap on the notehead side.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="598"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="599"/>
         <source>Open end at the end of a system: drop at most</source>
         <translation type="unfinished">Open end at the end of a system: drop at most</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="599"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="600"/>
         <source>It follows the last chord towards the staff, up to this much below the start of the slur.</source>
         <translation type="unfinished">It follows the last chord towards the staff, up to this much below the start of the slur.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="609"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="610"/>
         <source>Open end with a single chord: rise</source>
         <translation type="unfinished">Open end with a single chord: rise</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="610"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="611"/>
         <source>When the slur begins on the last chord of a system or ends on the first of the next.</source>
         <translation type="unfinished">When the slur begins on the last chord of a system or ends on the first of the next.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="619"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="620"/>
         <source>Open ends point away from the staff</source>
         <translation type="unfinished">Open ends point away from the staff</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="620"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="621"/>
         <source>At system breaks, repeats and voltas.</source>
         <translation type="unfinished">At system breaks, repeats and voltas.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="626"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="627"/>
         <source>By at least</source>
         <translation type="unfinished">By at least</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="627"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="628"/>
         <source>Only with ‘Open ends point away from the staff’.</source>
         <translation type="unfinished">Only with ‘Open ends point away from the staff’.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="637"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="638"/>
         <source>Draw slurs and ties up to the last barline</source>
         <translation type="unfinished">Draw slurs and ties up to the last barline</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="638"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="639"/>
         <source>Off: they stop a little before it.</source>
         <translation type="unfinished">Off: they stop a little before it.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="650"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="651"/>
         <source>Of the half slur before a left-hand tapped note.</source>
         <translation type="unfinished">Of the half slur before a left-hand tapped note.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="660"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="661"/>
         <source>On the standard staff.</source>
         <translation type="unfinished">On the standard staff.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="669"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="670"/>
         <source>On tablature.</source>
         <translation type="unfinished">On tablature.</translation>
     </message>
@@ -45241,7 +45243,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Minimum automatic placement clearance around slurs.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="579"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="580"/>
         <source>Across systems</source>
         <translation type="unfinished">Across systems</translation>
     </message>
@@ -45290,7 +45292,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Horizontal length of the half slur drawn before a note tapped with the left hand.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="659"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="660"/>
         <source>Height</source>
         <comment>slur height</comment>
         <translation type="unfinished">Height</translation>
@@ -45721,12 +45723,12 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Slurs and ties that continue on the next system end flush with the last barline of the system instead of stopping short of it.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="643"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="644"/>
         <source>Tapping half slurs</source>
         <translation type="unfinished">Tapping half slurs</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="649"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="650"/>
         <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/TiesPage.qml" line="682"/>
         <source>Length</source>
         <translation type="unfinished">Length</translation>
@@ -45762,7 +45764,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation type="unfinished">Shoulder height of the tapping half slur on standard staves.</translation>
     </message>
     <message>
-        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="668"/>
+        <location filename="../../src/notation/qml/MuseScore/NotationScene/internal/EngravingOptions/pages/SlursPage.qml" line="669"/>
         <source>Height (tablature)</source>
         <translation type="unfinished">Height (tablature)</translation>
     </message>
@@ -57734,7 +57736,7 @@ failed: %2</translation>
     </message>
     <message>
         <location filename="../../src/notation/internal/notationactioncontroller.cpp" line="2613"/>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="868"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="871"/>
         <source>File “%1” is corrupted</source>
         <translation type="unfinished">File “%1” is corrupted</translation>
     </message>
@@ -57788,27 +57790,27 @@ failed: %2</translation>
         <translation type="unfinished">Save as…</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="693"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="696"/>
         <source>Revert to last saved</source>
         <translation type="unfinished">Revert to last saved</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="674"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="677"/>
         <source>This score has become corrupted and contains errors</source>
         <translation type="unfinished">This score has become corrupted and contains errors</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="678"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="681"/>
         <source>You can continue saving it locally, although the file may become unusable. You can try to fix the errors manually, or get help for this issue on MuseScore.org.</source>
         <translation type="unfinished">You can continue saving it locally, although the file may become unusable. You can try to fix the errors manually, or get help for this issue on MuseScore.org.</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="680"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="683"/>
         <source>You can continue saving it locally, although the file may become unusable. To preserve your score, revert to the last saved version, or fix the errors manually. You can also get help for this issue on MuseScore.org.</source>
         <translation type="unfinished">You can continue saving it locally, although the file may become unusable. To preserve your score, revert to the last saved version, or fix the errors manually. You can also get help for this issue on MuseScore.org.</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="688"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="691"/>
         <source>Save anyway</source>
         <translation type="unfinished">Save anyway</translation>
     </message>
@@ -57821,49 +57823,49 @@ failed: %2</translation>
         <translation type="unfinished">This score is corrupted. You can get help for this issue on MuseScore.org.</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="890"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="893"/>
         <source>Get help</source>
         <translation type="unfinished">Get help</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="747"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="750"/>
         <source>Try again</source>
         <translation type="unfinished">Try again</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="762"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="765"/>
         <source>Revert to last saved?</source>
         <translation type="unfinished">Revert to last saved?</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="763"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="766"/>
         <source>Your changes will be lost. This action cannot be undone.</source>
         <translation type="unfinished">Your changes will be lost. This action cannot be undone.</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="832"/>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="854"/>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="873"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="835"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="857"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="876"/>
         <source>Open anyway</source>
         <translation type="unfinished">Open anyway</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="844"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="847"/>
         <source>File “%1” was saved in a newer version</source>
         <translation type="unfinished">File “%1” was saved in a newer version</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="845"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="848"/>
         <source>This file was saved using a newer version of MuseScore Studio. Opening it anyway may cause missing elements, display issues, or problems when saving. Please visit &lt;a href=&quot;%1&quot;&gt;MuseScore.org&lt;/a&gt; to obtain the latest version.</source>
         <translation type="unfinished">This file was saved using a newer version of MuseScore Studio. Opening it anyway may cause missing elements, display issues, or problems when saving. Please visit &lt;a href=&quot;%1&quot;&gt;MuseScore.org&lt;/a&gt; to obtain the latest version.</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="870"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="873"/>
         <source>This file contains errors that could cause MuseScore Engrave Improved to malfunction.</source>
         <translation type="unfinished">This file contains errors that could cause MuseScore Engrave Improved to malfunction.</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="904"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="907"/>
         <source>Cannot read file %1</source>
         <translation type="unfinished">Cannot read file %1</translation>
     </message>
@@ -57876,17 +57878,17 @@ failed: %2</translation>
         <translation type="unfinished">This file contains errors that could cause MuseScore Studio to malfunction.</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="885"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="888"/>
         <source>File “%1” is corrupted and cannot be opened</source>
         <translation type="unfinished">File “%1” is corrupted and cannot be opened</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="887"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="890"/>
         <source>Get help for this issue on MuseScore.org.</source>
         <translation type="unfinished">Get help for this issue on MuseScore.org.</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="909"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="912"/>
         <source>This file does not exist or cannot be accessed at the moment.</source>
         <translation type="unfinished">This file does not exist or cannot be accessed at the moment.</translation>
     </message>
@@ -57895,97 +57897,97 @@ failed: %2</translation>
         <translation type="unfinished">This file could not be opened. Please make sure that MuseScore Studio has permission to read this file.</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="912"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="915"/>
         <source>This file could not be opened. Please make sure that MuseScore Engrave Improved has permission to read this file.</source>
         <translation type="unfinished">This file could not be opened. Please make sure that MuseScore Engrave Improved has permission to read this file.</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="920"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="923"/>
         <source>An error occurred while reading this file.</source>
         <translation type="unfinished">An error occurred while reading this file.</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="972"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="975"/>
         <source>All supported files</source>
         <translation type="unfinished">All supported files</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="973"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="976"/>
         <source>MuseScore files</source>
         <translation type="unfinished">MuseScore files</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="974"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="977"/>
         <source>MusicXML files</source>
         <translation type="unfinished">MusicXML files</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="975"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="978"/>
         <source>MIDI files</source>
         <translation type="unfinished">MIDI files</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="976"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="979"/>
         <source>MuseData files</source>
         <translation type="unfinished">MuseData files</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="977"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="980"/>
         <source>Capella files</source>
         <translation type="unfinished">Capella files</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="978"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="981"/>
         <source>BB files (experimental)</source>
         <translation type="unfinished">BB files (experimental)</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="979"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="982"/>
         <source>Overture / Score Writer files (experimental)</source>
         <translation type="unfinished">Overture / Score Writer files (experimental)</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="980"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="983"/>
         <source>Bagpipe Music Writer files (experimental)</source>
         <translation type="unfinished">Bagpipe Music Writer files (experimental)</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="981"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="984"/>
         <source>Guitar Pro files</source>
         <translation type="unfinished">Guitar Pro files</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="982"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="985"/>
         <source>Power Tab Editor files (experimental)</source>
         <translation type="unfinished">Power Tab Editor files (experimental)</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="983"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="986"/>
         <source>MEI files</source>
         <translation type="unfinished">MEI files</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="984"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="987"/>
         <source>TablEdit files (experimental)</source>
         <translation type="unfinished">TablEdit files (experimental)</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="985"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="988"/>
         <source>Uncompressed MuseScore folders (experimental)</source>
         <translation type="unfinished">Uncompressed MuseScore folders (experimental)</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="986"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="989"/>
         <source>MuseScore developer files</source>
         <translation type="unfinished">MuseScore developer files</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="987"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="990"/>
         <source>MuseScore backup files</source>
         <translation type="unfinished">MuseScore backup files</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="999"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1002"/>
         <source>Open</source>
         <translation type="unfinished">Open</translation>
     </message>
@@ -59205,12 +59207,12 @@ failed: %2</translation>
         <translation type="unfinished">selection</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="86"/>
+        <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="111"/>
         <source>A file with this name already exists. Do you want to replace it?</source>
         <translation type="unfinished">A file with this name already exists. Do you want to replace it?</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="87"/>
+        <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="112"/>
         <source>MuseScore files are saved with the .msdz extension. Replacing it will overwrite its current contents.
 
 The score will be saved as:
@@ -59301,7 +59303,7 @@ The score will be saved as:
         <translation type="unfinished">Publish as new score</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="82"/>
+        <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="107"/>
         <source>Replace</source>
         <translation type="unfinished">Replace</translation>
     </message>
@@ -59310,7 +59312,7 @@ The score will be saved as:
         <translation type="unfinished">You can replace the &lt;a href=&quot;%1&quot;&gt;online score&lt;/a&gt;, or save this as a new file to avoid losing changes in the current online version.</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="743"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="746"/>
         <source>Save as…</source>
         <translation type="unfinished">Save as…</translation>
     </message>
@@ -59319,17 +59321,17 @@ The score will be saved as:
         <translation type="unfinished">Log in or create a free account on MuseScore.com to open this score.</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="636"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="639"/>
         <source>Save as .msdz</source>
         <translation type="unfinished">Save as .msdz</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="640"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="643"/>
         <source>Save this score as an MSDZ file?</source>
         <translation type="unfinished">Save this score as an MSDZ file?</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="641"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="644"/>
         <source>This version saves MuseScore files with the .msdz extension. The opened .mscz file will not be overwritten.
 
 Current file:
@@ -59358,27 +59360,27 @@ The score will be saved as:
         <translation type="unfinished">Your changes will be saved to a local file until the connection resumes.</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="658"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="661"/>
         <source>Please add at least one instrument to enable saving.</source>
         <translation type="unfinished">Please add at least one instrument to enable saving.</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="713"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="716"/>
         <source>An unknown error occurred while saving this file.</source>
         <translation type="unfinished">An unknown error occurred while saving this file.</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="721"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="724"/>
         <source>Your score could not be saved</source>
         <translation type="unfinished">Your score could not be saved</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="731"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="734"/>
         <source>An error occurred while saving your score</source>
         <translation type="unfinished">An error occurred while saving your score</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="733"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="736"/>
         <source>To preserve your score, try saving it again. If this message still appears, please save your score as new copy. You can also get help for this issue on %1.&lt;br/&gt;&lt;br/&gt;Error details (please cite when asking for support): %2</source>
         <translation type="unfinished">To preserve your score, try saving it again. If this message still appears, please save your score as new copy. You can also get help for this issue on %1.&lt;br/&gt;&lt;br/&gt;Error details (please cite when asking for support): %2</translation>
     </message>
@@ -59647,7 +59649,7 @@ The score will be saved as:
     </message>
     <message>
         <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/GlyphPicker.qml" line="95"/>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolToolStrip.qml" line="112"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolToolStrip.qml" line="116"/>
         <source>Glyph of the music font</source>
         <translation type="unfinished">Glyph of the music font</translation>
     </message>
@@ -59771,15 +59773,15 @@ The score will be saved as:
         <translation type="unfinished">Edit line…</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/EmptyCanvas.qml" line="45"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/EmptyCanvas.qml" line="48"/>
         <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/TextSetting.qml" line="64"/>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolToolStrip.qml" line="121"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolToolStrip.qml" line="125"/>
         <location filename="../../src/symbols/view/symboleditormodel.cpp" line="561"/>
         <source>Text</source>
         <translation type="unfinished">Text</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/EmptyCanvas.qml" line="47"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/EmptyCanvas.qml" line="50"/>
         <source>Draw</source>
         <translation type="unfinished">Draw</translation>
     </message>
@@ -59796,7 +59798,7 @@ The score will be saved as:
     </message>
     <message>
         <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/LayerSettings.qml" line="242"/>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/LineBodySettings.qml" line="112"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/LineBodySettings.qml" line="113"/>
         <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/ShapeSettings.qml" line="52"/>
         <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/TextBasics.qml" line="58"/>
         <source>Style</source>
@@ -59819,7 +59821,7 @@ The score will be saved as:
     </message>
     <message>
         <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/LayerSettings.qml" line="67"/>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/LineBodySettings.qml" line="59"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/LineBodySettings.qml" line="60"/>
         <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/LineEndSettings.qml" line="185"/>
         <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/ShapeSettings.qml" line="64"/>
         <source>Line width</source>
@@ -59925,40 +59927,40 @@ The score will be saved as:
         <translation type="unfinished">Round corners</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/LineBodySettings.qml" line="38"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/LineBodySettings.qml" line="39"/>
         <location filename="../../src/symbols/qml/MuseScore/Symbols/SymbolEditorDialog.qml" line="144"/>
         <location filename="../../src/symbols/view/symboleditormodel.cpp" line="396"/>
         <source>Line</source>
         <translation type="unfinished">Line</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/LineBodySettings.qml" line="43"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/LineBodySettings.qml" line="44"/>
         <source>Preset</source>
         <translation type="unfinished">Preset</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/LineBodySettings.qml" line="70"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/LineBodySettings.qml" line="71"/>
         <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/LineEndSettings.qml" line="69"/>
         <source>Height</source>
         <translation type="unfinished">Height</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/LineBodySettings.qml" line="70"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/LineBodySettings.qml" line="71"/>
         <source>Greatest thickness</source>
         <translation type="unfinished">Greatest thickness</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/LineBodySettings.qml" line="80"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/LineBodySettings.qml" line="81"/>
         <source>Length of a wave</source>
         <translation type="unfinished">Length of a wave</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/LineBodySettings.qml" line="90"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/LineBodySettings.qml" line="91"/>
         <source>Number of lines</source>
         <translation type="unfinished">Number of lines</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/LineBodySettings.qml" line="130"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/LineBodySettings.qml" line="128"/>
         <source>Choose…</source>
         <translation type="unfinished">Choose…</translation>
     </message>
@@ -60001,14 +60003,14 @@ The score will be saved as:
         <translation type="unfinished">Nothing</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/LineBodySettings.qml" line="103"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/LineBodySettings.qml" line="104"/>
         <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/LineBodySettings.qml" line="157"/>
         <source>Gap</source>
         <translation type="unfinished">Gap</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/EmptyCanvas.qml" line="46"/>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/LineBodySettings.qml" line="123"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/EmptyCanvas.qml" line="49"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/LineBodySettings.qml" line="124"/>
         <source>Glyph</source>
         <translation type="unfinished">Glyph</translation>
     </message>
@@ -60316,60 +60318,60 @@ The score will be saved as:
     </message>
     <message>
         <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/EmptyCanvas.qml" line="36"/>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolToolStrip.qml" line="41"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolToolStrip.qml" line="45"/>
         <source>Tools</source>
         <translation type="unfinished">Tools</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolToolStrip.qml" line="88"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolToolStrip.qml" line="92"/>
         <source>Select</source>
         <translation type="unfinished">Select</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolToolStrip.qml" line="89"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolToolStrip.qml" line="93"/>
         <source>Edit nodes</source>
         <translation type="unfinished">Edit nodes</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolToolStrip.qml" line="122"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolToolStrip.qml" line="126"/>
         <location filename="../../src/symbols/view/symboleditormodel.cpp" line="356"/>
         <source>Straight line</source>
         <translation type="unfinished">Straight line</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolToolStrip.qml" line="123"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolToolStrip.qml" line="127"/>
         <source>Rectangle</source>
         <translation type="unfinished">Rectangle</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolToolStrip.qml" line="124"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolToolStrip.qml" line="128"/>
         <source>Ellipse</source>
         <translation type="unfinished">Ellipse</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolToolStrip.qml" line="125"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolToolStrip.qml" line="129"/>
         <source>Pen</source>
         <translation type="unfinished">Pen</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolToolStrip.qml" line="126"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolToolStrip.qml" line="130"/>
         <source>Freehand</source>
         <translation type="unfinished">Freehand</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/EmptyCanvas.qml" line="48"/>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolToolStrip.qml" line="142"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/EmptyCanvas.qml" line="51"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolToolStrip.qml" line="146"/>
         <location filename="../../src/symbols/view/symboleditormodel.cpp" line="754"/>
         <source>Import SVG</source>
         <translation type="unfinished">Import SVG</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolToolStrip.qml" line="157"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolToolStrip.qml" line="162"/>
         <source>Undo</source>
         <translation type="unfinished">Undo</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolToolStrip.qml" line="170"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/SymbolToolStrip.qml" line="176"/>
         <source>Redo</source>
         <translation type="unfinished">Redo</translation>
     </message>
@@ -60392,17 +60394,17 @@ The score will be saved as:
         <translation type="unfinished">Name</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/SymbolEditorDialog.qml" line="317"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/SymbolEditorDialog.qml" line="318"/>
         <source>Zoom out</source>
         <translation type="unfinished">Zoom out</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/SymbolEditorDialog.qml" line="328"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/SymbolEditorDialog.qml" line="329"/>
         <source>Show all</source>
         <translation type="unfinished">Show all</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/SymbolEditorDialog.qml" line="339"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/SymbolEditorDialog.qml" line="340"/>
         <source>Zoom in</source>
         <translation type="unfinished">Zoom in</translation>
     </message>
@@ -60749,13 +60751,13 @@ The score will be saved as:
         <translation type="unfinished">Export symbols</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/FontPicker.qml" line="97"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/FontPicker.qml" line="101"/>
         <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/TextBasics.qml" line="39"/>
         <source>Font</source>
         <translation type="unfinished">Font</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/FontPicker.qml" line="164"/>
+        <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/FontPicker.qml" line="168"/>
         <location filename="../../src/symbols/qml/MuseScore/Symbols/internal/settings/FontSetting.qml" line="34"/>
         <location filename="../../src/symbols/view/symboleditormodel.cpp" line="638"/>
         <source>As in the score</source>
@@ -60780,67 +60782,67 @@ The score will be saved as:
 <context>
     <name>symbols/categories</name>
     <message>
-        <location filename="../../src/symbols/internal/symbolnames.cpp" line="208"/>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="212"/>
         <source>General</source>
         <translation type="unfinished">General</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/internal/symbolnames.cpp" line="209"/>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="213"/>
         <source>Strings</source>
         <translation type="unfinished">Strings</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/internal/symbolnames.cpp" line="210"/>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="214"/>
         <source>Woodwinds</source>
         <translation type="unfinished">Woodwinds</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/internal/symbolnames.cpp" line="211"/>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="215"/>
         <source>Brass</source>
         <translation type="unfinished">Brass</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/internal/symbolnames.cpp" line="212"/>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="216"/>
         <source>Voice</source>
         <translation type="unfinished">Voice</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/internal/symbolnames.cpp" line="213"/>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="217"/>
         <source>Keyboard and harp</source>
         <translation type="unfinished">Keyboard and harp</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/internal/symbolnames.cpp" line="214"/>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="218"/>
         <source>Percussion techniques</source>
         <translation type="unfinished">Percussion techniques</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/internal/symbolnames.cpp" line="215"/>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="219"/>
         <source>Beaters</source>
         <translation type="unfinished">Beaters</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/internal/symbolnames.cpp" line="216"/>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="220"/>
         <source>Percussion instruments</source>
         <translation type="unfinished">Percussion instruments</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/internal/symbolnames.cpp" line="217"/>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="221"/>
         <source>Electronics</source>
         <translation type="unfinished">Electronics</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/internal/symbolnames.cpp" line="218"/>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="222"/>
         <source>Noteheads</source>
         <translation type="unfinished">Noteheads</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/internal/symbolnames.cpp" line="219"/>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="223"/>
         <source>Lines</source>
         <translation type="unfinished">Lines</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/internal/symbolnames.cpp" line="220"/>
+        <location filename="../../src/symbols/internal/symbolnames.cpp" line="224"/>
         <source>Boxes and shapes</source>
         <translation type="unfinished">Boxes and shapes</translation>
     </message>
@@ -62158,7 +62160,7 @@ The score will be saved as:
         <translation type="unfinished">Corrupt score</translation>
     </message>
     <message>
-        <location filename="../../src/engraving/dom/cmd.cpp" line="2888"/>
+        <location filename="../../src/engraving/dom/cmd.cpp" line="2889"/>
         <source>Reset all positions</source>
         <translation type="unfinished">Reset all positions</translation>
     </message>
@@ -63315,16 +63317,17 @@ The score will be saved as:
     <message>
         <location filename="../../src/symbols/internal/symbolinserter.cpp" line="378"/>
         <location filename="../../src/symbols/internal/symbolinserter.cpp" line="401"/>
+        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="432"/>
         <source>Change symbol</source>
         <translation type="unfinished">Change symbol</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="434"/>
+        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="463"/>
         <source>Change notehead</source>
         <translation type="unfinished">Change notehead</translation>
     </message>
     <message>
-        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="465"/>
+        <location filename="../../src/symbols/internal/symbolinserter.cpp" line="494"/>
         <source>Add performance notes</source>
         <translation type="unfinished">Add performance notes</translation>
     </message>
@@ -63358,30 +63361,32 @@ The score will be saved as:
         <translation type="unfinished">A new version of MuseScore Studio is available!</translation>
     </message>
     <message>
-        <location filename="../../src/framework/update/qml/Muse/Update/AppReleaseInfoDialog.qml" line="88"/>
+        <location filename="../../src/framework/update/qml/Muse/Update/AppReleaseInfoDialog.qml" line="90"/>
         <source>MuseScore Engrave Improved %1 is available</source>
         <translation type="unfinished">MuseScore Engrave Improved %1 is available</translation>
     </message>
     <message>
-        <location filename="../../src/framework/update/qml/Muse/Update/AppReleaseInfoDialog.qml" line="95"/>
+        <location filename="../../src/framework/update/qml/Muse/Update/AppReleaseInfoDialog.qml" line="99"/>
         <source>Release notes</source>
         <translation type="unfinished">Release notes</translation>
     </message>
     <message>
+        <location filename="../../src/framework/update/qml/Muse/Update/internal/AppReleaseInfoBottomPanel.qml" line="52"/>
         <source>Skip this version</source>
         <translation type="unfinished">Skip this version</translation>
     </message>
     <message>
+        <location filename="../../src/framework/update/qml/Muse/Update/internal/AppReleaseInfoBottomPanel.qml" line="71"/>
         <source>Remind me later</source>
         <translation type="unfinished">Remind me later</translation>
     </message>
     <message>
-        <location filename="../../src/framework/update/qml/Muse/Update/internal/AppReleaseInfoBottomPanel.qml" line="72"/>
+        <location filename="../../src/framework/update/qml/Muse/Update/internal/AppReleaseInfoBottomPanel.qml" line="87"/>
         <source>Install update</source>
         <translation type="unfinished">Install update</translation>
     </message>
     <message>
-        <location filename="../../src/framework/update/qml/Muse/Update/internal/AppReleaseInfoBottomPanel.qml" line="72"/>
+        <location filename="../../src/framework/update/qml/Muse/Update/internal/AppReleaseInfoBottomPanel.qml" line="87"/>
         <source>Open download page</source>
         <translation type="unfinished">Open download page</translation>
     </message>
@@ -63400,33 +63405,33 @@ The score will be saved as:
         <translation type="unfinished">You already have the latest version of MuseScore Studio. Please visit &lt;a href=&quot;%1&quot;&gt;MuseScore.org&lt;/a&gt; for news on what’s coming next.</translation>
     </message>
     <message>
-        <location filename="../../src/framework/update/internal/updatescenario.cpp" line="77"/>
+        <location filename="../../src/framework/update/internal/updatescenario.cpp" line="123"/>
         <source>You’re up to date!</source>
         <translation type="unfinished">You’re up to date!</translation>
     </message>
     <message>
-        <location filename="../../src/framework/update/internal/updatescenario.cpp" line="67"/>
+        <location filename="../../src/framework/update/internal/updatescenario.cpp" line="113"/>
         <source>Cannot connect to server</source>
         <translation type="unfinished">Cannot connect to server</translation>
     </message>
     <message>
-        <location filename="../../src/framework/update/internal/updatescenario.cpp" line="74"/>
+        <location filename="../../src/framework/update/internal/updatescenario.cpp" line="120"/>
         <source>MuseScore Engrave Improved %1 is the latest version.</source>
         <extracomment>%1 will be replaced by the version number of the app.</extracomment>
         <translation type="unfinished">MuseScore Engrave Improved %1 is the latest version.</translation>
     </message>
     <message>
-        <location filename="../../src/framework/update/internal/updatescenario.cpp" line="104"/>
+        <location filename="../../src/framework/update/internal/updatescenario.cpp" line="155"/>
         <source>Sorry - please try again later</source>
         <translation type="unfinished">Sorry - please try again later</translation>
     </message>
     <message>
-        <location filename="../../src/framework/update/internal/updatescenario.cpp" line="114"/>
+        <location filename="../../src/framework/update/internal/updatescenario.cpp" line="165"/>
         <source>Cannot download the update</source>
         <translation type="unfinished">Cannot download the update</translation>
     </message>
     <message>
-        <location filename="../../src/framework/update/internal/updatescenario.cpp" line="120"/>
+        <location filename="../../src/framework/update/internal/updatescenario.cpp" line="171"/>
         <source>MuseScore Engrave Improved needs to close to complete the installation. If you have any unsaved changes, you will be prompted to save them before it closes.</source>
         <translation type="unfinished">MuseScore Engrave Improved needs to close to complete the installation. If you have any unsaved changes, you will be prompted to save them before it closes.</translation>
     </message>
@@ -63435,7 +63440,7 @@ The score will be saved as:
         <translation type="unfinished">MuseScore Studio needs to close to complete the installation. If you have any unsaved changes, you will be prompted to save them before MuseScore Studio closes.</translation>
     </message>
     <message>
-        <location filename="../../src/framework/update/internal/updatescenario.cpp" line="125"/>
+        <location filename="../../src/framework/update/internal/updatescenario.cpp" line="176"/>
         <source>Close</source>
         <translation type="unfinished">Close</translation>
     </message>

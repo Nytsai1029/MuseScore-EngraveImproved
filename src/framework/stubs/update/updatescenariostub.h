@@ -29,6 +29,7 @@ class UpdateScenarioStub : public IUpdateScenario
 {
 public:
     void checkForUpdate() override;
+    void checkForUpdateOnStartup() override;
 };
 }
 

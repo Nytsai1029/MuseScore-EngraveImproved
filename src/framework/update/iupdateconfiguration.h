@@ -40,7 +40,11 @@ public:
 
     virtual Version currentReleaseVersion() const = 0;
 
+    virtual std::string skippedReleaseVersion() const = 0;
+    virtual void setSkippedReleaseVersion(const std::string& version) = 0;
+
     virtual std::string releasesUrl() const = 0;
+    virtual std::string latestReleasePageUrl() const = 0;
     virtual muse::network::RequestHeaders updateHeaders() const = 0;
 
     virtual std::string museScorePrivacyPolicyUrl() const = 0;

@@ -33,7 +33,21 @@ muse::Version UpdateConfigurationStub::currentReleaseVersion() const
     return Version();
 }
 
+std::string UpdateConfigurationStub::skippedReleaseVersion() const
+{
+    return "";
+}
+
+void UpdateConfigurationStub::setSkippedReleaseVersion(const std::string&)
+{
+}
+
 std::string UpdateConfigurationStub::releasesUrl() const
+{
+    return "";
+}
+
+std::string UpdateConfigurationStub::latestReleasePageUrl() const
 {
     return "";
 }

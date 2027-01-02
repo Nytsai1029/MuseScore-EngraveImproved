@@ -38,11 +38,26 @@ RowLayout {
 
     spacing: 12
 
-    signal cancelRequested()
+    signal skipRequested()
+    signal remindLaterRequested()
     signal updateRequested()
 
     function focusOnFirst() {
         updateButton.navigation.requestActive()
+    }
+
+    FlatButton {
+        Layout.alignment: Qt.AlignVCenter
+
+        text: qsTrc("update", "Skip this version")
+
+        navigation.name: "SkipButton"
+        navigation.panel: root.navigationPanel
+        navigation.column: 2
+
+        onClicked: {
+            root.skipRequested()
+        }
     }
 
     Item {
@@ -53,14 +68,14 @@ RowLayout {
     FlatButton {
         Layout.alignment: Qt.AlignVCenter
 
-        text: qsTrc("global", "Cancel")
+        text: qsTrc("update", "Remind me later")
 
-        navigation.name: "CancelButton"
+        navigation.name: "RemindMeLaterButton"
         navigation.panel: root.navigationPanel
-        navigation.column: 2
+        navigation.column: 3
 
         onClicked: {
-            root.cancelRequested()
+            root.remindLaterRequested()
         }
     }
 

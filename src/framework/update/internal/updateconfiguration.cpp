@@ -22,11 +22,14 @@
 #include "updateconfiguration.h"
 
 #include "global/configreader.h"
+#include "settings.h"
 
 #include "muse_framework_config.h"
 
 using namespace muse;
 using namespace muse::update;
+
+static const Settings::Key SKIPPED_VERSION_KEY("update", "application/skippedVersion");
 
 static const std::string PRIVACY_POLICY_URL_PATH("/about/desktop-privacy-policy");
 
@@ -45,9 +48,24 @@ Version UpdateConfiguration::currentReleaseVersion() const
     return Version(std::string(MUSE_APP_RELEASE_VERSION));
 }
 
+std::string UpdateConfiguration::skippedReleaseVersion() const
+{
+    return settings()->value(SKIPPED_VERSION_KEY).toString();
+}
+
+void UpdateConfiguration::setSkippedReleaseVersion(const std::string& version)
+{
+    settings()->setSharedValue(SKIPPED_VERSION_KEY, Val(version));
+}
+
 std::string UpdateConfiguration::releasesUrl() const
 {
     return m_config.value("releases").toString();
+}
+
+std::string UpdateConfiguration::latestReleasePageUrl() const
+{
+    return m_config.value("latestReleasePage").toString();
 }
 
 muse::network::RequestHeaders UpdateConfiguration::updateHeaders() const

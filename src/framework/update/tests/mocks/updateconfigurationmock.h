@@ -34,7 +34,11 @@ public:
 
     MOCK_METHOD(Version, currentReleaseVersion, (), (const, override));
 
+    MOCK_METHOD(std::string, skippedReleaseVersion, (), (const, override));
+    MOCK_METHOD(void, setSkippedReleaseVersion, (const std::string&), (override));
+
     MOCK_METHOD(std::string, releasesUrl, (), (const, override));
+    MOCK_METHOD(std::string, latestReleasePageUrl, (), (const, override));
     MOCK_METHOD(muse::network::RequestHeaders, updateHeaders, (), (const, override));
 
     MOCK_METHOD(std::string, museScorePrivacyPolicyUrl, (), (const, override));

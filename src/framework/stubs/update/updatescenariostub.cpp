@@ -26,3 +26,7 @@ using namespace muse::update;
 void UpdateScenarioStub::checkForUpdate()
 {
 }
+
+void UpdateScenarioStub::checkForUpdateOnStartup()
+{
+}

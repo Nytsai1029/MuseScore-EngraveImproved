@@ -24,6 +24,7 @@
 
 #include "updateerrors.h"
 
+#include "async/async.h"
 #include "network/networkerrors.h"
 #include "types/val.h"
 
@@ -52,7 +53,52 @@ void UpdateScenario::checkForUpdate()
         m_isInProgress = false;
     };
 
+    m_isCheckedByUser = true;
+    m_reminder.reset();
+
     doCheckForUpdate();
+}
+
+void UpdateScenario::checkForUpdateOnStartup()
+{
+    // The first window of the app has done it already
+    if (multiInstancesProvider()->instances().size() != 1) {
+        return;
+    }
+
+    //! NOTE The service waits in an event loop, so the app can be used meanwhile, also to check for updates
+    const RetVal<ReleaseInfo> update = service()->checkForUpdate();
+    if (!update.ret || m_isCheckedByUser || update.val.version == configuration()->skippedReleaseVersion()) {
+        return;
+    }
+
+    m_reminder = update.val;
+
+    // If a dialog is open, the reminder waits until it is closed
+    interactive()->currentUri().ch.onReceive(this, [this](const Uri&) {
+        async::Async::call(this, [this]() {
+            showReminder();
+        });
+    });
+
+    showReminder();
+}
+
+void UpdateScenario::showReminder()
+{
+    if (!m_reminder || m_isInProgress || interactive()->isCurrentUriDialog().val) {
+        return;
+    }
+
+    m_isInProgress = true;
+    DEFER {
+        m_isInProgress = false;
+    };
+
+    const ReleaseInfo info = m_reminder.value();
+    m_reminder.reset();
+
+    showReleaseInfo(info);
 }
 
 void UpdateScenario::doCheckForUpdate()
@@ -89,6 +135,11 @@ void UpdateScenario::showReleaseInfo(const ReleaseInfo& info)
 
     const RetVal<Val> rv = interactive()->openSync(query);
     if (!rv.ret) {
+        return;
+    }
+
+    if (rv.val.toString() == "skip") {
+        configuration()->setSkippedReleaseVersion(info.version);
         return;
     }
 

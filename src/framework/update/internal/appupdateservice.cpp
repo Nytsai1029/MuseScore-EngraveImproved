@@ -30,6 +30,7 @@
 #include <QJsonParseError>
 
 #include "../updateerrors.h"
+#include "network/networkerrors.h"
 #include "types/version.h"
 
 #include "translation.h"
@@ -37,7 +38,6 @@
 
 using namespace muse;
 using namespace muse::update;
-using namespace muse::network;
 
 static std::string versionFromTag(const QString& tag)
 {
@@ -63,12 +63,23 @@ RetVal<ReleaseInfo> AppUpdateService::checkForUpdate()
     QBuffer buff;
     const QUrl url(QString::fromStdString(configuration()->releasesUrl()));
 
-    m_networkManager = networkManagerCreator()->makeNetworkManager();
-    const Ret ret = m_networkManager->get(url, &buff, configuration()->updateHeaders());
+    //! NOTE While this check waits, the user can start another one, which replaces the member
+    const network::INetworkManagerPtr networkManager = networkManagerCreator()->makeNetworkManager();
+    m_networkManager = networkManager;
+    const Ret ret = networkManager->get(url, &buff, configuration()->updateHeaders());
 
-    m_lastCheckResult = ret ? findUpdate(buff.data()) : RetVal<ReleaseInfo>(ret);
+    RetVal<ReleaseInfo> result(ret);
+    if (ret) {
+        result = findUpdate(buff.data());
+    } else if (ret.code() == static_cast<int>(network::Err::NetworkError) && ret.data<int>("status", 0) >= 400) {
+        //! NOTE GitHub allows only 60 of these requests per hour and IP address, which many users can share
+        LOGW() << "the list of releases was refused: " << ret.toString();
+        result = findUpdateOnWebPage();
+    }
 
-    return m_lastCheckResult;
+    m_lastCheckResult = result;
+
+    return result;
 }
 
 RetVal<ReleaseInfo> AppUpdateService::lastCheckResult() const
@@ -170,6 +181,35 @@ RetVal<ReleaseInfo> AppUpdateService::findUpdate(const QByteArray& json) const
     }
 
     return RetVal<ReleaseInfo>::make_ok(latest);
+}
+
+RetVal<ReleaseInfo> AppUpdateService::findUpdateOnWebPage()
+{
+    static const std::string TAG_PATH("/releases/tag/");
+
+    const QUrl url(QString::fromStdString(configuration()->latestReleasePageUrl()));
+
+    const network::INetworkManagerPtr networkManager = networkManagerCreator()->makeNetworkManager();
+    m_networkManager = networkManager;
+    const Ret ret = networkManager->head(url, configuration()->updateHeaders());
+    if (!ret) {
+        return ret;
+    }
+
+    // The address leads to the page of the latest release, whose own address ends with the tag
+    ReleaseInfo info;
+    info.pageUrl = ret.data<std::string>("url", std::string());
+
+    const size_t tagPos = info.pageUrl.find(TAG_PATH);
+    if (tagPos != std::string::npos) {
+        info.version = versionFromTag(QString::fromStdString(info.pageUrl.substr(tagPos + TAG_PATH.size())));
+    }
+
+    if (Version(info.version) <= configuration()->currentReleaseVersion()) {
+        return make_ret(Err::NoUpdate);
+    }
+
+    return RetVal<ReleaseInfo>::make_ok(info);
 }
 
 ReleaseInfo AppUpdateService::parseRelease(const QJsonObject& release) const

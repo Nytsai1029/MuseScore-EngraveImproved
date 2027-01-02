@@ -33,6 +33,7 @@ public:
     virtual ~IUpdateScenario() = default;
 
     virtual void checkForUpdate() = 0;
+    virtual void checkForUpdateOnStartup() = 0;
 };
 }
 

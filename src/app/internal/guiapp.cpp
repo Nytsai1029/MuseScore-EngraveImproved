@@ -264,7 +264,13 @@ void GuiApp::perform()
             haveFinalized = true;
 
             if (m_options.autobot.isInGui) {
-                launchTestCaseAfterStartup();
+                callAfterStartup([this]() {
+                    launchTestCase(autobot(), m_options.autobot);
+                });
+            } else if (appshellConfiguration()->hasCompletedFirstLaunchSetup()) {
+                callAfterStartup([this]() {
+                    updateScenario()->checkForUpdateOnStartup();
+                });
             }
         };
 
@@ -289,14 +295,14 @@ void GuiApp::perform()
 #endif // MUE_BUILD_APPSHELL_MODULE
 }
 
-void GuiApp::launchTestCaseAfterStartup()
+void GuiApp::callAfterStartup(const std::function<void()>& func)
 {
     //! NOTE The startup is completed some time after the startup page is opened.
     //! The startup scenario has no signal for that, so it is polled
     QTimer* timer = new QTimer(qApp);
     timer->setInterval(100);
 
-    QObject::connect(timer, &QTimer::timeout, qApp, [this, timer]() {
+    QObject::connect(timer, &QTimer::timeout, qApp, [this, timer, func]() {
         if (!startupScenario()->startupCompleted()) {
             return;
         }
@@ -304,7 +310,7 @@ void GuiApp::launchTestCaseAfterStartup()
         timer->stop();
         timer->deleteLater();
 
-        launchTestCase(autobot(), m_options.autobot);
+        func();
     });
 
     timer->start();

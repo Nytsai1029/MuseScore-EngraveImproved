@@ -57,6 +57,7 @@ private:
     friend class AppUpdateServiceTests;
 
     RetVal<ReleaseInfo> findUpdate(const QByteArray& json) const;
+    RetVal<ReleaseInfo> findUpdateOnWebPage();
     ReleaseInfo parseRelease(const QJsonObject& release) const;
 
     std::string platformFileSuffix() const;

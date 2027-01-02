@@ -39,6 +39,7 @@ using ::testing::Return;
 
 #include "update/internal/appupdateservice.h"
 #include "update/updateerrors.h"
+#include "network/networkerrors.h"
 
 #include "modularity/ioc.h"
 
@@ -46,6 +47,7 @@ using namespace muse;
 using namespace muse::update;
 
 static const QString RELEASES_URL("https://api.github.com/repos/owner/app/releases");
+static const QString LATEST_PAGE_URL("https://github.com/owner/app/releases/latest");
 static const QString FILE_URL("https://github.com/owner/app/releases/download/");
 
 namespace muse::update {
@@ -61,6 +63,9 @@ public:
 
         ON_CALL(*m_configuration, releasesUrl())
         .WillByDefault(Return(RELEASES_URL.toStdString()));
+
+        ON_CALL(*m_configuration, latestReleasePageUrl())
+        .WillByDefault(Return(LATEST_PAGE_URL.toStdString()));
 
         ON_CALL(*m_configuration, updateDataPath())
         .WillByDefault(Return(io::path_t("/update")));
@@ -112,6 +117,22 @@ public:
 
             return muse::make_ok();
         });
+    }
+
+    static Ret networkError(int status)
+    {
+        Ret ret = network::make_ret(network::Err::NetworkError);
+        ret.setData("status", status);
+        return ret;
+    }
+
+    void setLatestPage(const std::string& url)
+    {
+        Ret ret = muse::make_ok();
+        ret.setData("url", url);
+
+        ON_CALL(*m_networkManager, head(QUrl(LATEST_PAGE_URL), _))
+        .WillByDefault(Return(ret));
     }
 
     void setReleases(const QStringList& releases)
@@ -280,6 +301,72 @@ TEST_F(AppUpdateServiceTests, FailedCheck)
 
     //! [THEN] This is an error too
     EXPECT_EQ(m_service->checkForUpdate().ret.code(), static_cast<int>(Ret::Code::InternalError));
+}
+
+TEST_F(AppUpdateServiceTests, ListRefused)
+{
+    //! [GIVEN] GitHub refuses the list of releases, because of its limit
+    ON_CALL(*m_networkManager, get(_, _, _))
+    .WillByDefault(Return(networkError(403)));
+
+    //! [THEN] The web page tells the latest version. The update has no file, so the page is offered
+    setLatestPage("https://github.com/owner/app/releases/tag/v0.2.0-beta.2");
+
+    const RetVal<ReleaseInfo> result = m_service->checkForUpdate();
+    EXPECT_TRUE(result.ret);
+    EXPECT_EQ(result.val.version, "0.2.0-beta.2");
+    EXPECT_TRUE(result.val.fileUrl.empty());
+    EXPECT_EQ(result.val.pageUrl, "https://github.com/owner/app/releases/tag/v0.2.0-beta.2");
+
+    //! [THEN] No update if it is the current version, an older one, or if there is no release at all
+    for (const char* page : { "tag/v0.1.0-beta", "tag/v0.0.5-alpha", "" }) {
+        setLatestPage(std::string("https://github.com/owner/app/releases/") + page);
+        EXPECT_EQ(m_service->checkForUpdate().ret.code(), static_cast<int>(Err::NoUpdate)) << page;
+    }
+
+    //! [THEN] An error if the page can't be reached either
+    ON_CALL(*m_networkManager, head(_, _))
+    .WillByDefault(Return(networkError(503)));
+    EXPECT_EQ(m_service->checkForUpdate().ret.code(), static_cast<int>(network::Err::NetworkError));
+}
+
+TEST_F(AppUpdateServiceTests, SecondCheckDuringTheFirst)
+{
+    //! [GIVEN] Each check has a network manager of its own, which only the service keeps
+    auto first = std::make_shared<NiceMock<network::NetworkManagerMock> >();
+    std::weak_ptr<network::NetworkManagerMock> firstAlive = first;
+
+    EXPECT_CALL(*m_networkManagerCreator, makeNetworkManager())
+    .WillOnce(testing::Invoke([&first]() { return std::move(first); }))
+    .WillRepeatedly(Return(m_networkManager));
+
+    setReleases({ release("v0.2.0") });
+
+    //! [WHEN] Another check runs while the first one waits for the answer
+    bool isFirstAlive = false;
+    ON_CALL(*first, get(_, _, _))
+    .WillByDefault([&](const QUrl&, network::IncomingDevice*, const network::RequestHeaders&) {
+        EXPECT_TRUE(m_service->checkForUpdate().ret);
+        isFirstAlive = !firstAlive.expired();
+        return network::make_ret(network::Err::Abort);
+    });
+
+    m_service->checkForUpdate();
+
+    //! [THEN] The network manager of the first one is not deleted under its feet
+    EXPECT_TRUE(isFirstAlive);
+}
+
+TEST_F(AppUpdateServiceTests, NoConnection)
+{
+    //! [GIVEN] No connection at all
+    ON_CALL(*m_networkManager, get(_, _, _))
+    .WillByDefault(Return(networkError(0)));
+
+    //! [THEN] The web page is not tried, which could take as long again
+    EXPECT_CALL(*m_networkManager, head(_, _)).Times(0);
+
+    EXPECT_EQ(m_service->checkForUpdate().ret.code(), static_cast<int>(network::Err::NetworkError));
 }
 
 TEST_F(AppUpdateServiceTests, Download)

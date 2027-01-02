@@ -1,6 +1,7 @@
 #ifndef MU_APP_GUIAPP_H
 #define MU_APP_GUIAPP_H
 
+#include <functional>
 #include <vector>
 #include <memory>
 
@@ -18,6 +19,7 @@
 #include "appshell/iappshellconfiguration.h"
 #include "appshell/internal/istartupscenario.h"
 #include "importexport/guitarpro/iguitarproconfiguration.h"
+#include "update/iupdatescenario.h"
 
 namespace mu::app {
 class GuiApp : public muse::BaseApplication, public std::enable_shared_from_this<GuiApp>
@@ -28,6 +30,7 @@ class GuiApp : public muse::BaseApplication, public std::enable_shared_from_this
     muse::Inject<muse::mi::IMultiInstancesProvider> multiInstancesProvider;
     muse::Inject<appshell::IAppShellConfiguration> appshellConfiguration;
     muse::Inject<appshell::IStartupScenario> startupScenario;
+    muse::Inject<muse::update::IUpdateScenario> updateScenario;
     muse::Inject<iex::guitarpro::IGuitarProConfiguration> guitarProConfiguration;
 
 public:
@@ -40,7 +43,7 @@ public:
 
 private:
     void applyCommandLineOptions(const CmdOptions& options);
-    void launchTestCaseAfterStartup();
+    void callAfterStartup(const std::function<void()>& func);
 
     CmdOptions m_options;
 

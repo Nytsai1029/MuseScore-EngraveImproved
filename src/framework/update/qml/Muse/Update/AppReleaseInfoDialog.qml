@@ -37,10 +37,12 @@ StyledDialogView {
     property alias notes: view.notes
     property alias previousReleasesNotes: view.previousReleasesNotes
 
+    readonly property bool hasNotes: notes !== ""
+
     chromeMode: isAtelier ? StyledDialogView.Alert : StyledDialogView.Standard
 
     contentWidth: 644
-    contentHeight: isAtelier ? 492 : 474
+    contentHeight: hasNotes ? (isAtelier ? 492 : 474) : content.implicitHeight
 
     margins: isAtelier ? 24 : 22
 
@@ -92,6 +94,8 @@ StyledDialogView {
             StyledTextLabel {
                 id: releaseNotesLabel
 
+                visible: root.hasNotes
+
                 text: qsTrc("update", "Release notes")
                 font: ui.theme.largeBodyBoldFont
                 horizontalAlignment: Qt.AlignLeft
@@ -101,6 +105,8 @@ StyledDialogView {
         SeparatorLine {
             Layout.leftMargin: -root.margins
             Layout.rightMargin: -root.margins
+
+            visible: root.hasNotes
         }
 
         ReleaseNotesView {
@@ -108,11 +114,15 @@ StyledDialogView {
 
             Layout.fillWidth: true
             Layout.fillHeight: true
+
+            visible: root.hasNotes
         }
 
         SeparatorLine {
             Layout.leftMargin: -root.margins
             Layout.rightMargin: -root.margins
+
+            visible: root.hasNotes
         }
 
         AppReleaseInfoBottomPanel {
@@ -127,12 +137,17 @@ StyledDialogView {
 
             canInstall: root.canInstall
 
-            onCancelRequested: {
+            onSkipRequested: {
+                root.ret = { errcode: 0, value: "skip" }
+                root.hide()
+            }
+
+            onRemindLaterRequested: {
                 root.reject()
             }
 
             onUpdateRequested: {
-                root.ret = { errcode: 0 }
+                root.ret = { errcode: 0, value: "update" }
                 root.hide()
             }
         }

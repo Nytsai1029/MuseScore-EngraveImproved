@@ -282,9 +282,9 @@ Ret NetworkManager::errorFromReply(const QNetworkReply* reply) const
     }
 
     QVariant status = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute);
-    if (status.isValid()) {
-        ret.setData("status", status.toInt());
-    }
+    ret.setData("status", status.toInt()); // 0 if there was no answer
+
+    ret.setData("url", reply->url().toString().toStdString());
 
     return ret;
 }

@@ -22,6 +22,10 @@
 #ifndef MUSE_UPDATE_UPDATESCENARIO_H
 #define MUSE_UPDATE_UPDATESCENARIO_H
 
+#include <optional>
+
+#include "async/asyncable.h"
+
 #include "modularity/ioc.h"
 #include "iinteractive.h"
 #include "actions/iactionsdispatcher.h"
@@ -32,7 +36,7 @@
 #include "../iupdatescenario.h"
 
 namespace muse::update {
-class UpdateScenario : public IUpdateScenario, public Injectable
+class UpdateScenario : public IUpdateScenario, public Injectable, public async::Asyncable
 {
     Inject<IInteractive> interactive = { this };
     Inject<actions::IActionsDispatcher> dispatcher = { this };
@@ -46,11 +50,14 @@ public:
         : Injectable(iocCtx) {}
 
     void checkForUpdate() override;
+    void checkForUpdateOnStartup() override;
 
 private:
     friend class UpdateScenarioTests;
 
     void doCheckForUpdate();
+
+    void showReminder();
 
     void showNoUpdateMsg();
     void showReleaseInfo(const ReleaseInfo& info);
@@ -61,6 +68,9 @@ private:
     void askToCloseAndCompleteInstall(const io::path_t& installerPath);
 
     bool m_isInProgress = false;
+
+    bool m_isCheckedByUser = false;
+    std::optional<ReleaseInfo> m_reminder;
 };
 }
 
