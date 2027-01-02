@@ -27,11 +27,18 @@
 #include <QClipboard>
 #include <QUrl>
 
+#include "muse_framework_config.h"
+
 using namespace mu::appshell;
 
 AboutModel::AboutModel(QObject* parent)
     : QObject(parent), muse::Injectable(muse::iocCtxForQmlObject(this))
 {
+}
+
+QString AboutModel::releaseVersion() const
+{
+    return MUSE_APP_RELEASE_VERSION;
 }
 
 QString AboutModel::museScoreVersion() const
@@ -86,12 +93,13 @@ QVariantMap AboutModel::musicXMLLicenseDeedUrl() const
 void AboutModel::copyRevisionToClipboard() const
 {
     QApplication::clipboard()->setText(
-        QString("OS: %1, Arch.: %2, MuseScore Engrave Improved version (%3-bit): %4-%5, revision: github-musescore-musescore-%6")
+        QString("OS: %1, Arch.: %2, MuseScore Engrave Improved version (%3-bit): %4, %5-%6, revision: github-musescore-musescore-%7")
         .arg(QSysInfo::prettyProductName()
              + ((QSysInfo::productType() == "windows" && (QSysInfo::productVersion() == "10" || QSysInfo::productVersion() == "11"))
                 ? " or later" : ""))
         .arg(QSysInfo::currentCpuArchitecture())
         .arg(QSysInfo::WordSize)
+        .arg(releaseVersion())
         .arg(QString::fromStdString(configuration()->museScoreVersion()))
         .arg(application()->build())
         .arg(application()->revision()));

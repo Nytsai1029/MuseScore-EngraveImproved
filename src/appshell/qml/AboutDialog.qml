@@ -145,9 +145,18 @@ StyledDialogView {
                         width: parent.width
                         horizontalAlignment: Text.AlignHCenter
                         wrapMode: Text.Wrap
-                        text: qsTrc("appshell/about", "Version:") + " " + aboutModel.museScoreVersion()
+                        text: qsTrc("appshell/about", "Version:") + " " + aboutModel.releaseVersion()
                         font: root.isAtelier ? AtStyle.font(14, Font.DemiBold) : ui.theme.bodyBoldFont
                         color: root.isAtelier ? AtStyle.text : ui.theme.fontPrimaryColor
+                    }
+
+                    StyledTextLabel {
+                        width: parent.width
+                        horizontalAlignment: Text.AlignHCenter
+                        wrapMode: Text.Wrap
+                        text: aboutModel.museScoreVersion()
+                        font: root.isAtelier ? AtStyle.font(12, Font.Normal) : ui.theme.bodyFont
+                        color: root.isAtelier ? AtStyle.text2 : ui.theme.fontPrimaryColor
                     }
 
                     Row {

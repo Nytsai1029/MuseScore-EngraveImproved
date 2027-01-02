@@ -442,8 +442,11 @@ MenuItem* AppMenuModel::makeHelpMenu(bool addDiagnosticsSubMenu)
     MenuItemList helpItems;
 
     if (updateConfiguration()->isAppUpdatable()) {
-        helpItems << makeMenuItem("check-update");
+        //! NOTE On macOS, the role moves the item into the menu of the app, where "About" is
+        helpItems << makeMenuItem("check-update", MenuItemRole::ApplicationSpecificRole);
+#ifndef Q_OS_MACOS
         helpItems << makeSeparator();
+#endif
     }
 
     helpItems << makeMenuItem("online-handbook");
